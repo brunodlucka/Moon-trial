@@ -1,0 +1,258 @@
+<template>
+    <lightning-card if:true={carregouDados} title="Página de Aceite">
+        <div if:true={spinner.mostrarSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+            <lightning-spinner variant="brand" size="small"></lightning-spinner>
+        </div>
+
+        <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+            <lightning-accordion-section name="Dados Cadastrais" label="Dados Cadastrais">
+                <div class="dados-pessoais">
+
+                    <lightning-input class="dados-pessoais-itens" type="text" name="nome"
+                        value={dadosPagina.dadosCadastrais.nome} label="Nome" onchange={alteracaoDadosHandle} required>
+                    </lightning-input>
+                    <lightning-input class="dados-pessoais-itens" type="text" name="sobreNome"
+                        value={dadosPagina.dadosCadastrais.sobreNome} label="Sobrenome" onchange={alteracaoDadosHandle}
+                        required></lightning-input>
+                    <lightning-input class="dados-pessoais-itens" type="email" name="email"
+                        value={dadosPagina.dadosCadastrais.email} label="E-mail"
+                        message-when-value-missing="Preencha o E-mail"
+                        message-when-type-mismatch="E-mail no formato inválido." onchange={alteracaoDadosHandle}
+                        required></lightning-input>
+                    <lightning-input type="text" class="celular dados-pessoais-itens" name="celular"
+                        value={dadosPagina.dadosCadastrais.celular} label="Celular" minlength="15" maxlength="15"
+                        onblur={validarQuantidadeDigitosTelefone} onchange={alteracaoDadosHandle} required>
+                    </lightning-input>
+                    <lightning-input class="dados-pessoais-itens" type="text" name="cpf"
+                        value={dadosPagina.dadosCadastrais.cpf} label="CPF" minlength="14"
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="dados-pessoais-itens" type="date" name="dataNascimento"
+                        value={dadosPagina.dadosCadastrais.dataNascimento} label="Data de Nascimento"
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <hr class="newhr">
+                    <lightning-input class="dados-endereco-iten-small" type="text" name="cep" disabled
+                        value={dadosPagina.dadosCadastrais.cep} label="CEP" minlength="9" maxlength="9"
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-small" type="text" name="cidade"
+                        value={dadosPagina.dadosCadastrais.cidade} label="Cidade" onchange={alteracaoDadosHandle}
+                        disabled required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-small" type="text" name="estado"
+                        value={dadosPagina.dadosCadastrais.estado} label="Estado" maxlength="2" disabled
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-large" type="text" name="logradouro"
+                        value={dadosPagina.dadosCadastrais.logradouro} label="Logradouro"
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-small" type="text" name="numero"
+                        value={dadosPagina.dadosCadastrais.numero} label="Número" onchange={alteracaoDadosHandle}
+                        required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-small" type="text" name="bairro"
+                        value={dadosPagina.dadosCadastrais.bairro} label="Bairro" onchange={alteracaoDadosHandle}
+                        required></lightning-input>
+                    <lightning-input class="dados-endereco-iten-large" type="text" name="complemento"
+                        value={dadosPagina.dadosCadastrais.complemento} label="Complemento"
+                        onchange={alteracaoDadosHandle}></lightning-input>
+
+                </div>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="Detalhes da Assinatura" label="Detalhes da Assinatura">
+                <template for:each={dadosPagina.detalhesAssinatura} for:item="assinatura">
+                    <div key={assinatura.planoContratado} class="slds-p-around_xx-small lgc-bg">
+                        <dl if:false={assinatura.produtoAdesao} class="slds-dl_horizontal">
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Plano Contratado:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate nomePlano " title="">{assinatura.planoContratado}</p>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Diárias contratadas:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate diariasContratadas " title="">
+                                    {assinatura.numeroDiariasContratadas}</p>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Parcela Mensal (12x):</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate valorPlano" title="">{assinatura.valorMensal}</p>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Desconto %:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate valorPlano" title="">{assinatura.descontoAdicionalPercentual}
+                                </p>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Desconto:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate valorPlano" title="">{assinatura.descontoAdicionalValor}</p>
+                            </dd>
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Valor Anual:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate valorPlano" title="">{assinatura.valorTotal}</p>
+                            </dd>
+                        </dl>
+                    </div>
+                </template>
+                <template for:each={dadosPagina.detalhesAssinatura} for:item="assinatura">
+                    <div key={assinatura.planoContratado} class="slds-p-around_xx-small lgc-bg">
+                        <dl if:true={assinatura.produtoAdesao} class="slds-dl_horizontal">
+                            <dt class="slds-dl_horizontal__label">
+                                <p class="slds-truncate descricaoPlano" title="">Taxa de Adesão:</p>
+                            </dt>
+                            <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                <p class="slds-truncate valorPlano" title="">{assinatura.totalAdesao}</p>
+                            </dd>
+                        </dl>
+                    </div>
+                </template>
+
+                <div class="slds-p-around_xx-small lgc-bg">
+                    <dl class="slds-dl_horizontal">
+                        <dt class="slds-dl_horizontal__label">
+                            <p class="slds-truncate totalGeral" title=""><strong>Total Geral:</strong></p>
+                        </dt>
+                        <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                            <p class="slds-truncate totalGeral" title=""><strong>{dadosPagina.totalGeral}</strong></p>
+                        </dd>
+                    </dl>
+                </div>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="Dados de Pagamento" label="Dados de Pagamento">
+                <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de Pagamento"
+                    options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
+                </lightning-radio-group>
+                <div class="dados-pagamento" if:true={mostrarTelaPagamentoCartao}>
+                    <lightning-input class="dados-pagamento-iten-large" type="text" name="nomeTitularCartao"
+                        placeholder="como está impresso no cartão" label="Nome e sobrenome do titular"
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="dados-pagamento-iten-large" type="text" name="numeroCartao"
+                        label="Número do Cartão" minlength="19" onchange={alteracaoDadosHandle} required>
+                    </lightning-input>
+                    <div class="dados-pagamento-medium-medium dados-cartao">
+                        <lightning-input class="dados-pagamento-iten-small" type="month" name="validadeCartao"
+                            label="Validade" onchange={alteracaoDadosHandle} required></lightning-input>
+                        <lightning-input class="dados-pagamento-iten-small" type="text" name="codigoSegurancaCartao"
+                            label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alteracaoDadosHandle}
+                            required></lightning-input>
+                    </div>
+                </div>
+                <div class="dados-pagamento" if:true={mostrarTelaPagamentoDebito}>
+                    <div if:true={dadosPagina.clienteFidelizado} class="mensagemValidacaoContainer">
+                        <label class="mensagemValidacao">{_mensagemCobrancaValidacaoDadosBancarios}</label>
+                    </div>
+                    <lightning-combobox class="dados-pagamento-iten-large" name="banco" label="Banco"
+                        placeholder="selecione o Banco" options={bancos} onchange={alterarBancoHandle} required>
+                    </lightning-combobox>
+                    <lightning-input class="agencia dados-pagamento-iten-small" type="text" name="agencia"
+                        label="Agência" minlength={lengthAgencia} maxlength={lengthAgencia}
+                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <lightning-input class="conta dados-pagamento-iten-large" type="text" name="contaCorrente"
+                        label="Conta Corrente" minlength={lengthConta} maxlength={lengthConta}
+                        onchange={alteracaoDadosHandle} required>
+                    </lightning-input>
+                    <lightning-input class="dados-pagamento-iten-small" type="date" name="dataVencimentoDebitoConta"
+                        label="Data Vencimento" min={dataVencimentoMinima} max={dataVencimentoMaxima}
+                        onchange={alteracaoDadosHandle} required>
+                    </lightning-input>
+                    <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
+                        <lightning-input  type="number" name='codigoOperacao'
+                            label="Código de Operação" onchange={alteracaoDadosHandle} minlength=3 maxlength=3 required>
+                        </lightning-input>
+                    </div>
+                    <div class="mensagemDiaDoDebito"> </div>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+        <hr>
+        <div class="aceite">
+            <label>Termos e Aceites</label>
+            <div class="slds-p-around_medium">
+                <!-- checkbox Aceites -->
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <abbr class="slds-required" title="required">*</abbr>
+                            <input type="checkbox" id="custom-check-regulamento" class="custom-check" name="options" />
+                            <label class="slds-checkbox__label" for="custom-check-regulamento">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label">Li e concordo com o <a
+                                        href="https://www.viagensmontreal.com/como-funciona" target="_blank">Regulamento
+                                        Geral do Serviço</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <abbr class="slds-required" title="required">*</abbr>
+                            <input type="checkbox" id="custom-check-privacidade" class="custom-check" name="options" />
+                            <label class="slds-checkbox__label" for="custom-check-privacidade">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label">Li e concordo com a <a
+                                        href="https://www.viagensmontreal.com/politica-privacidade"
+                                        target="_blank">Política de Privacidade da Montreal Viagens</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="termos-paragrafo">
+                    <p>
+                        <span> Pagamento:</span> {_infoAssinatura}
+                    </p>
+                    <p>
+                        <span>Renovação:</span> {_renovacaoAssinatura}
+                    </p>
+                    <p>
+                        <span>Validade:</span> {_validadecaoAssinatura}
+                    </p>
+                    <p>
+                        <span>Utilização:</span> {_utilizacaoAssinatura}
+                    </p>
+                    <p>
+                        <span>Taxa de Adesão:</span> {_isencaoAssinatura}
+                    </p>
+                    <p>
+                        <span>Arrependimento:</span> {_txtArrependimento}
+                    </p>
+                    <p>
+                        O inteiro teor do regulamento geral de utilização do seu Plano de Hospedagem, encontra-se
+                        disponível no link: <a target="_blank"
+                            href="https://www.viagensmontreal.com/como-funciona">https://www.viagensmontreal.com/como-funciona</a>
+                        . O Regulamento contém todas as informações necessárias para a plena utilização da sua
+                        Assinatura, sobretudo no que tange à:<br>
+                        direitos e deveres do Cliente; renovação automática; cancelamento; prazo de utilização da das
+                        diárias e; marcação das reservas.
+                    </p>
+                    <br>
+                    <p>
+                        Consulte nossos canais de Atendimento em <a href="https://www.viagensmontreal.com/contatos"> https://www.viagensmontreal.com/contatos</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+        <div slot="footer">
+            <lightning-button disabled={botaoFinalizarDesabilitado} variant="brand" label="Concluir Assinatura"
+                title="Concluir Assinatura" onclick={finalizarAssinaturaClick} class="slds-m-left_x-small">
+            </lightning-button>
+        </div>
+    </lightning-card>
+
+    <c-confirmation-dialog title='Montreal Viagens' message={dialogMessage} confirm-label='Ok' cancel-label='Não'
+        visible={isDialogVisible} original-message={originalMessage} name="confirmModal" onclick={closeModalClick}>
+    </c-confirmation-dialog>
+</template>

@@ -1,0 +1,32 @@
+public class VerificaCarenciaConfirmaQuartoUseCase {
+    private  ContratoPaiRepository contratoPaiRepository;
+    private CarenciaContratualUseCase carenciaContratualUseCase;
+
+    public VerificaCarenciaConfirmaQuartoUseCase() {
+        this.contratoPaiRepository = new ContratoPaiRepository();
+        this.carenciaContratualUseCase = new CarenciaContratualUseCase();
+    }
+
+    public Boolean estaEmCarencia(Id contaId, String dataCheckin) {
+        Date checkin = Date.valueOf(dataCheckin); 
+
+        Contrato_Pai__c contratoPaiAtivo = this.contratoPaiRepository.obterPor(contaId);
+
+        // Retorno caso não tenha Contrato_Pai__c Ativo
+        if(contratoPaiAtivo == null) return true;
+
+        // Retorna caso Contrato_Pai_Ativo__c não esteja Em Carencia Contratual
+        if(!contratoPaiAtivo.Em_Carencia_Contratual__c) return false;
+
+        CarenciaContratualUseCase.Resultado resultado = this.carenciaContratualUseCase.verificarCumprimentoDaCarencia(contratoPaiAtivo.Id);
+
+        // Retorna caso tenha cumprido carencia na Vindi
+        if(resultado.cumpriuCarencia) return false;
+
+        Date previsaoLiberacaoCarencia = contratoPaiAtivo.Previsao_Liberacao_Carencia__c;
+        // Retorna caso data Checkin for maior que Previsão de Liberação da Carencia
+        if(checkin >= previsaoLiberacaoCarencia) return false;
+
+        return true;
+    }
+}

@@ -1,0 +1,47 @@
+<template>
+    <lightning-card class="tela-Listagem-Quartos">
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="2" class="slds-show_medium menuLateral">
+                <div class="formulario" style="margin-left: 5px;">
+                    <p class="pesquisar">Pesquisar:</p>
+                    <br>
+                    <c-formulario-de-pesquisa-omnibees onhoteisencontrados={hoteisencontrados}
+                        estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
+                </div>
+                <hr>
+
+                <div style="margin-left: 5px;">
+                    <c-mapa-hotel latitude={hotel.latitude} longitude={hotel.longitude}></c-mapa-hotel>
+                    <hr>
+                </div>
+                <br>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
+                class="slds-p-around_x-large">
+                <div>
+                    <c-detalhes-do-hotel-omnibees hotel={hotel}
+                        informacoesadicionaisdohotel={informacoesadicionaisdohotel}
+                        onmoverparaselecaodequartos={botaoMoverParaSelecaoDeQuartosFoiClicado}>
+                    </c-detalhes-do-hotel-omnibees>
+                </div>
+                <!-- a DIV abaixo, fará a chamada para outro LWC  -->
+                <div class="selecionar-Quartos">
+                    <lightning-layout-item data-id="selecionar-Quartos">
+                        <hr class="hrMargin">
+                        <p><strong>Selecionar Quartos:</strong></p>
+                        <c-filtro-selecionar-quarto></c-filtro-selecionar-quarto>
+                    </lightning-layout-item>
+                    <hr class="hrMargin">
+                </div>
+
+                <div class="listagem-quartos" data-id="listagemQuartos">
+                    <c-listagem-de-quartos-omnibees id-do-caso={idDoCaso} hotel={hotel} checkin={checkin}
+                        checkout={checkout} informacoesadicionaisdohotel={informacoesadicionaisdohotel}
+                        hospedes={hospedes}>
+                    </c-listagem-de-quartos-omnibees>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

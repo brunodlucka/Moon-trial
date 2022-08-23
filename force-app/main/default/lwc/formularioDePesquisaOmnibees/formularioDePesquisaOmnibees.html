@@ -1,0 +1,72 @@
+<template>
+    <template if:true={carregandoHoteis}>
+        <lightning-spinner alternative-text="Carregando hotéis..." size="small"></lightning-spinner>
+    </template>
+
+    <template if:false={estruturaVertical}>
+    <div  class='slds-col slds-size_12-of-12 slds-grid slds-wrap'>
+        <lightning-layout-item padding="around-small" size="12" small-device-size="5" medium-device-size="4"
+            large-device-size="3" class="slds-col slds-form-element divSelecionarDestino">
+            <c-consultar-destino oninputdestino={destinoEvent}></c-consultar-destino>
+        </lightning-layout-item>
+
+
+        <lightning-layout-item padding="around-small" size="12" small-device-size="7" medium-device-size="4"
+            large-device-size="4" class="slds-col divSelecionarDatas slds-grid slds-wrap">
+            <c-calendario-omnibees class="slds-grid slds-gutters slds-wrap slds-col slds-size_1-of-1"
+                oninputcalendario={calendarioEvent}></c-calendario-omnibees>
+        </lightning-layout-item>
+
+
+        <lightning-layout-item padding="around-small" size="12" small-device-size="12" medium-device-size="4"
+            large-device-size="3" class="slds-col divSelecionarQuartos">
+            <c-selecionar-quartos-omnibees oninputselecaoquartos={quartosEvent}>
+            </c-selecionar-quartos-omnibees>
+        </lightning-layout-item>
+
+
+        <lightning-layout-item padding="around-small" size="8" small-device-size="6" medium-device-size="4"
+            large-device-size="2" class="slds-grid slds-grid_align-end slds-col slds-form-element divPesquisarHoteis">
+            <button class="slds-grid slds-grid_align-center slds-button botaoPesquisa" title="Pesquisa"
+                onclick={botaoPesquisarFoiClicado}>
+                <lightning-icon class="ytp-button-icon left" icon-name="utility:search" size="x-small"></lightning-icon>
+                <p class="ytp-button-title right">PESQUISAR HOTÉIS</p>
+            </button>
+        </lightning-layout-item>
+    </div>
+    </template>
+
+    <template if:true={estruturaVertical}>
+    <div>
+        <div>
+        <lightning-layout-item class="slds-col slds-form-element divSelecionarDestino">
+            <c-consultar-destino oninputdestino={destinoEvent}></c-consultar-destino>
+        </lightning-layout-item>
+        </div>
+
+        <div>
+        <lightning-layout-item>
+            <c-calendario-omnibees class="slds-grid slds-wrap slds-col slds-size_1-of-1" oninputcalendario={calendarioEvent}></c-calendario-omnibees>
+        </lightning-layout-item>
+        </div>
+        <br>
+
+        <div>
+            <lightning-layout-item class=" divSelecionarQuartos">
+            <c-selecionar-quartos-omnibees oninputselecaoquartos={quartosEvent}>
+            </c-selecionar-quartos-omnibees>
+        </lightning-layout-item>
+        </div>
+
+        <div >
+        <lightning-layout-item class="slds-grid slds-grid_align-end slds-col slds-form-element divPesquisarHoteis">
+            <button class="slds-grid slds-grid_align-center slds-button botaoPesquisa" title="Pesquisa"
+                onclick={botaoPesquisarFoiClicado}>
+                <lightning-icon class="ytp-button-icon left" icon-name="utility:search" size="x-small"></lightning-icon>
+                <p class="ytp-button-title right">PESQUISAR HOTÉIS</p>
+            </button>
+        </lightning-layout-item>
+        </div>
+    </div>
+    </template>
+</template>

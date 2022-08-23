@@ -1,0 +1,62 @@
+<template>
+    <lightning-card>
+        <lightning-layout multiple-rows>
+            <div class="slds-grid slds-grid_align-center slds-wrap" style="margin-top: 50px;">
+                <div class="slds-col slds-size_11-of-12 slds-grid slds-grid_align-center slds-wrap">
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                        large-device-size="12" style="border-bottom: solid; border-color: #BF0000;">
+                        <div class="slds-grid slds-grid slds-wrap">
+                            <lightning-layout-item class="slds-col slds-align-middle" size="12" small-device-size="12"
+                                medium-device-size="5" large-device-size="5">
+                                <span style="font-size: 14px">Olá {userName}, bem-vindo à Montreal!</span>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" small-device-size="5" medium-device-size="3"
+                                large-device-size="3">
+                                <div class="slds-grid slds-grid_align-end">
+                                    <p class="slds-col slds-align-middle slds-size_8-of-12"
+                                        style="font-size: 14px;text-align: end;">Assinaturas <br>ativas:</p>
+                                    <p
+                                        class="slds-col slds-size_2-of-12 slds-grid slds-grid_vertical-align-center slds-grid_align-center assinaturasReservas">
+                                        {quantidadeDeAssinaturasAtivas}</p>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" small-device-size="4" medium-device-size="2"
+                                large-device-size="2">
+                                <div class="slds-grid slds-grid_align-end">
+                                    <p class="slds-col slds-align-middle slds-size_9-of-12"
+                                        style="font-size: 14px;text-align: end;">Diárias <br>disponíveis:</p>
+                                    <p
+                                        class="slds-col slds-size_3-of-12 slds-grid slds-grid_vertical-align-center slds-grid_align-center assinaturasReservas">
+                                        {quantidadeDeDiariasDisponiveis}</p>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" small-device-size="3" medium-device-size="2"
+                                large-device-size="2">
+                                <div class="slds-grid slds-grid_align-center">
+                                    <p class="slds-col slds-align-middle slds-size_9-of-12"
+                                        style="font-size: 14px;text-align: end;">Reservas <br>confirmadas:</p>
+                                    <p
+                                        class="slds-col slds-size_3-of-12 slds-grid slds-grid_vertical-align-center slds-grid_align-center assinaturasReservas">
+                                        {quantidadeDeResgatesConfirmados}</p>
+                                </div>
+                            </lightning-layout-item>
+                        </div>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                            large-device-size="12">
+                            <c-aviso-inadimplencia record-id={recordId}></c-aviso-inadimplencia>
+                        </lightning-layout-item>
+                    </lightning-layout-item>
+                    <label class="slds-col slds-size_12-of-12 slds-grid"
+                        style="height: 35px; font-size: 14px; margin-top: 100px;" for="date-input-id-default">Período
+                        disponível para reserva:<b
+                            style="padding-left: 5px; padding-right: 5px; font-size: 14px;">{hoje}</b> a <b
+                            style="padding-left: 5px;">{dataLimiteDisponivel}</b>.</label>
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                        large-device-size="12">
+                        <c-formulario-de-pesquisa-omnibees record-id={recordId} ></c-formulario-de-pesquisa-omnibees>
+                    </lightning-layout-item>
+                </div>
+            </div>
+        </lightning-layout>
+    </lightning-card>
+</template>

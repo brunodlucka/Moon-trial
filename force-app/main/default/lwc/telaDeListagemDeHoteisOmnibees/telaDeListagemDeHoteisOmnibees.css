@@ -1,0 +1,28 @@
+.pesquisarHotel{
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.botaoLimpaFiltro {
+    /* width: 65%; */
+    /* width: -webkit-fill-available;
+    background-color: #BF0000; */
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #BF0000;
+}
+
+/* .botaoLimpaFiltro:hover {
+    background-color: #9b0101;
+} */
+
+.buttonIconLimpaFiltro {
+    --sds-c-icon-color-foreground-default: #BF0000;
+    padding-right: 5px;
+}
+
+@media (min-width: 64em) {
+    .menuLateral {
+        width: 216px;
+    }
+}

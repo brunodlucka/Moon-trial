@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "invalid_body",
+      "parameter": "Body",
+      "message": "Corpo da requisicao mal formatado."
+    }
+  ]
+}

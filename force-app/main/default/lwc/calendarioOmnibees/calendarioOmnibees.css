@@ -1,0 +1,38 @@
+.slds-datepicker td.slds-is-selected-multi+.slds-is-selected-multi>.slds-day:before{
+    left: -65%;
+}
+
+input[name="input8"] {
+    border-radius: 3px;
+    border: solid 1px;
+    border-color: #BF0000;
+}
+
+
+.botaoReservaData{
+    border: solid 1px #BF0000;
+    width: -webkit-fill-available;
+    background-color: white;
+    color: black;
+}
+.botaoReservaData:hover {
+    background-color: rgb(238 238 238);
+}
+.iconeBotaoReservaData{
+    padding-left: 12px;
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+.titleBotaoReservaData{
+    padding-left: 8px;
+}
+td.slds-disabled-text.slds-is-selected.slds-is-selected-multi > span{
+    --lwc-brandAccessible: #BF0000;
+}
+td.slds-is-selected.slds-is-selected-multi > span{
+    --lwc-brandAccessible: #BF0000;
+}
+
+@media screen and (max-width: 800px) and (min-width: 750px){
+        .botaoReservaData {
+          font-size: x-small;
+        }}

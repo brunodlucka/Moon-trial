@@ -1,0 +1,250 @@
+@isTest
+public class FaturaVindiCalloutTest {
+
+    @TestSetup
+    public static void criarDadosTest() {
+        Account conta = TestUtils.criarConta(true);
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+
+        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
+        Product2 basico = TestUtils.criarProdutoBasicoDuplo();
+        basico.IdVindi__c = '1234';
+        Product2 adesao = TestUtils.criarProdutoTaxaDeAdesao();
+        adesao.IdVindi__c = '1235';
+        Product2 verificacao = TestUtils.criarProdutoTaxaDeVerificacao();
+        verificacao.IdVindi__c = '1236';
+        List<Product2> listaProdutos = new List<Product2>();
+        listaProdutos.add(basico);
+        listaProdutos.add(adesao);
+        listaProdutos.add(verificacao);
+        insert listaProdutos;
+        
+        Empresa__c consultaAdimplencia = new Empresa__c();
+        consultaAdimplencia.Name = 'DiasParaCompensacaoBoleto';
+        consultaAdimplencia.Valor__c = '5';
+        insert consultaAdimplencia;
+        
+        Empresa__c metodoPagamentoId = new Empresa__c();
+        metodoPagamentoId.Name = 'IdMetodoPagamento';
+        metodoPagamentoId.Valor__c = '6236';
+        insert metodoPagamentoId;
+
+        List<PricebookEntry> entradasPadrao = new List<PricebookEntry>();
+        Id catalogoPadraoId = Test.getStandardPricebookId();
+        PricebookEntry bookBasico = TestUtils.criarPricebookEntry(catalogoPadraoId, basico, 300.90);
+        entradasPadrao.add(bookBasico);
+
+        PricebookEntry bookAdesao = TestUtils.criarPricebookEntry(catalogoPadraoId, adesao, 50.0);
+        entradasPadrao.add(bookAdesao);
+
+        PricebookEntry bookVerificacao = TestUtils.criarPricebookEntry(catalogoPadraoId, verificacao, 0.5);
+        entradasPadrao.add(bookVerificacao);
+        insert entradasPadrao;
+
+        List<SBQQ__QuoteLine__c> linhasCotacao = new List<SBQQ__QuoteLine__c>();
+        linhasCotacao.add(TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7));
+        linhasCotacao.add(TestUtils.criarLinhaDeCotacao(quote, adesao, bookAdesao, 1));
+        insert linhasCotacao;
+
+        insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
+        insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFatura();
+        insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFaturaNoPeriodo();
+    }
+
+    @isTest
+    public static void cadastrarFaturaTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostBillsTransacaoVerificacaoDebitoContaResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        String identificador = Datetime.now().getTime().format();
+
+        PricebookEntry entradaProdutoVerificacao = [SELECT Id, Name, Product2Id, IsActive, Product2.IdVindi__c, UnitPrice FROM PricebookEntry WHERE ProductCode =: ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO];
+
+        FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
+        bill.customer_id = conta.id_Vindi__c;
+        bill.code = identificador;
+        bill.payment_method_code = 'bank_debit';
+        bill.billing_at = String.valueOf(Date.today());
+        
+        FaturaVindiCallout.BillItem item = new FaturaVindiCallout.BillItem();
+        item.product_id = entradaProdutoVerificacao.Product2.IdVindi__c;
+        item.quantity = '1';
+        item.amount = entradaProdutoVerificacao.UnitPrice.toPlainString();
+        
+        FaturaVindiCallout.PricingSchema priceSchema = new FaturaVindiCallout.PricingSchema();
+        priceSchema.price = entradaProdutoVerificacao.UnitPrice.toPlainString();
+        priceSchema.schema_type = 'per_unit';
+
+        item.pricing_schema = priceSchema;
+        bill.bill_items = new List<FaturaVindiCallout.BillItem>{item};
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.cadastrar(bill);
+        faturaVindiCallOut.salvarLogs(quote);
+        Test.stopTest();
+
+        System.assert(billResponse.bill.customer_id == '1260087', 'O id do cliente deveria ser 1260087');
+        System.assert(billResponse.bill.bill_items[0].amount == '0.5', 'O valor do item da fatura deveria ser 50 centavos');
+    }
+
+    @isTest
+    public static void consultarPorIdAssinaturaTest() {
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c, Conta__c FROM Contrato_Pai__c];
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarPor(contratoPai.Id_Assinatura_Vindi__c);
+        faturaVindiCallOut.salvarLogs(contratoPai.Conta__c);
+        Test.stopTest();
+
+        System.assertEquals(6, billResponse.bills.size(), 'Deveriam existir seis faturas');
+        System.assert(billResponse.bills[0].id == '6061715', 'O Id da primeira fatura deveria ser 6061715');
+        System.assert(billResponse.bills[0].due_at != null);
+        System.assert(billResponse.bills[0].period.cycle != null);
+        System.assert(billResponse.bills[0].amount != null);
+        System.assert(billResponse.bills[0].status != null);
+        System.assert(billResponse.bills[0].charges[0].due_at != null);
+        System.assert(billResponse.bills[0].charges[0].status != null);
+        System.assert(billResponse.bills[0].charges[0].paid_at != null);
+        System.assert(billResponse.bills[0].charges[0].id != null);
+        System.assert(billResponse.bills[0].charges[0].print_url == null);
+        System.assert(billResponse.bills[0].charges[0].payment_method_code != null);
+        System.assert(billResponse.bills[0].charges[0].payment_method.code != null);
+        System.assert(billResponse.bills[0].installments != null);
+        System.assert(billResponse.bills[0].bill_items[0].id != null);
+        System.assert(billResponse.bills[0].bill_items[0].product_item.id != null);
+        System.assert(billResponse.bills[0].bill_items[0].product_item.product.id != null);
+        System.assert(billResponse.bills[0].bill_items[0].product_item.product.code == null);
+        System.assert(billResponse.bills[1].bill_items[2].discount.id != null);
+        System.assert(billResponse.bills[1].bill_items[2].discount.discount_type != null);
+        System.assert(billResponse.bills[1].bill_items[2].discount.amount != null);
+        System.assert(billResponse.bills[1].bill_items[2].discount.cycles != null);
+        System.assert(billResponse.bills[1].bill_items[2].discount.quantity == null);
+        System.assert(billResponse.bills[1].bill_items[2].product.name != null);
+    }
+
+    @isTest
+    public static void consultarFaturaPeloIdDaFaturaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.FaturaAvulsaResponse faturaResponse = faturaVindiCallout.consultarFatura('6465323');
+        faturaVindiCallOut.salvarLogs(conta.Id);
+        Test.stopTest();
+
+        System.assert(faturaResponse.bill.url == 'https://sandbox-app.vindi.com.br/customer/bills/6465323?token=fcf508e0-4522-40c3-a444-7da66ca1d081');
+    }
+
+    @isTest
+    public static void emitirFaturaNoPeriodoTest () {
+        StaticResourceCalloutMock mock = FaturaVindiCalloutFixtures.criarMockEmitirFaturaNoPeriodo();
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.emitirFaturaNoPeriodo('5280879');
+        Test.stopTest();
+
+        System.assertNotEquals(billResponse, null);
+        
+        System.assertEquals(billResponse.bill.id, '7585408');
+        System.assertEquals(billResponse.bill.period.id, '5280879');
+    }
+
+    @isTest
+    public static void consultarFaturaAdimplenteTest() {
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarInadimplencia();
+        faturaVindiCallOut.salvarLogs();
+        Test.stopTest();
+
+        System.assert(billResponse.bills[0].id == '6061715', 'O Id da primeira fatura deveria ser 6061715');
+        System.assert(billResponse.bills[0].due_at != null);
+        System.assert(billResponse.bills[0].period.cycle != null);
+        System.assert(billResponse.bills[0].amount != null);
+        System.assert(billResponse.bills[0].status != null);
+    }
+
+    @isTest
+    public static void erroServicoAoCadastrarFaturaTest() {
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostAssinaturaFailResource');
+        mock.setStatusCode(500);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        try {
+            Test.startTest();
+            FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
+            FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+            FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.cadastrar(bill);
+            Test.stopTest();
+        } catch (Exception e) {
+            System.assert(e.getMessage().contains('"id":"invalid_parameter"'));
+        }
+    }
+
+    @isTest
+    public static void erroServicoAoConsultarFaturasTest() {
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostAssinaturaFailResource');
+        mock.setStatusCode(500);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        try {
+            Test.startTest();
+            FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+            FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarPor(contratoPai.Id_Assinatura_Vindi__c);
+            Test.stopTest();
+        } catch (Exception e) {
+            System.assert(e.getMessage().contains('"id":"invalid_parameter"'));
+        }
+    }
+
+    @isTest
+    public static void erroServicoAoConsultarFaturaPeloIdDaFaturaTest() {
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillFailResource');
+        mock.setStatusCode(500);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        try {
+            Test.startTest();
+            FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+            FaturaVindiCallout.FaturaAvulsaResponse faturaResponse = faturaVindiCallout.consultarFatura('abc');
+            Test.stopTest();
+        } catch (Exception e) {
+            System.assert(e.getMessage().contains('"id":"invalid_parameter"'));
+        }
+    }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="query" type="String" label="Query" required="true"/>
+            <property name="titulo" type="String" label="Título" required="true"/>
+            <property name="cardColor" type="String" label="Cor de fundo"/>
+            <property name="textColor" type="String" label="Cor do texto"/>
+            <property name="queryData" type="String" label="Query da Data"/>
+        </targetConfig>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="query" type="String" label="Query" required="true"/>
+            <property name="titulo" type="String" label="Título" required="true"/>
+            <property name="cardColor" type="String" label="Cor de fundo"/>
+            <property name="textColor" type="String" label="Cor do texto"/>
+            <property name="queryData" type="String" label="Query da Data"/>
+            <property name="recordId" type="String" label="recordId"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

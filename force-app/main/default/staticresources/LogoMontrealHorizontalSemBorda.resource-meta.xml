@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/png</contentType>
+    <description>18/04/22 - Gabriel Oliveira
+Logo Montreal horizontal sem bordas.</description>
+</StaticResource>

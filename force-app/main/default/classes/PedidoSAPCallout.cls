@@ -1,0 +1,94 @@
+public class PedidoSAPCallout extends BaseCallOut {
+    Log log;
+    TokenSAP token;
+
+    public PedidoSAPCallout(Log log) {
+        this.log = log;
+        this.token = new TokenSAP(this.log);
+    }
+
+    public PedidoResponse consultar(String filtro){
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultaPedidosVendaSap')
+            .addPath(filtro)
+            .setHeader(header)
+            .send();
+
+        PedidoResponse pedidoResponse = (PedidoResponse)JSON.deserialize(response.getBody(), PedidoResponse.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedidoResponse;
+    }
+
+    public Pedido criarPedidoVenda(Pedido pedido) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoVendaSAP')
+            .setBody(JSON.serialize(pedido, true))
+            .setHeader(header)
+            .send();
+
+        pedido = (Pedido)JSON.deserialize(response.getBody(), Pedido.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedido;
+    }
+
+    public Pedido criarPedidoCompra(Pedido pedido) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarPedidoCompraSAP')
+            .setBody(JSON.serialize(pedido, true))
+            .setHeader(header)
+            .send();
+
+        pedido = (Pedido)JSON.deserialize(response.getBody(), Pedido.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return pedido;
+    }
+
+    public class PedidoResponse {
+        public List<Pedido> Value { get; set; }
+
+        public Boolean clienteTemPedidoAberto() {return !value.isEmpty() && Value != null;}
+    }
+
+    public class Pedido {
+        public String CardCode { get; set; }
+        public String DocDueDate { get; set; }
+        public String DocEntry { get; set; }
+        public String DocumentStatus { get; set; }
+        public String DocDate { get; set; }
+        public String NumAtCard { get; set; }
+        public String SequenceSerial { get; set; }
+        public String ControlAccount { get; set; }
+        public String BPL_IDAssignedToInvoice { get; set; }
+        public String DocType { get; set; }
+        public ItemPedido[] DocumentLines { get; set; }
+
+        public Boolean pedidoCriado() {return String.isNotBlank(DocEntry);}
+    }
+    
+    public class ItemPedido {
+        public String ItemCode { get; set; }
+        public Decimal Quantity { get; set; }
+        public Decimal UnitPrice { get; set; }
+        public Decimal LineTotal { get; set; }
+        public String AgreementNo { get; set; }
+        public String AgreementRowNumber { get; set; }
+        public String Usage { get; set; }
+        public String U_ConvertionId { get; set; }
+        public String U_Category { get; set; }
+        public String CostingCode { get; set; }
+        public String U_TypeId { get; set; }
+        public String FreeText { get; set; }
+    }
+}

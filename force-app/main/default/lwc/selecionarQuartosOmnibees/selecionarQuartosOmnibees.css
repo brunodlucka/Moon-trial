@@ -1,0 +1,150 @@
+.botaoDeletaQuarto {
+    --lwc-colorTextIconDefault: #BF0000;
+    --slds-c-button-text-color-active: #BF0000;
+    --slds-c-button-text-color-hover: #9b0101;
+    --slds-c-button-shadow-focus: none;
+    --lwc-shadowButtonFocus: none;
+    --sds-c-button-shadow-focus: none;
+}
+.botaoDeletaQuarto:hover {
+    /* var(--slds-c-button-text-color-hover, var(--sds-c-button-text-color-hover, var(--lwc-brandAccessibleActive,rgb(1, 68, 134)))) */
+    --slds-c-button-text-color-hover: #9b0101;
+    --lwc-brandAccessibleActive:var(--lwc-colorTextIconDefault);
+    --lwc-brandAccessibleActive:var(--lwc-colorTextIconDefault);
+}
+
+.divQuarto {
+    padding-top: 10px; 
+    padding-bottom: 10px; 
+    padding-left: 10px; 
+}
+
+.divAdultoCrianca {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.selecaoquartos{
+    padding-bottom: 12px;
+    border: solid 1px #BF0000;
+    border-radius: 5px;
+    overflow: auto;
+}
+.divContador{
+    border: solid 1px; 
+    border-radius: 6px; 
+    border-color: rgb(201, 201, 201);
+}
+.botaoContadorDecrementa{
+    border-right: solid 1px; 
+    margin-left: 0px; 
+    border-color: rgb(201, 201, 201);
+    --slds-c-button-text-color-active: #BF0000;
+    --slds-c-button-text-color-hover: #9b0101;
+    --slds-c-button-shadow-focus: none;
+    --lwc-shadowButtonFocus: none;
+    --slds-c-button-color-border-active: transparent;
+    --sds-c-button-shadow-focus: none;
+}
+
+.botaoContadorIncrementa{
+    border-left: solid 1px; 
+    margin-left: 0px; 
+    border-color: rgb(201, 201, 201);
+    --slds-c-button-text-color-active: #BF0000;
+    --slds-c-button-text-color-hover: #9b0101;
+    --slds-c-button-shadow-focus: none;
+    --lwc-shadowButtonFocus: none;
+    --slds-c-button-color-border-active: transparent;
+    --sds-c-button-shadow-focus: none;
+}
+
+.inputQuartoAdulto{
+    width: 30%;
+    text-align: center;
+    padding-right: 0px;
+}
+
+.inputQuartoAdulto::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+
+}
+.inputQuartoAdulto::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+
+}
+
+ul{
+    list-style-type:none;
+    }
+
+.inputQuartoAdulto.focus, .inputQuartoAdulto:focus {
+    outline: 0;
+    box-shadow: none!important;
+}
+.botaoSelecionarQuartos{
+    border: solid 1px #BF0000;
+    width: -webkit-fill-available;
+    background-color: white;
+    color: black;
+}
+.botaoSelecionarQuartos:hover {
+    background-color: rgb(238 238 238);
+}
+.botaoAddQuarto{
+    background-color:#BF0000;
+    color: white;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: x-small;
+    height: 25px;
+    margin-top: 8px
+}
+.botaoAddQuarto:hover {
+    background-color: #9b0101;
+}
+.iconeSelecionarQuartos{
+    padding-left: 10px;
+    padding-right: 5px;
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+.titleSelecionarQuartos{
+    /*padding-left: 8px;*/
+    font-size: 12px;
+    margin: 0px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 1100px) and (min-width: 750px) {
+    .titleSelecionarQuartos {
+    font-size: xx-small;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .selecaoquartos{
+        width: 55%;
+    }
+    .titleSelecionarQuartos {
+        font-size: 8px;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        }
+}
+
+@media screen and (max-width: 600px) and (min-width: 500px) {
+    .titleSelecionarQuartos {
+    font-size: x-small;
+    }
+    .titleSelecionarQuartos {
+        font-size: 8px;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        }
+}

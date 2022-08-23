@@ -1,0 +1,442 @@
+public class ObterDisponiblidadeHoteisOmnibeesUseCase {
+    private IDisponibilidadeHoteisOmnibeesCallOut obterDisponibilidaDeHoteisOmnibees;
+    private AdministracaoHotelariaRepository admHotelariaRepo;
+
+    public ObterDisponiblidadeHoteisOmnibeesUseCase(IDisponibilidadeHoteisOmnibeesCallOut obterDisponibilidaDeHoteisOmnibees, AdministracaoHotelariaRepository admHotelariaRepo) {
+        this.obterDisponibilidaDeHoteisOmnibees = obterDisponibilidaDeHoteisOmnibees;
+        this.admHotelariaRepo = admHotelariaRepo;
+    }
+
+    public List<DetalhesDoHotel> executar(IRequisicao requisicao) {
+        IDisponibilidadeHoteisOmnibeesResponse response = this.obterDisponibilidaDeHoteisOmnibees.obter(requisicao);
+        this.obterDisponibilidaDeHoteisOmnibees.salvarLog();
+
+        List<IEstadiaEmQuarto> estadiaQuartos = response.obterEstadiaEmQuartos();
+        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees().aplicar(estadiaQuartos);
+        if(estadiaQuartosFiltrada.isEmpty())
+            return new List<DetalhesDoHotel>();
+
+        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada,requisicao.getDataDeCheckIn()).iniciar();
+        return montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
+    }
+
+    private List<DetalhesDoHotel> montarDetalhesDosHoteis(List<IEstadiaEmQuarto> estadiaEmQuartos,IRequisicao requisicao) {
+        List<Administracao_Hotelaria__c> hoteis = obterHoteisPor(estadiaEmQuartos);
+        List<Product2> listaProdutos = new ProductRepository().obterTodosProdutos();
+        Integer qntDias = obterQuantidadeDeDias(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
+        if(hoteis.isEmpty()) {
+            return new List<DetalhesDoHotel>();
+        }
+
+        List<AdministracaoHotelariaWrapper> hoteisWrapper = encapsularHoteis(hoteis);
+        MapaDeHoteisPorCodigo hoteisPorCodigo = criarMapaDeHoteisPorCodigo(hoteisWrapper);
+        List<DetalhesDoHotel> detalhesDosHoteis = new List<DetalhesDoHotel>();
+
+        for (IEstadiaEmQuarto estadiaEmQuarto : estadiaEmQuartos) {
+            AdministracaoHotelariaWrapper hotelWrapper = hoteisPorCodigo.obterPor(estadiaEmQuarto);
+            detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, new PlanoHotel(listaProdutos, qntDias, estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode())));
+        }
+        System.debug('bruno montarDetalhesDosHoteis>>' + detalhesDosHoteis[0].obterAmenidadesHotel());
+        System.debug('bruno montarDetalhesDosHoteis>>' + detalhesDosHoteis[0].obterAmenidadesQuarto());
+        return detalhesDosHoteis;
+    }
+
+    private List<AdministracaoHotelariaWrapper> encapsularHoteis(List<Administracao_Hotelaria__c> hoteis) {
+        List<AdministracaoHotelariaWrapper> hoteisWrapper = new List<AdministracaoHotelariaWrapper>();
+
+        for(Administracao_Hotelaria__c hotel : hoteis) {
+            AdministracaoHotelariaWrapper hotelWrapper = new AdministracaoHotelariaWrapper(hotel);
+            hoteisWrapper.add(hotelWrapper);
+        }
+
+        return hoteisWrapper;
+    }
+
+    private List<Administracao_Hotelaria__c> obterHoteisPor(List<IEstadiaEmQuarto> estadiaEmQuartos) {
+        return this.admHotelariaRepo.obterPorCodigosDosHoteis(obterCodigosDosHoteisComoString(estadiaEmQuartos));
+    }
+
+    private MapaDeHoteisPorCodigo criarMapaDeHoteisPorCodigo(List<AdministracaoHotelariaWrapper> hoteisWrapper) {
+        MapaDeHoteisPorCodigo hoteisPorCodigo = new MapaDeHoteisPorCodigo();
+
+        for(AdministracaoHotelariaWrapper hotel : hoteisWrapper) {
+            hoteisPorCodigo.inserir(hotel);
+        }
+
+        return hoteisPorCodigo;
+    }
+
+    private List<String> obterCodigosDosHoteisComoString(List<IEstadiaEmQuarto> estadiaEmQuartos) {
+        List<String> codigosDosHoteis = new List<String>();
+
+        for (IEstadiaEmQuarto estadiaEmQuarto : estadiaEmQuartos) {
+            String codigoDoHotel = String.valueOf(estadiaEmQuarto.obterCodigoDoHotel());
+            codigosDosHoteis.add(codigoDoHotel);
+        }
+
+        return codigosDosHoteis;
+    }
+
+    public interface IDisponibilidadeHoteisOmnibeesCallOut {
+        void salvarLog();
+        IDisponibilidadeHoteisOmnibeesResponse obter(IRequisicao requisicao);
+    }
+
+    public interface IEstadiaEmQuarto {
+        Integer obterCodigoDoHotel();
+        String obterUrlDaImagemDoHotel();
+        String obterEnderecoDoHotel();
+        Boolean aceitaVoucher();
+        // Decimal obterAmountAfterTaxMinimo();
+        List<Decimal> obterAmountAfterTax();
+        List<Integer> obterCurrencyCode();
+        List<Integer> obterRoomID();
+        //String obterPoliticaDeCancelamento();
+        List<Integer> obterRatePlanId();
+        //List<Integer> obterMealPlanCode();
+        //List<Boolean> almocoIncluso();
+        //List<Boolean> jantaIncluso();
+        List<IRoomType> obterRoomTypes();
+        List<IRoomRate> obterRoomRates();
+        List<IRatePlan> obterRatePlans();
+        String obterLatitudeDoHotel();
+        String obterLongitudeDoHotel();
+        //void setRoomRates(List<IRoomRate> roomRates);
+        //void setRatePlans(List<IRatePlan> ratePlans);
+
+    }
+
+    public interface IRoomType {
+        Integer obterRoomID();
+        Integer obterMaxOccupancy();
+        String obterRoomName();
+        IRoomDescription obterRoomDescription();
+    }
+
+    public interface IRoomDescription {
+        String obterDescription();
+    }
+
+    public virtual interface IRoomRate {
+        Integer obterRoomId();
+        Integer obterRatePlanId();
+        Integer obterCurrencyCode();
+        Decimal getTotalAfterTax();
+        Boolean aceitaPagamentoEmDolar();
+        Boolean aceitaPagamentoEmEuro();
+        Boolean aceitaPagamentoEmReal();
+        Datetime getEffectiveDate();
+        Datetime getExpireDate();
+    }
+
+    public interface IRatePlan {
+        Integer obterRatePlanId();
+        List<ICancelPenalties> obterPoliticasDeCancelamento();
+        String obterRegimeDeAlimentacao();
+        Boolean almocoIncluso();
+        Boolean jantaIncluso();
+        Integer obterMealPlanCode();
+        Datetime obterDataDeCheckIn();
+    }
+
+    public interface ICancelPenalties {
+        String obterDescription();
+        Boolean isNonRefundable();
+        IDeadLine obterDeadline();
+        IPenaltyDescription obterPenaltyDescription();
+        void setNonRefundable(Boolean NonRefundable);
+    }
+
+    public interface IDeadLine{
+        Date obterAbsoluteDeadline();
+        Integer obterOffsetUnitMultiplier();
+        void setAbsoluteDeadline(Date AbsoluteDeadline);
+        void setOffsetUnitMultiplier(Integer OffsetUnitMultiplier);
+    }
+
+    public interface IPenaltyDescription{
+        String obterDescription();
+        void setDescription(String description); 
+    }
+
+    public interface IDisponibilidadeHoteisOmnibeesResponse {
+        List<IEstadiaEmQuarto> obterEstadiaEmQuartos();
+    }
+
+    private class MapaDeHoteisPorCodigo {
+        Map<String, AdministracaoHotelariaWrapper> hoteisPorCodigo;
+
+        private MapaDeHoteisPorCodigo() {
+            this.hoteisPorCodigo = new Map<String, AdministracaoHotelariaWrapper>();
+        }
+
+        private void inserir(AdministracaoHotelariaWrapper hotelWrapper) {
+            this.hoteisPorCodigo.put(hotelWrapper.obterCodigoDoHotel(), hotelWrapper);
+        }
+
+        private AdministracaoHotelariaWrapper obterPor(IEstadiaEmQuarto estadiaEmQuarto) {
+            return this.hoteisPorCodigo.get(String.valueOf(estadiaEmQuarto.obterCodigoDoHotel()));
+        }
+    }
+
+    public class DetalhesDoHotel {
+        private AdministracaoHotelariaWrapper admHotelaria;
+        private IEstadiaEmQuarto estadiaEmQuarto;
+        private PlanoHotel plano;
+
+        public DetalhesDoHotel(AdministracaoHotelariaWrapper admHotelaria, IEstadiaEmQuarto estadiaEmQuarto, PlanoHotel plano) {
+            this.admHotelaria = admHotelaria;
+            this.estadiaEmQuarto = estadiaEmQuarto;
+            this.plano = plano;
+        }
+
+        public List<IRoomType> obterRoomTypes(){
+            return this.estadiaEmQuarto.obterRoomTypes();
+        }
+
+        public List<IRoomRate> obterRoomRates(){
+            return this.estadiaEmQuarto.obterRoomRates();
+        }
+
+        public List<IRatePlan> obterRatePlans(){
+            return this.estadiaEmQuarto.obterRatePlans();
+        }
+
+        public String obterNomeDoHotel() {
+            return this.admHotelaria.obterNomeDoHotel();
+        }
+
+        public String obterCidadeDoHotel() {
+            return this.admHotelaria.obterCidadeDoHotel();
+        }
+
+        public String obterPaisDoHotel() {
+            return this.admHotelaria.obterPaisDoHotel();
+        }
+
+        public String obterEstadoDoHotel() {
+            return this.admHotelaria?.obterEstadoDoHotel();
+        }
+
+        public String obterDescricaoDoHotel() {
+            return this.admHotelaria.obterDescricaoDoHotel();
+        }
+
+        public String obterUrlDaImagemDoHotel() {
+            return this.estadiaEmQuarto.obterUrlDaImagemDoHotel();
+        }
+
+        public String obterEnderecoDoHotel() {
+            return this.estadiaEmQuarto.obterEnderecoDoHotel();
+        }
+
+        public List<Integer> obterRoomID() {
+            return this.estadiaEmQuarto.obterRoomID();
+        }
+
+        public Integer obterHotelCode() {
+            return this.estadiaEmQuarto.obterCodigoDoHotel();
+        }
+
+        public List<String> obterClassificacao() {
+            return this.plano.calcularTipoPlano();
+        }
+        
+        public List<Decimal> obterValoresDeTaxaDiaria() {
+            return this.plano.calcularTaxaDiaria();
+        }
+
+        public List<Integer> obterRatePlanId() {
+            return this.estadiaEmQuarto.obterRatePlanId();
+        }
+
+        public String obterLatitudeDoHotel() {
+            return this.estadiaEmQuarto.obterLatitudeDoHotel();
+        }
+
+        public String obterLongitudeDoHotel() {
+            return this.estadiaEmQuarto.obterLongitudeDoHotel();
+        }
+
+        public List<AdministracaoHotelariaWrapper.HotelAmenity> obterAmenidadesHotel() {
+            return this.admHotelaria.obterAmenidadesHotel();
+        }
+
+        public List<AdministracaoHotelariaWrapper.RoomAmenity> obterAmenidadesQuarto() {
+            return this.admHotelaria.obterAmenidadesQuarto();
+        }
+    }
+
+    public interface IRequisicao {
+        Integer getCodigoDaCidade();
+        Integer getCodigoDoHotel();
+        Datetime getDataDeCheckIn();
+        Datetime getDataDeCheckOut();
+        List<IQuarto> getQuartos();
+    }
+
+    public interface IQuarto {
+        Integer getAdultos();
+        List<ICrianca> getCriancas();
+    }
+
+    public interface ICrianca {
+        Integer getIdade();
+    }
+
+    public Integer obterQuantidadeDeDias(DateTime dataHoraEntrada, DateTime dataHoraSaida) {
+        Date dataEntrada = dateTimeForDate(datahoraEntrada);
+        Date dataSaida = dateTimeForDate(datahoraSaida);
+        return dataEntrada.daysBetween(dataSaida);
+    }
+
+    public Date dateTimeForDate(Datetime datahora) {
+        return date.newInstance(datahora.year(), datahora.month(), datahora.day());
+    }
+
+    public class PlanoHotel {
+        private List<Product2> produtos;
+        List<Decimal> amountAfterTaxMin;
+        List<Integer> currencyCode;
+        Integer qntDias;
+
+        public PlanoHotel (List<Product2> produtos, Integer qntDias, List<Decimal> amountAfterTaxMin, List<Integer> currencyCode){
+            this.produtos = produtos;
+            this.qntDias = qntDias;
+            this.amountAfterTaxMin = amountAfterTaxMin;
+            this.currencyCode = currencyCode;
+        }
+
+        private List<String> calcularTipoPlano() {
+            List<String> classificacao = new List<String>();
+            List<Decimal> fatorCambio = new List<Decimal>();
+            Map<String, Product2> mapProdutos = new Map<String, Product2>();
+            Decimal valorMinimoDiario;
+
+            System.debug('currencyCode ' + this.currencyCode);
+
+            fatorCambio = ConfiguracaoConversaoOmnibeesUtils.obterFatorDeConversao(currencyCode);
+
+            System.debug('fatorCambio ' + fatorCambio);
+
+            //for(Decimal taxa : this.amountAfterTaxMin){
+            for(integer i=0; i<this.amountAfterTaxMin.size(); i++){
+                valorMinimoDiario = (this.amountAfterTaxMin[i]/ this.qntDias).setScale(2)*fatorCambio[i];
+                
+                for(Product2 produto : this.produtos) {
+                    mapProdutos.put(produto.ProductCode, produto);
+                }
+                
+                if( valorMinimoDiario >= 0 && valorMinimoDiario <= mapProdutos.get('BASICODUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('BASICODUPLO').Name);
+                    continue;
+                }
+
+                else if( valorMinimoDiario>= mapProdutos.get('BASICOTRIPLO').Valor_Maximo__c && valorMinimoDiario <= mapProdutos.get('BASICOTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('BASICODUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('COMPLETODUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('COMPLETODUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('COMPLETODUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('COMPLETOTRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('COMPLETOTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('COMPLETOTRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('IDEALDUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('IDEALDUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('IDEALDUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('IDEALTRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('IDEALTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('IDEALTRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('EXCLUSIVODUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('EXCLUSIVODUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('EXCLUSIVODUPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('EXCLUSIVOTRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('EXCLUSIVOTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('EXCLUSIVOTRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('REQUINTEDUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('REQUINTEDUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('REQUINTEDUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('REQUINTETRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('REQUINTETRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('REQUINTETRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('PLUSDUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('PLUSDUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('PLUSDUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('PLUSTRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('PLUSTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('PLUSTRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario >= mapProdutos.get('BLACKDUPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('BLACKDUPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('BLACKDUPLO').Name);
+                    continue;
+                }
+
+                else if(valorMinimoDiario >= mapProdutos.get('BLACKTRIPLO').Valor_Minimo__c && valorMinimoDiario <= mapProdutos.get('BLACKTRIPLO').Valor_Maximo__c) {
+                    classificacao.add(mapProdutos.get('BLACKTRIPLO').Name);
+                    continue;
+                }
+                
+                else if(valorMinimoDiario > mapProdutos.get('BLACKTRIPLO').Valor_Maximo__c) {
+                    classificacao.add('FLEX');
+                    continue;
+                }
+            }
+            System.debug('classificacao2: ' + classificacao);
+            return classificacao;
+        }
+        
+        private List<Decimal> calcularTaxaDiaria() {
+            List<Decimal> valoresDiario = new List<Decimal>();
+            List<Integer> fatorCambio = new List<Integer>();
+            Decimal valorDiario;
+
+            fatorCambio = fatorDeConversao(this.currencyCode);
+
+            for(integer i=0; i<this.amountAfterTaxMin.size(); i++){
+                valorDiario = (this.amountAfterTaxMin[i]/ this.qntDias).setScale(2)*fatorCambio[i];
+                valoresDiario.add(valorDiario);        
+            }
+
+            return valoresDiario;
+        }
+
+        private List<Integer> fatorDeConversao(List<Integer> currencyCode) {
+            List<Integer> fator = new List<Integer>();
+
+            for(Integer fatorMoedaCorrente : currencyCode){
+                if(fatorMoedaCorrente == 109) {
+                    fator.add(Integer.valueOf(Label.Fator_de_conversao_dolar));
+                }
+                else if(fatorMoedaCorrente == 34){
+                    fator.add(Integer.valueOf(Label.Fator_de_conversao_euro));
+                }
+                else{
+                    fator.add(1);
+                }
+            }
+
+            return fator;
+        }
+    }
+}

@@ -1,0 +1,68 @@
+.tela-listagem-quartos {
+  margin: 0px;
+  padding: 0px;
+}
+.menuLateral {
+  padding:2px;
+}
+
+.pesquisar{
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.formulario {
+  text-align: left;
+  padding: 0px;
+  margin: 0px;
+  max-width: 100%;
+}
+
+.center {
+  text-align: center;
+}
+
+.espacoCaminho {
+  max-width: 100%;
+  width: 100%;
+  margin-top: 0px;
+  margin-bottom:10px;
+  padding: 0px;
+}
+
+.liHorizontal {
+  display: inline;
+}
+
+.hrMargin {
+  margin:0px;
+}
+
+.itemLista {
+  color: black;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 19px;
+  text-decoration-line: underline;
+}
+.Pesquisar {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.botaoPesquisa {
+  /* width: 65%; */
+  width: -webkit-fill-available;
+  padding-left: 15px;
+  padding-right: 15px;
+  color: #ffffff;
+}
+
+.selecionar-Quartos {
+  display: table;
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+  height: 100%;
+}

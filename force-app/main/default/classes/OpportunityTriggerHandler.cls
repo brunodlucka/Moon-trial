@@ -1,0 +1,26 @@
+/**
+ * @Author: Bruno Pereira
+ * @Descrição: Trigger de Disparo das Oportunidades
+ * @Data: 04/10/2021
+ */
+public class OpportunityTriggerHandler {
+    public Map<Id, Opportunity> oldRecordMap;
+    public List<Opportunity> newRecordList;
+
+    public OpportunityTriggerHandler(){
+        this.oldRecordMap = new Map<Id, Opportunity>();
+        this.newRecordList = new List<Opportunity>();
+    }
+
+    public void onAfterUpdate(){
+        new TransacaoVerificacaoDebitoContaUseCase(oldRecordMap, newRecordList).executar();
+        new DeletaClienteVindiUseCase(oldRecordMap, newRecordList).executar();
+        new ConversaoOportunidadeTipoUpgradeUseCase(oldRecordMap,newRecordList).executar();
+    }
+
+    public void onBeforeUpdate(){
+        new OpportunityValidation(oldRecordMap, newRecordList).executar();
+        System.debug('Vou chamar a IniciarCriacao');
+        new IniciarCriacaoDoContratoCPQUseCase(newRecordList).executar();
+    }
+}

@@ -1,0 +1,266 @@
+{
+  "subscription": {
+    "id": 631326,
+    "status": "active",
+    "start_at": "2022-04-04T00:00:00.000-03:00",
+    "end_at": null,
+    "next_billing_at": "2023-10-04T00:00:00.000-03:00",
+    "overdue_since": "2022-05-17T00:00:00.000-03:00",
+    "code": null,
+    "cancel_at": null,
+    "interval": "months",
+    "interval_count": 1,
+    "billing_trigger_type": "beginning_of_period",
+    "billing_trigger_day": 0,
+    "billing_cycles": null,
+    "installments": 1,
+    "created_at": "2022-04-04T11:16:46.000-03:00",
+    "updated_at": "2022-06-29T15:28:34.000-03:00",
+    "customer": {
+      "id": 1323997,
+      "name": "Gabriel Magelo",
+      "email": "vitornishida@gmail.com",
+      "code": null
+    },
+    "plan": {
+      "id": 63984,
+      "name": "Montreal Viagens",
+      "code": null
+    },
+    "product_items": [
+      {
+        "id": 872231,
+        "status": "active",
+        "uses": 12,
+        "cycles": 12,
+        "quantity": 20,
+        "created_at": "2022-04-04T11:16:46.000-03:00",
+        "updated_at": "2022-04-04T11:16:46.000-03:00",
+        "product": {
+          "id": 160011,
+          "name": "Completo Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 566155,
+          "short_format": "R$ 30,14 / unidade",
+          "price": "30.14",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-04-04T11:16:46.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 872232,
+        "status": "active",
+        "uses": 12,
+        "cycles": 12,
+        "quantity": 12,
+        "created_at": "2022-04-04T11:16:46.000-03:00",
+        "updated_at": "2022-04-04T11:16:46.000-03:00",
+        "product": {
+          "id": 172752,
+          "name": "Exclusivo Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 566156,
+          "short_format": "R$ 59,02 / unidade",
+          "price": "59.02",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-04-04T11:16:46.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 872233,
+        "status": "active",
+        "uses": 14,
+        "cycles": 12,
+        "quantity": 3,
+        "created_at": "2022-04-04T11:16:46.000-03:00",
+        "updated_at": "2022-05-31T14:06:55.000-03:00",
+        "product": {
+          "id": 172758,
+          "name": "Black Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 566157,
+          "short_format": "R$ 129,17 / unidade",
+          "price": "129.17",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-04-04T11:16:46.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 876050,
+        "status": "active",
+        "uses": 12,
+        "cycles": 12,
+        "quantity": 7,
+        "created_at": "2022-04-08T16:07:12.000-03:00",
+        "updated_at": "2022-04-08T16:07:12.000-03:00",
+        "product": {
+          "id": 172756,
+          "name": "Plus Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 567818,
+          "short_format": "R$ 92,35 / unidade",
+          "price": "92.35",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-04-08T16:07:12.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 887009,
+        "status": "active",
+        "uses": 12,
+        "cycles": 12,
+        "quantity": 2,
+        "created_at": "2022-04-25T14:00:38.000-03:00",
+        "updated_at": "2022-04-25T14:00:38.000-03:00",
+        "product": {
+          "id": 172756,
+          "name": "Plus Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 572013,
+          "short_format": "R$ 92,35 / unidade",
+          "price": "92.35",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-04-25T14:00:38.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 902662,
+        "status": "active",
+        "uses": 7,
+        "cycles": 12,
+        "quantity": 7,
+        "created_at": "2022-05-13T16:51:30.000-03:00",
+        "updated_at": "2022-05-13T16:52:15.000-03:00",
+        "product": {
+          "id": 172758,
+          "name": "Black Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 582234,
+          "short_format": "R$ 129,17 / unidade",
+          "price": "129.17",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [],
+          "created_at": "2022-05-13T16:52:15.000-03:00"
+        },
+        "discounts": []
+      }
+    ],
+    "payment_method": {
+      "id": 6182,
+      "public_name": "Cartão de crédito",
+      "name": "Cartão de crédito",
+      "code": "credit_card",
+      "type": "PaymentMethod::CreditCard"
+    },
+    "current_period": {
+      "id": 7131666,
+      "billing_at": "2022-05-05T00:00:00.000-03:00",
+      "cycle": 3,
+      "start_at": "2022-06-04T00:00:00.000-03:00",
+      "end_at": "2022-07-03T23:59:59.000-03:00",
+      "duration": 2591999
+    },
+    "metadata": {},
+    "payment_profile": {
+      "id": 1005963,
+      "holder_name": "TESTE TESTE",
+      "registry_code": null,
+      "bank_branch": null,
+      "bank_account": null,
+      "card_expiration": "2023-05-31T23:59:59.000-03:00",
+      "allow_as_fallback": null,
+      "card_number_first_six": "555555",
+      "card_number_last_four": "5557",
+      "renewed_card": {
+        "card_number_last_four": null,
+        "card_expiration": null
+      },
+      "card_renewed_at": null,
+      "token": "c1e73e3b-f2e6-440a-b7f7-5016a8f66374",
+      "created_at": "2022-05-16T12:11:08.000-03:00",
+      "payment_company": {
+        "id": 12,
+        "name": "MasterCard",
+        "code": "mastercard"
+      }
+    },
+    "invoice_split": false
+  },
+  "period": {
+    "id": 7515203,
+    "billing_at": "2024-02-04T00:00:00.000-03:00",
+    "cycle": 23,
+    "start_at": "2024-02-04T00:00:00.000-03:00",
+    "end_at": "2024-03-03T23:59:59.000-03:00",
+    "duration": 2505599,
+    "customer": {
+      "id": 1323997,
+      "name": "Gabriel Magelo",
+      "email": "vitornishida@gmail.com",
+      "code": null
+    },
+    "subscription": {
+      "id": 631326,
+      "code": null,
+      "plan": {
+        "id": 63984,
+        "name": "Montreal Viagens",
+        "code": null
+      },
+      "customer": {
+        "id": 1323997,
+        "name": "Gabriel Magelo",
+        "email": "vitornishida@gmail.com",
+        "code": null
+      }
+    },
+    "usages": [
+      {
+        "id": 13725937,
+        "quantity": 7,
+        "description": null,
+        "created_at": "2022-06-29T17:36:07.000-03:00",
+        "metadata": {},
+        "product_item": {
+          "id": 902662,
+          "product": {
+            "id": 172758,
+            "name": "Black Duplo",
+            "code": null
+          }
+        },
+        "bill": null
+      }
+    ],
+    "created_at": "2022-06-29T17:36:07.000-03:00",
+    "updated_at": "2022-06-29T17:36:07.000-03:00"
+  }
+}

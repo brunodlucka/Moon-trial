@@ -1,0 +1,1567 @@
+{
+    "MaxResponses": null,
+    "PageNumber": null,
+    "EchoToken": "2b49d8d1-6630-4dc0-b438-3606c404f75d",
+    "TimeStamp": "2022-07-22T21:20:06.7124501Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 8,
+    "POS": null,
+    "WarningsType": null,
+    "Success": {},
+    "ErrorsType": null,
+    "HotelStaysType": {
+        "HotelStays": [
+            {
+                "Status": "Open",
+                "RoomStayRPH": 0,
+                "Availability": null,
+                "BasicPropertyInfo": {
+                    "CurrencyCode": 34,
+                    "Position": {
+                        "Latitude": "-23.5475",
+                        "Longitude": "-46.63611"
+                    },
+                    "Address": {
+                        "CountryCode": 40,
+                        "StateProvCode": 6362053,
+                        "CityCode": 2851556,
+                        "AddressLine": "Rua do Hotel 1054\r\nBrooklin",
+                        "CityName": null,
+                        "PostalCode": null,
+                        "StateProv": null,
+                        "CountryName": null,
+                        "ZoneCode": null,
+                        "ZoneName": null
+                    },
+                    "ContactNumbersType": null,
+                    "Award": {
+                        "Rating": 4,
+                        "Name": null
+                    },
+                    "HotelAmenities": null,
+                    "Policy": null,
+                    "HotelRef": {
+                        "HotelCode": 1054,
+                        "ChainCode": 986,
+                        "HotelName": "Hotel Cert 1054",
+                        "BrandName": null,
+                        "ChainName": "Omnibees"
+                    },
+                    "VendorMessagesType": null,
+                    "ImageURL": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/12592.jpg"
+                },
+                "Price": {
+                    "Start": "2022-10-15T00:00:00",
+                    "Duration": null,
+                    "End": "2022-10-20T00:00:00",
+                    "AmountBeforeTax": 680.00,
+                    "AmountAfterTax": 680.00,
+                    "CurrencyCode": 34
+                },
+                "TPA_Extensions": {
+                    "SupplierCode": "C30463_20319"
+                }
+            }
+        ]
+    },
+    "Criteria": {
+        "AvailableOnlyIndicator": true,
+        "Criterion": {
+            "Position": null,
+            "Address": null,
+            "HotelRefs": [
+                {
+                    "HotelCode": 1054,
+                    "ChainCode": null,
+                    "HotelName": null,
+                    "BrandName": null,
+                    "ChainName": null
+                }
+            ],
+            "Radius": null,
+            "HotelAmenity": null,
+            "RoomAmenity": null,
+            "Award": null,
+            "ProfilesType": null,
+            "RateRanges": null,
+            "StayDateRange": {
+                "Start": "2022-10-15T00:00:00",
+                "Duration": null,
+                "End": "2022-10-20T00:00:00"
+            },
+            "RoomStayCandidatesType": {
+                "RoomStayCandidates": [
+                    {
+                        "GuestCountsType": {
+                            "GuestCounts": [
+                                {
+                                    "Age": null,
+                                    "AgeQualifyCode": 10,
+                                    "Count": 2,
+                                    "ResGuestRPH": null
+                                },
+                                {
+                                    "Age": 8,
+                                    "AgeQualifyCode": 8,
+                                    "Count": 1,
+                                    "ResGuestRPH": null
+                                },
+                                {
+                                    "Age": 12,
+                                    "AgeQualifyCode": 8,
+                                    "Count": 1,
+                                    "ResGuestRPH": null
+                                }
+                            ]
+                        },
+                        "RoomID": null,
+                        "Quantity": 1,
+                        "RPH": 0,
+                        "BookingCode": null
+                    }
+                ]
+            },
+            "RatePlanCandidatesType": null,
+            "Location": null,
+            "GetPricesPerGuest": false,
+            "TPA_Extensions": null,
+            "InfoSource": null
+        }
+    },
+    "RoomStaysType": {
+        "RoomStays": [
+            {
+                "RPH": 0,
+                "RoomTypes": [
+                    {
+                        "RoomID": 26997,
+                        "RoomName": "Family Room",
+                        "RoomDescription": {
+                            "Language": 8,
+                            "Description": "Amplo, luminoso y exterior quarto de 27 m2 e com vistas para a Praça de Espanha e o Parque de Mª Luisa. Totalmente reformados, estes quartos contam com duas camas individuais com colchão Dreamax (fabricado e projetado por Flex com exclusividade para Meliá Hotels International), um completo banheiro de design moderno revestido com cerâmica de primeira qualidade de cor metal bronze e uma recepção independente do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função de sua presença ou ausência do quarto."
+                        },
+                        "AmenitiesType": null,
+                        "Occupancies": [
+                            {
+                                "MinOccupancy": 1,
+                                "MaxOccupancy": 3,
+                                "AgeQualifyingCode": 10,
+                                "MinAge": null,
+                                "MaxAge": null
+                            },
+                            {
+                                "MinOccupancy": 1,
+                                "MaxOccupancy": 2,
+                                "AgeQualifyingCode": 8,
+                                "MinAge": null,
+                                "MaxAge": null
+                            }
+                        ],
+                        "NumberOfUnits": 1,
+                        "MaxOccupancy": 5
+                    }
+                ],
+                "RatePlans": [
+                    {
+                        "EffectiveDate": null,
+                        "ExpireDate": null,
+                        "RatePlanName": "Diaria EUR",
+                        "Guarantees": [
+                            {
+                                "Start": null,
+                                "Duration": null,
+                                "End": null,
+                                "GuaranteeDescription": {
+                                    "Name": "Todas Politicas",
+                                    "Language": 8,
+                                    "Description": "Test all"
+                                },
+                                "GuaranteesAcceptedType": {
+                                    "GuaranteesAccepted": [
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 8,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 4,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 5,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 18,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 29,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 24,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 19,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        },
+                                        {
+                                            "RPH": 0,
+                                            "GuaranteeTypeCode": 30,
+                                            "PaymentCard": null,
+                                            "GuaranteeID": null
+                                        }
+                                    ]
+                                },
+                                "DeadLine": {
+                                    "AbsoluteDeadline": null,
+                                    "OffsetUnitMultiplier": 1,
+                                    "TimeUnitType": 0,
+                                    "OffsetDropTime": 0
+                                },
+                                "AmountPercent": {
+                                    "NmbrOfNights": 1,
+                                    "Amount": 0.0,
+                                    "Percent": 0.0,
+                                    "CurrencyCode": 34
+                                },
+                                "GuaranteeCode": 1425
+                            }
+                        ],
+                        "CancelPenalties": [
+                            {
+                                "NonRefundable": false,
+                                "Start": null,
+                                "Duration": null,
+                                "End": null,
+                                "DeadLine": {
+                                    "AbsoluteDeadline": null,
+                                    "OffsetUnitMultiplier": 3,
+                                    "TimeUnitType": 0,
+                                    "OffsetDropTime": 0
+                                },
+                                "AmountPercent": {
+                                    "NmbrOfNights": 1,
+                                    "Amount": 0.0,
+                                    "Percent": 0.0,
+                                    "CurrencyCode": 34
+                                },
+                                "PenaltyDescription": {
+                                    "Name": "Cancelamento 48 horas",
+                                    "Language": 8,
+                                    "Description": "O prazo para cancelamentos e alterações sem cobrança é de 48 horas antes da data de entrada do hóspede. Em caso de cancelamento fora do prazo, será cobrado o valor referente a uma diária. "
+                                },
+                                "AmountRules": null
+                            }
+                        ],
+                        "RatePlanInclusions": null,
+                        "MealsIncluded": null,
+                        "RatePlanID": 33707,
+                        "TaxPolicies": null,
+                        "RatePlanDescription": {
+                            "Language": 8,
+                            "Description": "Tarifa em Euros"
+                        },
+                        "AdditionalDetailsType": null,
+                        "Offers": [
+                            {
+                                "OfferCode": "568#0",
+                                "RPH": "568#0",
+                                "Description": {
+                                    "Language": 8,
+                                    "Description": "Early Booking"
+                                },
+                                "OfferRules": [
+                                    {
+                                        "MaxAdvancedBookingOffset": null,
+                                        "MinAdvancedBookingOffset": 2,
+                                        "DateRestriction": null,
+                                        "LengthsOfStay": null
+                                    }
+                                ],
+                                "Discount": {
+                                    "NightsRequired": null,
+                                    "NightsDiscounted": null,
+                                    "DiscountPattern": null,
+                                    "Percent": 15.00,
+                                    "ChargeUnitCode": 18,
+                                    "AmountBeforeTax": null,
+                                    "DiscountReason": null,
+                                    "DiscountCode": null
+                                },
+                                "CompatibleOffer": null
+                            }
+                        ],
+                        "PaymentPolicies": {
+                            "AcceptedPayments": [
+                                {
+                                    "RPH": 5,
+                                    "GuaranteeTypeCode": 5,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 2,
+                                    "GuaranteeTypeCode": 2,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 3,
+                                    "GuaranteeTypeCode": 3,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 4,
+                                    "GuaranteeTypeCode": 4,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                }
+                            ]
+                        },
+                        "Commission": {
+                            "Percent": 0.00
+                        },
+                        "CurrencyCode": 34,
+                        "RatePlanTypeCode": 13,
+                        "SortOrder": 1,
+                        "PriceViewableInd": true,
+                        "TPA_Extensions": {
+                            "POS": {
+                                "Sources": [
+                                    {
+                                        "ISOCountry": "AFG"
+                                    },
+                                    {
+                                        "ISOCountry": "ALB"
+                                    },
+                                    {
+                                        "ISOCountry": "DZA"
+                                    },
+                                    {
+                                        "ISOCountry": "AND"
+                                    },
+                                    {
+                                        "ISOCountry": "AGO"
+                                    },
+                                    {
+                                        "ISOCountry": "ATG"
+                                    },
+                                    {
+                                        "ISOCountry": "ARG"
+                                    },
+                                    {
+                                        "ISOCountry": "ARM"
+                                    },
+                                    {
+                                        "ISOCountry": "AUS"
+                                    },
+                                    {
+                                        "ISOCountry": "AUT"
+                                    },
+                                    {
+                                        "ISOCountry": "AZE"
+                                    },
+                                    {
+                                        "ISOCountry": "BHS"
+                                    },
+                                    {
+                                        "ISOCountry": "BHR"
+                                    },
+                                    {
+                                        "ISOCountry": "BGD"
+                                    },
+                                    {
+                                        "ISOCountry": "BRB"
+                                    },
+                                    {
+                                        "ISOCountry": "BLR"
+                                    },
+                                    {
+                                        "ISOCountry": "BEL"
+                                    },
+                                    {
+                                        "ISOCountry": "BLZ"
+                                    },
+                                    {
+                                        "ISOCountry": "BEN"
+                                    },
+                                    {
+                                        "ISOCountry": "BTN"
+                                    },
+                                    {
+                                        "ISOCountry": "BOL"
+                                    },
+                                    {
+                                        "ISOCountry": "BIH"
+                                    },
+                                    {
+                                        "ISOCountry": "BWA"
+                                    },
+                                    {
+                                        "ISOCountry": "BRA"
+                                    },
+                                    {
+                                        "ISOCountry": "BRN"
+                                    },
+                                    {
+                                        "ISOCountry": "BGR"
+                                    },
+                                    {
+                                        "ISOCountry": "BFA"
+                                    },
+                                    {
+                                        "ISOCountry": "BDI"
+                                    },
+                                    {
+                                        "ISOCountry": "KHM"
+                                    },
+                                    {
+                                        "ISOCountry": "CMR"
+                                    },
+                                    {
+                                        "ISOCountry": "CAN"
+                                    },
+                                    {
+                                        "ISOCountry": "CPV"
+                                    },
+                                    {
+                                        "ISOCountry": "CAF"
+                                    },
+                                    {
+                                        "ISOCountry": "TCD"
+                                    },
+                                    {
+                                        "ISOCountry": "CHL"
+                                    },
+                                    {
+                                        "ISOCountry": "CHN"
+                                    },
+                                    {
+                                        "ISOCountry": "COL"
+                                    },
+                                    {
+                                        "ISOCountry": "COM"
+                                    },
+                                    {
+                                        "ISOCountry": "COG"
+                                    },
+                                    {
+                                        "ISOCountry": "COD"
+                                    },
+                                    {
+                                        "ISOCountry": "CRI"
+                                    },
+                                    {
+                                        "ISOCountry": "HRV"
+                                    },
+                                    {
+                                        "ISOCountry": "CUB"
+                                    },
+                                    {
+                                        "ISOCountry": "CYP"
+                                    },
+                                    {
+                                        "ISOCountry": "CZE"
+                                    },
+                                    {
+                                        "ISOCountry": "DNK"
+                                    },
+                                    {
+                                        "ISOCountry": "DJI"
+                                    },
+                                    {
+                                        "ISOCountry": "DMA"
+                                    },
+                                    {
+                                        "ISOCountry": "DOM"
+                                    },
+                                    {
+                                        "ISOCountry": "TLS"
+                                    },
+                                    {
+                                        "ISOCountry": "ECU"
+                                    },
+                                    {
+                                        "ISOCountry": "EGY"
+                                    },
+                                    {
+                                        "ISOCountry": "SLV"
+                                    },
+                                    {
+                                        "ISOCountry": "GNQ"
+                                    },
+                                    {
+                                        "ISOCountry": "ERI"
+                                    },
+                                    {
+                                        "ISOCountry": "EST"
+                                    },
+                                    {
+                                        "ISOCountry": "ETH"
+                                    },
+                                    {
+                                        "ISOCountry": "FJI"
+                                    },
+                                    {
+                                        "ISOCountry": "FIN"
+                                    },
+                                    {
+                                        "ISOCountry": "FRA"
+                                    },
+                                    {
+                                        "ISOCountry": "GAB"
+                                    },
+                                    {
+                                        "ISOCountry": "GMB"
+                                    },
+                                    {
+                                        "ISOCountry": "GEO"
+                                    },
+                                    {
+                                        "ISOCountry": "DEU"
+                                    },
+                                    {
+                                        "ISOCountry": "GHA"
+                                    },
+                                    {
+                                        "ISOCountry": "GRC"
+                                    },
+                                    {
+                                        "ISOCountry": "GRD"
+                                    },
+                                    {
+                                        "ISOCountry": "GTM"
+                                    },
+                                    {
+                                        "ISOCountry": "GIN"
+                                    },
+                                    {
+                                        "ISOCountry": "GNB"
+                                    },
+                                    {
+                                        "ISOCountry": "GUY"
+                                    },
+                                    {
+                                        "ISOCountry": "HTI"
+                                    },
+                                    {
+                                        "ISOCountry": "HND"
+                                    },
+                                    {
+                                        "ISOCountry": "HUN"
+                                    },
+                                    {
+                                        "ISOCountry": "ISL"
+                                    },
+                                    {
+                                        "ISOCountry": "IND"
+                                    },
+                                    {
+                                        "ISOCountry": "IDN"
+                                    },
+                                    {
+                                        "ISOCountry": "IRN"
+                                    },
+                                    {
+                                        "ISOCountry": "IRQ"
+                                    },
+                                    {
+                                        "ISOCountry": "IRL"
+                                    },
+                                    {
+                                        "ISOCountry": "ISR"
+                                    },
+                                    {
+                                        "ISOCountry": "ITA"
+                                    },
+                                    {
+                                        "ISOCountry": "CIV"
+                                    },
+                                    {
+                                        "ISOCountry": "JAM"
+                                    },
+                                    {
+                                        "ISOCountry": "JPN"
+                                    },
+                                    {
+                                        "ISOCountry": "JOR"
+                                    },
+                                    {
+                                        "ISOCountry": "KAZ"
+                                    },
+                                    {
+                                        "ISOCountry": "KEN"
+                                    },
+                                    {
+                                        "ISOCountry": "KIR"
+                                    },
+                                    {
+                                        "ISOCountry": "PRK"
+                                    },
+                                    {
+                                        "ISOCountry": "KOR"
+                                    },
+                                    {
+                                        "ISOCountry": "XKX"
+                                    },
+                                    {
+                                        "ISOCountry": "KWT"
+                                    },
+                                    {
+                                        "ISOCountry": "KGZ"
+                                    },
+                                    {
+                                        "ISOCountry": "LVA"
+                                    },
+                                    {
+                                        "ISOCountry": "LBN"
+                                    },
+                                    {
+                                        "ISOCountry": "LSO"
+                                    },
+                                    {
+                                        "ISOCountry": "LBR"
+                                    },
+                                    {
+                                        "ISOCountry": "LBY"
+                                    },
+                                    {
+                                        "ISOCountry": "LIE"
+                                    },
+                                    {
+                                        "ISOCountry": "LTU"
+                                    },
+                                    {
+                                        "ISOCountry": "LUX"
+                                    },
+                                    {
+                                        "ISOCountry": "MKD"
+                                    },
+                                    {
+                                        "ISOCountry": "MDG"
+                                    },
+                                    {
+                                        "ISOCountry": "MWI"
+                                    },
+                                    {
+                                        "ISOCountry": "MYS"
+                                    },
+                                    {
+                                        "ISOCountry": "MDV"
+                                    },
+                                    {
+                                        "ISOCountry": "MLI"
+                                    },
+                                    {
+                                        "ISOCountry": "MLT"
+                                    },
+                                    {
+                                        "ISOCountry": "MRT"
+                                    },
+                                    {
+                                        "ISOCountry": "MUS"
+                                    },
+                                    {
+                                        "ISOCountry": "MEX"
+                                    },
+                                    {
+                                        "ISOCountry": "MDA"
+                                    },
+                                    {
+                                        "ISOCountry": "MCO"
+                                    },
+                                    {
+                                        "ISOCountry": "MNG"
+                                    },
+                                    {
+                                        "ISOCountry": "MNE"
+                                    },
+                                    {
+                                        "ISOCountry": "MAR"
+                                    },
+                                    {
+                                        "ISOCountry": "MOZ"
+                                    },
+                                    {
+                                        "ISOCountry": "MMR"
+                                    },
+                                    {
+                                        "ISOCountry": "NAM"
+                                    },
+                                    {
+                                        "ISOCountry": "NRU"
+                                    },
+                                    {
+                                        "ISOCountry": "NPL"
+                                    },
+                                    {
+                                        "ISOCountry": "NLD"
+                                    },
+                                    {
+                                        "ISOCountry": "NZL"
+                                    },
+                                    {
+                                        "ISOCountry": "NIC"
+                                    },
+                                    {
+                                        "ISOCountry": "NER"
+                                    },
+                                    {
+                                        "ISOCountry": "NGA"
+                                    },
+                                    {
+                                        "ISOCountry": "NOR"
+                                    },
+                                    {
+                                        "ISOCountry": "OMN"
+                                    },
+                                    {
+                                        "ISOCountry": "PAK"
+                                    },
+                                    {
+                                        "ISOCountry": "PAN"
+                                    },
+                                    {
+                                        "ISOCountry": "PNG"
+                                    },
+                                    {
+                                        "ISOCountry": "PRY"
+                                    },
+                                    {
+                                        "ISOCountry": "PER"
+                                    },
+                                    {
+                                        "ISOCountry": "PHL"
+                                    },
+                                    {
+                                        "ISOCountry": "POL"
+                                    },
+                                    {
+                                        "ISOCountry": "PRT"
+                                    },
+                                    {
+                                        "ISOCountry": "QAT"
+                                    },
+                                    {
+                                        "ISOCountry": "ROU"
+                                    },
+                                    {
+                                        "ISOCountry": "RUS"
+                                    },
+                                    {
+                                        "ISOCountry": "RWA"
+                                    },
+                                    {
+                                        "ISOCountry": "KNA"
+                                    },
+                                    {
+                                        "ISOCountry": "LCA"
+                                    },
+                                    {
+                                        "ISOCountry": "VCT"
+                                    },
+                                    {
+                                        "ISOCountry": "WSM"
+                                    },
+                                    {
+                                        "ISOCountry": "SMR"
+                                    },
+                                    {
+                                        "ISOCountry": "STP"
+                                    },
+                                    {
+                                        "ISOCountry": "SAU"
+                                    },
+                                    {
+                                        "ISOCountry": "SEN"
+                                    },
+                                    {
+                                        "ISOCountry": "SRB"
+                                    },
+                                    {
+                                        "ISOCountry": "SYC"
+                                    },
+                                    {
+                                        "ISOCountry": "SLE"
+                                    },
+                                    {
+                                        "ISOCountry": "SGP"
+                                    },
+                                    {
+                                        "ISOCountry": "SVK"
+                                    },
+                                    {
+                                        "ISOCountry": "SVN"
+                                    },
+                                    {
+                                        "ISOCountry": "SLB"
+                                    },
+                                    {
+                                        "ISOCountry": "SOM"
+                                    },
+                                    {
+                                        "ISOCountry": "ZAF"
+                                    },
+                                    {
+                                        "ISOCountry": "ESP"
+                                    },
+                                    {
+                                        "ISOCountry": "LKA"
+                                    },
+                                    {
+                                        "ISOCountry": "SDN"
+                                    },
+                                    {
+                                        "ISOCountry": "SUR"
+                                    },
+                                    {
+                                        "ISOCountry": "SWZ"
+                                    },
+                                    {
+                                        "ISOCountry": "SWE"
+                                    },
+                                    {
+                                        "ISOCountry": "CHE"
+                                    },
+                                    {
+                                        "ISOCountry": "SYR"
+                                    },
+                                    {
+                                        "ISOCountry": "TWN"
+                                    },
+                                    {
+                                        "ISOCountry": "TJK"
+                                    },
+                                    {
+                                        "ISOCountry": "TZA"
+                                    },
+                                    {
+                                        "ISOCountry": "THA"
+                                    },
+                                    {
+                                        "ISOCountry": "TGO"
+                                    },
+                                    {
+                                        "ISOCountry": "TON"
+                                    },
+                                    {
+                                        "ISOCountry": "TTO"
+                                    },
+                                    {
+                                        "ISOCountry": "TUN"
+                                    },
+                                    {
+                                        "ISOCountry": "TUR"
+                                    },
+                                    {
+                                        "ISOCountry": "TKM"
+                                    },
+                                    {
+                                        "ISOCountry": "TUV"
+                                    },
+                                    {
+                                        "ISOCountry": "UGA"
+                                    },
+                                    {
+                                        "ISOCountry": "UKR"
+                                    },
+                                    {
+                                        "ISOCountry": "ARE"
+                                    },
+                                    {
+                                        "ISOCountry": "GBR"
+                                    },
+                                    {
+                                        "ISOCountry": "USA"
+                                    },
+                                    {
+                                        "ISOCountry": "URY"
+                                    },
+                                    {
+                                        "ISOCountry": "UZB"
+                                    },
+                                    {
+                                        "ISOCountry": "VUT"
+                                    },
+                                    {
+                                        "ISOCountry": "VAT"
+                                    },
+                                    {
+                                        "ISOCountry": "VEN"
+                                    },
+                                    {
+                                        "ISOCountry": "VNM"
+                                    },
+                                    {
+                                        "ISOCountry": "YEM"
+                                    },
+                                    {
+                                        "ISOCountry": "ZMB"
+                                    },
+                                    {
+                                        "ISOCountry": "ZWE"
+                                    },
+                                    {
+                                        "ISOCountry": "PRI"
+                                    },
+                                    {
+                                        "ISOCountry": "CUW"
+                                    },
+                                    {
+                                        "ISOCountry": "BES"
+                                    },
+                                    {
+                                        "ISOCountry": "MAF"
+                                    },
+                                    {
+                                        "ISOCountry": "VGB"
+                                    },
+                                    {
+                                        "ISOCountry": "HKG"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "EffectiveDate": null,
+                        "ExpireDate": null,
+                        "RatePlanName": "Rate per Market",
+                        "Guarantees": null,
+                        "CancelPenalties": [
+                            {
+                                "NonRefundable": false,
+                                "Start": null,
+                                "Duration": null,
+                                "End": null,
+                                "DeadLine": {
+                                    "AbsoluteDeadline": null,
+                                    "OffsetUnitMultiplier": 3,
+                                    "TimeUnitType": 0,
+                                    "OffsetDropTime": 0
+                                },
+                                "AmountPercent": {
+                                    "NmbrOfNights": 1,
+                                    "Amount": 0.0,
+                                    "Percent": 0.0,
+                                    "CurrencyCode": 16
+                                },
+                                "PenaltyDescription": {
+                                    "Name": "Cancelamento 48 horas",
+                                    "Language": 8,
+                                    "Description": "O prazo para cancelamentos e alterações sem cobrança é de 48 horas antes da data de entrada do hóspede. Em caso de cancelamento fora do prazo, será cobrado o valor referente a uma diária. "
+                                },
+                                "AmountRules": null
+                            }
+                        ],
+                        "RatePlanInclusions": null,
+                        "MealsIncluded": {
+                            "Breakfast": true,
+                            "Lunch": false,
+                            "Dinner": false,
+                            "MealPlanIndicator": true,
+                            "MealPlanCode": 3,
+                            "ID": 13173,
+                            "Name": "Breakfast",
+                            "Description": null,
+                            "Price": {
+                                "Start": null,
+                                "Duration": null,
+                                "End": null,
+                                "AmountBeforeTax": 10.00,
+                                "AmountAfterTax": 10.00,
+                                "CurrencyCode": 16
+                            },
+                            "ServicePricingType": 21
+                        },
+                        "RatePlanID": 34613,
+                        "TaxPolicies": [
+                            {
+                                "Name": "ISS",
+                                "Description": "Imposto sob serviço",
+                                "IsPerNight": false,
+                                "IsPerStay": true,
+                                "IsPerPerson": false,
+                                "IsPerRoom": true,
+                                "Value": 5.00,
+                                "IsValuePercentage": true,
+                                "CurrencyCode": 16,
+                                "ID": 84
+                            }
+                        ],
+                        "RatePlanDescription": {
+                            "Language": 8,
+                            "Description": null
+                        },
+                        "AdditionalDetailsType": null,
+                        "Offers": null,
+                        "PaymentPolicies": {
+                            "AcceptedPayments": [
+                                {
+                                    "RPH": 5,
+                                    "GuaranteeTypeCode": 5,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 2,
+                                    "GuaranteeTypeCode": 2,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 3,
+                                    "GuaranteeTypeCode": 3,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                },
+                                {
+                                    "RPH": 4,
+                                    "GuaranteeTypeCode": 4,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                }
+                            ]
+                        },
+                        "Commission": {
+                            "Percent": 0.00
+                        },
+                        "CurrencyCode": 16,
+                        "RatePlanTypeCode": 13,
+                        "SortOrder": null,
+                        "PriceViewableInd": true,
+                        "TPA_Extensions": {
+                            "POS": {
+                                "Sources": [
+                                    {
+                                        "ISOCountry": "ARG"
+                                    },
+                                    {
+                                        "ISOCountry": "BOL"
+                                    },
+                                    {
+                                        "ISOCountry": "BRA"
+                                    },
+                                    {
+                                        "ISOCountry": "CHL"
+                                    },
+                                    {
+                                        "ISOCountry": "COL"
+                                    },
+                                    {
+                                        "ISOCountry": "ECU"
+                                    },
+                                    {
+                                        "ISOCountry": "GUY"
+                                    },
+                                    {
+                                        "ISOCountry": "PRY"
+                                    },
+                                    {
+                                        "ISOCountry": "PER"
+                                    },
+                                    {
+                                        "ISOCountry": "SUR"
+                                    },
+                                    {
+                                        "ISOCountry": "URY"
+                                    },
+                                    {
+                                        "ISOCountry": "VEN"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "RoomRates": [
+                    {
+                        "RoomStayCandidateRPH": 0,
+                        "EffectiveDate": "2022-10-15T00:00:00",
+                        "ExpireDate": "2022-10-20T00:00:00",
+                        "RatePlanID": 33707,
+                        "RoomID": 26997,
+                        "RatesType": {
+                            "Rates": [
+                                {
+                                    "EffectiveDate": "2022-10-15T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 136.00,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 34,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 1,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-16T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 136.00,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 34,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 1,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-17T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 136.00,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 34,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 1,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-18T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 136.00,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 34,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 1,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-19T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 136.00,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 34,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 1,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                }
+                            ]
+                        },
+                        "Total": {
+                            "AmountBeforeTax": 680.00,
+                            "AmountAfterTax": 680.00,
+                            "CurrencyCode": 34,
+                            "AmountIncludingMarkup": true,
+                            "AmountIsPackage": false,
+                            "ChargeType": 18,
+                            "TPA_Extensions": {
+                                "ApprovalInvoiced": null,
+                                "Services": null,
+                                "GuestsTotalRate": null,
+                                "Rates": null,
+                                "TotalDiscountValue": 120.00,
+                                "IsPreferredHotel": null
+                            },
+                            "Taxes": null
+                        },
+                        "AdvanceBookingRestriction": null,
+                        "ServiceRPHs": [],
+                        "Discount": null,
+                        "PromotionCode": null,
+                        "GroupCode": null,
+                        "TPA_Extensions": {
+                            "ApprovalInvoiced": null,
+                            "Services": null,
+                            "GuestsTotalRate": null,
+                            "Rates": null,
+                            "TotalDiscountValue": null,
+                            "IsPreferredHotel": null,
+                            "OccupationFor": {
+                                "Adults": 2,
+                                "Childs": 2
+                            }
+                        },
+                        "Availability": [
+                            {
+                                "AvailabilityStatus": "AvailableForSale",
+                                "WarningRPH": null
+                            }
+                        ]
+                    },
+                    {
+                        "RoomStayCandidateRPH": 0,
+                        "EffectiveDate": "2022-10-15T00:00:00",
+                        "ExpireDate": "2022-10-20T00:00:00",
+                        "RatePlanID": 34613,
+                        "RoomID": 26997,
+                        "RatesType": {
+                            "Rates": [
+                                {
+                                    "EffectiveDate": "2022-10-15T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 375.10,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 298,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-16T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 375.10,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 300,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-17T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 375.10,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 300,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-18T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 375.10,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 300,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                },
+                                {
+                                    "EffectiveDate": "2022-10-19T00:00:00",
+                                    "MinLOS": null,
+                                    "MaxLOS": null,
+                                    "Total": {
+                                        "AmountBeforeTax": 375.10,
+                                        "AmountAfterTax": 0.0,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": true,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 19,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AgeQualifyingCode": null,
+                                    "MinAge": null,
+                                    "MaxAge": null,
+                                    "MinGuestApplicable": null,
+                                    "MaxGuestApplicable": null,
+                                    "Status": null,
+                                    "NumberOfUnits": 300,
+                                    "MinAdvancedBookingOffset": null,
+                                    "StayThrough": null,
+                                    "Duration": null,
+                                    "FPLOS": null
+                                }
+                            ]
+                        },
+                        "Total": {
+                            "AmountBeforeTax": 1875.50,
+                            "AmountAfterTax": 1969.28,
+                            "CurrencyCode": 16,
+                            "AmountIncludingMarkup": true,
+                            "AmountIsPackage": false,
+                            "ChargeType": 18,
+                            "TPA_Extensions": null,
+                            "Taxes": [
+                                {
+                                    "Name": "ISS",
+                                    "Description": "Imposto sob serviço",
+                                    "Amount": 93.78,
+                                    "CurrencyCode": 16,
+                                    "ID": 84
+                                }
+                            ]
+                        },
+                        "AdvanceBookingRestriction": null,
+                        "ServiceRPHs": [
+                            {
+                                "RPH": 13172,
+                                "IsPerRoom": false
+                            }
+                        ],
+                        "Discount": null,
+                        "PromotionCode": null,
+                        "GroupCode": null,
+                        "TPA_Extensions": {
+                            "ApprovalInvoiced": null,
+                            "Services": null,
+                            "GuestsTotalRate": null,
+                            "Rates": null,
+                            "TotalDiscountValue": null,
+                            "IsPreferredHotel": null,
+                            "OccupationFor": {
+                                "Adults": 2,
+                                "Childs": 2
+                            }
+                        },
+                        "Availability": [
+                            {
+                                "AvailabilityStatus": "AvailableForSale",
+                                "WarningRPH": null
+                            }
+                        ]
+                    }
+                ],
+                "Total": {
+                    "AmountBeforeTax": 680.00,
+                    "AmountAfterTax": 680.00,
+                    "CurrencyCode": 34,
+                    "AmountIncludingMarkup": true,
+                    "AmountIsPackage": false,
+                    "ChargeType": 12,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                },
+                "GuestCountsType": null,
+                "BasicPropertyInfo": {
+                    "CurrencyCode": 34,
+                    "Position": {
+                        "Latitude": "-23.5475",
+                        "Longitude": "-46.63611"
+                    },
+                    "Address": {
+                        "CountryCode": 40,
+                        "StateProvCode": 6362053,
+                        "CityCode": 2851556,
+                        "AddressLine": "Rua do Hotel 1054\r\nBrooklin",
+                        "CityName": null,
+                        "PostalCode": null,
+                        "StateProv": null,
+                        "CountryName": null,
+                        "ZoneCode": null,
+                        "ZoneName": null
+                    },
+                    "ContactNumbersType": null,
+                    "Award": {
+                        "Rating": 4,
+                        "Name": null
+                    },
+                    "HotelAmenities": null,
+                    "Policy": null,
+                    "HotelRef": {
+                        "HotelCode": 1054,
+                        "ChainCode": 986,
+                        "HotelName": "Hotel Cert 1054",
+                        "BrandName": null,
+                        "ChainName": "Omnibees"
+                    },
+                    "VendorMessagesType": null,
+                    "ImageURL": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/12592.jpg"
+                },
+                "Reference": null,
+                "CommentsType": null,
+                "SpecialRequestsType": null,
+                "IndexNumber": null,
+                "RoomStayStatus": null,
+                "TPA_Extensions": {
+                    "ApprovalInvoiced": null,
+                    "Services": null,
+                    "GuestsTotalRate": null,
+                    "Rates": null,
+                    "TotalDiscountValue": null,
+                    "IsPreferredHotel": null,
+                    "SupplierCode": "C30463_20319"
+                },
+                "Guarantees": null,
+                "RoomStayCandidateRPH": null,
+                "AvailabilityStatus": null,
+                "WarningRPH": null,
+                "RoomStayLanguage": 8
+            }
+        ],
+        "MoreIndicator": false
+    },
+    "Services": [
+        {
+            "ServicePricingType": 21,
+            "ServiceRPH": 13172,
+            "RatePlanCode": null,
+            "Quantity": 0,
+            "RequestIndicator": false,
+            "ID": 13172,
+            "ServiceDescription": {
+                "Name": "All Inclusive",
+                "Language": 8,
+                "Description": null,
+                "ImageURL": null
+            },
+            "Price": [
+                {
+                    "Start": null,
+                    "Duration": null,
+                    "End": null,
+                    "AmountBeforeTax": 75.00,
+                    "AmountAfterTax": 75.00,
+                    "CurrencyCode": 16
+                }
+            ],
+            "ServiceCategoryCode": 4,
+            "TPA_Extensions": {
+                "Schedules": null,
+                "SortOrder": 0,
+                "SupplierCode": null
+            }
+        }
+    ],
+    "TPA_Extensions": null
+}

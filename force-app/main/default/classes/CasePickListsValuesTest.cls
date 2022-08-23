@@ -1,0 +1,26 @@
+@isTest
+public class CasePickListsValuesTest {
+
+    @isTest
+    public static void acertarConstantesTest() {
+        System.assertEquals(CasePickListsValues.ATIVO, 'Ativo');
+        System.assertEquals(CasePickListsValues.RECEPTIVO, 'Receptivo');
+        System.assertEquals(CasePickListsValues.PRIMEIRO_NIVEL, '1º Nível');
+        System.assertEquals(CasePickListsValues.SEGUNDO_NIVEL, '2º Nível');
+        System.assertEquals(CasePickListsValues.AUTOMATICO, 'Automático');
+        System.assertEquals(CasePickListsValues.NOVO, 'Novo');
+        System.assertEquals(CasePickListsValues.FINALIZADO, 'Finalizado');
+        System.assertEquals(CasePickListsValues.EM_ANDAMENTO, 'Em andamento');
+        System.assertEquals(CasePickListsValues.CANCELAMENTO_CREDITO, 'Cancelamento voluntário crédito');
+        System.assertEquals(CasePickListsValues.CANCELAMENTO_DEBITO, 'Cancelamento voluntário débito');
+        System.assertEquals(CasePickListsValues.CANCELAMENTO_QUITADO, 'Cancelamento voluntário quitado');
+        System.assertEquals(CasePickListsValues.AUTOMACAO, 'Automação');
+        System.assertEquals(CasePickListsValues.SAC, 'SAC');
+        System.assertEquals(CasePickListsValues.PRIORIDADE_ALTA, 'Alta');
+        System.assertEquals(CasePickListsValues.PRIORIDADE_MEDIA, 'Média');
+        System.assertEquals(CasePickListsValues.PRIORIDADE_BAIXA, 'Baixa');
+        System.assertEquals(CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS, 'Cliente inadimplente em 4 parcelas');
+        System.assertEquals(CasePickListsValues.PARCIAL, 'Parcial');
+        System.assertEquals(CasePickListsValues.TOTAL, 'Total');
+    }
+}

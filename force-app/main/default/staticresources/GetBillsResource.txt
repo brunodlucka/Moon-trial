@@ -1,0 +1,877 @@
+{
+    "bills": [
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "pending",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": "https://sandbox-app.vindi.com.br/customer/bills/6061715?token=b9f03b3e-f3a3-4930-91da-a0509c17bb4f",
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": "6156432",
+                    "status": "paid",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": "2021-11-25T23:59:59.000-03:00",
+                    "print_url": null,
+                    "payment_method_code": "bank_debit",
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                },
+                {
+                    "id": "6156433",
+                    "status": "pending",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": "2021-11-25T23:59:59.000-03:00",
+                    "print_url": "https://sandbox-app.vindi.com.br/customer/charges/5924665?b=6065734&m=6236&t=5b7fda48-1e7c-44a2-a658-ae9c2d3f6059",
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        },
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "paid",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": null,
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": "6156434",
+                    "status": "processing",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "print_url": null,
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        },
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "fraud_review",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": null,
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": 615645,
+                    "status": "processing",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "print_url": null,
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        },
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "processing",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": null,
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": "6156435",
+                    "status": "processing",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "print_url": null,
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        },
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "canceled",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": null,
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": "6156436",
+                    "status": "processing",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "print_url": null,
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "D�bito em conta",
+                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "code": "bank_debit",
+                        "type": "PaymentMethod::BankDebit"
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        },
+        {
+            "id": 6061715,
+            "code": null,
+            "amount": "296.45",
+            "installments": 1,
+            "status": "batata",
+            "seen_at": null,
+            "billing_at": null,
+            "due_at": "2021-11-24T23:59:59.000-03:00",
+            "payment_method_code": "bank_debit",
+            "url": null,
+            "created_at": "2021-11-24T11:34:12.000-03:00",
+            "updated_at": "2021-11-24T11:34:12.000-03:00",
+            "bill_items": [
+                {
+                    "id": 12426045,
+                    "amount": "296.45",
+                    "quantity": 7,
+                    "pricing_schema": {
+                        "price": "42.35",
+                        "schema_type": "per_unit"
+                    },
+                    "product": {
+                        "id": 172750,
+                        "name": "Ideal Duplo",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799523,
+                        "product": {
+                            "id": 172750,
+                            "name": "Ideal Duplo",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426046,
+                    "amount": "600.0",
+                    "quantity": 1,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": {
+                        "id": 522086,
+                        "short_format": "R$ 600,00 / unidade",
+                        "price": "600.0",
+                        "minimum_price": null,
+                        "schema_type": "per_unit",
+                        "pricing_ranges": [],
+                        "created_at": "2021-11-24T11:26:50.000-03:00"
+                    },
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Ades�o",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Ades�o",
+                            "code": null
+                        }
+                    },
+                    "discount": null
+                },
+                {
+                    "id": 12426047,
+                    "amount": "-600.0",
+                    "quantity": null,
+                    "pricing_range_id": null,
+                    "description": null,
+                    "pricing_schema": null,
+                    "product": {
+                        "id": 169377,
+                        "name": "Taxa de Adesão",
+                        "code": null
+                    },
+                    "product_item": {
+                        "id": 799524,
+                        "product": {
+                            "id": 169377,
+                            "name": "Taxa de Adesão",
+                            "code": null
+                        }
+                    },
+                    "discount": {
+                        "id": 69587,
+                        "discount_type": "amount",
+                        "percentage": null,
+                        "amount": "600.0",
+                        "quantity": null,
+                        "cycles": 1
+                    }
+                }
+            ],
+            "charges": [
+                {
+                    "id": "6156437",
+                    "status": "processing",
+                    "due_at": "2021-11-24T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "print_url": null,
+                    "payment_method": {
+                        "id": 6556,
+                        "public_name": "Boleto Bancario",
+                        "name": "Boleto Bancario",
+                        "code": "bank_slip",
+                        "type": null
+                    }
+                }
+            ],
+            "customer": {
+                "id": 1270757,
+                "name": "Teste Cotacao 6",
+                "email": "teste@cotacao6.com",
+                "code": null
+            },
+            "period": {
+                "id": 6025798,
+                "billing_at": "2021-11-24T00:00:00.000-03:00",
+                "cycle": 1,
+                "start_at": "2021-12-10T00:00:00.000-03:00",
+                "end_at": "2022-01-09T23:59:59.000-03:00",
+                "duration": 2678399
+            },
+            "subscription": {
+                "id": 566857,
+                "code": null,
+                "plan": {
+                    "id": 63984,
+                    "name": "Montreal Viagens",
+                    "code": null
+                },
+                "customer": {
+                    "id": 1270757,
+                    "name": "Teste Cotacao 6",
+                    "email": "teste@cotacao6.com",
+                    "code": null
+                }
+            }
+        }
+    ]
+}

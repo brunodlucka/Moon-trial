@@ -1,0 +1,170 @@
+/**
+ * @Author: Gabriel Oliveira
+ * @Descrição: Repositorio do objeto Case
+ * @Data: 10/11/2021
+ */
+
+public class CaseRepository extends AbstractRepository {
+    public Case obterPorId (Id idDoCaso) {
+        List<Case> casos = [
+            SELECT Id,
+                CaseNumber,
+                AccountId,
+                Account.Id,
+                Account.Name,
+                Account.Id_SAP__c,
+                Account.Id_Vindi__c,
+                Assinatura__c,
+                Assinatura_Gerada__c,
+                ContactId,
+                Credito__c,
+                Protocolo__c,
+                Nivel_de_atendimento__c,
+                Tipo_de_atendimento__c,
+                Assunto__c,
+                Status,
+                Categoria__c,
+                Type,
+                Reason,
+                IsClosed,
+                Subject,
+                Description,
+                Origin,
+                Comments,
+                EntitlementId,
+                RecordTypeId,
+                Multa_por_permanencia_minima__c,
+                Multa_nao_compensatoria__c,
+                Multa_de_Adesao__c,
+                Debitos_pendentes__c,
+                Valor_Diarias_Utilizadas__c,
+                Saldo_Final__c,
+                Motivo_do_cancelamento__c,
+                Tipo_de_cancelamento__c,
+                Valor_pago_da_assinatura__c
+            FROM Case 
+            WHERE Id = :idDoCaso
+        ];
+
+        if (casos.size() > 0) {
+            return casos[0];
+        }
+        
+        return null;
+    }
+
+    public List<Case> obterPorIds(List<Id> casosIds) {
+        return [SELECT Id,
+                        CaseNumber,
+                        AccountId,
+                        Assinatura__c,
+                        Assinatura_Gerada__c,
+                        ContactId,
+                        Credito__c,
+                        Protocolo__c,
+                        Nivel_de_atendimento__c,
+                        Tipo_de_atendimento__c,
+                        Assunto__c,
+                        Status,
+                		Assunto__r.Id_externo__c,
+                        Categoria__c
+        FROM Case 
+        WHERE Id IN: casosIds];
+    }
+
+    public Case obterCasoAbertoPor(String faturaId) {
+        List<Case> casos = [SELECT Id,
+                                CaseNumber,
+                                AccountId,
+                                ContactId,
+                            	Id_Fatura_Vindi__c,
+                                Protocolo__c,
+                                Nivel_de_atendimento__c,
+                                Tipo_de_atendimento__c,
+                                Assunto__c,
+                                Status,
+                                Categoria__c,
+                                Type,
+                                Reason,
+                                IsClosed,
+                                Subject,
+                                Description,
+                                Origin,
+                                Comments,
+                                EntitlementId
+        FROM Case 
+        WHERE Id_Fatura_Vindi__c =: faturaId
+        AND IsClosed =: false];
+
+        if (casos.size() > 0) {
+            return casos[0];
+        }
+        return null;
+    }
+
+    public List<Case> obterCasosDeSegundoNivelAbertosOuFechadosRecentementeDa(Account conta, Date diaFechadoRecente) {
+        return [SELECT Id,
+                        CaseNumber,
+                        Protocolo__r.Name,
+                        Categoria__c,
+                        Status,
+                        Assunto__r.Name,
+                        CreatedDate,
+                        ClosedDate,
+                        isClosed,
+                        Data_destino__c
+                FROM Case
+                WHERE AccountId =: conta.Id
+                AND Nivel_de_atendimento__c =: CasePickListsValues.SEGUNDO_NIVEL
+                AND Assunto__r.Envio_de_email__c = true
+                AND ((IsClosed = false 
+                OR (IsClosed = true
+                AND ClosedDate >=: diaFechadoRecente)))];
+    }
+
+    public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){
+        List<Case> caso = [ SELECT ID,
+                        Status,
+                        Id_Fatura_Vindi__c,
+                        OwnerId,
+                        RecordTypeId
+                        FROM Case
+                        WHERE Id_Fatura_Vindi__c =: idFatura AND
+                              RecordTypeId =: ConfiguracaoEmpresaUtils.COBRANCA_CASO_RT AND
+                              Status !=: CasePickListsValues.FINALIZADO
+                        LIMIT 1];
+        if(caso.size()>0){
+            return caso[0];
+        }
+        return null;
+    }
+
+
+    public List<Case> obterCasosInadimplentesAbertoPor(List<Id> accountIds) {
+        return [SELECT Id,
+                    AccountId,
+                    Assunto__r.Id_externo__c,
+                    IsClosed,
+                    Vencimento_da_fatura__c,
+                	Id_Fatura_Vindi__c
+                FROM Case 
+                WHERE AccountId IN : accountIds
+                AND Assunto__r.Id_externo__c = 'AS-0083'
+                AND IsClosed =: false
+                ORDER BY Vencimento_da_fatura__c];
+    }
+
+    public Case obterCasoPor(String faturaId) {
+        List<Case> casos = [SELECT Id,
+                            	Id_Fatura_Vindi__c,
+                                Assunto__r.Id_externo__c
+        FROM Case 
+        WHERE Id_Fatura_Vindi__c =: faturaId
+        AND Assunto__r.Id_externo__c = 'AS-0083'];
+
+        if (casos.size() > 0) {
+            return casos[0];
+        }
+        return null;
+    }
+}

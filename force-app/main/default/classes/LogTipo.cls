@@ -1,0 +1,18 @@
+public class LogTipo {
+    public static final String EXCECAO = 'Exceção';
+    public static final String INTEGRACAO_VINDI = 'Integração Vindi';
+    public static final String INTEGRACAO_OMNIBEES = 'Integração Omnibees';
+    public static final String INTEGRACAO_SITE_MONTREAL = 'Integração Site Montreal';
+    public static final String INTEGRACAO_LOGIN_SAP = 'Integração Login SAP';
+    public static final String INTEGRACAO_SAP = 'Integração SAP';
+    public static final String INTEGRACAO_PARCELA_SAP = 'Integração Parcela SAP';
+    public static final String INTEGRACAO_ADIMPLENCIA_SAP = 'Integração Cliente Adimplente SAP';
+    public static final String INTEGRACAO_ADIMPLENCIA_VINDI = 'Integração Cliente Adimplente Vindi';
+    public static final String INTEGRACAO_ATUALIZACAO_OPORTUNIDADE = 'Integração Atualização Oportunidade';
+    public static final String WEBHOOK_FATURA_EMITIDA = 'WebHook Fatura Emitida';
+    public static final String WEBHOOK_FATURA_PAGA = 'WebHook Fatura Paga';
+    public static final String WEBHOOK_COBRANCA_REJEITADA = 'WebHook Cobrança Rejeitada';
+    public static final String OBTER_TOKEN_AUTENTICACAO = 'Obter Token Autenticação';
+    public static final String CONSULTA_SERASA = 'Consulta Serasa';
+    public static final String TAREFAS_AGENDADAS ='Tarefas Agendadas';
+}

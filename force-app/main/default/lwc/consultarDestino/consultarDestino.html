@@ -1,0 +1,48 @@
+<template>
+    <div class="left">
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                        <div data-id="listboxOptions"
+                            class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded="true"
+                            aria-haspopup="listbox" role="combobox">
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                role="none">
+                                 <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left inputDestino">
+                                    <lightning-icon size="x-small" class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default iconeDestino" icon-name="utility:checkin"></lightning-icon>
+                                    <input type="text" class="slds-input margin inputDestino iconeDestino" data-id="destino" id="date-input-id-1"  aria-controls="listboxOptions"  value={destino} onblur={handleOnBlur} onkeyup={handleChangeDestino} placeholder="Hotel ou Cidade" />
+                                </div>
+                            </div>
+                            <div class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                role="listbox">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                    <template if:true={listDestinosExibicao}>
+                                        <template for:each={listDestinosExibicao} for:item="destino">
+                                            <li key={destino.id} data-id={destino.id} data-control={destino.nomePadrao} role="presentation"
+                                                class="slds-listbox__item" onmousedown={handleSelectedDestino}>
+                                                <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                    role="option">
+                                                    <c-opcao-destino destino={destino}></c-opcao-destino>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </template>
+                                    <template if:false={listDestinosExibicao}>
+                                        <li role="presentation" class="slds-listbox__item">
+                                            <div class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                role="option">
+                                                <span class="slds-media__body">
+                                                    <span
+                                                        class="slds-listbox__option-text slds-listbox__option-text_entity">Nenhuma cidade ou hotel
+                                                        encontrado.</span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+</template>

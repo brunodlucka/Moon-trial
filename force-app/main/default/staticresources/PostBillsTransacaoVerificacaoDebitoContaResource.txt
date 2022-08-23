@@ -1,0 +1,52 @@
+{
+    "bill": {
+        "id": 5737559,
+        "code": null,
+        "amount": "0.5",
+        "installments": 1,
+        "status": "scheduled",
+        "seen_at": null,
+        "customer_id": 1260087,
+        "billing_at": "2021-10-18T00:00:00.000-03:00",
+        "due_at": null,
+        "created_at": "2021-10-11T10:33:01.000-03:00",
+        "updated_at": "2021-10-11T10:33:01.000-03:00",
+        "bill_items": [
+            {
+                "id": 12030088,
+                "amount": "0.5",
+                "quantity": 1,
+                "pricing_range_id": null,
+                "description": null,
+                "pricing_schema": {
+                    "id": 505578,
+                    "short_format": "R$ 0,50 / unidade",
+                    "price": "0.5",
+                    "minimum_price": null,
+                    "schema_type": "per_unit",
+                    "pricing_ranges": [],
+                    "created_at": "2021-10-11T10:33:01.000-03:00"
+                },
+                "product": {
+                    "id": 1236,
+                    "name": "Taxa de Verifica��o",
+                    "code": null
+                },
+                "product_item": null,
+                "discount": null
+            }
+        ],
+        "charges": [],
+        "customer": {
+            "id": 1260087,
+            "name": "Test Account",
+            "email": "email@test.com",
+            "code": null
+        },
+        "period": null,
+        "subscription": null,
+        "metadata": {},
+        "payment_profile": null,
+        "payment_condition": null
+    }
+}

@@ -1,0 +1,150 @@
+@isTest
+public class GerenciaFaturaVindiControllerTest {
+
+    @TestSetup
+    public static void criarDadosTest() {
+        Account conta = TestUtils.criarConta(true);
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+
+        Request_Parameters__c request2 = new Request_Parameters__c();
+        request2.Name = 'ReemiteCobrancaVindi';
+        request2.Endpoint__c = '/charges';
+        request2.Content_Type__c = 'Application/json';
+        request2.Method__c = 'POST';
+        request2.TimeOut__c = 20000;
+        request2.Named_Credential__c = 'Vindi';
+
+        insert new List<Request_Parameters__c>{request, request2};
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'Remetente';
+        empresa.Valor__c = 'naoresponda@empresa.com.br';
+
+        Empresa__c empresa2 = new Empresa__c();
+        empresa2.Name = 'AssuntoDoEmailDeBoletos';
+        empresa2.Valor__c = '[Montreal Viagens] Segunda via de boleto';
+        
+        Empresa__c empresa3 = new Empresa__c();
+        empresa3.Name = 'AssuntoEmailExtratoFinanceiro';
+        empresa3.Valor__c = '[Montreal Viagens] Extrato financeiro';
+
+        insert new List<Empresa__c>{empresa, empresa2, empresa3};
+    }
+
+    @isTest
+    public static void consultarPorIdContratoPaiTest() {
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
+        GerenciaFaturaVindiUseCase.DetalhesFaturaDTO detalhesFatura = GerenciaFaturaVindiController.consultarFaturas(contratoPai.Id);
+        Test.stopTest();
+
+        System.assertEquals(6, detalhesFatura.faturas.size());
+        System.assert(detalhesFatura.faturas[0].id == '6061715');
+    }
+
+    @isTest
+    public static void idContratoPaiInvalidoDeveGerarLogExcecaoTest() {
+        Account conta = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Account];
+        String idVazio = '';
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostAssinaturaFailResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
+        GerenciaFaturaVindiUseCase.DetalhesFaturaDTO detalhesFatura = GerenciaFaturaVindiController.consultarFaturas(idVazio);
+        Test.stopTest();
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.assert(log != null, 'Deveria ter gerado um log de exceção');
+    }
+
+    @isTest
+    public static void reemitirCobrancaTest() {
+        String idCobrancaAberta = '6156432';
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostReissueResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
+        GerenciaFaturaVindiUseCase.CobrancaDTO cobranca = GerenciaFaturaVindiController.reemitirCobranca(idCobrancaAberta);
+        Test.stopTest();
+
+        System.assert(cobranca != null);
+        System.assertEquals('6156435', cobranca.idCobrancaBoleto);
+        System.assertEquals('pending', cobranca.status);
+        System.assertEquals('https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912', cobranca.urlBoleto);
+        System.assertEquals('bank_slip', cobranca.formaPagamento);
+    }
+
+    @isTest
+    public static void reemitirCobrancaComIdInvalidoDeveGerarLogExcecaoTest() {
+        String idCobrancaAberta = '+';
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PostReissueFailResource');
+        mock.setStatusCode(500);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
+        GerenciaFaturaVindiUseCase.CobrancaDTO cobranca = GerenciaFaturaVindiController.reemitirCobranca('   ');
+        Test.stopTest();
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.assert(log != null, 'Deveria ter gerado um log de exceção');
+    }
+
+    @isTest
+    public static void enviarEmailBoletoTest() {
+        Account conta = [SELECT Id, Name, Email__c FROM Account];
+        conta.Email__c = 'gabrieltesteint28@teste.com';
+        update conta;
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Conta__c FROM Contrato_Pai__c];
+
+        String urlBoleto = 'https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912';
+
+        GerenciaFaturaVindiController.enviarEmailBoleto(contratoPai.Id, urlBoleto);
+    }
+
+    @isTest
+    public static void contaInvalidaDeveGerarLogExcecaoAoEnviarEmailBoletoTest() {
+        Account conta = [SELECT Id, Name, Email__c FROM Account];
+        conta.Email__c = '';
+        update conta;
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Conta__c FROM Contrato_Pai__c];
+
+        String urlBoleto = 'https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912';
+
+        GerenciaFaturaVindiController.enviarEmailBoleto(conta.Id, urlBoleto);
+    }
+
+    @isTest
+    public static void obterContratoPaiDaContaTest() {
+        Account conta = [SELECT Id, Name, Email__c FROM Account];
+        Contrato_Pai__c contratoPai = [SELECT Id, Name, Conta__c FROM Contrato_Pai__c];
+
+        String idContratoPai = GerenciaFaturaVindiController.obterContratoPaiDaConta(conta.Id);
+
+        System.assertEquals(contratoPai.Id, idContratoPai);
+    }
+}

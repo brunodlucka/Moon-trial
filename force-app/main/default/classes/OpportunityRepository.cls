@@ -1,0 +1,150 @@
+public class OpportunityRepository extends AbstractRepository {
+
+    public Opportunity obterPorId(String opportunityId) {
+        return [SELECT 
+                        Id,
+                        AccountId,
+                        ContactId,
+                        Amount,
+                        StageName,
+                        IdVindiPerfilPagamento__c,
+                        Forma_de_Pagamento__c,
+                        Assinatura_Para_Renovacao_Escolhida__c,
+                        Credito_de_Upgrade__c,
+                        Assinatura_para_Upgrade__c,
+                        Caso_de_Upgrade__c,
+                        Em_Analise_de_Credito__c,
+                        Bypass_Validacao__c,
+                        Data_de_Vencimento__c,
+                        Parecer_do_Analista__c,
+                        CPF__c,
+                        Tipo_da_Oportunidade__c,
+                        SBQQ__Contracted__c,
+                        Data_do_Limite_de_Credito__c
+                FROM Opportunity
+                WHERE Id =: opportunityId];
+    }
+
+    public List<Opportunity> obterPorIds(List<String> opportunityIds) {
+        return [SELECT 
+                        Id,
+                        AccountId,
+                        Amount,
+                        StageName,
+                        IdVindiPerfilPagamento__c,
+                        Forma_de_Pagamento__c,
+                        Em_Analise_de_Credito__c,
+                        Bypass_Validacao__c,
+                        Data_de_Vencimento__c,
+                        Parecer_do_Analista__c,
+                        CPF__c,
+                        Tipo_da_Oportunidade__c,
+                        SBQQ__Contracted__c,
+                        Data_do_Limite_de_Credito__c
+                FROM Opportunity
+                WHERE Id IN : opportunityIds];
+    }
+
+    public Opportunity obterPor(String opportunityId) {
+        List<Opportunity> opps = [SELECT 
+                                    Id, 
+                                    StageName,
+                                    AccountId,
+                                    IdVindiPerfilPagamento__c,
+                                    Forma_de_Pagamento__c,
+                                    Em_Analise_de_Credito__c,
+                                    Bypass_Validacao__c,
+                                    Data_de_Vencimento__c,
+                                    CPF__c,
+                                  	Data_do_Limite_de_Credito__c
+                            FROM Opportunity
+                            WHERE Id =: opportunityId];
+
+        if(opps.size() > 0)
+            return opps.get(0);
+
+        return null;
+    }
+
+     public List<Opportunity> obterPor(String accountId, List<String> fases) {
+        List<Opportunity> oportunidades = [SELECT 
+                                                    Id,
+                                                    AccountId, 
+                                                    StageName,
+                                                    IdVindiPerfilPagamento__c,
+                                                    Forma_de_Pagamento__c,
+                                                    Em_Analise_de_Credito__c,
+                                                    Bypass_Validacao__c,
+                                                    Data_de_Vencimento__c,
+                                                    CPF__c
+                                            FROM Opportunity
+                                            WHERE AccountId =: accountId
+                                            AND StageName IN: fases];
+        return oportunidades;
+    }
+
+    public Opportunity obterPor(String idVindiFatura, String identificador) {
+        List<Opportunity> oportunidades = [SELECT 
+                                                Id, 
+                                                StageName,
+                                                SBQQ__PrimaryQuote__c,
+                                                IdVindiPerfilPagamento__c,
+                                                Forma_de_Pagamento__c,
+                                                Em_Analise_de_Credito__c,
+                                                Bypass_Validacao__c,
+                                                Data_de_Vencimento__c
+                                            FROM Opportunity
+                                            WHERE IdVindiFatura__c =: idVindiFatura
+                                            AND Epoch_Vindi_Fatura__c =: identificador];
+
+        if(oportunidades.size() > 0)
+            return oportunidades.get(0);
+
+        return null;
+    }
+
+    public List<Opportunity> oportunidadesRenovacaoQueEncerraramOntem() {
+        return [SELECT Id, 
+                    StageName,
+                    SBQQ__PrimaryQuote__c,
+                    IdVindiPerfilPagamento__c,
+                    Forma_de_Pagamento__c,
+                    Em_Analise_de_Credito__c,
+                    Bypass_Validacao__c,
+                    CloseDate,
+                    Tipo_da_Oportunidade__c,
+                    Data_de_Vencimento__c
+                FROM Opportunity
+                WHERE CloseDate =: Date.today().addDays(-1) AND StageName = 'Em Renovação' AND SBQQ__PrimaryQuote__c != null AND Tipo_da_Oportunidade__c = 'Renovação'];
+    }
+
+    public List<Opportunity> obterOportunidadesAbertasOuFechadasRecentementeDa(Account conta) {
+        Date diaFechadoRecente = Date.today().addDays(-15);
+
+        return [SELECT 
+                        Id,
+                        Name,
+                        StageName,
+                        Tipo_da_Oportunidade__c,
+                        SBQQ__PrimaryQuote__r.SBQQ__NetAmount__c,
+                        CloseDate,
+                        CreatedDate
+                FROM Opportunity
+                WHERE AccountId =: conta.Id
+                AND ((IsClosed = false 
+                OR (IsClosed = true
+                AND CloseDate >=: diaFechadoRecente)))];
+    }
+
+    public List<Opportunity> obterOportunidadesDeRenovacaoDeContratosCancelados(List<Contract> contratosCancelados) {
+        return [SELECT
+                    ID,
+                    StageName,
+                    SBQQ__RenewedContract__c,
+                    Bypass_Validacao__c,
+                    Motivo_do_Insucesso__c 
+                    FROM Opportunity
+                    WHERE SBQQ__RenewedContract__c IN: contratosCancelados
+                    AND StageName !=: OpportunityPickListsValues.FECHADOGANHO];
+    }
+}

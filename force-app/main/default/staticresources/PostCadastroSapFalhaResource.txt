@@ -1,0 +1,9 @@
+{
+    "error": {
+        "code": -5002,
+        "message": {
+            "lang": "en-us",
+            "value": "This CPF already exists  , 'SF9876'"
+        }
+    }
+}

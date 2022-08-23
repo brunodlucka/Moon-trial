@@ -1,0 +1,182 @@
+{
+  "subscription": {
+    "id": 551662,
+    "status": "active",
+    "start_at": "2021-10-07T00:00:00.000-03:00",
+    "end_at": null,
+    "next_billing_at": "2021-11-07T00:00:00.000-03:00",
+    "overdue_since": null,
+    "code": null,
+    "cancel_at": null,
+    "interval": "months",
+    "interval_count": 1,
+    "billing_trigger_type": "beginning_of_period",
+    "billing_trigger_day": 0,
+    "billing_cycles": null,
+    "installments": 1,
+    "created_at": "2021-10-07T14:29:14.000-03:00",
+    "updated_at": "2021-10-07T14:29:15.000-03:00",
+    "customer": {
+      "id": 1134525,
+      "name": "Bruno Conta 29/09",
+      "email": "emaildocliente@teste.com",
+      "code": null
+    },
+    "plan": {
+      "id": 63984,
+      "name": "Montreal Viagens",
+      "code": null
+    },
+    "product_items": [
+      {
+        "id": 767162,
+        "status": "active",
+        "uses": 1,
+        "cycles": 12,
+        "quantity": 1,
+        "created_at": "2021-10-07T14:29:14.000-03:00",
+        "updated_at": "2021-10-07T14:29:14.000-03:00",
+        "product": {
+          "id": 159907,
+          "name": "Basico Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 473612,
+          "short_format": "R$ 215,16",
+          "price": "215.16",
+          "minimum_price": null,
+          "schema_type": "flat",
+          "pricing_ranges": [],
+          "created_at": "2021-07-22T09:40:13.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 767163,
+        "status": "active",
+        "uses": 1,
+        "cycles": 12,
+        "quantity": 1,
+        "created_at": "2021-10-07T14:29:14.000-03:00",
+        "updated_at": "2021-10-07T14:29:14.000-03:00",
+        "product": {
+          "id": 160010,
+          "name": "Basico Triplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 473613,
+          "short_format": "R$ 264,84",
+          "price": "264.84",
+          "minimum_price": null,
+          "schema_type": "flat",
+          "pricing_ranges": [],
+          "created_at": "2021-07-22T09:40:25.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 767164,
+        "status": "active",
+        "uses": 1,
+        "cycles": 12,
+        "quantity": 1,
+        "created_at": "2021-10-07T14:29:14.000-03:00",
+        "updated_at": "2021-10-07T14:29:14.000-03:00",
+        "product": {
+          "id": 160011,
+          "name": "Completo Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 473611,
+          "short_format": "R$ 361,68",
+          "price": "361.68",
+          "minimum_price": null,
+          "schema_type": "flat",
+          "pricing_ranges": [],
+          "created_at": "2021-07-22T09:39:57.000-03:00"
+        },
+        "discounts": []
+      },
+      {
+        "id": 767165,
+        "status": "active",
+        "uses": 1,
+        "cycles": null,
+        "quantity": 1,
+        "created_at": "2021-10-07T14:29:14.000-03:00",
+        "updated_at": "2021-10-07T14:29:14.000-03:00",
+        "product": {
+          "id": 169377,
+          "name": "Taxa de Adesao",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 496770,
+          "short_format": "R$ 600,00",
+          "price": "600.0",
+          "minimum_price": null,
+          "schema_type": "flat",
+          "pricing_ranges": [],
+          "created_at": "2021-09-10T10:00:30.000-03:00"
+        },
+        "discounts": []
+      }
+    ],
+    "payment_method": {
+      "id": 6556,
+      "public_name": "Debito em conta",
+      "name": "Debito em Conta (Todos os Bancos)",
+      "code": "bank_debit",
+      "type": "PaymentMethod::BankDebit"
+    },
+    "current_period": {
+      "id": 5748157,
+      "billing_at": "2021-10-07T00:00:00.000-03:00",
+      "cycle": 1,
+      "start_at": "2021-10-07T00:00:00.000-03:00",
+      "end_at": "2021-11-06T23:59:59.000-03:00",
+      "duration": 2678399
+    },
+    "metadata": {},
+    "payment_profile": null,
+    "invoice_split": false
+  },
+  "bill": {
+    "id": 5713066,
+    "code": null,
+    "amount": "1441.68",
+    "installments": 1,
+    "status": "pending",
+    "billing_at": null,
+    "due_at": "2021-10-10T23:59:59.000-03:00",
+    "url": "https://sandbox-app.vindi.com.br/customer/bills/5713066?token=7d34799b-a727-4519-aed9-fe1497c363f5",
+    "created_at": "2021-10-07T14:29:14.000-03:00",
+    "charges": [
+      {
+        "id": 5579190,
+        "amount": "1441.68",
+        "status": "pending",
+        "due_at": "2021-10-10T23:59:59.000-03:00",
+        "paid_at": null,
+        "installments": 1,
+        "attempt_count": 0,
+        "next_attempt": null,
+        "print_url": null,
+        "created_at": "2021-10-07T14:29:14.000-03:00",
+        "updated_at": "2021-10-07T14:29:14.000-03:00",
+        "last_transaction": null,
+        "payment_method": {
+          "id": 6556,
+          "public_name": "Debito em conta",
+          "name": "Debito em Conta (Todos os Bancos)",
+          "code": "bank_debit",
+          "type": "PaymentMethod::BankDebit"
+        }
+      }
+    ],
+    "payment_profile": null
+  }
+}

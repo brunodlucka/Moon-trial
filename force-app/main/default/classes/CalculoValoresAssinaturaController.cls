@@ -1,0 +1,195 @@
+/**
+ * @Author: Gabriel Magelo
+ * @Descrição: Calculo de Valores das Assinaturas Selecionadas
+ *             CalculoValoresAssinaturaController
+ * @Data: 10/03/2022
+ */
+
+global without sharing class CalculoValoresAssinaturaController {
+    private static final String REDUCAO = 'REDUCAO';
+    private static final String DOWNGRADE = 'DOWNGRADE';
+    private static final String UPGRADE = 'UPGRADE';
+    private static final String CANCELAMENTO = 'CANCELAMENTO';
+
+    @InvocableMethod
+    public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
+        List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
+        FlowOutputs flowOutput = new FlowOutputs();
+        try {
+            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
+            FlowInputs input = inputs.get(0);
+
+            SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
+            String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+            String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
+
+            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+
+            CalculadoraValoresAssinaturaUseCase calculadora;
+           
+            if(REDUCAO.equalsIgnoreCase(input.tipoOperacao)) {
+                calculadora  = new CalculadoraReducaoAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses);
+            }else if(DOWNGRADE.equalsIgnoreCase(input.tipoOperacao)) {
+                calculadora = new CalculadoraDowngradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoDowngrade);
+            }else if(UPGRADE.equalsIgnoreCase(input.tipoOperacao)) {
+                calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoUpgrade);
+            }else if(CANCELAMENTO.equalsIgnoreCase(input.tipoOperacao)) {
+                calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, input.numAssinaturasAtivas, input.dataAtivacaoContratoPai);
+            }
+
+            if (input.isentarMultaPermanenciaMinima) {
+                calculadora.isentarMultaPermanenciaMinima();
+            }
+
+            if (input.isentarMultaNaoCompensatoria) {
+                calculadora.isentarMultaNaoCompensatoria();
+            }
+
+            if(input.isentarMultaAdesao != null && input.isentarMultaAdesao) {
+                calculadora.isentarMultaAdesao();
+            }
+
+            CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
+            flowOutput.converterDo(resultado);
+            flowOutputs.add(flowOutput);
+
+            assinaturaCallout.salvarLogs(null);
+        } catch (Exception e) {
+            new Log().excecao(e);
+        }
+        return flowOutputs;
+    }
+
+    global class FlowInputs {
+        @InvocableVariable
+        public String assinaturaId;//Id da Assinatura
+
+        @InvocableVariable
+        public Integer diasAlterados;//Diarias Nao Utilizadas
+
+        @InvocableVariable
+        public String tipoOperacao;//Cancelamento
+
+        @InvocableVariable
+        public Boolean isentarMultaNaoCompensatoria; //Caixa Tela
+
+        @InvocableVariable
+        public Boolean isentarMultaPermanenciaMinima;//Caixa Tela
+
+        // específico cancelamento
+        @InvocableVariable
+        public Integer numAssinaturasAtivas;//ContadorAssAtivas
+
+        @InvocableVariable
+        public Boolean isentarMultaAdesao;//Caixa Tela
+
+        @InvocableVariable
+        public Date dataAtivacaoContratoPai;//Data Inicio
+        // específico cancelamento
+
+        // específico downgrade
+        @InvocableVariable
+        public Decimal valorProdutoDowngrade;
+        // específico downgrade
+
+        // específico upgrade
+        @InvocableVariable
+        public Decimal valorProdutoUpgrade;
+        // específico upgrade
+
+    }
+
+    global class FlowOutputs {
+        @InvocableVariable (label = 'ciclo atual' required = true)
+        public Integer cicloAtual;
+        
+        @InvocableVariable (label = 'Total ciclos' required = true)
+        public Integer totalCiclos;
+
+        @InvocableVariable (label = 'Multa não compensatória' required = true)
+        public Decimal multaNaoCompensatoria;
+
+        @InvocableVariable (label = 'Multa permanência mínima' required = true)
+        public Decimal multaPermanenciaMinima;
+
+        @InvocableVariable (label = 'Crédito' required = true)
+        public Decimal credito;
+
+        @InvocableVariable (label = 'Nova mensalidade' required = true)
+        public Decimal novaMensalidade;
+
+        @InvocableVariable (label = 'Novo valor total' required = true)
+        public Decimal novoValorTotal;
+
+        @InvocableVariable (label = 'Saldo devedor' required = false)
+        public Decimal saldoDevedor;
+
+        // específico downgrade e upgrade
+        @InvocableVariable (label = 'Nova mensalidade plano atual')
+        public Decimal novaMensalidadePlanoAtual;
+        // específico downgrade e upgrade
+
+        // específico downgrade
+        @InvocableVariable (label = 'Mensalidade plano de downgrade')
+        public Decimal mensalidadePlanoDowngrade;
+        // específico downgrade
+
+        // específico upgrade
+        @InvocableVariable (label = 'Mensalidade plano de upgrade')
+        public Decimal mensalidadePlanoUpgrade;
+        // específico upgrade
+
+        // específico cancelamento
+        @InvocableVariable (label = 'Valor pago do plano a cancelar')
+        public Decimal valorPago;
+
+         @InvocableVariable (label = 'Quantidade de ciclos pagos do plano a cancelar')
+         public Decimal ciclosPagos;
+
+         @InvocableVariable (label = 'Saldo final')
+         public Decimal saldoFinal;
+
+         @InvocableVariable (label = 'Multa de Adesão')
+         public Decimal multaAdesao;
+
+         @InvocableVariable (label = 'Débitos pendentes')
+         public Decimal debitosPendentes;
+
+         @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
+         public List<String> idsMultasEmAberto;
+        // específico cancelamento
+
+        public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
+            this.cicloAtual = resultado.cicloAtual;
+            this.totalCiclos = resultado.totalCiclos;
+            this.multaNaoCompensatoria = resultado.multaNaoCompensatoria;
+            this.multaPermanenciaMinima = resultado.multaPermanenciaMinima;
+            this.credito = resultado.credito;
+            this.novaMensalidade = resultado.novaMensalidade;
+            this.novoValorTotal = resultado.novoValorTotal;
+            this.saldoDevedor = resultado.saldoDevedor;
+
+            // específico downgrade e upgrade
+            this.novaMensalidadePlanoAtual = resultado.novaMensalidadePlanoAtual;
+            // específico downgrade e upgrade
+
+            // específico downgrade
+            this.mensalidadePlanoDowngrade = resultado.mensalidadePlanoDowngrade;
+            // específico downgrade
+
+            // específico upgrade
+            this.mensalidadePlanoUpgrade = resultado.mensalidadePlanoUpgrade;
+            // específico upgrade
+
+            // específico cancelamento
+            this.valorPago = resultado.valorPago;
+            this.ciclosPagos = resultado.ciclosPagos;
+            this.saldoFinal = resultado.saldoFinal;
+            this.multaAdesao = resultado.multaAdesao;
+            this.debitosPendentes = resultado.debitosPendentes;
+            this.idsMultasEmAberto = resultado.idsMultasEmAberto;
+            // específico cancelamento
+        }
+    }
+}

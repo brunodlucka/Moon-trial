@@ -1,0 +1,30 @@
+{
+  "product_item": {
+    "id": "813532",
+    "status": "active",
+    "uses": 0,
+    "cycles": 8,
+    "quantity": 2,
+    "created_at": "2021-12-22T14:21:10.000-03:00",
+    "updated_at": "2021-12-22T14:21:10.000-03:00",
+    "product": {
+      "id": 160010,
+      "name": "Básico Duplo",
+      "code": null
+    },
+    "pricing_schema": {
+      "id": 533221,
+      "short_format": "R$ 66,21 / unidade",
+      "price": "66.21",
+      "minimum_price": null,
+      "schema_type": "per_unit",
+      "pricing_ranges": [
+        
+      ],
+      "created_at": "2021-12-22T14:21:10.000-03:00"
+    },
+    "discounts": [
+      
+    ]
+  }
+}

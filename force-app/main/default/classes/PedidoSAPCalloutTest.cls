@@ -1,0 +1,172 @@
+@isTest 
+public class PedidoSAPCalloutTest {
+
+    @TestSetup 
+    static void setup(){
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+        Request_Parameters__c request = new Request_Parameters__c();
+        request = new Request_Parameters__c();
+        request.name = 'ConsultaPedidosVendaSap';
+        request.Endpoint__c = '/Orders';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'LoginSAP';
+        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.UserName_Login_SAP__c = 'SBOMONTREAL';
+        request.Password_Login_SAP__c = 'Jarvis';
+        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarPedidoVendaSAP';
+        request.Endpoint__c = '/Orders';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarPedidoCompraSAP';
+        request.Endpoint__c = '/PurchaseOrders';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        insert requests;
+    }
+
+    @isTest 
+    static void consultarTest() {
+        Log log = new Log();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidosVendaSapResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173');
+        Test.stopTest();
+
+        System.assertEquals('SFdev000173', response.Value[0].CardCode);
+        System.assertEquals('bost_Open', response.Value[0].DocumentStatus);
+    }
+
+    @isTest 
+    static void consultarPedidosDeClienteSemPedidoAbertoTest() {
+        Log log = new Log();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetPedidosVendaSapVazioResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        PedidoSAPCallout.PedidoResponse response = new PedidoSAPCallout(log).consultar('SFdev000173');
+        Test.stopTest();
+
+        System.assert(response.Value.isEmpty());
+        System.assertEquals(false, response.clienteTemPedidoAberto());
+    }
+
+    @isTest
+    static void criarPedidoVendaTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
+        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+        pedido.DocDueDate = '2022-03-23';
+        pedido.DocDate = '2022-03-23';
+        pedido.NumAtCard = 'Conversão de diárias da Assinatura Nº0000592';
+        pedido.BPL_IDAssignedToInvoice = '1';
+        pedido.DocType = 'I';
+        pedido.ControlAccount = '112010008';
+        pedido.CardCode = 'SFdev-000242';
+        pedido.SequenceSerial = '00000499';
+
+        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+        item.ItemCode = '000401';
+        item.Quantity = 9.0;
+        item.UnitPrice = 708.21;
+        item.LineTotal = 708.21;
+        item.U_ConvertionId = '167';
+        item.U_Category = 'Básico Duplo';
+        item.U_TypeId = '1';
+        item.Usage = '16';
+        item.CostingCode = '11212200';
+        item.AgreementNo = '621126';
+        item.AgreementRowNumber = '1';
+
+        pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>{item};
+
+        Test.startTest();
+        pedido = new PedidoSAPCallout(new Log()).criarPedidoVenda(pedido);
+        Test.stopTest();
+
+        System.assertEquals('229984', pedido.DocEntry);
+        System.assertEquals(true, pedido.pedidoCriado());
+    }
+
+    @isTest
+    static void criarPedidoCompraTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
+        mockCompra.setStaticResource('PostPedidoCompraSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+        pedido.DocDueDate = '2022-03-23';
+        pedido.DocDate = '2022-03-23';
+        pedido.NumAtCard = 'Conversão de diárias da Assinatura Nº0000592';
+        pedido.BPL_IDAssignedToInvoice = '1';
+        pedido.DocType = 'I';
+        pedido.ControlAccount = '112010008';
+        pedido.CardCode = 'C0001315';
+
+        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+        item.ItemCode = '000401';
+        item.Quantity = 9.0;
+        item.UnitPrice = 708.21;
+        item.LineTotal = 708.21;
+        item.U_ConvertionId = '167';
+        item.U_Category = 'Básico Duplo';
+        item.U_TypeId = '1';
+        item.Usage = '40';
+        item.CostingCode = '11212200';
+        item.FreeText = 'Conversão';
+
+        pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>{item};
+
+        Test.startTest();
+        pedido = new PedidoSAPCallout(new Log()).criarPedidoCompra(pedido);
+        Test.stopTest();
+
+        System.assertEquals('137374', pedido.DocEntry);
+        System.assertEquals(true, pedido.pedidoCriado());
+    }
+}

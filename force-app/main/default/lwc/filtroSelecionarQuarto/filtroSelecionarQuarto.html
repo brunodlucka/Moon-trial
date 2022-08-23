@@ -1,0 +1,20 @@
+<template>
+  <div class="slds-col slds-size_12-of-12 slds-grid slds-wrap style=max-width=100%;">
+  <lightning-layout-item padding="around-small" size="12" small-device-size="7" medium-device-size="4" large-device-size="4" class="slds-col divSelecionarDatas slds-grid slds-wrap">
+      <c-calendario-omnibees class="slds-grid slds-gutters slds-wrap slds-col slds-size_1-of-1" ></c-calendario-omnibees>
+  </lightning-layout-item>
+
+  <lightning-layout-item padding="around-small" size="12" small-device-size="12" medium-device-size="4" large-device-size="3" class="slds-col divSelecionarQuartos">
+      <c-selecionar-quartos-omnibees > </c-selecionar-quartos-omnibees>
+    </lightning-layout-item>
+
+    <lightning-layout-item padding="around-small" size="8" small-device-size="6" medium-device-size="4" large-device-size="2" class="slds-grid slds-grid_align-end slds-col slds-form-element divPesquisarHoteis">
+      <button class="slds-grid slds-grid_align-center slds-button slds-button_neutral botaoPesquisa center" title="Pesquisa" onclick={botaoPesquisarFoiClicado}>
+        <lightning-icon class="ytp-button-icon left" icon-name="utility:search" size="x-small"></lightning-icon>
+          <p class="ytp-button-title right">Pesquisar Quartos</p>
+      </button>
+    </lightning-layout-item>
+
+</div>
+
+</template>

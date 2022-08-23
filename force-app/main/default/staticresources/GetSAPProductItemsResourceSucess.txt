@@ -1,0 +1,104 @@
+{
+    "value": [
+        {
+            "ItemCode": "000439",
+            "ItemName": "Reserva de Diarias - Ideal Triplo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000421",
+            "ItemName": "Reserva de Diarias - Requinte",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000008",
+            "ItemName": "Complemento - Adicional de Diarias de Hospedagem",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000398",
+            "ItemName": "Reserva de Diarias - Basico",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000018",
+            "ItemName": "Taxas Administrativo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000015",
+            "ItemName": "Complemento - Ceia de Natal",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000019",
+            "ItemName": "Tarifa Acordo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000004",
+            "ItemName": "Reserva de Diarias - Categoria Conforto Triplo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000020",
+            "ItemName": "Indicacao de Amigo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000006",
+            "ItemName": "Reserva de Diarias - Categoria Empresarial Conforto",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000016",
+            "ItemName": "Complemento - Ceia de Reveillon",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000014",
+            "ItemName": "Servico de intermediacao de hospedagem",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000401",
+            "ItemName": "Reserva de Diarias - Exclusivo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000000",
+            "ItemName": "Taxa de Manutencao",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000399",
+            "ItemName": "Reserva de Diarias - Completo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000011",
+            "ItemName": "Complemento - Alteracao de Periodo Aquisitivo",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000017",
+            "ItemName": "Complemento - Suplemento",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000005",
+            "ItemName": "Reserva de Diarias - Categoria Empresarial Tranquilidade",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000007",
+            "ItemName": "Taxa de Adesao",
+            "Properties1": "tYES"
+        },
+        {
+            "ItemCode": "000010",
+            "ItemName": "Complemento - Alteracao de Categoria",
+            "Properties1": "tYES"
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+  "EchoToken": "c2a686dd-d0b6-456c-a327-263c764285e4",
+  "TimeStamp": "2022-07-06T20:51:48.2387704Z",
+  "Target": 0,
+  "Version": 4.0,
+  "PrimaryLangID": 8,
+  "UniqueID": null,
+  "Comment": null,
+  "Success": {
+    
+  },
+  "WarningsType": null,
+  "ErrorsType": null,
+  "Status": 0,
+  "CancelInfoRS": {
+    "CancelRules": [
+      {
+        "Amount": 0.0,
+        "CurrencyCode": 109
+      }
+    ]
+  },
+  "Segment": null,
+  "RetransmissionIndicator": null,
+  "TransactionIdentifier": null
+}

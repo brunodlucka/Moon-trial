@@ -1,0 +1,27 @@
+.main {
+    margin: 2px;
+}
+
+.titulo {
+    background: rgba(83, 37, 247, 0.356);
+    text-align: center;
+    font-size: 1.0rem;
+    padding: 0.2rem;
+    border-radius: 3px;
+    margin-bottom: 5px;
+}
+
+.perfilAtual {
+    font-weight: 400;
+    font-size: 1rem;
+    color: rgb(102, 102, 102);
+}
+
+.perfilAtual span {
+    font-size: 1rem;
+    color: cadetblue;
+}
+
+.foot {
+    margin-top: 5px;
+}

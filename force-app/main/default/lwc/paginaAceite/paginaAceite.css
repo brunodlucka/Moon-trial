@@ -1,0 +1,114 @@
+.dados-pessoais {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.dados-pessoais-itens {
+    width: 250px;
+    margin-right: auto;
+}
+
+.dados-endereco-iten-small {
+    width: 170px;
+    margin-right: 10px;
+}
+
+.dados-endereco-iten-large {
+    width: 530px;
+    margin-right: auto;
+}
+
+.dados-pagamento {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.dados-pagamento-iten-small {
+    width: 170px;
+    margin-right: 10px;
+}
+
+.dados-pagamento-iten-medium {
+    width: 290px;
+    margin-right: 10px;
+}
+
+.dados-pagamento-iten-large {
+    width: 350px;
+    margin-right: 10px;
+}
+
+.dados-cartao {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: 5px;
+}
+
+.newhr {
+    width: 100%;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.label-info {
+    font-weight: bold;
+}
+
+.mensagemValidacaoContainer {
+    margin-top: 10px;
+    width: auto;
+}
+
+.mensagemValidacao {
+    background: #e9af0c80;
+    padding: 3px;
+    border-radius: 5px;
+}
+
+.mensagemDiaDoDebito  {
+    width: 100%;
+}
+
+.aceite {
+    margin-left: 15px;
+}
+
+.aceite label {
+    font-size: 15px;
+}
+
+.descricaoPlano {
+    font-size: .8rem;
+    color: rgb(20,20,45);
+}
+
+.valorPlano, 
+.diariasContratadas {
+    color: #696969;
+}
+
+.nomePlano {
+    color: #696969;
+}
+
+.totalGeral {
+    color: rgb(20,20,45,.9);
+    font-size: 1rem;
+}
+
+.termos-paragrafo p {
+    font-size: 0.7rem;
+    color: #565C69;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    font-family: Poppins, sans-serif;
+    text-align: justify;
+}
+
+.termos-paragrafo span {
+    font-weight: 800;
+}

@@ -1,0 +1,75 @@
+{
+    "charge": {
+        "id": 6156432,
+        "amount": "3016.44",
+        "status": "canceled",
+        "due_at": "2022-01-10T23:59:59.000-03:00",
+        "paid_at": null,
+        "installments": 1,
+        "attempt_count": 1,
+        "next_attempt": null,
+        "print_url": null,
+        "created_at": "2022-01-04T14:57:01.000-03:00",
+        "updated_at": "2022-01-04T15:03:09.000-03:00",
+        "last_transaction": {
+            "id": 6225310,
+            "transaction_type": "charge",
+            "status": "canceled",
+            "amount": "3016.44",
+            "installments": null,
+            "gateway_message": null,
+            "gateway_response_code": null,
+            "gateway_authorization": "",
+            "gateway_transaction_id": "302",
+            "gateway_response_fields": null,
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2022-01-04T14:57:01.000-03:00",
+            "gateway": {
+                "id": 3312,
+                "connector": null
+            },
+            "payment_profile": {
+                "id": 761205,
+                "holder_name": "GABRIEL TESTE 28 ASSINATURAMONTREALVIASITEUSECASE",
+                "registry_code": "85953446470",
+                "bank_branch": "0452",
+                "bank_account": "17783-5",
+                "card_expiration": null,
+                "allow_as_fallback": null,
+                "card_number_first_six": null,
+                "card_number_last_four": null,
+                "renewed_card": {
+                    "card_number_last_four": null,
+                    "card_expiration": null
+                },
+                "card_renewed_at": null,
+                "token": null,
+                "created_at": "2021-10-14T17:42:50.000-03:00",
+                "payment_company": {
+                    "id": 2,
+                    "name": "Itau",
+                    "code": "itau"
+                }
+            }
+        },
+        "payment_method": {
+            "id": 6556,
+            "public_name": "Debito em conta",
+            "name": "Debito em Conta (Todos os Bancos)",
+            "code": "bank_debit",
+            "type": "PaymentMethod::BankDebit"
+        },
+        "bill": {
+            "id": 5751777,
+            "code": null
+        },
+        "customer": {
+            "id": 1145125,
+            "name": "Gabriel Teste 28 AssinaturaMontrealViaSiteUseCase",
+            "email": "gabrieltesteint28@teste.com",
+            "code": null
+        }
+    }
+}

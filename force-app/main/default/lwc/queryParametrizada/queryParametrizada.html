@@ -1,0 +1,29 @@
+<template>
+    <article class="slds-card">
+        <template if:true={mostrarSpinner}>
+            <lightning-spinner size="small" variant="brand" alternative-text="Carregando"></lightning-spinner>
+        </template>
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <p>{titulo}</p>
+                    </h2>
+                </div>
+            </header>
+            <div if:true={mostrarData}>
+                <h2 class="slds-card__header-title">
+                    <p>
+                        Data fim utilização: <lightning-formatted-date-time value={data} time-zone="UTC" year="numeric" month="numeric" day="numeric"></lightning-formatted-date-time>
+                    </p>
+                </h2>
+            </div>
+        </div>
+        <div class="hr"></div>
+        <lightning-button-icon icon-name="utility:refresh" variant="border-filled" onclick={handleRefresh} class='slds-p-around_xx-small slds-float_right'></lightning-button-icon>
+        <div class="slds-card__body slds-card__body_inner">
+            <p class="slds-text-heading_large">{valor}</p>
+        </div>
+        
+    </article>
+</template>

@@ -1,0 +1,6 @@
+{
+    "odata.metadata": "https://hana.clubemontreal.com.br:50000/b1s/v1/$metadata#B1Sessions/@Element",
+    "SessionId": "a201028a-3b10-11ec-8000-005056b5bd78",
+    "Version": "930210",
+    "SessionTimeout": 30
+}

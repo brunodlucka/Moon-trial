@@ -1,0 +1,118 @@
+<!-- sldsValidatorIgnore -->
+<template>
+
+    <template if:true={loadSpinner}>
+        <lightning-spinner class="slds-align_absolute-center" alternative-text="Carregando quartos..." size="small"></lightning-spinner>
+    </template>
+
+    <lightning-card>
+        <template if:true={temHoteis}>
+
+            <div class="nome-hotel slds-p-left_small">
+                <template if:true={somenteUmHotel}>
+                    <span>{quantidadeDeHoteisEncontrados}</span>
+                </template>
+                <template if:false={somenteUmHotel}>
+                    <span>{quantidadeDeHoteisEncontrados}</span>
+                </template>
+            </div>
+
+            <ul>
+                <template for:each={hoteisFiltrados} for:item="hotel" for:index="indiceDoHotel">
+                    <li key={hotel} class="slds-box slds-box_xx-small">
+                        <lightning-layout multiple-rows>
+
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="3"
+                                large-device-size="3" class="slds-p-around_small">
+                                <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel">
+                            </lightning-layout-item>
+
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="7"
+                                large-device-size="7" class="slds-p-around_small">
+
+                                <lightning-layout multiple-rows>
+
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                        large-device-size="12" class="nome-hotel slds-p-bottom_medium">
+                                        {hotel.nomeDoHotel} {filtroCategoriaHotel}
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                        large-device-size="12" class="local-hotel slds-p-bottom_medium">
+                                        <lightning-icon class="icone-destino" icon-name="utility:checkin" size="small">
+                                        </lightning-icon>
+                                        &nbsp;
+                                        <span>{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                                        large-device-size="12"
+                                        class="descricao-hotel slds-p-right_small slds-p-bottom_small">
+                                        {hotel.descricaoDoHotel}
+                                        <hr>
+
+                                        <h2><Strong>Amenidades do Hotel</Strong></h2>
+                                        <ul>
+                                            <template for:each={hotel.amenidadesHotel} for:item="amenidadeHotel">
+                                            <li key={codigoAmenidadeHotel}>{amenidadeHotel.Code} - {amenidadeHotel.HotelAmenity} </li>
+                                            </template>
+                                        </ul>
+
+                                        <h2><strong>Amenidades do Quarto</strong></h2>
+                                        <ul>
+                                            <template for:each={hotel.amenidadesQuarto} for:item="amenidadeQuarto">
+                                            <li key={codigoAmenidadeQuarto}>{amenidadeQuarto.Code} - {amenidadeQuarto.RoomAmenity}</li>
+                                            </template>
+                                        </ul>
+                                    </lightning-layout-item>
+
+                                    <!-- exclusivo mobile -->
+                                    <lightning-layout-item size="12"
+                                        class="tipo-plano centralizar slds-p-top_small slds-hide_medium">
+                                        PLANO {hotel.classificacaoMinima}
+                                    </lightning-layout-item>
+                                    <!-- exclusivo mobile -->
+
+                                </lightning-layout>
+
+                            </lightning-layout-item>
+
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="2"
+                                large-device-size="2" class="slds-p-around_small">
+
+                                <lightning-layout multiple-rows>
+
+                                    <lightning-layout-item size="12" class="plano slds-show_medium">
+                                        PLANO
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item size="12"
+                                        class="tipo-plano alinhar-direita slds-p-bottom_large slds-show_medium">
+                                        {hotel.classificacaoMinima}
+                                    </lightning-layout-item>
+
+                                    <lightning-layout-item size="12" class="">
+                                        <button variant="destructive" name="verQuartos" title="VER QUARTOS"
+                                            onclick={handleClick} data-indice-do-hotel={indiceDoHotel}
+                                            class="botao-ver-quartos slds-button slds-button_destructive">
+                                            VER QUARTOS
+                                        </button>
+                                    </lightning-layout-item>
+
+                                </lightning-layout>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </li>
+                </template>
+            </ul>
+
+        </template>
+
+        <template if:false={temHoteis}>
+            <div class="nome-hotel slds-p-left_small">
+                <span>Nenhum hotel foi encontrado.</span>
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

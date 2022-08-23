@@ -1,0 +1,73 @@
+table {
+    border-collapse: collapse;
+    margin:0px;
+    width: 100%;
+    table-layout: fixed
+}
+
+.detalhes-produtos {
+    color: black;
+    background-color: #C4C4C4;
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-bottom-color: #dfdfdf;
+}
+
+.divisao-colunas {
+    width:  14.28%;
+}
+
+.primeira-linha {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-bottom-color: #dfdfdf;
+    height:41px
+}
+
+.primeira-linha-selecionada {
+    background-color: #E1E1E1;
+    color: black;
+    font-weight: bold;
+    margin-left: 10px;
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-bottom-color: #dfdfdf;
+    height:41px
+}
+
+.margin-sm-left {
+margin-left: 5px;
+}
+
+.header-detalhes-produtos {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.linhas-detalhes-produtos {
+    font-size: 13px;
+}
+
+.enquadramento-direita {
+    right: 18px;
+}
+
+.enquadramento-direita-menor {
+    right: 10px;
+}
+
+.enquadramento-esquerda-menor {
+    left: 10px;
+}
+
+.altura-botao {
+    height:50%;
+}
+
+.preenchimento-direito {
+    padding-right: 24px;
+}
+
+.preenchimento-direito-maior {
+    padding-right: 32px;
+}

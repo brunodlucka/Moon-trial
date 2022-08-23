@@ -1,0 +1,68 @@
+<apex:page controller="CartaCreditoPdfController" rendered="{!renderizar}" renderAs="pdf">
+  <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontal}" width="160" height="90"/>
+  <br/><br/>
+  <apex:form >
+    <table style="width:100%" border="1px">
+      <tr>
+        <th style="width:10%;text-align:center" rowspan="6">Credor</th> 
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Nome:</b> {!carta.Conta__r.name}</td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>CPF:</b> {!carta.Conta__r.Numero_do_Documento_2__c}</td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Endereço:</b> {!carta.Conta__r.BillingStreet} {!carta.Conta__r.BillingCity}-{!carta.Conta__r.BillingState} {!carta.Conta__r.BillingPostalCode}</td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Celular:</b> {!celularFormatado}</td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Código Cliente:</b> {!carta.Conta__r.Id_Vindi__c}</td>
+      </tr>
+    </table>
+
+    <br/>
+
+    <table style="width:100%" border="1px">
+      <tr>
+        <th style="width:10%;text-align:center" rowspan="4">Carta de Crédito</th> 
+      </tr>
+      <tr>
+          <td style="width:90%"><b>Valor: </b>R
+            <apex:outputText value="{0, Number, Currency}">
+              <apex:param value="{!carta.Valor_disponivel__c}"></apex:param>
+          </apex:outputText>
+        </td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Data de Emissao:</b>
+          <apex:outputtext value="{0, date, dd/MM/yyyy}">
+            <apex:param value="{!carta.Data_de_emissao__c}"></apex:param>
+          </apex:outputtext>
+        </td>
+      </tr>
+      <tr>
+        <td style="width:90%"><b>Data de Validade:</b> 
+          <apex:outputtext value="{0, date, dd/MM/yyyy}">
+            <apex:param value="{!carta.Data_de_validade__c}"></apex:param>
+          </apex:outputtext>
+        </td>
+      </tr>
+    </table>
+    <br/>
+    
+    <p style="font-size: 13px">{!$Label.txtCartaCredito}</p>
+
+    <p style="margin-down:10px;font-size: 13px"><b><u>{!$Label.txtTituloCartaCreditoObsImportantes}</u></b></p>
+
+    <p style="font-size: 13px">{!$Label.txtCartaCreditoObservacoesImportantes_01}</p>
+
+    <p style="font-size: 13px">{!$Label.txtCartaCreditoObservacoesImportantes_02}</p>
+
+    <p style="text-align:center;font-size: 13px">{!rodapeData}</p>
+    <b><p style="text-align:center;font-size: 13px">{!$Label.txtRodapeMontrealCartaCredito}</p></b>
+
+  </apex:form>
+</apex:page>

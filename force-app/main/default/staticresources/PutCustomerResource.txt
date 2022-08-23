@@ -1,0 +1,37 @@
+{
+    "customer": {
+        "id": 1133263,
+        "name": "Teodoro Eclesiastico Petronio",
+        "email": "petronio@teste.com",
+        "registry_code": "96795956091",
+        "code": null,
+        "notes": null,
+        "status": "inactive",
+        "created_at": "2021-09-14T08:55:00.000-03:00",
+        "updated_at": "2021-09-14T10:21:52.000-03:00",
+        "metadata": {},
+        "address": {
+            "street": "Rua Padre Cicero Romao Batista",
+            "number": null,
+            "additional_details": null,
+            "zipcode": "02675031",
+            "neighborhood": "Liberdade",
+            "city": "Barueri",
+            "state": "SP",
+            "country": "BR"
+        },
+        "phones": [
+            {
+                "id": 286187,
+                "phone_type": "mobile",
+                "number": "11990039000"
+            },
+            {
+                "id": 286188,
+                "phone_type": "landline",
+                "number": "1190039002",
+                "extension": "908088"
+            }
+        ]
+    }
+}

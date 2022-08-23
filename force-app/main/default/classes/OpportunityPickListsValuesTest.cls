@@ -1,0 +1,32 @@
+@isTest
+public class OpportunityPickListsValuesTest {
+
+    @isTest
+    public static void acertarConstantesTest() {
+        System.assertEquals('Fechado Ganho', OpportunityPickListsValues.FECHADOGANHO);
+        System.assertEquals('Fechado Perdido', OpportunityPickListsValues.FECHADOPERDIDO);
+        System.assertEquals('Análise de Crédito', OpportunityPickListsValues.ANALISE_CREDITO);
+        System.assertEquals('Negociação', OpportunityPickListsValues.NEGOCIACAO);
+        System.assertEquals('Aguardando Aceite', OpportunityPickListsValues.AGUARDANDO_ACEITE);
+        System.assertEquals('Validação de Dados Bancários', OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS);
+        System.assertEquals('Pendente', OpportunityPickListsValues.PENDENTE);
+        System.assertEquals('Cotação Criada', OpportunityPickListsValues.COTACAO_CRIADA);
+        System.assertEquals('Oportunidade Nova', OpportunityPickListsValues.OPORTUNIDADE_NOVA);
+        System.assertEquals('Débito em Conta', OpportunityPickListsValues.DEBITO_CONTA);
+        System.assertEquals('Cartão de Crédito', OpportunityPickListsValues.CARTAO_CREDITO);
+        System.assertEquals('Boleto', OpportunityPickListsValues.BOLETO);
+        System.assertEquals('Site', OpportunityPickListsValues.SITE);
+        System.assertEquals('RD Station', OpportunityPickListsValues.RD_STATION);
+        System.assertEquals('Adesão', OpportunityPickListsValues.ADESAO);
+        System.assertEquals('Upsell', OpportunityPickListsValues.UPSELL);
+        System.assertEquals('Reativação', OpportunityPickListsValues.REATIVACAO);
+        System.assertEquals('Renovação', OpportunityPickListsValues.RENOVACAO);
+        System.assertEquals('Upgrade de Plano', OpportunityPickListsValues.UPGRADE_PLANO);
+        System.assertEquals('Adição de Diárias', OpportunityPickListsValues.ADESAO_DIARIAS);
+        System.assertEquals('Análise de Crédito', OpportunityPickListsValues.ANALISE_DE_CREDITO);
+        System.assertEquals('Aprovado', OpportunityPickListsValues.APROVADO);
+        System.assertEquals('Assinatura Atual', OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL);
+        System.assertEquals('Assinatura Upgrade/Downgrade', OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE);
+        System.assertEquals('Cancelamento do contrato filho', OpportunityPickListsValues.CANCELAMENTO_CONTRATO_FILHO);
+    }
+}

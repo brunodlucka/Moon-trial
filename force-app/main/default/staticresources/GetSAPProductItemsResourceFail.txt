@@ -1,0 +1,9 @@
+{
+    "error": {
+        "code": -1000,
+        "message": {
+            "lang": "en-us",
+            "value": "Property 'Propertiesr' of 'Item'is invalid"
+        }
+    }
+}

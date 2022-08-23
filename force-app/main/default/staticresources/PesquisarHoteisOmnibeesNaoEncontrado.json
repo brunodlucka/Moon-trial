@@ -1,0 +1,45 @@
+{
+    "EchoToken": "b4a7be2b-5ab1-4162-a956-6b6a3c8c5b92",
+    "TimeStamp": "2022-06-10T17:24:23.3150114Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": null,
+    "MaxResponses": 10,
+    "PageNumber": 1,
+    "Success": {},
+    "WarningsType": null,
+    "ErrorsType": null,
+    "Criteria": {
+        "AvailableOnlyIndicator": true,
+        "Criterion": {
+            "Position": null,
+            "Address": {
+                "CountryCode": null,
+                "StateProvCode": 0,
+                "CityCode": null,
+                "AddressLine": null,
+                "CityName": null,
+                "PostalCode": null,
+                "StateProv": null,
+                "CountryName": null,
+                "ZoneCode": null,
+                "ZoneName": null
+            },
+            "HotelRefs": null,
+            "Radius": null,
+            "HotelAmenity": null,
+            "RoomAmenity": null,
+            "Award": null,
+            "ProfilesType": null,
+            "RateRanges": null,
+            "StayDateRange": null,
+            "RoomStayCandidatesType": null,
+            "RatePlanCandidatesType": null,
+            "Location": null,
+            "GetPricesPerGuest": false,
+            "TPA_Extensions": null,
+            "InfoSource": null
+        }
+    },
+    "PropertiesType": null
+}

@@ -1,0 +1,18 @@
+/*.slds-button_icon-bare, .slds-button--icon-bare, .slds-button_icon{
+    color:rgb(220 70 70);
+}*/
+/*.slds-form-element__label {
+    display : none;
+    visibility : hidden;
+}*/
+input[name="input8"] {
+    border-radius: 3px;
+    border: solid 1px;
+    border-color: #BF0000;
+    padding-left: 12px;
+    /*padding-right: 12px;*/
+}
+button[title="Selecione uma data para undefined"] {
+    color: #BF0000;
+}
+

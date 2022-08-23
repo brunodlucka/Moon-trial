@@ -1,0 +1,125 @@
+:host {
+    max-width: 100%;
+    position: relative;
+    z-index: 1;
+}
+.divListagemQuartos {
+    border: 1px solid #BF0000;
+    margin-left: 0px;
+    margin-right: 0px;
+    text-align: justify;
+}
+.descriptiveText {
+    font-size: 24px;
+    text-align: left;
+}
+.descriptionRoom {
+    font-size: 13px;
+    text-align: justify;
+}
+.descriptionRoom p {
+    margin: 5px;
+}
+.roomAmenities {
+    font-size: 13px;
+    color: #BF0000;
+}
+.classificacaoQuarto {
+    text-align: end;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #4D869E;
+}
+.divTarifas {
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+.ultimo-elemento li:last-child {
+    border: none;
+    padding-bottom: 5px;
+}
+.list-first {
+    border-bottom: 1px solid #BF0000;
+    padding-top: 5px;
+    padding-bottom: 10px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.navbar {
+    overflow: hidden;
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 175px;
+    /* height: 50px; */
+    z-index: 10;
+    /* width: 100%; */
+    margin-left: 0px;
+}
+.navbarComunidade {
+    overflow: hidden;
+    background-color: #FFFFFF;
+    position: sticky;
+    top: 0%;
+    /* height: 50px; */
+    z-index: 10;
+    /* width: 100%; */
+    margin-left: 0px;
+}
+.botaoConfirmarQuartos {
+    border-radius: 8px;
+    background-color: #BF0000;
+    width: 100%;
+    height: 50px;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 19px;
+}
+.botaoConfirmarQuartos:hover {
+    background-color: #9b0101;
+}
+.botaoVerTodos:focus {
+    box-shadow: none;
+}
+.divListaColunaEsquerda {
+    border-right: 1px solid #BF0000;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+.iconeSelecionarQuartos {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+.botao-numero-quartos {
+    border-color: #BF0000;
+    width: 100%;
+}
+.divisao-quartos {
+    margin-bottom: 10px;
+}
+.selecionar-numero-quartos {
+    color: #BF0000;
+    --slds-c-input-color-border: #BF0000;
+    --slds-c-input-color-border-focus: #BF0000;
+    max-width: 100%;
+}
+.selecionar-numero-quartos option {
+    text-align: center;
+    width: 50px;
+}
+.alinharEsquerda {
+    text-align: left;
+    margin-bottom: 0px !important;
+}
+.alinharDireita {
+    text-align: right;
+}
+.espacamento-icones {
+    margin-left: 10px;
+}
+.mensagemNaoReembolsavel
+{
+    color: #BF0000;
+}
+.mensagemReembolsavel
+{
+    color: #00bf10;
+}

@@ -1,0 +1,19 @@
+@IsTest
+public class AdministracaoHotelariaTipoDeRegistroTest {
+    private static RecordType obterTipoDeRegistro (String developerName) {
+        return [
+            SELECT Id FROM RecordType WHERE SObjectType = 'Administracao_Hotelaria__c' AND DeveloperName = :developerName
+        ];
+    }
+
+    @IsTest
+    public static void deveConterTiposDeRegistroValidos () {
+        RecordType hoteis = obterTipoDeRegistro('Hoteis');
+        RecordType cidades = obterTipoDeRegistro('Cidades');
+        RecordType paises = obterTipoDeRegistro('Paises');
+
+        System.assertEquals(AdministracaoHotelariaTipoDeRegistro.HOTEIS, hoteis.Id);
+        System.assertEquals(AdministracaoHotelariaTipoDeRegistro.CIDADES, cidades.Id);
+        System.assertEquals(AdministracaoHotelariaTipoDeRegistro.PAISES, paises.Id);
+    }
+}

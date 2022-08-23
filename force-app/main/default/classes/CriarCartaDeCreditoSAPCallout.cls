@@ -1,0 +1,122 @@
+public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
+    private Log log;
+    private TokenSAP token;
+
+    public CriarCartaDeCreditoSAPCallout (Log log) {
+        this.log = log;
+        this.token = new TokenSAP(log);
+    }
+
+    private Map<String, String> montarCabecalhos () {
+        String cookie = this.token.obter();
+
+        Map<String,String> cabecalhos = new Map<String, String> {
+            'Cookie' => cookie
+        };
+
+        return cabecalhos;
+    }
+
+    public CorpoDaRequisicao montarCorpoDaRequisicaoPeloComando (ComandoInterface comando) {
+        CorpoDaRequisicao corpo = new CorpoDaRequisicao();
+
+        corpo.CardCode = comando.obterCardCode();
+
+        corpo.DocDate = String.valueOf(comando.obterDataDeEmissao());
+        corpo.DocDueDate = String.valueOf(comando.obterDataDeValidade());
+        
+        DocumentoDoCorpoDaRequisicao item = new DocumentoDoCorpoDaRequisicao();
+
+        item.FreeText = comando.obterTextoLivre();
+        item.UnitPrice = comando.obterPrecoUnitario();
+
+        corpo.DocumentLines.add(item);
+
+        return corpo;
+    }
+
+    private CorpoDaResposta converterParaCorpoDaResposta (HttpResponse resposta) {        
+        return (CorpoDaResposta) JSON.deserialize(
+            resposta.getBody(),
+            CorpoDaResposta.class
+        );        
+    }
+
+    public CorpoDaRespostaInterface criar (ComandoInterface comando) {
+        CorpoDaRequisicao corpo = montarCorpoDaRequisicaoPeloComando(comando);
+
+        HttpRestBuilder montador = new HttpRestBuilder();
+
+        montador
+            .setCustomSettings('CriarCartaDeCreditoSAP')
+            .setHeader(montarCabecalhos())
+            .setBody(corpo.converterParaJSON());
+
+        HttpResponse resposta = montador.send();
+
+        log.add(montador.getHttpRequest(), resposta, LogTipo.INTEGRACAO_SAP);
+
+        if (resposta.getStatusCode() != StatusCode.CREATED) {
+            return null;
+        }
+
+        return converterParaCorpoDaResposta(resposta);
+    }
+
+    public interface ComandoInterface {
+        String obterCardCode ();
+        Date obterDataDeEmissao ();
+        Date obterDataDeValidade ();
+        String obterTextoLivre ();
+        Decimal obterPrecoUnitario();
+    }
+
+    public interface CorpoDaRespostaInterface {
+        Integer obterDocEntry ();
+        Integer obterTransNum ();
+    }
+
+    public interface CalloutInterface {
+        CorpoDaRespostaInterface criar (ComandoInterface comando);
+    }
+
+    public class CorpoDaRequisicao {
+        public String CardCode;
+
+        public String DocDate;
+        public String DocDueDate;
+
+        public final String DocType = 'I';
+        public final String ControlAccount = '215040001';
+        public final Integer BPL_IDAssignedToInvoice = 1;
+
+        public final List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
+        
+        public String converterParaJSON () {
+            return JSON.serialize(this);
+        }
+    }
+
+    public class DocumentoDoCorpoDaRequisicao {
+        public String FreeText;
+        public Decimal UnitPrice;
+
+        public final Integer Usage = 18;
+        public final Integer Quantity = 1;
+        public final String ItemCode = '000000';
+        public final String CostingCode = '11212200';
+    }
+
+    public class CorpoDaResposta implements CorpoDaRespostaInterface {
+        public Integer DocEntry;
+        public Integer TransNum;
+
+        public Integer obterDocEntry () {
+            return DocEntry;
+        }
+
+        public Integer obterTransNum () {
+            return TransNum;
+        }
+    }
+}

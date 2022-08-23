@@ -1,0 +1,38 @@
+<template>
+
+    <template if:true={isCidade}>
+        <div class="slds-media slds-media_small slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+            <div class="slds-media__figure slds-listbox__option-icon">
+                <span class="slds-avatar">
+                    <span class="slds-icon_container">
+                        <span class="slds-icon" aria-hidden="true">
+                            <lightning-icon icon-name="utility:checkin" size="small"></lightning-icon>
+                        </span>
+                    </span>
+                </span>
+            </div>
+            <div class="slds-media__body">
+                <span class="slds-listbox__option-text slds-listbox__option-text_entity negrito">{destino.nomePadrao}</span>
+                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{destino.nomeEstado}, {destino.nomePais}</span>
+            </div>
+        </div>
+    </template>
+    <template if:true={isHotel}>
+        <div class="slds-media slds-media_small slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+            <div class="slds-media__figure slds-listbox__option-icon">
+                <span class="slds-avatar">
+                    <span class="slds-icon_container">
+                        <span class="slds-icon" aria-hidden="true">
+                            <lightning-icon icon-name="utility:company" size="small"></lightning-icon>
+                        </span>
+                    </span>
+                </span>
+            </div>
+            <div class="slds-media__body">
+                <span class="slds-listbox__option-text slds-listbox__option-text_entity negrito">{destino.nomePadrao}</span>
+                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{destino.nomeCidade}, {destino.nomeEstado}, {destino.nomePais}</span>
+            </div>
+        </div>
+
+    </template>
+</template>

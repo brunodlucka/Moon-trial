@@ -1,0 +1,20 @@
+.filtroCategoria {
+    padding: 10px;
+}
+
+.redBorder {
+    --slds-c-checkbox-color-border: #BF0000;
+    --slds-c-checkbox-color-background-checked: #BF0000;
+    --slds-c-checkbox-mark-color-foreground: white;
+    --slds-c-checkbox-radius-border: 4px;
+    font-weight: bold;
+}
+
+.assinaturasAtivas {
+    font-size: smaller;
+    color: grey;
+}
+
+.filtroAlimentacao {
+    padding: 10px;
+}

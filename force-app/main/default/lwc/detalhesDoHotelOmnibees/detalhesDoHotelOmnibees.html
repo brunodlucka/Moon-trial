@@ -1,0 +1,56 @@
+<template>
+    <lightning-layout multiple-rows>
+
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10" 
+        class="slds-p-bottom_x-small">
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item size="12" class="nome-hotel slds-p-bottom_x-small">
+                    {hotel.nomeDoHotel}
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="local-horarios-hotel slds-p-bottom_x-small">
+                    <lightning-icon class="icone-destino" icon-name="utility:checkin" size="small"></lightning-icon>
+                    &nbsp;
+                    <span>{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" 
+                class="slds-p-bottom_xx-small local-horarios-hotel">
+                    <lightning-icon icon-name="utility:event" size="small" class="icone-destino"></lightning-icon>
+                    &nbsp;
+                    <span>Entrada a partir das {horarioCheckInFormatado} e saída até às {horarioCheckOutFormatado}</span>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2" 
+        class="slds-align_absolute-center ">
+            <button name="selecionarQuartos" title="SELECIONAR QUARTOS"
+                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small"
+                onclick={handleSelecionarQuartosClick}>
+                SELECIONAR QUARTOS
+            </button>
+        </lightning-layout-item>
+
+        <lightning-layout-item size="12">
+            <lightning-card>
+                <c-mosaico-imagens modo={modo}></c-mosaico-imagens>
+                    <!-- {informacoesadicionaisdohotel.urlsDasImagensDoHotel} -->
+            </lightning-card>
+        </lightning-layout-item>
+
+        <br>
+
+        <lightning-layout-item class="slds-p-bottom_medium slds-p-top_medium">
+            <div class=" justificar-texto">
+                <span >{hotel.descricaoDoHotel}</span>
+            </div>
+        </lightning-layout-item>
+
+    </lightning-layout>
+
+</template>

@@ -1,0 +1,117 @@
+public class PerfilPagamentoVindiCallOut extends BaseCallOut {
+
+    Log log;
+
+    public PerfilPagamentoVindiCallOut() {
+        this.log = new Log();
+    }
+
+    public PerfilPagamentoVindiCallOut(Log log) {
+        this.log = log;
+    }
+
+    public PaymentProfileResponse cadastrar(PaymentProfileRequest paymentProfileRequest) {
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('CriaPerfilPagamentoVindi')
+        .setBody((JSON.serialize(paymentProfileRequest)))
+        .send();
+
+        if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+        PaymentProfileResponse paymentResponse = (PaymentProfileResponse)JSON.deserialize(response.getBody(), PaymentProfileResponse.class);
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return paymentResponse;
+    }
+
+    public PaymentProfileResponse verificarCartaoCredito(String paymentProfileId) {
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('CriaPerfilPagamentoVindi')
+        .addPath('/' + paymentProfileId)
+        .addPath('/verify')
+        .send();
+
+        if(erroServico())
+            throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
+
+        PaymentProfileResponse paymentResponse = (PaymentProfileResponse)JSON.deserialize(response.getBody().replace('transaction', 'transaction_z'), PaymentProfileResponse.class);
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return paymentResponse;
+    }
+
+    public void excluir(String paymentProfileId) {
+        PaymentProfile paymentProfile;
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('ExcluirPerfilPagamentoVindi')
+        .addPath('/' + paymentProfileId)
+        .send();
+
+        if(sucesso()){
+            PaymentProfileResponse paymentResponse = (PaymentProfileResponse)JSON.deserialize(response.getBody(), PaymentProfileResponse.class);
+            paymentProfile = paymentResponse.payment_profile;
+        }
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+    }
+
+    public void salvarLogs(SBQQ__Quote__c quote) {
+        if(quote != null) {
+            this.log.setCotacao(quote.Id);
+        }
+
+        this.log.salvar();
+    }
+
+    public class PaymentProfileResponse {
+        public Integer statusCode {get; set;}
+        public PaymentProfile payment_profile { get; set; }
+        public PaymentProfileVerify transaction_z { get; set; }
+        public List<Error> errors { get; set; }
+
+        public Boolean validoNaEntidadeEmissora() {
+            if(transaction_z == null) {
+                return false;
+            }
+            return transaction_z.validoNaEntidadeEmissora();
+        }
+
+        public Boolean falhaNaChamada() {return errors?.size() > 0;}
+    }
+
+    public virtual class PaymentProfileRequest {
+        public String customer_id { get; set; }
+        public String payment_method_code { get; set; }
+    }
+
+    public class PaymentProfileBankDebitRequest extends PaymentProfileRequest {
+        public String customer_id { get; set; }
+        public String holder_name { get; set; }
+        public String registry_code { get; set; }
+        public String bank_branch { get; set; }
+        public String bank_account { get; set; }
+        public String payment_company_code { get; set; }
+    }
+
+    public class PaymentProfileCreditCardRequest extends PaymentProfileRequest {
+        public String gateway_token { get; set; }
+    }
+
+    public class PaymentProfile {
+        public String id { get; set; }
+    }
+
+    public class PaymentProfileVerify {
+        public String status { get; set; }
+        public String payment_profile_id { get; set; }
+
+        public Boolean validoNaEntidadeEmissora() {return status == 'success';}
+    }
+}

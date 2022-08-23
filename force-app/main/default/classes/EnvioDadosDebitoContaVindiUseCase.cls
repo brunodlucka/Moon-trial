@@ -1,0 +1,58 @@
+/**
+ * @Author: John Lima
+ * @Descrição: Responável pelo envio dos dados de pagamento por Débito em Conta. Via tela de Aceite
+ * @Data: 20/09/2021
+ */
+
+public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUseCase {
+
+    FaturaVindiCallout faturaVindiCallout;
+
+    public EnvioDadosDebitoContaVindiUseCase(ParametrosProcesso parametrosProcesso) {
+        super(parametrosProcesso);
+        this.faturaVindiCallout = new FaturaVindiCallout();
+    }
+
+    public override Resposta iniciar() {
+        onBefore();
+
+        ClienteVindiCallOut.CustomerResponse customerResponse = gerenciarClienteVindi();
+        if(customerResponse.falhaNaChamada()) {
+             atualizarObjetosObrigatorios();
+             return this.resposta.falhaValidacaoDadosCliente();
+        }
+
+        PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse = perfilPagamentoCallOut.cadastrar(montarRequisicaoPerfilPagamento(customerResponse.customer));
+         if(paymentResponse.falhaNaChamada()) {
+             atualizarObjetosObrigatorios();
+             return this.resposta.falhaNaChamada(paymentResponse.errors);
+        }
+                
+        atualizarInformacoesDePagamento(OpportunityPickListsValues.DEBITO_CONTA, paymentResponse.payment_profile.id);
+        atualizarObjetosObrigatorios();
+        return resposta.sucesso();
+     }
+
+     public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
+        opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+        opportunity.Banco__c = this.parametrosProcesso.banco;
+        super.atualizarInformacoesDePagamento(formaPagamento, IdVindiPerfilPagamento);
+     }
+
+     public override void atualizarObjetosObrigatorios() {
+         super.atualizarObjetosObrigatorios();
+         this.faturaVindiCallout.salvarLogs(quote);
+     }
+
+     protected override PerfilPagamentoVindiCallOut.PaymentProfileRequest montarRequisicaoPerfilPagamento(ClienteVindiCallout.Customer clienteVindi) {
+        PerfilPagamentoVindiCallOut.PaymentProfileBankDebitRequest request = new PerfilPagamentoVindiCallOut.PaymentProfileBankDebitRequest();
+        request.customer_id = clienteVindi.id;
+        request.holder_name = this.parametrosProcesso.nome + ' '+ this.parametrosProcesso.sobreNome;
+        request.registry_code = this.parametrosProcesso.cpf;
+        request.bank_branch = this.parametrosProcesso.agencia;
+        request.bank_account = this.parametrosProcesso.conta;
+        request.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(this.parametrosProcesso.banco);
+        request.payment_company_code = this.parametrosProcesso.banco;
+        return request;
+    }
+}

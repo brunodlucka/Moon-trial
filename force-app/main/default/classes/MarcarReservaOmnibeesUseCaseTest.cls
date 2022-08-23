@@ -1,0 +1,486 @@
+@IsTest
+public class MarcarReservaOmnibeesUseCaseTest {
+    public static Account criarConta () {
+        return new Account(
+            Name = 'John Doe',
+            Celular__c = '11981943816'
+        );
+    }
+
+    public static Case criarCaso (Id idDaConta) {
+        return new Case(
+            AccountId = idDaConta
+        );
+    }
+
+    public static Administracao_Hotelaria__c criarCidade () {
+        return new Administracao_Hotelaria__c(
+            Cidade_Omnibees__c = 'Cidade 1',
+            Estado_Omnibees__c = 'Estado 1',
+            Pais_Omnibees__c = 'Pais 1',
+            Id_da_cidade_Omnibees__c = '1',
+            Id_do_estado_Omnibees__c = '1',
+            Id_do_pais_Omnibees__c = '1',
+            RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES
+        );
+    }
+
+    public static Administracao_Hotelaria__c criarHotel (Id idDaCidade) {
+        return new Administracao_Hotelaria__c(
+            Id_do_hotel_Omnibees__c = '1054',
+            Hotel_Omnibees__c = 'Hotel 1054',
+            Localizacao__c = idDaCidade,
+            RecordTypeId = AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        );
+    }
+
+    private static List<Asset> criarAtivosDisponiveis (id idDaConta, Integer quantidadeDeAtivos) {
+        List<Asset> ativos = new List<Asset>();
+
+        for (Integer indice = 0; indice < quantidadeDeAtivos; indice++) {
+            Asset ativo = new Asset(
+                AccountId = idDaConta,
+                Status = 'Disponível',
+                Name = 'Diária disponível ' + indice
+            );
+
+            ativos.add(ativo);
+        }
+
+        return ativos;
+    }
+
+    private static void configurarCenarioValido () {
+        Account conta = criarConta();
+        insert conta;
+
+        Case caso = criarCaso(conta.Id);
+        insert caso;
+
+        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7);
+        insert ativos;
+
+        Administracao_Hotelaria__c cidade = criarCidade();
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = criarHotel(cidade.Id);
+        insert hotel;
+
+        insert MarcarReservaOmnibeesCalloutFixtures.criarConfiguracaoCriarReservaDeHotelOmnibees();
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
+
+        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso());
+    }
+
+    private static void configurarCenarioSemConta () {
+        Case caso = criarCaso(null);
+
+        insert caso;
+
+        Administracao_Hotelaria__c cidade = criarCidade();
+
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = criarHotel(cidade.Id);
+
+        insert hotel;
+    }
+
+    private static void configurarCenarioSemCaso () {
+        Account conta = criarConta();
+
+        insert conta;
+
+        List<Asset> ativos = criarAtivosDisponiveis(conta.Id, 7);
+
+        insert ativos;
+
+        Administracao_Hotelaria__c cidade = criarCidade();
+
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = criarHotel(cidade.Id);
+
+        insert hotel;
+    }
+
+    private static void configurarCenarioSemAtivos () {
+        Account conta = criarConta();
+
+        insert conta;
+
+        Case caso = criarCaso(conta.Id);
+
+        insert caso;
+
+        Administracao_Hotelaria__c cidade = criarCidade();
+
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = criarHotel(cidade.Id);
+
+        insert hotel;
+    }
+
+    public static HospedesOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
+        HospedesOmnibees hospedesDoQuarto = new HospedesOmnibees();
+
+        hospedesDoQuarto.definirAdultos(2);
+
+        CriancaOmnibees crianca1 = new CriancaOmnibees();
+        CriancaOmnibees crianca2 = new CriancaOmnibees();
+
+        crianca1.definirIdade(8);
+        crianca2.definirIdade(12);
+
+        hospedesDoQuarto.definirCriancas(new List<CriancaOmnibees> {
+            crianca1,
+            crianca2
+        });
+        
+        return hospedesDoQuarto;
+    }
+
+    public static QuartoTarifadoOmnibees criarQuartoTarifado () {
+        QuartoTarifadoOmnibees quartoTarifado = new QuartoTarifadoOmnibees();
+
+        quartoTarifado.definirIdDaTarifa(34613);
+        quartoTarifado.definirIdDoQuarto(26997);
+
+        return quartoTarifado;
+    }
+
+    private static MarcarReservaOmnibeesUseCase.Input criarMarcarReservaOmnibeesUseCaseInput (
+        Id idDoCaso,
+        Id idDaConta
+    ) {
+        MarcarReservaOmnibeesUseCase.Input entrada = new MarcarReservaOmnibeesUseCase.Input();
+        
+        entrada.definirIdDoCaso(idDoCaso);
+        entrada.definirCodigoDoHotel(1054);
+        entrada.definirDataDeCheckIn(Date.today().addDays(5));
+        entrada.definirDataDeCheckOut(Date.today().addDays(12));
+
+        entrada.definirHospedesDosQuartos(new List<HospedesOmnibees> {
+            criarHospedesDoQuartoComDoisAdultosDuasCriancas()
+        });
+
+        entrada.definirQuartosTarifados(new List<QuartoTarifadoOmnibees> {
+            criarQuartoTarifado()
+        });
+
+        return entrada;
+    }
+
+    private static MarcarReservaOmnibeesUseCase criarMarcarReservaOmnibeesUseCase () {
+        MarcarReservaOmnibeesUseCase marcarReservaOmnibeesUseCase = new MarcarReservaOmnibeesUseCase();
+
+        marcarReservaOmnibeesUseCase.definirHospedeFactory(new HospedeFactory());
+        marcarReservaOmnibeesUseCase.definirResgateFactory(new ResgateFactory());
+        marcarReservaOmnibeesUseCase.definirUsuarioRepository(new UserRepository());
+        marcarReservaOmnibeesUseCase.definirCasoRepository(new CaseRepository());
+        MarcarReservaOmnibeesUseCase.definirAtivoRepository(new AssetRepository());
+        marcarReservaOmnibeesUseCase.definirResgateRepository(new ResgateRepository());
+        marcarReservaOmnibeesUseCase.definirHospedeRepository(new HospedeRepository());
+        marcarReservaOmnibeesUseCase.definirAdministracaoHotelariaRepository(new AdministracaoHotelariaRepository());
+        marcarReservaOmnibeesUseCase.definirMarcarReservaOmnibeesFacade(new MarcarReservaOmnibeesFacade(
+            new MarcarReservaOmnibeesCallout(),
+            new DisponibilidadeHoteisOmnibeesCallout()
+        ));
+
+        return marcarReservaOmnibeesUseCase;
+    }
+
+    private static void executarMarcacaoDeReserva (
+        Id idDoCaso, Id idDaConta
+    ) {
+        MarcarReservaOmnibeesUseCase marcarReservaOmnibeesUseCase = criarMarcarReservaOmnibeesUseCase();
+
+        marcarReservaOmnibeesUseCase.executar(
+            criarMarcarReservaOmnibeesUseCaseInput(idDoCaso, idDaConta)
+        );
+    }
+
+    @IsTest
+    public static void deveCalcularQuantidadeDeDiarias () {
+        Date dataDeCheckIn = Date.today().addDays(8);
+        Date dataDeCheckOut = Date.today().addDays(21);
+
+        Integer quantidadeDeDiarias = MarcarReservaOmnibeesUseCase.calcularQuantidadeDeDiarias(dataDeCheckIn, dataDeCheckOut);
+
+        System.assertEquals(13, quantidadeDeDiarias);
+    }
+
+    @IsTest
+    public static void deveCriarResgateComDadosValidos () {
+        configurarCenarioValido();
+
+        Case caso = obterCaso();
+        System.debug('Caso account  1 -->' + caso.AccountId);
+        Account conta = obterConta();
+
+        Test.startTest();
+
+        executarMarcacaoDeReserva(caso.Id, conta.Id);
+
+        Test.stopTest();
+
+        Resgate__c resgate = obterResgate();
+
+        System.assertEquals(caso.Id, resgate.Caso__c);
+        System.assertEquals(conta.Id, resgate.Conta__c);
+        System.assertEquals('RES040664-1054', resgate.Numero_da_Reserva__c);
+        System.assertEquals('Confirmado', resgate.Status__c);
+        System.assertEquals('Reserva_Clube_Montreal', resgate.RecordType.DeveloperName);
+    }
+
+    @IsTest
+    public static void deveCriarItemDeResgateComDadosValidos () {
+        configurarCenarioValido();
+
+        Case caso = obterCaso();
+        Account conta = obterConta();
+
+        Test.startTest();
+
+        executarMarcacaoDeReserva(caso.Id, conta.Id);
+
+        Test.stopTest();
+
+        Resgate__c resgate = obterResgate();
+        Administracao_Hotelaria__c hotel = obterHotel();
+        Item_de_Resgate__c itemDeResgate = obterItemDeResgate();
+
+        Date dataDeCheckInDaReservaEsperada = Date.today().addDays(5);
+        Date dataDeCheckOutDaReservaEsperada = Date.today().addDays(12);
+
+        System.assertEquals('Hospedagem', itemDeResgate.Item__c);
+        System.assertEquals('Hotel_Reserva_Clube_Montreal', itemDeResgate.RecordType.DeveloperName);
+
+        System.assertEquals(resgate.Id, itemDeResgate.Resgate__c);
+        System.assertEquals(hotel.id, itemDeResgate.Administracao_Hotelaria__c);
+        System.assertEquals(dataDeCheckInDaReservaEsperada, itemDeResgate.Check_in__c);
+        System.assertEquals(dataDeCheckOutDaReservaEsperada, itemDeResgate.Check_out__c);
+    }
+
+    @IsTest
+    public static void deveAtualizarAtivosComDadosValidos () {
+        configurarCenarioValido();
+
+        Case caso = obterCaso();
+        Account conta = obterConta();
+
+        Test.startTest();
+
+        executarMarcacaoDeReserva(caso.Id, conta.Id);
+
+        Test.stopTest();
+        
+        List<Asset> ativos = obterAtivos();
+        Resgate__c resgate = obterResgate();
+
+        Date dataDeCheckIn = Date.today().addDays(5);
+        Date dataDeCheckOut = Date.today().addDays(12);
+
+        Integer quantidadeDeDiarias = dataDeCheckIn.daysBetween(dataDeCheckOut);
+
+        System.assertEquals(quantidadeDeDiarias, ativos.size());
+
+        for (Asset ativo : ativos) {
+            System.assertEquals('Reservado', ativo.Status);
+            System.assertEquals(resgate.Id, ativo.Resgate__c);
+            System.assertEquals(Date.today(), ativo.Data_de_Utilizacao__c);
+        } 
+    }
+    
+    @IsTest
+    public static void deveCriarHospedesComDadosValidos () {
+        configurarCenarioValido();
+
+        Case caso = obterCaso();
+        Account conta = obterConta();
+
+        Test.startTest();
+
+        executarMarcacaoDeReserva(caso.Id, conta.Id);
+
+        Test.stopTest();
+
+        Resgate__c resgate = obterResgate();
+        List<Hospede__c> hospedes = obterHospedes();
+
+        System.assertEquals(4, hospedes.size());
+
+        System.assertEquals(1, hospedes[0].Quarto__c);
+        System.assertEquals('John Doe', hospedes[0].Name);
+        System.assertEquals('Adulto', hospedes[0].Tipo__c);
+
+        System.assertEquals(1, hospedes[1].Quarto__c);
+        System.assertEquals('Adulto 1', hospedes[1].Name);
+        System.assertEquals('Adulto', hospedes[1].Tipo__c);
+
+        System.assertEquals(1, hospedes[2].Quarto__c);
+        System.assertEquals(8, hospedes[2].Idade__c);
+        System.assertEquals('Criança 1', hospedes[2].Name);
+        System.assertEquals('Criança', hospedes[2].Tipo__c);
+
+        System.assertEquals(1, hospedes[3].Quarto__c);
+        System.assertEquals(12, hospedes[3].Idade__c);
+        System.assertEquals('Criança 2', hospedes[3].Name);
+        System.assertEquals('Criança', hospedes[3].Tipo__c);
+    }
+
+    @IsTest
+    public static void deveFinalizarCaso () {
+        configurarCenarioValido();
+
+        Case caso = obterCaso();
+        Account conta = obterConta();
+
+        Test.startTest();
+
+        executarMarcacaoDeReserva(caso.Id, conta.Id);
+
+        Test.stopTest();
+
+        Case casoAtualizado = obterCaso();
+
+        System.assertEquals('Finalizado', casoAtualizado.Status);
+    }
+
+    @IsTest
+    public static void deveLancarExcecaoQuandoCasoNaoForEncontrado () {
+        configurarCenarioSemCaso();
+
+        Id idDoCasoInexistente = '50004000008smCfAAI';
+        Account conta = obterConta();
+
+        Exception excecaoLancada;
+
+        Test.startTest();
+
+        try {
+            executarMarcacaoDeReserva(idDoCasoInexistente, conta.Id);
+        } catch (Exception ex) {
+            excecaoLancada = ex;
+        }
+
+        Test.stopTest();
+
+        garantirQueExcecaoCorretaFoiLancada(excecaoLancada, 'O caso `' + idDoCasoInexistente + '` não foi encontrado.');
+    }
+
+    @IsTest
+    public static void deveLancarExcecaoQuandoIdDaContaForNulo () {
+        configurarCenarioSemConta();
+
+        Case caso = obterCaso();
+
+        Exception excecaoLancada;
+
+        Test.startTest();
+
+        try {
+            executarMarcacaoDeReserva(caso.Id, null);
+        } catch (Exception ex) {
+            excecaoLancada = ex;
+        }
+
+        Test.stopTest();
+
+        garantirQueExcecaoCorretaFoiLancada(excecaoLancada, 'Não foi possível encontrar uma conta associada ao caso');
+    }
+
+    @IsTest
+    public static void deveLancarExcecaoQuandoContaNaoForEncontrada () {
+        configurarCenarioSemConta();
+
+        Case caso = obterCaso();
+        Id idDeContaInexistente = '00104000016ty47AAA';
+
+        Exception excecaoLancada;
+
+        Test.startTest();
+
+        try {
+            executarMarcacaoDeReserva(caso.Id, idDeContaInexistente);
+        } catch (Exception ex) {
+            excecaoLancada = ex;
+        }
+
+        Test.stopTest();
+
+        garantirQueExcecaoCorretaFoiLancada(excecaoLancada, 'Não foi possível encontrar uma conta associada ao caso');
+    }
+
+    @IsTest
+    public static void deveLancarExcecaoQuandoNaoHouverAtivos () {
+        configurarCenarioSemAtivos();
+
+        Case caso = obterCaso();
+        Account conta = obterConta();
+
+        Exception excecaoLancada;
+
+        Test.startTest();
+
+        try {
+            executarMarcacaoDeReserva(caso.Id, conta.Id);
+        } catch (Exception ex) {
+            excecaoLancada = ex;
+        }
+
+        Test.stopTest();
+
+        garantirQueExcecaoCorretaFoiLancada(excecaoLancada, 'Deve existir pelo menos 7 ativo(s) para a conta `John Doe`.');
+    }
+
+    private static Case obterCaso () {
+        return [SELECT Id, AccountId, Status FROM Case];
+    }
+
+    private static Account obterConta () {
+        return [SELECT Id, Name FROM Account];
+    }
+    
+    private static List<Hospede__c> obterHospedes () {
+        return [SELECT Id, Name, Tipo__c, Quarto__c, Idade__c, Resgate__c FROM Hospede__c];
+    }
+
+    private static Resgate__c obterResgate () {
+        return [SELECT Id, Caso__c, Conta__c, Status__c, Numero_da_Reserva__c, RecordType.DeveloperName FROM Resgate__c];
+    }
+
+    private static Item_de_Resgate__c obterItemDeResgate () {
+        return [
+            SELECT Id,
+                Item__c,
+                Valor__c, 
+                Check_in__c, 
+                Check_out__c, 
+                Resgate__c,
+                Administracao_Hotelaria__c, 
+                RecordType.DeveloperName 
+            FROM Item_de_Resgate__c
+        ];
+    }
+
+    private static List<Asset> obterAtivos () {
+        return [SELECT Id, Status, Resgate__c, Data_de_Utilizacao__c FROM Asset];
+    }
+
+    private static Administracao_Hotelaria__c obterHotel () {
+        return [SELECT Id FROM Administracao_Hotelaria__c WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS];
+    }
+
+    private static void garantirQueExcecaoCorretaFoiLancada (Exception excecao, String mensagem) {
+        System.assertNotEquals(null, excecao, 'Deveria lançar exceção');
+
+        System.assert(
+            excecao instanceof MarcarReservaOmnibeesUseCase.MarcarReservaOmnibeesUseCaseException,
+            'Uma exceção foi lançada, mas deveria ser uma instância de `MarcarReservaOmnibeesUseCaseException`:' + excecao
+        );
+
+        System.assertEquals(mensagem, excecao.getMessage(), 'A mensagem da exceção lançada não é igual à esperada');
+    }
+}

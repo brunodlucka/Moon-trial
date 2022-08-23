@@ -1,0 +1,56 @@
+public class ParcelaSAPCallout extends BaseCallOut{
+    Log log;
+    TokenSAP token;
+
+    public ParcelaSAPCallout(Log log, TokenSap token) {
+        this.log = log;
+        this.token = token;
+    }
+    
+    public Parcela criarParcela(Parcela parcela) {
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarParcelaSAP')
+            .setBody(JSON.serialize(parcela, true))
+            .setHeader(header)
+            .send();
+
+        parcela = (Parcela)JSON.deserialize(response.getBody(), Parcela.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
+        System.debug('PARCELA API: ' + parcela);
+        return parcela;
+    }
+    
+    public class Parcela {
+        public String CardCode { get; set; }
+        public String BPL_IDAssignedToInvoice { get; set; }
+        public String DocType { get; set; }
+        public String DocEntry { get; set; }
+        public String DocNum { get; set; }
+        public String TransNum { get; set; }
+        public String DocDate { get; set; }
+        public String DocDueDate { get; set; }
+        public String NumAtCard { get; set; }
+        public String SequenceCode { get; set; }
+        public String SequenceSerial { get; set; }
+        public String Comments { get; set; }
+        public String ControlAccount { get; set; }
+        public ItemParcela[] DocumentLines { get; set; }
+
+        public Boolean criada() {return String.isNotBlank(DocEntry);}
+    }
+    
+    public class ItemParcela {
+        public String ItemCode { get; set; }
+        public Decimal Quantity { get; set; }
+        public Decimal UnitPrice { get; set; }
+        public String AgreementNo { get; set; }
+        public String AgreementRowNumber { get; set; }
+        public String Usage { get; set; }
+        public String U_Category { get; set; }
+        public String U_TypeId { get; set; }
+    }
+}

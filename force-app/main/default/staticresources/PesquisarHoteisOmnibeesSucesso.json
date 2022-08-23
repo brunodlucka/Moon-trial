@@ -1,0 +1,166 @@
+{
+    "EchoToken": "34f02426-5feb-433b-bd78-d6cff2102594",
+    "TimeStamp": "2022-06-10T17:22:35.130511Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": null,
+    "MaxResponses": 10,
+    "PageNumber": 1,
+    "Success": {},
+    "WarningsType": null,
+    "ErrorsType": null,
+    "Criteria": {
+        "AvailableOnlyIndicator": true,
+        "Criterion": {
+            "Position": null,
+            "Address": {
+                "CountryCode": null,
+                "StateProvCode": 6362053,
+                "CityCode": null,
+                "AddressLine": null,
+                "CityName": null,
+                "PostalCode": null,
+                "StateProv": null,
+                "CountryName": null,
+                "ZoneCode": null,
+                "ZoneName": null
+            },
+            "HotelRefs": null,
+            "Radius": null,
+            "HotelAmenity": null,
+            "RoomAmenity": null,
+            "Award": null,
+            "ProfilesType": null,
+            "RateRanges": null,
+            "StayDateRange": null,
+            "RoomStayCandidatesType": null,
+            "RatePlanCandidatesType": null,
+            "Location": null,
+            "GetPricesPerGuest": false,
+            "TPA_Extensions": null,
+            "InfoSource": null
+        }
+    },
+    "PropertiesType": {
+        "Properties": [
+            {
+                "RateRange": null,
+                "TPA_Extensions": {
+                    "SupplierCode": "C30463_20319"
+                },
+                "AmenitiesType": null,
+                "CurrencyCode": 16,
+                "Position": {
+                    "Latitude": "40.7143528",
+                    "Longitude": "-74.0059731"
+                },
+                "Address": {
+                    "CountryCode": 40,
+                    "StateProvCode": 6362053,
+                    "CityCode": 2851556,
+                    "AddressLine": "",
+                    "CityName": "Sao Paulo",
+                    "PostalCode": null,
+                    "StateProv": "Sao Paulo",
+                    "CountryName": "Brasil",
+                    "ZoneCode": null,
+                    "ZoneName": null
+                },
+                "ContactNumbersType": null,
+                "Award": null,
+                "HotelAmenities": null,
+                "Policy": {
+                    "CheckInTime": "02:00 PM",
+                    "CheckOutTime": "12:00 PM"
+                },
+                "HotelRef": {
+                    "HotelCode": 12224,
+                    "ChainCode": 1395,
+                    "HotelName": "Clever PMS",
+                    "BrandName": null,
+                    "ChainName": null
+                },
+                "VendorMessagesType": null,
+                "ImageURL": null
+            },
+            {
+                "RateRange": null,
+                "TPA_Extensions": {
+                    "SupplierCode": "C30463_20319"
+                },
+                "AmenitiesType": null,
+                "CurrencyCode": 16,
+                "Position": {
+                    "Latitude": "-23.5475",
+                    "Longitude": "-46.63611"
+                },
+                "Address": {
+                    "CountryCode": 40,
+                    "StateProvCode": 6362053,
+                    "CityCode": 2851556,
+                    "AddressLine": "Rua do Hotel 1000 São Paulo",
+                    "CityName": "Sao Paulo",
+                    "PostalCode": "05005-001",
+                    "StateProv": "Sao Paulo",
+                    "CountryName": "Brasil",
+                    "ZoneCode": null,
+                    "ZoneName": null
+                },
+                "ContactNumbersType": {
+                    "ContactNumbers": [
+                        {
+                            "ShareSyncInd": 1,
+                            "ShareMarketInd": 1,
+                            "PhoneNumber": "670395109",
+                            "PhoneTechType": 1,
+                            "Extension": null,
+                            "PhoneLocationType": 4
+                        },
+                        {
+                            "ShareSyncInd": 1,
+                            "ShareMarketInd": 1,
+                            "PhoneNumber": "765612020",
+                            "PhoneTechType": 3,
+                            "Extension": null,
+                            "PhoneLocationType": 4
+                        },
+                        {
+                            "ShareSyncInd": 1,
+                            "ShareMarketInd": 1,
+                            "PhoneNumber": "301277556",
+                            "PhoneTechType": 5,
+                            "Extension": null,
+                            "PhoneLocationType": 4
+                        }
+                    ]
+                },
+                "Award": {
+                    "Rating": 4,
+                    "Name": null
+                },
+                "HotelAmenities": null,
+                "Policy": {
+                    "CheckInTime": "02:00 PM",
+                    "CheckOutTime": "12:00 PM"
+                },
+                "HotelRef": {
+                    "HotelCode": 1000,
+                    "ChainCode": 972,
+                    "HotelName": "Hotel Cert 1000",
+                    "BrandName": null,
+                    "ChainName": null
+                },
+                "VendorMessagesType": {
+                    "VendorMessages": [
+                        {
+                            "Language": null,
+                            "Description": "Comfort, Modernity and Safety."
+                        }
+                    ]
+                },
+                "ImageURL": null
+            }
+        ],
+        "MoreIndicator": true
+    }
+}

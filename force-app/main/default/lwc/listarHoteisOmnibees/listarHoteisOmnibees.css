@@ -1,0 +1,91 @@
+.nome-hotel {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 29px;
+    color: #000000;
+}
+
+.icone-destino {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.local-hotel {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.descricao-hotel {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 14px;
+    color: #000000;
+    white-space: break-spaces;
+}
+
+.plano {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: right;
+    color: #000000;
+}
+
+.tipo-plano {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    color: #4D869E;
+}
+
+.alinhar-direita {
+    text-align: right;
+}
+
+.centralizar {
+    text-align: center;
+}
+
+.botao-ver-quartos {
+    border-radius: 8px;
+    background-color: #BF0000;
+    width: 100%;
+    height: 50px;
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19px;
+}
+
+.botao-ver-quartos:hover {
+    background-color: #9b0101;
+}
+
+.botao-trocar-pagina {
+    border-radius: 8px;
+    background-color: #BF0000;
+    width: 50px;
+    height: 45px;
+}
+
+.botao-trocar-pagina:hover {
+    background-color: #9b0101;
+}
+
+li {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+img {
+    max-width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "algo_invalido",
+      "parameter": "propriedade_invalida_nome",
+      "message": "mensagem de ajuda"
+    }
+  ]
+}

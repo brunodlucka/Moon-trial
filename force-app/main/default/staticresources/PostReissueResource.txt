@@ -1,0 +1,53 @@
+{
+    "charge": {
+        "id": "6156435",
+        "amount": "3016.44",
+        "status": "pending",
+        "due_at": "2022-01-10T23:59:59.000-03:00",
+        "paid_at": null,
+        "installments": 1,
+        "attempt_count": 0,
+        "next_attempt": null,
+        "print_url": "https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912",
+        "created_at": "2022-01-04T15:03:10.000-03:00",
+        "updated_at": "2022-01-04T15:03:10.000-03:00",
+        "last_transaction": {
+            "id": 6225313,
+            "transaction_type": "charge",
+            "status": "waiting",
+            "amount": "3016.44",
+            "installments": null,
+            "gateway_message": null,
+            "gateway_response_code": null,
+            "gateway_authorization": "",
+            "gateway_transaction_id": "119",
+            "gateway_response_fields": {
+                "barcode": "34191886100003016441750000011951111111116000",
+                "typable_barcode": "34191.75009 00011.951118 11111.160005 1 88610000301644"
+            },
+            "fraud_detector_score": null,
+            "fraud_detector_status": null,
+            "fraud_detector_id": null,
+            "created_at": "2022-01-04T15:03:10.000-03:00",
+            "gateway": null,
+            "payment_profile": null
+        },
+        "payment_method": {
+            "id": "6236",
+            "public_name": "Boleto bancario",
+            "name": "Boleto Bancario",
+            "code": "bank_slip",
+            "type": "PaymentMethod::BankSlip"
+        },
+        "bill": {
+            "id": 5751777,
+            "code": null
+        },
+        "customer": {
+            "id": 1145125,
+            "name": "Gabriel Teste 28 AssinaturaMontrealViaSiteUseCase",
+            "email": "gabrieltesteint28@teste.com",
+            "code": null
+        }
+    }
+}

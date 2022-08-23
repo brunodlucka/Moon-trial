@@ -1,0 +1,150 @@
+<apex:page controller="ExtratoDiariasPdfController" rendered="{!renderizar}" renderAs="pdf"
+            showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+
+    <head>
+        <style>
+            .fs-12 {
+                font-size: 12px;
+            }
+
+            .fs-13 {
+                font-size: 13px;
+            }
+
+            .fs-15-fw-bold {
+                font-size: 15px;
+                font-weight: bold;
+            }
+
+            .fs-20 {
+                font-size: 20px
+            }
+
+            .w-24 {
+                width: 24%;
+            }
+
+            .w-16 {
+                width: 16%;
+            }
+
+            .w-15 {
+                width: 15%;
+            }
+
+            .centralizar {
+                text-align: center;
+            }
+
+            .alinhar-esquerda {
+                text-align: left;
+            }
+
+            .fonte-tipo {
+                font-family:sans-serif;
+            }
+
+            .pl-220 {
+                padding-left: 220px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            .tableClass {
+                border-collapse: collapse;
+                width: 100%;
+                border: 1px solid #222;
+            }
+
+            .theHead {
+                background-color: #cccccc;
+            }
+
+            .even {
+                background-color: #ddd;
+                border: 1px solid #222;
+            }
+
+            .borda {
+                border: 1px solid #222;
+            }
+        </style>
+    </head>
+
+    <div>
+        <table class="fs-12 fonte-tipo">
+            <tr></tr>
+            <tr>
+                <td rowspan="6"><apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontalSemBorda}" width="160" height="60"/></td>
+                <td class="alinhar-esquerda pl-220"><b>Data da consulta:</b> &nbsp; <apex:outputText value="{!hoje}"/></td>
+            </tr>
+            <tr>
+                <td class="alinhar-esquerda pl-220"><b>Período consultado:</b> &nbsp; <apex:outputText value="{!periodo}"/></td>
+            </tr>
+            <tr>
+                <td class="alinhar-esquerda pl-220"><b>Nome do cliente:</b> &nbsp; <apex:outputText value="{!nome}"/></td>
+            </tr>
+            <tr>
+                <td class="alinhar-esquerda pl-220"><b>CPF:</b> &nbsp; <apex:outputText value="{!cpf}"/></td>
+            </tr>
+            <tr></tr>
+        </table>
+    </div>
+
+    <br></br>
+
+    <p class="centralizar fs-20 fonte-tipo"><b>Extrato de Diárias</b></p>
+
+    <apex:form styleClass="fonte-tipo">
+        <apex:pageBlock >
+            <br></br>
+            <apex:pageBlockSection columns="6">
+                <apex:dataTable value="{!assets}" var="asset"
+                                cellpadding="5" cellspacing="2"
+                                headerClass="theHead borda" styleClass="tableClass" rowClasses="odd,even">
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-16 centralizar fs-15-fw-bold"
+                                headerValue="Assinatura" 
+                                value="{!asset.SBQQ__CurrentSubscription__r.Name}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-24 centralizar fs-15-fw-bold"
+                                headerValue="Nome"
+                                value="{!asset.Name}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-15 centralizar fs-15-fw-bold"
+                                headerValue="Válido até">
+                        <apex:outputtext value="{0, date, dd/MM/yyyy}">
+                            <apex:param value="{!asset.Data_Validade_Fim__c}"></apex:param>
+                        </apex:outputtext>
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-15 centralizar fs-15-fw-bold" 
+                                headerValue="Situação"
+                                value="{!asset.Status}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-15 centralizar fs-15-fw-bold"
+                                headerValue="Forma de utilização"
+                                value="{!asset.Utilizacao__c}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-15 centralizar fs-15-fw-bold"
+                                headerValue="Data de utilização"
+                                value="{!asset.Data_de_Utilizacao__c}">
+                    </apex:column>
+
+                </apex:dataTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

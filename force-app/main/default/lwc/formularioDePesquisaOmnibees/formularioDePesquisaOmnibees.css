@@ -1,0 +1,89 @@
+:host {
+    position: relative;
+}
+
+.assinaturasReservas {
+    font-size: 40px;
+    color: #4D869E;
+}
+
+.divPesquisarHoteis {
+    padding-right: 0px;
+}
+
+.center {
+    margin: 0px;
+    padding: 0px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.divSelecionarQuartos {
+    padding-left: 0px;
+    padding-right: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 05px;
+}
+
+.divSelecionarDatas {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.divSelecionarDestino {
+    padding-right: 12px;
+    padding-left: 0px;
+}
+
+.botaoPesquisa {
+    /* width: 65%; */
+    width: -webkit-fill-available;
+    background-color: #BF0000;
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #ffffff;
+}
+
+.botaoPesquisa:hover {
+    background-color: #9b0101;
+}
+
+.ytp-button-title {
+    margin: 0px;
+}
+
+.ytp-button-icon {
+    --sds-c-icon-color-foreground-default: #ffffff;
+    padding-right: 5px;
+}
+
+.iconeDestino {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.inputDestino {
+    border-radius: 3px;
+    border-color: #BF0000;
+}
+
+@media screen and (max-width: 1200px) and (min-width: 1000px) {
+    .botaoPesquisa {
+        font-size: xx-small;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .divPesquisarHoteis {
+        padding-left: 0px;
+        padding-right: 12px;
+    }
+}
+
+@media screen and (max-width: 775) {
+    .divSelecionarQuartos {
+        padding-left: 0px;
+    }
+}

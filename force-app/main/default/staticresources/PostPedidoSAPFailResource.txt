@@ -1,0 +1,9 @@
+{
+    "error": {
+        "code": -5002,
+        "message": {
+            "lang": "en-us",
+            "value": "The selected BP is not a vendor  [OPOR.CardCode] , 'C0001315'"
+        }
+    }
+}

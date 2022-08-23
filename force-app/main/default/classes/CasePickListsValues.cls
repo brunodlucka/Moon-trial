@@ -1,0 +1,57 @@
+/**
+ * @Author: Gabriel Oliveira
+ * @Descrição: Valores das picklists do objeto Case
+ * @Data: 10/11/2021
+ */
+
+public class CasePickListsValues {
+
+    // Tipo_de_atendimento__c
+    public static final String ATIVO = 'Ativo';
+    public static final String RECEPTIVO = 'Receptivo';
+    // Tipo_de_atendimento__c
+
+    // Nivel_de_atendimento__c
+    public static final String PRIMEIRO_NIVEL = '1º Nível';
+    public static final String SEGUNDO_NIVEL = '2º Nível';
+    // Nivel_de_atendimento__c
+
+    // Categoria__c
+    public static final String AUTOMATICO = 'Automático';
+    // Categoria__c
+
+    // Status
+    public static final String NOVO = 'Novo';
+    public static final String FINALIZADO = 'Finalizado';
+    public static final String EM_ANDAMENTO = 'Em andamento';
+    // Status
+
+    // Origem__c
+    public static final String AUTOMACAO = 'Automação';
+    // Origem__c
+
+    // Segmentacao_URA__c
+    public static final String SAC = 'SAC';
+    // Segmentacao_URA__c
+
+    // Tipo_de_cancelamento__c
+    public static final String CANCELAMENTO_CREDITO = 'Cancelamento voluntário crédito';
+    public static final String CANCELAMENTO_DEBITO = 'Cancelamento voluntário débito';
+    public static final String CANCELAMENTO_QUITADO = 'Cancelamento voluntário quitado';
+    // Tipo_de_cancelamento__c
+    
+    //Priority
+    public static final String PRIORIDADE_ALTA = 'Alta';
+    public static final String PRIORIDADE_MEDIA = 'Média';
+    public static final String PRIORIDADE_BAIXA = 'Baixa';
+    //Priority
+
+    //Motivo_do_cancelamento__c
+    public static final String CLIENTE_INADIMPLENTE_EM_4_PARCELAS = 'Cliente inadimplente em 4 parcelas';
+    //Motivo_do_cancelamento__c
+
+    //Cancelamento_Parcial_ou_Total__c
+    public static final String PARCIAL = 'Parcial';
+    public static final String TOTAL = 'Total';
+    //Cancelamento_Parcial_ou_Total__c
+}

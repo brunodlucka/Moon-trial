@@ -1,0 +1,9 @@
+@isTest
+public class QuotePickListsValuesTest {
+	@isTest
+    public static void acertarConstantesTest() {
+        System.assertEquals('Approved', QuotePickListsValues.APROVADA);
+        System.assertEquals('Adição de Diárias',QuotePickListsValues.ADICAO_DIARIAS);
+        System.assertEquals('Adesão',QuotePickListsValues.ADESAO);
+    }
+}

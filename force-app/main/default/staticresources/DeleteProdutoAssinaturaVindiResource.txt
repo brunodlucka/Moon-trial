@@ -1,0 +1,30 @@
+{
+   "product_item":{
+      "id":844033,
+      "status":"deleted",
+      "uses":0,
+      "cycles":12,
+      "quantity":7,
+      "created_at":"2022-02-16T15:22:00.000-03:00",
+      "updated_at":"2022-02-16T15:23:55.000-03:00",
+      "product":{
+         "id":172750,
+         "name":"Ideal Duplo",
+         "code":null
+      },
+      "pricing_schema":{
+         "id":549579,
+         "short_format":"R$ 42,35 / unidade",
+         "price":"42.35",
+         "minimum_price":null,
+         "schema_type":"per_unit",
+         "pricing_ranges":[
+            
+         ],
+         "created_at":"2022-02-16T15:22:00.000-03:00"
+      },
+      "discounts":[
+         
+      ]
+   }
+}

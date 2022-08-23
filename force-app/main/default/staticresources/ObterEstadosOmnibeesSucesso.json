@@ -1,0 +1,41 @@
+{
+    "EchoToken": "d9a43d85-9466-4ab7-921b-239dd0f13411",
+    "TimeStamp": "2022-06-09T18:12:51.2446316Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 1,
+    "ErrorsType": null,
+    "WarningsType": null,
+    "Success": {},
+    "PositionsType": {
+        "Positions": [
+            {
+                "CountryUID": 25,
+                "Code": 7553373,
+                "SearchCode": "01",
+                "SearchZoneCode": null,
+                "Name": "Australian Capital Territory",
+                "Latitude": null,
+                "Longitude": null
+            },
+            {
+                "CountryUID": 25,
+                "Code": 7793334,
+                "SearchCode": "02",
+                "SearchZoneCode": null,
+                "Name": "New South Wales",
+                "Latitude": null,
+                "Longitude": null
+            },
+            {
+                "CountryUID": 25,
+                "Code": 6400497,
+                "SearchCode": "03",
+                "SearchZoneCode": null,
+                "Name": "Northern Territory",
+                "Latitude": null,
+                "Longitude": null
+            }
+        ]
+    }
+}

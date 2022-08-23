@@ -1,0 +1,38 @@
+{
+    "customer": {
+        "id": 1133002,
+        "name": "Manoel Sola de Sa Pato",
+        "email": "manoelsola41@teste.com",
+        "registry_code": "72068723000133",
+        "code": null,
+        "notes": "",
+        "status": "inactive",
+        "created_at": "2021-09-13T17:14:23.000-03:00",
+        "updated_at": "2021-09-13T17:14:23.000-03:00",
+        "metadata": {},
+        "address": {
+            "street": "R. do Paraiso",
+            "number": "148",
+            "additional_details": null,
+            "zipcode": "04103000",
+            "neighborhood": "Liberdade",
+            "city": "Sao Paulo",
+            "state": "SP",
+            "country": "BR"
+        },
+        "phones": [
+            {
+                "id": 286187,
+                "phone_type": "mobile",
+                "number": "11990029002",
+                "extension": null
+            },
+            {
+                "id": 286188,
+                "phone_type": "landline",
+                "number": "11990029001",
+                "extension": null
+            }
+        ]
+    }
+}

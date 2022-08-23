@@ -1,0 +1,131 @@
+{
+   "subscription":{
+      "id":609959,
+      "status":"canceled",
+      "start_at":"2022-02-16T00:00:00.000-03:00",
+      "end_at":"2022-02-16T15:26:26.000-03:00",
+      "next_billing_at":null,
+      "overdue_since":null,
+      "code":null,
+      "cancel_at":"2022-02-16T15:26:26.000-03:00",
+      "interval":"months",
+      "interval_count":1,
+      "billing_trigger_type":"beginning_of_period",
+      "billing_trigger_day":0,
+      "billing_cycles":null,
+      "installments":1,
+      "created_at":"2022-02-16T14:59:41.000-03:00",
+      "updated_at":"2022-02-16T15:26:26.000-03:00",
+      "customer":{
+         "id":1337936,
+         "name":"Ultima Assinatura",
+         "email":"us@teste.com",
+         "code":null
+      },
+      "plan":{
+         "id":63984,
+         "name":"Montreal Viagens",
+         "code":null
+      },
+      "product_items":[
+         {
+            "id":843978,
+            "status":"active",
+            "uses":1,
+            "cycles":12,
+            "quantity":7,
+            "created_at":"2022-02-16T14:59:41.000-03:00",
+            "updated_at":"2022-02-16T14:59:41.000-03:00",
+            "product":{
+               "id":172750,
+               "name":"Ideal Duplo",
+               "code":null
+            },
+            "pricing_schema":{
+               "id":549547,
+               "short_format":"R$ 42,35 / unidade",
+               "price":"42.35",
+               "minimum_price":null,
+               "schema_type":"per_unit",
+               "pricing_ranges":[
+                  
+               ],
+               "created_at":"2022-02-16T14:59:41.000-03:00"
+            },
+            "discounts":[
+               
+            ]
+         },
+         {
+            "id":843979,
+            "status":"active",
+            "uses":1,
+            "cycles":1,
+            "quantity":1,
+            "created_at":"2022-02-16T14:59:41.000-03:00",
+            "updated_at":"2022-02-16T14:59:41.000-03:00",
+            "product":{
+               "id":169377,
+               "name":"Taxa de Adesão",
+               "code":null
+            },
+            "pricing_schema":{
+               "id":549548,
+               "short_format":"R$ 600,00 / unidade",
+               "price":"600.0",
+               "minimum_price":null,
+               "schema_type":"per_unit",
+               "pricing_ranges":[
+                  
+               ],
+               "created_at":"2022-02-16T14:59:41.000-03:00"
+            },
+            "discounts":[
+               
+            ]
+         }
+      ],
+      "payment_method":{
+         "id":6182,
+         "public_name":"Cartão de crédito",
+         "name":"Cartão de crédito",
+         "code":"credit_card",
+         "type":"PaymentMethod::CreditCard"
+      },
+      "current_period":{
+         "id":6565549,
+         "billing_at":"2022-02-16T00:00:00.000-03:00",
+         "cycle":1,
+         "start_at":"2022-02-16T00:00:00.000-03:00",
+         "end_at":"2022-03-15T23:59:59.000-03:00",
+         "duration":2419199
+      },
+      "metadata":{
+         
+      },
+      "payment_profile":{
+         "id":954982,
+         "holder_name":"ULTIMA ASSINATURA",
+         "registry_code":null,
+         "bank_branch":null,
+         "bank_account":null,
+         "card_expiration":"2022-02-28T23:59:59.000-03:00",
+         "allow_as_fallback":null,
+         "card_number_first_six":"555555",
+         "card_number_last_four":"5557",
+         "renewed_card":{
+            "card_number_last_four":null,
+            "card_expiration":null
+         },
+         "card_renewed_at":null,
+         "token":"ee4b6572-23bd-4b7e-93e1-caa50f386435",
+         "created_at":"2022-02-16T14:58:46.000-03:00",
+         "payment_company":{
+            "id":12,
+            "name":"MasterCard",
+            "code":"mastercard"
+         }
+      },
+      "invoice_split":false
+   }
+}

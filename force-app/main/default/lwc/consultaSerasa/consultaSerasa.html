@@ -1,0 +1,468 @@
+<template>
+    <div if:true={loadSpinner} class="slds-spinner_container" data-id="loadingSpinner" style="top: 50px;">
+        <lightning-spinner alternative-text="Loading" variant="brand" size="medium"></lightning-spinner>
+    </div>
+    <div if:true={carregouDados}>
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+            aria-label="Example table of Opportunities with vertical borders">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Opportunity Name">Identificação</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="Opportunity Name" scope="row" class="slds-col slds-size_2-of-6">
+                        <div class="slds-truncate" title="Name" style="font-weight:700;">Nome</div>
+                    </th>
+                    <th data-label="Account Name" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="DocNum" style="font-weight:700;">CPF</div>
+                    </th>
+                    <th data-label="Close Date" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="Date" style="font-weight:700;">Data de Nascimento</div>
+                    </th>
+                    <th data-label="Prospecting" class="slds-col slds-size_2-of-6">
+                        <div class="slds-truncate" title="MotherName" style="font-weight:700;">Nome Da mãe</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Opportunity Name" scope="row">
+                        <div class="slds-truncate" title="Name">{dadosSerasa.nome}</div>
+                    </th>
+                    <th data-label="Account Name">
+                        <div class="slds-truncate" title="DocNum">{dadosSerasa.cpf}</div>
+                    </th>
+                    <th data-label="Close Date">
+                        <div class="slds-truncate" title="Date">{dadosSerasa.dataNascForm}</div>
+                    </th>
+                    <th data-label="Prospecting">
+                        <div class="slds-truncate" title="MotherName">{dadosSerasa.nomeMae}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Opportunity Name" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Name" style="font-weight:700;">Status do Documento</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Opportunity Name" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Name">Situação do CPF em {dadosSerasa.dataSitForm} : {dadosSerasa.statusDoc}</div>
+                    </th>
+                </tr>
+            </tbody>
+        </table>
+        <div></div>
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+            aria-label="Example table of Opportunities with vertical borders">
+            <!-- <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Opportunity Name">Melhor Endereço e Telefone</div>
+                    </th>
+                </tr>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Localization">Localização</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="Local Addres" scope="row">
+                        <div class="slds-truncate" title="Addres" style="font-weight:700;">Endereço</div>
+                    </th>
+                    <th data-label="Local Neighborhood">
+                        <div class="slds-truncate" title="Neighborhood" style="font-weight:700;">Bairro</div>
+                    </th>
+                    <th data-label="Local City">
+                        <div class="slds-truncate" title="City" style="font-weight:700;">Cidade</div>
+                    </th>
+                    <th data-label="Local State">
+                        <div class="slds-truncate" title="Stete" style="font-weight:700;">UF</div>
+                    </th>
+                    <th data-label="Local PostCode">
+                        <div class="slds-truncate" title="PostCode" style="font-weight:700;">CEP</div>
+                    </th>
+                </tr>
+                <template for:each={dadosSerasa.enderecos} for:item="endereco">
+                    <tr class="slds-hint-parent"  key={endereco.Id}>
+                        <th data-label="Local Addres" scope="row">
+                            <div class="slds-truncate" title="Addres">{endereco.logradouro} RES VITORIA RUA 1 </div>
+                        </th>
+                        <th data-label="Local Neighborhood">
+                            <div class="slds-truncate" title="Neighborhood">{endereco.bairro} RES VITORIA </div>
+                        </th>
+                        <th data-label="Local City">
+                            <div class="slds-truncate" title="City">{endereco.cidade} BRASILIA </div>
+                        </th>
+                        <th data-label="Local State">
+                            <div class="slds-truncate" title="Stete">{endereco.uf} DF</div>
+                        </th>
+                        <th data-label="Local PostCode">
+                            <div class="slds-truncate" title="PostCode">{endereco.cep} 71693-701</div>
+                        </th>
+                    </tr>
+                    <tr class="slds-hint-parent" key={endereco.Id}>
+                        <th data-label="Telephone Number" scope="row" colspan="9">
+                            <div class="slds-truncate" title="TelNumber" style="font-weight:700;">Telefone de Contato</div>
+                        </th>
+                    </tr>
+                    <tr class="slds-hint-parent" key={endereco.Id}>
+                        <th data-label="Telephone Number" scope="row" colspan="9">
+                            <div class="slds-truncate" title="TelNumber">{endereco.ddd} {endereco.telefone} ( 61 ) 3335-4879</div>
+                        </th>
+                    </tr>
+                </template>
+            </tbody>
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Other Contact">Endereços e Telefones Alternativos</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="OtherPhone" scope="row">
+                        <div class="slds-truncate" title="OtherPhone" style="font-weight:700;">DDD / Telefone</div>
+                    </th>
+                    <th data-label="OtherAddress" colspan="9">
+                        <div class="slds-truncate" title="OtherAddress" style="font-weight:700;">Endereço</div>
+                    </th>
+                </tr>
+                <template for:each={dadosSerasa.enderecosAlternativos} for:item="enderecoAlternativo">
+                    <tr class="slds-hint-parent" key={enderecoAlternativo.Id}>
+                        <th data-label="OtherPhone" scope="row">
+                            <div class="slds-truncate" title="OtherPhone">{enderecoAlternativo.ddd} {enderecoAlternativo.ddd} (11) 98557-9876</div>
+                        </th>
+                        <th data-label="OtherAddress" colspan="9">
+                            <div class="slds-truncate" title="OtherAddress">{enderecoAlternativo.logradouro} {enderecoAlternativo.cidade} {enderecoAlternativo.uf}Rua Moacir Simões da Rocha</div>
+                        </th>
+                    </tr>
+                </template>
+            </tbody> -->
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="row" colspan="9">
+                        <div class="slds-truncate" title="NegativeNotes">Anotações Negativas</div>
+                    </th>
+                </tr>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Resume">Resumo</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row" class="slds-col slds-size_2-of-6">
+                        <div class="slds-truncate" title="Occurrences" style="font-weight:700;">Ocorrências</div>
+                    </th>
+                    <th data-label="Quantitiy" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="Quantitiy" style="font-weight:700;">Quantidade</div>
+                    </th>
+                    <th data-label="Period" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="Period" style="font-weight:700;">Período</div>
+                    </th>
+                    <th data-label="Cost" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="Cost" style="font-weight:700;">Valor (R$)</div>
+                    </th>
+                    <th data-label="Last" class="slds-col slds-size_1-of-6">
+                        <div class="slds-truncate" title="Last" style="font-weight:700;">Mais Recente</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Pendências Comerciais (PEFIN)</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.pefinQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.pefinPeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.pefinValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.pefinOrigem}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Pendências Bancárias (REFIN)</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.refinQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.refinPeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.refinValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.refinOrigem}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Cheques sem fundos</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.chequeSFundoQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.chequePeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.chequeSFundoValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.chequeSFundoOrigem}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Protestos</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.protestoQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.protestoPeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.protestoValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.protestoOrigem}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Ações Judiciais</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.acaoJudidialQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.acaoJudidialPeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.acaoJudidialValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.acaoJudidialOrigem}</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Participação em Falências</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.falenciaQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.falenciaPeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.falenciaValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.falenciaOrigem}</div>
+                    </th>
+                </tr>
+        <!--    <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Dívidas Vencidas</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">Nada Consta</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">-</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">- (R$)</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">-</div>
+                    </th>
+                </tr>-->
+                <!-- <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Falência/Concordata/Recuperação Judicial</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.falenciaConcordateQuant}</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">{dadosSerasa.falenciaConcordatePeriodo}</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">{dadosSerasa.falenciaConcordateValor}</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">{dadosSerasa.falenciaConcordateOrigem}</div>
+                    </th>
+                </tr> -->
+            <!--<tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Pendências Internas</div>
+                    </th>
+                    <th data-label="Quantitiy">
+                        <div class="slds-truncate" title="Quantitiy">Nada Consta</div>
+                    </th>
+                    <th data-label="Period">
+                        <div class="slds-truncate" title="Period">-</div>
+                    </th>
+                    <th data-label="Cost">
+                        <div class="slds-truncate" title="Cost">- (R$)</div>
+                    </th>
+                    <th data-label="Last">
+                        <div class="slds-truncate" title="Last">-</div>
+                    </th>
+                </tr>-->
+                <tr class="slds-hint-parent">
+                    <th data-label="Occurrences" scope="row">
+                        <div class="slds-truncate" title="Occurrences">Anotações do SPC</div>
+                    </th>
+                    <th data-label="Quantitiy" colspan="9">
+                        <div class="slds-truncate" title="Quantitiy">{dadosSerasa.anotacoesSPC}</div>
+                    </th>
+                </tr>
+            </tbody>
+        </table>
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+            aria-label="Example table of Opportunities with vertical borders">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Query">Consultas Realizadas para o CPF no SPC</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="dataConsulta" class="slds-col slds-size_1-of-3" scope="row">
+                        <div class="slds-truncate" title="dataConsulta" style="font-weight:700;">Data da Consulta</div>
+                    </th>
+                    <th data-label="nomeConsulta" class="slds-col slds-size_2-of-3" colspan="9">
+                        <div class="slds-truncate" title="nomeConsulta" style="font-weight:700;">Empresa que Consultou</div>
+                    </th>
+                </tr>
+                <template for:each={dadosSerasa.consultasSPC} for:item="consulta">
+                    <tr class="slds-hint-parent" key={consulta.Id}>
+                        <th data-label="dataConsulta" class="slds-col slds-size_1-of-3" scope="row">
+                            <div class="slds-truncate" title="dataConsulta">{consulta.dataCons}</div>
+                        </th>
+                        <th data-label="nomeConsulta" class="slds-col slds-size_2-of-3" colspan="9">
+                            <div class="slds-truncate" title="nomeConsulta">{consulta.nomeConsulta}</div>
+                        </th>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+        <!-- <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+            aria-label="Example table of Opportunities with vertical borders">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Opportunity Name">Participação Societária</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={dadosSerasa.participacaoSocio} for:item="socio">
+                    <tr class="slds-hint-parent" key={socio.Id}>
+                        <th data-label="CompanyName" scope="row">
+                            <div class="slds-truncate" title="CompanyName" style="font-weight:700;">Empresa</div>
+                        </th>
+                        <th data-label="CompanyNum">
+                            <div class="slds-truncate" title="CompanyNum" style="font-weight:700;">CNPJ</div>
+                        </th>
+                        <th data-label="Close Date">
+                            <div class="slds-truncate" title="Date" style="font-weight:700;">Participação (%)</div>
+                        </th>
+                        <th data-label="CompanyState">
+                            <div class="slds-truncate" title="CompanyState" style="font-weight:700;">UF</div>
+                        </th>
+                    </tr>
+                    <tr class="slds-hint-parent" key={socio.Id}>
+                        <th data-label="CompanyName" scope="row">
+                            <div class="slds-truncate" title="CompanyName">Empresa Teste</div>
+                        </th>
+                        <th data-label="CompanyNum">
+                            <div class="slds-truncate" title="CompanyNum">09.170.951/0001-83 </div>
+                        </th>
+                        <th data-label="Close Date">
+                            <div class="slds-truncate" title="Date">50,0 % </div>
+                        </th>
+                        <th data-label="CompanyState">
+                            <div class="slds-truncate" title="CompanyState">DF</div>
+                        </th>
+                    </tr>
+                    <tr class="slds-hint-parent" key={socio.Id}>
+                        <th data-label="StatusDoc" scope="row">
+                            <div class="slds-truncate" title="StatusDoc">Status do Documento</div>
+                        </th>
+                        <th data-label="Since" scope="row">
+                            <div class="slds-truncate" title="Since">Desde: jul/2015 </div>
+                        </th>
+                        <th data-label="LastUpdate" scope="row" colspan="9">
+                            <div class="slds-truncate" title="LastUpdate">Última Atualização: mai/2021</div>
+                        </th>
+                    </tr>
+                </template>
+            </tbody>
+        </table> -->
+        <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+        aria-label="Example table of Opportunities with vertical borders">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Opportunity Name">Serasa Score com Positivo</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="scoreSerasa" scope="row" class="slds-col slds-size_1-of-3">
+                        <div class="slds-truncate" title="serasaPoints" style="font-weight:700;">Pontuação</div>
+                    </th>
+                    <th data-label="payment" class="slds-col slds-size_2-of-3">
+                        <div class="slds-truncate" title="paymentPercent" style="font-weight:700;">Chance de Pagamento</div>
+                    </th>
+                </tr>
+                <tr class="slds-hint-parent">
+                    <th data-label="scoreSerasa" scope="row">
+                        <div class="slds-truncate" title="serasaPoints">{dadosSerasa.scoreSerasa}</div>
+                    </th>
+                    <th data-label="payment">
+                        <div class="slds-truncate" title="paymentPercent">{dadosSerasa.porcentagem} % </div>
+                    </th>
+                </tr>
+            </tbody>
+        </table>
+        <!-- <table class="slds-table slds-table_cell-buffer slds-no-row-hover slds-table_bordered slds-table_col-bordered"
+            aria-label="Example table of Opportunities with vertical borders">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col" colspan="9">
+                        <div class="slds-truncate" title="Opportunity Name">Alerta de Óbito</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="slds-hint-parent">
+                    <th data-label="Opportunity Name" scope="row" colspan="9">
+                        <div class="slds-truncate" title="Name">{dadosSerasa.alertaObito}</div>
+                    </th>
+                </tr>
+            </tbody>
+        </table> -->
+    </div>
+</template>

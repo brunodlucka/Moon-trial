@@ -1,0 +1,76 @@
+@isTest
+public class ControleAdimpVindiBotControllerTest {
+
+    @TestSetup
+    public static void criarDadosTest() {
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.Name = 'ConsultaCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'ConsultaAdimplenciaDias';
+        empresa.Valor__c = '3';
+        insert empresa;
+
+        Account conta = TestUtils.criarConta(true);
+    }
+
+    @isTest
+    public static void clienteInadimplenteTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Vindi__c = '5849059';
+        update conta;
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        Test.stopTest();
+
+        System.assertEquals(false, outputs[0].isAdimplente, 'O cliente deveria ser inadimplente');
+    }
+
+    @isTest
+    public static void clientAdimplenteTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Vindi__c = '1283328';
+        update conta;
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetConsultaAdimplenciaVindi');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        Test.stopTest();
+
+        System.assertEquals(true, outputs[0].isAdimplente, 'O cliente deveria ser adimplente');
+    }
+
+    @isTest
+    public static void cenarioExcecaoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Vindi__c = '1283f28';
+        update conta;
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStatusCode(500);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        Test.stopTest();
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.assert(log != null, 'Deveria ter gerado um log de exceção');
+    }
+}

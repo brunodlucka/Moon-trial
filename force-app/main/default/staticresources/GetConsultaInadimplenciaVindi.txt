@@ -1,0 +1,79 @@
+{
+    "charges": [
+        {
+            "id": 5849059,
+            "amount": "296.45",
+            "status": "pending",
+            "due_at": "2021-10-15T23:59:59.000-03:00",
+            "paid_at": null,
+            "installments": 1,
+            "attempt_count": 5,
+            "next_attempt": null,
+            "print_url": null,
+            "created_at": "2021-11-11T15:00:06.000-03:00",
+            "updated_at": "2021-11-23T10:38:11.000-03:00",
+            "last_transaction": {
+                "id": 5852211,
+                "transaction_type": "charge",
+                "status": "rejected",
+                "amount": "296.45",
+                "installments": 1,
+                "gateway_message": "Saldo insuficiente",
+                "gateway_response_code": "51",
+                "gateway_authorization": "",
+                "gateway_transaction_id": "cf5bb007-08de-4c26-8296-e05f62e928a5",
+                "gateway_response_fields": {
+                    "nsu": "5CA345370D771BCDD64B8D95103A7C26"
+                },
+                "fraud_detector_score": null,
+                "fraud_detector_status": null,
+                "fraud_detector_id": null,
+                "created_at": "2021-11-23T10:38:11.000-03:00",
+                "gateway": {
+                    "id": 3130,
+                    "connector": "fake"
+                },
+                "payment_profile": {
+                    "id": 904597,
+                    "holder_name": "GABRIEL OLIVEIRA",
+                    "registry_code": null,
+                    "bank_branch": null,
+                    "bank_account": null,
+                    "card_expiration": "2022-05-31T23:59:59.000-03:00",
+                    "allow_as_fallback": null,
+                    "card_number_first_six": "453213",
+                    "card_number_last_four": "9267",
+                    "renewed_card": {
+                        "card_number_last_four": null,
+                        "card_expiration": null
+                    },
+                    "card_renewed_at": null,
+                    "token": "6315b447-176e-4ebb-9549-1a2c6ab28698",
+                    "created_at": "2021-11-11T14:59:22.000-03:00",
+                    "payment_company": {
+                        "id": 13,
+                        "name": "Visa",
+                        "code": "visa"
+                    }
+                }
+            },
+            "payment_method": {
+                "id": 6182,
+                "public_name": "Cartão de crédito",
+                "name": "Cartão de crédito",
+                "code": "credit_card",
+                "type": "PaymentMethod::CreditCard"
+            },
+            "bill": {
+                "id": 5990103,
+                "code": null
+            },
+            "customer": {
+                "id": 1260087,
+                "name": "Gabriel Teste 2 Webhook",
+                "email": "gabrielteste2webhook@teste.com",
+                "code": null
+            }
+        }
+    ]
+}

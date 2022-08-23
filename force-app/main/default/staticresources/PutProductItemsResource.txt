@@ -1,0 +1,30 @@
+{
+  "product_item": {
+    "id": "813381",
+    "status": "active",
+    "uses": 4,
+    "cycles": 12,
+    "quantity": 8,
+    "created_at": "2021-12-22T09:20:05.000-03:00",
+    "updated_at": "2021-12-22T14:21:10.000-03:00",
+    "product": {
+      "id": 172758,
+      "name": "Black Duplo",
+      "code": null
+    },
+    "pricing_schema": {
+      "id": 533136,
+      "short_format": "R$ 129,17 / unidade",
+      "price": "129.17",
+      "minimum_price": null,
+      "schema_type": "per_unit",
+      "pricing_ranges": [
+        
+      ],
+      "created_at": "2021-12-22T09:20:05.000-03:00"
+    },
+    "discounts": [
+      
+    ]
+  }
+}

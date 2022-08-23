@@ -1,0 +1,21 @@
+{
+    "MoreIndicator": false,
+    "TotalRecords": -1,
+    "PageNumber": 0,
+    "MaxResponses": null,
+    "EchoToken": null,
+    "TimeStamp": "2022-07-13T18:20:53.7313059Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 8,
+    "Success": {},
+    "WarningsType": null,
+    "ErrorsType": null,
+    "POS": null,
+    "HotelReservationsType": {
+        "HotelReservations": []
+    },
+    "ResResponseType": null,
+    "RetransmissionIndicator": null,
+    "TransactionIdentifier": null
+}

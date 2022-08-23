@@ -1,0 +1,63 @@
+public class AdministracaoHotelariaRepository extends AbstractRepository {
+    public List<Administracao_Hotelaria__c> obterComSinonimos (List<Id> idsDeAdministracaoHotelaria) {
+        return [
+            SELECT Id,
+                RecordTypeId,
+                Hotel_Omnibees__c,
+                Cidade_Omnibees__c,
+                (SELECT Id FROM Sinonimos__r)
+            FROM Administracao_Hotelaria__c
+            WHERE Id IN :idsDeAdministracaoHotelaria
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterPorCodigosDosHoteis(List<String> codigosDosHoteis) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Descricao_do_hotel_Omnibees__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Pais_Omnibees__c,
+                Localizacao__r.Sigla_do_estado_Omnibees__c,
+                Amenidades__c
+            FROM Administracao_Hotelaria__c
+            WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis 
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+
+    public Administracao_Hotelaria__c obterPorCodigoDoHotel (Integer codigoDoHotel) {
+        String codigoDoHotelComoString = String.valueOf(codigoDoHotel);
+
+        return [
+            SELECT Id FROM Administracao_Hotelaria__c
+            WHERE Id_do_hotel_Omnibees__c = :codigoDoHotelComoString AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+    
+    public List<Administracao_Hotelaria__c> obterPaisesAtivos () {
+        return [
+            SELECT Id, Id_do_Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c WHERE Ativo__c = true
+        ];
+    }
+
+    public void inserirOuAtualizarPorCodigoDaCidade (List<Administracao_Hotelaria__c> cidades) {
+        try {
+            upsert cidades Id_da_cidade_Omnibees__c;
+        } catch (Exception ex) {
+            throw new AdministracaoHotelariaRepositoryException('Não foi possível inserir/atualizar as cidades.', ex);
+        }
+    }
+
+    public void inserirOuAtualizarPorCodigoDoHotel (List<Administracao_Hotelaria__c> hoteis) {
+        try {
+            upsert hoteis Id_do_hotel_Omnibees__c;
+        } catch (Exception ex) {
+            throw new AdministracaoHotelariaRepositoryException('Não foi possível inserir/atualizar os hotéis.', ex);
+        }
+    }
+
+    class AdministracaoHotelariaRepositoryException extends Exception {}
+}

@@ -1,0 +1,23 @@
+@isTest
+public class LogTipoTest {
+
+    @isTest
+    public static void testarTiposDeLog() {
+        System.assertEquals('Exceção', LogTipo.EXCECAO);
+        System.assertEquals('Integração Vindi', LogTipo.INTEGRACAO_VINDI);
+        System.assertEquals('Integração Omnibees', LogTipo.INTEGRACAO_OMNIBEES);
+        System.assertEquals('Integração Site Montreal', LogTipo.INTEGRACAO_SITE_MONTREAL);
+        System.assertEquals('Integração Login SAP', LogTipo.INTEGRACAO_LOGIN_SAP);
+        System.assertEquals('Integração SAP', LogTipo.INTEGRACAO_SAP);
+        System.assertEquals('Integração Parcela SAP', LogTipo.INTEGRACAO_PARCELA_SAP);
+        System.assertEquals('Integração Cliente Adimplente SAP', LogTipo.INTEGRACAO_ADIMPLENCIA_SAP);
+        System.assertEquals('Integração Cliente Adimplente Vindi', LogTipo.INTEGRACAO_ADIMPLENCIA_VINDI);
+        System.assertEquals('Integração Atualização Oportunidade', LogTipo.INTEGRACAO_ATUALIZACAO_OPORTUNIDADE);
+        System.assertEquals('WebHook Fatura Emitida', LogTipo.WEBHOOK_FATURA_EMITIDA);
+        System.assertEquals('WebHook Fatura Paga', LogTipo.WEBHOOK_FATURA_PAGA);
+        System.assertEquals('WebHook Cobrança Rejeitada', LogTipo.WEBHOOK_COBRANCA_REJEITADA);
+        System.assertEquals('Obter Token Autenticação', LogTipo.OBTER_TOKEN_AUTENTICACAO);
+        System.assertEquals('Consulta Serasa', LogTipo.CONSULTA_SERASA);
+        System.assertEquals('Tarefas Agendadas', LogTipo.TAREFAS_AGENDADAS);
+    }
+}

@@ -1,0 +1,166 @@
+@isTest
+public class CaseRepositoryTest {
+    public static final String CASE_ID_INEXISTENTE = '50005000004AiPIAA0';
+    public static final String MOTIVO = 'Acomodação e Estrutura';
+    public static final String ID_FATURA_VINDI_EXISTENTE = '5990103';
+    public static final String ID_FATURA_VINDI_INEXISTENTE = '3990120';
+
+    @TestSetup
+    static void criarDados(){
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Protocolo__c protocol = new Protocolo__c();
+        protocol.Conta__c = conta.Id;
+        insert protocol;
+
+        Case caso = new Case();
+        caso.AccountId = conta.Id;
+        caso.ContactId = contato.Id;
+        caso.Id_Fatura_Vindi__c = ID_FATURA_VINDI_EXISTENTE;
+        caso.Status = 'Novo';
+        caso.Assunto__c = admAssunto.Id;
+        caso.Categoria__c = 'Automático';
+        caso.Categoria__c = 'Elogio';
+        caso.Origin = 'Email';
+        caso.Tipo_de_atendimento__c = 'Ativo';
+        caso.Protocolo__c = protocol.Id;
+        insert caso;
+    }
+
+    @isTest
+    static void obterPorIdTest() {
+        Case casoId = [SELECT ID FROM CASE];
+
+        Test.startTest();
+        Case caso = new CaseRepository().obterPorId(casoId.Id);
+        Test.stopTest();
+
+        System.assert(caso != null);
+    }
+    
+    @isTest
+    static void obterPorIdsTest() {
+        List<Case> listaCasos = [SELECT Id FROM Case];
+        List<String> listaIds = new List<String>();
+        
+        for(Case caso : listaCasos) {
+            listaIds.add(caso.Id);
+        }
+
+        Test.startTest();
+        List<Case> casos = new CaseRepository().obterPorIds(listaIds);
+        Test.stopTest();
+
+        System.assert(casos !=null);
+    }
+
+    @isTest
+    static void obterPorId_FAIL() {
+
+        Test.startTest();
+        Case caso = new CaseRepository().obterPorId(CASE_ID_INEXISTENTE);
+        Test.stopTest();
+
+        System.assert(caso == null);
+    }
+    
+    @isTest
+    static void obterCasoPorIdDaFaturaVindiTest() {
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoAbertoPor(ID_FATURA_VINDI_EXISTENTE);
+        
+        System.assert(caso != null);
+    }
+    
+    @isTest
+    static void obterCasoPorIdDaFaturaVindiFailTest() {
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoAbertoPor(ID_FATURA_VINDI_INEXISTENTE);
+        
+        System.assert(caso == null);
+    }
+
+    @isTest
+    static void obterCasosAbertosOuFechadosRecentementeDaContaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Envio_de_email__c = true; 
+        assunto.Nivel_de_atendimento__c = CasePickListsValues.SEGUNDO_NIVEL;
+        
+        update assunto; 
+
+        Test.startTest();
+        List<Case> casos = new CaseRepository().obterCasosDeSegundoNivelAbertosOuFechadosRecentementeDa(conta, Date.today().addDays(-15));
+        Test.stopTest();
+
+        System.assert(!casos.isEmpty());
+    }  
+    
+    @isTest
+    static void obterCasosAbertosInadimplentesTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Id_externo__c = 'AS-0083';
+        
+        update assunto; 
+		Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        caso.Assunto__c = assunto.Id;
+        caso.Status = 'Novo';
+        update caso;
+
+        Test.startTest();
+        List<Case> casos = new CaseRepository().obterCasosInadimplentesAbertoPor(new List<Id>{conta.Id});
+        Test.stopTest();
+
+        System.assert(!casos.isEmpty());
+    }  
+    
+    @isTest
+    static void obterCasosPorFaturaVindiTest() {
+        String idFatura = '6465323';
+        
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Id_externo__c = 'AS-0083';
+        
+        update assunto; 
+		Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        caso.Assunto__c = assunto.Id;
+        caso.Status = 'Novo';
+        caso.Id_Fatura_Vindi__c = '6465323';
+        update caso;
+
+        Test.startTest();
+        Case casos = new CaseRepository().obterCasoPor(idFatura);
+        Test.stopTest();
+
+        System.assertEquals('6465323', casos.Id_Fatura_Vindi__c);
+    }  
+    
+    @isTest
+    static void obterCasoDeInadimplenciaViaIdFatura() {
+        Case caso = [SELECT ID,
+                        Status,
+                        Id_Fatura_Vindi__c,
+                		OwnerId,
+                        RecordTypeId
+                        FROM Case LIMIT 1];
+        caso.Id_Fatura_Vindi__c = '12345';
+        caso.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_CASO_RT;
+        update caso;
+        
+        Test.startTest();
+        Case caso2 = new CaseRepository().obterCasoDeInadimplenciaViaIdFatura('12345');
+        Test.stopTest();
+        
+        System.assertEquals(caso2.Id_Fatura_Vindi__c, caso.Id_Fatura_Vindi__c);
+    }
+}

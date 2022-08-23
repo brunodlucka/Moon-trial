@@ -1,0 +1,56 @@
+{
+   "odata.metadata" : "https://hana.clubemontreal.com.br:50000/b1s/v1/$metadata#InternalReconciliations/@Element",
+   "ReconNum" : 3644221,
+   "ReconDate" : "2022-05-23",
+   "CardOrAccount" : "coaCard",
+   "ReconType" : "rtManual",
+   "Total" : 200.0,
+   "CancelAbs" : 0,
+   "InternalReconciliationRows" : [
+      {
+         "LineSeq" : 0,
+         "ShortName" : "SFdev-000732",
+         "TransId" : 7245513,
+         "TransRowId" : 0,
+         "SrcObjTyp" : "13",
+         "SrcObjAbs" : 5015767,
+         "CreditOrDebit" : "codDebit",
+         "ReconcileAmount" : 100.0,
+         "CashDiscount" : 0.0
+      },
+      {
+         "LineSeq" : 1,
+         "ShortName" : "SFdev-000732",
+         "TransId" : 7245510,
+         "TransRowId" : 0,
+         "SrcObjTyp" : "14",
+         "SrcObjAbs" : 602367,
+         "CreditOrDebit" : "codCredit",
+         "ReconcileAmount" : 100.0,
+         "CashDiscount" : 0.0
+      },
+      {
+         "LineSeq" : 2,
+         "ShortName" : "SFdev-000732",
+         "TransId" : 7245515,
+         "TransRowId" : 0,
+         "SrcObjTyp" : "321",
+         "SrcObjAbs" : 3644221,
+         "CreditOrDebit" : "codCredit",
+         "ReconcileAmount" : 100.0,
+         "CashDiscount" : 0.0
+      },
+      {
+         "LineSeq" : 3,
+         "ShortName" : "SFdev-000732",
+         "TransId" : 7245515,
+         "TransRowId" : 1,
+         "SrcObjTyp" : "321",
+         "SrcObjAbs" : 3644221,
+         "CreditOrDebit" : "codDebit",
+         "ReconcileAmount" : 100.0,
+         "CashDiscount" : 0.0
+      }
+   ],
+   "ElectronicProtocols" : []
+}

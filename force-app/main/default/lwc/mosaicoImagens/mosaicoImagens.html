@@ -1,0 +1,34 @@
+<template>
+    <template if:true={modo2}>
+      <div class="galeria" onclick={abrirModal}>
+        <div class="img01"><img src={modo2imagem1}></div>
+        <div class="img02">
+          <img class="i01" src={modo2imagem2}>
+          <img class="i02" src={modo2imagem3}>
+        </div>
+      </div>
+    </template>
+    <template if:true={modo1}>
+      <div class="container">
+        <div class="slds-grid slds-wrap image-grid" onclick={abrirModal}>
+          <div class="slds-col slds-size_12-of-12 div-mosaico">
+            <img class="mosaico-imagem" src={modo1imagem1}>
+          </div>
+          <div class="slds-col slds-size_4-of-12 div-mosaico">
+            <img class="mosaico-imagem" src={modo1imagem2}>
+          </div>
+          <div class="slds-col slds-size_4-of-12 div-mosaico">
+            <img class="mosaico-imagem" src={modo1imagem3} >
+          </div>
+          <div class="slds-col slds-size_4-of-12 div-mosaico">
+            <img class="mosaico-imagem" src={modo1imagem4}>
+          </div>
+        </div>
+      </div>
+    </template>
+    
+        <template if:false={modalFechado}>
+            <c-carrousel-de-imagens imagens={imagens} onfechado={fecharModal}></c-carrousel-de-imagens>
+        </template>
+
+</template>

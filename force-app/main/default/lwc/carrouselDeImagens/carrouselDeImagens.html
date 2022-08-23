@@ -1,0 +1,32 @@
+<template>
+    <div class="plano-de-tras" onclick={planoDeTrasFoiClicado}></div>
+
+    <div class="plano-da-frente">
+        <div class="container-da-imagem-atual">
+            <button class="botao-anterior" onclick={botaoAnteriorFoiClicado}>
+                <lightning-icon icon-name="utility:chevronleft" alternative-text="Anterior" title="Anterior">
+                </lightning-icon>
+            </button>
+
+            <div class="atual-imagem" style={imagemAtual}></div>
+
+            <!--img class="imagem" src={imagemAtual} /-->
+
+            <button class="botao-proximo" onclick={botaoProximoFoiClicado}>
+                <lightning-icon icon-name="utility:chevronright" alternative-text="Proximo" title="Proximo">
+                </lightning-icon>
+            </button>
+            <button class="botao-fechar">
+                <lightning-icon icon-name="utility:close" alternative-text="Fechar" title="Fechar" onclick={botaoFecharFoiClicado}>
+                </lightning-icon>
+            </button>
+        </div>
+
+        <div class="container-da-lista-de-imagens">
+            <template for:each={imagensAprimoradas} for:item="imagem" for:index="indice">
+                <img class="imagem" key={imagem.url} src={imagem.url} data-indice-da-imagem={indice}
+                    data-imagem-atual={imagem.atual} onclick={imagemFoiClicada} />
+            </template>
+        </div>
+    </div>
+</template>

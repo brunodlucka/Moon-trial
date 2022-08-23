@@ -1,0 +1,40 @@
+<template>
+    <lightning-card>
+        <lightning-layout multiple-rows>
+            <div class="slds-grid">
+                <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+                    <div class="formulario" style="margin-left: 5px;">
+                        <p class="pesquisarHotel">Pesquisar:</p>
+                        <br>
+                        <c-formulario-de-pesquisa-omnibees onhoteisencontrados={hoteisencontrados}
+                        estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
+                    </div>
+                    <hr>
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
+                    <!-- <div style="margin-left: 10px;"> -->
+                        <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                    onclick={limparFiltros}>
+                            <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                            <p class="ytp-button-title right">Limpar Filtros</p>
+                        </button>
+                        <!-- <lightning-button onclick={limparFiltros} variant="base" label="Limpar Filtros" icon-name="utility:delete" class="slds-m-left_x-small"></lightning-button>
+                    </div> -->
+                    </lightning-layout-item>
+                    <div style="margin-left: 5px;">
+                        <c-filtro-listagem-de-hoteis onfiltrocategoriahotel={filtroCategoriaHotelEvent} onfiltroregimealimentacao={filtroRegimeAlimentacaolEvent} id-do-caso={idDoCaso}></c-filtro-listagem-de-hoteis>
+                    </div>
+                    <hr>
+                    <br>
+                </lightning-layout-item>
+                <lightning-layout-item size="7" small-device-size="8" medium-device-size="10" large-device-size="10"
+                class="slds-p-around_x-large">
+                
+                <c-listar-hoteis-omnibees hoteis={hoteis} 
+                ondetalhesdohotel={hotelEvent}>
+            </c-listar-hoteis-omnibees>
+            
+        </lightning-layout-item>
+    </div>
+    </lightning-layout>
+</lightning-card>
+</template>

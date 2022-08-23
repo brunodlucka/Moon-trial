@@ -1,0 +1,62 @@
+@isTest
+public class SubscriptionRepositoryTest {
+
+    @TestSetup
+    static void makeData(){
+        Account conta = TestUtils.criarConta(true);
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        insert produto;
+
+        Id priceBookId = Test.getStandardPricebookId();
+        PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(priceBookId, produto, 200);
+        SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(cotacao, produto, entradaProduto, 7);
+		insert linha;
+        
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, priceBookId);
+        TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+    }
+
+    @isTest 
+    static void obterPorIdTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        SubscriptionRepository repo = new SubscriptionRepository();
+        
+        SBQQ__Subscription__c assinaturaResposta = repo.obterPorId(assinatura.Id);
+        System.assert(assinaturaResposta != null);
+        
+        List<SBQQ__Subscription__c> assinaturasResposta = repo.obterPorId(new List<Id>{assinatura.Id});
+        System.assert(assinaturasResposta.size() > 0);
+    }
+    
+    @isTest 
+    static void obterHistoricoPorIdTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        List<SBQQ__Subscription__History> assinaturaHistories = new SubscriptionRepository().obterHistoricoDa(assinatura.Id);
+        System.assert(assinaturaHistories.isEmpty());//não é possível testar
+    }
+
+    @isTest 
+    static void obterPorContaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Account contaTeste = TestUtils.obterPrimeiraContaEncontrada();
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterPor(contaTeste.Id);
+        System.assert(!assinaturasResposta.isEmpty());
+    }
+
+    @isTest
+    static void obterDoContratoFilhoTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterDoContratoFilho(contratoFilho.Id);
+        System.assert(!assinaturasResposta.isEmpty());
+    }
+    
+    @isTest
+    static void obterPorCotacaoTest() {
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorCotacao(quote.Id);
+        System.assert(assinatura != null);
+    }
+}

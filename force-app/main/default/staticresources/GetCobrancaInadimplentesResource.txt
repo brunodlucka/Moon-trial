@@ -1,0 +1,223 @@
+{
+    "charges": [
+        {
+            "id": 6824733,
+            "amount": "413.14",
+            "status": "pending",
+            "due_at": "2022-04-19T23:59:59.000-03:00",
+            "paid_at": "2022-04-19T15:56:24.000-03:00",
+            "installments": 1,
+            "attempt_count": 1,
+            "next_attempt": null,
+            "print_url": null,
+            "created_at": "2022-04-19T15:56:23.000-03:00",
+            "updated_at": "2022-04-19T15:56:24.000-03:00",
+            "last_transaction": {
+                "id": 7105282,
+                "transaction_type": "charge",
+                "status": "success",
+                "amount": "413.14",
+                "installments": 1,
+                "gateway_message": "Transacao aprovada",
+                "gateway_response_code": null,
+                "gateway_authorization": "468F612D8AD4810C68524A4CC5BAB897",
+                "gateway_transaction_id": "fc358f9c-de76-48ae-8b6d-c66674c5c415",
+                "gateway_response_fields": {
+                    "nsu": "EF781A51CAB0E440AB7057D37DB58CD0"
+                },
+                "fraud_detector_score": null,
+                "fraud_detector_status": null,
+                "fraud_detector_id": null,
+                "created_at": "2022-04-19T15:56:23.000-03:00",
+                "gateway": {
+                    "id": 3130,
+                    "connector": "fake"
+                },
+                "payment_profile": {
+                    "id": 987089,
+                    "holder_name": "CASOS COBRANCA",
+                    "registry_code": null,
+                    "bank_branch": null,
+                    "bank_account": null,
+                    "card_expiration": "2022-12-31T23:59:59.000-03:00",
+                    "allow_as_fallback": null,
+                    "card_number_first_six": "444444",
+                    "card_number_last_four": "4448",
+                    "renewed_card": {
+                        "card_number_last_four": null,
+                        "card_expiration": null
+                    },
+                    "card_renewed_at": null,
+                    "token": "a6f16a1e-5e6b-481e-841d-b163843e77f7",
+                    "created_at": "2022-04-19T15:55:38.000-03:00",
+                    "payment_company": {
+                        "id": 13,
+                        "name": "Visa",
+                        "code": "visa"
+                    }
+                }
+            },
+            "payment_method": {
+                "id": 6182,
+                "public_name": "Cart�o de cr�dito",
+                "name": "Cart�o de cr�dito",
+                "code": "credit_card",
+                "type": "PaymentMethod::CreditCard"
+            },
+            "bill": {
+                "id": 7006385,
+                "code": null
+            },
+            "customer": {
+                "id": 1406511,
+                "name": "Casos Cobranca 1",
+                "email": "casos@cobranca1.com",
+                "code": null
+            }
+        },
+        {
+            "id": 6824905,
+            "amount": "413.14",
+            "status": "pending",
+            "due_at": "2022-04-19T23:59:59.000-03:00",
+            "paid_at": "2022-04-20T00:00:00.000-03:00",
+            "installments": 1,
+            "attempt_count": 2,
+            "next_attempt": null,
+            "print_url": null,
+            "created_at": "2022-04-19T16:31:17.000-03:00",
+            "updated_at": "2022-04-20T10:33:37.000-03:00",
+            "last_transaction": {
+                "id": 7114494,
+                "transaction_type": "charge",
+                "status": "success",
+                "amount": "413.14",
+                "installments": null,
+                "gateway_message": null,
+                "gateway_response_code": null,
+                "gateway_authorization": "",
+                "gateway_transaction_id": null,
+                "gateway_response_fields": null,
+                "fraud_detector_score": null,
+                "fraud_detector_status": null,
+                "fraud_detector_id": null,
+                "created_at": "2022-04-20T10:33:37.000-03:00",
+                "gateway": null,
+                "payment_profile": null
+            },
+            "payment_method": {
+                "id": 6183,
+                "public_name": "Dinheiro",
+                "name": "Dinheiro",
+                "code": "cash",
+                "type": "PaymentMethod::Cash"
+            },
+            "bill": {
+                "id": 7006554,
+                "code": null
+            },
+            "customer": {
+                "id": 1406511,
+                "name": "Casos Cobranca 1",
+                "email": "casos@cobranca1.com",
+                "code": null
+            }
+        },
+        {
+            "id": 6833217,
+            "amount": "665.67",
+            "status": "pending",
+            "due_at": "2022-04-20T23:59:59.000-03:00",
+            "paid_at": "2022-04-25T00:00:00.000-03:00",
+            "installments": 1,
+            "attempt_count": 3,
+            "next_attempt": null,
+            "print_url": null,
+            "created_at": "2022-04-20T11:09:45.000-03:00",
+            "updated_at": "2022-04-25T13:34:39.000-03:00",
+            "last_transaction": {
+                "id": 7152675,
+                "transaction_type": "charge",
+                "status": "success",
+                "amount": "665.67",
+                "installments": null,
+                "gateway_message": null,
+                "gateway_response_code": null,
+                "gateway_authorization": "",
+                "gateway_transaction_id": null,
+                "gateway_response_fields": null,
+                "fraud_detector_score": null,
+                "fraud_detector_status": null,
+                "fraud_detector_id": null,
+                "created_at": "2022-04-25T13:34:39.000-03:00",
+                "gateway": null,
+                "payment_profile": null
+            },
+            "payment_method": {
+                "id": 6183,
+                "public_name": "Dinheiro",
+                "name": "Dinheiro",
+                "code": "cash",
+                "type": "PaymentMethod::Cash"
+            },
+            "bill": {
+                "id": 7015109,
+                "code": null
+            },
+            "customer": {
+                "id": 1406511,
+                "name": "Casos Cobranca 1",
+                "email": "casos@cobranca1.com",
+                "code": null
+            }
+        },
+        {
+            "id": 6858952,
+            "amount": "1108.23",
+            "status": "pending",
+            "due_at": "2022-04-21T23:59:59.000-03:00",
+            "paid_at": "2022-04-25T00:00:00.000-03:00",
+            "installments": 1,
+            "attempt_count": 1,
+            "next_attempt": null,
+            "print_url": null,
+            "created_at": "2022-04-25T13:35:13.000-03:00",
+            "updated_at": "2022-04-25T13:49:59.000-03:00",
+            "last_transaction": {
+                "id": 7152692,
+                "transaction_type": "charge",
+                "status": "success",
+                "amount": "1108.23",
+                "installments": null,
+                "gateway_message": null,
+                "gateway_response_code": null,
+                "gateway_authorization": "",
+                "gateway_transaction_id": null,
+                "gateway_response_fields": null,
+                "fraud_detector_score": null,
+                "fraud_detector_status": null,
+                "fraud_detector_id": null,
+                "created_at": "2022-04-25T13:49:59.000-03:00",
+                "gateway": null,
+                "payment_profile": null
+            },
+            "payment_method": {
+                "id": 6183,
+                "public_name": "Dinheiro",
+                "name": "Dinheiro",
+                "code": "cash",
+                "type": "PaymentMethod::Cash"
+            },
+            "bill": {
+                "id": 7041829,
+                "code": null
+            },
+            "customer": {
+                "id": 1406511,
+                "name": "Casos Cobranca 1",
+                "email": "casos@cobranca1.com",
+                "code": null
+            }
+        }
+    ]
+}

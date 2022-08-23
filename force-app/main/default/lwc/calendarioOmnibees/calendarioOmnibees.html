@@ -1,0 +1,12 @@
+<template>
+        <div class="slds-col slds-size_6-of-12 slds-form-element" style="padding-right: 5px;">
+            <div class="slds-form-element__control">
+                <lightning-input type="date" name="input8" variant="label-hidden" class="inputCheckIn" onchange={inputCheckInChange} placeholder="Data Entrada" value={dataEntrada} min={minchekin} max={maxcheckin} ></lightning-input>
+            </div>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-form-element" style="padding-right: 0px;">
+            <div class="slds-form-element__control">
+                <lightning-input readonly={checkinInvalido} variant="label-hidden" type="date" name="input8"  onchange={inputCheckOutChange}  placeholder="Data Saída" value={dataSaida} min={mincheckout} max={maxcheckout}></lightning-input>
+            </div>
+        </div>
+</template>

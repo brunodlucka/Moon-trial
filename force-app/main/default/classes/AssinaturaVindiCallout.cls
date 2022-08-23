@@ -1,0 +1,265 @@
+/**
+ * @Author: Bruno Pereira
+ * @Descrição: Integração com apis de assinatura da Vindi
+ * @Data: 29/09/2021
+ */
+
+public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
+  Log log;
+
+  public AssinaturaVindiCallout() {
+      this.log = new Log();
+  }
+  
+  public AssinaturaVindiCallout(Log log) {
+    this.log = log;
+  }
+
+  public SubscriptionResponse cadastrar(SBQQ__Quote__c quote, Account conta) {
+
+    Subscription assinatura = new Subscription();
+    assinatura.converterDa(quote, conta);
+
+    HttpRestBuilder builder = new HttpRestBuilder();
+      response = builder
+      .setCustomSettings('CriarAssinaturaVindi')
+      .setBody((JSON.serialize(assinatura)))
+      .send();
+
+      SubscriptionResponse assinaturaResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      return assinaturaResponse;
+  }
+
+  public SubscriptionResponse atualizarDataVencimento(SubscriptionUpdateDueDay sub, String assinaturaId) {
+
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('AtualizaAssinaturaVindi')
+      .addPath(assinaturaId)
+      .setBody((JSON.serialize(sub)))
+      .send();
+
+      SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      return subscriptionResponse;
+  }
+
+  public SubscriptionResponse obterAssinatura(String assinaturaId) {
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('ConsultaAssinaturaVindi')
+      .addPath(assinaturaId)
+      .send();
+
+      SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      return subscriptionResponse;
+  }
+
+  public SubscriptionResponse deletarAssinatura(String assinaturaId){
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('DeletaAssinaturaVindi')
+      .addPath(assinaturaId + '?cancel_bills=true')
+      .send();
+    SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+
+    this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+    return subscriptionResponse;
+  }
+
+  public void salvarLogs(SBQQ__Quote__c quote) {
+    if(quote != null) {
+      this.log.setCotacao(quote.Id);
+    }
+    this.log.salvar();
+  }
+
+  
+    public void salvarLogs() {
+        this.log.salvar();
+    }
+
+    public SubscriptionResponse gerarPeriodoNaAssinatura(String idDaAssinaturaVindi) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+
+        HttpResponse response = builder
+            .setCustomSettings('GerarPeriodoNaAssinaturaVindi')
+            .mergeEndpointField('{id}', String.valueOf(idDaAssinaturaVindi))
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        if (response.getStatusCode() != StatusCode.CREATED) {
+            return null;
+        }
+
+        return ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+    }
+
+    public class SubscriptionResponse implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaResponse {
+        public Subscription subscription { get; set; }
+        public Period period { get; set; }
+        public List<Error> errors { get; set; }
+
+        public String obterIdDoPeriodo () {
+            return period.obterId();
+        }
+
+        public Boolean criouAssinaturaComSucesso () {
+            return subscription != null;
+        }
+    }
+
+  public virtual class Subscription {
+    public PaymentProfile payment_profile { get; set; }
+    public String start_at { get; set; }
+    public Integer plan_id { get; set; }
+    public Integer id { get; set; }
+    public String customer_id { get; set; }
+    public String code { get; set; }
+    public String payment_method_code { get; set; }
+    public List<ProductItem> product_items { get; set; }
+
+    public void converterDa (SBQQ__Quote__c quote, Account conta) {
+      PaymentProfile payment_profile = new PaymentProfile();
+      if(quote.SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c == null) {
+        payment_profile = null;
+      }else {
+        payment_profile.id = quote.SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c;
+      }
+
+      this.payment_profile = payment_profile;
+      this.plan_id = ConfiguracaoEmpresaUtils.obterPlanIdVindi();
+
+      if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO) {
+        this.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE;
+        this.start_at = '';//Enviado Nulo quando Cartão de Credito
+      }else if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA) {
+        this.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(quote.SBQQ__Opportunity2__r.Banco__c);
+        this.start_at = obterDataVencimento(quote);
+      }else{
+          this.payment_method_code = VindiUtils.BOLETO_CODE;
+      }
+
+      this.customer_id = conta.id_Vindi__c;
+
+      List<SBQQ__QuoteLine__c> quoteLines = new QuoteLineRepository().obterPorCotacao(new List<String>{quote.Id});
+      this.product_items = new List<ProductItem>();
+
+      for(SBQQ__QuoteLine__c quoteLine: quoteLines) {
+            ProductItem produto = new ProductItem();
+            PricingSchema preco = new PricingSchema();
+            Discount desconto = new Discount();
+            List<Discount> listaDeDescontos = new List<Discount>();
+
+            verificarTermoDaAssinaturaPadrao(quoteLine);
+            produto.cycles = (Integer)quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            produto.quantity = (Integer)quoteLine.SBQQ__Quantity__c;
+            produto.product_id = Integer.valueOf(quoteLine.SBQQ__Product__r.IdVindi__c);
+
+            //Campos do Pricing Schema:
+            preco.price = calcularPrecoDoProduto(quoteLine);
+            preco.schema_type = 'per_unit'; 
+            produto.pricing_schema = preco;
+
+            //Campos do desconto:
+            if(quoteLine.SBQQ__TotalDiscountAmount__c !=null) {
+              desconto.amount = calcularDesconto(quoteLine);
+              desconto.cycles = (Integer) quoteLine.SBQQ__DefaultSubscriptionTerm__c ;
+              desconto.discount_type ='amount';
+              listaDeDescontos.add(desconto);
+
+              if(desconto.amount > 0)
+                produto.discounts = listaDeDescontos;
+            }
+
+            this.product_items.add(produto);
+      }
+    }
+     
+    private String obterDataVencimento(SBQQ__Quote__c quote) {
+      String dataVencimentoString = quote.SBQQ__Opportunity2__r.Data_de_Vencimento__c;
+      Date dataVencimento = Date.valueOf(dataVencimentoString);
+      if(dataVencimento <= Date.today()) {
+        return String.valueOf(dataVencimento.addMonths(1));
+      }
+      return dataVencimentoString;
+    }
+
+    public void verificarTermoDaAssinaturaPadrao(SBQQ__QuoteLine__c quoteLine) {
+      if(quoteLine.SBQQ__DefaultSubscriptionTerm__c == null) {
+        quoteLine.SBQQ__DefaultSubscriptionTerm__c = 1;
+      }
+    }
+
+    public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine) {
+      Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c);
+      return calcularPreco.setScale(2);
+    }
+
+    public Decimal calcularDesconto(SBQQ__QuoteLine__c quoteLine) {
+      Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+      return calcularDesconto.setScale(4);
+    }
+
+    public ProductItem obterProduto(String productId) {
+      if(product_items == null) { return null;}
+
+      for(ProductItem pi : product_items) {
+        if(pi.product.id == productId) {
+          return pi;
+        }
+      }
+      return null;
+    }
+  }
+
+  public class Discount {
+    public String discount_type { get; set; }
+    public Decimal amount { get; set; }
+    public Integer cycles { get; set; }
+    public String id {get; set; }
+  }
+
+  public class PricingSchema {
+    public Decimal price { get; set; }
+    public String schema_type { get; set; }
+  }
+
+  public class ProductItem {
+    public Integer product_id { get; set; }
+    public Integer cycles { get; set; }
+    public Integer uses { get; set; }
+    public Integer quantity { get; set; }
+    public PricingSchema pricing_schema { get; set; }
+    public List<Discount> discounts { get; set; }
+    public Integer subscription_id { get; set; }
+    public Integer id { get; set; }
+    public String status { get; set; }
+    public Product product {get; set; }
+  }
+
+  public class Product {
+    public String id { get; set; }
+  }
+
+  public class PaymentProfile {
+      public String id { get; set; }
+  }
+
+  public class SubscriptionUpdateDueDay extends Subscription {
+    public String billing_trigger_type { get; set; }
+    public String billing_trigger_day { get; set; }
+  }
+
+    public class Period {
+        public Integer id { get; set; }
+
+        public String obterId () {
+            return String.valueOf(id);
+        }
+    }
+}

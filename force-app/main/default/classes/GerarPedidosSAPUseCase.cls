@@ -1,0 +1,212 @@
+public class GerarPedidosSAPUseCase {
+
+    List<Resgate__c> newRecordList;
+    Map<Id, Resgate__c> oldRecordMap;
+
+    public static final String COSTING_CODE_VENDA = '11212200';
+    public static final String COSTING_CODE_COMPRA = '11212500';
+    public static final String CONVERSAO = 'Conversão';
+    public static final String USAGE_VENDA = '16';
+    public static final String USAGE_COMPRA = '40';
+    public static final String UM = '1';
+    public static final String DOC_TYPE = 'I';
+    public static final String NUM_AT_CARD = 'Conversão de diárias da Assinatura Nº';
+
+    public GerarPedidosSAPUseCase(List<Resgate__c> newRecordList, Map<Id, Resgate__c> oldRecordMap) {
+        this.newRecordList = newRecordList;
+        this.oldRecordMap = oldRecordMap;
+    }
+
+    public void executar() {
+        List<Resgate__c> resgates = new List<Resgate__c>();
+
+        for(Resgate__c resgate : this.newRecordList) {
+            if(concluiuResgate(resgate, this.oldRecordMap)) {
+                resgates.add(resgate);
+            }
+        }
+
+        if(!resgates.isEmpty()) {
+            System.enqueueJob(new GerarPedidosSAP(resgates));
+        }
+    }
+
+    private Boolean concluiuResgate(Resgate__c resgate, Map<Id, Resgate__c> oldRecordMap) {
+        return oldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CONCLUIDO &&
+            resgate.Status__c == ResgatePickListsValues.CONCLUIDO &&
+            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+    }
+
+
+    public class GerarPedidosSAP implements Queueable, Database.AllowsCallouts {
+        List<Resgate__c> resgates;
+        private ResgateRepository resgateRepo;
+        private SubscriptionRepository subscriptionRepo;
+        private AssetRepository assetRepo;
+        private Map<Id, List<Asset>> diariasUtilizadasPorResgateMap;
+        private Map<Id, SBQQ__Subscription__c> assinaturasPorIdMap;
+        private List<Asset> diariasUtilizadas;
+        private PedidoSAPCallout pedidoSAPCallout;
+        private Log log;
+        List<Resgate__c> resgatesAAtualizar;
+
+        public GerarPedidosSAP(List<Resgate__c> resgates) {
+            this.log = new Log();
+            this.resgates = resgates;
+            this.resgateRepo = new ResgateRepository();
+            this.assetRepo = new AssetRepository();
+            this.subscriptionRepo = new SubscriptionRepository();
+            this.pedidoSAPCallout = new PedidoSAPCallout(log);
+            this.resgatesAAtualizar = new List<Resgate__c>();
+        }
+
+        public void execute(QueueableContext context) {
+            Resgate__c resgateDaIteracao;
+            try {
+                this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
+                this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
+                this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
+
+                for(Resgate__c resgate : this.resgates) {
+                    resgateDaIteracao = resgate;
+                    gerarPedidosDo(resgate);
+                }
+                this.log.salvar();
+                if(!this.resgatesAAtualizar.isEmpty()) {
+                    this.resgateRepo.atualizar(this.resgatesAAtualizar);
+                }
+
+            } catch (Exception ex) {
+                new Log().excecao(ex, resgateDaIteracao);
+            }
+        }
+
+        private void gerarPedidosDo(Resgate__c resgate) {
+            List<Asset> diariasUtilizadas = this.diariasUtilizadasPorResgateMap.get(resgate.Id);
+
+            Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
+            Boolean criouTodosOsPedidos = true;
+
+            for(Id assinaturaId : diariasUtilizadasPorAssinaturaMap.KeySet()) {
+
+                SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
+                Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
+
+                PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(assinatura, totalDiarias, resgate));
+
+                this.log.setResgateId(resgate.Id);
+
+                if(!pedido.pedidoCriado()) {
+                    criouTodosOsPedidos = false;
+                    break;
+                }
+
+                pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompra(assinatura, totalDiarias, resgate));
+
+                this.log.setResgateId(resgate.Id);
+
+                if(!pedido.pedidoCriado()) {
+                    criouTodosOsPedidos = false;
+                    break;
+                }
+            }
+
+            if(criouTodosOsPedidos) {
+                Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
+                resgateAAtualizar.CriadoNoSAP__c = true;
+                this.resgatesAAtualizar.add(resgateAAtualizar);
+            }
+        }
+
+        private PedidoSAPCallout.Pedido montarPedidoDeVenda(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate) {
+            PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+            pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
+            pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
+
+            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+            item.Usage = USAGE_VENDA;
+            item.Quantity = totalDiarias;
+            item.UnitPrice = assinatura.SBQQ__ListPrice__c;
+            item.LineTotal = item.UnitPrice * item.Quantity;
+            item.CostingCode = COSTING_CODE_VENDA;
+            item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
+            item.AgreementRowNumber = UM;
+
+            return montarPedido(assinatura, resgate, pedido, item);
+        }
+
+        private PedidoSAPCallout.Pedido montarPedido(SBQQ__Subscription__c assinatura, Resgate__c resgate, PedidoSAPCallout.Pedido pedido, PedidoSAPCallout.ItemPedido item) {
+            pedido.DocDueDate = String.valueOf(Date.today());
+            pedido.DocDate = String.valueOf(Date.today());
+            pedido.NumAtCard = NUM_AT_CARD + assinatura.Name.substringAfter('SUB-');
+            pedido.BPL_IDAssignedToInvoice = UM;
+            pedido.DocType = DOC_TYPE;
+            pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+
+            item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
+            item.U_ConvertionId = resgate.IdSAP__c;
+            item.U_Category = assinatura.SBQQ__Product__r.Name;
+            item.U_TypeId = UM;
+
+            pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>{item};
+            return pedido;
+        }
+
+        private PedidoSAPCallout.Pedido montarPedidoDeCompra(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate) {
+            PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+            pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra();
+
+            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+            item.Quantity = 1;
+            item.FreeText = CONVERSAO;
+            item.Usage = USAGE_COMPRA;
+            item.UnitPrice = valorUnitarioDiaria(assinatura, totalDiarias);
+            item.LineTotal = valorUnitarioDiaria(assinatura, totalDiarias);
+            item.CostingCode = COSTING_CODE_COMPRA;
+
+            return montarPedido(assinatura, resgate, pedido, item);
+        }
+
+        private Decimal valorUnitarioDiaria(SBQQ__Subscription__c assinatura, Integer totalDiarias) {return assinatura.SBQQ__Product__r.Valor_Maximo__c * totalDiarias;}
+
+        private List<Id> getResgatesIds() {
+            List<Id> resgatesIds = new List<Id>();
+            for(Resgate__c resgate : this.resgates) {
+                resgatesIds.add(resgate.Id);
+            }
+            return resgatesIds;
+        }
+
+        private Set<Id> getAssinaturasIds() {
+            Set<Id> assinaturasIds = new Set<Id>();
+            for(Asset diaria : this.diariasUtilizadas) {
+                assinaturasIds.add(diaria.SBQQ__CurrentSubscription__c);
+            }
+            return assinaturasIds;
+        }
+
+        private Map<Id, List<Asset>> obterDiariasUtilizadasPorResgate() {
+            Map<Id, List<Asset>> diariasUtilizadasPorResgateMap = new Map<Id, List<Asset>>();
+            for(Asset diaria : this.diariasUtilizadas) {
+                if(diariasUtilizadasPorResgateMap.containsKey(diaria.Resgate__c)) {
+                    diariasUtilizadasPorResgateMap.get(diaria.Resgate__c).add(diaria);
+                } else {
+                    diariasUtilizadasPorResgateMap.put(diaria.Resgate__c, new List<Asset>{diaria});
+                }
+            }
+            return diariasUtilizadasPorResgateMap;
+        }
+
+        private Map<Id, List<Asset>> obterDiariasUtilizadasPorAssinatura(List<Asset> diariasUtilizadas) {
+            Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = new Map<Id, List<Asset>>();
+            for(Asset diaria : diariasUtilizadas) {
+                if(diariasUtilizadasPorAssinaturaMap.containsKey(diaria.SBQQ__CurrentSubscription__c)) {
+                    diariasUtilizadasPorAssinaturaMap.get(diaria.SBQQ__CurrentSubscription__c).add(diaria);
+                } else {
+                    diariasUtilizadasPorAssinaturaMap.put(diaria.SBQQ__CurrentSubscription__c, new List<Asset>{diaria});
+                }
+            }
+            return diariasUtilizadasPorAssinaturaMap;
+        }
+    }
+}

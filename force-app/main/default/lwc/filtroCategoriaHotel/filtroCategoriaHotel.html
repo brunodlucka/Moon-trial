@@ -1,0 +1,25 @@
+<template>
+    <div class="filtroCategoria">
+      <template if:true={usuarioLogadoComAssinaturaAtiva}>
+      <div class="minhasAssinaturas">
+        <lightning-checkbox-group name="MinhasAssinaturas"
+        class="redBorder"
+        label="Minhas Assinaturas"
+        options={assinaturasAtivas}
+        value={todasCategorias}
+        onchange={minhaAssinaturaMudou}></lightning-checkbox-group>
+      </div>
+    </template>
+
+      <br>
+
+      <div class="categorias">
+        <lightning-checkbox-group name="CategoriaHotel"
+        class="redBorder"
+        label="Categoria Hotel"
+        options={categoriasDeHoteis}
+        value={todasCategorias}
+        onchange={alterouCategoria}></lightning-checkbox-group>
+      </div>
+    </div>
+</template>

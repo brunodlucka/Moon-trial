@@ -1,0 +1,21 @@
+{
+  "discount": {
+    "id": "73563",
+    "discount_type": "amount",
+    "percentage": null,
+    "amount": "129.17",
+    "quantity": 1,
+    "cycles": 8,
+    "status": "active",
+    "created_at": "2021-12-22T14:21:10.000-03:00",
+    "updated_at": "2021-12-22T14:21:10.000-03:00",
+    "product_item": {
+      "id": 813532,
+      "product": {
+        "id": 160010,
+        "name": "Básico Triplo",
+        "code": null
+      }
+    }
+  }
+}

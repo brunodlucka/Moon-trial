@@ -1,0 +1,37 @@
+{
+    "payment_profile": {
+        "id": 754324,
+        "status": "inactive",
+        "holder_name": "NOME IMPRESSO",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2028-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "557343",
+        "card_number_last_four": "9388",
+        "token": "c74af172-8c00-489e-b858-46117e59ff88",
+        "gateway_token": "a8408c00-3bca-4d9c-9445-498c755cacd1",
+        "type": "PaymentProfile::CreditCard",
+        "created_at": "2021-09-28T23:41:04.000-03:00",
+        "updated_at": "2021-09-28T23:41:35.000-03:00",
+        "payment_company": {
+            "id": 12,
+            "name": "MasterCard",
+            "code": "mastercard"
+        },
+        "payment_method": {
+            "id": 6182,
+            "public_name": "Cartão de crédito",
+            "name": "Cartão de crédito",
+            "code": "credit_card",
+            "type": "PaymentMethod::CreditCard"
+        },
+        "customer": {
+            "id": 1138589,
+            "name": "Messo",
+            "email": "messi@psg.com",
+            "code": null
+        }
+    }
+}

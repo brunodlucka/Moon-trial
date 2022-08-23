@@ -1,0 +1,111 @@
+<template>
+    <div if:true={spinner.mostrarSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+    </div>
+
+    <div if:true={carregouDados} class="main">
+        <template if:true={isConfirmVisible}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>O cliente só poderá realizar uma alteração a cada 3 meses.</p>
+                        <p><b>Próxima alteração somente após: {dadosPagina.dateAltOutput} </b></p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">OK</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <div>
+            <label class="perfilAtual">Perfil atual: <span>{dadosPagina.perfilPagamentoAtual}</span></label>
+        </div>
+        <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de Pagamento"
+            options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
+        </lightning-radio-group>
+        <div if:true={mostrarTelaPagamentoCartao}>
+            <lightning-input type="text" name="nomeTitularCartao" placeholder="como está impresso no cartão"
+                label="Nome do Titular" onchange={alteracaoDadosHandle} required></lightning-input>
+            <lightning-input type="text" name="numeroCartao" label="Número do Cartão" minlength="19"
+                onchange={alteracaoDadosHandle} required></lightning-input>
+            <lightning-input type="month" name="validadeCartao" label="Validade" onchange={alteracaoDadosHandle}
+                required>
+            </lightning-input>
+            <lightning-input type="text" maxlength="3" name="codigoSegurancaCartao" label="Código de Segurança" pattern="[0-9]+"
+                onchange={alteracaoDadosHandle} required></lightning-input>
+        </div>
+        <div if:true={mostrarTelaPagamentoDebito}>
+            <lightning-combobox name="banco" label="Banco" placeholder="selecione o Banco" options={bancos}
+                onchange={alterarBancoHandle} required></lightning-combobox>
+            <lightning-input class="agencia" type="text" name="agencia" label="Agência" minlength={lengthAgencia}
+                maxlength={lengthAgencia} pattern="[0-9]+" onchange={alteracaoDadosHandle} required></lightning-input>
+            <lightning-input class="conta" type="text" name="contaCorrente" label="Conta Corrente"
+                minlength={lengthConta} maxlength={lengthConta} onchange={alteracaoDadosHandle} required>
+            </lightning-input>
+            <lightning-input type="date" name="dataVencimentoDebitoConta" label="Data Vencimento"
+                min={dataVencimentoMinima} max={dataVencimentoMaxima} onchange={alteracaoDadosHandle} required>
+            </lightning-input>
+            <div class="dados-pagamento-iten-large" if:true={isBancoDevePreencherOperacao}>
+                <lightning-input  type="number" name='codigoOperacao' onkeydown={onlyNumericAllowed}
+                    label="Código de Operação" onchange={alteracaoDadosHandle} minlength=3 maxlength=3 required>
+                </lightning-input>
+            </div>
+            <div class="mensagemDiaDoDebito"> </div>
+        </div>
+        <div class="foot" slot="footer">
+            <lightning-button variant="brand" label="Confirmar" title="Confirmar alteração do Perfil de Pagamento"
+                onclick={finalizarAssinaturaClick} icon-name="utility:check" class="slds-float_right" style="margin-right: 10px;"></lightning-button>
+            <lightning-button variant="brand" label="Limpar" title="Limpar campos de alteração de perfil"
+                onclick={limparCampos} icon-name="utility:check" class="slds-float_right" style="margin-right: 10px;"></lightning-button>
+        </div>
+        <template if:true={isDialogVisible2}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <p>{dialogMessage}</p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">OK</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template if:true={isDialogVisible}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                        <p>Confirmar alteração?
+                        </p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeModal} title="Nao">Não</button>
+                        <button class="slds-button slds-button_brand" onclick={confirmDetails} title="Sim">Sim</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+
+    <!-- <c-confirmation-dialog title='Montreal Viagens'
+                           message='Confirmar alteração?'
+                           show-cancel-button={showCancelButtonDialog}
+                           confirm-label='Sim'
+                           cancel-label='Não'
+                           visible={isDialogVisible}
+                           original-message={originalMessage}
+                           name="confirmModal"
+                           onclick={closeModalClick}>
+    </c-confirmation-dialog> -->
+</template>

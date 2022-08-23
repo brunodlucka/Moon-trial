@@ -1,0 +1,15 @@
+.hr {
+    border-top: 1px solid black;
+    margin: 0 15px 0 15px;
+}
+p {
+    margin-left: 5px;
+}
+
+lightning-button-icon {
+    margin: 5px 10px 15px;
+}
+
+.slds-card {
+    padding-bottom: 1px;
+}

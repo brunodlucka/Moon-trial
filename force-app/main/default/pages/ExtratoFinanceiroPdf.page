@@ -1,0 +1,191 @@
+<apex:page controller="ExtratoFinanceiroPdfController" rendered="{!renderizar}" renderAs="pdf"
+            showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+
+    <head>
+        <style>
+            .fs-12 {
+                font-size: 12px;
+            }
+
+            .fs-13 {
+                font-size: 13px;
+            }
+
+            .fs-15-fw-bold {
+                font-size: 15px;
+                font-weight: bold;
+            }
+
+            .fs-12-fw-bold {
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            .fs-20 {
+                font-size: 20px;
+            }
+
+            .w-45 {
+                width: 45%;
+            }
+
+            .w-37 {
+                width: 37%;
+            }
+
+            .w-35 {
+                width: 35%;
+            }
+
+            .w-20 {
+                width: 20%;
+            }
+
+            .w-14 {
+                width: 14%;
+            }
+
+            .w-13 {
+                width: 13%;
+            }
+
+            .w-12 {
+                width: 12%;
+            }
+
+            .centralizar {
+                text-align: center;
+            }
+
+            .alinhar-esquerda {
+                text-align: left;
+            }
+
+            .fonte-tipo {
+                font-family:sans-serif;
+            }
+
+            .pl-220 {
+                padding-left: 220px;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            .tableClass {
+                border-collapse: collapse;
+                width: 100%;
+                border: 1px solid #222;
+            }
+
+            .theHead {
+                background-color: #cccccc;
+            }
+
+            .even {
+                background-color: #ddd;
+                border: 1px solid #222;
+            }
+
+            .borda {
+                border: 1px solid #222;
+            }
+        </style>
+    </head>
+
+
+    <div>
+        <table class="fs-12 fonte-tipo">
+            <tr></tr>
+            <tr>
+                <td rowspan="5"><apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontalSemBorda}" width="160" height="60"/></td>
+                <td class="alinhar-esquerda pl-220"><b>Data da consulta:</b> &nbsp; <apex:outputText value="{!hoje}"/></td>
+            </tr>
+            <tr>
+                <td class="alinhar-esquerda pl-220"><b>Nome do cliente:</b> &nbsp; <apex:outputText value="{!nome}"/></td>
+            </tr>
+            <tr>
+                <td class="alinhar-esquerda pl-220"><b>CPF:</b> &nbsp; <apex:outputText value="{!cpf}"/></td>
+            </tr>
+            <tr></tr>
+        </table>
+    </div>
+
+    <br></br>
+
+    <p class="centralizar fs-20 fonte-tipo"><b>Extrato Financeiro</b></p>
+
+    <apex:form styleClass="fonte-tipo">
+        <apex:pageBlock >
+            <br></br>
+            <apex:pageBlockSection columns="6">
+                <apex:dataTable value="{!detalhesFatura.faturas}" var="fatura"
+                                cellpadding="5" cellspacing="2"
+                                headerClass="theHead borda" styleClass="tableClass" rowClasses="odd,even">
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-12 centralizar fs-15-fw-bold"
+                                headerValue="Parcela" 
+                                value="{!fatura.parcela}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-14 centralizar fs-15-fw-bold"
+                                headerValue="Data de Vencimento"
+                                value="{!fatura.dataVencimento}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-13 centralizar fs-15-fw-bold"
+                                headerValue="Valor da Parcela"
+                                value="R$ {!fatura.valorParcela}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-12 centralizar fs-15-fw-bold" 
+                                headerValue="Situação"
+                                value="{!fatura.status}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-13 centralizar borda"
+                                headerClass="w-13 centralizar fs-15-fw-bold"
+                                headerValue="Data do Pagamento"
+                                value="{!fatura.dataPagamento}">
+                    </apex:column>
+
+                    <apex:column styleClass="fs-12 centralizar borda"
+                                headerClass="w-37 centralizar fs-15-fw-bold"
+                                headerValue="Detalhes do Plano">
+
+                        <apex:dataTable value="{!fatura.produtos}" var="produto"
+                                    cellpadding="4" cellspacing="1"
+                                    headerClass="borda" styleClass="tableClass" >
+
+                            <apex:column styleClass="fs-12 centralizar borda w-20"
+                                        headerClass="centralizar fs-12-fw-bold"
+                                        headerValue="Diárias"
+                                        value="{!produto.quantidadeProduto}">
+                            </apex:column>
+
+                            <apex:column styleClass="fs-12 centralizar borda w-45"
+                                        headerClass="centralizar fs-12-fw-bold"
+                                        headerValue="Produto"
+                                        value="{!produto.nomeProduto}">
+                            </apex:column>
+
+                            <apex:column styleClass="fs-12 centralizar borda w-35"
+                                        headerClass="centralizar fs-12-fw-bold"
+                                        headerValue="Valor"
+                                        value="R$ {!produto.valorProduto}">
+                            </apex:column>
+
+                        </apex:dataTable>
+                    </apex:column>
+
+                </apex:dataTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+
+</apex:page>

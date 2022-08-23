@@ -1,0 +1,9 @@
+{
+    "error": {
+        "code": 100000027,
+        "message": {
+            "lang": "en-us",
+            "value": "Fail to get DB Credentials from SLD."
+        }
+    }
+}

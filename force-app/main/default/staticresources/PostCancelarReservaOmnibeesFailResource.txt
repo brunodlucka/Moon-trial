@@ -1,0 +1,27 @@
+{
+    "EchoToken": "cfdbaa01-345f-4ce5-aec7-57fce4e4c0d6",
+    "TimeStamp": "2022-07-11T13:06:48.6146033Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 8,
+    "UniqueID": null,
+    "Comment": null,
+    "Success": {},
+    "WarningsType": {
+        "Warnings": [
+            {
+                "Language": 8,
+                "ShortText": "Cancellation process failed: Cannot cancel reservation. Verification data is not valid.",
+                "Code": 193,
+                "RPH": null,
+                "Type": null
+            }
+        ]
+    },
+    "ErrorsType": null,
+    "Status": 1,
+    "CancelInfoRS": null,
+    "Segment": null,
+    "RetransmissionIndicator": null,
+    "TransactionIdentifier": null
+}

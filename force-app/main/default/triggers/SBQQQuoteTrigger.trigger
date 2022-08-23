@@ -1,0 +1,18 @@
+/**
+ * @Author: Bruno Pereira
+ * @Descrição: Trigger de Disparo das Cotações para alterar
+ *             status da Oportunidade Relacionada.
+ * @Data: 13/12/2021
+ */
+trigger SBQQQuoteTrigger on SBQQ__Quote__c (after update) {
+    if(!TriggerSupport.SBQQQuoteTriggerAtivada()){
+        return;
+    }
+
+    SBQQQuoteTriggerHandler handler = new SBQQQuoteTriggerHandler();
+    handler.newRecordList = trigger.new;
+
+    if(Trigger.isAfter && Trigger.isUpdate){
+        handler.onAfterUpdate();
+    }
+}

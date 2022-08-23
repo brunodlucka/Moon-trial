@@ -1,0 +1,10 @@
+public class CartaDeCreditoPickListsValues {
+
+     // Origem__c
+     public static final String CANCELAMENTO = 'Cancelamento';
+     public static final String REDUCAO_DIARIAS = 'Redução de diárias';
+     public static final String UPGRADE_PLANO = 'Upgrade de plano';
+     public static final String DOWNGRADE_PLANO = 'Downgrade de plano';
+     public static final String INDICACOES = 'Indicações';
+     // Origem__c
+}

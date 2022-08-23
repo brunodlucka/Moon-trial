@@ -1,0 +1,16 @@
+public class QuotePickListsValues {
+
+    // SBQQ__Status__c
+    public static final String APROVADA = 'Approved';
+    public static final String ADICAO_DIARIAS= 'Adição de Diárias';
+    // SBQQ__Status__c
+
+    // SBQQ__Type__c
+    public static final String ADESAO = 'Adesão';
+    public static final String RENOVACAO = 'Renovação';
+    public static final String REATIVACAO = 'Reativação';
+    public static final String ADICAO_DE_DIARIAS = 'Adição de Diárias';
+    public static final String UPGRADE = 'Upgrade de Plano';
+    public static final String DOWNGRADE = 'Downgrade';
+    // SBQQ__Type__c
+}

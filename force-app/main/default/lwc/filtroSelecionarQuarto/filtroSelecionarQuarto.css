@@ -1,0 +1,32 @@
+.principal {
+  padding: 0px;
+  margin: 0px;
+}
+
+.slds-box {
+  border-style: none;
+}
+
+.divSelecionarQuartos {
+  padding-left: 0px;
+  padding-right: 12px;
+}
+
+.divSelecionarDatas {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.botaoPesquisa {
+  text-align: center;
+  color:#BF0000;
+  border-color: #BF0000;
+  --sds-c-icon-color-foreground-default:#BF0000;
+}
+
+.center {
+      /*padding-left: 8px;*/
+      margin: 0px;
+      text-align: center;
+      white-space: nowrap;
+}

@@ -1,0 +1,1451 @@
+{
+    "EchoToken": "5e889f62-a1ce-4148-a24f-1c32373cc2ea",
+    "TimeStamp": "2022-07-22T17:11:11.9584849Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 8,
+    "POS": null,
+    "WarningsType": null,
+    "Success": {},
+    "ErrorsType": null,
+    "HotelDescriptiveContentsType": {
+        "HotelDescriptiveContents": [
+            {
+                "CurrencyCode": 16,
+                "TimeZone": "(UTC-03:00) Brasilia",
+                "HotelRef": {
+                    "HotelCode": 1054,
+                    "ChainCode": 986,
+                    "HotelName": "Hotel Cert 1054",
+                    "BrandName": null,
+                    "ChainName": "Omnibees"
+                },
+                "HotelInfo": {
+                    "WhenBuilt": "",
+                    "NFloors": null,
+                    "HandicapRooms": null,
+                    "SmokingRooms": null,
+                    "NonSmokingHotel": false,
+                    "CheckInHours": {
+                        "Start": "2012-05-07T14:00:00",
+                        "Duration": null,
+                        "End": "2012-05-07T12:00:00"
+                    },
+                    "ReceptionHours": null,
+                    "BreakfastHours": null,
+                    "AdditionalWorkingHours": null,
+                    "ClosedSeasonsType": null,
+                    "Descriptions": {
+                        "Renovations": null,
+                        "DescriptiveText": "Text - pt PT. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus blandit massa vitae vestibulum. Vestibulum imperdiet elit ac nibh facilisis, bibendum egestas orci tempus. Vestibulum eu justo nec justo aliquam rutrum id id dolor. Morbi sit amet lacus ut turpis laoreet porta ac a sapien. Etiam nunc nibh, fermentum non magna a, feugiat fermentum turpis. Maecenas aliquet venenatis dui quis tempor. Integer adipiscing nulla urna, non interdum urna consectetur in. Fusce eu rutrum lorem. Ut ultrices neque et odio varius, nec blandit mauris tincidunt. Phasellus porttitor lobortis massa eu venenatis. In ligula nibh, dictum ut risus et, pretium gravida augue. Integer mollis porttitor adipiscing. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur rhoncus vehicula purus at luctus. Nulla facilisi. ",
+                        "MultimediaDescriptionsType": {
+                            "MultimediaDescriptions": [
+                                {
+                                    "InfoCode": 11,
+                                    "AdditionalDetailCode": 3,
+                                    "VideoItemsType": null,
+                                    "ImageItemsType": null,
+                                    "TextItemsType": {
+                                        "TextItems": [
+                                            {
+                                                "Name": "Travel Direction",
+                                                "Language": null,
+                                                "Description": "Text - pt PT. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas luctus blandit massa vitae vestibulum. Vestibulum imperdiet elit ac nibh facilisis, bibendum egestas orci tempus. Vestibulum eu justo nec justo aliquam rutrum id id dolor. Morbi sit amet lacus ut turpis laoreet porta ac a sapien. Etiam nunc nibh, fermentum non magna a, feugiat fermentum turpis. Maecenas aliquet venenatis dui quis tempor. Integer adipiscing nulla urna, non interdum urna consectetur in. Fusce eu rutrum lorem. Ut ultrices neque et odio varius, nec blandit mauris tincidunt. Phasellus porttitor lobortis massa eu venenatis. In ligula nibh, dictum ut risus et, pretium gravida augue. Integer mollis porttitor adipiscing. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur rhoncus vehicula purus at luctus. Nulla facilisi. "
+                                            }
+                                        ]
+                                    },
+                                    "ID": null
+                                },
+                                {
+                                    "InfoCode": 5,
+                                    "AdditionalDetailCode": 2,
+                                    "VideoItemsType": null,
+                                    "ImageItemsType": null,
+                                    "TextItemsType": {
+                                        "TextItems": [
+                                            {
+                                                "Name": "Additional Working Hours",
+                                                "Language": null,
+                                                "Description": null
+                                            }
+                                        ]
+                                    },
+                                    "ID": null
+                                },
+                                {
+                                    "InfoCode": 3,
+                                    "AdditionalDetailCode": 2,
+                                    "VideoItemsType": null,
+                                    "ImageItemsType": null,
+                                    "TextItemsType": {
+                                        "TextItems": [
+                                            {
+                                                "Name": "TripadvisorURL",
+                                                "Language": null,
+                                                "Description": null
+                                            }
+                                        ]
+                                    },
+                                    "ID": null
+                                },
+                                {
+                                    "InfoCode": 3,
+                                    "AdditionalDetailCode": 2,
+                                    "VideoItemsType": null,
+                                    "ImageItemsType": {
+                                        "ImageItems": [
+                                            {
+                                                "Position": {
+                                                    "Latitude": null,
+                                                    "Longitude": null
+                                                },
+                                                "URL": {
+                                                    "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/12592.jpg",
+                                                    "URLType": 2
+                                                },
+                                                "Name": "Image12592.jpg",
+                                                "Language": null,
+                                                "Description": "Image 12592 description",
+                                                "ImageFormat": [
+                                                    {
+                                                        "Sort": 0
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Position": {
+                                                    "Latitude": null,
+                                                    "Longitude": null
+                                                },
+                                                "URL": {
+                                                    "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/14200.jpg",
+                                                    "URLType": 2
+                                                },
+                                                "Name": "Image14200.jpg",
+                                                "Language": null,
+                                                "Description": "Image 14200 description",
+                                                "ImageFormat": [
+                                                    {
+                                                        "Sort": 1
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Position": {
+                                                    "Latitude": null,
+                                                    "Longitude": null
+                                                },
+                                                "URL": {
+                                                    "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/14201.jpg",
+                                                    "URLType": 2
+                                                },
+                                                "Name": "Image14201.jpg",
+                                                "Language": null,
+                                                "Description": "Image 14201 description",
+                                                "ImageFormat": [
+                                                    {
+                                                        "Sort": 2
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "Position": {
+                                                    "Latitude": null,
+                                                    "Longitude": null
+                                                },
+                                                "URL": {
+                                                    "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/Property/17166.jpg",
+                                                    "URLType": 2
+                                                },
+                                                "Name": "Image17166.jpg",
+                                                "Language": null,
+                                                "Description": "Image 17166 description",
+                                                "ImageFormat": [
+                                                    {
+                                                        "Sort": 3
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "TextItemsType": null,
+                                    "ID": null
+                                }
+                            ]
+                        }
+                    },
+                    "CategoryCodes": {
+                        "HotelCategory": {
+                            "PropertyClassType": 20
+                        }
+                    },
+                    "Position": {
+                        "Latitude": "-23.5475",
+                        "Longitude": "-46.63611"
+                    },
+                    "HotelAmenities": [
+                        {
+                            "Code": "1",
+                            "HotelAmenity": "Recepção 24 horas"
+                        },
+                        {
+                            "Code": "2",
+                            "HotelAmenity": "Serviço de Quarto 24 horas"
+                        },
+                        {
+                            "Code": "76",
+                            "HotelAmenity": "Restaurante"
+                        },
+                        {
+                            "Code": "23",
+                            "HotelAmenity": "Ginásio"
+                        }
+                    ],
+                    "OwnershipManagementInfosType": {
+                        "OwnershipManagementInfo": [
+                            {
+                                "Location": 6,
+                                "RelationshipTypeCode": 3,
+                                "Names": {
+                                    "Names": [
+                                        {
+                                            "NamePrefix": 0,
+                                            "GivenName": "Integration Team",
+                                            "MiddleName": null,
+                                            "Surname": null
+                                        }
+                                    ]
+                                },
+                                "AddressesType": null,
+                                "Phones": {
+                                    "ContactNumbers": [
+                                        {
+                                            "ShareSyncInd": 0,
+                                            "ShareMarketInd": 0,
+                                            "PhoneNumber": "670395109",
+                                            "PhoneTechType": 1,
+                                            "Extension": null,
+                                            "PhoneLocationType": 7
+                                        }
+                                    ]
+                                },
+                                "Emails": [
+                                    "integration.team@omnibees.com"
+                                ],
+                                "URLsType": null,
+                                "Company": null
+                            }
+                        ]
+                    },
+                    "TotalRooms": "400"
+                },
+                "ContactInfosType": null,
+                "AffiliationInfo": null,
+                "AreaInfo": null,
+                "FacilityInfo": {
+                    "GuestRoomsType": {
+                        "GuestRooms": [
+                            {
+                                "Quantity": 136,
+                                "MaxOccupancy": 2,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 2989,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para fumantes",
+                                            "Code": "101"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "Code": "19"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Ducha",
+                                            "Code": "142"
+                                        },
+                                        {
+                                            "RoomAmenity": "Roupão de Banho",
+                                            "Code": "10"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        },
+                                        {
+                                            "RoomAmenity": "Lareira",
+                                            "Code": "41"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Apartamento aconchegante com 27 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama de casal.\r\r\r"
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/22950.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image22950.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 22950 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Luxo Premier - Cama Casal",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 31,
+                                "MaxOccupancy": 2,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 2990,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para fumantes",
+                                            "Code": "101"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Micro-ondas",
+                                            "Code": "68"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira",
+                                            "Code": "13"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "Leitor de DVD",
+                                            "Code": "163"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        },
+                                        {
+                                            "RoomAmenity": "Lareira",
+                                            "Code": "41"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Suíte Junior aconchegante com 25 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama casal."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/14202.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image14202.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 14202 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Suite Junior - Cama Casal",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 52,
+                                "MaxOccupancy": 2,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 2991,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para fumantes",
+                                            "Code": "101"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "Code": "19"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Copos",
+                                            "Code": "183"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Ducha",
+                                            "Code": "142"
+                                        },
+                                        {
+                                            "RoomAmenity": "Roupão de Banho",
+                                            "Code": "10"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        },
+                                        {
+                                            "RoomAmenity": "Lareira",
+                                            "Code": "41"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Suíte Espaçosa com 42 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama de casal."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/12595.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image12595.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 12595 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Suite Executiva",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 59,
+                                "MaxOccupancy": 2,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 4271,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Roupão de Banho",
+                                            "Code": "10"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Suíte confortável com 25 m²,TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e duas camas de solteiro."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/20741.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image20741.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 20741 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Suíte Junior - Cama Solteiro",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 40,
+                                "MaxOccupancy": 4,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 5314,
+                                "MaxChildOccupancy": 2,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Menu de travesseiros",
+                                            "Code": "269"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "Code": "19"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Micro-ondas",
+                                            "Code": "68"
+                                        },
+                                        {
+                                            "RoomAmenity": "Torradeira",
+                                            "Code": "167"
+                                        },
+                                        {
+                                            "RoomAmenity": "Pratos",
+                                            "Code": "81"
+                                        },
+                                        {
+                                            "RoomAmenity": "Copos",
+                                            "Code": "183"
+                                        },
+                                        {
+                                            "RoomAmenity": "Talheres",
+                                            "Code": "98"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheiro Compartilhado",
+                                            "Code": "193"
+                                        },
+                                        {
+                                            "RoomAmenity": "Ducha",
+                                            "Code": "142"
+                                        },
+                                        {
+                                            "RoomAmenity": "Roupão de Banho",
+                                            "Code": "10"
+                                        },
+                                        {
+                                            "RoomAmenity": "Jacuzzi / hidromassagem",
+                                            "Code": "57"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheiro privado",
+                                            "Code": "85"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        },
+                                        {
+                                            "RoomAmenity": "Lareira",
+                                            "Code": "41"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Suíte Espaçosa com 85 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico e duas linhas telefônicas. \r"
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/20753.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image20753.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 20753 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Suíte Master",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 53,
+                                "MaxOccupancy": 2,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 5737,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Apartamento aconchegante com 27 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e duas camas de solteiro."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/24672.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image24672.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 24672 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Luxo Premier - Cama Solteiro",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 20,
+                                "MaxOccupancy": 3,
+                                "MaxAdultOccupancy": 2,
+                                "MinAdultOccupancy": 1,
+                                "ID": 6049,
+                                "MaxChildOccupancy": 1,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre",
+                                            "Code": "92"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone WC",
+                                            "Code": "12"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Suíte Espaçosa com 42 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama casal"
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/24620.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image24620.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 24620 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Suíte Executiva Double",
+                                "TypeRoom": null
+                            },
+                            {
+                                "Quantity": 20,
+                                "MaxOccupancy": 4,
+                                "MaxAdultOccupancy": 3,
+                                "MinAdultOccupancy": 1,
+                                "ID": 26991,
+                                "MaxChildOccupancy": 0,
+                                "MaxFreeChildOccupancy": null,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para fumantes",
+                                            "Code": "101"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para não Fumantes",
+                                            "Code": "74"
+                                        },
+                                        {
+                                            "RoomAmenity": "Acesso a internet",
+                                            "Code": "54"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Sala de reuniões",
+                                            "Code": "65"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira",
+                                            "Code": "13"
+                                        },
+                                        {
+                                            "RoomAmenity": "Jacuzzi / hidromassagem",
+                                            "Code": "57"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "Televisão",
+                                            "Code": "251"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        },
+                                        {
+                                            "RoomAmenity": "Lareira",
+                                            "Code": "41"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Amplo, luminoso e exterior quarto de 19 m2 e totalmente reformado. O quarto Individual conta com colchão Dreamax (fabricado e projetado por Flex com exclusividade para Meliá Hotels International), um completo banheiro de design moderno revestido com cerâmica de primeira qualidade de cor metal bronze e uma recepção independente do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função de sua presença ou ausência do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função da sua presença ou ausência do quarto."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "King Execute ",
+                                "TypeRoom": {
+                                    "Size": 0.0,
+                                    "SizeMeasurement": null,
+                                    "BedTypeCodes": null,
+                                    "RoomClassificationCodes": null,
+                                    "RoomViewCodes": null
+                                }
+                            },
+                            {
+                                "Quantity": 20,
+                                "MaxOccupancy": 5,
+                                "MaxAdultOccupancy": 3,
+                                "MinAdultOccupancy": 1,
+                                "ID": 26997,
+                                "MaxChildOccupancy": 2,
+                                "MaxFreeChildOccupancy": 2,
+                                "AmenitiesType": {
+                                    "RoomAmenities": [
+                                        {
+                                            "RoomAmenity": "Ar Condicionado",
+                                            "Code": "2"
+                                        },
+                                        {
+                                            "RoomAmenity": "Telefone",
+                                            "Code": "107"
+                                        },
+                                        {
+                                            "RoomAmenity": "Área de Estar",
+                                            "Code": "99"
+                                        },
+                                        {
+                                            "RoomAmenity": "Cofre para Computadores",
+                                            "Code": "262"
+                                        },
+                                        {
+                                            "RoomAmenity": "Varanda",
+                                            "Code": "7"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para fumantes",
+                                            "Code": "101"
+                                        },
+                                        {
+                                            "RoomAmenity": "Apartamento para não Fumantes",
+                                            "Code": "74"
+                                        },
+                                        {
+                                            "RoomAmenity": "Acesso a internet",
+                                            "Code": "54"
+                                        },
+                                        {
+                                            "RoomAmenity": "Internet Wireless",
+                                            "Code": "123"
+                                        },
+                                        {
+                                            "RoomAmenity": "Mini-Bar",
+                                            "Code": "69"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "Code": "19"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "Code": "19"
+                                        },
+                                        {
+                                            "RoomAmenity": "Frigobar",
+                                            "Code": "88"
+                                        },
+                                        {
+                                            "RoomAmenity": "Artigos para Banheiro",
+                                            "Code": "11"
+                                        },
+                                        {
+                                            "RoomAmenity": "Banheira ou Duche",
+                                            "Code": "276"
+                                        },
+                                        {
+                                            "RoomAmenity": "Chinelos de quarto",
+                                            "Code": "228"
+                                        },
+                                        {
+                                            "RoomAmenity": "Roupão de Banho",
+                                            "Code": "10"
+                                        },
+                                        {
+                                            "RoomAmenity": "Secador de cabelo",
+                                            "Code": "50"
+                                        },
+                                        {
+                                            "RoomAmenity": "TV a Cabo",
+                                            "Code": "18"
+                                        },
+                                        {
+                                            "RoomAmenity": "Serviço de Despertar",
+                                            "Code": "116"
+                                        },
+                                        {
+                                            "RoomAmenity": "Tábua de Passar",
+                                            "Code": "56"
+                                        }
+                                    ]
+                                },
+                                "MultimediaDescriptionsType": {
+                                    "MultimediaDescriptions": [
+                                        {
+                                            "InfoCode": 1,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": null,
+                                            "TextItemsType": {
+                                                "TextItems": [
+                                                    {
+                                                        "Name": null,
+                                                        "Language": null,
+                                                        "Description": "Amplo, luminoso y exterior quarto de 27 m2 e com vistas para a Praça de Espanha e o Parque de Mª Luisa. Totalmente reformados, estes quartos contam com duas camas individuais com colchão Dreamax (fabricado e projetado por Flex com exclusividade para Meliá Hotels International), um completo banheiro de design moderno revestido com cerâmica de primeira qualidade de cor metal bronze e uma recepção independente do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função de sua presença ou ausência do quarto."
+                                                    }
+                                                ]
+                                            },
+                                            "ID": null
+                                        }
+                                    ]
+                                },
+                                "DescriptiveText": "Family Room",
+                                "TypeRoom": null
+                            }
+                        ]
+                    }
+                },
+                "Policies": null,
+                "PrimaryLangID": 8,
+                "TPA_Extensions": {
+                    "SupplierCode": "C30463_20319"
+                }
+            }
+        ]
+    }
+}

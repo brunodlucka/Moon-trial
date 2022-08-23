@@ -1,0 +1,28 @@
+{
+    "MaxResponses": null,
+    "PageNumber": null,
+    "EchoToken": null,
+    "TimeStamp": "2022-06-22T14:57:34.4104289Z",
+    "Target": 0,
+    "Version": 0.0,
+    "PrimaryLangID": 8,
+    "POS": null,
+    "WarningsType": {
+        "Warnings": [
+            {
+                "Language": 8,
+                "ShortText": "Invalid hotel location type: No hotels available for requested location",
+                "Code": 393,
+                "RPH": null,
+                "Type": null
+            }
+        ]
+    },
+    "Success": null,
+    "ErrorsType": null,
+    "HotelStaysType": null,
+    "Criteria": null,
+    "RoomStaysType": null,
+    "Services": null,
+    "TPA_Extensions": null
+}

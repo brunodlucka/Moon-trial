@@ -1,0 +1,35 @@
+{
+    "product_item": {
+        "id": 872082,
+        "status": "active",
+        "uses": 3,
+        "cycles": 12,
+        "quantity": 7,
+        "created_at": "2022-04-03T20:31:34.000-03:00",
+        "updated_at": "2022-04-03T20:31:34.000-03:00",
+        "product": {
+            "id": 160010,
+            "name": "Básico Triplo",
+            "code": null
+        },
+        "pricing_schema": {
+            "id": 566080,
+            "short_format": "R$ 22,07 / unidade",
+            "price": "22.07",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2022-04-03T20:31:34.000-03:00"
+        },
+        "discounts": [
+            {
+                "id": 84324,
+                "discount_type": "amount",
+                "percentage": null,
+                "amount": "15.45",
+                "quantity": null,
+                "cycles": 12
+            }
+        ]
+    }
+}
