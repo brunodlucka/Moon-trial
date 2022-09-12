@@ -1,6 +1,9 @@
 public abstract inherited sharing class AbstractRepository {
 
     public virtual  object cadastrar(List<SObject> Objs) {
+        if(Objs?.isEmpty())
+            return;
+
         insert Objs;
         return Objs;
     }
