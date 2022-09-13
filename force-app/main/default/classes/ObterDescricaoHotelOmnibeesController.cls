@@ -39,7 +39,6 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
             for(ObterDescricaoHoteisOmnibeesUseCase.IQuartoOmnibees detalheDoQuarto : detalhesDoHotel.obterDescricaoQuartos()) {
                 QuartoDTO quartoDTO = new QuartoDTO();
                 quartoDTO.descriptiveText = detalheDoQuarto.obterDescriptiveText();
-                system.debug('descriptiveText ' + quartoDTO.descriptiveText);
                 quartoDTO.maxOccupancy = detalheDoQuarto.obterMaxOccupancy();
                 quartoDTO.roomAmenities = detalheDoQuarto.obterRoomAmenities();
                 quartoDTO.idQuarto = detalheDoQuarto.obterIdQuarto();

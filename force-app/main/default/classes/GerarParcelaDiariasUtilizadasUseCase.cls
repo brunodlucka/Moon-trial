@@ -20,7 +20,6 @@ public class GerarParcelaDiariasUtilizadasUseCase {
                     continue;
 
                 ParcelaSAPCallout.Parcela parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaDiariaUtilizadaEmCancelamento(linha));
-                System.debug('Gabriel >>>> Parcela criada para diarias utilizadas >>>> ' +  parcela);
                 if(parcela.criada()){
                     linha.DocEntry_Parcela_Unica_Diaria_Utilizada__c = parcela.DocEntry;
                     linha.TransNum_Parcela_Unica_Diaria_Utilizada__c = parcela.TransNum;

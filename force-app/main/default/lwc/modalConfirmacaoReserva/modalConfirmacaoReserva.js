@@ -1,0 +1,121 @@
+import { LightningElement, api, wire } from 'lwc';
+import { NavigationMixin } from 'lightning/navigation';
+import { getRecord } from 'lightning/uiRecordApi';
+import campoProtocolo from '@salesforce/schema/Case.Protocolo__c';
+
+import LogoMontrealHorizontalSemBorda from '@salesforce/resourceUrl/LogoMontrealHorizontalSemBorda';
+import GreenCheck from '@salesforce/resourceUrl/GreenCheck';
+import IconePessoa from '@salesforce/resourceUrl/IconePessoa';
+import IconeCalendario from '@salesforce/resourceUrl/IconeCalendario';
+import IconeLocalizacao from '@salesforce/resourceUrl/IconeLocalizacao';
+
+import modalConfirmacaoReservaReserva from '@salesforce/label/c.modalConfirmacaoReservaReserva';
+import modalConfirmacaoReservaConfirmada from '@salesforce/label/c.modalConfirmacaoReservaConfirmada';
+import modalConfirmacaoReservaComSucesso from '@salesforce/label/c.modalConfirmacaoReservaComSucesso';
+import modalConfirmacaoReservaConsumo from '@salesforce/label/c.modalConfirmacaoReservaConsumo';
+import modalConfirmacaoReservaDiaria from '@salesforce/label/c.modalConfirmacaoReservaDiaria';
+import modalConfirmacaoReservaDiarias from '@salesforce/label/c.modalConfirmacaoReservaDiarias';
+import modalConfirmacaoReservaAssinatura from '@salesforce/label/c.modalConfirmacaoReservaAssinatura';
+import modalConfirmacaoReservaAssinaturas from '@salesforce/label/c.modalConfirmacaoReservaAssinaturas';
+import modalConfirmacaoReservaInformacoesHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformacoesHospedes';
+import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalConfirmacaoReservaPreencherDepois';
+import modalConfirmacaoReservaInformarHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformarHospedes';
+import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
+import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
+import modalConfirmacaoReservaQuartos from '@salesforce/label/c.modalConfirmacaoReservaQuartos';
+
+export default class ModalConfirmacaoReserva extends NavigationMixin(LightningElement) {
+
+    @api detalhesDoHotel;
+    @api checkin;
+    @api checkout;
+    @api hospedesCriancas;
+    @api hospedesAdultos;
+    @api quantidadeQuartos;
+    @api idCaso;
+    @api quantidadeDiarias;
+    @api quantidadeAssinaturas;
+    @api isCommunity;
+    idProtocolo;
+
+    images = {
+        LogoMontrealHorizontalSemBorda,
+        GreenCheck,
+        IconePessoa,
+        IconeCalendario,
+        IconeLocalizacao
+    }
+
+    labels = {
+        modalConfirmacaoReservaReserva,
+        modalConfirmacaoReservaConfirmada,
+        modalConfirmacaoReservaComSucesso,
+        modalConfirmacaoReservaConsumo,
+        modalConfirmacaoReservaDiaria,
+        modalConfirmacaoReservaDiarias,
+        modalConfirmacaoReservaAssinatura,
+        modalConfirmacaoReservaAssinaturas,
+        modalConfirmacaoReservaInformacoesHospedes,
+        modalConfirmacaoReservaPreencherDepois,
+        modalConfirmacaoReservaInformarHospedes,
+        modalConfirmacaoReservaAdultos,
+        modalConfirmacaoReservaCriancas,
+        modalConfirmacaoReservaQuartos
+    }
+
+    @wire(getRecord, { recordId: '$idCaso', fields: [campoProtocolo] })
+    caseDetails({ error, data }) {
+        if (data) {
+            this.idProtocolo = data.fields.Protocolo__c.value;
+        }
+        else if (error) {
+            console.error(error);
+        }
+    }
+
+    get diariaSingular() {
+        return this.quantidadeDiarias == 1;
+    }
+
+    get assinaturaSingular() {
+        return this.quantidadeAssinaturas == 1;
+    }
+
+    async botaoPreencherDepois() {
+        if(this.isCommunity) {
+            this.navegarParaConsultarReservas();
+        }
+        else{
+            this.navegarParaProtocolo();
+        }
+    }
+
+    navegarParaConsultarReservas() {
+        this[NavigationMixin.Navigate]({
+            type: 'comm__namedPage',
+            attributes: {
+                name: 'Minhas_Reservas__c'
+            }
+        });
+    }
+
+    navegarParaProtocolo() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: {
+                recordId: this.idProtocolo,
+                actionName: 'view'
+            }
+        }, true); // "true" substitui a página atual do browser pela página que está sendo redirecionada
+    }
+}
+
+class Hotel {
+    constructor(nomeDoHotel, enderecoDoHotel, cidadeDoHotel, estadoDoHotel, paisDoHotel) {
+        this.nomeDoHotel = nomeDoHotel;
+        this.enderecoDoHotel = enderecoDoHotel;
+        this.cidadeDoHotel = cidadeDoHotel;
+        this.estadoDoHotel = estadoDoHotel;
+        this.paisDoHotel = paisDoHotel;
+    }
+}

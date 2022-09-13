@@ -1,0 +1,46 @@
+:host {
+    --slds-c-icon-color-foreground-default: #BF0000;
+    --slds-c-input-color-border: #BF0000;
+    fill: var(--slds-c-icon-color-foreground, #BF0000);
+}
+
+.btn-hidden {
+  display: none;
+}
+
+.btn-show {
+  display: flex;
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #BF0000;
+}
+
+.botaoFiltro:disabled,
+.botaoFiltro[disabled]{
+  border: 1px solid #999999;
+  background-color: #cccccc;
+  
+  color: #666666;
+}
+
+.botaoFiltro {
+    /* width: 65%; */
+    width: -webkit-fill-available;
+    height: 33px;
+    background-color: #BF0000;
+    border-color: #BF0000;
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #ffffff;
+}
+
+.botaoFiltro:disabled,
+.botaoFiltro[disabled]:hover{
+  border: 1px solid #999999;
+  background-color: #cccccc;
+  color: #666666;
+}
+
+.botaoFiltro:hover {
+    background-color: #9b0101;
+}

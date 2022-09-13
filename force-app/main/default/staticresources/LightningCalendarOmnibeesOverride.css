@@ -15,4 +15,14 @@ input[name="input8"] {
 button[title="Selecione uma data para undefined"] {
     color: #BF0000;
 }
+input[name="numeroDeQuartos"] {
+    text-align: center;
+    border: 1px solid #BF0000;
+    padding-right: 0px;
+}
 
+@media screen and (min-width: 1280px){
+    input[name="numeroDeQuartos"] {
+    	width: 90px;
+	}
+}

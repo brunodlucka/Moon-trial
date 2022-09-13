@@ -51,6 +51,5 @@ public class CalculadoraDowngradeAssinaturaUseCase extends CalculadoraValoresAss
         ((this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima) / (this.resultado.totalCiclos - this.resultado.cicloAtual))
         -
         (this.resultado.credito / (this.resultado.totalCiclos - this.resultado.cicloAtual));
-        system.debug('Nova Mensalidade:' + resultado.novaMensalidade.format());
     }
 }

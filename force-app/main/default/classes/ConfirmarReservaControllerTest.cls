@@ -1,0 +1,201 @@
+/**
+ * @Author: Daniel Fehnle
+ * @Descrição: Classe de teste referente a ConfirmarReservaController
+ * @Data: 23/08/2022
+ */
+@isTest
+public class ConfirmarReservaControllerTest 
+{
+    @TestSetup
+    static void criarDados()
+    {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(false, direito);
+        admAssunto.Id_externo__c = IdExternoDeAdministracaodeAssuntos.MARCACAO_DE_RESERVA;
+        insert admAssunto;
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+        Administracao_Hotelaria__c cidade = TestUtils.criarAdministracaoDeHotelaria(true);
+        Administracao_Hotelaria__c hotel = TestUtils.criarHotel(true, cidade);
+
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        insert produto;
+
+        Id catalogoPadraoId = Test.getStandardPricebookId();
+
+        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        
+        PricebookEntry entradaTabelaPreco2 = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
+        insert entradaTabelaPreco2;
+
+        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaTabelaPreco2, 7);
+        insert linha;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId);
+
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+        List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(true, 5, conta, produto, assinatura);
+
+        insert MarcarReservaOmnibeesCalloutFixtures.criarConfiguracaoCriarReservaDeHotelOmnibees();
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
+
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.Name = 'ConsultaCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
+        Empresa__c empresa = new Empresa__c(Name = 'ConsultaAdimplenciaDias', Valor__c = '3');
+        insert empresa;        
+    }
+
+    static ConfirmarReservaController.EntradaDTO configurarEntradaDTO()
+    {
+        Id casoId = [SELECT Id FROM Case].Id;
+        Administracao_Hotelaria__c admHotel = [SELECT Id_do_hotel_Omnibees__c FROM Administracao_Hotelaria__c 
+                                               WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS];
+        SBQQ__Subscription__c assinatura = [SELECT Id, Name FROM SBQQ__Subscription__c];
+
+        ConfirmarReservaController.CriancaDTO crianca = new ConfirmarReservaController.CriancaDTO();
+        crianca.idade = 3;
+
+        ConfirmarReservaController.HospedesDTO hospede = new ConfirmarReservaController.HospedesDTO();
+        hospede.adultos = 1;
+        hospede.criancas = new List<ConfirmarReservaController.CriancaDTO>{crianca};
+
+        ConfirmarReservaController.QuartosEscolhidosDTO quarto = new ConfirmarReservaController.QuartosEscolhidosDTO();
+        quarto.idDaTarifa = 1234;
+        quarto.idDoQuarto = 1234;
+        quarto.quantidade = 1;
+
+        ConfirmarReservaController.AssinaturaDTO assinaturaDTO = new ConfirmarReservaController.AssinaturaDTO();
+        assinaturaDTO.diariasDisponiveis = 5;
+        assinaturaDTO.diariasSelecionadas = 2;
+        assinaturaDTO.nomeAssinatura = assinatura.Name;
+        assinaturaDTO.idDaAssinatura = assinatura.Id;
+
+        ConfirmarReservaController.EntradaDTO entrada = new ConfirmarReservaController.EntradaDTO();
+        entrada.idDoCaso = casoId;
+        entrada.codigoDoHotel = Integer.valueOf(admHotel.Id_do_hotel_Omnibees__c);
+        entrada.dataDeCheckIn = Date.today().addDays(10).format();
+        entrada.dataDeCheckOut = Date.today().addDays(20).format();
+        entrada.horarioDeCheckIn = '02:00 PM';
+        entrada.horarioDeCheckOut = '10:00 AM';
+        entrada.quantidadeDeDiarias = 2;
+        entrada.hospedesDosQuartos = new List<ConfirmarReservaController.HospedesDTO>{hospede};
+        entrada.quartosEscolhidos = new List<ConfirmarReservaController.QuartosEscolhidosDTO>{quarto};
+        entrada.assinaturasAtivas = new List<ConfirmarReservaController.AssinaturaDTO>{assinaturaDTO};
+
+        return entrada;
+    } 
+
+    @isTest
+    static void testReservaEmProcessamentoSuccess() 
+    {
+        Id casoId = [SELECT Id FROM Case].Id;
+        String retornoReserva;
+
+        Test.startTest();
+        retornoReserva = ConfirmarReservaController.reservaEmProcessamento(casoId, false, true);
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'SUCESSO', 'Mensagem diferente de SUCESSO');
+    }
+
+    @isTest
+    static void testReservaEmProcessamentoError() 
+    {
+        Id casoId = [SELECT Id FROM Case].Id;
+        Account conta = [SELECT Id, Marcacao_De_Reserva_Em_Processamento__c FROM Account LIMIT 1];
+        conta.Marcacao_De_Reserva_Em_Processamento__c = true;
+        update conta;
+
+        String retornoReserva;
+
+        Test.startTest();
+        retornoReserva = ConfirmarReservaController.reservaEmProcessamento(casoId, false, true);
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'RESERVAEMPROCESSAMENTO', 'Mensagem diferente de RESERVAEMPROCESSAMENTO');
+    }
+
+    @isTest
+    static void testReservaEmProcessamentoError2() 
+    {
+        String retornoReserva;
+
+        Test.startTest();
+        retornoReserva = ConfirmarReservaController.reservaEmProcessamento(UserInfo.getUserId(), false, true);
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'OUTROSERROS', 'Mensagem diferente de OUTROSERROS');
+    }
+
+    @isTest
+    static void testValidarReservaAdimplencia() 
+    {
+        String retornoReserva;
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
+
+        Test.startTest();
+        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false);
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'CLIENTEINADIMPLENTE', 'Mensagem diferente de CLIENTEINADIMPLENTE');
+    }
+
+    @isTest
+    static void testValidarReservaQuartoIndisponivel() 
+    {
+        String retornoReserva;
+
+        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso());
+
+        ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
+
+        Test.startTest();
+        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false);
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'QUARTOINDISPONIVEL', 'Mensagem diferente de QUARTOINDISPONIVEL');
+        // System.assertEquals(retornoReserva, 'OUTROSERROS', 'Mensagem diferente de OUTROSERROS');
+    }
+
+    @isTest
+    static void testValidarReservaPortalUser() 
+    {
+        Contact contato = [SELECT Id, AccountId FROM Contact LIMIT 1];
+        Account conta = [SELECT Id FROM Account LIMIT 1];
+        User usuarioPortal = TestUtils.criarUsuarioPortal(conta, contato, true);
+
+        String retornoReserva;
+
+        Test.setMock(HttpCalloutMock.class, MarcarReservaOmnibeesFacadeFixtures.criarMockDeSucesso());
+
+        ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
+
+        Test.startTest();
+        System.runAs(usuarioPortal)
+        {
+            Id idDoCaso = ConfirmarReservaController.criarProtocoloECaso();
+            entrada.idDoCaso = idDoCaso;
+            retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, true);
+        }
+        Test.stopTest();
+
+        System.assertEquals(retornoReserva, 'OUTROSERROS', 'Mensagem diferente de OUTROSERROS');
+    }
+}

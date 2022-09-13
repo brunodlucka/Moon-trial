@@ -69,7 +69,6 @@ public class HttpRestBuilder {
     }
 
     public HttpRestBuilder setBody(String body) {
-        System.debug('Request body-->'+ body);
         this.httpRequest.setBody(body);
         return this;
     }
@@ -90,7 +89,6 @@ public class HttpRestBuilder {
     }
 
     public HttpResponse send(){
-        System.debug('URL:' + this.httpRequest.getEndpoint());
         Http http = new Http();
         return http.send(this.httpRequest);
     }

@@ -104,7 +104,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
         
         System.assertEquals('SUCESSO', resposta.status);
@@ -144,7 +144,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
         
         System.assertEquals('VALIDACAO', resposta.status);
@@ -179,7 +179,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
         
         System.assertEquals('VALIDACAO', resposta.status);
@@ -206,7 +206,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
         
         System.assertEquals('VALIDACAO', resposta.status);
@@ -229,7 +229,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
         
         System.assertEquals('VALIDACAO', resposta.status);

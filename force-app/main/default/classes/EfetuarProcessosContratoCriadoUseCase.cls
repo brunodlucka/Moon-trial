@@ -15,11 +15,8 @@ public class EfetuarProcessosContratoCriadoUseCase {
             List<Subscription_Integration_Event__e> events = new List<Subscription_Integration_Event__e>();            
              for(Contract contrato : contratos) {
                 events.add(new Subscription_Integration_Event__e(ContractId__c = contrato.Id));
-            }   
-            
-            System.debug('Publicando evento');            
+            }
             List<Database.SaveResult> srs = EventBus.publish(events);
-            System.debug('Save Result:' + srs);  
         }catch(Exception ex) {
             new Log().excecao(ex);
         }        
@@ -68,7 +65,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 AssinaturaVindiCallout.SubscriptionResponse subscriptionRespose = assinaturaVindiUseCase.iniciar();
 
                 if(subscriptionRespose.criouAssinaturaComSucesso()) {
-                    System.debug('log: '+ log + ' - - - ' + 'token: '+ token + 'conta: '+conta + 'cotacao: ' + cotacao);
                     new CriarClienteSAPUseCase(log, token, conta, cotacao).iniciar();
                 
                     if(clienteCriadoNoSAP(conta)) {
@@ -77,7 +73,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
                     assinaturaVindiUseCase.vincularAssinaturaVindiAConta();
                     
                     if(assinaturaCriadaNoSAP(contrato)) {
-                    	System.debug('conta: '+ conta.Id_Assinatura_Vindi__c);
                         new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
                     }
 
@@ -93,7 +88,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.setCotacao(cotacao.Id);
                 this.log.salvar();
             }catch(Exception ex) {
-                System.debug(ex);
                 new  Log().excecao(ex);
             }
         }
@@ -103,7 +97,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
         }
         
         private Boolean assinaturaCriadaNoSAP(Contract contrato) {
-            System.debug('contrato.Id_Assinatura_SAP__c' + contrato.Id_Assinatura_SAP__c);
             return contrato.Id_Assinatura_SAP__c != null;
         }
 
@@ -152,7 +145,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.setCotacao(cotacao.Id);
                 this.log.salvar();
             }catch(Exception e){
-                System.debug(e);
                 new Log().excecao(e);
             }
         }

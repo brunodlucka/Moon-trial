@@ -10,5 +10,6 @@ public class AssetPickListsValues {
     public static final String CONVERTIDO = 'Convertido';
     public static final String CANCELADO = 'Cancelado';
     public static final String EXPIRADO = 'Expirado';
+    public static final String RESERVADO = 'Reservado';
     //Status
 }

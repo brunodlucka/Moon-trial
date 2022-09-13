@@ -13,6 +13,7 @@ public class AdministracaoHotelariaWrapperTest {
         admHotelaria.Hotel_Omnibees__c = 'Hotel Majestoso';
         admHotelaria.Descricao_do_hotel_Omnibees__c = 'Hotel Bom';
         admHotelaria.Id_do_hotel_Omnibees__c = '1234';
+        admHotelaria.Amenidades__c = '{"HotelAmenities":[{"Code":"76","HotelAmenity":"Restaurante"},{"Code":"69","HotelAmenity":"Serviço de Acompanhamento"},{"Code":"10","HotelAmenity":"Estacionamento"}],"RoomAmenities":[{"RoomAmenity":"Ar Condicionado","Code":"2"},{"RoomAmenity":"Lareira","Code": "4"},{"RoomAmenity":"Grades de proteção nas janelas","Code": "6"}]}';
         insert admHotelaria;
     }
     
@@ -76,5 +77,39 @@ public class AdministracaoHotelariaWrapperTest {
         
         AdministracaoHotelariaWrapper wrapper = new AdministracaoHotelariaWrapper(hotel);
 		System.assertEquals('1234', wrapper.obterCodigoDoHotel());
+    }
+    
+    @isTest
+    static void obterAmenidadesHotelTest() {
+         Administracao_Hotelaria__c hotel = [SELECT ID,
+                                           	Amenidades__c
+                                            FROM Administracao_Hotelaria__c];
+        
+        AdministracaoHotelariaWrapper wrapper = new AdministracaoHotelariaWrapper(hotel);
+		System.assert(wrapper.obterAmenidadesHotel() != null);
+    }
+    
+    @isTest
+    static void obterAmenidadesQuartoTest() {
+         Administracao_Hotelaria__c hotel = [SELECT ID,
+                                           	Amenidades__c
+                                            FROM Administracao_Hotelaria__c];
+        
+        AdministracaoHotelariaWrapper wrapper = new AdministracaoHotelariaWrapper(hotel);
+		System.assert(wrapper.obterAmenidadesQuarto() != null);
+    }
+    
+    @isTest
+    static void hotelAmenityClassTest() {
+        AdministracaoHotelariaWrapper.HotelAmenity hotel = new AdministracaoHotelariaWrapper.HotelAmenity();
+        hotel.code = '123';
+        hotel.HotelAmenity = 'Ar-Condicionado';
+    }
+    
+    @isTest
+    static void quartoAmenityClassTest() {
+        AdministracaoHotelariaWrapper.RoomAmenity quarto = new AdministracaoHotelariaWrapper.RoomAmenity();
+        quarto.code = '123';
+        quarto.RoomAmenity = 'Ar-Condicionado';
     }
 }

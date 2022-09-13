@@ -25,7 +25,6 @@ public class DeletaClienteVindiUseCase {
 
             ClienteVindiCallout clienteCallout = new ClienteVindiCallout();
             ClienteVindiCallout.CustomerResponse resposta = clienteCallout.deletar(conta);
-            System.debug('resposta>>> ' + resposta);
             if(resposta.customer != null) {
                 conta.Type = AccountPickListsValues.PROSPECT;
                 accountRepo.atualizar(conta);

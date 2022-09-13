@@ -40,16 +40,13 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
-		
+
         Case caso = [SELECT Id, Assunto__c, Categoria__c, Id_Fatura_Vindi__c, AccountId FROM Case];
-        System.debug('Caso gerado: ' + caso);
         System.assert(caso != null, 'Deveria ter gerado um caso');
-		
+
         Log__c log = [SELECT Id, Name, Tipo__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_COBRANCA_REJEITADA];
-        System.debug('Log de Cobrança Rejeitada: ' + log);
         System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Cobrança Rejeitada');
     }
 
@@ -70,16 +67,13 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
         Case caso = [SELECT Id, Assunto__c, Categoria__c, Id_Fatura_Vindi__c, AccountId FROM Case];
-        System.debug('Caso gerado: ' + caso);
         System.assert(caso != null, 'Deveria ter gerado um caso');
 
         Log__c log = [SELECT Id, Name, Tipo__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_COBRANCA_REJEITADA];
-        System.debug('Log de Cobrança Rejeitada: ' + log);
         System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Cobrança Rejeitada');
     }
 
@@ -100,7 +94,6 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
@@ -125,7 +118,6 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
@@ -152,7 +144,6 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
@@ -168,7 +159,6 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
         caso.Id_Fatura_Vindi__c = '5990103';
         update caso;
-        System.debug('Caso já aberto para essa Fatura: ' + caso);
 
         String payload = '{"event":{"type":"charge_rejected","created_at":"2020-08-21T10:54:19.965-03:00","data":{"charge": {"updated_at": "2021-11-11T18:38:36.000Z","status": "pending","attempt_count": 1,"amount": "296.45","bill": {"id": 5990103,"code": null},"customer": {"name": "Test Account","id": 1260087,"email": "email@test.com"},"payment_method": {"type": "PaymentMethod::BankDebit","public_name": "Débito em Conta","name": "Débito em Conta","code": "bank_debit"},"next_attempt": "2021-11-14T03:00:00.000Z","last_transaction": {"transaction_type": "charge","status": "rejected","installments": 1,"id": 5771561,"gateway_transaction_id": "6707435f-a5ac-4043-9f5f-5eb1857c4a3c","gateway_response_code": "51","gateway_message": "Saldo insuficiente","gateway_authorization": "","created_at": "2021-11-11T18:46:26.000Z","amount": "296.45"},"installments": 1,"id": 5849059,"due_at": "2021-10-16T02:59:59.000Z"}}}}';
 
@@ -181,7 +171,6 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
@@ -206,12 +195,10 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         request.requestBody  = Blob.valueOf(payload);
         RestContext.request = request;
         RestContext.response = response;
-        System.debug('RestContext.request >>> ' + RestContext.request);
 
         WebHookController.handleNotification();
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
-        System.debug('Log de Exceção: ' + log);
         System.assert(log != null, 'Deveria ter gerado um log de exceção');
     }
 }

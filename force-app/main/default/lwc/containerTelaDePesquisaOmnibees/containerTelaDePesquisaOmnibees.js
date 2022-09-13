@@ -1,4 +1,4 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, track } from 'lwc';
 
 const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
@@ -6,21 +6,23 @@ const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
 
 export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     tela = null;
-    quartos = [];
-    hoteis = [];
+    @track hoteis = [];
     hospedes = [];
     hotel = {};
     informacoesAdicionaisDoHotel = {};
     datacheckin;
     datacheckout;
     destino;
+    
+    /*Campos da busca de hoteis/cidades */
+    camposParaPreenchimentoAutomaticoPesquisa;
 
     @api
     recordId;
 
     connectedCallback() {
-        console.log('idDoCaso ' + this.recordId);
         this.definirTela(TELA_INICIAL);
+        this.camposParaPreenchimentoAutomaticoPesquisa = new CamposParaPreenchimentoAutomaticoPesquisa(null);
     }
 
     get exibirTelaInicial() {
@@ -40,12 +42,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         // de se propagar para fora do container LWC
         event.stopPropagation();
 
-        this.definirHospedes(event.detail.quartos);
-        this.definirHoteis(event.detail.hoteis);
         this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
         this.definirCheckin(event.detail.dataDeCheckIn);
         this.definirCheckout(event.detail.dataDeCheckOut);
         this.definirDestino(event.detail.destino);
+
+        this.definirHospedes(event.detail.quartos);
+        this.definirHoteis(event.detail.hoteis);
+        
     }
 
     botaoVerQuartosFoiClicado(event) {
@@ -54,37 +58,32 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirTela(TELA_DETALHES_DO_HOTEL);
     }
 
-    botaoVerQuartos(event) {
-        this.definirQuartos(event.detail.quartos);
-        this.definirTela(TELA_DETALHES_DO_HOTEL);
-    }
-
-    definirQuartos(quartos) {
-        this.quartos = quartos;
-    }
-
-    definirHoteis(hoteis) {
-        this.hoteis = hoteis;
-    }
-
     definirCheckin(data) {
         this.datacheckin = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.dataDeEntrada = data;
     }
 
     definirCheckout(data) {
         this.datacheckout = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.dataDeSaida = data;
     }
 
     definirDestino(destino) {
         this.destino = destino;
+        this.camposParaPreenchimentoAutomaticoPesquisa.destino = destino;
     }
 
     definirHospedes(hospedes) {
         this.hospedes = hospedes;
+        this.camposParaPreenchimentoAutomaticoPesquisa.hospedes = hospedes;
     }
 
     definirHotel(hotel) {
         this.hotel = hotel;
+    }
+
+    definirHoteis(hoteis) {
+        this.hoteis = hoteis;
     }
 
     definirInformacoesAdicionaisDoHotel(informacoesAdicionaisDoHotel) {
@@ -94,4 +93,57 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     definirTela(tela) {
         this.tela = tela;
     }
+}
+
+class CamposParaPreenchimentoAutomaticoPesquisa {
+    constructor(hotelPreenchidoAutomaticamente, dataDeCheckInAutomaticamente, dataDeCheckOutAutomaticamente, hospedesAutomaticamente){
+        this.hotelPreenchidoAutomaticamente = hotelPreenchidoAutomaticamente;
+        this.dataDeCheckInAutomaticamente = dataDeCheckInAutomaticamente;
+        this.dataDeCheckOutAutomaticamente = dataDeCheckOutAutomaticamente;
+        this.hospedesAutomaticamente = hospedesAutomaticamente;
+    }
+
+    set destino(destino) {
+        this.hotelPreenchidoAutomaticamente = destino;
+    }
+
+    set dataDeEntrada(dataDeEntrada) {
+        this.dataDeCheckInAutomaticamente = dataDeEntrada;
+    }
+
+    set dataDeSaida(dataDeSaida) {
+        this.dataDeCheckOutAutomaticamente = dataDeSaida;
+    }
+
+    set hospedes(hospedes) {
+        
+        let hospedesAux = [];
+
+        if(!hospedes) {
+            this.hospedesAutomaticamente = hospedesAux;
+            return;
+        }
+
+        hospedes.forEach((reserva, index) => {
+            let reservaAux = {
+                adulto: reserva.adultos,
+                adultos: reserva.adultos,
+                number: index + 1,
+                crianca: reserva.criancas.length,
+                criancas: []
+            };
+            
+            reserva.criancas.forEach((crianca, index) => {
+                let criancaAux = {};
+                criancaAux.numero = index;
+                criancaAux.idade = crianca.idade;
+                reservaAux.criancas.push(criancaAux);
+            });
+
+            hospedesAux.push(reservaAux);
+        });
+
+        this.hospedesAutomaticamente = hospedesAux;
+    }
+
 }

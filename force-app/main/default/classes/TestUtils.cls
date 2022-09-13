@@ -21,7 +21,9 @@ public without sharing class TestUtils {
         acc.Id_Vindi__c = '1260087';
         acc.Id_Assinatura_Vindi__c = '566857';
         if(persistir)
+        {
             insert acc;
+        } 
         return acc;
     }
 
@@ -45,10 +47,35 @@ public without sharing class TestUtils {
         contato.CPF__c = acc.Numero_do_Documento_1__c;
         contato.ContextoTeste__c = true;
         if(persistir)
+        {
             insert contato;
+        } 
         return contato;
     }
-    
+
+    public static User criarUsuarioPortal(Account conta, Contact contato, Boolean doInsert) 
+    {
+        Profile perfil = [SELECT Id,name FROM Profile where Name = 'Titular' AND UserType = 'CspLitePortal' limit 1];
+        
+        User usuarioPortal = new User();
+        usuarioPortal.profileId = perfil.id;
+        usuarioPortal.username = 'newUser@yahoo.com';
+        usuarioPortal.email = 'pb@ff.com';
+        usuarioPortal.emailencodingkey = 'UTF-8';
+        usuarioPortal.localesidkey = 'en_US';
+        usuarioPortal.languagelocalekey = 'en_US';
+        usuarioPortal.timezonesidkey = 'America/Los_Angeles';
+        usuarioPortal.alias='nuser';
+        usuarioPortal.lastname='lastname';
+        usuarioPortal.contactId = contato.id;
+
+        if(doInsert)
+        {
+            insert usuarioPortal;
+        }
+        return usuarioPortal;
+    }
+
     public static void criarTodosProdutos() {
         List<Product2> produtos = new List<Product2>();
         Product2 produto;
@@ -118,7 +145,9 @@ public without sharing class TestUtils {
         opp.Bypass_Validacao__c = true;
         opp.Forma_de_Pagamento__c = formaDePagamento;
         if(persistir)
+        {
             insert opp;
+        } 
         return opp;
     }
     
@@ -132,7 +161,9 @@ public without sharing class TestUtils {
         opp.Bypass_Validacao__c = true;
         opp.Forma_de_Pagamento__c = formaDePagamento;
         if(persistir)
+        {
             insert opp;
+        } 
         return opp;
     }
 
@@ -146,7 +177,9 @@ public without sharing class TestUtils {
         opp.StageName = 'Análise de Crédito';
         opp.Bypass_Validacao__c = true;
         if(persistir)
+        {
             insert opp;
+        } 
         return opp;
     }
 
@@ -158,7 +191,9 @@ public without sharing class TestUtils {
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.Forma_de_Pagamento__c = formaDePagamento;
         if(persistir)
+        {
             insert quote;
+        } 
         return quote;
     }
 
@@ -171,7 +206,9 @@ public without sharing class TestUtils {
         quote.Forma_de_Pagamento__c = formaDePagamento;
         quote.SBQQ__Type__c = tipo;
         if(persistir)
+        {
             insert quote;
+        } 
         return quote;
     }
 
@@ -182,7 +219,9 @@ public without sharing class TestUtils {
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.Forma_de_Pagamento__c = formaDePagamento;
         if(persistir)
+        {
             insert quote;
+        } 
         return quote;
     }
     
@@ -194,7 +233,9 @@ public without sharing class TestUtils {
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.SBQQ__PricebookId__c = idPriceBook;
         if(persistir)
+        {
             insert quote;
+        } 
         return quote;
     }
 
@@ -205,7 +246,9 @@ public without sharing class TestUtils {
         contratoPai.Status__c = 'Ativo';
         contratoPai.Data_Inicio__c = Date.today();
         if(persistir)
+        {
             insert contratoPai;
+        } 
         return contratoPai;
     }
 
@@ -219,7 +262,9 @@ public without sharing class TestUtils {
         contratoFilho.ID_Assinatura_SAP__c = '621079';
 		contratoFilho.SBQQ__RenewalForecast__c = false;	
         if(persistir)
+        {
             insert contratoFilho;
+        } 
         return contratoFilho;
     }
     
@@ -233,7 +278,9 @@ public without sharing class TestUtils {
         contratoFilho.SBQQ__Opportunity__c = idOpportunity;
         contratoFilho.SBQQ__Quote__c = idQuote;
         if(persistir)
+        {
             insert contratoFilho;
+        } 
         return contratoFilho;
     }
 
@@ -247,7 +294,9 @@ public without sharing class TestUtils {
         assinatura.SBQQ__ListPrice__c = 200;
         assinatura.SBQQ__NetPrice__c = 200;
         if(persistir)
+        {
             insert assinatura;
+        } 
         return assinatura;
     }
 
@@ -262,7 +311,9 @@ public without sharing class TestUtils {
         assinatura.SBQQ__ListPrice__c = linhaCotacao.SBQQ__ListPrice__c;
         assinatura.SBQQ__NetPrice__c = linhaCotacao.SBQQ__NetPrice__c;
         if(persistir)
+        {
             insert assinatura;
+        } 
         return assinatura;
     }
 
@@ -277,16 +328,35 @@ public without sharing class TestUtils {
         //ativo.SBQQ__SubscriptionStartDate__c = assinatura.SBQQ__StartDate__c;
         ativo.SBQQ__SubscriptionEndDate__c = assinatura.SBQQ__EndDate__c;
         if(persistir)
+        {
             insert ativo;
+        }
         return ativo;
     }
+
+    public static List<Asset> criarListaDeAtivos(Boolean doInsert, Integer tamanhoLista, Account conta, Product2 produto, SBQQ__Subscription__c assinatura) {
+        
+        List<Asset> lstAsset = new List<Asset>();
+        for(Integer i=0; i<tamanhoLista; i++)
+        {
+            lstAsset.add(criarAtivo(false, conta, produto, assinatura));
+        }
+       
+        if(doInsert)
+        {
+            insert lstAsset;
+        }
+        return lstAsset;
+    }    
 
     public static Entitlement criarDireito(Boolean persistir, Account conta) {
         Entitlement direito = new Entitlement();
         direito.Name = 'SLA 10 dias';
         direito.AccountId = conta.Id;
         if(persistir)
+        {
             insert direito;
+        }
         return direito;
     }
 
@@ -300,7 +370,9 @@ public without sharing class TestUtils {
         assunto.Status_inicial__c = 'Novo';
         assunto.Direito__c = direito.Id;
         if(persistir)
+        {
             insert assunto;
+        }
         return assunto;
     }
 
@@ -310,7 +382,9 @@ public without sharing class TestUtils {
         protocolo.Origem__c = 'Telefonia';
         protocolo.Segmentacao_URA__c = 'Central de atendimento';
         if(persistir)
+        {
             insert protocolo;
+        }
         return protocolo;
     }
 
@@ -330,30 +404,33 @@ public without sharing class TestUtils {
         p.Conta__c = conta.Id;
         insert p;
         c.Protocolo__c = p.Id;
-        if (persistir)
+        if(persistir){
             insert c;
+        }
         return c;
     }
 
     public static Case criarCaso(Boolean persistir, Account conta, Contact contato, Administracao_de_Assuntos__c assunto, SBQQ__Subscription__c assinatura) {
-        Case c = new Case();
-        c.Status = CasePickListsValues.NOVO;
-        c.Origin = CasePickListsValues.AUTOMATICO;
-        c.Tipo_de_atendimento__c = CasePickListsValues.ATIVO;
-        c.Categoria__c = CasePickListsValues.AUTOMATICO;
-        c.Assunto__c = assunto.Id;
-        c.AccountId = conta.Id;
-        c.Assinatura__c = assinatura.Id;
-        c.ContactId = contato.Id;
-        c.Description = 'Teste';
-        c.EntitlementId = assunto.Direito__c;
+        Case caso = new Case();
+        caso.Status = CasePickListsValues.NOVO;
+        caso.Origin = CasePickListsValues.AUTOMATICO;
+        caso.Tipo_de_atendimento__c = CasePickListsValues.ATIVO;
+        caso.Categoria__c = CasePickListsValues.AUTOMATICO;
+        caso.Assunto__c = assunto.Id;
+        caso.AccountId = conta.Id;
+        caso.Assinatura__c = assinatura.Id;
+        caso.ContactId = contato.Id;
+        caso.Description = 'Teste';
+        caso.EntitlementId = assunto.Direito__c;
         Protocolo__c p = new Protocolo__c();
         p.Conta__c = conta.Id;
         insert p;
-        c.Protocolo__c = p.Id;
-        if (persistir)
-            insert c;
-        return c;
+        caso.Protocolo__c = p.Id;
+        if(persistir)
+        {
+            insert caso;
+        }
+        return caso;
     }
 
     public static Resgate__c criarResgate(Boolean persistir, Account conta, Case caso) {
@@ -362,8 +439,10 @@ public without sharing class TestUtils {
         resgate.Conta__c = conta.Id;
         resgate.Status__c = 'Novo';
         resgate.RecordTypeId = ConfiguracaoEmpresaUtils.CONVERSAO_RT;
-        if (persistir)
+        if(persistir)
+        {
             insert resgate;
+        }
         return resgate;
     }
 
@@ -375,8 +454,10 @@ public without sharing class TestUtils {
         item.CNPJ__c= '25631341000196';
         item.Check_in__c = Date.today().addDays(30);
         item.Check_out__c = Date.today().addDays(35);
-        if (persistir)
+        if(persistir)
+        {
             insert item;
+        }
         return item;
     }
 
@@ -388,8 +469,10 @@ public without sharing class TestUtils {
         item.Politica_de_cancelamento__c = 'Cancelamento grátis até 7 dias';
         item.Regime_de_alimentacao__c = 'Café da manhã incluso';
         item.RecordTypeId = ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT;
-        if (persistir)
+        if(persistir)
+        {
             insert item;
+        }
         return item;
     }
 
@@ -401,7 +484,9 @@ public without sharing class TestUtils {
         hospede.Tipo__c = tipo;
         hospede.Idade__c = idade;
         if(persistir)
+        {
             insert hospede;
+        }
         return hospede;
     }
     
@@ -632,7 +717,9 @@ public without sharing class TestUtils {
             Valor_Resgatado__c = valor
         );
         if(persistir)
+        {
             insert resgateCredito;
+        }
         
         return resgateCredito;
     }
@@ -677,7 +764,9 @@ public without sharing class TestUtils {
             Field = 'Identificador_Multa__c'
         );
         if(persistir)
+        {
             insert historicoAssinatura;
+        }
 
         return historicoAssinatura;
     }
@@ -689,7 +778,9 @@ public without sharing class TestUtils {
         anexo.ParentId = parentId;
         anexo.ContentType = contentType;
         if(persistir)
+        {
             insert anexo;
+        }
 
         return anexo;
     }
@@ -704,7 +795,9 @@ public without sharing class TestUtils {
         admHotelaria.Id_do_estado_Omnibees__c = '78910';
         admHotelaria.Id_do_pais_Omnibees__c = '40';
         if(persistir)
+        {
             insert admHotelaria;
+        }
 
         return admHotelaria;
     }
@@ -720,7 +813,9 @@ public without sharing class TestUtils {
         hotel.Descricao_do_hotel_Omnibees__c = 'Descrição qualquer';
         hotel.Id_do_hotel_Omnibees__c = '1054';
         if(persistir)
+        {
             insert hotel;
+        }
 
         return hotel;
     }
@@ -731,7 +826,9 @@ public without sharing class TestUtils {
         sinonimo.Administracao_Hotelaria__c = admHotelariaId;
         sinonimo.Sinonimo_principal__c = true;
         if(persistir)
-            insert sinonimo; 
+        {
+            insert sinonimo;
+        } 
 
         return sinonimo;
     }

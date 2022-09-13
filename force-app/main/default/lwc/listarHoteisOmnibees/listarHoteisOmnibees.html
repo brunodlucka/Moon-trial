@@ -7,7 +7,6 @@
 
     <lightning-card>
         <template if:true={temHoteis}>
-
             <div class="nome-hotel slds-p-left_small">
                 <template if:true={somenteUmHotel}>
                     <span>{quantidadeDeHoteisEncontrados}</span>
@@ -18,7 +17,7 @@
             </div>
 
             <ul>
-                <template for:each={hoteisFiltrados} for:item="hotel" for:index="indiceDoHotel">
+                <template for:each={hoteisValidos} for:item="hotel" for:index="indiceDoHotel">
                     <li key={hotel} class="slds-box slds-box_xx-small">
                         <lightning-layout multiple-rows>
 
@@ -47,29 +46,14 @@
 
                                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
                                         large-device-size="12"
-                                        class="descricao-hotel slds-p-right_small slds-p-bottom_small">
+                                        class="descricao-hotel slds-p-right_small slds-p-bottom_small justificar">
                                         {hotel.descricaoDoHotel}
-                                        <hr>
-
-                                        <h2><Strong>Amenidades do Hotel</Strong></h2>
-                                        <ul>
-                                            <template for:each={hotel.amenidadesHotel} for:item="amenidadeHotel">
-                                            <li key={codigoAmenidadeHotel}>{amenidadeHotel.Code} - {amenidadeHotel.HotelAmenity} </li>
-                                            </template>
-                                        </ul>
-
-                                        <h2><strong>Amenidades do Quarto</strong></h2>
-                                        <ul>
-                                            <template for:each={hotel.amenidadesQuarto} for:item="amenidadeQuarto">
-                                            <li key={codigoAmenidadeQuarto}>{amenidadeQuarto.Code} - {amenidadeQuarto.RoomAmenity}</li>
-                                            </template>
-                                        </ul>
                                     </lightning-layout-item>
 
                                     <!-- exclusivo mobile -->
                                     <lightning-layout-item size="12"
                                         class="tipo-plano centralizar slds-p-top_small slds-hide_medium">
-                                        PLANO {hotel.classificacaoMinima}
+                                        {hotel.classificacaoMinima}
                                     </lightning-layout-item>
                                     <!-- exclusivo mobile -->
 
@@ -81,10 +65,6 @@
                                 large-device-size="2" class="slds-p-around_small">
 
                                 <lightning-layout multiple-rows>
-
-                                    <lightning-layout-item size="12" class="plano slds-show_medium">
-                                        PLANO
-                                    </lightning-layout-item>
 
                                     <lightning-layout-item size="12"
                                         class="tipo-plano alinhar-direita slds-p-bottom_large slds-show_medium">

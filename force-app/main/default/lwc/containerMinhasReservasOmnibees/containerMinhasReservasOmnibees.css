@@ -1,0 +1,21 @@
+.icon-red-to-montreal {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.assinaturasReservas {
+    font-size: 40px;
+    color: #4D869E;
+}
+
+.botaoPesquisa {
+    /* width: 65%; */
+    width: -webkit-fill-available;
+    background-color: #BF0000;
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #ffffff;
+}
+
+.botaoPesquisa:hover {
+    background-color: #9b0101;
+}

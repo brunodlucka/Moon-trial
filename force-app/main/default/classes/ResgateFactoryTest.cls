@@ -58,30 +58,19 @@ public class ResgateFactoryTest {
         
         entradaCriarItemDeResgate.definirItemComoHospedagem();
         entradaCriarItemDeResgate.definirTipoDeRegistroComoHotelReservaClubeMontreal();
-
-        Date dataDeCheckIn = Date.today().addDays(3);
-        Date dataDeCheckOut = Date.today().addDays(7);
-
         entradaCriarItemDeResgate.definirIdDoResgate('a1b04000000Brx5AAC');
-        entradaCriarItemDeResgate.definirIdDaAdministracaoHotelaria('a2a04000000WkCgAAK');
-        entradaCriarItemDeResgate.definirDataDeCheckIn(dataDeCheckIn);
-        entradaCriarItemDeResgate.definirDataDeCheckOut(dataDeCheckOut);
 
         ResgateFactory resgateFactory = new ResgateFactory();
 
-        Item_de_Resgate__c itemDeResgate = resgateFactory.criarItemDeResgate(entradaCriarItemDeResgate);
-
-        System.assertEquals('a1b04000000Brx5AAC', itemDeResgate.Resgate__c);
-        System.assertEquals('a2a04000000WkCgAAK', itemDeResgate.Administracao_Hotelaria__c);
-        System.assertEquals('Hospedagem', itemDeResgate.Item__c);
-
-        System.assertEquals(dataDeCheckIn, itemDeResgate.Check_in__c);
-        System.assertEquals(dataDeCheckOut, itemDeResgate.Check_out__c);
+        List<Item_de_Resgate__c> itemDeResgate = resgateFactory.criarItemDeResgate(new List<ResgateFactory.CriarItemDeResgateInput>{entradaCriarItemDeResgate});
+        
+        System.assertEquals('a1b04000000Brx5AAC', itemDeResgate[0].Resgate__c);
+        System.assertEquals('Hospedagem', itemDeResgate[0].Item__c);
 
         Id idDoTipoDeRegistro = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName()
             .get('Hotel_Reserva_Clube_Montreal')
             .getRecordTypeId();
 
-        System.assertEquals(idDoTipoDeRegistro, itemDeResgate.RecordTypeId);
+        System.assertEquals(idDoTipoDeRegistro, itemDeResgate[0].RecordTypeId);
     }
 }

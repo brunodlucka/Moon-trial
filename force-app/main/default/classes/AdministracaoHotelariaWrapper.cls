@@ -29,44 +29,42 @@ public class AdministracaoHotelariaWrapper {
         public String obterCodigoDoHotel() {
             return this.admHotelaria.Id_do_hotel_Omnibees__c;
         }
-
-        public List<HotelAmenity> obterAmenidadesHotel() {
-
-            if(this.admHotelaria == null || this.admHotelaria.Amenidades__c == null)
+    
+    	public List<HotelAmenity> obterAmenidadesHotel() {
+            if(this.admHotelaria == null || this.admHotelaria.Amenidades__c == null) 
                 return new List<HotelAmenity>();
-
+            
             String plainTexto = this.admHotelaria.Amenidades__c.stripHtmlTags();
             Amenities amenidades = (Amenities) JSON.deserialize(plainTexto, Amenities.class);
-            return amenidades.HotelAmenities;
-        }
-
-        public List<RoomAmenity> obterAmenidadesQuarto() {
-            if(this.admHotelaria == null || this.admHotelaria.Amenidades__c == null)
+        	return amenidades.HotelAmenities;
+    	}
+    	
+    	public List<RoomAmenity> obterAmenidadesQuarto() {
+            if(this.admHotelaria == null || this.admHotelaria.Amenidades__c == null) 
                 return new List<RoomAmenity>();
-
             String plainTexto = this.admHotelaria.Amenidades__c.stripHtmlTags();
             Amenities amenidades = (Amenities) JSON.deserialize(plainTexto, Amenities.class);
-            return amenidades.RoomAmenities;
-        }
+        	return amenidades.RoomAmenities;
+    	}
+    
+    	public class Amenities {
+            @AuraEnabled
+        	public List<HotelAmenity> HotelAmenities { get; set; }
+            @AuraEnabled
+        	public List<RoomAmenity> RoomAmenities { get; set; }
+    	}
+    
+    	public class HotelAmenity {
+            @AuraEnabled
+	        public String Code { get; set; }
+            @AuraEnabled
+    	    public String HotelAmenity { get; set; }
+    	}
 
-        public class Amenities {
+    	public class RoomAmenity {
             @AuraEnabled
-            public List<HotelAmenity> HotelAmenities { get; set; }
+        	public String RoomAmenity { get; set; }
             @AuraEnabled
-            public List<RoomAmenity> RoomAmenities { get; set; }
-        }
-
-        public class HotelAmenity {
-            @AuraEnabled
-            public String Code { get; set; }
-            @AuraEnabled
-            public String HotelAmenity { get; set; }
-        }
-
-        public class RoomAmenity {
-            @AuraEnabled
-            public String RoomAmenity { get; set; }
-            @AuraEnabled
-            public String Code { get; set; }
-        }
+        	public String Code { get; set; }
+    	}
 }

@@ -10,5 +10,6 @@ public class AssetPickListsValuesTest {
         System.assertEquals(AssetPickListsValues.EM_CONVERSAO, 'Em conversão');
         System.assertEquals(AssetPickListsValues.CONVERTIDO, 'Convertido');
         System.assertEquals(AssetPickListsValues.CANCELADO, 'Cancelado');
+        System.assertEquals(AssetPickListsValues.RESERVADO, 'Reservado');
     }
 }

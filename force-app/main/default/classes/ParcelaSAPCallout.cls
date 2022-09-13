@@ -20,7 +20,6 @@ public class ParcelaSAPCallout extends BaseCallOut{
 
         parcela = (Parcela)JSON.deserialize(response.getBody(), Parcela.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
-        System.debug('PARCELA API: ' + parcela);
         return parcela;
     }
     

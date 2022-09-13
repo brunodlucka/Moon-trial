@@ -37,7 +37,6 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
                 new ErroAoObterDescricaoDeHoteisOmnibeesCalloutStub(), new HorariosDeHoteisOmnibeesCallOutStub()).executar(new RequisicaoStub());
         } 
         catch (Exception ex) {
-            System.debug('excecao >>>> ' + ex);
             System.assert(ex.getMessage().contains('Ocorreu um erro ao obter informações do hotel'));
         }
     }
@@ -49,7 +48,6 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
                 new DescricaoDeHoteisOmnibeesCalloutStub(), new ErroAoObterHorariosDeHoteisOmnibeesCallOutStub()).executar(new RequisicaoStub());
         } 
         catch (Exception ex) {
-            System.debug('excecao >>>> ' + ex);
             System.assert(ex.getMessage().contains('Ocorreu um erro ao buscar os horários de check-in e check-out'));
         }
     }

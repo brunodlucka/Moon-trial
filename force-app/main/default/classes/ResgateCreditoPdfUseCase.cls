@@ -17,7 +17,6 @@ public class ResgateCreditoPdfUseCase {
             }
         }
         catch (Exception e) {
-            System.debug(e);
             new Log().excecao(e);
         }
     }
@@ -37,7 +36,6 @@ public class ResgateCreditoPdfUseCase {
                 criarNovoPdf(mapResgateToCarta.keySet());
             }
             catch (Exception e) {
-                System.debug(e);
                 new Log().excecao(e);
             }
         }

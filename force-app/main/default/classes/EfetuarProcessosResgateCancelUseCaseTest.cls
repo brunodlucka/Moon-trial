@@ -126,6 +126,51 @@ public class EfetuarProcessosResgateCancelUseCaseTest {
     }
 
     @isTest
+    public static void resgateCanceladoDeveDesvicularTodosOsAssetsReservadosRelacionados_Test() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+
+        List<Asset> assetsBasico = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c, ProductCode, SBQQ__CurrentSubscription__c, Price, SBQQ__SubscriptionStartDate__c, SBQQ__SubscriptionEndDate__c 
+                                        FROM Asset WHERE ProductCode =: 'BASICODUPLO'];
+        for(Asset assetBasico : assetsBasico) {
+            assetBasico.Status = AssetPickListsValues.RESERVADO;
+            assetBasico.Resgate__c = resgate.Id;
+        }
+        update assetsBasico;
+        
+        Resgate__c resgate2 = TestUtils.criarResgate(false, conta, caso);
+        resgate2.IdVindiFatura__c = null;
+        insert resgate2;
+
+        List<Asset> assetsCompleto = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c, ProductCode, SBQQ__CurrentSubscription__c, Price, SBQQ__SubscriptionStartDate__c, SBQQ__SubscriptionEndDate__c 
+                                        FROM Asset WHERE ProductCode =: 'COMPLETODUPLO'];
+
+        for(Asset assetCompleto : assetsCompleto) {
+            assetCompleto.Status = AssetPickListsValues.RESERVADO;
+            assetCompleto.Resgate__c = resgate2.Id;
+        }
+        update assetsCompleto;
+        
+        resgate.Status__c = ResgatePickListsValues.CANCELADO;
+        update resgate;
+
+        assetsBasico = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c, ProductCode, SBQQ__CurrentSubscription__c, Price, SBQQ__SubscriptionStartDate__c, SBQQ__SubscriptionEndDate__c 
+                            FROM Asset WHERE ProductCode =: 'BASICODUPLO'];
+        for(Asset assetBasico : assetsBasico) {
+            System.assert(assetBasico.Resgate__c == null);
+            System.assert(assetBasico.Status == AssetPickListsValues.DISPONIVEL);
+        }
+
+        assetsCompleto = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c, ProductCode, SBQQ__CurrentSubscription__c, Price, SBQQ__SubscriptionStartDate__c, SBQQ__SubscriptionEndDate__c 
+                            FROM Asset WHERE ProductCode =: 'COMPLETODUPLO'];
+        for (Asset assetCompleto : assetsCompleto) {
+            System.assert(assetCompleto.Resgate__c == resgate2.Id);
+            System.assert(assetCompleto.Status == AssetPickListsValues.RESERVADO);
+        }
+    }
+
+    @isTest
     public static void resgateCanceladoDeveExcluirResgatesDeCreditoVinculado_Test() {
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
 

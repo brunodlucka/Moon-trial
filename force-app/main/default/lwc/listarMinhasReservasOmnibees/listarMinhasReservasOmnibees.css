@@ -1,0 +1,39 @@
+.card-container-class, .card-container-class-header {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 1px 1px 4px 0px rgb(110, 110, 110);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-container-class:hover {
+    background-color: rgb(248, 248, 248);
+    box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
+}
+
+.card-container-class-header {
+    cursor: default;
+    background-color: rgb(228, 228, 228);
+}
+
+
+.icon-red-to-montreal {
+    --sds-c-icon-color-foreground-default: rgb(191, 0, 0);
+}
+
+.defaultStatusClass, utilizadoStatusClass, canceladoStatusClass, confirmadoStatusClass {
+    background-color: rgb(255, 255, 255);
+    margin-left: 2px solid rgb(192, 192, 192);
+}
+
+.utilizadoStatusClass {
+    color: rgb(65, 65, 255);
+}
+
+.confirmadoStatusClass{
+    color: rgb(77, 214, 77);
+}
+
+.canceladoStatusClass {
+    color: rgb(255, 107, 107);
+}

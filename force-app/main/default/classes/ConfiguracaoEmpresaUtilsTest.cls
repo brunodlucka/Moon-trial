@@ -18,6 +18,7 @@ public class ConfiguracaoEmpresaUtilsTest {
             'TentativaConsultaCartaoCredito' => '5',
             'TentativaConsultaCartaoDebito' => '1',
             'QtdDiasParaBuscarCasosFinalizados' => '15',
+            'QtdDiasParaBuscarOportunidadesFechadas' => '5',
             'LimiteDeCasosDeCobrancaAberto' => '4',
             'LimiteDeVencimentoDaFaturaMaisAntiga' => '105',
             'DiasParaCompensacaoBoleto' => '4',
@@ -25,7 +26,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'AssuntoDoEmailDeBoletos' => '[Montreal Viagens] Segunda via de boleto',
             'AssuntoEmailExtratoFinanceiro' => '[Montreal Viagens] Extrato financeiro',
             'AssuntoDoEmailDeProtocolo' => '[Montreal Viagens] Protocolo',
-            'TargetOmnibees' => 'Test'
+            'TargetOmnibees' => 'Test',
+            'ISOCountry' => 'MEX'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -65,6 +67,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(5, ConfiguracaoEmpresaUtils.tentativaDeConsultaWebHookCartaoCredito());
         System.assertEquals(1, ConfiguracaoEmpresaUtils.tentativaDeConsultaWebHookDebitoConta());
         System.assertEquals(15, ConfiguracaoEmpresaUtils.obterDiasParaBuscarCasosFinalizados());
+        System.assertEquals(5, ConfiguracaoEmpresaUtils.obterDiasParaBuscarOportunidadesFechadas());
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.assertEquals(105, ConfiguracaoEmpresaUtils.obterTempoDoLimiteVencimentoDaFaturaMaisAntiga());
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto());
@@ -73,5 +76,6 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals('[Montreal Viagens] Extrato financeiro', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeExtratoFinanceiro());
         System.assertEquals('[Montreal Viagens] Protocolo', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeProtocolo());
         System.assertEquals('Test', ConfiguracaoEmpresaUtils.obterTargetOmnibees());
+        System.assertEquals('MEX', ConfiguracaoEmpresaUtils.obterIsoCountry());
     }
 }

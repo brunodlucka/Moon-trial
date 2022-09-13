@@ -9,6 +9,11 @@
     margin-right: 0px;
     text-align: justify;
 }
+
+.iconeHospedes {
+    flex:initial;
+}
+
 .descriptiveText {
     font-size: 24px;
     text-align: left;
@@ -80,6 +85,11 @@
 .botaoVerTodos:focus {
     box-shadow: none;
 }
+.divListaColunaDireita {
+    border-left: 1px solid #BF0000;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
 .divListaColunaEsquerda {
     border-right: 1px solid #BF0000;
     margin-top: 15px;
@@ -107,7 +117,7 @@
 }
 .alinharEsquerda {
     text-align: left;
-    margin-bottom: 0px !important;
+    /* margin-bottom: 0px !important; */
 }
 .alinharDireita {
     text-align: right;
@@ -122,4 +132,30 @@
 .mensagemReembolsavel
 {
     color: #00bf10;
+}
+
+@media screen and (max-width: 980px){
+    .navbar {
+        overflow: hidden;
+        background-color: #FFFFFF;
+        position: sticky;
+        z-index: 10;
+        margin-left: 0px;
+        top: 224px;
+    }
+}
+
+@media screen and (max-width: 768px){
+    .divListaColunaDireita {
+        border: none;
+    }
+    .divListaColunaEsquerda {
+        border: none;
+    }
+    .classificacaoQuarto {
+        text-align: center;
+    }
+    .divHospedes {
+        padding: 16px;
+    }
 }

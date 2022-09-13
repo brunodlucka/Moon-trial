@@ -51,13 +51,10 @@ public class ObterDescHotelOmnibeesControllerTest {
         insert hotelCert;
 
         ObterDescricaoHotelOmnibeesController.Requisicao requisicao = montarRequisicao(Integer.valueOf(hotelCert.Id_do_Hotel_Omnibees__c));
-		System.debug('requisicao' + requisicao);
-        
+
         Test.startTest();
         ObterDescricaoHotelOmnibeesController.DescricaoDeHotelDTO dto = ObterDescricaoHotelOmnibeesController.executar(requisicao);
         Test.stopTest();
-        
-        System.debug('resposta ' +dto);
 
         System.assertEquals('Luxo Premier - Cama Casal', dto.quartos[0].descriptiveText);
         System.assertEquals(2, dto.quartos[0].maxOccupancy);

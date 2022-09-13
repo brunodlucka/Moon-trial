@@ -1,0 +1,85 @@
+<template>
+        <template if:true={buscandoMinhasReservasSpinner}>
+            <lightning-spinner></lightning-spinner>
+        </template>
+        <template if:false={buscandoMinhasReservasSpinner}>
+            <div class="slds-grid slds-grid_align-center slds-wrap">
+                <lightning-layout style="margin-bottom: 8px;" class="slds-col slds-size_11-of-12 card-container-class-header slds-wrap slds-grid slds-grid_align-spread">
+                    <lightning-layout-item  padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center">
+                        <lightning-icon
+                                class="slds-col icon-red-to-montreal" 
+                                icon-name="utility:home"
+                                size="x-small"
+                            >
+                        </lightning-icon> 
+                        <span class="slds-col slds-p-left_xx-small">{labels.labelHotel}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="3" class="slds-grid slds-grid_align-center">
+                        <lightning-icon
+                                class="slds-col icon-red-to-montreal" 
+                                icon-name="utility:checkin"
+                                size="x-small"
+                            >
+                        </lightning-icon> 
+                        <span class="slds-col slds-p-left_xx-small">{labels.labelLocalizacaoHotel}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center">
+                        <lightning-icon
+                                class="slds-col icon-red-to-montreal" 
+                                icon-name="utility:event"
+                                size="x-small"
+                            >
+                        </lightning-icon> 
+                        <span class="slds-col slds-p-left_xx-small">{labels.labelCheckin}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center">
+                        <lightning-icon
+                                class="slds-col icon-red-to-montreal" 
+                                icon-name="utility:form"
+                                size="x-small"
+                            >
+                        </lightning-icon> 
+                        <span class="slds-col slds-p-left_xx-small">{labels.labelNumeroReserva}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center">
+                        <lightning-icon
+                                class="slds-col icon-red-to-montreal" 
+                                icon-name="utility:case"
+                                size="x-small"
+                            >
+                        </lightning-icon> 
+                        <span class="slds-col slds-p-left_xx-small">{labels.labelStatus}</span>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </template>
+        <template for:each={minhasReservas} for:item="reserva">
+            <div class="slds-grid slds-grid_align-center slds-wrap" key={reserva.Id}>
+                <lightning-layout multiple-rows style="margin-bottom: 8px;" class="slds-col slds-size_11-of-12 card-container-class slds-grid slds-grid_align-spread slds-grid_vertical-align-center"  
+                    data-reserva={reserva.NumeroReserva} onclick={handleClick}>
+                    <lightning-layout-item data-reserva={reserva.NumeroReserva} padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center">
+                        <span data-reserva={reserva.NumeroReserva} class="slds-col" style="font-weight: 400;">{reserva.Hotel}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item data-reserva={reserva.NumeroReserva} padding="around-small" size="11" small-device-size="3" class="slds-grid slds-grid_align-center" style="font-weight: 400;">
+                        {reserva.Cidade} - {reserva.Estado}
+                    </lightning-layout-item>
+                    <lightning-layout-item data-reserva={reserva.NumeroReserva} padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center" style="font-weight: 400;">
+                        <lightning-formatted-date-time
+                            data-reserva={reserva.NumeroReserva}
+                            value={reserva.Checkin}
+                            year="numeric"
+                            month="numeric"
+                            day="numeric"
+                            >
+                        </lightning-formatted-date-time>
+                    </lightning-layout-item>
+                    <lightning-layout-item data-reserva={reserva.NumeroReserva} padding="around-small" size="11" small-device-size="2" class="slds-grid slds-grid_align-center slds-grid_vertical-align-center" style="font-weight: 400;">
+                        {reserva.NumeroReserva}
+                    </lightning-layout-item>
+                    <lightning-layout-item data-reserva={reserva.NumeroReserva} padding="around-small" style="border-radius: 0; border: none; border-left: 2px solid rgba(110, 110, 110, 0.482);" size="11" small-device-size="2" class={reserva.StatusClass}>
+                        {reserva.Status}
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </template>
+</template>

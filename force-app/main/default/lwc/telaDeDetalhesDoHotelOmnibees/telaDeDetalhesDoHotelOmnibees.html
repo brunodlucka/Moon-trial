@@ -1,44 +1,81 @@
 <template>
     <lightning-card class="tela-Listagem-Quartos">
         <lightning-layout multiple-rows>
-            <lightning-layout-item size="2" class="slds-show_medium menuLateral">
-                <div class="formulario" style="margin-left: 5px;">
-                    <p class="pesquisar">Pesquisar:</p>
-                    <br>
-                    <c-formulario-de-pesquisa-omnibees onhoteisencontrados={hoteisencontrados}
-                        estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
-                </div>
-                <hr>
+            <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+
+                   <template if:false={mostrarDetalhesDoHotelOmnibees}> 
+                       <div class="formulario" style="margin-left: 5px;">
+                           <p class="pesquisar">Pesquisar:</p>
+                           <br>
+                           <c-formulario-de-pesquisa-omnibees onhoteisencontrados={hoteisencontrados} 
+                           campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                           estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
+                        </div>
+                        <hr>
+                    </template>
 
                 <div style="margin-left: 5px;">
                     <c-mapa-hotel latitude={hotel.latitude} longitude={hotel.longitude}></c-mapa-hotel>
                     <hr>
                 </div>
                 <br>
+                <template if:true={mostrarDetalhesDoHotelOmnibees}> 
+                    <lightning-accordion allow-multiple-sections-open
+                                        onsectiontoggle={handleSectionToggle}
+                                         active-section-name={activeSections}>
+                        <lightning-accordion-section name="A" label={label.CarecteristicasHotel}>
+                            <ul>
+                                <template for:each={hotel.amenidadesHotel} for:item="amenidadesHotel">
+                                        <li key={amenidadesHotel} class="listaAmenidadesHotel">
+                                            ● {amenidadesHotel.HotelAmenity}
+                                        </li>
+                                </template>
+                            </ul>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </template>
             </lightning-layout-item>
 
-            <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
+            <lightning-layout-item  size="7" small-device-size="8" medium-device-size="10" large-device-size="10"
                 class="slds-p-around_x-large">
-                <div>
-                    <c-detalhes-do-hotel-omnibees hotel={hotel}
-                        informacoesadicionaisdohotel={informacoesadicionaisdohotel}
-                        onmoverparaselecaodequartos={botaoMoverParaSelecaoDeQuartosFoiClicado}>
-                    </c-detalhes-do-hotel-omnibees>
-                </div>
-                <!-- a DIV abaixo, fará a chamada para outro LWC  -->
-                <div class="selecionar-Quartos">
+                    <!-- US 2392210 - Benedito Reis Junior - 10/08/2022  -->
+                    <template if:true={mostrarDetalhesDoHotelOmnibees}>
+                        <c-tela-de-resgate-diarias id-do-caso={idDoCaso}
+                        hotel={hotel}
+                        pontostotaisquartosselecionados={pontostotaisquartosselecionados}
+                        hospedes={hospedes}
+                        checkin={checkin}
+                        checkout={checkout}
+                        selecaoquartos={selecaoquartos}
+                        quartosescolhidos={quartosescolhidos}
+                        informacoesadicionaisdohotel={informacoesadicionaisdohotel}></c-tela-de-resgate-diarias>
+                    </template>
+                    <!-- Fim - US 2392210 - Benedito Reis Junior - 10/08/2022  -->
+                    <template if:false={mostrarDetalhesDoHotelOmnibees}> <!-- Fim US 2392210 - Benedito Reis Junior - 10/08/2022  -->
+                        <c-detalhes-do-hotel-omnibees hotel={hotel} 
+                            informacoesadicionaisdohotel={informacoesadicionaisdohotel}
+                            onmoverparaselecaodequartos={botaoMoverParaSelecaoDeQuartosFoiClicado}>
+                        </c-detalhes-do-hotel-omnibees>
+                    </template>
+                    <!-- a DIV abaixo, fará a chamada para outro LWC  -->
+                <!-- <div class="selecionar-Quartos">
                     <lightning-layout-item data-id="selecionar-Quartos">
                         <hr class="hrMargin">
                         <p><strong>Selecionar Quartos:</strong></p>
                         <c-filtro-selecionar-quarto></c-filtro-selecionar-quarto>
                     </lightning-layout-item>
                     <hr class="hrMargin">
-                </div>
+                </div> -->
 
                 <div class="listagem-quartos" data-id="listagemQuartos">
-                    <c-listagem-de-quartos-omnibees id-do-caso={idDoCaso} hotel={hotel} checkin={checkin}
-                        checkout={checkout} informacoesadicionaisdohotel={informacoesadicionaisdohotel}
-                        hospedes={hospedes}>
+                    <c-listagem-de-quartos-omnibees id-do-caso={idDoCaso} 
+                    hotel={hotel} 
+                    checkin={checkin}
+                    checkout={checkout} 
+                    informacoesadicionaisdohotel={informacoesadicionaisdohotel} 
+                    hospedes={hospedes} 
+                    onexibirtelaresgatediarias={exibirTelaResgateDiariasHandler} 
+                    >
                     </c-listagem-de-quartos-omnibees>
                 </div>
             </lightning-layout-item>

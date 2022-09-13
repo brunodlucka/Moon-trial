@@ -26,7 +26,6 @@ public class ItensAssinaturaSAPCallout extends BaseCallOut {
         Map<String, String> mapParams = new Map<String, String>();
         mapParams.put('$select', 'ItemCode,ItemName,Properties1');
         String filtrosProdutosAtivos = 'Properties1+eq+\'Y\'';
-        System.debug(filtrosProdutosAtivos);
         mapParams.put('$filter',filtrosProdutosAtivos);
 
         HttpRestBuilder builder = new HttpRestBuilder();

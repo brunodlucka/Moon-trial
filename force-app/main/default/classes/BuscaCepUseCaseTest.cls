@@ -47,7 +47,6 @@ public class BuscaCepUseCaseTest {
             BuscaCepUseCase.Cep response = buscaCep.consultar('00000-00');
 
         } catch (Exception e) {
-            System.debug(e.getMessage());
             System.assert(e.getMessage().contains(BuscaCepUseCase.CEP_INVALIDO));
         }
     }
@@ -86,7 +85,6 @@ public class BuscaCepUseCaseTest {
             Test.stopTest();
 
         } catch (Exception e) {
-            System.debug(e.getMessage());
             System.assert(e.getMessage().contains(BuscaCepUseCase.CEP_INVALIDO));
         }
     }

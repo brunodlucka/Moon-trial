@@ -13,6 +13,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String LIMITE_CASOS_DE_COBRANCA_ABERTO = 'LimiteDeCasosDeCobrancaAberto';
     private static final String LIMITE_VENCIMENTO_DA_FATURA_MAIS_ANTIGA = 'LimiteDeVencimentoDaFaturaMaisAntiga';
     private static final String DIAS_BUSCAR_CASOS_FINALIZADOS = 'QtdDiasParaBuscarCasosFinalizados';
+    private static final String DIAS_BUSCAR_OPORTUNIDADES_FECHADAS = 'QtdDiasParaBuscarOportunidadesFechadas';
     private static final String PLAN_ID_VINDI = 'PlanId';
     private static final String CONSULTA_ADIMPLENCIA_DIAS = 'ConsultaAdimplenciaDias';
     private static final String DIAS_PARA_COMPENSACAO_BOLETO = 'DiasParaCompensacaoBoleto';
@@ -29,20 +30,32 @@ public class ConfiguracaoEmpresaUtils {
     private static final String ASSUNTO_DO_EMAIL_EXTRATO_FINANCEIRO = 'AssuntoEmailExtratoFinanceiro';
     private static final String ASSUNTO_DO_EMAIL_DE_PROTOCOLO = 'AssuntoDoEmailDeProtocolo';
     private static final String TARGET_OMNIBEES = 'TargetOmnibees';
+    private static final String FATOR_PONTUACAO_MONTREAL = 'FatorDePontuacao';
+    private static final String ISO_COUNTRY = 'ISOCountry';
 
-    public static final String CONVERSAO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Conversao').getRecordTypeId();
-    public static final String MANUTENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Manutencao_de_Assinatura').getRecordTypeId();
-    public static final String GERAL_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Geral').getRecordTypeId();
-    public static final String COBRANCA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
-    public static final String PRINCIPAL_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Principal').getRecordTypeId();
-    public static final String DEPENDENTE_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Dependente').getRecordTypeId();
+    //Tipos de registro Casos
     public static final String CANCELAMENTO_DE_ASSINATURA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cancelamento_de_Assinaturas').getRecordTypeId();
-    public static final String RENOVACAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Renovacao').getRecordTypeId();
+    public static final String COBRANCA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
     public static final String COBRANCA_CASO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
-    public static final String DESC_MENSALIDADE_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Desconto_em_Mensalidade').getRecordTypeId();
-    public static final String RESERVA_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal').getRecordTypeId();
+    public static final String GERAL_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Geral').getRecordTypeId();
+    public static final String MANUTENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Manutencao_de_Assinatura').getRecordTypeId();
+    public static final String RESERVAS_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Reservas').getRecordTypeId();
+
+    //Tipos de registro Contato
+    public static final String DEPENDENTE_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Dependente').getRecordTypeId();
+    public static final String PRINCIPAL_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Principal').getRecordTypeId();
+
+    //Tipos de registro Item de Resgate
     public static final String HOTEL_ITEM_DE_RESGATE_RT = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel').getRecordTypeId();
     public static final String HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel_Reserva_Clube_Montreal').getRecordTypeId();
+
+    //Tipos de registro Oportunidade
+    public static final String RENOVACAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Renovacao').getRecordTypeId();
+
+    //Tipos de registro Resgate
+    public static final String CONVERSAO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Conversao').getRecordTypeId();
+    public static final String DESC_MENSALIDADE_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Desconto_em_Mensalidade').getRecordTypeId();
+    public static final String RESERVA_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal').getRecordTypeId();
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -50,6 +63,16 @@ public class ConfiguracaoEmpresaUtils {
             return Integer.valueOf(diasArmazenamento);
         }
         return UM_ANO;
+    }
+
+    public static String obterIsoCountry() {
+        String ISO_COUNTRY_DEFAULT = 'BRA';
+        String isoCountry = Empresa__c.getInstance(ISO_COUNTRY)?.Valor__c;
+        return String.isNotBlank(isoCountry) ? isoCountry : ISO_COUNTRY_DEFAULT;
+    }
+
+    public static Integer fatorPontuacaoMontreal() {
+        return Integer.valueOf(FatorDePontuacao__mdt.getInstance(FATOR_PONTUACAO_MONTREAL).Pontuacao__c);
     }
 
     public static Integer tentativaDeConsultaWebHookCartaoCredito() {
@@ -102,6 +125,10 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterDiasParaBuscarCasosFinalizados() {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_BUSCAR_CASOS_FINALIZADOS)?.Valor__c);
+    }
+
+    public static Integer obterDiasParaBuscarOportunidadesFechadas() {
+        return Integer.valueOf(Empresa__c.getInstance(DIAS_BUSCAR_OPORTUNIDADES_FECHADAS)?.Valor__c);
     }
 
     public static String obterStandardPricebookId() {

@@ -283,7 +283,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         }
 
         public Decimal obterValorDaParcelaUnicaDaMulta () {
-            System.debug('MULTA CriarCarta:' + cartaDeCredito.Valor_total_multas__c);
             return cartaDeCredito.Valor_total_multas__c;
         }
 

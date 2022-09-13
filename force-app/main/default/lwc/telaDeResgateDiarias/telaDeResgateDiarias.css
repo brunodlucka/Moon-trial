@@ -1,0 +1,91 @@
+.textoVermelho
+{
+    color: red;
+}
+
+.tabelaRolagemHorizontal
+{
+    overflow-x: auto;
+}
+.tabelaHead
+{
+    white-space: normal;
+}
+
+.quantidadeDiarias
+{
+    margin: 1rem;
+}
+
+.pontosTotais
+{
+    white-space: normal;
+}
+
+.pontosInsuficientes
+{
+    color: red; 
+    white-space: normal;
+}
+
+.pontosSuficientes
+{
+    color: green; 
+    white-space: normal;
+}
+
+.centralizacaoTextoBotao
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.localHorariosHotel 
+{
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.nomeHotel {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #000000;
+}
+
+.iconeDestino {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeSelecionarQuartos{
+    padding-left: 10px;
+    padding-right: 5px;
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.diferencaMaiorDoQuePontosOmnibees
+{
+    color: red; 
+}
+
+.margemBotao {
+    padding-left: 2px;
+    padding-right: 2px;
+    max-width: 4rem;
+}
+
+.buttonIncrementDisabled
+{
+    --slds-c-icon-color-foreground-default: grey;
+}
+
+.margemElementoDireita
+{
+    margin-right: 2rem;
+}

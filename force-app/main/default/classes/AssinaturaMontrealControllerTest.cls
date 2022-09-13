@@ -27,7 +27,6 @@ public class AssinaturaMontrealControllerTest {
         RestContext.response = response;
 
         conta = AssinaturaMontrealController.obterConta();
-        System.debug('Conta após chamar a Controller ' + conta);
 
         System.assert(conta != null);
         System.assertEquals('Test Account', conta.Name, 'Deveria ter retornado uma conta com este nome');
@@ -47,7 +46,6 @@ public class AssinaturaMontrealControllerTest {
         RestContext.response = response;
 
         conta = AssinaturaMontrealController.obterConta();
-        System.debug('Conta após chamar a Controller ' + conta);
 
         System.assert(conta != null);
         System.assertEquals('Test Account', conta.Name, 'Deveria ter retornado uma conta com este nome');
@@ -84,7 +82,6 @@ public class AssinaturaMontrealControllerTest {
         RestContext.response = response;
 
         conta = AssinaturaMontrealController.obterConta();
-        System.debug('Conta após chamar a Controller ' + conta);
 
         System.assert(conta != null);
         System.assertEquals('Test Account', conta.Name, 'Deveria ter retornado uma conta com este nome');

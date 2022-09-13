@@ -15,8 +15,6 @@ public class MarcarReservaOmnibeesCallout {
 
         this.log.add(montador.getHttpRequest(), resposta, LogTipo.INTEGRACAO_OMNIBEES);
 
-        System.debug(resposta.getBody());
-
         return (MarcarReserveOmnibeesResponse) JSON.deserialize(resposta.getBody(), MarcarReserveOmnibeesResponse.class);
     }
 
@@ -522,5 +520,17 @@ public class MarcarReservaOmnibeesCallout {
         public String obterNumeroDaReserva () {
             return HotelReservationsType.HotelReservations[0].UniqueID.ID;
         }
+
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        public Decimal obterValor() {
+            return HotelReservationsType.HotelReservations[0].ResGlobalInfo.Total.AmountAfterTax;
+        }   
+
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/
     }
 }

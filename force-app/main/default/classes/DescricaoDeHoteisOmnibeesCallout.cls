@@ -153,16 +153,13 @@ public class DescricaoDeHoteisOmnibeesCallout extends BaseCallOut implements Obt
 
         public List<String> obterDescription(){
             List<String> descriptionRoom = new List<String>();
-            system.debug('MultimediaDescriptionsType.MultimediaDescriptions' + MultimediaDescriptionsType.MultimediaDescriptions);
             for(MultimediaDescriptions multimediaDescription : MultimediaDescriptionsType.MultimediaDescriptions){
                 if(multimediaDescription.TextItemsType != null) {
                     for(TextItems textItem : multimediaDescription.TextItemsType.TextItems){
-                        system.debug('textItem.Description' + textItem.Description);
                         descriptionRoom.add(textItem.Description);
                     }
                 }
             }
-            system.debug('descriptionRoom3 ' + descriptionRoom);
             return descriptionRoom;
         }
     }

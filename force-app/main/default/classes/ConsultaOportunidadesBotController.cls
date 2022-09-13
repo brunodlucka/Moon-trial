@@ -1,14 +1,27 @@
-global class ConsultaOportunidadesBotController {
+public class ConsultaOportunidadesBotController {
+
+    private static final String DETALHES = 'CONSULTAR DETALHES';
+    private static final String FASE = 'VERIFICAR FASE';
 
     @InvocableMethod
-    public static List<BotOutputs> iniciar(List<Account> conta) {
-        List<BotOutputs> outputs = new List<BotOutputs>();
-        BotOutputs output = new BotOutputs();
+    public static List<BotOutput> iniciar(List<BotInput> inputs) {
+        List<BotOutput> outputs = new List<BotOutput>();
+        BotOutput output = new BotOutput();
 
         try {
-            ConsultaOportunidadesBotUseCase.DetalhesOportunidades detalhesOportunidades = new ConsultaOportunidadesBotUseCase().consultarDa(conta[0]);
-            output.converterDa(detalhesOportunidades);
-            outputs.add(output);
+            BotInput input = inputs.get(0);
+            ConsultaOportunidadesBotUseCase useCase = new ConsultaOportunidadesBotUseCase();
+
+            if(DETALHES.equalsIgnoreCase(input.tipoOperacao)) {
+                ConsultaOportunidadesBotUseCase.Output useCaseOutput = useCase.consultarDa(input.conta);
+                output.converterDa(useCaseOutput);
+                outputs.add(output);
+            }
+
+            else if(FASE.equalsIgnoreCase(input.tipoOperacao)) {
+                output.fase = useCase.verificarFase(input.oportunidadeEscolhida);
+                outputs.add(output);
+            }
 
         } catch (Exception ex) {
             new Log().excecao(ex);
@@ -17,12 +30,26 @@ global class ConsultaOportunidadesBotController {
         return outputs;
     }
 
-    global class BotOutputs {
-        @InvocableVariable (label = 'Oportunidades')
-        global List<ConsultaOportunidadesBotUseCase.Oportunidade> oportunidades;
+    public class BotInput {
+        @InvocableVariable (label = 'Digite "CONSULTAR DETALHES" ou "VERIFICAR FASE"')
+        public String tipoOperacao;
 
-        public void converterDa(ConsultaOportunidadesBotUseCase.DetalhesOportunidades detalhesOportunidades) {
-            this.oportunidades = detalhesOportunidades.oportunidades;
+        @InvocableVariable (label = 'Conta')
+        public Account conta;
+
+        @InvocableVariable (label = 'Oportunidade escolhida; necessária para obter a fase da mesma')
+        public ConsultaOportunidadesBotUseCase.Oportunidade oportunidadeEscolhida;
+    }
+
+    public class BotOutput {
+        @InvocableVariable (label = 'Oportunidades')
+        public List<ConsultaOportunidadesBotUseCase.Oportunidade> oportunidades;
+
+        @InvocableVariable (label = 'Fase: Pode ser "Ganha", "Perdida" ou "Analise"')
+        public String fase;
+
+        public void converterDa(ConsultaOportunidadesBotUseCase.Output useCaseOutput) {
+            this.oportunidades = useCaseOutput.oportunidades;
         }
     }
 }

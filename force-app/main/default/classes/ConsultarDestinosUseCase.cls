@@ -7,13 +7,9 @@ public class ConsultarDestinosUseCase {
     }
 
     public DetalhesSinonimosDTO consultarSinonimos (String nomeSinonimo) {
-        System.Debug('nomeSinonimo>>>'+nomeSinonimo);
         List<Sinonimo__c> sinonimos = sinonimoRepo.obterSinonimosPrincipaisPor(nomeSinonimo);
-        System.Debug('sinonimos>>>'+sinonimos);
         DetalhesSinonimosDTO detalhesSinonimos = new DetalhesSinonimosDTO();
         detalhesSinonimos.converterDa(sinonimos);
-
-        System.Debug('detalhesSinonimos>>'+detalhesSinonimos);
         return detalhesSinonimos;
     }
 

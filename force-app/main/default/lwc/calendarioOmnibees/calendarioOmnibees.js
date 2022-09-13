@@ -1,4 +1,4 @@
-import { LightningElement, track} from "lwc";
+import { api, LightningElement, track} from "lwc";
 import { toastAviso, toastErro } from 'c/showToast';
 import { obterDataAtual, converterParaFormatoAmericano, addDays} from 'c/utils';
 import { loadStyle } from 'lightning/platformResourceLoader';
@@ -6,6 +6,7 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 
 export default class CalendarioOmnibess extends LightningElement {
 
+    @api camposParaPreenchimentoAutomaticoPesquisa;
     @track minchekin;
     @track maxcheckin;
     @track mincheckout;
@@ -14,17 +15,25 @@ export default class CalendarioOmnibess extends LightningElement {
     @track disabled;
     @track dataEntrada;
     @track dataSaida;
-    @track checkinInvalido;
+    @track datasNaVertical;
 
     connectedCallback(){
-        this.checkinInvalido = true;
-        try {
-            let hoje = obterDataAtual();
-            this.preencherDataMinimaDeCheckin(hoje);
 
-            let dataLimiteChekin = this.obterLimiteMaximoDeCheckIn(hoje);
-            this.preencherDataMaximaDeCheckin(dataLimiteChekin);
-        } catch (erro) {
+        try {
+            if(this.camposParaPreenchimentoAutomaticoPesquisa) {
+                this.datasNaVertical = true;
+                this.dataEntrada = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
+                this.dataSaida = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente);
+            }
+            else{
+                this.datasNaVertical = false;
+                let hoje = obterDataAtual();
+                this.preencherDataMinimaDeCheckin(hoje);
+
+                let dataLimiteChekin = this.obterLimiteMaximoDeCheckIn(hoje);
+                this.preencherDataMaximaDeCheckin(dataLimiteChekin);
+            }
+        }catch (erro) {
             toastErro("Erro innesperado no componente calendarioOmnibees",this, erro);
         }
     }
@@ -45,26 +54,18 @@ export default class CalendarioOmnibess extends LightningElement {
         return addDays(dataSelecionada, 30);
     }
 
-    liberarCampoDeCheckout(){this.checkinInvalido = false;}
-
     inputCheckInChange(event){
-        this.liberarCampoDeCheckout();
         let dataSelecionada = new Date(event.target.value);
         this.dataEntrada = event.target.value;
-        console.log('this.dataEntrada: ' + this.dataEntrada);
 
         let dataMinimaCheckOut = this.definirDataMinimaDeCheckout(dataSelecionada);
         let dataMaximaCheckOut = this.definirDataMaximaDeCheckout(dataSelecionada);
-        
-        console.log('minCheckOut: ' + dataMinimaCheckOut);
-        console.log('maxCheckOut: ' + dataMaximaCheckOut);
-        
+
         this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
         this.maxcheckout = converterParaFormatoAmericano(dataMaximaCheckOut);
-        console.log('this.maxcheckout: ' + this.maxcheckout);
 
         let detail = {
-            inputEntrada : this.dataEntrada, 
+            inputEntrada : this.dataEntrada,
             inputSaida : this.dataSaida
         }
         this.dispararEventoParaContainer('inputcalendario', detail);
@@ -78,14 +79,13 @@ export default class CalendarioOmnibess extends LightningElement {
         this.dataSaida = event.target.value;
 
         let detail = {
-            inputEntrada : this.dataEntrada, 
+            inputEntrada : this.dataEntrada,
             inputSaida : this.dataSaida
         }
         this.dispararEventoParaContainer('inputcalendario', detail);
     }
 
     renderedCallback() {
-        console.log(lightningCalendarCss);
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
@@ -95,5 +95,13 @@ export default class CalendarioOmnibess extends LightningElement {
         let dataLimite =  new Date(targetDate);
         dataLimite.setDate(dataLimite.getDate() + 90);
         return dataLimite;
+    }
+
+    get checkinInvalido() {
+        if(this.dataEntrada) {
+            return false;
+        }
+
+        return true;
     }
 }

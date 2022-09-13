@@ -9,7 +9,6 @@ public class ConfiguracaoConversaoOmnibeesUtils {
         List<Decimal> fator = new List<Decimal>();
 
             for(Integer fatorMoedaCorrente : currencyCode){
-                System.Debug('ConversaoOmnibees__c-->>>'+ConversaoOmnibees__c.getInstance(CODIGO_DOLAR));
                 if(fatorMoedaCorrente == ConversaoOmnibees__c.getInstance(CODIGO_DOLAR).Codigo_de_fator_de_moeda__c) {
                     fator.add(ConversaoOmnibees__c.getInstance(FATOR_CONVERSAO_DOLAR).Codigo_de_fator_de_moeda__c);
                 }

@@ -1,0 +1,51 @@
+@media (min-width: 48em) {
+    .slds-modal__container {
+        width: 75%;
+        max-width: 75em;
+    }
+}
+
+.modal-quadrado {
+    border-radius: 0;
+}
+
+.logo-montreal {
+    display: flex; 
+    justify-content: center;
+}
+
+.texto-pequeno {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.texto-medio {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.texto-grande {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.icone-com-texto {
+    display: flex; 
+    flex-direction:row; 
+    align-items: center;
+}
+
+.botao-preencher {
+    border-color: #BF0000; 
+    color: #BF0000;
+    font-weight: 500;
+}
+
+.botao-informar {
+    border-color: #BF0000; 
+    background-color: #BF0000;
+    font-weight: 500;
+}

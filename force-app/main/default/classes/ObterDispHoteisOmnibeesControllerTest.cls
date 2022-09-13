@@ -20,6 +20,13 @@ public class ObterDispHoteisOmnibeesControllerTest {
         cidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
         insert cidade;
         
+        Administracao_Hotelaria__c pais = new Administracao_Hotelaria__c();
+        pais.Id_do_pais_Omnibees__c = '40';
+        pais.Moeda_corrente__c = 'Real';
+        pais.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.PAISES;
+        pais.Pais_Omnibees__c = 'Brazil';
+        insert pais;
+        
         List<ConversaoOmnibees__c> conversoes = new List<ConversaoOmnibees__c>();
         
         ConversaoOmnibees__c cv = new ConversaoOmnibees__c();
@@ -45,6 +52,46 @@ public class ObterDispHoteisOmnibeesControllerTest {
         insert conversoes;
 
         criarProdutos();
+        
+        User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE UserRole.PortalType = 'None' AND Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
+        User u;
+        Account conta;
+        System.runAs(UserWithRole){
+            conta = TestUtils.criarConta(true);
+            conta.Numero_do_Documento_1__c = '39137050826';
+            update conta;
+            Contact contato = TestUtils.criarContato(conta, true);
+            
+            u = new User(
+                FirstName = 'TestFN2',
+                LastName = 'TestLN2',
+                Email = 'testsf2@invalid.com',
+                ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
+                Username = 'testsf2vjkf2@invalidtest.com',
+                Title = 'TestTitle',
+                Alias = 'TeA2',
+                TimeZoneSidKey = 'America/Sao_Paulo',
+                LanguageLocaleKey = 'pt_BR',
+                LocaleSidKey = 'pt_BR',
+                EmailEncodingKey = 'UTF-8',
+                ContactId = contato.Id,
+                isActive = true
+            );
+            insert u;
+        
+            System.runAs(u){
+                Contrato_Pai__c con = TestUtils.criarContratoPai(conta, false);
+                con.Forma_Pagamento__c = OpportunityPickListsValues.CARTAO_CREDITO;
+                insert con;
+            }
+
+            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+            Entitlement direito = TestUtils.criarDireito(true, conta);
+            Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+            Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        }
     }
 
     @isTest
@@ -52,6 +99,8 @@ public class ObterDispHoteisOmnibeesControllerTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetHotelAvailResource');
         Test.setMock(HttpCalloutMock.class, mock);
+        
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         Administracao_Hotelaria__c cidadeSp = obterPrimeiraCidadeEncontrada();
 
@@ -59,14 +108,14 @@ public class ObterDispHoteisOmnibeesControllerTest {
         insert hotel;
 
         ObterDispHoteisOmnibeesController.Requisicao requisicao = montarRequisicao(Integer.valueOf(cidadeSp.Id_da_cidade_Omnibees__c), CIDADE);
-
         Test.startTest();
-        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao);
+        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao, caso.Id);
         Test.stopTest();
 		List<Log__c> l = [SELECT Excecao__c FROM Log__c];
         for(Log__c lo : l) {
         	System.debug('Excecao:' + lo);
         }
+        
         
         System.assertEquals('Hotel Cert 1054', dto.hoteis[0].nomeDoHotel, 'O nome do hotel deveria ser Hotel Cert 1054');
         System.assertEquals('Sao Paulo', dto.hoteis[0].cidadeDoHotel, 'A cidade do hotel deveria ser Sao Paulo');
@@ -82,6 +131,8 @@ public class ObterDispHoteisOmnibeesControllerTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetHotelAvailResource');
         Test.setMock(HttpCalloutMock.class, mock);
+        
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         Administracao_Hotelaria__c hotelCert = criarHotel('Hotel Cert 1054', obterPrimeiraCidadeEncontrada().Id, '1054');
         insert hotelCert;
@@ -89,9 +140,8 @@ public class ObterDispHoteisOmnibeesControllerTest {
         ObterDispHoteisOmnibeesController.Requisicao requisicao = montarRequisicao(Integer.valueOf(hotelCert.Id_do_Hotel_Omnibees__c), HOTEL);
 
         Test.startTest();
-        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao);
+        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao, caso.Id);
         Test.stopTest();
-        System.debug('EDUARDO DTO ' + dto);
 
         System.assertEquals('Hotel Cert 1054', dto.hoteis[0].nomeDoHotel, 'O nome do hotel deveria ser Hotel Cert 1054');
         System.assertEquals('Sao Paulo', dto.hoteis[0].cidadeDoHotel, 'A cidade do hotel deveria ser Sao Paulo');
@@ -107,6 +157,8 @@ public class ObterDispHoteisOmnibeesControllerTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetHotelAvailCidadeNaoEncontradaResource');
         Test.setMock(HttpCalloutMock.class, mock);
+        
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         Administracao_Hotelaria__c cidadeSp = obterPrimeiraCidadeEncontrada();
 
@@ -116,7 +168,7 @@ public class ObterDispHoteisOmnibeesControllerTest {
         ObterDispHoteisOmnibeesController.Requisicao requisicao = montarRequisicao(Integer.valueOf(cidadeSp.Id_da_cidade_Omnibees__c), CIDADE);
 
         Test.startTest();
-        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao);
+        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao, caso.Id);
         Test.stopTest();
 
         System.assert(dto.hoteis.isEmpty(), 'A lista deveria ser vazia');
@@ -125,13 +177,14 @@ public class ObterDispHoteisOmnibeesControllerTest {
     @isTest
     public static void cenarioDeExcecaoTest() {
         Test.startTest();
-        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(new ObterDispHoteisOmnibeesController.Requisicao());
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+
+        ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(new ObterDispHoteisOmnibeesController.Requisicao(), caso.Id);
         Test.stopTest();
 
         Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
         System.assert(log != null, 'Deveria ter gerado um log de excecao');
     }
-
 
     private static ObterDispHoteisOmnibeesController.Requisicao montarRequisicao(Integer codigo, String pesquisarPor) {
         ObterDispHoteisOmnibeesController.Requisicao requisicao = new ObterDispHoteisOmnibeesController.Requisicao();
@@ -187,46 +240,46 @@ public class ObterDispHoteisOmnibeesControllerTest {
         List<Product2> produtos = new List<Product2>();
         Product2 produto;
 		
-        produto = criarProduto(0, 161.37, 'BASICODUPLO');
+        produto = criarProduto(0, 10, 'BASICODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(0, 198.63, 'BASICOTRIPLO');
+        produto = criarProduto(0, 15, 'BASICOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(161.38, 271.26, 'COMPLETODUPLO');
+        produto = criarProduto(10.1, 20, 'COMPLETODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(198.64, 321.66, 'COMPLETOTRIPLO');
+        produto = criarProduto(15.1, 30, 'COMPLETOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(271.27, 381.15, 'IDEALDUPLO');
+        produto = criarProduto(20.1, 35, 'IDEALDUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(312.67, 444.69, 'IDEALTRIPLO');
+        produto = criarProduto(30.1, 40, 'IDEALTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(381.16, 558.49, 'EXCLUSIVODUPLO');
+        produto = criarProduto(35.1, 50, 'EXCLUSIVODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(447.70, 618.30, 'EXCLUSIVOTRIPLO');
+        produto = criarProduto(40.1, 60, 'EXCLUSIVOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(558.49, 758.49, 'REQUINTEDUPLO');
+        produto = criarProduto(50.1, 70, 'REQUINTEDUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(618.31, 818.31, 'REQUINTETRIPLO');
+        produto = criarProduto(60.1, 80, 'REQUINTETRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(758.5, 958.5, 'PLUSDUPLO');
+        produto = criarProduto(70.1, 90, 'PLUSDUPLO');
         produtos.add(produto);
                 
-        produto = criarProduto(818.32, 1018.32, 'PLUSTRIPLO');
+        produto = criarProduto(80.1, 100, 'PLUSTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(958.51, 1395, 'BLACKDUPLO');
+        produto = criarProduto(90.1, 103, 'BLACKDUPLO');
         produtos.add(produto);
         
-		produto = criarProduto(1018.33, 1460.09, 'BLACKTRIPLO');
+		produto = criarProduto(100.1, 140, 'BLACKTRIPLO');
         produtos.add(produto);
         
         insert produtos;

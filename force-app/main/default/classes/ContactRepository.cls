@@ -79,6 +79,7 @@ public class ContactRepository extends AbstractRepository {
                 FirstName,  
                 Email,
                 CPF__c,
+                Principal__c,
                 RecordTypeId,
                 AccountId
             FROM Contact

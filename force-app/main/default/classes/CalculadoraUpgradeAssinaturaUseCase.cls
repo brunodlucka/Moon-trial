@@ -46,6 +46,5 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
         this.resultado.mensalidadePlanoUpgrade
         -
         (this.resultado.credito / (this.resultado.totalCiclos - this.resultado.cicloAtual));
-        system.debug('Nova Mensalidade:' + resultado.novaMensalidade.format());
     }
 }

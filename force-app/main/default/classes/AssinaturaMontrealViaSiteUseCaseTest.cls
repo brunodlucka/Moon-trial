@@ -40,7 +40,6 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
     @isTest
     public static void contaExistenteDeveGerarOportunidadeECotacaoTest() {
         Account conta = TestUtils.criarConta(true);
-        System.debug('Conta no momento que foi criada: ' + conta);
         Contact contato = TestUtils.criarContato(conta, true);
         Product2 produtoBasico = [SELECT Id FROM Product2];
         String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"666","nomeCompleto":"Test Account 2","estado":"SP","endereco":"Avenida paulista","email":"email@test.com","dataNascimento":"1990-01-01","cpf":"47275101033","complemento":"casa","cidade":"São Paulo","cep":"28055240","celular":"11990029002","bairro":"Centro"}}';
@@ -53,7 +52,6 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         Test.stopTest();
 
         conta = [SELECT Id FROM Account WHERE Name =: 'Test Account 2'];
-        System.debug('Conta que deveria ter sido atualizada após receber o payload: ' + conta);
 
         contato = [SELECT Id FROM Contact WHERE AccountId =: conta.Id];
         Opportunity oportunidade = [SELECT Id FROM Opportunity WHERE AccountId =: conta.Id];
@@ -86,7 +84,6 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         AssinaturaMontrealViaSiteUseCase.Request assinaturaRequest = (AssinaturaMontrealViaSiteUseCase.Request) JSON.deserialize(payload, AssinaturaMontrealViaSiteUseCase.Request.class);
         Test.startTest();
         AssinaturaMontrealViaSiteUseCase.Response assinaturaResponse = new AssinaturaMontrealViaSiteUseCase().iniciar(assinaturaRequest);
-        System.debug('Assinatura Response: ' + assinaturaResponse);
         Test.stopTest();
 
         System.assertequals(AssinaturaMontrealViaSiteUseCase.MENSAGEM_ANALISE_DE_CREDITO, assinaturaResponse.mensagem, 'Deveria ter retornado uma mensagem informando que já existe uma oportunidade em análise de crédito');
@@ -100,7 +97,6 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
     @isTest
     public static void oppExistenteEmFaseDiferenteDeAnaliseDeCreditoOuPendenteOuValidacaoDadosBancariosDeveGerarNovaOppECotacaoTest() {
         Account conta = TestUtils.criarConta(true);
-        System.debug('Conta no momento que foi criada: ' + conta);
         Contact contato = TestUtils.criarContato(conta, true);
         Opportunity oportunidade = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.DEBITO_CONTA, true);
         List<Opportunity> oportunidades = [SELECT Id FROM Opportunity];
@@ -115,7 +111,6 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         AssinaturaMontrealViaSiteUseCase.Response assinaturaResponse = new AssinaturaMontrealViaSiteUseCase().iniciar(assinaturaRequest);
 
         Account contaAtualizada = [SELECT Id, Name, Email__c, Numero_do_Documento_1__c, Celular__c, Data_de_Nascimento__c, BillingPostalCode, BillingStreet, BillingCity, BillingState, BillingCountry, Bairro__c, Numero_Local__c, Complemento__c FROM Account];
-        System.debug('Conta que deveria ter sido atualizada após receber o payload: ' + contaAtualizada);
         System.assert(contaAtualizada != null, 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.Name == 'Test Account 2', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.Email__c == 'emailatualizado@test.com', 'Devia ter atualizado a conta');

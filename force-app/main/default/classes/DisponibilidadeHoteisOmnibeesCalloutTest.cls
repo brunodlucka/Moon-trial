@@ -77,8 +77,8 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         entrada.setCodigoDoHotel(2851556);
         entrada.setNumeroDoQuarto('1234');
         entrada.setNumeroDaReserva('RES040878-1054');
-        entrada.setDataCheckIn(Datetime.now().addDays(5));
-        entrada.setDataCheckOut(Datetime.now().addDays(10));
+        entrada.setDataCheckIn(Date.today().addDays(5));
+        entrada.setDataCheckOut(Date.today().addDays(10));
 
         Test.startTest();
         DisponibilidadeHoteisOmnibeesCallout.HotelAvailResponse response = new DisponibilidadeHoteisOmnibeesCallout().obter(entrada);
@@ -115,6 +115,26 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
 
         System.assertEquals(1, quantidadeDeCalloutsEnviados, 'Deveria ter enviado somente um callout');
     }
+    
+    @isTest
+    static void paymentPoliciesTest() {
+        DisponibilidadeHoteisOmnibeesCallout.AcceptedPayment ap = new DisponibilidadeHoteisOmnibeesCallout.AcceptedPayment();
+        ap.GuaranteeTypeCode = 16;
+        
+        System.assertEquals(16, ap.obterFormaDePagamento());
+        
+        DisponibilidadeHoteisOmnibeesCallout.PaymentPolicies pp = new DisponibilidadeHoteisOmnibeesCallout.PaymentPolicies();
+        pp.AcceptedPayments = new List<DisponibilidadeHoteisOmnibeesCallout.AcceptedPayment>{ap};
+            
+        System.assertEquals(1, pp.obterFormasDePagamentos().size());
+    }
+    
+    @isTest
+    static void tpaExtensionTest() {
+        DisponibilidadeHoteisOmnibeesCallout.TpaExtensions tpa = new DisponibilidadeHoteisOmnibeesCallout.TpaExtensions();
+        System.assertEquals(tpa.AmountIncludingMarkup, false);
+        System.assertEquals(tpa.AmountNotIncludingMarkup, true);
+    }
 
 
     private class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
@@ -140,11 +160,11 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
             return null;
         }
 
-        public Datetime getDataDeCheckIn() {
+        public Date getDataDeCheckIn() {
             return Date.today();
         }
 
-        public Datetime getDataDeCheckOut() {
+        public Date getDataDeCheckOut() {
             return Date.today().addDays(10);
         }
 

@@ -30,7 +30,8 @@ public class AdministracaoHotelariaRepositoryTest {
     @IsTest
     public static void deveObterAdministracaoHotelariaComSinonimos () {
         Administracao_Hotelaria__c administracaoHotelaria = AdministracaoHotelariaRepositoryFixtures.criarCidade('Campinas');
-
+		System.assert(administracaoHotelaria != null);
+        
         insert administracaoHotelaria;
 
         Sinonimo__c sinonimo = AdministracaoHotelariaRepositoryFixtures.criarSinonimo(administracaoHotelaria.Id);
@@ -55,7 +56,7 @@ public class AdministracaoHotelariaRepositoryTest {
     @IsTest
     public static void deveObterPorCodigoDosHoteis () {
         Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Paraíso');
-
+		System.assert(cidade != null);
         insert cidade;
 
         Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Ibis Budget', cidade.Id);
@@ -79,7 +80,7 @@ public class AdministracaoHotelariaRepositoryTest {
     @IsTest
     public static void deveInserirCidade () {
         Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Guarujá');
-
+		System.assert(cidade != null);
         AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
         
         administracaoHotelariaRepository.inserirOuAtualizarPorCodigoDaCidade(new List<Administracao_Hotelaria__c> {
@@ -92,9 +93,23 @@ public class AdministracaoHotelariaRepositoryTest {
     }
 
     @IsTest
+    public static void deveInserirCidade_Catch() {
+        AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+        Administracao_Hotelaria__c cidade = new Administracao_Hotelaria__c();
+        cidade.Ativo__c = true;
+
+        try{
+            administracaoHotelariaRepository.inserirOuAtualizarPorCodigoDaCidade(new List<Administracao_Hotelaria__c>{cidade});
+        }catch(Exception ex) {
+        	List<Administracao_Hotelaria__c> cidades = obterCidades();
+        	System.assertEquals(0, cidades.size());
+        }
+    }
+    
+    @IsTest
     public static void deveAtualizarCidade () {
         Administracao_Hotelaria__c antigaCidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Antiga São Paulo');
-
+		System.assert(antigaCidade != null);
         insert antigaCidade;
 
         Administracao_Hotelaria__c novaCidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Nova São Paulo');
@@ -128,12 +143,25 @@ public class AdministracaoHotelariaRepositoryTest {
 
         System.assertEquals(1, hoteis.size());
     }
-
     
+    @IsTest
+    public static void deveInserirHotel_Catch () {
+        Administracao_Hotelaria__c hotel = new Administracao_Hotelaria__c();
+		hotel.Ativo__c=true;
+
+        AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+        try{
+            administracaoHotelariaRepository.inserirOuAtualizarPorCodigoDoHotel(new List<Administracao_Hotelaria__c>{hotel});
+        }catch(Exception e) {
+            List<Administracao_Hotelaria__c> hoteis = obterHoteis();
+        	System.assertEquals(0, hoteis.size());   
+        }
+    }
+
     @IsTest
     public static void deveAtualizarHotel () {
         Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Guarulhos');
-
+		System.assert(cidade != null);
         insert cidade;
 
         Administracao_Hotelaria__c antigoHotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Antigo Grand Hyatt', cidade.Id);
@@ -151,5 +179,34 @@ public class AdministracaoHotelariaRepositoryTest {
         Administracao_Hotelaria__c hotelAtualizado = obterHotel();
 
         System.assertEquals('Novo Grand Hyatt', hotelAtualizado.Hotel_Omnibees__c);
+    }
+
+    @isTest
+    static void deveObterPorCodigoDoHotel() {
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('São Paulo');
+        System.assert(cidade != null);
+        insert cidade;
+        
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Hotel Teste', cidade.id);
+        insert hotel;
+        
+        AdministracaoHotelariaRepository repo = new AdministracaoHotelariaRepository();
+        hotel = repo.obterPorCodigoDoHotel(739193);
+        System.assert(hotel != null);
+    }
+    
+    @isTest
+    static void deveObterPaises() {
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        System.assert(pais != null);
+        System.assertEquals(pais.Ativo__c,true);
+        System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
+        insert pais;
+        
+        List<Administracao_Hotelaria__c> paises = new AdministracaoHotelariaRepository().obterPaisesAtivos();
+        Map<String,Administracao_Hotelaria__c> mapPaises = new AdministracaoHotelariaRepository().obterPaisesEmMapa();
+        
+        System.assert(paises != null);
+        System.assert(mapPaises.get('810416') != null);
     }
 }

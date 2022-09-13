@@ -12,7 +12,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         this.obterDisponibilidaDeHoteisOmnibees.salvarLog();
 
         List<IEstadiaEmQuarto> estadiaQuartos = response.obterEstadiaEmQuartos();
-        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees().aplicar(estadiaQuartos);
+        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
+
+        // Fim - Solução temporária para teste Bene 25/08
+        //List<IEstadiaEmQuarto> estadiaQuartosFiltrada = estadiaQuartos;
         if(estadiaQuartosFiltrada.isEmpty())
             return new List<DetalhesDoHotel>();
 
@@ -36,8 +39,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             AdministracaoHotelariaWrapper hotelWrapper = hoteisPorCodigo.obterPor(estadiaEmQuarto);
             detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, new PlanoHotel(listaProdutos, qntDias, estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode())));
         }
-        System.debug('bruno montarDetalhesDosHoteis>>' + detalhesDosHoteis[0].obterAmenidadesHotel());
-        System.debug('bruno montarDetalhesDosHoteis>>' + detalhesDosHoteis[0].obterAmenidadesQuarto());
         return detalhesDosHoteis;
     }
 
@@ -98,9 +99,11 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         //List<Boolean> jantaIncluso();
         List<IRoomType> obterRoomTypes();
         List<IRoomRate> obterRoomRates();
+        List<IRoomRate> obterRoomRatesComMenorTarifa();
         List<IRatePlan> obterRatePlans();
         String obterLatitudeDoHotel();
         String obterLongitudeDoHotel();
+        Integer obterCodigoPais();
         //void setRoomRates(List<IRoomRate> roomRates);
         //void setRatePlans(List<IRatePlan> ratePlans);
 
@@ -137,6 +140,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Boolean jantaIncluso();
         Integer obterMealPlanCode();
         Datetime obterDataDeCheckIn();
+        Boolean aceitaPagamentoEmDolar();
+        Boolean aceitaPagamentoEmEuro();
+        Boolean aceitaPagamentoEmReal();
+        OmnibeesData.MealsIncluded obterMealsIncluded();
     }
 
     public interface ICancelPenalties {
@@ -238,6 +245,12 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             return this.estadiaEmQuarto.obterCodigoDoHotel();
         }
 
+        // US 2392210 - Benedito Reis Junior - 10/08/2022 
+        public List<Integer> obterPontuacao() {
+            return this.plano.calcularPontuacao();
+        }
+        // US 2392210 - Benedito Reis Junior - 10/08/2022 
+
         public List<String> obterClassificacao() {
             return this.plano.calcularTipoPlano();
         }
@@ -270,8 +283,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     public interface IRequisicao {
         Integer getCodigoDaCidade();
         Integer getCodigoDoHotel();
-        Datetime getDataDeCheckIn();
-        Datetime getDataDeCheckOut();
+        Date getDataDeCheckIn();
+        Date getDataDeCheckOut();
         List<IQuarto> getQuartos();
     }
 
@@ -313,13 +326,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             Map<String, Product2> mapProdutos = new Map<String, Product2>();
             Decimal valorMinimoDiario;
 
-            System.debug('currencyCode ' + this.currencyCode);
-
             fatorCambio = ConfiguracaoConversaoOmnibeesUtils.obterFatorDeConversao(currencyCode);
 
-            System.debug('fatorCambio ' + fatorCambio);
-
-            //for(Decimal taxa : this.amountAfterTaxMin){
             for(integer i=0; i<this.amountAfterTaxMin.size(); i++){
                 valorMinimoDiario = (this.amountAfterTaxMin[i]/ this.qntDias).setScale(2)*fatorCambio[i];
                 
@@ -402,7 +410,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
                     continue;
                 }
             }
-            System.debug('classificacao2: ' + classificacao);
             return classificacao;
         }
         
@@ -420,6 +427,24 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
             return valoresDiario;
         }
+
+        // US 2392210 - Benedito Reis Junior - 10/08/2022 
+        private List<Integer> calcularPontuacao() {
+            List<Integer> valoresPontuacao = new List<Integer>();
+            List<Decimal> fatorCambio = new List<Integer>();
+            //Integer valorPontuacao;
+
+            //fatorCambio = fatorDeConversao(this.currencyCode);
+            //Integer fatorMontreal = 62; // parametrizado
+            fatorCambio = ConfiguracaoConversaoOmnibeesUtils.obterFatorDeConversao(this.currencyCode);
+
+            for(integer i=0; i<this.amountAfterTaxMin.size(); i++){
+                Integer valorPontuacao = Integer.valueOf((this.amountAfterTaxMin[i]).setScale(2)*fatorCambio[i]*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()); 
+                valoresPontuacao.add(valorPontuacao);        
+            }
+            return valoresPontuacao;
+        }
+        // FIm - US 2392210 - Benedito Reis Junior - 10/08/2022 
 
         private List<Integer> fatorDeConversao(List<Integer> currencyCode) {
             List<Integer> fator = new List<Integer>();

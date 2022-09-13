@@ -33,7 +33,12 @@ public class ObterReservaOmnibeesCalloutTest {
         System.assertEquals(1054, response.obterDetalhesDaReserva().obterCodigoDoHotel());
         System.assertEquals(Datetime.newInstanceGmt(2022, 10, 15, 0, 0, 0), response.obterDetalhesDaReserva().obterDataDeCheckIn());
         System.assertEquals(Datetime.newInstanceGmt(2022, 10, 20, 0, 0, 0), response.obterDetalhesDaReserva().obterDataDeCheckOut());
-
+        System.assertEquals(539.96, response.obterValorAposTaxas());
+        System.assert(response.obterRoomStaysType() != null);
+		System.assert(response.obterHospedesNomeados() == null);
+        System.assert(response.obterGuestCountsType() == null);
+        System.assert(response.obterRoomRates() == null);
+        System.assert(response.obterNomeDoHospede() == null);
         System.assertEquals(1, quantidadeDeCalloutEnviados);
     }
 

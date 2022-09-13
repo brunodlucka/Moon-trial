@@ -56,7 +56,6 @@ public class CommunitiesSelfRegController {
             
             // This message is used for debugging. Do not display this in the UI to the end user.
             // It has the information around why the user creation failed.
-            System.debug(ex.getMessage());
         }
         
         if (userId != null) { 

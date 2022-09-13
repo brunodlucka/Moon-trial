@@ -12,7 +12,6 @@ public class OmnibeesDataTest {
     public static void deveCriarGuaranteeAcceptedComDadosValidos () {
         OmnibeesData.GuaranteeAccepted guaranteeAccepted = OmnibeesDataFixture.criarGuaranteeAccepted();
 
-        // System.assertEquals(null, guaranteeAccepted.RPH);
         System.assertEquals(61, guaranteeAccepted.GuaranteeTypeCode);
     }
 
@@ -105,20 +104,26 @@ public class OmnibeesDataTest {
     @IsTest
     public static void deveCriarRoomRateComDadosValidos () {
         OmnibeesData.RoomRate roomRate = OmnibeesDataFixture.criarRoomRate();
-
+		roomRate.Total.CurrencyCode = 16;
         System.assertNotEquals(null, roomRate.getTotal());
 
         System.assertEquals(79.0, roomRate.getTotalBeforeTax());
         System.assertEquals(251.0, roomRate.getTotalAfterTax());
         System.assertEquals(50, roomRate.obterRoomID());
         System.assertEquals(40, roomRate.obterRatePlanId());
+        System.assert(null == roomRate.anularServiceRPHsParaEfetuarReserva());
+        System.assertEquals(true, roomRate.aceitaPagamentoEmReal());
+        System.assertEquals(false, roomRate.aceitaPagamentoEmEuro());
+        System.assertEquals(false, roomRate.aceitaPagamentoEmDolar());
 
     }
 
     @IsTest
     public static void deveCriarRatePlanComDadosValidos () {
         OmnibeesData.RatePlan ratePlan = OmnibeesDataFixture.criarRatePlan();
-
+		ratePlan.EffectiveDate = System.today();
+        ratePlan.CurrencyCode = 16;
+        
         ratePlan.CancelPenalties = new List<OmnibeesData.CancelPenalty> {OmnibeesDataFixture.criarCancelPenalty()};
         ratePlan.MealsIncluded = OmnibeesDataFixture.criarMealsIncluded();
 
@@ -131,6 +136,12 @@ public class OmnibeesDataTest {
         System.assertEquals(1, ratePlan.obterMealPlanCode());
         System.assertEquals(true, ratePlan.almocoIncluso());
         System.assertEquals(true, ratePlan.jantaIncluso());
+        System.assert(ratePlan.obterDataDeCheckIn() != null);
+        System.assertEquals(true, ratePlan.aceitaPagamentoEmReal());
+        System.assertEquals(false, ratePlan.aceitaPagamentoEmEuro());
+        System.assertEquals(false, ratePlan.aceitaPagamentoEmDolar());
+        System.assertEquals(16, ratePlan.obterCurrencyCode());
+        System.assertEquals(true,ratePlan.aceitaPagamentoEmVoucher());
     }
 
     @IsTest
@@ -151,13 +162,13 @@ public class OmnibeesDataTest {
      }
 
      @IsTest
-     public static void deveCriarRatePlanComRegimeDeAlimentacaoRefeicaoCompletaValido () {
+     public static void deveCriarRatePlanComRegimeDeAlimentacaoPensaoCompletaValido () {
         OmnibeesData.RatePlan ratePlan = OmnibeesDataFixture.criarRatePlan();
 
         ratePlan.setMealsIncluded(OmnibeesDataFixture.criarMealsIncluded());
 
         ratePlan.MealsIncluded.MealPlanCode = 10;
-        System.assertEquals('Refeição Completa', ratePlan.obterRegimeDeAlimentacao());
+        System.assertEquals('Pensão Completa', ratePlan.obterRegimeDeAlimentacao());
      }
 
      @IsTest
@@ -281,6 +292,8 @@ public class OmnibeesDataTest {
         System.assertEquals(251.0, rs.obterValorAposTaxas());
         System.assertEquals(DateTime.newInstance(2022, 1, 31, 14, 0, 0), rs.obterDataDeCheckIn());
         System.assertEquals(DateTime.newInstance(2022, 1, 31, 14, 0, 0), rs.obterDataDeCheckOut());
+        System.assert(rs.obterRoomRatesComMenorTarifa() != null);
+        System.assertEquals(10, rs.obterCodigoPais());
     }
     
     @isTest
@@ -322,10 +335,63 @@ public class OmnibeesDataTest {
     @isTest
     public static void deveCriarCancelPenalty() {
         OmnibeesData.CancelPenalty cp = new OmnibeesData.CancelPenalty();
-
+		cp.NonRefundable = true;
         cp.PenaltyDescription = OmnibeesDataFixture.criarPenaltyDescription();
-
+		
         System.assertEquals('Descrição', cp.obterDescription());
+        System.assertEquals(true, cp.isNonRefundable());
+        System.assert(cp.obterDeadline() == null);
+        System.assert(cp.obterPenaltyDescription() != null);
+        cp.setNonRefundable(false);
+        System.assertEquals(false, cp.isNonRefundable());
+    }
+    
+    @isTest
+    static void deveCriarPenaltyDescription() {
+        OmnibeesData.PenaltyDescription pd = new OmnibeesData.PenaltyDescription();
+        pd.setDescription('Oi, eu sou o Goku');
+        
+        System.assertEquals('Oi, eu sou o Goku',pd.obterDescription());
+    }
+    
+    @isTest
+    static void deveCriarHotelReservationsType() {
+        OmnibeesData.HotelReservationsType hr = OmnibeesDataFixture.criarHotelReservationsType();
+        hr.ResGuestsType = OmnibeesDataFixture.criarResGuestsType();
+        System.assert(hr.obterDetalhesDaReserva() !=null);
+        System.assertEquals(251.0, hr.obterValorAposTaxas());
+        System.assert(hr.obterRoomStaysType() !=null);
+        System.assert(hr.obterHospedesNomeados().size() != null);
+    }
+    
+    @isTest
+    static void deveCriarHotelReservation() {
+        OmnibeesData.HotelReservation hr = OmnibeesDataFixture.criarHotelReservation();
+        hr.setDefaultPOS();
+        System.assert(hr.POS != null);
+    }
+    
+    @isTest
+    static void deveCriarResGlobalInfo() {
+        OmnibeesData.ResGlobalInfo rg = OmnibeesDataFixture.criarResGlobalInfo();
+        OmnibeesData.CommentsType ct = new  OmnibeesData.CommentsType();
+        OmnibeesData.Comment com = new OmnibeesData.Comment('Teste');
+        rg.setCommentsType(ct);
+    }
+    
+    @isTest
+    static void deveCriarCommentsType() {
+        OmnibeesData.CommentsType ct = new  OmnibeesData.CommentsType();
+        OmnibeesData.Comment com = new OmnibeesData.Comment('Teste');
+        ct.setComments(new List<OmnibeesData.Comment>{com});
+    }
+    
+    @isTest
+    static void deveCriarHotelReservationsIDsType() {
+        OmnibeesData.HotelReservationsIDsType hr = new  OmnibeesData.HotelReservationsIDsType();
+        OmnibeesData.HotelReservationID hid = new OmnibeesData.HotelReservationID('Teste');
+        
+        hr.setHotelReservationIDs(new List<OmnibeesData.HotelReservationID>{hid});
     }
 
 }

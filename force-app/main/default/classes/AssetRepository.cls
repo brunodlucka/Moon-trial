@@ -231,4 +231,33 @@ public class AssetRepository extends AbstractRepository {
     public List<Asset> obterDisponiveisPorContaComLimite (Id idDaConta, Integer limite) {
         return [SELECT Id FROM Asset WHERE AccountId = :idDaConta AND Status = 'Disponível' LIMIT :limite];
     }
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 23/08/2022
+     * @description Busca ativos com status disponíveis relacionados ao set de Ids de Assinatura passado por parâmetro.
+     * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
+     * @return Lista de Ativos disponíveis
+     */
+    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
+                AND Status = :AssetPickListsValues.DISPONIVEL];
+    }
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 25/08/2022
+     * @description Busca a quantidade de ativos com status disponíveis relacionados ao set de Ids de Assinatura passado por parâmetro.
+     * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
+     * @return AggregateResult com a quantidade de Ativos disponíveis por Assinatura
+     */
+    public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
+                AND Status = :AssetPickListsValues.DISPONIVEL
+                GROUP BY SBQQ__CurrentSubscription__c];
+    }    
 }

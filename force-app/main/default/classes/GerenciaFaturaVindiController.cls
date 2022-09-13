@@ -7,7 +7,7 @@
  * @Data: 29/12/2021
  */
 
-global with sharing class GerenciaFaturaVindiController {
+public without sharing class GerenciaFaturaVindiController {
 
     @AuraEnabled
     public static GerenciaFaturaVindiUseCase.DetalhesFaturaDTO consultarFaturas(String idContratoPai) {

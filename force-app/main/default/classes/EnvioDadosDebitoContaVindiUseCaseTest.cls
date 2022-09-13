@@ -144,7 +144,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         Test.startTest();
         EnvioDadosBancarioVindiUseCase.Resposta resposta = New EnvioDadosDebitoContaVindiUseCase(obterParametrosParaProcessoDeComunicacaoVindi(quote)).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
 
         System.assertEquals('VALIDACAO', resposta.status);
@@ -174,7 +174,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         Test.startTest();
         EnvioDadosBancarioVindiUseCase.Resposta resposta = New EnvioDadosDebitoContaVindiUseCase(obterParametrosParaProcessoDeComunicacaoVindi(quote)).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
 
         System.assertEquals('VALIDACAO', resposta.status);

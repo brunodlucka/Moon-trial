@@ -1,0 +1,19 @@
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.formatoMensagem{
+    font-weight: bold;
+    padding-left: 15px;    
+}
+
+.iconeWarning {
+    --sds-c-icon-color-foreground-default: #fd8700;
+    padding-right: 5px;
+    padding-left: 10px;
+}

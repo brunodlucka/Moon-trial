@@ -24,6 +24,9 @@ public class ResgateRepository extends AbstractRepository {
                                             Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                                             Check_in__c,
                                             Check_out__c,
                                             Conta__c,
@@ -73,6 +76,17 @@ public class ResgateRepository extends AbstractRepository {
                                             Caso__c,
                                             Conta__c,
                                             Status__c,
+                                            Check_in__c,
+                                            Check_out__c,
+                                            Administracao_Hotelaria__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                                             RecordTypeId
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
@@ -102,17 +116,9 @@ public class ResgateRepository extends AbstractRepository {
             AND RecordTypeId =: recordTypeId];
     }
     
-    public List<Resgate__c> obterPorQueryDinamica(String query) {
-        String selectString = 'SELECT CreatedDate';
+    public List<Resgate__c> obterPorQueryDinamica(List<String> campos, String query) {
+        String selectString = 'SELECT Id';
         String fromObjAndWhere = ' FROM Resgate__c WHERE ';
-        
-        String [] campos = new List<String>();
-        campos.add('Numero_da_reserva__c');
-        campos.add('Status__c');
-        campos.add('Administracao_Hotelaria__r.Hotel_Omnibees__c');
-        campos.add('Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c');
-        campos.add('Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c');
-        campos.add('Check_in__c');
         
         for(String campo : campos) {
             selectString += ', '+campo;

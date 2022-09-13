@@ -78,11 +78,13 @@ public class AccountRepository extends AbstractRepository {
                                 CreatedDate,
                                 LastModifiedDate,
                                 Type,
+                                Complemento__c,
                                 Extensao__c,
                                 Id_Assinatura_Vindi__c,
                                 Id_SAP__c,
                                 Validade_da_Analise_de_Credito__c,
-                                Retorno_Serasa__c
+                                Retorno_Serasa__c,
+                                (SELECT Id, RecordType.DeveloperName, firstName FROM Contacts WHERE RecordType.DeveloperName = 'Principal')
 
         FROM Account
         WHERE Id IN : accountIds];

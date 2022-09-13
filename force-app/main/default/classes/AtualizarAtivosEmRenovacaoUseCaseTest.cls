@@ -70,9 +70,6 @@ public class AtualizarAtivosEmRenovacaoUseCaseTest {
 
         SBQQ__Subscription__c assinaturaResposta = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Asset assetDepoisRenovacao = [Select Id, Name,Data_Validade_Inicio__c,Data_Validade_Fim__c, SBQQ__SubscriptionEndDate__c From Asset Where SBQQ__CurrentSubscription__c =: assinaturaAtual.Id limit 1];
-		System.debug('assetAntesRenovacao: ' + assetAntesRenovacao);
-        System.debug('assetDepoisRenovacao: ' + assetDepoisRenovacao);
-        System.debug('assinaturaResposta: ' + assinaturaResposta);
         System.assertEquals(assetAntesRenovacao.Data_Validade_Fim__c.addYears(1), assetDepoisRenovacao.Data_Validade_Fim__c);
     }
     

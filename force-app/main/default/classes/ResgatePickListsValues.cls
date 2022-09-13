@@ -11,6 +11,7 @@ public class ResgatePickListsValues {
     public static final String CONCLUIDO = 'Concluído';
     public static final String CANCELADO = 'Cancelado';
     public static final String AGUARDANDO_PAGAMENTO = 'Aguardando pagamento';
+    public static final String UTILIZADO = 'Utilizado';
     // Status__c
 
     // RecordType

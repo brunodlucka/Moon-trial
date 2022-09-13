@@ -1,0 +1,20 @@
+<template>
+
+    
+    <!--img src="https://i.picsum.photos/id/553/600/400.jpg?hmac=_hORVHdFVbrqIV3TtcZYlECU2JsPNavheQnHk3J35VM"></img-->
+   
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col slds-size_1-of-3">
+            <span><img src="https://i.picsum.photos/id/188/600/400.jpg?hmac=1CLel2OpoSS5--5rMF8RTsOOaGjBTEVuFDPaFa3uO3o"></img></span>
+        </div>
+        <div class="slds-col slds-size_2-of-3">
+            <span> <img src="https://i.picsum.photos/id/1040/600/400.jpg?hmac=f04AuBrj5NUPfhBDKqwtsO9kL1UYeCqkEZDv9Ci9bo4"></img></span>
+        </div>
+    </div>
+    <button class="slds-button slds-button_brand" onclick={abrirModal}>Mostrar Fotos</button>
+    
+    <template if:false={modalFechado}>
+        <c-carrousel-de-imagens onfechado={fecharModal} ></c-carrousel-de-imagens>
+    </template>
+    
+</template>

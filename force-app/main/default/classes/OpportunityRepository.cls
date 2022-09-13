@@ -118,14 +118,13 @@ public class OpportunityRepository extends AbstractRepository {
                 WHERE CloseDate =: Date.today().addDays(-1) AND StageName = 'Em Renovação' AND SBQQ__PrimaryQuote__c != null AND Tipo_da_Oportunidade__c = 'Renovação'];
     }
 
-    public List<Opportunity> obterOportunidadesAbertasOuFechadasRecentementeDa(Account conta) {
-        Date diaFechadoRecente = Date.today().addDays(-15);
-
+    public List<Opportunity> obterOportunidadesAbertasOuFechadasRecentementeDa(Account conta, Date diaFechadoRecente) {
         return [SELECT 
                         Id,
                         Name,
                         StageName,
                         Tipo_da_Oportunidade__c,
+                        SBQQ__PrimaryQuote__c,
                         SBQQ__PrimaryQuote__r.SBQQ__NetAmount__c,
                         CloseDate,
                         CreatedDate

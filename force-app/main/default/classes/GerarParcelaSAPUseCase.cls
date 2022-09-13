@@ -40,7 +40,6 @@ public class GerarParcelaSAPUseCase {
 
                     parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaQuoteLine(linha, conta, contrato));
 
-                System.debug('Parcela' +  parcela);
                 if(parcela.criada()){
                     linha.DocEntry__c = parcela.DocEntry;
                     linha.DocNum__c = parcela.DocNum;

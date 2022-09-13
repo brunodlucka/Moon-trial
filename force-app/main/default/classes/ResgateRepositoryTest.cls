@@ -98,14 +98,10 @@ public class ResgateRepositoryTest {
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
         Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
-        
-        System.debug('reserva '+ reserva);
 
         ResgateRepository resgateRepository = new ResgateRepository();
-
         Test.startTest();
         Resgate__c resgateResponse = resgateRepository.obterPorNumeroDaReserva(numeroDaReserva);
-        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
 
         System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
@@ -114,6 +110,9 @@ public class ResgateRepositoryTest {
     @isTest
     public static void obterPorQueryDinamicaTest() {
         String queryDinamica = 'Numero_da_reserva__c =\'RES051103-1059\'';
+        String [] campos = new List<String>();
+        campos.add('Numero_da_reserva__c');
+        
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -132,10 +131,8 @@ public class ResgateRepositoryTest {
         ResgateRepository resgateRepository = new ResgateRepository();
         
         Test.startTest();
-        List<Resgate__c> resgateResponse = resgateRepository.obterPorQueryDinamica(queryDinamica);
-        System.debug('resgateResponse '+ resgateResponse);
+        List<Resgate__c> resgateResponse = resgateRepository.obterPorQueryDinamica(campos, queryDinamica);
         Test.stopTest();
-        
         System.assertEquals('RES051103-1059', resgateResponse[0].Numero_da_reserva__c);
     }
 }

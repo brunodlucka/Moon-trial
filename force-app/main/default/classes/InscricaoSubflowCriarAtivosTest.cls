@@ -23,12 +23,7 @@ public without sharing class InscricaoSubflowCriarAtivosTest {
         SBQQ__Subscription__c assinaturaAdesao = criarCenarioDeAdesao(acc, produtoBasicoDuplo, contratoPai, pbe);
         SBQQ__Subscription__c assinaturaDeRenovacao = criarCenarioDeRenovacao(assinaturaAdesao, acc, produtoBasicoDuplo, contratoPai, pbe);
         Test.stopTest();
- 		List<Asset> diariasDisponiveiss = [SELECT Id, Status, Assinatura_Renovada__c, SBQQ__CurrentSubscription__c From Asset];
-        System.debug('diariasDisponiveiss:'+ JSON.serialize(diariasDisponiveiss));
-        
-        System.debug('Assinatura Adesao: ' + assinaturaAdesao.Id);
-        System.debug('Assinatura Renovada: ' + assinaturaDeRenovacao.Id);
-
+        List<Asset> diariasDisponiveiss = [SELECT Id, Status, Assinatura_Renovada__c, SBQQ__CurrentSubscription__c From Asset];
         List<Asset> diariasDisponiveis = [SELECT Id, Status, Assinatura_Renovada__c, SBQQ__CurrentSubscription__c From Asset WHERE Status = 'Disponível' AND SBQQ__CurrentSubscription__c =:assinaturaAdesao.Id];
 
         for(Asset diaria : diariasDisponiveis) {

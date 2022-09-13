@@ -21,7 +21,6 @@ public class SinonimoRepository extends AbstractRepository {
 
     public List<Sinonimo__c> obterSinonimosPrincipaisPor(String nome) {
         String sinonimo = '%'+nome+'%';
-        System.Debug('sinonimo>>>'+sinonimo);
         return [SELECT Id,
                     Name,
                     Nome_padrao__c,

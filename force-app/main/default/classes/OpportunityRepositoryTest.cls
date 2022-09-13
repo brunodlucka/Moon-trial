@@ -110,7 +110,7 @@ public class OpportunityRepositoryTest {
         List<Opportunity> opps = new List<Opportunity>{oportunidade2, oppQueNaoDeveSerEncontradaNaQuery};
         insert opps;
 
-        List<Opportunity> oppsRetorno = new OpportunityRepository().obterOportunidadesAbertasOuFechadasRecentementeDa(conta);
+        List<Opportunity> oppsRetorno = new OpportunityRepository().obterOportunidadesAbertasOuFechadasRecentementeDa(conta, Date.today().addDays(-15));
 
         System.assertEquals(2, oppsRetorno.size());
     }

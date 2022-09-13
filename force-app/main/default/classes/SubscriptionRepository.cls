@@ -139,15 +139,13 @@ public class SubscriptionRepository extends AbstractRepository {
                     // US 2392210 - Benedito Reis Junior - 10/08/2022 
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
-                    SBQQ__Product__r.Pontos_Omnibees__c, // Esse campo fórmula está usando label
+                    SBQQ__Product__r.Pontos_Omnibees__c,
                     (
                         SELECT Id,
                         Data_Validade_Inicio__c,
                         Data_Validade_Fim__c
                         FROM SBQQ__CoveredAssets__r
-                        WHERE Status =: AssetPickListsValues.DISPONIVEL//'Disponível' // INSERIR nesse modelo SubscriptionPickListsValues.ATIVO, mas como AssetPicklistvalues
-                        // AND Data_Validade_Inicio__c != null
-                        // AND Data_Validade_Fim__c != null
+                        WHERE Status =: AssetPickListsValues.DISPONIVEL
                     )
                     // Fim - US 2392210 - Benedito Reis Junior - 10/08/2022 
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c =: accountId

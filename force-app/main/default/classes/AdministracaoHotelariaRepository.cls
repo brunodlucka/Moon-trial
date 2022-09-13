@@ -43,6 +43,25 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         ];
     }
 
+    public Map<String,Administracao_Hotelaria__c> obterPaisesEmMapa() {
+        List<Administracao_Hotelaria__c> listaPaises = [SELECT Id, Pais_Omnibees__c, Codigo_da_moeda_corrente__c, Id_do_pais_Omnibees__c FROM Administracao_Hotelaria__c WHERE RecordType.DeveloperName = 'Paises'];
+        Map<String, Administracao_Hotelaria__c> mapaPaises = new Map<String, Administracao_Hotelaria__c>();
+
+        for(Administracao_Hotelaria__c pais : listaPaises) {
+            mapaPaises.put(pais.Id_do_pais_Omnibees__c, pais);
+        }
+        return mapaPaises;
+    }
+    //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [inicio]
+    public void inserirOuAtualizarPorCodigoDoEstado (List<Administracao_Hotelaria__c> estados) {
+        try {
+            upsert estados Id_do_estado_Omnibees__c;
+        } catch (Exception ex) {
+            throw new AdministracaoHotelariaRepositoryException('Não foi possível inserir/atualizar os estados.', ex);
+        }
+    }
+    //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [final]
+
     public void inserirOuAtualizarPorCodigoDaCidade (List<Administracao_Hotelaria__c> cidades) {
         try {
             upsert cidades Id_da_cidade_Omnibees__c;

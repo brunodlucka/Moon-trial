@@ -22,20 +22,16 @@ public class ResgateCreditoPdfUseCaseTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUTils.obterPrimeiroResgateEncontrado();
         Carta_de_Credito__c carta = TestUtils.oterPrimeiraCartaDeCreditoEncontrada();
-        System.debug('conta>' + conta);
-        System.debug('resgate>' + resgate);
-        System.debug('carta>' + carta);
-        
+
         Test.startTest();
         Resgate_de_Credito__c resgateCredito = TestUtils.criarResgateDeCredito(resgate, carta, conta, 100.00, true);
         Test.stopTest();
-		System.debug('resgate Credito>' + resgateCredito);
         List<ContentDocumentLink> conDocLinkList = [SELECT Id,ContentDocumentId,LinkedEntityId FROM ContentDocumentLink WHERE LinkedEntityId =: resgateCredito.Id];
         
         System.assertEquals(1, conDocLinkList.size());
     }
 
-	@isTest
+    @isTest
     static void executar_Fail_Test() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUTils.obterPrimeiroResgateEncontrado();

@@ -4,8 +4,6 @@ public with sharing class FiltroHotelController {
     public static List<SBQQ__Subscription__c> obterAssinaturasAtivas(String Id) {
         try {
             User usuarioLogado = new UserRepository().obterUsuarioLogado();
-            System.debug('usuarioLogado ' + usuarioLogado);
-            System.debug('casoId ' + Id);
             if(usuarioLogado == null) {
                 throw new GenericException('Não possui Conta vinculada!');
             }
@@ -23,7 +21,6 @@ public with sharing class FiltroHotelController {
 
             return assinaturasAtivas;
         } catch (Exception e) {
-            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
             throw new AuraHandledException(e.getMessage());
         }
     }

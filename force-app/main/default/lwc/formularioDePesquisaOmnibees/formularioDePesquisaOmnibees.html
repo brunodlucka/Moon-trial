@@ -40,20 +40,20 @@
     <div>
         <div>
         <lightning-layout-item class="slds-col slds-form-element divSelecionarDestino">
-            <c-consultar-destino oninputdestino={destinoEvent}></c-consultar-destino>
+            <c-consultar-destino  campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa} oninputdestino={destinoEvent}></c-consultar-destino>
         </lightning-layout-item>
         </div>
 
         <div>
         <lightning-layout-item>
-            <c-calendario-omnibees class="slds-grid slds-wrap slds-col slds-size_1-of-1" oninputcalendario={calendarioEvent}></c-calendario-omnibees>
+            <c-calendario-omnibees campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa} class="slds-grid slds-wrap slds-col slds-size_1-of-1" oninputcalendario={calendarioEvent}></c-calendario-omnibees>
         </lightning-layout-item>
         </div>
         <br>
 
         <div>
             <lightning-layout-item class=" divSelecionarQuartos">
-            <c-selecionar-quartos-omnibees oninputselecaoquartos={quartosEvent}>
+            <c-selecionar-quartos-omnibees campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa} oninputselecaoquartos={quartosEvent}>
             </c-selecionar-quartos-omnibees>
         </lightning-layout-item>
         </div>

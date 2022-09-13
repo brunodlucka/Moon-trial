@@ -1,7 +1,6 @@
 <template>
-    <lightning-accordion allow-multiple-sections-open
-                        onsectiontoggle={handleSectionToggle}
-                         active-section-name={activeSections}>
+    <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+
         <lightning-accordion-section name="A" label="Categoria Hotel">
             <ul>
                 <template for:each={categoriasDisponiveis} for:item="categoria">
@@ -12,11 +11,7 @@
                 </template>
             </ul>
         </lightning-accordion-section>
-    </lightning-accordion>
-        <lightning-accordion allow-multiple-sections-open
-                        onsectiontoggle={handleSectionToggle}
-                         active-section-name={activeSections}>
-                       
+
         <lightning-accordion-section name="B" label="Regime Alimentação">
             <ul>
                 <template for:each={regimeAlimentacaoChecked} for:item="alimentacao">

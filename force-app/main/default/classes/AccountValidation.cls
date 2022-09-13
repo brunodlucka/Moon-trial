@@ -22,7 +22,7 @@ public class AccountValidation {
         for(Account conta: newRecordList) {
             setEmails.add(conta.Email__c);
         }
-        //Map<Id, List<Contact>> mapaContatos = this.contactRepository.obterPorEmail(setEmails);
+
         List<Contact> contatos = this.contactRepository.obterPorEmail(setEmails);
         for(Account conta: newRecordList) {
             verificarCPF(conta, oldRecordMap.get(conta.ID));
@@ -37,16 +37,15 @@ public class AccountValidation {
     }
 
     private void verificarEmail(Account newAccount, Account oldAccount, List<Contact> contatos) {
-            //if(alterouEmail(newAccount, oldAccount) && mapaContatos.containsKey(newAccount.Id) && mapaContatos.get(newAccount.Id).isEmpty()) {
-            if(alterouEmail(newAccount, oldAccount) && existeContatoDeOutraContaComOMesmoEmail(newAccount, contatos)) {
+            if(alterouEmail(newAccount, oldAccount) && existeContatoDeOutraContaOuContatoNaoPrincipalDaMesmaContaComOMesmoEmail(newAccount, contatos)) {
                 newAccount.addError(MSGERROR2);
             }
     }
     
-    private Boolean existeContatoDeOutraContaComOMesmoEmail(Account newAccount, List<Contact> contatos) {
+    private Boolean existeContatoDeOutraContaOuContatoNaoPrincipalDaMesmaContaComOMesmoEmail(Account newAccount, List<Contact> contatos) {//refatorar esse método
         
         for(Contact contato : contatos){
-            if(newAccount.Email__c == contato.Email && newAccount.Id != contato.AccountId) {
+            if(newAccount.Email__c == contato.Email && (newAccount.Id != contato.AccountId || newAccount.Id == contato.AccountId && !contato.Principal__c)) {
                 return true;
             }
         }

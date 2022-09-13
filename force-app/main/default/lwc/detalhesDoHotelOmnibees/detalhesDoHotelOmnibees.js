@@ -5,10 +5,13 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
 
+    @api mostrarDetalhesDoHotelOmnibees = false; //US 2392210 - Benedito Reis Junior - 10/08/2022
+
     horarioCheckInFormatado;
     horarioCheckOutFormatado;
     @api moverParaSelecaoDeQuartos = false;
     modo=2;
+
     connectedCallback() {
         try {
             this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);

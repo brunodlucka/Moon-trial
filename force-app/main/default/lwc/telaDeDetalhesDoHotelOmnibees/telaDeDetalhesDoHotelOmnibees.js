@@ -1,50 +1,48 @@
 import { LightningElement, api } from 'lwc';
-import { toastErro } from 'c/showToast';
+import CarecteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 
 export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
-    @api hoteis = [];
+
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
     @api selecaoquartos = {};
-    @api hospedes = {};
+    @api hospedes;
     @api checkin;
     @api checkout;
     @api idDoCaso;
+    @api mostrarDetalhesDoHotelOmnibees = false;
+    @api pontostotaisquartosselecionados;
+    @api quartosescolhidos;
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+
+    label = {
+        CarecteristicasHotel
+    };
+
+    exibirTelaResgateDiariasHandler(event) {
+            let objectParam = JSON.parse(event.detail);
+            this.mostrarDetalhesDoHotelOmnibees = true;
+            this.pontostotaisquartosselecionados = objectParam.totalPontosQuartos;
+            this.quartosescolhidos = objectParam.quartosEscolhidos;
+    }
 
     botaoMoverParaSelecaoDeQuartosFoiClicado(event) {
         let moverParaSelecaoDeQuartos = event.detail.moverParaSelecaoDeQuartos;
 
         if (moverParaSelecaoDeQuartos) {
-            /*const elemento = this.template.querySelector('[data-id="listagemQuartos"]');
-            const yOffset = -130; 
+            const elemento = this.template.querySelector('[data-id="listagemQuartos"]');
+            const yOffset = -170; 
             const y = elemento.getBoundingClientRect().top + window.pageYOffset + yOffset;
 
-            window.scrollTo({top: y, behavior: 'smooth'});*/
-
-            // id do elemento preto da US
-            this.template.querySelector('[data-id="selecionar-Quartos"]').scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
+            window.scrollTo({top: y, behavior: 'smooth'});
         }
     }
 
     hoteisencontrados(event) {
-        console.log('a tela ouviu');
-        console.log('1' + JSON.stringify(event.detail.hoteis));
-        console.log('2' + JSON.stringify(event.detail.destino));
-        console.log('3' + JSON.stringify(event.detail.quartos));
-        console.log('4' + JSON.stringify(event.detail.dataDeCheckIn));
-        console.log('5' + JSON.stringify(event.detail.dataDeCheckOut));
-        console.log('4(2)' + event.detail.dataDeCheckIn);
-        console.log('5(2)' + event.detail.dataDeCheckOut);
-
         this.lancareventosparacontainner(event.detail.hoteis);
     }
 
     lancareventosparacontainner(hoteis) {
-        console.log('Disparou evento hoteis Encontrados');
         this.dispatchEvent(new CustomEvent('hoteisencontrados', {
             bubbles: true,
             composed: true,
@@ -56,5 +54,20 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
                 dataDeCheckOut: this.dataDeCheckOut,
             },
         }));
+    }
+
+    activeSections = ['A'];
+    activeSectionsMessage = '';
+
+    handleSectionToggle(event) {
+        const openSections = event.detail.openSections;
+        console.log('openSections ' + openSections);
+
+        if (openSections.length === 0) {
+            this.activeSectionsMessage = 'All sections are closed';
+        } else {
+            this.activeSectionsMessage =
+                'Open sections: ' + openSections.join(', ');
+        }
     }
 }

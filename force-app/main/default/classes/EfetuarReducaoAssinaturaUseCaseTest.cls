@@ -486,7 +486,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         Boolean dados = false;
         List<Log__c> logs = [SELECT Dados_Requisicao__c, Endpoint__c, Metodo__c FROM Log__c];
         for(Log__c l : logs) {
-            System.debug('Dados_Requisicao__c >>> '+l.Metodo__c+' - '+l.Dados_Requisicao__c);
             if(l.Endpoint__c == 'callout:SAP/BlanketAgreements(999999)' && l.Metodo__c == 'PATCH'){
                 if(l.Dados_Requisicao__c.Contains('"Status":"asOnHold"'))
                     asOnHold = true;
@@ -496,11 +495,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
                     dados = true;
             }
         }
-        
-        System.debug('dsadas'+logs[0]);
-        //System.assert(asOnHold);
-        //System.assert(asApproved);
-        //System.assert(dados);
     }
     
     @isTest

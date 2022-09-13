@@ -51,7 +51,6 @@ private class SFDCAccessControllerTest {
 
         System.runAs(u) {
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Access_Controller.assertAuthorizedToCreate(Schema.Survey__c.SobjectType,
                                                            new List<Schema.SObjectField>{Schema.Survey__c.fields.Name});
@@ -63,7 +62,6 @@ private class SFDCAccessControllerTest {
                 System.assertEquals('Survey__c', ex.getExceptionObject());
             }
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Boolean retVal = Access_Controller.checkAuthorizedToCreate(Schema.Survey__c.SobjectType,
                                                            new List<Schema.SObjectField>{Schema.Survey__c.fields.Name}, false);
@@ -75,7 +73,6 @@ private class SFDCAccessControllerTest {
                 System.assertEquals('Survey__c', ex.getExceptionObject());
             }
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Access_Controller.assertAuthorizedToView(Schema.Survey__c.SobjectType,
                                                            new List<Schema.SObjectField>{Schema.Survey__c.fields.Name});
@@ -87,7 +84,6 @@ private class SFDCAccessControllerTest {
                 System.assertEquals('Survey__c', ex.getExceptionObject());
             }
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Boolean retVal = Access_Controller.checkAuthorizedToView(Schema.Survey__c.SobjectType,
                                                            new List<Schema.SObjectField>{Schema.Survey__c.fields.Name}, false);
@@ -99,7 +95,6 @@ private class SFDCAccessControllerTest {
                 System.assertEquals('Survey__c', ex.getExceptionObject());
             }
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Boolean retVal = Access_Controller.checkAuthorizedToView(Schema.Survey__c.SobjectType,
                                                            new List<String>{'Name'}, false);
@@ -111,7 +106,6 @@ private class SFDCAccessControllerTest {
                 System.assertEquals('Survey__c', ex.getExceptionObject());
             }
             try{
-                System.debug(Schema.Survey__c.SobjectType.getDescribe().isAccessible());
 
                 Boolean retVal = Access_Controller.checkAuthorizedToView(Schema.Survey__c.SobjectType,
                                                            new List<String>{'Name'}, true);

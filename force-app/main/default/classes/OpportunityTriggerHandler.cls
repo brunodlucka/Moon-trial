@@ -20,7 +20,6 @@ public class OpportunityTriggerHandler {
 
     public void onBeforeUpdate(){
         new OpportunityValidation(oldRecordMap, newRecordList).executar();
-        System.debug('Vou chamar a IniciarCriacao');
         new IniciarCriacaoDoContratoCPQUseCase(newRecordList).executar();
     }
 }

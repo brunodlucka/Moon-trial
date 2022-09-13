@@ -17,12 +17,11 @@ public class OmnibeesData {
     public static Integer TYPE_RESERVATION = 14;
 
     public class Address {
-        public Integer CountrCode;
+        public Integer CountryCode;
         public Integer StateProvCode;
         public Integer CityCode;
         public String AddressLine;
         public String CityName;
-        // public PostalCode;
         public String StateProv;
         public String CountryName;
         public Integer ZoneCode;
@@ -103,16 +102,9 @@ public class OmnibeesData {
         public Total Total;
         public GuestCountsType GuestCountsType;
         public BasicPropertyInfo BasicPropertyInfo;
-        // public Reference;
-        // public CommentsType;
-        // public SpecialRequestsType;
         public String IndexNumber;
-        // public RoomStayStatus;
         public TPA_Extensions TPA_Extensions;
-        // public Guarantees;
-        // public RoomStayCandidateRPH;
-        // public AvailabilityStatus;
-        // public WarningRPH;
+
         public Integer RoomStayLanguage;
 
         public List<RoomType> obterRoomTypes(){
@@ -121,6 +113,24 @@ public class OmnibeesData {
 
         public List<RoomRate> obterRoomRates(){
             return RoomRates;
+        }
+
+        public List<RoomRate> obterRoomRatesComMenorTarifa(){
+
+            Map<String, RoomRate> mapaDeRoomRates = new Map<String, RoomRate>();
+
+            for(RoomRate roomRate : this.RoomRates) {
+                if(mapaDeRoomRates.containsKey(roomRate.obterComposicaoRatePlamIdRoomId())){
+                    RoomRate roomRateMapeado = mapaDeRoomRates.get(roomRate.obterComposicaoRatePlamIdRoomId());
+                    if(roomRate.getTotalAfterTax() < roomRateMapeado.getTotalAfterTax()) {
+                        mapaDeRoomRates.put(roomRate.obterComposicaoRatePlamIdRoomId(), roomRate);
+                    }
+                }else {
+                    mapaDeRoomRates.put(roomRate.obterComposicaoRatePlamIdRoomId(), roomRate);
+                }
+            }
+            
+            return mapaDeRoomRates.values();
         }
 
         public List<RatePlan> obterRatePlans(){
@@ -201,6 +211,10 @@ public class OmnibeesData {
 
         public String obterLongitudeDoHotel() {
             return this.BasicPropertyInfo.Position.Longitude;
+        }
+
+        public Integer obterCodigoPais() {
+            return this.BasicPropertyInfo.Address.CountryCode;
         }
 
         public List<Integer> obterCurrencyCode() {
@@ -307,12 +321,9 @@ public class OmnibeesData {
         public String RatePlanName;
         public List<Guarantee> Guarantees;
         public List<CancelPenalty> CancelPenalties;
-        // public RatePlanInclusions;
         public MealsIncluded  MealsIncluded;
         public Integer RatePlanId;
-        // public TaxPolicies;
         public RatePlanDescription RatePlanDescription;
-        // public AdditionalDetailsType;
         public List<Offer> Offers;
         public PaymentPolicies PaymentPolicies;
         public Comission Comission;
@@ -357,7 +368,7 @@ public class OmnibeesData {
                 regimeAlimentacao = 'All inclusive';
             }
             else if(MealsIncluded.mealPlanCode == 10){
-                regimeAlimentacao = 'Refeição Completa';
+                regimeAlimentacao = 'Pensão Completa';
             }
             else if(MealsIncluded.mealPlanCode == 3){
                 regimeAlimentacao = 'Café da manhã';
@@ -372,7 +383,6 @@ public class OmnibeesData {
         }
 
         public Integer obterMealPlanCode(){
-            System.debug('MealsIncluded EDUARDO: ' + MealsIncluded);
             if(MealsIncluded == null){
                 return 0;
             }
@@ -418,6 +428,21 @@ public class OmnibeesData {
         public Boolean aceitaPagamentoEmDolar() {
             return (this.CurrencyCode == CURRENCY_CODE_USD);
         }
+
+        public Integer obterCurrencyCode() {
+            return this.CurrencyCode;
+        }
+
+        public boolean aceitaPagamentoEmVoucher() {
+            Boolean resp = false;
+            for(Integer codPagamento : this.PaymentPolicies.obterFormasDePagamentos()){
+                if(codPagamento == GUARANTEE_TYPE_CODE_VOUCHER) {
+                    resp = true;
+                }
+            }
+
+            return resp;
+        }
     }
 
     public class RatePlanDescription {
@@ -439,9 +464,6 @@ public class OmnibeesData {
     }
 
     public class Price {
-        // public Datetime Start;
-        // public Duration;
-        // public Datetime End;
         public Decimal AmountBeforeTax;
         public Decimal AmountAfterTax;
         public Integer CurrencyCode;
@@ -449,13 +471,9 @@ public class OmnibeesData {
 
     public class CancelPenalty implements ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties {
         public Boolean NonRefundable;
-        // public Start;
-        // public Duration;
-        // public End;
         public DeadLine DeadLine;
         public AmountPercent AmountPercent;
         public PenaltyDescription PenaltyDescription;
-        // public AmountRules;
 
         public String obterDescription() {
             return this.PenaltyDescription.Description;
@@ -501,7 +519,6 @@ public class OmnibeesData {
         public Description Description;
         public List<OfferRule> OfferRules;
         public Discount Discount;
-        // public CompatibleOffer;
     }
 
     public class Description {
@@ -512,19 +529,11 @@ public class OmnibeesData {
     public class OfferRule {
         public Integer MaxAdvancedBookingOffset;
         public Integer MinAdvancedBookingOffset;
-        // public DateRestriction;
-        // public LengthsOfStay;
     }
 
     public class Discount {
-        // public NightsRequired;
-        // public NightsDiscounted;
-        // public DiscountPattern;
         public Decimal Percent;
         public Integer ChargeUnitCode;
-        // public AmountBeforeTax;
-        // public DiscountReason;
-        // public DiscountCode;
     }
 
     public class PaymentPolicies {
@@ -546,8 +555,6 @@ public class OmnibeesData {
     public class AcceptedPayment {
         public Integer RPH;
         public Integer GuaranteeTypeCode;
-        // public PaymentCard;
-        // public GuaranteeID;
 
         public Integer obterFormaDePagamento () {
             return GuaranteeTypeCode;
@@ -572,10 +579,6 @@ public class OmnibeesData {
         public RatesType RatesType;
         public Total Total;
         public List<ServiceRPH> ServiceRPHs;
-        // public AdvancedBookingRestriction;
-        // public Discount;
-        // public PromotionCode;
-        // public GroupCode;
         public TPA_Extensions TPA_Extensions;
         public List<Availability> Availability;
 
@@ -630,11 +633,14 @@ public class OmnibeesData {
         public Boolean aceitaPagamentoEmDolar() {
             return (this.Total.getCurrencyCode() == CURRENCY_CODE_USD);
         }
+        
+        public String obterComposicaoRatePlamIdRoomId() {
+            return this.RatePlanID?.format() +'-'+  this.RoomID?.format();
+        }
     }
 
     public class Availability {
         public String AvailabilityStatus;
-        // public WarningRPH;
     }
 
     public class RatesType {
@@ -643,29 +649,12 @@ public class OmnibeesData {
 
     public class Rate {
         public Datetime EffectiveDate;
-        // public MinLos;
-        // public MaxLos;
         public Total Total;
-        // public AgeQualifyingCode;
-        // public MinAge;
-        // public MaxAge;
-        // public MinGuestApplicable;
-        // public MaxGuestApplicable;
-        // public Status;
         public Integer NumberOfUnits;
-        // public MinAdvancedBookingOffset;
-        // public StayThrough;
-        // public Duration;
-        // public FPLOS;
     }
 
     public class TPA_Extensions {
-        // public ApprovalInvoiced;
-        // public Services;
-        // public GuestsTotalRate;
-        // public Rates;
         public Decimal TotalDiscountValue;
-        // public IsPreferredHotel;
         public POS POS;
         public OccupationFor OccupationFor;
     }
@@ -687,12 +676,8 @@ public class OmnibeesData {
         public Integer CurrencyCode;
         public Position Position;
         public Address Address;
-        // public ContactNumbersType;
         public Award Award;
-        // public HotelAmenities;
-        // public Policy;
         public HotelRef HotelRef;
-        // public VendorMessagesType;
         public String ImageURL;
 
         public void setHotelRef (HotelRef hotelRef) {
@@ -702,7 +687,6 @@ public class OmnibeesData {
 
     public class Award {
         public Integer Rating;
-        // public Name;
     }
 
     public class Position {
@@ -723,7 +707,6 @@ public class OmnibeesData {
     }
 
     public class HotelReservationsType {
-        // public RoomStaysType RoomStaysType { get; set; }
         public List<HotelReservation> HotelReservations;
         public ResGuestsType ResGuestsType;
 
@@ -732,7 +715,9 @@ public class OmnibeesData {
         }
 
         public RoomStay obterDetalhesDaReserva() {
-            return this.HotelReservations[0].RoomStaysType.obterDetalhesDaReserva();
+            if(!this.HotelReservations.isEmpty())
+            	return this.HotelReservations[0].RoomStaysType.obterDetalhesDaReserva();
+            return null;
         }
 
         public Decimal obterValorAposTaxas() {
@@ -744,7 +729,7 @@ public class OmnibeesData {
         }
 
         public List<OmnibeesData.ResGuest> obterHospedesNomeados() {
-            return this.ResGuestsType.obterHospedesNomeados();
+            return this.ResGuestsType?.obterHospedesNomeados();
         }
     }
 
@@ -792,9 +777,7 @@ public class OmnibeesData {
     }
 
     public class Guarantee {
-        // public Start;
-        // public Duration;
-        // public End;
+
         public GuaranteeDescription GuaranteeDescription;
         public GuaranteesAcceptedType GuaranteesAcceptedType;
         public DeadLine DeadLine;
@@ -818,22 +801,36 @@ public class OmnibeesData {
         public Integer TimeUnitType;
         public Integer OffsetDropTime;
 
-        public Date obterAbsoluteDeadline()
-        {
+        public Date obterAbsoluteDeadline() {
             return this.AbsoluteDeadline;
         }
-        public Integer obterOffsetUnitMultiplier()
-        {
+
+        public Integer obterOffsetUnitMultiplier() {
             return this.OffsetUnitMultiplier;
         }
 
-        public void setAbsoluteDeadline(Date AbsoluteDeadline)
-        {
+        public void setAbsoluteDeadline(Date AbsoluteDeadline) {
             this.AbsoluteDeadline = AbsoluteDeadline;
         }
-        public void setOffsetUnitMultiplier(Integer OffsetUnitMultiplier)
-        {
+
+        public void setOffsetUnitMultiplier(Integer OffsetUnitMultiplier) {
             this.OffsetUnitMultiplier = OffsetUnitMultiplier;
+        }
+
+        public Date dataLimiteCancelamento() {
+            return this.AbsoluteDeadline;
+        }
+        
+        public Integer limiteDiasParaCancelamentoAntesCheckin() {
+            return this.OffsetUnitMultiplier;
+        }
+        
+        public Boolean possuiDataLimiteCancelamento() {
+            return dataLimiteCancelamento() != null;
+        }
+        
+        public Boolean possuiLimiteDiasParaCancelamentoAntesCheckin() {
+            return limiteDiasParaCancelamentoAntesCheckin() != null;
         }
     }
 
@@ -928,7 +925,6 @@ public class OmnibeesData {
         public Integer ChargeType;
         public Integer CurrencyCode;
         public TPA_Extensions TPA_Extensions;
-        // public Taxes Taxes;
 
         public void setAmountBeforeTax (Decimal AmountBeforeTax) {
             this.AmountBeforeTax = AmountBeforeTax;
@@ -1126,7 +1122,7 @@ public class OmnibeesData {
     public static POS montarEntruturaPadraoPOS(){
         POS pos = new POS();
         Source source = new Source();
-        source.ISOCountry = 'BRA';
+        source.ISOCountry = ConfiguracaoEmpresaUtils.obterIsoCountry();
         pos.Sources = new List<Source>{source};
         return pos;
     }

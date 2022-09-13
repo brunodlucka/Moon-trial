@@ -48,4 +48,20 @@ public class AdministracaoHotelariaRepositoryFixtures {
 
         return hotel;
     }
+    
+    public static Administracao_Hotelaria__c criarPais (String nome) {
+        Administracao_Hotelaria__c pais = new Administracao_Hotelaria__c();
+
+        pais.Ativo__c = true;
+        pais.Pais_Omnibees__c = nome;
+        pais.Id_do_pais_Omnibees__c = '810416';       
+        pais.Moeda_corrente__c = 'Real';
+        
+        pais.RecordTypeId = Schema.SObjectType.Administracao_Hotelaria__c
+            .getRecordTypeInfosByDeveloperName()
+            .get('Paises')
+            .getRecordTypeId();
+
+        return pais;
+    }
 }

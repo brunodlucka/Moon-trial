@@ -1,0 +1,74 @@
+public class ResgateWrapper {
+    private Resgate__c resgate;
+
+    public ResgateWrapper(Resgate__c resgate) {
+        this.resgate = resgate;
+    }
+
+    public Id obterIdDoResgate() {
+        return this.resgate.Id;
+    }
+
+    public String obterNumeroDaReserva() {
+        return this.resgate.Numero_da_reserva__c;
+    }
+
+    public String obterNomeDoHotel() {
+        return
+        String.isNotBlank(this.resgate.Administracao_Hotelaria__r.Nome_padrao__c)
+        ?
+        this.resgate.Administracao_Hotelaria__r.Nome_padrao__c 
+        :
+        this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c;
+    }
+
+    public String obterEnderecoDoHotel() {
+        return this.resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c;
+    }
+
+    public String obterCidadeDoHotel() {
+        return
+        String.isNotBlank(this.resgate.Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c)
+        ?
+        this.resgate.Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c
+        :
+        this.resgate.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
+    }
+
+    public String obterEstadoDoHotel() {
+        return this.resgate.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
+    }
+
+    public String obterDataDeCheckIn() {
+        return this.resgate.Check_in__c.date().format();
+    }
+
+    public String obterDataDeCheckOut() {
+        return this.resgate.Check_out__c.date().format();
+    }
+
+    public String obterHoraDeCheckIn() {
+        return this.resgate.Check_in__c.format().substringAfter(' ');
+    }
+
+    public String obterHoraDeCheckOut() {
+        return this.resgate.Check_out__c.format().substringAfter(' ');
+    }
+
+    public Id obterIdDaConta() {
+        return this.resgate.Conta__c;
+    }
+
+    public String obterNomeDaConta() {
+        return this.resgate.Conta__r.Name;
+    }
+
+    public String obterEmailDaConta() {
+        return this.resgate.Conta__r.Email__c;
+    }
+    // Bene
+    public Integer obterCodigoDoHotel() {
+        return integer.valueof(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);//(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);
+    }
+    //Bene
+}

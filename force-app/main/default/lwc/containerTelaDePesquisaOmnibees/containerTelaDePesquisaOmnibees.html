@@ -5,15 +5,19 @@
     </template>
 
     <template if:true={exibirTelaDeListagemDeHoteis}>
-        <c-tela-de-listagem-de-hoteis-omnibees id-do-caso={recordId} hoteis={hoteis}
+        <c-tela-de-listagem-de-hoteis-omnibees 
+            id-do-caso={recordId} 
+            hoteis={hoteis}
+            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
             onquartosencontrados={botaoVerQuartos} ondetalhesdohotel={botaoVerQuartosFoiClicado}
             onhoteisencontrados={hoteisForamEncontrados}>
         </c-tela-de-listagem-de-hoteis-omnibees>
     </template>
 
     <template if:true={exibirTelaDeDetalhesDoHotel}>
-        <c-tela-de-detalhes-do-hotel-omnibees id-do-caso={recordId} hoteis={hoteis} checkin={datacheckin}
+        <c-tela-de-detalhes-do-hotel-omnibees id-do-caso={recordId} checkin={datacheckin}
             checkout={datacheckout} quartos={quartos} hospedes={hospedes} hotel={hotel}
+            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
             informacoesadicionaisdohotel={informacoesAdicionaisDoHotel} onhoteisencontrados={hoteisForamEncontrados}>
         </c-tela-de-detalhes-do-hotel-omnibees>
     </template>

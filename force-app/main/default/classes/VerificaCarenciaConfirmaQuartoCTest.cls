@@ -1,49 +1,47 @@
 @isTest
-public class VerificaCarenciaConfirmaQuartoCTest {
-    @testSetup static void setup() {
-        User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE UserRole.PortalType = 'None' AND Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
-        User newUser;
-        Account acc;
+public class VerificaCarenciaConfirmaQuartoCTest 
+{
+    @testSetup 
+    static void criarDados() 
+    {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
         
-        System.runAs(UserWithRole){
-            acc = TestUtils.criarConta(true);
-            acc.Numero_do_Documento_1__c = '39137050826';
-            update acc;
-            Contact c = TestUtils.criarContato(acc, true);
-            
-            newUser = new User(
-                FirstName = 'TestFN2',
-                LastName = 'TestLN2',
-                Email = 'testsf2@invalid.com',
-                ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
-                Username = 'testsf2vjkf2@invalidtest.com',
-                Title = 'TestTitle',
-                Alias = 'TeA2',
-                TimeZoneSidKey = 'America/Sao_Paulo',
-                LanguageLocaleKey = 'pt_BR',
-                LocaleSidKey = 'pt_BR',
-                EmailEncodingKey = 'UTF-8',
-                ContactId = c.Id,
-                isActive = true
-            );
-            insert newUser;
-        }
+        User usuarioPortal = TestUtils.criarUsuarioPortal(conta, contato, false);
+        usuarioPortal.Username = 'testsf2vjkf2@invalidtest.com';
+        insert usuarioPortal;
         
-        System.runAs(newUser){
-            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(acc, false);
+        System.runAs(usuarioPortal){
+            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
             contratoPai.Status__c = ContratoPaiPickListsValues.INATIVO;
             insert contratoPai;
         }
     }
+
+    static VerificaCarenciaConfirmaQuartoController.EntradaDTO configurarEntradaDTO()
+    {
+        VerificaCarenciaConfirmaQuartoController.CriancaDTO crianca = new VerificaCarenciaConfirmaQuartoController.CriancaDTO();
+        crianca.idade = 3;
+
+        VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede = new VerificaCarenciaConfirmaQuartoController.HospedesDTO();
+        hospede.adultos = 1;
+        hospede.criancas = new List<VerificaCarenciaConfirmaQuartoController.CriancaDTO>{crianca};
+
+        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = new VerificaCarenciaConfirmaQuartoController.EntradaDTO();
+        entrada.dataDeCheckIn = Date.today().addDays(10);
+        entrada.hospedesDosQuartos = new List<VerificaCarenciaConfirmaQuartoController.HospedesDTO>{hospede};
+        entrada.quantidadeDeQuartos = 1;
+
+        return entrada;
+    }     
     
     @isTest
     static void passandoUsuarioComContratoInativoDaComunidadeParaControllerDeveRetornarTrue() {
         User user = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
-        String casoId = null;
-        String dataCheckin = '2022-08-16';
-        
+        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO();      
+
         Test.startTest();
-            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(dataCheckin, casoId);
+            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(entrada);
         Test.stopTest();
         
         System.assert(resultadoVerificacao.emCarencia, 'Deveria retornar True(Está em carência)');
@@ -59,26 +57,24 @@ public class VerificaCarenciaConfirmaQuartoCTest {
         Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, acc, c, admAssunto);
         
-        String casoId = [SELECT Id FROM Case].Id;
-        String dataCheckin = '2022-08-16';
+        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO();      
+        entrada.idDoCaso = [SELECT Id FROM Case].Id;
         
         Test.startTest();
-            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(dataCheckin, casoId);
+            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(entrada);
         Test.stopTest();
         
         System.assert(resultadoVerificacao.emCarencia, 'Deveria retornar True(Está em carência)');
-	}
+    }
     
     @isTest
-    static void passandoDataCheckinFormatoIncorretoNaControllerDeveRetornarErro() {
-        String casoId = null;
-        String dataCheckin = 'String Error';
-        
+    static void passandoDataCheckinFormatoIncorretoNaControllerDeveRetornarErro() 
+    {
+        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = new VerificaCarenciaConfirmaQuartoController.EntradaDTO();
+                
         Test.startTest();
-            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(dataCheckin, casoId);
+            VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(entrada);
         Test.stopTest();
-        
-        System.debug(resultadoVerificacao);
         System.assertEquals('ERRO', resultadoVerificacao.Status, 'Deveria retornar um erro(sem dados na Vindi)');
-	}
+    }
 }

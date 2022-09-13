@@ -261,9 +261,6 @@ public class GerenciaFaturaVindiUseCaseTest {
         GerenciaFaturaVindiUseCase.DetalhesFaturaDTO detalhesFatura = faturaVindiUseCase.consultarFaturas(contratoPai.Id);
         Test.stopTest();
 
-        System.debug('Terceira fatura do recurso estático: ' + detalhesFatura.faturas[2]);
-        System.debug('Quarta fatura do recurso estático: ' + detalhesFatura.faturas[3]);
-
         Boolean isFaturaEmAberto = false;
         if(detalhesFatura.faturas[3].isFaturaEmAberto()) {
             isFaturaEmAberto = true;

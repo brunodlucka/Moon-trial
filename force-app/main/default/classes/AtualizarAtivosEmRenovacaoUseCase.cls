@@ -28,7 +28,6 @@ public class AtualizarAtivosEmRenovacaoUseCase {
             }
         }
         catch (Exception e) {
-            System.debug(e);
             new Log().excecao(e);
         }
     }

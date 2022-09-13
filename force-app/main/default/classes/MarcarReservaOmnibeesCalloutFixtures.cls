@@ -1,3 +1,4 @@
+@isTest
 public class MarcarReservaOmnibeesCalloutFixtures {
     public static Request_Parameters__c criarConfiguracaoCriarReservaDeHotelOmnibees () {
         Request_Parameters__c configuracao = new Request_Parameters__c();
@@ -10,6 +11,17 @@ public class MarcarReservaOmnibeesCalloutFixtures {
         configuracao.TimeOut__c = 120000;
 
         return configuracao;
+    }
+
+    public static Request_Parameters__c criarConfiguracaoDeObterReservaOmnibees() {
+        Request_Parameters__c request = new Request_Parameters__c ();
+        request.Name = 'ObterReservasDeHoteisOmnibees';
+        request.Endpoint__c = '/api/Pull/GetBookings';
+        request.Content_Type__c = 'application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 120000;
+        request.Named_Credential__c = 'Omnibees';
+        return request;
     }
 
     public static StaticResourceCalloutMock criarMockDeSucesso () {

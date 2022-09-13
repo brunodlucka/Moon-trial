@@ -1,15 +1,16 @@
 import { LightningElement, track, api, wire } from 'lwc';
-import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import buscarDestinos from '@salesforce/apex/DestinoController.consultarDestinos';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningIconCSS from '@salesforce/resourceUrl/LightningIconOmnibeesOverride';
 
 export default class ConsultarDestino extends LightningElement {
     @api recordId;
-    @track destino = "";
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+    @track nomePesquisado = "";
     @track detalhesDestino;
     @track comentariosDoCaso = "";
     @track mostrarSpinner = false;
+    @track exibirListBoxHotelCidade = true;
     @track hideButton = false;
     listDestinos = [];
     timeoutId;
@@ -22,9 +23,20 @@ export default class ConsultarDestino extends LightningElement {
         ]);
     }
 
+    connectedCallback() {
+        if(this.camposParaPreenchimentoAutomaticoPesquisa) {
+            this.nomePesquisado = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente.nome;
+            this.exibirListBoxHotelCidade = false;
+            this.buscarDestinos(this.nomePesquisado);
+        }
+    }
+
     exibirListaExibicao(result){
         this.listDestinos = result.destinos;
-        this.template.querySelector("[data-id=listboxOptions]").classList.add("slds-is-open");
+        if(this.exibirListBoxHotelCidade){
+            this.template.querySelector("[data-id=listboxOptions]").classList.add("slds-is-open");
+        }
+
         let listDestinosAux = [];
         this.listDestinos.forEach(function(destino)
         {
@@ -38,20 +50,18 @@ export default class ConsultarDestino extends LightningElement {
         {
             this.listDestinosExibicao = null;
         }
-        console.log('exibir',this.listDestinosExibicao);
     }
 
     buscarDestinos(dest) {
-        console.log('teste2', this.destino);
         buscarDestinos({destino:dest})
             .then(result => {
-                console.log('result',result);
                 this.exibirListaExibicao(result);
             })
             .catch(error => {
-                //tratarErroInesperado(error, this, error.body.message);
                 console.log('error',error);
-            });
+            }).finally(()=>{
+                this.exibirListBoxHotelCidade = true;
+            })
     }
 
     isInputValidoParaPesquisa(element) {
@@ -60,7 +70,7 @@ export default class ConsultarDestino extends LightningElement {
 
     handleOnBlur(){
         if(!this.isDestinoSelecionado()){
-            this.destino = "";
+            this.nomePesquisado = "";
             this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
             this.enviarInputDestino(null);
         }
@@ -68,14 +78,13 @@ export default class ConsultarDestino extends LightningElement {
 
     executarBusca(element){
         clearTimeout(this.timeoutId);
-        this.destino = element.target.value;
-        console.log('entrada',element.target.value);
+        this.nomePesquisado = element.target.value;
         this.timeoutId = setTimeout(this.buscarDestinos.bind(this), 1000, element.target.value); // Adjust as necessary
     }
 
     removerListaExibicao(element){
         clearTimeout(this.timeoutId); // no-op if invalid id
-        this.destino = element.target.value;
+        this.nomePesquisado = element.target.value;
         this.listDestinos = [];
         this.listDestinosExibicao = this.listDestinos;
         this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
@@ -94,8 +103,6 @@ export default class ConsultarDestino extends LightningElement {
         if(this.isDestinoSelecionado()){
             this.mudarDestinoSelecionado(false);
         }
-
-        console.log('valor',element);
         if(this.isInputValidoParaPesquisa(element))
         {
             this.executarBusca(element);
@@ -107,16 +114,14 @@ export default class ConsultarDestino extends LightningElement {
 
     async verificarExistencia(event){
         let retorno;
-        console.log('this.listDestinos',this.listDestinos);
         this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
-        this.destino = event.currentTarget.dataset.control;
+        this.nomePesquisado = event.currentTarget.dataset.control;
         this.listDestinos.forEach((destino) => {
             if(event.currentTarget.dataset.id  === destino.id) {
-                console.log('in',event.currentTarget.dataset.id);
                 if(destino.tipoRegistro === 'Cidades') {
-                    retorno = new Cidade(destino.cidadeId, destino.estadoId,destino.paisId,destino.nomeApiTipoRegistro);
+                    retorno = new Cidade(destino.cidadeId, destino.estadoId, destino.paisId, destino.nomeApiTipoRegistro, destino.nome);
                 } else if(destino.tipoRegistro === 'Hotéis') {
-                    retorno = new Hotel(destino.cidadeId, destino.estadoId,destino.paisId,destino.hotelId,destino.nomeApiTipoRegistro);
+                    retorno = new Hotel(destino.cidadeId, destino.estadoId, destino.paisId, destino.hotelId, destino.nomeApiTipoRegistro, destino.nome);
                 }
 
             }
@@ -136,7 +141,6 @@ export default class ConsultarDestino extends LightningElement {
 
     async handleSelectedDestino(event) {
         let retorno = await this.verificarExistencia(event);
-        console.log('inputDestino',retorno);
         this.enviarInputDestino(retorno);
         this.mudarDestinoSelecionado(true);
 
@@ -144,20 +148,22 @@ export default class ConsultarDestino extends LightningElement {
 }
 
 class Cidade{
-    constructor(cidadeId,estadoId,paisId,tipoRegistro){
+    constructor(cidadeId, estadoId, paisId, tipoRegistro, nome){
         this.cidadeId = cidadeId;
         this.estadoId = estadoId;
         this.paisId = paisId;
         this.tipoRegistro = tipoRegistro;
+        this.nome = nome;
     }
 }
 
 class Hotel{
-    constructor(cidadeId,estadoId,paisId,hotelId,tipoRegistro){
+    constructor(cidadeId, estadoId, paisId, hotelId, tipoRegistro, nome){
         this.cidadeId = cidadeId;
         this.estadoId = estadoId;
         this.paisId = paisId;
         this.hotelId = hotelId;
         this.tipoRegistro = tipoRegistro;
+        this.nome = nome;
     }
 }

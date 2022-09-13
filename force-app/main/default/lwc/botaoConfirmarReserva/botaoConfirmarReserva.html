@@ -1,0 +1,54 @@
+<template>
+    <lightning-button disabled={naoAceitouAcordo} variant="destructive" label={label.modalFalhaReservaBotaoConfirmarReserva} slot="actions" onclick={validarReserva}></lightning-button>
+    <template if:true={ShowModalProcessando}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
+                    &nbsp;
+                    &nbsp;
+                    <div class="spinnerHolder">                     
+                        <lightning-spinner alternative-text="Loading" variant="brand" size="small"></lightning-spinner>
+                    </div>  
+                    {label.msgProcessamentoMarcacaoReserva}
+                    &nbsp;
+                    &nbsp;
+                </div> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={ShowModalErro}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-2">
+                    <div> 
+                        <br>
+                        <lightning-icon class = "iconeWarning" icon-name="utility:warning" alternative-text="Warning!" title="Warning"></lightning-icon>
+                        <lightning-formatted-text class = "formatoMensagem" value={mensagemErro} ></lightning-formatted-text>
+                    </div>
+                    <br>
+                    <lightning-button variant="destructive" label={labelBotao} onclick={redirecionarUsuario}></lightning-button>
+                    &nbsp;
+                </div>
+                &nbsp;
+                &nbsp;
+                &nbsp;
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={ShowModalSucesso}>
+        <c-modal-confirmacao-reserva 
+            detalhes-do-hotel={hotel} 
+            checkin={checkin} 
+            checkout={checkout} 
+            hospedes-adultos={hospedesAdultos}
+            hospedes-criancas={hospedesCriancas}
+            quantidade-quartos={quantidadeQuartos}
+            quantidade-diarias={quantidadeDiarias}
+            quantidade-assinaturas={quantidadeAssinaturas}
+            id-caso={idDoCaso}
+            is-community={comunidade}>
+        </c-modal-confirmacao-reserva>
+    </template>
+</template>

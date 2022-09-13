@@ -266,7 +266,7 @@ public class OmnibeesDataFixture {
     
     public static OmnibeesData.Address criarAddress() {
         OmnibeesData.Address add = new OmnibeesData.Address();    
-        add.CountrCode = 10;
+        add.CountryCode = 10;
         add.StateProvCode = 10;
         add.CityCode = 10;
         add.AddressLine = 'adress line';

@@ -51,12 +51,12 @@ public class EfetuarProcessosResgateCanceladoUseCase {
     
         public void executar() {
             List<String> resgatesIds = obterResgatesIds(newRecordList);
-            List<Asset> assetsEmConversao = this.assetRepo.obterPorResgates(resgatesIds, new List<String>{AssetPickListsValues.EM_CONVERSAO});
-            Map<Id, List<Asset>> assetsPorResgateMap = obterAssetsPorResgateMap(assetsEmConversao);
+            List<Asset> assetsEmConversaoOuReservados = this.assetRepo.obterPorResgates(resgatesIds, new List<String>{AssetPickListsValues.EM_CONVERSAO, AssetPickListsValues.RESERVADO});
+            Map<Id, List<Asset>> assetsPorResgateMap = obterAssetsPorResgateMap(assetsEmConversaoOuReservados);
     
             List<Asset> assetsAAtualizar = new List<Asset>();
             for(Resgate__c resgate : this.newRecordList) {
-                if(cancelouResgateTipoConversao(resgate)) {
+                if(cancelouResgate(resgate)) {
                     List<Asset> assets = assetsPorResgateMap.get(resgate.Id);
                     assets = assets == null ? new List<Asset>() : assets;
                     assetsAAtualizar.addAll(desvincularAssetsDoResgate(assets));
@@ -69,20 +69,22 @@ public class EfetuarProcessosResgateCanceladoUseCase {
             for(Asset asset: assets) {
                 asset.Status = AssetPickListsValues.DISPONIVEL;
                 asset.Resgate__c = null;
+                asset.Data_de_Utilizacao__c = null;
             }
             return assets;
         }
     
-        private Boolean cancelouResgateTipoConversao(Resgate__c resgate) {
+        private Boolean cancelouResgate(Resgate__c resgate) {
             return this.oldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CANCELADO && 
             resgate.Status__c == ResgatePickListsValues.CANCELADO &&
-            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+            (resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT ||
+            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT);
         }
     
         private List<String> obterResgatesIds(List<Resgate__c> resgates) {
             List<String> resgatesIds = new List<String>();
             for(Resgate__c resgate : resgates) {
-                if(cancelouResgateTipoConversao(resgate)) { 
+                if(cancelouResgate(resgate)) { 
 					resgatesIds.add(resgate.Id);
                 }
             }

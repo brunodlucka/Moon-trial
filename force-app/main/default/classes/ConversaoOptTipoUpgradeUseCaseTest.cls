@@ -191,7 +191,6 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         List<Carta_de_Credito__c> cartasDeCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c ];
         List<Resgate__c> resgates = [SELECT ID FROM Resgate__c];
         List<Resgate_de_Credito__c> resgatesDeCredito = [SELECT ID FROM Resgate_de_Credito__c];
-        System.debug('Log:' + log);
         System.assertEquals(7, assetCanceladoDeTeste.size());
         System.assertEquals(1,cartasDeCredito.size());
         System.assertEquals(1,resgates.size());

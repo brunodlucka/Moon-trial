@@ -48,8 +48,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         	throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-       
-        System.debug('Response bills: -->>' + response.getBody());
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
         return billResponse;
     }
@@ -118,8 +116,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-        System.debug('faturas pagas: ' + billResponse);
-        System.debug('quantidade de faturas pagas: ' + billResponse.bills.size());
 
         return billResponse;
     }

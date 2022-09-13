@@ -1,0 +1,271 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+    <div if:true={loadSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+    </div>
+    <div if:true={carregouDados} class="main">
+        <lightning-card>
+            <lightning-layout multiple-rows class="slds-m-around_large">
+                <lightning-layout-item size="10" small-device-size="10" medium-device-size="10" large-device-size="10"
+                    class="slds-grid slds-wrap" data-id="dados-Reserva">
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="confiraDadosTexto slds-col slds-p-bottom_x-small">
+                        {labels.telaDeResgateDiariasTitulo}
+                    </lightning-layout-item> 
+                    <lightning-layout-item class="slds-col" size="6" small-device-size="6" medium-device-size="5" large-device-size="5">
+                        ● Número da reserva: <b>{resgate.Numero_da_reserva__c}</b>
+                    </lightning-layout-item>
+                    <lightning-layout-item class={StatusClass} size="6" small-device-size="6" medium-device-size="6" large-device-size="6">
+                        ● {resgate.Status__c}
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
+                        {resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c}
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" class="localHotel slds-p-bottom_xx-small">
+                        <lightning-icon class="iconeDestino" icon-name="utility:checkin" size="small"></lightning-icon>
+                        &nbsp;
+                        <span>{resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c}</span>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" class="horariosHotel slds-p-bottom_large">
+                        <lightning-icon icon-name="utility:event" size="small" class="iconeDestino"></lightning-icon>
+                        &nbsp;
+                        <span class="margemElementoDireita"> {checkIn} - {checkOut}</span>
+                        <lightning-icon class="iconeSelecionarQuartos left" icon-name="utility:user" size="x-small"></lightning-icon>
+                        &nbsp;
+                        <span> {quantidadeAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {quantidadeCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
+                    </lightning-layout-item>
+                </lightning-layout-item>
+
+                <template if:true={telaConsulta}>
+                    <lightning-layout-item size="2" small-device-size="2" medium-device-size="2" large-device-size="2"
+                    class="slds-p-bottom_x-small slds-grid slds-grid_vertical" data-id="dados-Reserva">
+
+                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
+                                title="ALTERAR RESERVA" 
+                                onclick={alterarReservaOnclick}>
+                                ALTERAR RESERVA
+                            </button>
+                        </lightning-layout-item>
+
+                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoCancelarReserva"
+                                title="CANCELAR RESERVA"
+                                onclick={cancelarReservaOnClick}>
+                                CANCELAR RESERVA
+                            </button>
+                            <!-- <button class="slds-button slds-button_brand slds-m-around_xx-small botaoCancelarReserva"  title="CANCELAR RESERVA">CANCELAR RESERVA</button> -->
+                        </lightning-layout-item>
+
+                        <!-- <c-botao-cancelar-reserva check-in={checkIn} numero-da-reserva={numeroDaReserva} itens-de-resgate={itensDeResgate} resgate={resgate}></c-botao-cancelar-reserva> -->
+                        <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                            <button class="slds-button slds-button_brand slds-m-around_xx-small botaoVisualizarVoucher" 
+                                title={txtVoucher}
+                                onclick={visualizarVoucher}>
+                                {txtVoucher}
+                            </button>
+                        </lightning-layout-item>
+
+                        <template if:true={botaoVoltarVisivel}>
+                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                    <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReserva" 
+                                        title="Voltar" 
+                                        onclick={voltaraOnclick}>
+                                        VOLTAR RESERVAS
+                                    </button>
+                            </lightning-layout-item>
+                        </template>
+    
+                </lightning-layout-item>
+                </template>
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+                    class="tabelaRolagemHorizontal">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
+                        aria-labelledby="element-with-table-label other-element-with-table-label">
+                        <thead class="cabecalhoTabela">
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">Assinatura</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">Plano</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Validade das diárias">Validade das diárias</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">Diárias utilizadas</div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={dadosDiaria} for:item="dado">
+                                <tr  key={dado}  class="slds-hint-parent ">
+                                    <th data-label="Assinatura" scope="row">
+                                        <div class="slds-truncate slds-text-align_center">{dado.assinatura}</div>
+                                    </th>
+                                    <td class="slds-cell-wrap" data-label="Produto">
+                                        <div class="slds-truncate slds-text-align_center">{dado.plano}</div>
+                                    </td>
+                                    <td  class="slds-cell-wrap" data-label="Validade das diárias">
+                                        <div class="slds-truncate slds-text-align_center">{dado.validade}</div>
+                                    </td>
+                                    <td class="slds-cell-wrap" data-label="Diárias Disponíveis">
+                                        <div class="slds-truncate slds-text-align_center">{dado.diariaUtilizada}</div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" style="padding-top: 20px;">
+                    <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
+                        Quartos selecionados
+                    </lightning-layout-item>
+                    <ul style="padding-top: 20px;">
+                        <template for:each={quartosSelecionados} for:item="quarto">
+                            <li key={quarto} class="divisao-quartos">
+                                <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3"
+                                        class="divListaColunaEsquerda slds-p-horizontal_small slds-grid slds-wrap">
+                                        <lightning-layout-item size="12" class="descriptiveText">
+                                            {quarto.nomeDoQuarto}
+                                        </lightning-layout-item>
+                                        <br>
+                                        <lightning-layout-item style="padding-top: 10px;" size="12">
+                                            <c-mosaico-imagens modo={modo}></c-mosaico-imagens>
+                                        </lightning-layout-item>
+                                        <br>
+                                        <lightning-layout-item size="12" class="descriptionRoom slds-p-top_small slds-p-bottom_small">
+                                            {quarto.descricaoDoQuarto}
+                                        </lightning-layout-item>
+                                        <br>
+                                        <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
+                                            <li key={comodidadeInicial} class="listaAmenidades">
+                                                <span class="roomAmenities">● {comodidadeInicial}</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais}
+                                            for:item="comodidadesVerMais">
+                                            <li key={comodidade} class="listaAmenidades">
+                                                <span class="roomAmenities">● {comodidadesVerMais}</span>
+                                            </li>
+                                        </template>
+                                        <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.IdQuarto}
+                                            onclick={verTodos} variant="base" class="slds-button botaoVerTodos"
+                                            label={quarto.labelVerMais}>
+                                        </lightning-button>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="9" large-device-size="9"
+                                        class="slds-wrap colunaTarifa">
+                                        <!-- <ul class="ultimo-elemento">  -->
+                                            <template for:each={quarto.tarifas} for:item="tarifa" for:index="index">
+                                                <li key={tarifa}>
+                                                <lightning-layout class="divTarifas list-firt slds-grid slds-wrap">
+                                                        <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                                <div class="slds-grid slds-wrap">
+                                                                    <div class="slds-col iconeHospedes">
+                                                                        <template for:each={quarto.ocupacaoMaxima} for:item="pessoa">
+                                                                            <lightning-icon key={pessoa}
+                                                                                class="iconeListaHospedes left slds-p-bottom_xx-small"
+                                                                                icon-name="utility:user" size="x-small">
+                                                                            </lightning-icon>
+                                                                        </template>
+                                                                    </div>
+                                                                    <div class="slds-col">
+                                                                        <span class="espacamento-icones">Acomoda {quarto.MaxOccupancy} pessoas</span>
+                                                                    </div>
+                                                                </div>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
+                                                            class="slds-p-horizontal_medium">
+                                                            <template if:true={tarifa.reembolsavel}>
+                                                                    <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
+                                                            </template>
+                                                            <template if:true={tarifa.naoReembolsavel}>
+                                                                    <span class="mensagemNaoReembolsavel">● {tarifa.politicaDeCancelamento}</span>
+                                                            </template>
+                                                                <br><br>
+                                                                <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
+                                                            class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
+                                                            <div class="slds-grid slds-gutters">
+                                                                <div class="slds-col" style="text-align: end;">
+                                                                    <br>
+                                                                    <span class="alinharDireita">Quantidade de quartos: </span>
+                                                                </div>
+                                                                <div class="slds-col">
+                                                                    <span>
+                                                                        <lightning-input class="numero-quartos" style="text-align: end;" name="numeroDeQuartos"
+                                                                            value=1
+                                                                            readonly>
+                                                                        </lightning-input>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </lightning-layout-item>
+                                                    </lightning-layout>
+                                                </li>
+                                            </template>
+                                        <!-- </ul>  -->
+                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+                                            class="slds-grid slds-wrap">
+                                            <lightning-layout-item size="12" class="hospedes nomeHotel slds-p-bottom_x-small">
+                                                Hóspedes
+                                            </lightning-layout-item>
+                                            <template for:each={quarto.hospedes} for:item="hospede">
+                                                <li key={hospede} class="slds-size_12-of-12 slds-grid slds-wrap" >
+                                                    <lightning-layout-item size="6" class="inputNome slds-p-bottom_x-small">
+                                                        Nome
+                                                        <div class="borda">
+                                                            <span class="ajustar">{hospede.Name}</span>
+                                                        </div>
+                                                        <!-- <lightning-input value={hospede.Name} type="text" label="Nome" readonly></lightning-input> -->
+                                                    </lightning-layout-item>
+                                                    <lightning-layout-item size="3" class="inputNascimento slds-p-bottom_x-small">
+                                                        Data de nascimento
+                                                        <div class="borda">
+                                                            <span class="ajustar">{hospede.Data_de_Nascimento__c}</span>
+                                                        </div>
+                                                        <!-- <lightning-input style="width: 90%;" type="date" value={hospede.Data_de_Nascimento__c} label="Data de nascimento" readonly></lightning-input> -->
+                                                    </lightning-layout-item>
+                                                    <lightning-layout-item size="3" class="InputCPF lds-p-bottom_x-small">
+                                                        CPF
+                                                        <div class="borda">
+                                                            <span class="ajustar">{hospede.CPF__c}</span>
+                                                        </div>
+                                                        <!-- <lightning-input type="text" value={hospede.CPF__c} label="CPF" readonly></lightning-input> -->
+                                                    </lightning-layout-item>
+                                                </li>
+                                            </template>
+                                        </lightning-layout-item>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </li>
+                        </template>
+                    </ul>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-card>
+    </div>
+
+    <!-- <template if:true={modalAlterarReservaIsOpen}>
+         <c-modal-alterar-reserva onmodalevt={handleModalClose}></c-modal-alterar-reserva>
+    </template>
+
+    <template if:true={modalEditarHospedesIsOpen}>
+        <c-modal-alterar-reserva-editar-hospede onedithospedemodal={closeModalEditHospede} numero-da-reserva={numeroDaReserva} hospedes={hospedes}></c-modal-alterar-reserva-editar-hospede>
+   </template>
+
+   <template if:true={exibirModalDeCancelamento}>
+    <c-botao-cancelar-reserva
+        resgate={resgate}
+        cancelamento-com-multa={cancelamentoComMulta}
+        cancelamento-sem-multa={cancelamentoSemMulta}
+        cancelamento-bloqueado={cancelamentoBloqueado}
+        onmodalcancelarevt={fecharModalDeCancelamento}>
+    </c-botao-cancelar-reserva>
+   </template> -->
+
+</template>

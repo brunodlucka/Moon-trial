@@ -8,5 +8,6 @@ public class ResgatePickListsValuesTest {
         System.assertEquals('Cancelado', ResgatePickListsValues.CANCELADO);
         System.assertEquals('Aguardando pagamento', ResgatePickListsValues.AGUARDANDO_PAGAMENTO);
         System.assertEquals('Reserva Clube Montreal', ResgatePickListsValues.RESERVA_CLUBE_MONTREAL);
+        System.assertEquals('Utilizado', ResgatePickListsValues.UTILIZADO);
     }
 }

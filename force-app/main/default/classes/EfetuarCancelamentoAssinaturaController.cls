@@ -17,7 +17,6 @@ global class EfetuarCancelamentoAssinaturaController {
             	EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso parametro =  estrutura.converterPara();
             	parametros.add(parametro);
         	}	
-            System.debug('Estou na Controller e chamo a EfetuarCancelamento UseCase');
         	new EfetuarCancelamentoAssinaturaUseCase(parametros).iniciar();
             resultado.add(SUCESSO);
             return resultado;

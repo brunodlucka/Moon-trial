@@ -1,0 +1,104 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content modal-quadrado slds-p-around_large">
+                <div class="slds-is-absolute slds-p-right_large" style="right: 0;">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Fechar" onclick={botaoPreencherDepois}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Fechar" size="small" label="Fechar">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+                </div>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col">
+                        <div class="logo-montreal">
+                            <img src={images.LogoMontrealHorizontalSemBorda} style="width: 10.5rem;">
+                        </div>
+                    </div>
+                    <div class="slds-col slds-p-around_medium">
+                        <div class="icone-com-texto slds-p-vertical_large">
+                            <img src={images.GreenCheck} style="width: 2rem;">
+                            <p class="texto-grande slds-p-left_x-small" style="word-break: break-word;">
+                                <span style="white-space: nowrap;">
+                                    {labels.modalConfirmacaoReservaReserva}&nbsp;
+                                </span>
+                                <span style="color: #3DBF00; white-space: nowrap;">
+                                    {labels.modalConfirmacaoReservaConfirmada}&nbsp;
+                                </span>
+                                <span style="white-space: nowrap;">
+                                    {labels.modalConfirmacaoReservaComSucesso}
+                                </span>
+                            </p>
+                        </div>
+                        <p class="slds-p-vertical_xx-small texto-medio">
+                            {detalhesDoHotel.nomeDoHotel}
+                        </p>
+                        <div class="icone-com-texto slds-p-bottom_xx-small">
+                            <img src={images.IconeLocalizacao} class="slds-p-around_xx-small">
+                            <p class="texto-pequeno">{detalhesDoHotel.enderecoDoHotel},
+                                {detalhesDoHotel.cidadeDoHotel}/{detalhesDoHotel.estadoDoHotel},
+                                {detalhesDoHotel.paisDoHotel}</p>
+                        </div>
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-p-right_large" style="flex-grow: 0;">
+                                <div class="icone-com-texto">
+                                    <img src={images.IconeCalendario} class="slds-p-around_xx-small">
+                                    <p class="texto-pequeno">
+                                        {checkin} - {checkout}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="slds-col">
+                                <div class="icone-com-texto">
+                                    <img src={images.IconePessoa} class="slds-p-around_xx-small">
+                                    <p class="texto-pequeno">
+                                        {hospedesAdultos} {labels.modalConfirmacaoReservaAdultos} - {hospedesCriancas}
+                                        {labels.modalConfirmacaoReservaCriancas} - {quantidadeQuartos}
+                                        {labels.modalConfirmacaoReservaQuartos}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="slds-p-vertical_xx-small texto-medio">
+                            {labels.modalConfirmacaoReservaConsumo}
+                            <span style="color: #BF0000;">
+                                &nbsp;{quantidadeDiarias}&nbsp;
+                                <template if:true={diariaSingular}>
+                                    {labels.modalConfirmacaoReservaDiaria}&nbsp;
+                                </template>
+                                <template if:false={diariaSingular}>
+                                    {labels.modalConfirmacaoReservaDiarias}&nbsp;
+                                </template>
+                                <template if:true={assinaturaSingular}>
+                                    {labels.modalConfirmacaoReservaAssinatura}
+                                </template>
+                                <template if:false={assinaturaSingular}>
+                                    {labels.modalConfirmacaoReservaAssinaturas}
+                                </template>
+                            </span>
+                        </p>
+                        <p class="slds-p-top_large texto-pequeno">
+                            {labels.modalConfirmacaoReservaInformacoesHospedes}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-align_absolute-center slds-p-top_x-small">
+                        <span class="slds-p-around_x-small">
+                            <button onclick={botaoPreencherDepois}
+                                class="slds-button slds-button_neutral botao-preencher">
+                                {labels.modalConfirmacaoReservaPreencherDepois}
+                            </button>
+                        </span>
+                        <span class="slds-p-around_x-small">
+                            <!-- Navegação a ser acrescentada posteriormente em outra US -->
+                            <button class="slds-button slds-button_destructive botao-informar">
+                                {labels.modalConfirmacaoReservaInformarHospedes}
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

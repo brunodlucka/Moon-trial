@@ -46,7 +46,6 @@ public class ExpirarDiariasVencidasSchedulerTest {
 		Test.stopTest();
         
         List<Asset> diariasExpiradas = [SELECT Id, Name, Status, AccountId, Data_Validade_Fim__c, SBQQ__CurrentSubscription__c FROM Asset WHERE Status = 'Expirado'];
-        System.debug('diariasExpiradas: ' + diariasExpiradas);
         System.assertEquals(3, diariasExpiradas.Size());
         System.assertEquals('Expirado', diariasExpiradas[0].Status);
 	}

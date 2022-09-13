@@ -23,7 +23,6 @@ public class ClienteSAPCallout extends BaseCallOut {
     }
 
     public void cadastrar(Account conta, String formaPagamento, String banco) {
-        System.debug('chegamos no cadastrar conta no SAP');
         Customer cliente = new Customer();
         cliente.converterDa(conta, formaPagamento, banco);
         Map<String,String> header = new Map<String,String>();

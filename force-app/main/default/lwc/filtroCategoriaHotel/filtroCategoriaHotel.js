@@ -1,7 +1,7 @@
 import { LightningElement } from 'lwc';
 
 export default class FiltroCategoriaHotel extends LightningElement {
-    usuarioLogadoComAssinaturaAtiva = true; //se assinaturasAtivas != null // ou transformar em um getter
+    usuarioLogadoComAssinaturaAtiva = true;
     values = [];
     categoriasSelecionadas =[];
     assinaturasSelecionadas =[];
@@ -36,7 +36,6 @@ export default class FiltroCategoriaHotel extends LightningElement {
 
     alterouCategoria(event) {
         this.categoriasSelecionadas = event.detail.value;
-        console.log(JSON.stringify(this.todasCategorias));
     }
 
     get todasCategorias() {

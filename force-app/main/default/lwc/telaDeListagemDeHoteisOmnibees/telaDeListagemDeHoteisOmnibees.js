@@ -1,8 +1,10 @@
 import { api, LightningElement,  } from 'lwc';
 
 export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
-    @api hoteis = [];
+    @api hoteis;
     @api idDoCaso;
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+
     carregandoQuartos
     quartos = [];
     hotel = {};
@@ -24,7 +26,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
                         ...this.filtroRegimeAlimentacao];
 
         this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
-        console.log('categoriaSelecionadasPAI ' + JSON.stringify(this.filtros));
     }
 
    
@@ -35,32 +36,23 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
             ...this.filtroRegimeAlimentacao];
 
         this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
-        console.log('regimeAlimentacaoSelecionadasPAI ' + JSON.stringify(this.filtros));
     }
 
     hoteisencontrados(event) {
         this.hoteisPesquisa = event.detail.hoteis;
-        this.template.querySelector('c-listar-hoteis-omnibees').pesquisar(this.hoteisPesquisa);
-        console.log('a tela ouviu');
-        this.lancareventosparacontainner(event.detail.hoteis);
+        this.lancareventosparacontainner(event.detail);
     }
 
-    lancareventosparacontainner(hoteis) {
-        console.log('Disparou evento hoteis Encontrados');
+    lancareventosparacontainner(detail) {
         this.dispatchEvent(new CustomEvent('hoteisencontrados', {
             bubbles: true,
             composed: true,
-            detail: {
-                hoteis,
-                quartos: this.quartos,
-                destino: this.destino,
-                dataDeCheckIn: this.dataDeCheckIn,
-                dataDeCheckOut: this.dataDeCheckOut,
+            detail: detail
             },
-        }));
+        ));
     }
 
-    hotelEvent(event) {
+    verQuartosDoHotelHandler(event) {
         this.hotel = event.detail.hotel;
         this.informacoesAdicionaisDoHotel = event.detail.informacoesAdicionaisDoHotel;
         this.lancarEventoDeDetalhesDoHotel();
@@ -85,15 +77,11 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         this.filtroRegimeAlimentacao = [];
         this.template.querySelector('c-filtro-listagem-de-hoteis').limpar();
         this.template.querySelector('c-listar-hoteis-omnibees').limpar();
-        //this.template.querySelector('c-filtro-regime-alimentacao').limpar();
     }
     
     filtrarHoteis() {
         this.filtros = [...this.filtroCategoriaHotel,
                         ...this.filtroRegimeAlimentacao];
-
-        console.log('FILTROS: ' + JSON.stringify(this.filtros));
-
         this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
     }
 }

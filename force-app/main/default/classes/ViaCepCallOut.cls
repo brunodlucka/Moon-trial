@@ -16,7 +16,6 @@ public class ViaCepCallOut extends BaseCallOut implements BuscaCepUseCase.IConsu
 
             if (sucesso()) {
                 ViaCepDTO viaCepDTO = (ViaCepDTO) JSON.deserialize(response.getBody(), ViaCepDTO.class);
-                system.debug ('resultado: ' + viaCepDTO);
                 return viaCepDTO.paraCep();
             } else {
                 throw new ViaCepCallOutException(response.getBody());

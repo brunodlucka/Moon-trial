@@ -1,48 +1,84 @@
-public without sharing class VerificaCarenciaConfirmaQuartoController {
+public without sharing class VerificaCarenciaConfirmaQuartoController 
+{
     @AuraEnabled
-    public static Carencia emCarencia(String dataCheckin, String casoId) {
+    public static Carencia emCarencia(EntradaDTO entrada) 
+    {
         try{
-            Id contaId = obterIdDaConta(casoId);
-            VerificaCarenciaConfirmaQuartoUseCase verificaCarenciaUseCase = obterUseCase();
-            Boolean emCarencia = verificaCarenciaUseCase.estaEmCarencia(contaId, dataCheckin);
+            entrada.idDaConta = obterIdDaConta(entrada.idDoCaso);
+            VerificaCarenciaConfirmaQuartoUseCase verificaCarenciaUseCase = new VerificaCarenciaConfirmaQuartoUseCase();
+            Boolean emCarencia = verificaCarenciaUseCase.estaEmCarencia(entrada);
             return new Carencia(emCarencia);
         }catch(Exception ex) {
-            new Log().excecao(ex);
-            return new Carencia().ocorreuErro();
+            return new Carencia().ocorreuErro(ex);
         }
     }
 
-    private static Id obterIdDaConta(String casoId) {
-        if(estaNaComunidade(casoId)){
+    private static Id obterIdDaConta(Id casoId) 
+    {
+        if(casoId == null)
+        {
             return new UserRepository().obterUsuarioLogado().AccountId;
         }
 
         return new CaseRepository().obterPorId(casoId).AccountId;
     }
 
-    private static Boolean estaNaComunidade(String casoId) {return String.isBlank(casoId);}
-
-    private static VerificaCarenciaConfirmaQuartoUseCase obterUseCase() {
-        VerificaCarenciaConfirmaQuartoUseCase useCase = new VerificaCarenciaConfirmaQuartoUseCase();
-        return useCase;
-    }
-
-    public class Carencia {
-        @AuraEnabled public String Status {get; set;}
+    public class Carencia 
+    {
+        @AuraEnabled public String status      {get; set;}
+        @AuraEnabled public String msgErro     {get; set;}
         @AuraEnabled public Boolean emCarencia {get; set;}
 
-        public Carencia() {
+        private Carencia() 
+        {
+            this.emCarencia = false;
+            this.status = '';
+            this.msgErro = '';
         }
 
-        public Carencia(Boolean emCarencia) {
+        private Carencia(Boolean emCarencia) 
+        {
             this.emCarencia = emCarencia;
         }
 
-        public Carencia ocorreuErro() {
+        private Carencia ocorreuErro(Exception ex) 
+        {
             this.Status = 'ERRO';
-            this.emCarencia = true;
+            if(ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosSuperior) || ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosInferior))
+            {
+                this.msgErro = ex.getMessage();
+            }else
+            {
+                this.emCarencia = true;
+                new Log().excecao(ex);
+            }          
             return this;
         }
     }
+    public class EntradaDTO 
+    {
+        @AuraEnabled public Id idDoCaso                                  {get; set;}
+        @AuraEnabled public Id idDaConta                                 {get; set;}
+        @AuraEnabled public Date dataDeCheckIn                           {get; set;}
+        @AuraEnabled public Integer quantidadeDeQuartos                  {get; set;}
+        @AuraEnabled public List<HospedesDTO> hospedesDosQuartos         {get; set;}
+    }
 
+    public class HospedesDTO 
+    {
+        @AuraEnabled public Integer adultos {get; set;}
+        @AuraEnabled public List<CriancaDTO> criancas {get; set;}
+    }
+
+    public class CriancaDTO 
+    {
+        @AuraEnabled public Integer idade {get; set;}
+    }
+
+    // public class QuartosEscolhidosDTO 
+    // {
+    //     @AuraEnabled public Integer idDoQuarto {get; set;}
+    //     @AuraEnabled public Integer idDaTarifa {get; set;}
+    //     @AuraEnabled public Integer quantidade {get; set;}
+    // }
 }

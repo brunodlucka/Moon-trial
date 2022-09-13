@@ -137,7 +137,6 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         this.account = this.accountRepo.obterPorId(this.quote.SBQQ__Account__c);
         this.opportunity = this.opportunityRepo.obterPorId(this.quote.SBQQ__Opportunity2__c);
         this.contact = this.contactRepo.obterContatoPrincipalDa(this.account);
-        System.debug('Contaco:'+ this.contact);
     }
 
     private Boolean clienteCadastradoNaVindi(ClienteVindiCallout.Customer cliente) { return cliente != null;}

@@ -1,4 +1,4 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, track } from 'lwc';
 import {
     toastErro,
     toastAviso,
@@ -6,12 +6,18 @@ import {
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
 
+const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
+
+
 export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione o destino.';
     mensagemDeDataDeCheckInObrigatoria = 'Por favor, selecione a data de check-in.';
     mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro ao carregar os hotéis.';
+    mensagemDeErroDeIdadeDaCriancaObrigatoria = 'Por favor, indique a idade das crianças.';
     @api estruturaVertical = false;
+    @api recordId;
+    @api camposParaPreenchimentoAutomaticoPesquisa;
 
     dataDeCheckIn;
     dataDeCheckOut;
@@ -19,6 +25,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     quartos;
 
     carregandoHoteis = false;
+
+    connectedCallback() {
+        this.camposAutomatico();
+    }
 
     get codigoDaCidade() {
         if (this.destino.tipoRegistro === 'Cidades') {
@@ -71,20 +81,29 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     validarFormulario() {
         if (this.destino == null) {
             this.exibirMensagemDeDestinoObrigatorio();
-
+            
             return false;
         }
-
+        
         if (this.dataDeCheckIn == null) {
             this.exibirMensagemDeDataDeCheckInObrigatoria();
-
+            
             return false;
         }
-
+        
         if (this.dataDeCheckOut == null) {
             this.exibirMensagemDeDataDeCheckOutObrigatoria();
-
+            
             return false;
+        }
+        for(let hospede of this.quartos){
+            for(let crianca of hospede.criancas) {
+                if(!crianca.idade) {
+                    this.exibirMensagemDeIdadeDaCriancaObrigatoria();
+
+                    return false;
+                }
+            }
         }
 
         return true;
@@ -106,9 +125,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         toastErro(this.mensagemDeErroAoCarregarHoteis, this);
     }
 
+    exibirMensagemDeIdadeDaCriancaObrigatoria(){
+        toastAviso(this.mensagemDeErroDeIdadeDaCriancaObrigatoria, this);
+    }
+
     lancarEventoDeHoteisEncontrados(hoteis) {
         this.obterClassificacaoMinimaHotel(hoteis);
-        console.log('Disparou evento hoteis Encontrados');
         this.dispatchEvent(new CustomEvent('hoteisencontrados', {
             bubbles: true,
             composed: true,
@@ -181,25 +203,37 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     async obterDisponibilidadeDeHoteis() {
         this.carregandoHoteis = true;
-
         try {
-            const { hoteis } = await obterDisponibilidadeDeHoteis({
+             var result  = await obterDisponibilidadeDeHoteis({
                 requisicao: {
                     codigoDaCidade: this.codigoDaCidade,
                     codigoDoHotel: this.codigoDoHotel,
                     dataDeCheckIn: this.dataDeCheckIn,
                     dataDeCheckOut: this.dataDeCheckOut,
                     quartos: this.quartos,
-                }
+                },
+                idCaso : this.recordId
             });
+            if(result.erro) {
+                toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
+            }
 
-            this.lancarEventoDeHoteisEncontrados(hoteis);
+            this.lancarEventoDeHoteisEncontrados(result.hoteis);
         } catch (error) {
             console.error(error);
             this.exibirMensagemDeErroAoCarregarHoteis();
         }
 
         this.carregandoHoteis = false;
+    }
+
+    camposAutomatico() {
+        if(this.camposParaPreenchimentoAutomaticoPesquisa){
+            this.destino = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente;
+            this.dataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente;
+            this.dataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente;
+            this.quartos = this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente;
+        }
     }
 
     botaoPesquisarFoiClicado() {

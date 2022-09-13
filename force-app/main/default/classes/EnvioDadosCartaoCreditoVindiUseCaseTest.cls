@@ -182,7 +182,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         Test.startTest();
         EnvioDadosBancarioVindiUseCase.Resposta resposta = New EnvioDadosCartaoCreditoVindiUseCase(obterParametrosParaProcessoDeComunicacaoVindi(quote)).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
 
         System.assertEquals('VALIDACAO', resposta.status);
@@ -212,7 +212,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         Test.startTest();
         EnvioDadosBancarioVindiUseCase.Resposta resposta = New EnvioDadosCartaoCreditoVindiUseCase(obterParametrosParaProcessoDeComunicacaoVindi(quote)).iniciar();
-        System.debug(resposta);
+    
         Test.stopTest();
 
         System.assertEquals('VALIDACAO', resposta.status);

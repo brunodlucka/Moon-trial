@@ -13,6 +13,12 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         
         criarProdutos();
         
+        Administracao_Hotelaria__c pais = new Administracao_Hotelaria__c();
+        pais.Id_do_pais_Omnibees__c = '40';
+        pais.Moeda_corrente__c = 'Real';
+        pais.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.PAISES;
+        pais.Pais_Omnibees__c = 'Brazil';
+        insert pais;
         
         insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=109,Name='CodigoDolar');
         insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=34,Name='CodigoEuro');
@@ -39,7 +45,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         System.assertEquals('Este é um hotel qualquer', hotelEncapsulado.obterDescricaoDoHotel(), 'O hotel encapsulado deveria ter essa descrição');
     }
 
-    @isTest
+ 	@isTest
     public static void deveRetornarHoteisTest() {
         Administracao_Hotelaria__c cidadeSp = obterPrimeiraCidadeEncontrada();
 
@@ -52,7 +58,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             new DisponibilidadeHoteisOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()
         ).executar(requisicao);
-        System.debug('FLEX' + detalhesDosHoteis[0].obterClassificacao());
+        //System.debug('FLEX' + detalhesDosHoteis[0].obterClassificacao());
 
         System.assertEquals('Hotel Cert 1010', detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Hotel Cert 1010');
         System.assertEquals('Sao Paulo', detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
@@ -194,8 +200,8 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         System.assertEquals('https://imagem.com/Images/1054/Property/1054.jpg', detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
         System.assertEquals('Endereco do Hotel Cert 1054', detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
     }
-
-    @IsTest
+	
+    @isTest
     public static void deveFiltrarQuandoHotelNaoAceitarVoucher () {
         ObterDisponiblidadeHoteisOmnibeesUseCase obterDisponiblidadeHoteisOmnibeesUseCase = new ObterDisponiblidadeHoteisOmnibeesUseCase(
             new HotelNaoAceitaVoucherCalloutStub(),
@@ -211,46 +217,46 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         List<Product2> produtos = new List<Product2>();
         Product2 produto;
 		
-        produto = criarProduto(0, 161.37, 'BASICODUPLO');
+        produto = criarProduto(0, 10, 'BASICODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(0, 198.63, 'BASICOTRIPLO');
+        produto = criarProduto(0, 15, 'BASICOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(161.38, 271.26, 'COMPLETODUPLO');
+        produto = criarProduto(10.1, 20, 'COMPLETODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(198.64, 321.66, 'COMPLETOTRIPLO');
+        produto = criarProduto(15.1, 30, 'COMPLETOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(271.27, 381.15, 'IDEALDUPLO');
+        produto = criarProduto(20.1, 35, 'IDEALDUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(312.67, 444.69, 'IDEALTRIPLO');
+        produto = criarProduto(30.1, 40, 'IDEALTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(381.16, 558.49, 'EXCLUSIVODUPLO');
+        produto = criarProduto(35.1, 50, 'EXCLUSIVODUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(447.70, 618.30, 'EXCLUSIVOTRIPLO');
+        produto = criarProduto(40.1, 60, 'EXCLUSIVOTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(558.49, 758.49, 'REQUINTEDUPLO');
+        produto = criarProduto(50.1, 70, 'REQUINTEDUPLO');
         produtos.add(produto);
         
-        produto = criarProduto(618.31, 818.31, 'REQUINTETRIPLO');
+        produto = criarProduto(60.1, 80, 'REQUINTETRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(758.5, 958.5, 'PLUSDUPLO');
+        produto = criarProduto(70.1, 90, 'PLUSDUPLO');
         produtos.add(produto);
                 
-        produto = criarProduto(818.32, 1018.32, 'PLUSTRIPLO');
+        produto = criarProduto(80.1, 100, 'PLUSTRIPLO');
         produtos.add(produto);
         
-        produto = criarProduto(958.51, 1395, 'BLACKDUPLO');
+        produto = criarProduto(90.1, 103, 'BLACKDUPLO');
         produtos.add(produto);
         
-		produto = criarProduto(1018.33, 1460.09, 'BLACKTRIPLO');
+		produto = criarProduto(100.1, 140, 'BLACKTRIPLO');
         produtos.add(produto);
         
         insert produtos;
@@ -351,11 +357,11 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             return null;
         }
 
-        public Datetime getDataDeCheckIn() {
+        public Date getDataDeCheckIn() {
             return Date.today();
         }
 
-        public Datetime getDataDeCheckOut() {
+        public Date getDataDeCheckOut() {
             return Date.today().addDays(10);
         }
 
@@ -451,7 +457,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan> obterRatePlans() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan>{new RatePlansStub()};
         }
-
+        
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> obterRoomRatesComMenorTarifa() {
+            OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
+            return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
+        }
+        
+        public Integer obterCodigoPais() {return 12;}
         public String obterLatitudeDoHotel() {return '-23.5475';}
         public String obterLongitudeDoHotel() {return '-46.63611';}
     }
@@ -470,7 +482,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class RoomRateStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate {
+        Integer RoomStayCandidateRPH = 15;
+        Datetime EffectiveDate = System.Today();
+        Datetime ExpireDate = System.today().addDays(3);
+        Integer RatePlanID = 321;
+        Integer RoomID = 3555;
 
+        
         public Integer obterRoomId() {return 3555;}
         public Integer obterRatePlanId() {return 321;}
         public Decimal getTotalAfterTax() {return 165.25;}
@@ -487,7 +505,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties> obterPoliticasDeCancelamento() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties>{new CancelPenaltiesStub()};
         }
-
+        public Boolean aceitaPagamentoEmReal(){return true;}
+        public Boolean aceitaPagamentoEmDolar(){return true;}
+        public Boolean aceitaPagamentoEmEuro(){return true;}
+        public OmnibeesData.MealsIncluded obterMealsIncluded(){return OmnibeesDataFixture.criarMealsIncluded();}
         public Integer obterRatePlanId() {return 321;}
         public String obterRegimeDeAlimentacao() {return 'Refeição Completa';}
         public Boolean almocoIncluso() {return true;}
@@ -628,7 +649,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan> obterRatePlans() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan>{new RatePlansStub()};
         }
-
+        
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> obterRoomRatesComMenorTarifa() {
+            OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
+            return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
+        }
+		
+        public Integer obterCodigoPais(){return 12;}
         public String obterLatitudeDoHotel() {return '-23.5475';}
         public String obterLongitudeDoHotel() {return '-46.63611';}
     }
@@ -689,6 +716,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan> obterRatePlans() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan>{new RatePlansStub()};
         }
+        
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> obterRoomRatesComMenorTarifa() {
+            OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
+            return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
+        }
+		
+        public Integer obterCodigoPais(){return 12;}
 
         public String obterLatitudeDoHotel() {return '-25.5475';}
         public String obterLongitudeDoHotel() {return '-49.63611';}
@@ -748,6 +782,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan> obterRatePlans() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan>{new RatePlansStub()};
         }
+        
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> obterRoomRatesComMenorTarifa() {
+            OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
+            return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
+        }
+		
+        public Integer obterCodigoPais(){return 12;}
 
         public String obterLatitudeDoHotel() {return '-29.5475';}
         public String obterLongitudeDoHotel() {return '-53.63611';}
@@ -824,6 +865,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan> obterRatePlans() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan>{new RatePlansStub()};
         }
+        
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> obterRoomRatesComMenorTarifa() {
+            OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
+            return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
+        }
+		
+        public Integer obterCodigoPais(){return 12;}
 
         public String obterLatitudeDoHotel() {return '-35.5475';}
         public String obterLongitudeDoHotel() {return '-58.63611';}

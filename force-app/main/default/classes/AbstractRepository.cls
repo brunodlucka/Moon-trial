@@ -1,9 +1,6 @@
 public abstract inherited sharing class AbstractRepository {
 
     public virtual  object cadastrar(List<SObject> Objs) {
-        if(Objs?.isEmpty())
-            throw new GenericException('Você está tentando inserir uma lista de sObjects vazia!');
-
         insert Objs;
         return Objs;
     }

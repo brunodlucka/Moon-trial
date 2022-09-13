@@ -12,8 +12,6 @@ public with sharing class MultiHttpCalloutMock implements HttpCalloutMock{
 
     public HTTPResponse respond(HTTPRequest req){
         HttpCalloutMock mock = multList.get(req.getEndpoint());
-        System.debug(req.getEndpoint());
-        System.debug(multList);
         if (mock != null){
             return mock.respond(req);
         } else{

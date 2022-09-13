@@ -13,16 +13,12 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
     }
 
     public HotelAvailResponse obter(ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao) {
-		system.debug('OLHA A REQUISICAO DO LWC-->' +requisicao);
         HotelAvailRequest disponibilidade = new HotelAvailRequestConverter().converterDa(requisicao);
-
         return enviar(disponibilidade);
     }
 
     public HotelAvailResponse obter(Entrada entrada) {
-		System.debug('entrada->>'+entrada);
         HotelAvailRequest disponibilidade = new HotelAvailRequestConverter().converterDa(entrada);
-		System.debug('disponibilidade->>'+disponibilidade);
         return enviar(disponibilidade);
     }
 
@@ -33,8 +29,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .setBody(JSON.serialize(disponibilidade).replace('"End_x"', '"End"'))
             .setHeader(disponibilidade.obterCabecalhos())
             .send();
-		System.debug('OLHA A DISPONIBILIDADE AQUI-->' + JSON.Serialize(disponibilidade));
-        System.debug('resposta da callout >>> ' + response.getBody());
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
     }
@@ -46,22 +40,22 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
     public class Entrada {
         private Integer codigoDoHotel;
         // private Integer codigoDaCidade;
-        private Datetime dataCheckIn;
-        private Datetime dataCheckOut;
+        private Date dataCheckIn;
+        private Date dataCheckOut;
         private List<HospedesOmnibees> hospedes;
         private String numeroDaReserva;
         private String numeroDoQuarto;
 
         public Integer getCodigoDoHotel() {return this.codigoDoHotel;}
-        public Datetime getDataDeCheckIn() {return this.dataCheckIn;}
-        public Datetime getDataDeCheckOut() {return this.dataCheckOut;}
+        public Date getDataDeCheckIn() {return this.dataCheckIn;}
+        public Date getDataDeCheckOut() {return this.dataCheckOut;}
         public List<HospedesOmnibees> getHospedes() {return this.hospedes;}
         public String getNumeroDaReserva() {return this.numeroDaReserva;}
         public String getNumeroDoQuarto() {return this.numeroDoQuarto;}
 
         public void setCodigoDoHotel(Integer codigoDoHotel) {this.codigoDoHotel = codigoDoHotel;}
-        public void setDataCheckIn(Datetime dataCheckIn) {this.dataCheckIn = dataCheckIn;}
-        public void setDataCheckOut(Datetime dataCheckOut) {this.dataCheckOut = dataCheckOut;}
+        public void setDataCheckIn(Date dataCheckIn) {this.dataCheckIn = dataCheckIn;}
+        public void setDataCheckOut(Date dataCheckOut) {this.dataCheckOut = dataCheckOut;}
         public void setHospedes(List<HospedesOmnibees> hospedes) {this.hospedes = hospedes;}
         public void setNumeroDaReserva(String numeroDaReserva) {this.numeroDaReserva = numeroDaReserva;}
         public void setNumeroDoQuarto(String numeroDoQuarto) {this.numeroDoQuarto = numeroDoQuarto;}
@@ -85,9 +79,9 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
             HotelSearchCriteria hotelSearchCriteria = new HotelSearchCriteria();
             Criterion criterion = new Criterion();
-            //criterion.TPA_Extensions = new TpaExtensions();
-            
-			hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
+            // criterion.TPA_Extensions = new TpaExtensions();
+
+            hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
 
             hotelAvailRequest.HotelSearchCriteria.Criterion = criterion;
@@ -102,7 +96,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return hotelAvailRequest;
         }
-       
 
         private Address converterEndereco(ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao) {
             Address address = new Address();
@@ -128,11 +121,10 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return new List<HotelRef>{hotelRef};
         }
 
-        private StayDateRange converterDatas(Datetime dataDeCheckIn, Datetime dataDeCheckOut) {
+        private StayDateRange converterDatas(Date dataDeCheckIn, Date dataDeCheckOut) {
             StayDateRange stayDateRange = new StayDateRange();
-            stayDateRange.Start = dataDeCheckIn.date();
-            stayDateRange.End_x = dataDeCheckOut.date();
-
+            stayDateRange.Start = dataDeCheckIn;
+            stayDateRange.End_x = dataDeCheckOut;
             return stayDateRange;
         }
 
@@ -355,10 +347,12 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         private Decimal AmountAfterTax { get; set; }
     }
 
-
+	@TestVisible
     private class PaymentPolicies {
+        @TestVisible
         private List<AcceptedPayment> AcceptedPayments { get; set; }
-
+		
+        @TestVisible
         private List<Integer> obterFormasDePagamentos(){
             List<Integer> formasDePagamento = new List<Integer>();
 
@@ -371,10 +365,13 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return formasDePagamento;
         }
     }
-
+	
+    @TestVisible
     private class AcceptedPayment {
+        @TestVisible
         private Integer GuaranteeTypeCode {get; set;}
-
+		
+        @TestVisible
         private Integer obterFormaDePagamento() {
             return GuaranteeTypeCode;
         }

@@ -81,7 +81,6 @@ public with sharing class ViewShareSurveyComponentController {
                     }
                 }
             }catch(Exception e){
-                System.debug('Exception:' + e.getMessage());
             }
             return sitesPicklist;
         }

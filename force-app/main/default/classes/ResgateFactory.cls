@@ -5,46 +5,76 @@
  */
 
 public class ResgateFactory {
-    public Resgate__c criarResgate (Carta_de_Credito__c cartaCredito) {
+    public Resgate__c criarResgate(Carta_de_Credito__c cartaCredito) {
         Resgate__c resgate = new Resgate__c();
-        resgate.Conta__c = (String)cartaCredito.Conta__c;
-        resgate.Caso__c = (String)cartaCredito.Caso__c;
+        resgate.Conta__c =(String)cartaCredito.Conta__c;
+        resgate.Caso__c =(String)cartaCredito.Caso__c;
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         resgate.recordTypeId = ConfiguracaoEmpresaUtils.DESC_MENSALIDADE_RESGATE_RT;
 
         return resgate;
     }
 
-    public Resgate__c criarResgate (CriarResgateInput entrada) {
+    public Resgate__c criarResgate(CriarResgateInput entrada) {
         Resgate__c resgate = new Resgate__c();
 
         resgate.Caso__c = entrada.obterIdDoCaso();
         resgate.Conta__c = entrada.obterIdDaConta();
         resgate.Numero_da_reserva__c = entrada.obterNumeroDaReserva();
         resgate.Status__c = entrada.obterStatus();
-        resgate.Id_Omnibees__c = entrada.obterUniqueID();
         resgate.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
+		resgate.Id_Omnibees__c = entrada.obterUniqueID();
+        
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        resgate.Data_Cancelamento_Gratis__c = entrada.obterDataCancelamentoGratis();
+        resgate.Check_in__c = entrada.obterDataDeCheckIn();
+        resgate.Check_out__c = entrada.obterDataDeCheckOut();
+        resgate.Administracao_Hotelaria__c = entrada.obterIdDaAdministracaoHotelaria();
+        resgate.Pontuacao_da_reserva__c = entrada.obterPontuacaoDaReserva();
+        resgate.Valor__c = entrada.obterValor();
+        resgate.Valor_da_reserva__c = entrada.obterValorDaReserva();
+
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/
 
         return resgate;
     }
 
-    public Item_de_resgate__c criarItemDeResgate (CriarItemDeResgateInput entrada) {
-        Item_de_resgate__c itemDeResgate = new Item_de_resgate__c();
+    public List<Item_de_resgate__c> criarItemDeResgate(List<CriarItemDeResgateInput> entrada) 
+    {
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/   
 
-        itemDeResgate.Resgate__c = entrada.obterIdDoResgate();
-        itemDeResgate.Check_in__c = entrada.obterDataDeCheckIn();
-        itemDeResgate.Check_out__c = entrada.obterDataDeCheckOut();
-        itemDeResgate.Administracao_Hotelaria__c = entrada.obterIdDaAdministracaoHotelaria();
-        itemDeResgate.Item__c = entrada.obterItem();
-        itemDeResgate.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
+        List<Item_de_resgate__c> lstItemDeResgate = new List<Item_de_resgate__c>();
+        for(CriarItemDeResgateInput itemInput: entrada)
+        {
+            Item_de_resgate__c itemDeResgate = new Item_de_resgate__c();
+            itemDeResgate.Resgate__c = itemInput.obterIdDoResgate();
+            itemDeResgate.Item__c = itemInput.obterItem();
+            itemDeResgate.RoomId__c = itemInput.obterRoomId();
+            itemDeResgate.RecordTypeId = itemInput.obterIdDoTipoDeRegistro();
+            itemDeResgate.Nome_do_quarto__c = itemInput.obterNomeDoQuarto();
+            itemDeResgate.Descricao_do_quarto__c = itemInput.obterDescricaoDoQuarto();
+            itemDeResgate.Politica_de_cancelamento__c = itemInput.obterPoliticaDeCancelamento();
+            itemDeResgate.Regime_de_alimentacao__c = itemInput.obterRegimeDeAlimentacao();
 
-        // TODO: remover isso
-        itemDeResgate.CNPJ__c = '40367910000121';
+            lstItemDeResgate.add(itemDeResgate);
+        }
 
-        return itemDeResgate;
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/
+
+        return lstItemDeResgate;
     }
 
-    public class CriarResgateInput {
+    public class CriarResgateInput 
+    {
         private Id idDoTipoDeRegistro;
         private Id idDoCaso;
         private Id idDaConta;
@@ -52,109 +82,277 @@ public class ResgateFactory {
         private String status;
         private String uniqueID;
 
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        private Date dataCancelamentoGratis;
+        private Datetime dataDeCheckIn;
+        private Datetime dataDeCheckOut;
+        private Id idDaAdministracaoHotelaria;
+        private Decimal pontuacaoDaReserva;
+        private Decimal valor;
+        private Decimal valorDaReserva;
+        private Integer codigoHotel;
+
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/
+
         public void definirUniqueID (String uniqueID) {
             this.uniqueID = uniqueID;
         }
 
-        public void definirTipoDeRegistroComoResgate () {
-            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        public void definirCodigoHotel (Integer codigoHotel) {
+            this.codigoHotel = codigoHotel;
         }
 
-        public void definirIdDoCaso (Id idDoCaso) {
-            this.idDoCaso = idDoCaso;
-        }
-
-        public void definirIdDaConta (id idDaConta) {
-            this.idDaConta = idDaConta;
-        }
-
-        public void definirStatusComoConfirmado () {
-            this.status = ResgatePickListsValues.CONFIRMADO;
-        }
-
-        public void definirNumeroDaReserva (String numeroDaReserva) {
-            this.numeroDaReserva = numeroDaReserva;
+        private Integer obterCodigoHotel() {
+            return this.codigoHotel;
         }
 
         private String obterUniqueID() {
             return this.uniqueID;
         }
+        
+        public void definirTipoDeRegistroComoResgate() {
+            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        }
 
-        private Id obterIdDoCaso () {
+        public void definirIdDoCaso(Id idDoCaso) {
+            this.idDoCaso = idDoCaso;
+        }
+
+        public void definirIdDaConta(id idDaConta) {
+            this.idDaConta = idDaConta;
+        }
+
+        public void definirStatusComoConfirmado() {
+            this.status = ResgatePickListsValues.CONFIRMADO;
+        }
+
+        public void definirNumeroDaReserva(String numeroDaReserva) {
+            this.numeroDaReserva = numeroDaReserva;
+        }
+
+        private Id obterIdDoCaso() {
             return idDoCaso;
         }
 
-        private Id obterIdDaConta () {
+        private Id obterIdDaConta() {
             return idDaConta;
         }
 
-        private Id obterIdDoTipoDeRegistro () {
+        private Id obterIdDoTipoDeRegistro() {
             return idDoTipoDeRegistro;
         }
 
-        private String obterNumeroDaReserva () {
+        private String obterNumeroDaReserva() {
             return numeroDaReserva;
         }
 
-        private String obterStatus () {
+        private String obterStatus() {
             return status;
         }
-    }
 
-    public class CriarItemDeResgateInput {
-        private Id idDoTipoDeRegistro;
-        private Id idDoResgate;
-        private String item;
-        private Date dataDeCheckIn;
-        private Date dataDeCheckOut;
-        private Id idDaAdministracaoHotelaria;
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/         
 
-        public void definirTipoDeRegistroComoHotelReservaClubeMontreal () {
-            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT;
+        public void definirDataCancelamentoGratis(Date dataCancelamentoGratis) {
+            this.dataCancelamentoGratis = dataCancelamentoGratis;
         }
 
-        public void definirIdDoResgate (Id idDoResgate) {
-            this.idDoResgate = idDoResgate;
+        public void definirDataDeCheckIn(Date dataDeCheckIn, String horarioDeCheckIn) 
+        {
+            this.dataDeCheckIn = convertDatetime(dataDeCheckIn, horarioDeCheckIn);
         }
 
-        public void definirItemComoHospedagem () {
-            this.item = ItemDeResgatePickListsValues.ITEM_HOSPEDAGEM;
-        } 
-
-        public void definirDataDeCheckIn (Date dataDeCheckIn) {
-            this.dataDeCheckIn = dataDeCheckIn;
+        public void definirDataDeCheckOut(Date dataDeCheckOut, String horarioDeCheckOut){
+            this.dataDeCheckOut = convertDatetime(dataDeCheckOut, horarioDeCheckOut);
         }
 
-        public void definirDataDeCheckOut (Date dataDeCheckOut) {
-            this.dataDeCheckOut = dataDeCheckOut;
-        }
-        
-        public void definirIdDaAdministracaoHotelaria (Id idDaAdministracaoHotelaria) {
+        public void definirIdDaAdministracaoHotelaria(Id idDaAdministracaoHotelaria) {
             this.idDaAdministracaoHotelaria = idDaAdministracaoHotelaria;
+        }             
+        
+        public void definirPontuacaoDaReserva(Decimal pontuacaoDaReserva) {
+            this.pontuacaoDaReserva = pontuacaoDaReserva * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
         }
 
-        private Id obterIdDoResgate () {
-            return idDoResgate;
+        public void definirValor(Decimal valor) {
+            this.valor = valor;
         }
 
-        private Date obterDataDeCheckIn () {
+        public void definirValorDaReserva(Decimal valorDaReserva) {
+            this.valorDaReserva = valorDaReserva;
+        }        
+        
+        private Date obterDataCancelamentoGratis() {
+            return dataCancelamentoGratis;
+        }
+
+        private Datetime obterDataDeCheckIn() {
             return dataDeCheckIn;
         }
 
-        private Date obterDataDeCheckOut () {
+        private Datetime obterDataDeCheckOut() {
             return dataDeCheckOut;
         }
 
-        private Id obterIdDoTipoDeRegistro () {
-            return idDoTipoDeRegistro;
-        }
-
-        private Id obterIdDaAdministracaoHotelaria () {
+        private Id obterIdDaAdministracaoHotelaria() {
             return idDaAdministracaoHotelaria;
         }
 
-        private String obterItem () {
+        private Decimal obterPontuacaoDaReserva() {
+            return pontuacaoDaReserva;
+        }        
+
+        private Decimal obterValor() {
+            return valor;
+        }   
+
+        private Decimal obterValorDaReserva() {
+            return valorDaReserva;
+        }           
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/
+        
+    }
+
+    public class CriarItemDeResgateInput 
+    {
+        private Id idDoTipoDeRegistro;
+        private Id idDoResgate;
+        private String item;
+
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        private String nomeDoQuarto;
+        private String descricaoDoQuarto;
+        private String politicaDeCancelamento;
+        private String regimeDeAlimentacao;
+        private Integer quantidadeQuartos;
+        private Integer roomId;
+        
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/        
+
+        public void definirTipoDeRegistroComoHotelReservaClubeMontreal() {
+            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT;
+        }
+
+        public void definirIdDoResgate(Id idDoResgate) {
+            this.idDoResgate = idDoResgate;
+        }
+
+        public void definirItemComoHospedagem() {
+            this.item = ItemDeResgatePickListsValues.ITEM_HOSPEDAGEM;
+        } 
+
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        public void definirNomeDoQuarto(String nomeDoQuarto) {
+            this.nomeDoQuarto = nomeDoQuarto;
+        }
+
+        public void definirDescricaoDoQuarto(String descricaoDoQuarto) {
+            this.descricaoDoQuarto = descricaoDoQuarto;
+        }
+
+        public void definirPoliticaDeCancelamento(String politicaDeCancelamento) {
+            this.politicaDeCancelamento = politicaDeCancelamento;
+        }
+        
+        public void definirRegimeDeAlimentacao(String regimeDeAlimentacao) {
+            this.regimeDeAlimentacao = regimeDeAlimentacao;
+        }
+        
+        public void definirQuantidadeQuartos(Integer quantidadeQuartos) {
+            this.quantidadeQuartos = quantidadeQuartos;
+        }
+        
+        public void definirRoomId(Integer roomId) {
+            this.roomId = roomId;
+        }
+
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/   
+
+
+        private Id obterIdDoResgate() {
+            return idDoResgate;
+        }
+        
+        public Integer obterQuantidadeQuartos(){
+            return quantidadeQuartos;
+        }
+        
+        public Integer obterRoomId(){
+            return roomId;
+        }
+
+        private Id obterIdDoTipoDeRegistro() {
+            return idDoTipoDeRegistro;
+        }
+
+        private String obterItem() {
             return item;
         }
+
+        /***********************************************/
+        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+        /***********************************************/
+
+        private String obterNomeDoQuarto() {
+            return nomeDoQuarto;
+        }
+
+        private String obterDescricaoDoQuarto() {
+            return descricaoDoQuarto;
+        }
+
+        private String obterPoliticaDeCancelamento() {
+            return politicaDeCancelamento;
+        }
+        
+        private String obterRegimeDeAlimentacao() {
+            return regimeDeAlimentacao;
+        }    
+
+        /***********************************************/
+        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+        /***********************************************/           
     }
+
+
+    /**
+     * @Author: Daniel Fehnle
+     * @Descrição: Método útil com propósito de converter para data/hora com hora a ser especificada
+     * @Data: 18/08/2022
+     */
+    private static Datetime convertDatetime(Date dtInput, String strTime)
+    {
+        List<String> splitTime = strTime.split(' ');
+        List<String> splitTime2 = splitTime[0].split(':');
+        Integer horaAtualizada = Integer.valueOf(splitTime2[0]) + 0;
+
+        if(splitTime[1].indexOf('PM') != -1)
+        {
+            horaAtualizada += 12;
+        }
+
+        Time timeChange = Time.newInstance(horaAtualizada,Integer.valueOf(splitTime2[1]),0,0);
+
+        Datetime dtToReturn = Datetime.newInstance(dtInput, timeChange);
+        return dtToReturn;
+    }
+
 }
