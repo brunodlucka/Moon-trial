@@ -5,7 +5,6 @@ import criarProtocoloECaso from '@salesforce/apex/ConfirmarReservaController.cri
 import reservaEmProcessamento from '@salesforce/apex/ConfirmarReservaController.reservaEmProcessamento';
 import validacaoReserva from '@salesforce/apex/ConfirmarReservaController.validacaoReserva';
 import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
-//import consultarInadimplencia from '@salesforce/apex/AvisoInadimplenciaController.consultarInadimplencia'; // vai ser tratado pela classe ConfirmarReservaController
 import obterIdContratoPai from '@salesforce/apex/AvisoInadimplenciaController.obterIdContratoPai';
 
 import msgProcessamentoMarcacaoReserva            from '@salesforce/label/c.msgProcessamentoMarcacaoReserva';
