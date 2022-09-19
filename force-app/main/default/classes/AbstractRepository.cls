@@ -2,6 +2,7 @@ public abstract inherited sharing class AbstractRepository {
 
     public virtual  object cadastrar(List<SObject> Objs) {
         //
+        //
         insert Objs;
         return Objs;
     }
