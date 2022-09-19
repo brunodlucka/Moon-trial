@@ -1,7 +1,7 @@
 const getCardFlag = function(cardnumber) {
 
     var cardnumber = cardnumber.replace(/[^0-9]+/g, '');
-
+    // alterado pra teste
     var cards = {
         visa      : /^4[0-9]{12}(?:[0-9]{3})/,
         mastercard : /^5[1-5][0-9]{14}/,
