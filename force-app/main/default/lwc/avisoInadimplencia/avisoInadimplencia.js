@@ -20,6 +20,7 @@ export default class AvisoInadimplencia extends NavigationMixin(LightningElement
     possuiFaturasEmAberto = false;
 
     async connectedCallback(){
+        //alterei
         this.possuiFaturasEmAberto = await consultarInadimplencia({'recordId' : this.recordId});
     }
 

@@ -6,7 +6,7 @@
 public class AccountTriggerHandler {
     public Map<Id, Account> oldRecordMap;
     public List<Account> newRecordList;
-
+    //
     public AccountTriggerHandler() {
         this.oldRecordMap = new Map<Id, Account>();
         this.newRecordList = new List<Account>();
