@@ -6,7 +6,7 @@
 
 public class AccountPickListsValues {
 
-    //Status__c
+    //Status__c//
     public static final String ATIVO = 'Ativo';
     //Status__c
     
