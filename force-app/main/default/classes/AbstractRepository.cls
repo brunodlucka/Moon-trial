@@ -1,7 +1,7 @@
 public abstract inherited sharing class AbstractRepository {
 
     public virtual  object cadastrar(List<SObject> Objs) {
-        Database.insert(Objs, true);
+        Database.insert(Objs);
         return Objs;
     }
 
