@@ -6,6 +6,7 @@ public class AbstractRepositoryTest {
         Account conta = TestUtils.criarConta(false);
         
         Test.startTest();
+        //comment
         AccountRepository contaRepo = new AccountRepository();
         contaRepo.cadastrar(new List<SObject>{conta});
         Test.stopTest();
