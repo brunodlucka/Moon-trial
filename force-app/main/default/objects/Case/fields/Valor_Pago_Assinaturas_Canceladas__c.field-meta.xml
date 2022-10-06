@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_Pago_Assinaturas_Canceladas__c</fullName>
+    <description>17-03-2022 - Bruno Pereira
+Campo utilizado para exibir as informações de valor pago pelo cliente na(s) Assinatura(s) que foram canceladas neste caso.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo utilizado para exibir as informações de valor pago pelo cliente na(s) Assinatura(s) que foram canceladas neste caso.</inlineHelpText>
+    <label>Valor pago</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

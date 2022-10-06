@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Idade_Obrigatoria_Para_Crianca</fullName>
+    <active>true</active>
+    <description>O campo &quot;idade&quot; deve estar preenchido quando o tipo de hóspede for &quot;criança&quot;.</description>
+    <errorConditionFormula>AND(TEXT(Tipo__c) == &quot;Criança&quot;, ISBLANK(Idade__c))</errorConditionFormula>
+    <errorDisplayField>Idade__c</errorDisplayField>
+    <errorMessage>O preenchimento da idade é obrigatório para crianças.</errorMessage>
+</ValidationRule>

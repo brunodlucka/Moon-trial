@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ressarcimento_numero_nota_fiscal</fullName>
+    <active>true</active>
+    <description>31/03/2022 - Léo Araujo
+Um resgate de ressarcimento não pode ser concluído sem que o campo &quot;Número da nota fiscal&quot; esteja preenchido.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &quot;Ressarcimento&quot;,
+    ISBLANK(Numero_da_nota_fiscal__c),
+    ISPICKVAL(Status__c, &quot;Concluído&quot;)
+    )</errorConditionFormula>
+    <errorMessage>Não é possível concluir o resgate sem que o campo &quot;Número da nota fiscal&quot; esteja preenchido.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReconcileAmount_SAP__c</fullName>
+    <description>26/05/2022 - Gabriel Oliveira
+
+Campo criado para armazenar o valor do campo ReconcileAmount utilizado na integração para reconciliação de cartas de crédito no SAP. 
+
+Por enquanto, o campo é preenchido apenas no processo de redução de diárias, podendo ser utilizado futuramente em outros cenários de manutenção de assinatura.
+
+Este campo foi criado pois não foi possível utilizar o campo Valor_resgatado__c, dado que este é um campo do tipo roll-up summary preenchido somente após a criação do registro de Resgate de Crédito, e como o disparado da integração de Reconciliação no SAP é feita a partir de uma trigger da Carta de Crédito, o Resgate de Crédito ainda não foi criado e, consequentemente, o campo não foi preenchido.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Armazena o valor do campo ReconcileAmount utilizado na integração para reconciliação de cartas de crédito no SAP.</inlineHelpText>
+    <label>Reconcile Amount SAP</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

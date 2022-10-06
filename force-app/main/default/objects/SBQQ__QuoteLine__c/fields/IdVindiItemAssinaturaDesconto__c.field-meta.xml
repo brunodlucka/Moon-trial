@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IdVindiItemAssinaturaDesconto__c</fullName>
+    <description>13/01/22 - Gabriel Oliveira
+Campo para armazenar o Id de desconto da Vindi para cada Item da Assinatura.</description>
+    <externalId>false</externalId>
+    <label>Id Vindi Item Assinatura Desconto</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_do_pacote__c</fullName>
+    <description>Iago Silva - 20/01/2022: Campo para totalizar os valores das diárias utilizadas</description>
+    <externalId>false</externalId>
+    <label>Valor do pacote</label>
+    <summarizedField>Item_de_resgate__c.Valor__c</summarizedField>
+    <summaryForeignKey>Item_de_resgate__c.Resgate__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

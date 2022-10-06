@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fila__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Informe a fila de atendimento deste caso.</inlineHelpText>
+    <label>Fila</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Agência de Viagens</fullName>
+                <default>false</default>
+                <label>Agência de Viagens</label>
+            </value>
+            <value>
+                <fullName>Cobrança</fullName>
+                <default>false</default>
+                <label>Cobrança</label>
+            </value>
+            <value>
+                <fullName>Contas a Pagar</fullName>
+                <default>false</default>
+                <label>Contas a Pagar</label>
+            </value>
+            <value>
+                <fullName>Contas a Receber</fullName>
+                <default>false</default>
+                <label>Contas a Receber</label>
+            </value>
+            <value>
+                <fullName>Ouvidoria</fullName>
+                <default>false</default>
+                <label>Ouvidoria</label>
+            </value>
+            <value>
+                <fullName>Pedido de Cancelamento Pendente</fullName>
+                <default>false</default>
+                <label>Pedido de Cancelamento Pendente</label>
+            </value>
+            <value>
+                <fullName>Portal Hoteleiro</fullName>
+                <default>false</default>
+                <label>Portal Hoteleiro</label>
+            </value>
+            <value>
+                <fullName>Retaguarda</fullName>
+                <default>false</default>
+                <label>Retaguarda</label>
+            </value>
+            <value>
+                <fullName>Retenção</fullName>
+                <default>false</default>
+                <label>Retenção</label>
+            </value>
+            <value>
+                <fullName>Suporte ao Cliente</fullName>
+                <default>false</default>
+                <label>Suporte ao Cliente</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reserva_utilizada__c</fullName>
+    <description>24/08/2022 - Léo Araujo
+Campo utilizado para indicar se uma reserva foi utilizada.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+				AND(
+								RecordType.DeveloperName = &quot;Reserva_Clube_Montreal&quot;,
+								Check_out__c &lt;= NOW(),
+								OR(
+												ISPICKVAL(Status__c, &quot;Confirmado&quot;),
+												ISPICKVAL(Status__c, &quot;Utilizado&quot;)
+												)
+								),
+				TRUE,
+				FALSE
+				)</formula>
+    <inlineHelpText>Indica se uma reserva foi utilizada.</inlineHelpText>
+    <label>Reserva utilizada</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credito_de_Upgrade__c</fullName>
+    <description>Campo utilizado quando um Caso gera uma Assinatura de Upgrade. Este caso é vinculado a oportunidade do tipo Upgrade</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo utilizado quando um Caso gera uma Assinatura de Upgrade. Este caso é vinculado a oportunidade do tipo Upgrade</inlineHelpText>
+    <label>Crédito de Upgrade</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

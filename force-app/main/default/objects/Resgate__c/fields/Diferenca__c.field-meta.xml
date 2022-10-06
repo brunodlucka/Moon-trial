@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Diferenca__c</fullName>
+    <description>Iago Silva - 20/01/2022: Campo para calcular a possivel diferença a ser cobrada do cliente (Credito convertido - Valor do pacote).</description>
+    <externalId>false</externalId>
+    <formula>(Valor_do_pacote__c - Credito_convertido__c - Resgates_de_credito__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Quando o valor for maior que 5 reais, será gerada fatura na Vindi.</inlineHelpText>
+    <label>Diferença a pagar</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

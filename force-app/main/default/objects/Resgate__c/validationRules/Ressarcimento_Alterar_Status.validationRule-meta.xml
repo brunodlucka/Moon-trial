@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ressarcimento_Alterar_Status</fullName>
+    <active>true</active>
+    <description>08/04/2022 - Léo Araujo
+Somente perfis com a permissão personalizada &quot;Resgate_Ressarcimento_Acesso_Edicao&quot; podem alterar o status de resgates do tipo ressarcimento.</description>
+    <errorConditionFormula>AND(
+				RecordType.DeveloperName = &quot;Ressarcimento&quot;,
+				ISCHANGED(Status__c),
+				NOT($Permission.Resgate_Ressarcimento_Acesso_Edicao)
+				)</errorConditionFormula>
+    <errorMessage>Este perfil não pode alterar o status do resgate.</errorMessage>
+</ValidationRule>

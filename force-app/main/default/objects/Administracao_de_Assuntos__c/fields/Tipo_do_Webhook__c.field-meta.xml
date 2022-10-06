@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo_do_Webhook__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>12/11/21 - Gabriel Oliveira
+Código para referência do Assunto via Apex</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Código para referência do Assunto via Apex. Não alterar!</inlineHelpText>
+    <label>Tipo do Webhook</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

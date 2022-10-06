@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Ulitma_Analise_Credito__c</fullName>
+    <description>15-12-2021 - Bruno Pereira
+Campo com a ultima data de Analise de Credito.</description>
+    <externalId>false</externalId>
+    <label>Data da Ulitma Analise de Crédito</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

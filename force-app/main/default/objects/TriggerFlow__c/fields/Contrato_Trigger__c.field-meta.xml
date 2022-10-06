@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_Trigger__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>04-01-2022 - Bruno Pereira
+Campo Utilizado na US 2105394 - API SAP - Criação da Assinatura.</description>
+    <externalId>false</externalId>
+    <label>Contrato Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

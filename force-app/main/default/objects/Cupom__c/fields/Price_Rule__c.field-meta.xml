@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Price_Rule__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Referencia a regra de preço envolvida no desconto.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Informe a regra de preço utilizada no cupom.</inlineHelpText>
+    <label>Regra de preço</label>
+    <referenceTo>SBQQ__PriceRule__c</referenceTo>
+    <relationshipLabel>Cupons</relationshipLabel>
+    <relationshipName>Cupons</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

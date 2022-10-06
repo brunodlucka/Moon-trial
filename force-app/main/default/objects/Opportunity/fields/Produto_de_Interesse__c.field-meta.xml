@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Produto_de_Interesse__c</fullName>
+    <description>06/09/21 - Léo Araujo
+Campo utilizado para identificar produtos de interesse baseados nos produtos oferecidos pela Montreal.</description>
+    <externalId>false</externalId>
+    <label>Produto de Interesse</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Produto_de_Interesse</valueSetName>
+    </valueSet>
+</CustomField>

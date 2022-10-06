@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CriadoNoSAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>23/03/22 - Gabriel Oliveira
+Campo booleano que será marcado como verdadeiro quando um processo de Conversão for concluído e os todos os pedidos de compra e venda forem criados com sucesso no SAP</description>
+    <externalId>false</externalId>
+    <label>Criado no SAP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

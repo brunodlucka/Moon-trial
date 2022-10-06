@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContextoTeste__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>22/03/22 - Gabriel Oliveira
+Campo para verificar se o que está sendo executado é uma classe de teste e assim, NÃO disparar o flow de criação de usuário na comunidade.</description>
+    <externalId>false</externalId>
+    <label>Contexto teste</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

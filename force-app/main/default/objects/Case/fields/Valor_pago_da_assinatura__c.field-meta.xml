@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_pago_da_assinatura__c</fullName>
+    <description>08/02 Fernando
+Campo para gravar valor pago da assinatura durante processo de manutenção de assinatura</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Valor pago da assinatura que está recebendo a manutenção.</inlineHelpText>
+    <label>Valor pago da assinatura</label>
+    <precision>8</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

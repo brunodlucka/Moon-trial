@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conversao_Controle_de_fases</fullName>
+    <active>true</active>
+    <description>Iago Silva - 26/01/2022:  Impede que o usuário pule ou regrida fases do caminho de resgate de conversão.</description>
+    <errorConditionFormula>AND(
+					$Profile.Name &lt;&gt; &quot;Administrador do sistema&quot;,
+				 RecordType.Name = &quot;Conversão&quot;,
+OR(
+AND(
+				NOT(ISPICKVAL( PRIORVALUE ( Status__c), &quot;Novo&quot;)),
+				ISPICKVAL(Status__c, &quot;Novo&quot;)
+				),
+AND(
+			ISPICKVAL( PRIORVALUE ( Status__c), &quot;Novo&quot;),
+			ISPICKVAL(Status__c, &quot;Concluído&quot;)
+	)
+	)
+				
+)</errorConditionFormula>
+    <errorMessage>Não é possível pular fases ou regredir fases.</errorMessage>
+</ValidationRule>

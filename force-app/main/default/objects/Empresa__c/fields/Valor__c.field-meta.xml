@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor__c</fullName>
+    <description>06/01/2021 - John Lima
+Valor do parâmetro de configuração</description>
+    <externalId>false</externalId>
+    <label>Valor</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

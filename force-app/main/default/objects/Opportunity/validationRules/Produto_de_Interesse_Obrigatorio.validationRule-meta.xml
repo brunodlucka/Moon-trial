@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Produto_de_Interesse_Obrigatorio</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ ISPICKVAL( LeadSource , &quot;Telefone&quot;) || ISPICKVAL( LeadSource , &quot;RD Station&quot;) || ISPICKVAL( LeadSource , &quot;Redes Sociais&quot;) || ISPICKVAL( LeadSource , &quot;Whatsapp&quot;),
+ ISBLANK(TEXT(Produto_de_Interesse__c))
+)</errorConditionFormula>
+    <errorMessage>O campo Produto de Interesse deve ser preenchido.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campo_Descricao_para_casos_de_Ouvidoria</fullName>
+    <active>true</active>
+    <description>Torna o campo Descrição para casos de Ouvidoria obrigatorio</description>
+    <errorConditionFormula>AND(
+ ISPICKVAL(Tema__c, &quot;Ouvidoria&quot;),  
+ ISBLANK(Description)     
+)</errorConditionFormula>
+    <errorDisplayField>Description</errorDisplayField>
+    <errorMessage>Para casos de Ouvidoria, o campo &apos;Descrição&apos; não pode estar vazio</errorMessage>
+</ValidationRule>

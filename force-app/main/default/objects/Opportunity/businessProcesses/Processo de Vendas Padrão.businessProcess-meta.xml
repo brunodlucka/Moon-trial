@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Processo de Vendas Padrão</fullName>
+    <description>22/03/2022 - Bruno Pereira. Processo de vendas padrão na Oportunidade</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Aguardando Aceite</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Análise de Crédito</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Cotação Criada</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Fechado Ganho</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Fechado Perdido</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Negociação</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Oportunidade Nova</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Pendente</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Validação de Dados Bancários</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Op_Aceita_Nao_Volta_Fase</fullName>
+    <active>true</active>
+    <description>Se a oportunidade foi aceita pelo vendedor via  botão &quot;Aceitar Oportunidade&quot;, a mesma não deverá voltar de fase.</description>
+    <errorConditionFormula>AND(ISCHANGED(StageName),
+    ISPICKVAL(StageName, &apos;Oportunidade Nova&apos;),
+				 Controle_Fluxo_Aceitar_Oportunidadee__c = true
+      )</errorConditionFormula>
+    <errorMessage>Após aceite, a Oportunidade não pode voltar a fase anterior a &quot;Negociação&quot;.</errorMessage>
+</ValidationRule>

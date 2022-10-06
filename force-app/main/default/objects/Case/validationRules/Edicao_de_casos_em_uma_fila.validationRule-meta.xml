@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edicao_de_casos_em_uma_fila</fullName>
+    <active>true</active>
+    <description>11/04/2022 - Léo Araujo
+Casos em fila não podem ser editados.</description>
+    <errorConditionFormula>AND(
+				NOT($Permission.Finalizacao_de_Casos_de_Cobranca_Inadimplente),
+    NOT(ISBLANK(Owner:Queue.OwnerId)),
+    NOT($Profile.Name == &apos;PushWebHook Perfil&apos;), 
+				OR(
+								ISCHANGED(Id_Fatura_Vindi__c),
+								ISCHANGED(Protocolo__c),
+								ISCHANGED(Status),
+								ISCHANGED(Description),
+								ISCHANGED(ContactId)
+								)
+				)</errorConditionFormula>
+    <errorMessage>É necessário ser proprietário do caso para poder editá-lo.</errorMessage>
+</ValidationRule>

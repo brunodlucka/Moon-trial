@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conta_Flow__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>29/04/2022 - Gabriel Oliveira
+Quando desativado, significa que será ignorado os flows do objeto conta que olham pra esse campo.</description>
+    <externalId>false</externalId>
+    <label>Conta Flow</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

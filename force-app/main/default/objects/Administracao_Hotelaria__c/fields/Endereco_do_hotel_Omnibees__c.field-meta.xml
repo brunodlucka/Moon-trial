@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Endereco_do_hotel_Omnibees__c</fullName>
+    <description>17/08/2022 - Léo Araujo
+Endereço do hotel retornado da consulta na API Omnibees HotelSearch (Property-&gt; HotelRef -&gt; HotelCode).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Endereço do hotel retornado da consulta na API Omnibees HotelSearch.</inlineHelpText>
+    <label>Endereço do hotel Omnibees</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Em_Analise_de_Credito__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>07/10/2021 - Fernando
+Campo utilizado para informar se uma oportunidade está em processo de Análise de Crédito ou não.</description>
+    <externalId>false</externalId>
+    <label>Em Análise de Crédito</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

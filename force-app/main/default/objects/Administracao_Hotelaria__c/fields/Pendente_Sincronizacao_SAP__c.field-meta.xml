@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pendente_Sincronizacao_SAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>US 2417125 - Benedito Reis Junior
+Campo utilizado para selecionar registros que devem ser enviados para o SAP.</description>
+    <externalId>false</externalId>
+    <label>Pendente Sincronização SAP</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nivel_de_atendimento__c</fullName>
+    <description>Iago Silva - 22/11/2021: Campo criado para indicar o nível de atendimento do caso ao usuário.</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Assunto__r.Nivel_de_atendimento__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Nível de atendimento</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

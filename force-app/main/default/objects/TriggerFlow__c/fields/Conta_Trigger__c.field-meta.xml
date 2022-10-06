@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conta_Trigger__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>01/11/2021 - Este campo serve para deixar ativo a trigger do objeto Conta, assim, toda fez que for atualizado no salesforce ele fará uma integração com os ambientes da Vindi e SAP.</description>
+    <externalId>false</externalId>
+    <label>Conta Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_de_hospede_obrigatorias</fullName>
+    <active>true</active>
+    <description>Iago Silva 26/01/2022: Torna o preenchiomento dos dados do hóspede obrigatório quando não informado o contato.</description>
+    <errorConditionFormula>OR(
+ ISNULL(Contato__c ),
+	AND(
+					ISNULL(Name),
+					ISNULL(Data_de_Nascimento__c )
+	)
+)</errorConditionFormula>
+    <errorMessage>Por favor informe um contato existente ou complete as informações do hóspede.</errorMessage>
+</ValidationRule>

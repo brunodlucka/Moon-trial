@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPFs_Duplicados</fullName>
+    <active>true</active>
+    <errorConditionFormula>Validador_CPF__c</errorConditionFormula>
+    <errorDisplayField>CPF__c</errorDisplayField>
+    <errorMessage>Já existe uma oportunidade cadastrada com o CPF informado.</errorMessage>
+</ValidationRule>

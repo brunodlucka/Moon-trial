@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_de_hospedagem_obrigatorias</fullName>
+    <active>true</active>
+    <description>Iago Silva - 26/01/2022: Regra para tornar os campos de check in e check out obrigatórias.
+Alteração - Gabriel Oliveira - 02/09/2022: Incluída condição para que a regra funcione apenas para o tipo de registro de Conversão.</description>
+    <errorConditionFormula>AND(
+    RecordType.DeveloperName = &apos;Conversao&apos;,
+				AND(
+								ISPICKVAL(Item__c, &apos;Hospedagem&apos;),
+								OR(
+            ISBLANK( Check_in__c ),
+            ISBLANK( Check_out__c )
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>Por favor preencha as informações de hospedagem.</errorMessage>
+</ValidationRule>

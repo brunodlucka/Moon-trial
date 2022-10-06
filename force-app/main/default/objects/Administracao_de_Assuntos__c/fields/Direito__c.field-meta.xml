@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Direito__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Iago Silva 12/11/2021 - Campo necessário para definir o sla de resolução do caso.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Informe o SLA aplicável ao assunto.</inlineHelpText>
+    <label>Direito (SLA)</label>
+    <referenceTo>Entitlement</referenceTo>
+    <relationshipLabel>Administrações de Assuntos</relationshipLabel>
+    <relationshipName>Administra_es_de_Assuntos</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

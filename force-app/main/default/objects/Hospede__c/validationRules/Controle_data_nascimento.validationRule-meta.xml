@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Controle_data_nascimento</fullName>
+    <active>true</active>
+    <description>Iago Silva - 26/01/2022: Impede que o usário informe uma data de nascimento futura</description>
+    <errorConditionFormula>Data_de_Nascimento__c &gt;  TODAY()</errorConditionFormula>
+    <errorMessage>Por favor revise a data de nascimento informada.</errorMessage>
+</ValidationRule>

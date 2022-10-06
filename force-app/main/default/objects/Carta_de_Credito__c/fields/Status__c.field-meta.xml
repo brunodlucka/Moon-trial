@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <description>18/02/2022 - Léo Araujo
+Campo criado para demonstrar se o status da carta de crédito é &quot;Válida&quot; ou &quot;Expirada&quot;.</description>
+    <externalId>false</externalId>
+    <formula>IF(Data_de_validade__c &lt; TODAY(), &quot;Expirada&quot;, &quot;Válida&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Caso a data de validade seja menor que hoje, a carta de crédito está expirada. Caso contrário, a carta de crédito está válida.</inlineHelpText>
+    <label>Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

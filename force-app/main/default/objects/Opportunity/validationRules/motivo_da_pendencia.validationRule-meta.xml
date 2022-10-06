@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>motivo_da_pendencia</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISPICKVAL(StageName, &quot;Pendente&quot;),
+ISBLANK(TEXT(Tipo_de_Pendencia__c))
+)</errorConditionFormula>
+    <errorMessage>Para marcar a fase da Oportunidade como Pendente, favor informar o Tipo de Pendência!</errorMessage>
+</ValidationRule>

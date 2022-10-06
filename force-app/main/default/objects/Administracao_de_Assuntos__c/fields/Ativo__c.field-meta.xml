@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ativo__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Iago Silva 12/11/2021 - Campo necessário para informar se a opção de abertura de casos, se encontra ativa ou inativa.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Informe o status do parâmetro.</inlineHelpText>
+    <label>Ativo</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Protocolo_Anterior__c</fullName>
+    <description>11/05/2022 - Vitor Nishida
+Campo formula que traz a informação do protocolo anterior</description>
+    <externalId>false</externalId>
+    <formula>Protocolo__r.Protocolo_Vinculado__r.Name</formula>
+    <label>Protocolo Anterior</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

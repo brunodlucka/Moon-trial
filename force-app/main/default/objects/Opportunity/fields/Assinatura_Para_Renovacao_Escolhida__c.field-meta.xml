@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assinatura_Para_Renovacao_Escolhida__c</fullName>
+    <description>Campo utilizado para armazenar o valor de Assinatura para Renovação, pós fluxo de Upgrade de Assinatura</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo utilizado para armazenar o valor de Assinatura para Renovação, pós fluxo de Upgrade de Assinatura</inlineHelpText>
+    <label>Assinatura Para Renovacao Escolhida</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

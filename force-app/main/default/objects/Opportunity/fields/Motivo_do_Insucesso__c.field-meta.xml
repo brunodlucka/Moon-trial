@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_do_Insucesso__c</fullName>
+    <description>13/09/21 - Léo Araujo
+Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</description>
+    <externalId>false</externalId>
+    <label>Motivo do Insucesso</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
+                <default>false</default>
+                <label>Não gostou do conceito de Clube de Hospedagem</label>
+            </value>
+            <value>
+                <fullName>Achou caro</fullName>
+                <default>false</default>
+                <label>Achou caro</label>
+            </value>
+            <value>
+                <fullName>Sem sucesso na sequência de contatos</fullName>
+                <default>false</default>
+                <label>Sem sucesso na sequência de contatos</label>
+            </value>
+            <value>
+                <fullName>Não possui forma de pagamento válida</fullName>
+                <default>false</default>
+                <label>Não possui forma de pagamento válida</label>
+            </value>
+            <value>
+                <fullName>Desistência da compra</fullName>
+                <default>false</default>
+                <label>Desistência da compra</label>
+            </value>
+            <value>
+                <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</fullName>
+                <default>false</default>
+                <label>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
+            </value>
+            <value>
+                <fullName>Recusado pelo Analista de Crédito</fullName>
+                <default>false</default>
+                <label>Recusado pelo Analista de Crédito</label>
+            </value>
+            <value>
+                <fullName>Cancelamento do contrato filho</fullName>
+                <default>false</default>
+                <label>Cancelamento do contrato filho</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

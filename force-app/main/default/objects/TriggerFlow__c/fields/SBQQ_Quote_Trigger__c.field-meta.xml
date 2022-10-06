@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ_Quote_Trigger__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>13-12-2021 - Bruno Pereira.
+Custom destinada a trigger de disparo para verificação de valor da Oportunidade relacionada, definição do status da mesma, para então integrar com Vindi.</description>
+    <externalId>false</externalId>
+    <label>SBQQ Quote Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

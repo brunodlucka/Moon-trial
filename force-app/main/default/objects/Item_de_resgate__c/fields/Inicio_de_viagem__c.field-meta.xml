@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inicio_de_viagem__c</fullName>
+    <description>Iago SIlva - 19/01/2022: Campo para inserção da data inicial da viagem, quando Item for igual a Passagem aérea.</description>
+    <externalId>false</externalId>
+    <label>Início de viagem</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

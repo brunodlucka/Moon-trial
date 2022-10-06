@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Id_SAP__c</fullName>
+    <description>18/07/2022 - Léo Araujo
+Campo criado para ser retornado na consulta da API padrão Salesforce que é utilizada pela Montreal para efetuar a baixa das parcelas únicas.</description>
+    <externalId>false</externalId>
+    <formula>SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Campo criado para ser retornado na consulta da API padrão Salesforce que é utilizada pela Montreal para efetuar a baixa das parcelas únicas.</inlineHelpText>
+    <label>Id SAP</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

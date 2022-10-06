@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Administracao_Hotelaria_Flow__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>01/06/2022 - Léo Araujo</description>
+    <externalId>false</externalId>
+    <label>Administração Hotelaria Flow</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

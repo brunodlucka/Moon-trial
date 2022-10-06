@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__SubscriptionStartDate__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Matches the quote line start date by default. If blank, it will match the contract start date.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Corresponde à data inicial da linha de cotação por padrão. Se estiver em branco, corresponderá à data inicial do contrato.</inlineHelpText>
+    <label>Subscription Start Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

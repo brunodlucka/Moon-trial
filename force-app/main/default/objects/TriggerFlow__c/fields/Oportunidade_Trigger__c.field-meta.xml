@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oportunidade_Trigger__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Quanto desativado, a inserção ou atualização de oportunidades por carga não disparará criação de registros secundarios e/ou ações pré-determinadas.</description>
+    <externalId>false</externalId>
+    <label>Oportunidade Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

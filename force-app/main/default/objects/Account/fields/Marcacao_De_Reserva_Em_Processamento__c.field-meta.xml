@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marcacao_De_Reserva_Em_Processamento__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo destinada para resolução do defeito 2417445 - Marcação Duplicada</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo destinada para resolução do defeito 2417445 - Marcação Duplicada</inlineHelpText>
+    <label>Marcação de Reserva em Processamento</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

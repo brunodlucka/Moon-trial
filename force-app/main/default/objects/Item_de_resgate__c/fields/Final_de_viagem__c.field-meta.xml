@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Final_de_viagem__c</fullName>
+    <description>Iago Silva - 19/01/2022: Campo para informar data fim de viagem, quando o Item for igual a Passagem aérea.</description>
+    <externalId>false</externalId>
+    <label>Final de viagem</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

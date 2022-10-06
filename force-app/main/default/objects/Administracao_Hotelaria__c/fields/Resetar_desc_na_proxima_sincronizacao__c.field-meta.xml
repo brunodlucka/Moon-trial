@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resetar_desc_na_proxima_sincronizacao__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>19/09/2022 - Léo Araujo
+Quando desmarcado, a descrição do hotel não será atualizada na próxima sincronização Omnibees.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Quando desmarcado, a descrição do hotel não será resetada na próxima sincronização.</inlineHelpText>
+    <label>Resetar desc. na próxima sincronização</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

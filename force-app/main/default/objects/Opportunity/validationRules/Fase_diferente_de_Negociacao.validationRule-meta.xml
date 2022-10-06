@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fase_diferente_de_Negociacao</fullName>
+    <active>true</active>
+    <description>16/09/21 - Fernando
+Regra de validação para bloquear um Vendedor de inserir uma oportunidade manual com fase diferente de Negociação</description>
+    <errorConditionFormula>AND(
+				ISNEW(),
+				TEXT(StageName) &lt;&gt; &quot;Negociação&quot;,
+				$Profile.Name = &quot;Vendedor&quot;
+)</errorConditionFormula>
+    <errorMessage>Uma oportunidade não pode ser criada em um estágio diferente de Negociação.</errorMessage>
+</ValidationRule>

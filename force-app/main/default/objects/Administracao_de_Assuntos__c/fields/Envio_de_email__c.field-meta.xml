@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Envio_de_email__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Iago Silva - 03/02/2022: Campo para parametrizar a condição de comunicações via e-mail ao cliente quando caso é criado ou concluído.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Marque essa opção caso o protocolo deste assunto precise ser enviado ao cliente.</inlineHelpText>
+    <label>Envio de email</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

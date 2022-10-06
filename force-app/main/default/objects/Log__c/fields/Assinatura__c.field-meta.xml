@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assinatura__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>31/05/2022 - Bruno Pereira
+Campo utilizado seguindo base US2336815, que solicita a vinculação da assinatura caso ocorra alguma excessao de integração.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo utilizado seguindo base US2336815, que solicita a vinculação da assinatura caso ocorra alguma excessao de integração.</inlineHelpText>
+    <label>Assinatura</label>
+    <referenceTo>SBQQ__Subscription__c</referenceTo>
+    <relationshipLabel>Logs</relationshipLabel>
+    <relationshipName>Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

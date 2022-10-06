@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__TerminatedDate__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Date on which this subscription terminated.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Data de encerramento da assinatura. Preenchida automaticamente quando o ativo coberto recebe atualização.</inlineHelpText>
+    <label>Terminated Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

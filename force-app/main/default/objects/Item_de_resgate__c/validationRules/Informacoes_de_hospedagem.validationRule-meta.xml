@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_de_hospedagem</fullName>
+    <active>true</active>
+    <description>Iago Silva 26/01/2022: Permite incluir data de check in e check out somente quando o tipo do item for igual Hospedagem</description>
+    <errorConditionFormula>AND(
+				Resgate__r.RecordType.DeveloperName &lt;&gt; &quot;Ressarcimento&quot;,
+				AND(
+				NOT(
+								ISPICKVAL( Item__c, &apos;Hospedagem&apos; )) ,
+				OR(
+								NOT(ISNULL(Check_out__c )),
+								NOT(ISNULL(Check_in__c ))
+						)
+)
+)</errorConditionFormula>
+    <errorMessage>Somente é possivel informar check in/out quando o tipo do item for &quot;Hospedagem&quot; ou quando o resgate for de ressarcimento.</errorMessage>
+</ValidationRule>

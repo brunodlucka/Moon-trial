@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_Compacto_Inscricao_Padrao</fullName>
+    <fields>Name</fields>
+    <fields>Status__c</fields>
+    <fields>SBQQ__StartDate__c</fields>
+    <fields>SBQQ__EndDate__c</fields>
+    <label>Layout Compacto Inscrição - Padrão</label>
+</CompactLayout>

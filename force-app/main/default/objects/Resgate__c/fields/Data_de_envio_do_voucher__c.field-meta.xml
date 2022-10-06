@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_de_envio_do_voucher__c</fullName>
+    <description>24/08/2022 - Gabriel Oliveira
+Campo para armazenar a data e hora que o voucher da reserva foi enviado ao cliente, facilitando também a identificação caso haja algum erro no envio desse voucher.</description>
+    <externalId>false</externalId>
+    <label>Data de envio do voucher</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

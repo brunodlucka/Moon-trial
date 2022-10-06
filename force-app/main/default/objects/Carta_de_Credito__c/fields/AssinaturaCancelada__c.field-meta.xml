@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AssinaturaCancelada__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Eduardo Murakami 29/06
+Campo que relaciona a carta de crédito com a assinatura cancelada.</description>
+    <externalId>false</externalId>
+    <label>AssinaturaCancelada</label>
+    <referenceTo>SBQQ__Subscription__c</referenceTo>
+    <relationshipLabel>Cartas de Crédito</relationshipLabel>
+    <relationshipName>Cartas_de_Cr_dito</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

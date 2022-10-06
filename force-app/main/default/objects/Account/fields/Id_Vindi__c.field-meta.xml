@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Id_Vindi__c</fullName>
+    <description>09/09/2021 - Bruno Pereira
+Campo recebe valor automaticamente, vindo por integração GET.</description>
+    <externalId>false</externalId>
+    <label>Id Vindi</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

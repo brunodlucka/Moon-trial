@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_do_Insucesso_Quando_Opp_Perdida</fullName>
+    <active>true</active>
+    <description>27/09/21 - Léo Araujo
+Impede marcar oportunidade como Fechado Perdido sem antes indicar o Motivo do Insucesso.</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(StageName, &quot;Fechado Perdido&quot;), 
+  ISBLANK(TEXT(Motivo_do_Insucesso__c))
+)</errorConditionFormula>
+    <errorMessage>Para marcar a fase da Oportunidade como Fechado Perdido, favor informar o Motivo do Insucesso.</errorMessage>
+</ValidationRule>

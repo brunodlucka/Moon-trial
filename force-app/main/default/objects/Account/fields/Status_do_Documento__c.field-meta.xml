@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_do_Documento__c</fullName>
+    <description>01/10/2021 - Fernando
+Campo para receber o Status do Documento do valor retornado do serviço de birô de crédito.</description>
+    <externalId>false</externalId>
+    <label>Status do Documento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Regular</fullName>
+                <default>false</default>
+                <label>Regular</label>
+            </value>
+            <value>
+                <fullName>Irregular</fullName>
+                <default>false</default>
+                <label>Irregular</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Criterio_para_alterar_dia_de_pagamento</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(Dia_Vencimento__c),
+				NOT(OR(ISPICKVAL(Forma_Pagamento__c, &quot;Débito em Conta&quot;), 
+  				     ISPICKVAL(Forma_Pagamento__c, &quot;Boleto&quot;))))</errorConditionFormula>
+    <errorDisplayField>Dia_Vencimento__c</errorDisplayField>
+    <errorMessage>O dia de vencimento só pode ser alterado quando a forma de pagamento for débito em conta ou boleto</errorMessage>
+</ValidationRule>

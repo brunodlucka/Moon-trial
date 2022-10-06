@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validar_quantidades_de_diarias</fullName>
+    <active>true</active>
+    <description>Válida quantidades de diarias inseridas na nova cotação</description>
+    <errorConditionFormula>AND((TEXT(SBQQ__Quote__r.SBQQ__Type__c) != &quot;Upsell&quot;),(ISCHANGED(SBQQ__Quantity__c)),OR((SBQQ__Quantity__c &lt; 7),	(SBQQ__Quantity__c &gt; 30)))</errorConditionFormula>
+    <errorMessage>Quantidade de diárias inváliadas! Por favor, para uma nova cotação utilize valores entre 7 e 30.</errorMessage>
+</ValidationRule>

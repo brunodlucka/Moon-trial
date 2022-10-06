@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PodeAlterarDiaVencimento__c</fullName>
+    <description>28/03/22 - Gabriel Oliveira
+Campo criado para atender a US 2259242 Chatbot - Alteração de data de vencimento. 
+Caso já tenha ocorrido uma alteração de dia de vencimento nos últimos 3 meses, este campo será falso, caso contrário, verdadeiro.
+Este campo também será utilizado no processo de alteração de dia de vencimento feito pelo fluxo de tela no Contrato Pai, sendo assim este fluxo irá passar por refatoração para olhar para este campo e não mais para uma fórmula dentro do próprio fluxo, como era feito anteriormente. Assim, caso a regra de negócio seja alterada para mais ou menos de 3 meses, será preciso realizar apenas uma alteração dentro da fórmula deste campo.</description>
+    <externalId>false</externalId>
+    <formula>OR (
+				(ISNULL(Ultima_Atualizacao_Dia_Vencimento__c)),
+AND (
+				NOT(ISNULL(Ultima_Atualizacao_Dia_Vencimento__c)), 
+				TODAY() 
+				&gt;=   
+				 ADDMONTHS(Ultima_Atualizacao_Dia_Vencimento__c, 3)
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Pode alterar dia de vencimento?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

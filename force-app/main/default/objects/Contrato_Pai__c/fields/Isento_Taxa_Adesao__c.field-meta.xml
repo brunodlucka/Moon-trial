@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Isento_Taxa_Adesao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>15/02/2022 - Gabriel Oliveira
+Campo checkbox que irá receber a informação de fidelização do cliente preenchida na Cotação. Caso o cliente tenha escolhido pela fidelização, o mesmo recebe isenção da Taxa de Adesão e este campo é marcado como &quot;verdadeiro&quot;.</description>
+    <externalId>false</externalId>
+    <label>Isento da Taxa de Adesão</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

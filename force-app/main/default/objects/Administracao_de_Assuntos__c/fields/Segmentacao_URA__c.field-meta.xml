@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segmentacao_URA__c</fullName>
+    <description>Iago Silva 12/11/2021 - Campo necessário para definir para quais segmentaçoes do URA o caso estará disponível.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Informe para quais protocolos o assunto é aplicável.</inlineHelpText>
+    <label>Segmentação URA</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Segmentacoes_da_URA</valueSetName>
+    </valueSet>
+    <visibleLines>7</visibleLines>
+</CustomField>

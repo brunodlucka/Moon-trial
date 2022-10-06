@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resgate__c</fullName>
+    <description>Iago Silva - 19/01/2022: Campo de relacionameto mestre-detalhe com o objeto pai Resgate.</description>
+    <externalId>false</externalId>
+    <label>Resgate</label>
+    <referenceTo>Resgate__c</referenceTo>
+    <relationshipLabel>Itens de resgate</relationshipLabel>
+    <relationshipName>Itens_de_resgate</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

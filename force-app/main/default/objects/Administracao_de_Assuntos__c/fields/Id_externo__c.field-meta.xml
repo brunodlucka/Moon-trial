@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Id_externo__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Iago Silva 12/11/2021 - Campo criado para ajudar na importação de registros.</description>
+    <externalId>true</externalId>
+    <label>Id externo</label>
+    <length>25</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

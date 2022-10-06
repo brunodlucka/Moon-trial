@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sinonimo_principal__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>31/05/2022 - Léo Araujo
+Indica se esse é o sinônimo cuja grafia é a correta.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica se esse é o sinônimo cuja grafia é a correta.</inlineHelpText>
+    <label>Sinônimo principal</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

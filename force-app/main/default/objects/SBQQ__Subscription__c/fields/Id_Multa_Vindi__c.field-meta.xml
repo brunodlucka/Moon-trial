@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Id_Multa_Vindi__c</fullName>
+    <description>17/02 - Fernando
+Campo utilizado para armazenar Id do product item quando multa for gerada na Vindi, esse campo será alterado sempre que uma multa fora gerada, porém utilizaremos o histórico de alteração dele para consultar na Vindi</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo para armazenar Id do Product Item (multa) da Vindi</inlineHelpText>
+    <label>Id Multa Vindi</label>
+    <length>20</length>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

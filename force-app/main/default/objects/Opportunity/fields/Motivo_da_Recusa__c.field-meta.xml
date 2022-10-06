@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_da_Recusa__c</fullName>
+    <externalId>false</externalId>
+    <label>Motivo da Recusa</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Divergência Cadastral</fullName>
+                <default>false</default>
+                <label>Divergência Cadastral</label>
+            </value>
+            <value>
+                <fullName>CPF negativado</fullName>
+                <default>false</default>
+                <label>CPF negativado</label>
+            </value>
+            <value>
+                <fullName>Sem capacidade de pagamento</fullName>
+                <default>false</default>
+                <label>Sem capacidade de pagamento</label>
+            </value>
+            <value>
+                <fullName>Alerta de fraude</fullName>
+                <default>false</default>
+                <label>Alerta de fraude</label>
+            </value>
+            <value>
+                <fullName>Dívida na Montreal Viagens</fullName>
+                <default>false</default>
+                <label>Dívida na Montreal Viagens</label>
+            </value>
+            <value>
+                <fullName>Pedido de reprovação</fullName>
+                <default>false</default>
+                <label>Pedido de reprovação</label>
+            </value>
+            <value>
+                <fullName>Outros</fullName>
+                <default>false</default>
+                <label>Outros</label>
+            </value>
+            <value>
+                <fullName>Score baixo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Score baixo</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

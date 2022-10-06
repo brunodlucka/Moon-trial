@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cliente_Inserido_no_SAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Informa se o cliente foi inserido no SAP.</description>
+    <externalId>false</externalId>
+    <label>Cliente Inserido no SAP</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

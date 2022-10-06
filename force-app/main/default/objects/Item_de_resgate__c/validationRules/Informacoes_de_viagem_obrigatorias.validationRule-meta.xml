@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_de_viagem_obrigatorias</fullName>
+    <active>true</active>
+    <description>Iago Silva - 26/12/2022: Controle das informações de viagem</description>
+    <errorConditionFormula>AND(
+				ISPICKVAL(Item__c, &apos;Passagem aérea&apos;),
+				OR(
+				 ISBLANK(Final_de_viagem__c), 
+					ISBLANK(Inicio_de_viagem__c), 
+					ISBLANK(TEXT(Tipo_da_Viagem__c)) 
+				)
+)</errorConditionFormula>
+    <errorMessage>Por favor complete as informações de viagem.</errorMessage>
+</ValidationRule>

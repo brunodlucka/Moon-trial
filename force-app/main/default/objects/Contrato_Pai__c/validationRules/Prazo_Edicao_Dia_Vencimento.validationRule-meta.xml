@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prazo_Edicao_Dia_Vencimento</fullName>
+    <active>true</active>
+    <description>Alteração - 29/03/22 - Gabriel Oliveira
+Alteração realizada para que a regra de validação olhe apenas para o campo criado (PodeAlterarDiaVencimento__c) e não mais para uma fórmula criada na própria regra de validação, facilitando futuras manutenções.</description>
+    <errorConditionFormula>AND (
+				 $Profile.Name &lt;&gt; &quot;Administrador do sistema&quot;,
+				(NOT(PodeAlterarDiaVencimento__c)),
+				ISCHANGED(Dia_Vencimento__c)
+    )</errorConditionFormula>
+    <errorDisplayField>Dia_Vencimento__c</errorDisplayField>
+    <errorMessage>Alteração não permitida! Já houve uma solicitação anterior a menos de 3 meses.</errorMessage>
+</ValidationRule>

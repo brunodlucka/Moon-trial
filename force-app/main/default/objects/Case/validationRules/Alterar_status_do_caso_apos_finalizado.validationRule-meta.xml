@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alterar_status_do_caso_apos_finalizado</fullName>
+    <active>true</active>
+    <description>27/04/2022 - Léo Araujo
+Um caso não pode ter seu status alterado após sua finalização.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(PRIORVALUE(Status),&quot;Finalizado&quot;),
+    ISCHANGED(Status)
+    )</errorConditionFormula>
+    <errorMessage>Um caso não pode ter seu status alterado após sua finalização.</errorMessage>
+</ValidationRule>

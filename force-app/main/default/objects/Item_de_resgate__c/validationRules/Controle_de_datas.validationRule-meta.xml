@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Controle_de_datas</fullName>
+    <active>true</active>
+    <description>Iago Silva - 26/01/2022: Regra para impedir a criação ou atualização de registros comdatas retroativas</description>
+    <errorConditionFormula>AND(
+Resgate__r.RecordType.DeveloperName &lt;&gt; &quot;Ressarcimento&quot;, 
+OR(
+				Check_in__c &lt;  TODAY() ,
+				Check_out__c &lt; TODAY(),
+				Check_out__c &lt; Check_in__c,
+				Inicio_de_viagem__c &lt; TODAY(),
+				Final_de_viagem__c  &lt; TODAY(),
+				Final_de_viagem__c  &lt;= Inicio_de_viagem__c 
+)
+)</errorConditionFormula>
+    <errorMessage>Por favor revise as datas escolhidas. Ex: Final de viagem não poder ser anterior  a hoje e menor que a data de início.</errorMessage>
+</ValidationRule>

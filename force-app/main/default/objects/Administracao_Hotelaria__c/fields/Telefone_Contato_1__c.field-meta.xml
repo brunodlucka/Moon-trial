@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Telefone_Contato_1__c</fullName>
+    <description>US 2417125 - Benedito Reis Junior</description>
+    <externalId>false</externalId>
+    <label>Telefone Contato 1</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Phone</type>
+</CustomField>

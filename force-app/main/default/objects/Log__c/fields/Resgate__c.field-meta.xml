@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resgate__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>23/03/22 - Gabriel Oliveira
+Campo para vincular um Resgate ao Log quando um processo de Conversão for concluído e os pedidos de compra e venda forem gerados no SAP.</description>
+    <externalId>false</externalId>
+    <label>Resgate</label>
+    <referenceTo>Resgate__c</referenceTo>
+    <relationshipLabel>Logs</relationshipLabel>
+    <relationshipName>Logs</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

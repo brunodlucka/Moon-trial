@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bloquear_Alteracao_Manual_da_Fase</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISCHANGED(StageName), NOT(Bypass_Validacao__c))</errorConditionFormula>
+    <errorMessage>Não é possível realizar alteração manual de um Status de Oportunidade.</errorMessage>
+</ValidationRule>

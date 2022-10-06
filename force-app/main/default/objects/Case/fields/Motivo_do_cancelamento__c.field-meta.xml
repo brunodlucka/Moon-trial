@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_do_cancelamento__c</fullName>
+    <description>08/02 - Fernando
+Campo para receber os motivos de cancelamento, esse campo é vinculado a picklist global &quot;Motivo de cancelamento&quot;</description>
+    <externalId>false</externalId>
+    <label>Motivo do cancelamento</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Motivo_do_cancelamento</valueSetName>
+    </valueSet>
+</CustomField>

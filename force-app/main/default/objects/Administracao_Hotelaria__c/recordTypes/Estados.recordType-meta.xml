@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estados</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Estados</compactLayoutAssignment>
+    <label>Estados</label>
+    <picklistValues>
+        <picklist>Moeda_corrente__c</picklist>
+        <values>
+            <fullName>Dólar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Euro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Real</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

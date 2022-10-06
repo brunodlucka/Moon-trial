@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sinonimo_Trigger__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>01/06/2022 - Gabriel Oliveira
+Este campo serve para ativar ou desativar a trigger do objeto Sinonimo__c.</description>
+    <externalId>false</externalId>
+    <label>Sinônimo Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

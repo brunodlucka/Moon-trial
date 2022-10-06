@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campos_obrigatorios_por_tipo_de_registro</fullName>
+    <active>true</active>
+    <description>08/06/2022 - Léo Araujo
+Se o tipo de registro for &quot;Cidades&quot;, os campos Cidade Omnibees, Id da cidade Omnibees, Id do estado Omnibees e Id do país Omnibees são obrigatórios. Caso contrário, os campos Hotel Omnibees e Id do hotel Omnibees são obrigatórios.</description>
+    <errorConditionFormula>OR(
+    AND(
+        RecordType.DeveloperName = &quot;Cidades&quot;,
+        OR(
+            ISBLANK(Cidade_Omnibees__c),
+            ISBLANK(Estado_Omnibees__c),
+            ISBLANK(Pais_Omnibees__c),
+            ISBLANK(Id_da_cidade_Omnibees__c),
+            ISBLANK(Id_do_estado_Omnibees__c),
+            ISBLANK(Id_do_pais_Omnibees__c)
+        )
+    ),
+    AND(
+        RecordType.DeveloperName = &quot;Hoteis&quot;,
+        OR(
+            ISBLANK(Hotel_Omnibees__c),
+            ISBLANK(Id_do_hotel_Omnibees__c),
+            ISBLANK(Localizacao__c)
+        )
+    ),
+    AND(
+        RecordType.DeveloperName = &quot;Paises&quot;,
+        OR(
+            ISBLANK(Pais_Omnibees__c),
+            ISBLANK(Id_do_pais_Omnibees__c)
+        )
+    ),
+    AND(
+        RecordType.DeveloperName = &quot;Estados&quot;,
+        OR(
+            ISBLANK(Estado_Omnibees__c),
+            ISBLANK(Pais_Omnibees__c),
+            ISBLANK(Id_do_estado_Omnibees__c),
+            ISBLANK(Id_do_pais_Omnibees__c)
+        )
+    )				
+)</errorConditionFormula>
+    <errorMessage>Campo(s) obrigatório(s) não preenchido(s).</errorMessage>
+</ValidationRule>

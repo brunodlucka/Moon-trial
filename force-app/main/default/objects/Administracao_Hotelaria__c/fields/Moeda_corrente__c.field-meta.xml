@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Moeda_corrente__c</fullName>
+    <description>19-08-2022 - Bruno Pereira
+Campo criado para a US 2397142, onde os quartos e tarifas são filtrados para serem exibidos apenas os de moeda corrente igual a do pais de localização dos hoteis.</description>
+    <externalId>false</externalId>
+    <label>Moeda corrente</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Real</fullName>
+                <default>false</default>
+                <label>Real</label>
+            </value>
+            <value>
+                <fullName>Dólar</fullName>
+                <default>false</default>
+                <label>Dólar</label>
+            </value>
+            <value>
+                <fullName>Euro</fullName>
+                <default>false</default>
+                <label>Euro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

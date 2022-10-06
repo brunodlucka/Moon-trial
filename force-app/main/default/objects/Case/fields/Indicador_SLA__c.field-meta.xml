@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Indicador_SLA__c</fullName>
+    <description>Iago Siva 12/11/2021 - Campo criado para exibir visualmente o status do caso na listview.</description>
+    <externalId>false</externalId>
+    <formula>IF( AND (IsEscalated = true, IsClosed = false) , IMAGE(&quot;/resource/1636654832000/SLAinvalido&quot;,&quot;Inválido&quot;, 22,22), IF( AND (IsEscalated = false, IsClosed = false), 
+IMAGE(&quot;/resource/1636655568000/SLAvalido?&quot;,&quot;Válido&quot;, 22,22), null))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Indicador SLA</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

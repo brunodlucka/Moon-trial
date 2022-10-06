@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Codigo_IBGE__c</fullName>
+    <description>17/09/2021 - Fernando
+Campo criado para salvar a informação de código IBGE do Municipio retornado da API Busca CEP.</description>
+    <externalId>false</externalId>
+    <label>Código IBGE</label>
+    <length>25</length>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

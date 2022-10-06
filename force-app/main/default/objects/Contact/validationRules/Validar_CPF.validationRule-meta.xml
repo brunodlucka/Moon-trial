@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validar_CPF</fullName>
+    <active>true</active>
+    <description>30/12/2021 - Léo Araujo
+Valida se o número de CPF infornado é válido.</description>
+    <errorConditionFormula>NOT(
+OR(
+LEN(CPF__c)=0,AND(MOD(MOD(11-MOD(
+VALUE(MID(CPF__c,1,1))*10+
+VALUE(MID(CPF__c,2,1))*9+
+VALUE(MID(CPF__c,3,1))*8+
+VALUE(MID(CPF__c,5,1))*7+
+VALUE(MID(CPF__c,6,1))*6+
+VALUE(MID(CPF__c,7,1))*5+
+VALUE(MID(CPF__c,9,1))*4+
+VALUE(MID(CPF__c,10,1))*3+
+VALUE(MID(CPF__c,11,1))*2,11),11),10)=
+VALUE(MID(CPF__c,13,1)),MOD(MOD(11-MOD(
+VALUE(MID(CPF__c,1,1))*11+
+VALUE(MID(CPF__c,2,1))*10+
+VALUE(MID(CPF__c,3,1))*9+
+VALUE(MID(CPF__c,5,1))*8+
+VALUE(MID(CPF__c,6,1))*7+
+VALUE(MID(CPF__c,7,1))*6+
+VALUE(MID(CPF__c,9,1))*5+
+VALUE(MID(CPF__c,10,1))*4+
+VALUE(MID(CPF__c,11,1))*3+
+VALUE(MID(CPF__c,13,1))*2,11),11),10)=
+VALUE(MID(CPF__c,14,1))))) &amp;&amp; NOT(OR(LEN(CPF__c)=0,AND(MOD(MOD(11-MOD(
+VALUE(MID(CPF__c,1,1))*10+
+VALUE(MID(CPF__c,2,1))*9+
+VALUE(MID(CPF__c,3,1))*8+
+VALUE(MID(CPF__c,4,1))*7+
+VALUE(MID(CPF__c,5,1))*6+
+VALUE(MID(CPF__c,6,1))*5+
+VALUE(MID(CPF__c,7,1))*4+
+VALUE(MID(CPF__c,8,1))*3+
+VALUE(MID(CPF__c,9,1))*2,11),11),10)=
+VALUE(MID(CPF__c,10,1)),MOD(MOD(11-MOD(
+VALUE(MID(CPF__c,1,1))*11+
+VALUE(MID(CPF__c,2,1))*10+
+VALUE(MID(CPF__c,3,1))*9+
+VALUE(MID(CPF__c,4,1))*8+
+VALUE(MID(CPF__c,5,1))*7+
+VALUE(MID(CPF__c,6,1))*6+
+VALUE(MID(CPF__c,7,1))*5+
+VALUE(MID(CPF__c,8,1))*4+
+VALUE(MID(CPF__c,9,1))*3+
+VALUE(MID(CPF__c,10,1))*2,11),11),10)=
+VALUE(MID(CPF__c,11,1)))))</errorConditionFormula>
+    <errorDisplayField>CPF__c</errorDisplayField>
+    <errorMessage>O número de CPF informado é inválido.</errorMessage>
+</ValidationRule>

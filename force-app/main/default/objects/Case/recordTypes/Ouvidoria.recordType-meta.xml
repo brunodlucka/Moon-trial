@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ouvidoria</fullName>
+    <active>true</active>
+    <businessProcess>Geral</businessProcess>
+    <description>Utilizado para casos sigilosos</description>
+    <label>Ouvidoria</label>
+    <picklistValues>
+        <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
+        <values>
+            <fullName>Parcial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Total</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Categoria__c</picklist>
+        <values>
+            <fullName>Automático</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Elogio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sugestão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forma_de_pagamento__c</picklist>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cartão de crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em conta</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_do_cancelamento__c</picklist>
+        <values>
+            <fullName>Cliente inadimplente em 4 parcelas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conteção de gastos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desconhece a aquisição</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Erro no cadastramento da proposta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade de hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas na venda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problema no atendimento da Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de saúde</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qualidade dos hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem pretensão de viajar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suspeita de fraude</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tarifa balcão mais vantajosa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Óbito</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Automático</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email - Fale Conosco</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email - Ressarcimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Messenger</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telefone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>URA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Whatsapp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>Alta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Baixa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Média</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>Cobrança indevida de valores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complex functionality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indicar amigos %28Programa de Indicação%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade do Bot %2F chat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade do Portal do Cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade do aplicativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade do site</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Instructions not clear</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação Atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação da Venda do Plano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação de Cobrança de Alimentação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação de Indisponibilidade de Hotel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reembolso por cancelamento de passagem ou pacote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reembolso por indicação de amigos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserva cobrada e não utilizada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ressarcimento de hotel não conveniado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitar acessibilidade na hospedagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitação de Gravação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tema__c</picklist>
+        <values>
+            <fullName>Agência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cadastro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ouvidoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retaguarda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retenção</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sistema</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_atendimento__c</picklist>
+        <values>
+            <fullName>Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Receptivo</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_cancelamento__c</picklist>
+        <values>
+            <fullName>Cancelamento involuntário crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento involuntário débito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento involuntário quitado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário débito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário quitado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Question</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

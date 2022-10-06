@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ressarcimento_Valor_Maior_Que_NotaFiscal</fullName>
+    <active>true</active>
+    <description>Num processo de ressarcimento, não deve ser possível reembolsar um valor maior do que o valor da nota fiscal.</description>
+    <errorConditionFormula>IF((Valor_do_pacote__c &lt; Credito_convertido__c) &amp;&amp; ISPICKVAL(Status__c, &quot;Concluído&quot;) &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot;, TRUE, FALSE)</errorConditionFormula>
+    <errorMessage>Não é possível reembolsar um valor maior do que o valor da nota fiscal.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Id_do_hotel_Omnibees__c</fullName>
+    <description>07/06/2022 - Vitor Nishida
+Identificador do hotel retornado da consulta na API Omnibees HotelSearch (Property-&gt; HotelRef -&gt; HotelCode).</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Identificador do hotel retornado da consulta na API Omnibees HotelSearch.</inlineHelpText>
+    <label>Id do hotel Omnibees</label>
+    <length>100</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resgate__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Iago Silva - 24/01/2022: Campo de relacionamento com resgate, para inserção dos hospedes envovidos na Reserva de clube ou Conversão.</description>
+    <externalId>false</externalId>
+    <label>Resgate</label>
+    <referenceTo>Resgate__c</referenceTo>
+    <relationshipLabel>Hóspedes / Passageiros</relationshipLabel>
+    <relationshipName>Hospedes</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_diarias_utilizadas__c</fullName>
+    <description>Valor diarias utilizadas para parcela unica</description>
+    <externalId>false</externalId>
+    <label>Valor diarias utilizadas</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

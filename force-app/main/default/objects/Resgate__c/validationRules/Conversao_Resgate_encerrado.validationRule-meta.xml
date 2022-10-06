@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conversao_Resgate_encerrado</fullName>
+    <active>false</active>
+    <description>Iago Silva - 26/01/2022: Impedi que o usuário realize alterações no registro de resgate quando o status for Concluído ou Cancelado.</description>
+    <errorConditionFormula>AND(	
+				 $Profile.Name &lt;&gt; &quot;Administrador do sistema&quot;,
+				 RecordType.Name = &quot;Conversão&quot;,
+				OR (
+								ISPICKVAL(Status__c, &apos;Cancelado&apos;),
+								ISPICKVAL(Status__c, &apos;Concluído&apos;)
+							),
+				OR(
+								ISCHANGED(Detalhes__c),
+								ISCHANGED(Status__c)
+								)
+				)</errorConditionFormula>
+    <errorMessage>Não é possível realizar alterações em um Resgate Aguardando pagamento, Concluído ou Cancelado.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assinatura_Renovada__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>13/09/21 - Gabriel Oliveira
+Campo para relacionar os Ativos disponíveis com a Assinatura que foi criada na renovação.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Campo para relacionar os Ativos disponíveis com a Assinatura que foi criada na renovação.</inlineHelpText>
+    <label>Assinatura Renovada</label>
+    <referenceTo>SBQQ__Subscription__c</referenceTo>
+    <relationshipLabel>Ativos (Assinatura Renovada)</relationshipLabel>
+    <relationshipName>Ativos</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

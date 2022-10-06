@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_Total_Diarias_Utilizadas__c</fullName>
+    <description>22-03-2022- Bruno Pereira 
+Valor Total das Diarias Utilizadas nas Assinaturas Canceladas.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Valor Total das Diarias Utilizadas nas Assinaturas Canceladas.</inlineHelpText>
+    <label>Valor total de diárias utilizadas</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

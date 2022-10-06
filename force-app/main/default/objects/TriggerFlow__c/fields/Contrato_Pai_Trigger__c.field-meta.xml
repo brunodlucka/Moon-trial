@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_Pai_Trigger__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Campo para ativar ou desativar funcionamento da trigger do objeto contrato pai.</description>
+    <externalId>false</externalId>
+    <label>Contrato Pai Trigger</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

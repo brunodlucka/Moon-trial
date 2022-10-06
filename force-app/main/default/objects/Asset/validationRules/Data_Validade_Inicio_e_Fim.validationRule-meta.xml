@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Validade_Inicio_e_Fim</fullName>
+    <active>true</active>
+    <description>25/02/2022 - Gabriel Oliveira
+Regra de validação para bloquear que a data de validade início seja maior que a data validade fim</description>
+    <errorConditionFormula>Data_Validade_Inicio__c &gt; Data_Validade_Fim__c</errorConditionFormula>
+    <errorMessage>O início da data de validade não pode ser maior que o fim da data de validade.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segmentacao_URA__c</fullName>
+    <description>Iago Siva 12/11/2021 - Campo necessário para armazenar o valor da segmentação do caso informado pela URA.
+Utilizado picklist com valores passados pela Montreal.</description>
+    <externalId>false</externalId>
+    <label>Segmentação URA</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>Segmentacoes_da_URA</valueSetName>
+    </valueSet>
+</CustomField>

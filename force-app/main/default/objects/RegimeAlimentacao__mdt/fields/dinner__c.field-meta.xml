@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>dinner__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Armazena o valor para incluir jantar.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Selecione para incluir jantar.</inlineHelpText>
+    <label>Jantar</label>
+    <type>Checkbox</type>
+</CustomField>

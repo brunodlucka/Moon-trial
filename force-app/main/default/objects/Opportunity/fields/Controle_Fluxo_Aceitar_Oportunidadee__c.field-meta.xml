@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Controle_Fluxo_Aceitar_Oportunidadee__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>20/09/2021 - Bruno Pereira
+Este campo será utilizado somente dentro do fluxo &quot;Aceitar Oportunidade.&quot; Sua funcionalidade exclusiva é é verificar se a fase foi adiante apartir do botão &quot;Aceitar Oportunidade&quot;. Caso tenha sido, o usuário não poderá voltar a fase inicial.</description>
+    <externalId>false</externalId>
+    <label>Controle Fluxo Aceitar Oportunidadee</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

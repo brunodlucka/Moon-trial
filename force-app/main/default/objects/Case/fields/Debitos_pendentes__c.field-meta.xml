@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Debitos_pendentes__c</fullName>
+    <description>23/02/2022 - Gabriel Oliveira
+Campo preenchido no processo de cancelamento de assinatura. Será utilizado para armanezar a diferença entre o total de multas que o cliente possui relacionadas a assinatura que está sendo cancelada e o quanto ele já pagou dessas multas.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Diferença entre o total de multas e o valor pago dessas multas relacionadas a uma assinatura</inlineHelpText>
+    <label>Débitos pendentes</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

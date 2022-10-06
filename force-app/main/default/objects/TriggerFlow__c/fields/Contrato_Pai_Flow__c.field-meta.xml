@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_Pai_Flow__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Quando desativado, significa que será ignorado as Trigger&apos;s do Objeto.</description>
+    <externalId>false</externalId>
+    <label>Contrato Pai Flow</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Identificador_Multa__c</fullName>
+    <description>18/02/22 - Fernando
+Campo utilizado para concatenar campo de Id Multa Vindi e Multa (valor), esse campo será tratado na integração separando o ID e valor da multa pelo @. Utilizado para integração de calculo de outros débitos pendentes durante um cancelamento de assinatura.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Concatenado valor de Id Multa Vindi e Valor da multa, campo utilizado na integração para o processo de cancelamento de assinatura.</inlineHelpText>
+    <label>Identificador Multa</label>
+    <length>50</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnitPrice_SAP__c</fullName>
+    <description>17/05/2022 - Léo Araujo
+Esse campo é utilizado como UnitPrice na requisição da criação da carta de crédito utilizada como abatimento por redução de diárias.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Esse campo é utilizado como UnitPrice na requisição da criação da carta de crédito utilizada como abatimento por redução de diárias.</inlineHelpText>
+    <label>UnitPrice_SAP</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

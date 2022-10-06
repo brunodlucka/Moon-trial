@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vencimento_da_fatura__c</fullName>
+    <description>20/04/22 - Eduardo
+Campo para armazenar a data do vencimento da fatura.</description>
+    <externalId>false</externalId>
+    <label>Vencimento da fatura</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

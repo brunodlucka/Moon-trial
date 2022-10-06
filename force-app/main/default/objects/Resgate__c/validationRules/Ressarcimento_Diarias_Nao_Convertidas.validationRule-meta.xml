@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ressarcimento_Diarias_Nao_Convertidas</fullName>
+    <active>true</active>
+    <description>15/03/2022 - Léo Araujo
+No processo de ressarcimento de hotel fora da rede credenciada, só é possível avançar caso o usuário converta diárias.</description>
+    <errorConditionFormula>IF(
+					ISBLANK(Credito_convertido__c)  &amp;&amp;  ISPICKVAL(Status__c , &quot;Concluído&quot;) &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot;,
+					TRUE, 
+					FALSE
+	)</errorConditionFormula>
+    <errorMessage>Para avançar, converta ao menos uma diária.</errorMessage>
+</ValidationRule>

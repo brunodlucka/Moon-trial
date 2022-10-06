@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo__c</fullName>
+    <externalId>false</externalId>
+    <label>Tipo</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exceção</fullName>
+                <default>false</default>
+                <label>Exceção</label>
+            </value>
+            <value>
+                <fullName>Integração Vindi</fullName>
+                <default>false</default>
+                <label>Integração Vindi</label>
+            </value>
+            <value>
+                <fullName>Integração Cep</fullName>
+                <default>false</default>
+                <label>Integração Cep</label>
+            </value>
+            <value>
+                <fullName>Integração SAP</fullName>
+                <default>false</default>
+                <label>Integração SAP</label>
+            </value>
+            <value>
+                <fullName>Integração Serasa</fullName>
+                <default>false</default>
+                <label>Integração Serasa</label>
+            </value>
+            <value>
+                <fullName>Integração Site Montreal</fullName>
+                <default>false</default>
+                <label>Integração Site Montreal</label>
+            </value>
+            <value>
+                <fullName>Integração Login SAP</fullName>
+                <default>false</default>
+                <label>Integração Login SAP</label>
+            </value>
+            <value>
+                <fullName>Integração Parcela SAP</fullName>
+                <default>false</default>
+                <label>Integração Parcela SAP</label>
+            </value>
+            <value>
+                <fullName>Integração Cliente Adimplente SAP</fullName>
+                <default>false</default>
+                <label>Integração Cliente Adimplente SAP</label>
+            </value>
+            <value>
+                <fullName>WebHook Fatura Emitida</fullName>
+                <default>false</default>
+                <label>WebHook Fatura Emitida</label>
+            </value>
+            <value>
+                <fullName>WebHook Fatura Paga</fullName>
+                <default>false</default>
+                <label>WebHook Fatura Paga</label>
+            </value>
+            <value>
+                <fullName>WebHook Cobrança Rejeitada</fullName>
+                <default>false</default>
+                <label>WebHook Cobrança Rejeitada</label>
+            </value>
+            <value>
+                <fullName>Integração Atualização Oportunidade</fullName>
+                <default>false</default>
+                <label>Integração Atualização Oportunidade</label>
+            </value>
+            <value>
+                <fullName>Obter Token Autenticação</fullName>
+                <default>false</default>
+                <label>Obter Token Autenticação</label>
+            </value>
+            <value>
+                <fullName>Consulta Serasa</fullName>
+                <default>false</default>
+                <label>Consulta Serasa</label>
+            </value>
+            <value>
+                <fullName>Tarefas Agendadas</fullName>
+                <default>false</default>
+                <label>Tarefas Agendadas</label>
+            </value>
+            <value>
+                <fullName>Integração Omnibees</fullName>
+                <default>false</default>
+                <label>Integração Omnibees</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

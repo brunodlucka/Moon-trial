@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limite_Dias_Prorrogados</fullName>
+    <active>true</active>
+    <errorConditionFormula>Dias_Prorrogados__c &gt; 90</errorConditionFormula>
+    <errorDisplayField>Dias_Prorrogados__c</errorDisplayField>
+    <errorMessage>A quantidade de dias prorrogados não pode ultrapassar 90</errorMessage>
+</ValidationRule>

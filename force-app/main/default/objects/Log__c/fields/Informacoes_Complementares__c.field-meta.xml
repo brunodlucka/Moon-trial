@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_Complementares__c</fullName>
+    <description>Campo utilizado para Salvar informações de diversos tipos, para atividades que não envolvam integrações.</description>
+    <externalId>false</externalId>
+    <label>Informações Complementares</label>
+    <length>131072</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

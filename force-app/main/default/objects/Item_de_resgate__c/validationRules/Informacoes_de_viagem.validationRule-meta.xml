@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informacoes_de_viagem</fullName>
+    <active>true</active>
+    <description>Iago Silva 26/01/2022: Regra para preenchimento das informações de viagem.</description>
+    <errorConditionFormula>AND(
+NOT(
+				ISPICKVAL( Item__c, &apos;Passagem aérea&apos; )) ,
+OR(
+				NOT(ISNULL(Inicio_de_viagem__c)),
+				NOT(ISNULL(Final_de_viagem__c)),
+ 			ISCHANGED(Tipo_da_Viagem__c) 
+)
+)</errorConditionFormula>
+    <errorMessage>As informações de viagem devem ser preenchidas somente quando o valor do item for igual a Passagem aérea.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reserva_Clube_Montreal</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Layout_Compacto_Resgate_Reservas</compactLayoutAssignment>
+    <description>Registro para Reservas feitas pelo Clube Montreal.</description>
+    <label>Reserva Clube Montreal</label>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Cancelado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirmado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilizado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Registro_Enviado_SAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>US 2417125 - Benedito Reis Junior</description>
+    <externalId>false</externalId>
+    <label>Registro Enviado para o SAP</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
