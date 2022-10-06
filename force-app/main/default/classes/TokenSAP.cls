@@ -9,8 +9,11 @@ public class TokenSAP extends BaseCallOut {
     public String obter() {
 
         if(possuiAutenticacaoValida()) {
-            return cookie;
+            System.debug('usou token guardado');
+         	return cookie;   
         }
+       
+        System.debug('chamou api');
 
         Request requisicao = new Request();
         requisicao.montarCorpo();

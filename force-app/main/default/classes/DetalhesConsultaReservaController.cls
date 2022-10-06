@@ -5,12 +5,15 @@ public without sharing class DetalhesConsultaReservaController {
     @AuraEnabled
     public static Output obter(String resgateId, String numeroDaReserva) {
         try {
+            System.debug('resgateId ' + resgateId);
+            System.debug('numeroDaReserva EDU ' + numeroDaReserva);
             Output outPut = new Output();
 
             Resgate__c resgate = obterResgate(resgateId, numeroDaReserva);
             List<Hospede__c> hospedes = new HospedeRepository().obterPor(resgate.Id);
             List<Item_de_resgate__c> itensDeResgate = new ItemdeResgateRepository().obterQuartosPor(resgate.Id);
             List<Asset> listaDiariasUtilizadas = new AssetRepository().obterPor(resgate, new List<String>{AssetPickListsValues.RESERVADO, AssetPickListsValues.UTILIZADO});
+            System.debug('listaDiariasUtilizadas  ' + listaDiariasUtilizadas);
             List<Id> idAssinaturasUtilizadas = obterIdsAssinaturas(listaDiariasUtilizadas);
             List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorId(idAssinaturasUtilizadas);
 
@@ -21,15 +24,22 @@ public without sharing class DetalhesConsultaReservaController {
             outPut.checkIn = new ResgateWrapper(resgate).obterDataDeCheckIn();
             outPut.checkOut = new ResgateWrapper(resgate).obterDataDeCheckOut();
             outPut.quartosSelecionados = montarQuartosSelecionados(itensDeResgate, hospedes);
+            System.debug('outPut EDU ' + outPut.quartosSelecionados);
+
+
             return outPut;
         } 
         catch (Exception e) {
+            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
             throw new AuraHandledException('Não foi possível recuperar informações do resgate da conta.');
         }
     }
 
     private static Resgate__c obterResgate(String resgateId, String numeroDaReserva) {
+        System.debug('resgateId 2 ' + resgateId);
+        System.debug('numeroDaReserva 2 ' + numeroDaReserva);
         if(estaNaComunidade(resgateId)){
+            System.debug('Entrou no IF');
             return new ResgateRepository().obterPorNumeroDaReserva(numeroDaReserva);
         }
         return new ResgateRepository().obterPorId(resgateId);
@@ -52,6 +62,7 @@ public without sharing class DetalhesConsultaReservaController {
             DadosDiaria dado = new DadosDiaria();
             for(Asset diariaUtilizada : listaDiariasUtilizadas) {
                 if(assinatura.Id == diariaUtilizada.SBQQ__CurrentSubscription__c) {
+                    System.debug('ENTROU NO IF  ');
                     dado.assinatura = assinatura.Name;
                     dado.plano = diariaUtilizada.Name.replace('Diária - ','');
                     dado.validade = assinatura.SBQQ__StartDate__c.format() + ' a ' + assinatura.SBQQ__EndDate__c.format();
@@ -60,6 +71,7 @@ public without sharing class DetalhesConsultaReservaController {
             }
             dados.add(dado);
         }
+        System.debug('dados  ' + dados);
         return dados;
     }
 
@@ -89,6 +101,38 @@ public without sharing class DetalhesConsultaReservaController {
                     }
                 quartos.add(quarto);
         }
+                
+                //System.debug('QuartosSelecionados EDU  ' + quarto);
+                //quartos.add(quarto);
+
+            // for(QuartosSelecionados quarto : quartos) {
+            //     System.debug('quarto.IdQuarto EDU  ' + quarto.IdQuarto);
+            //     System.debug('item.RoomId__c EDU  ' + item.RoomId__c);
+            //     if(quarto.IdQuarto == item.RoomId__c) {
+            //         List<Tarifa> tarifas = new List<Tarifa>();
+            //         Tarifa tarifa = new Tarifa();
+            //         tarifa.politicaDeCancelamento = item.Politica_de_cancelamento__c;
+            //         tarifa.regimeDeAlimentacao = item.Regime_de_alimentacao__c;
+            //         tarifa.quantidadeQuartos = item.QuantidadeDeQuartos__c;
+            //         quarto.tarifas.add(tarifa);
+            //     }
+            //     else {
+            //         quarto.IdQuarto = item.RoomId__c;
+            //         quarto.nomeDoQuarto = item.Nome_do_quarto__c;
+            //         quarto.descricaoDoQuarto = item.Descricao_do_quarto__c;
+            //         List<Tarifa> tarifas = new List<Tarifa>();
+            //         Tarifa tarifa = new Tarifa();
+            //         tarifa.politicaDeCancelamento = item.Politica_de_cancelamento__c;
+            //         tarifa.regimeDeAlimentacao = item.Regime_de_alimentacao__c;
+            //         tarifa.quantidadeQuartos = item.QuantidadeDeQuartos__c;
+            //         tarifas.add(tarifa);
+            //         quarto.tarifas = tarifas;
+
+            //         quartos.add(quarto);
+            //     }
+            // }
+        //}
+
         return quartos;
     }
 

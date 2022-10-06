@@ -751,7 +751,9 @@ public without sharing class TestUtils {
         reserva.Administracao_Hotelaria__c = hotel.Id;
         reserva.Check_in__c = Datetime.newInstance(2022, 08, 20, 14, 0, 0);
         reserva.Check_out__c = Datetime.newInstance(2022, 08, 23, 12, 0, 0);
+        reserva.Data_Cancelamento_Gratis__c = Date.newInstance(2022, 08, 19);
         reserva.Numero_da_reserva__c = 'RES051103-1059';
+        reserva.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
         if(persistir)
             insert reserva;
 
@@ -894,6 +896,9 @@ public without sharing class TestUtils {
 				 SBQQ__Opportunity__c,
                  StartDate,
                	 Data_do_ultimo_vencimento__c ,
+               	 Meses_de_congelamento__c,
+               	 Data_do_congelamento__c,
+               	 ContractTerm,
                	 EndDate
                  FROM Contract
                  LIMIT 1];
@@ -905,9 +910,13 @@ public without sharing class TestUtils {
                     Caso__c,
                     Conta__c,
                     Detalhes__c,
+                	Check_out__c,
+                	Administracao_Hotelaria__c,
+                	Administracao_Hotelaria__r.Name,
                     Diferenca__c,
                     Credito_convertido__c,
                     Valor_do_pacote__c,
+                    Valor__c,
                     Fatura__c,
                     IdVindiFatura__c,
                 	Resgates_de_credito__c,
@@ -926,6 +935,7 @@ public without sharing class TestUtils {
                 Assunto__r.Id_externo__c,
                 Assinatura_gerada__c,
                 AccountId,
+                Contrato_filho_congelado__c,
                 Status,
                 OwnerId
                 FROM Case 
@@ -978,6 +988,17 @@ public without sharing class TestUtils {
                     Type,
                     Data_de_Ativacao__c
                 FROM Account LIMIT 1];
+    }
+
+    public static Protocolo__c obterPrimeiroProtocoloEncontrado(){
+        return [SELECT Id,
+                       Conta__c,
+                       Contato__c,
+                       Name,
+                       Origem__c,
+                       Segmentacao_URA__c
+                FROM Protocolo__c 
+                LIMIT 1];
     }
 
     public static SBQQ__Quote__c obterPrimeiraCotacaoEncontrada() {
@@ -1118,14 +1139,20 @@ public without sharing class TestUtils {
                         Fatura__c,
                         IdVindiFatura__c,
                         Status__c,
+                 		Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                 		Valor__c,
                         Check_in__c,
                         Check_out__c,
+                        Data_Cancelamento_Gratis__c,
+                        CancelamentoComMulta__c,
+                 		CriadoNoSAP__c,
                         Conta__c,
                         Conta__r.Name,
                         Conta__r.Email__c,

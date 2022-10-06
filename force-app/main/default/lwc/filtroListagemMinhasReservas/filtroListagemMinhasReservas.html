@@ -6,7 +6,7 @@
         <lightning-layout-item size="11" small-device-size="3">
             <lightning-input
                 data-name="inputNumeroDaReserva"
-                class="slds-col inputs"    
+                class="slds-col inputs"     
                 type="text"
                 value={numeroDaReservaFiltro}
                 placeholder={labels.placeholderInputNumeroReserva}
@@ -27,24 +27,25 @@
             <lightning-input
                 class="slds-col inputs"
                 type="date"
-                value={dataCheckinFiltro}
+                value={dataInicio}
                 date-style="short"
                 data-name="checkin"
-                name="dataCheckin"
-                placeholder={labels.placeholderInputCheckinReserva}
+                name={labels.placeholderInputDataInicio}
+                placeholder={labels.placeholderInputDataInicio}
                 onchange={handleCheckinChange}>
             </lightning-input>
         </lightning-layout-item>
         <lightning-layout-item  size="11" small-device-size="2">
             <lightning-input
-                class="slds-col inputs input-date slds-input-has-icon"
+                class="slds-col inputs input-date slds-input-has-icon dataFimInput"
                 type="date"
                 date-style="short"
-                value={dataCheckoutFiltro}
-                name="dataCheckout"
+                value={dataFim}
+                name={labels.placeholderInputDataFim}
                 data-name="checkout"
-                placeholder={labels.placeholderInputCheckoutReserva}
-                onchange={handleCheckoutChange}>
+                placeholder={labels.placeholderInputDataFim}
+                onchange={handleCheckoutChange}
+                disabled={dataFimIsDisabled}>
             </lightning-input>
         </lightning-layout-item>
         <lightning-layout-item  style="background-color: transparent;" size="10" small-device-size="2">

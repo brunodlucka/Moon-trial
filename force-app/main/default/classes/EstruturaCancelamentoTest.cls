@@ -27,8 +27,12 @@ public class EstruturaCancelamentoTest {
         
         Test.startTest();
         EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso parametros = new EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso();
+        System.debug('sapora1>' + estrutura);
+        
         parametros = estrutura.converterPara();
         Test.stopTest();
+        
+        System.debug('Sapora >' + parametros);
         System.assert(parametros != null);
     }
     

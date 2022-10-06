@@ -13,7 +13,8 @@
                 <lightning-layout-item size="12" class="local-horarios-hotel slds-p-bottom_x-small">
                     <lightning-icon class="icone-destino" icon-name="utility:checkin" size="small"></lightning-icon>
                     &nbsp;
-                    <span>{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
+                    <span class="slds-show_medium">{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
+                    <a href={hotelLink} target="_blank" class="slds-hide_medium">{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</a>
                 </lightning-layout-item>
 
                 <lightning-layout-item size="12" 
@@ -28,19 +29,23 @@
         </lightning-layout-item>
 
         <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2" 
-        class="slds-align_absolute-center ">
+        class="slds-align_absolute-center slds-show_medium">
             <button name="selecionarQuartos" title="SELECIONAR QUARTOS"
-                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small"
+                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small slds-show_medium"
                 onclick={handleSelecionarQuartosClick}>
                 SELECIONAR QUARTOS
             </button>
         </lightning-layout-item>
 
-        <lightning-layout-item size="12">
-            <lightning-card>
-                <c-mosaico-imagens modo={modo}></c-mosaico-imagens>
-                    <!-- {informacoesadicionaisdohotel.urlsDasImagensDoHotel} -->
-            </lightning-card>
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+            <lightning-layout horizontal-align="center">
+                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="4">
+                    <lightning-card>
+                        <c-mosaico-imagens modo={modo} imagemhotel={imagemhotel}></c-mosaico-imagens>
+                            <!-- {informacoesadicionaisdohotel.urlsDasImagensDoHotel} -->
+                    </lightning-card>
+                </lightning-layout-item>
+            </lightning-layout>
         </lightning-layout-item>
 
         <br>

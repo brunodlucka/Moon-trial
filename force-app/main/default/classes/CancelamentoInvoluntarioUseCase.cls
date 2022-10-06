@@ -142,6 +142,7 @@ public class CancelamentoInvoluntarioUseCase {
                 }
                 assinaturasCancelamentoInvoluntario.add(assinatura);
             }
+            System.debug('Caso Involuntario' + casoCancelamento);
             return assinaturasCancelamentoInvoluntario;
         }
         
@@ -233,6 +234,7 @@ public class CancelamentoInvoluntarioUseCase {
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
             AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            System.debug('productItem : ' + productItem);
             CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, diasAlterados, productItem.cycles, numAssinaturasAtivas, dataAtivacaoContratoPai);
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
             return resultado;
@@ -276,9 +278,11 @@ public class CancelamentoInvoluntarioUseCase {
 
         List<Case> casosInadimplentes = caseRepo.obterCasosInadimplentesAbertoPor(contasId);
 
+        System.debug('casosInadimplentes: ' + casosInadimplentes.size());
         this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
         
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPor(contasId);
+        system.debug('Todas assinaturas:' + json.serialize(assinaturas));
         this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
     }
     

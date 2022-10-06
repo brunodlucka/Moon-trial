@@ -87,6 +87,7 @@ onlyNumericAllowed(event) {
             this.carregouDados = true;
             this.definirPerfisPagamentosPermitidos();
             if(this.dadosPagina.showModal == true){
+                console.log('EDUA'+this.dadosPagina.showModal);
                 this.isConfirmVisible = true;
             }
         })
@@ -242,6 +243,7 @@ onlyNumericAllowed(event) {
     async iniciarProcessoDeEnvioDados() {
         this.setarPlanoPagamentoEscolhido();
         this.retirarMascaras();
+        console.log('--> dadosPagina' + JSON.stringify(this.dadosPagina));
 
         if(this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
             try{

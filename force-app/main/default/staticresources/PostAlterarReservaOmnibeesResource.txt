@@ -1,0 +1,655 @@
+{
+    "EchoToken": "f0f10624-1bce-9542-fd73-d1aaee6d8100",
+    "TimeStamp": "2022-09-13T17:39:50.5185453Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 8,
+    "Success": {},
+    "WarningsType": null,
+    "ErrorsType": null,
+    "POS": null,
+    "HotelResModifiesType": {
+        "HotelResModifies": [
+            {
+                "TPA_Extensions": {
+                    "SupplierCode": null,
+                    "ExternalTpiId": null,
+                    "ExternalName": ""
+                },
+                "CreateDateTime": "2022-08-22T14:23:00.29Z",
+                "LastModifyDateTime": "2022-09-13T17:37:45.433Z",
+                "ResStatus": {
+                    "TransactionActionType": null,
+                    "PMS_ResStatusType": 5
+                },
+                "POS": {
+                    "Sources": [
+                        {
+                            "ISOCountry": "BRA"
+                        }
+                    ]
+                },
+                "UniqueID": {
+                    "ID": "RES051263-1053",
+                    "Type": 14,
+                    "Reason": null
+                },
+                "RoomStaysType": {
+                    "RoomStays": [
+                        {
+                            "RPH": 0,
+                            "RoomTypes": [
+                                {
+                                    "RoomID": 2982,
+                                    "RoomName": "Superior Room",
+                                    "RoomDescription": {
+                                        "Language": null,
+                                        "Description": "Comfortable apartments with an area of ​​27m ², twin beds, are located between the 1st and 9th floor."
+                                    },
+                                    "AmenitiesType": null,
+                                    "Occupancies": null,
+                                    "NumberOfUnits": 0,
+                                    "MaxOccupancy": null
+                                }
+                            ],
+                            "RatePlans": [
+                                {
+                                    "EffectiveDate": null,
+                                    "ExpireDate": null,
+                                    "RatePlanName": "BAR Derivate",
+                                    "Guarantees": null,
+                                    "CancelPenalties": [
+                                        {
+                                            "NonRefundable": false,
+                                            "Start": null,
+                                            "Duration": null,
+                                            "End": null,
+                                            "DeadLine": {
+                                                "AbsoluteDeadline": null,
+                                                "OffsetUnitMultiplier": 3,
+                                                "TimeUnitType": 0,
+                                                "OffsetDropTime": 0
+                                            },
+                                            "AmountPercent": {
+                                                "NmbrOfNights": 0,
+                                                "Amount": 15.0000,
+                                                "Percent": 0.0,
+                                                "CurrencyCode": 16
+                                            },
+                                            "PenaltyDescription": {
+                                                "Name": "Cancelamento x dias",
+                                                "Language": null,
+                                                "Description": "Cancelamento x dias"
+                                            },
+                                            "AmountRules": null
+                                        }
+                                    ],
+                                    "RatePlanInclusions": null,
+                                    "MealsIncluded": {
+                                        "Breakfast": true,
+                                        "Lunch": false,
+                                        "Dinner": true,
+                                        "MealPlanIndicator": true,
+                                        "MealPlanCode": 12,
+                                        "ID": 3069,
+                                        "Name": "Half Board",
+                                        "Description": "breakfast and lunch",
+                                        "Price": {
+                                            "Start": null,
+                                            "Duration": null,
+                                            "End": null,
+                                            "AmountBeforeTax": 0.0,
+                                            "AmountAfterTax": 0.0,
+                                            "CurrencyCode": null
+                                        },
+                                        "ServicePricingType": 18
+                                    },
+                                    "RatePlanID": 23560,
+                                    "TaxPolicies": null,
+                                    "RatePlanDescription": {
+                                        "Language": null,
+                                        "Description": "\rHalf board, meals served in the hotel restaurant.\rComplimentary parking.\rFree transfers only on path Congonhas aeroport hotel or hotel to airport Congonhas-the van is parked at check-in TAM - operating hours is 24 hours. (vents half hour)"
+                                    },
+                                    "AdditionalDetailsType": null,
+                                    "Offers": [
+                                        {
+                                            "OfferCode": "226#0",
+                                            "RPH": "226#0",
+                                            "Description": {
+                                                "Language": null,
+                                                "Description": "Final de semana 1"
+                                            },
+                                            "OfferRules": [
+                                                {
+                                                    "MaxAdvancedBookingOffset": null,
+                                                    "MinAdvancedBookingOffset": 20,
+                                                    "DateRestriction": null,
+                                                    "LengthsOfStay": null
+                                                }
+                                            ],
+                                            "Discount": {
+                                                "NightsRequired": null,
+                                                "NightsDiscounted": null,
+                                                "DiscountPattern": null,
+                                                "Percent": 50.0,
+                                                "ChargeUnitCode": 18,
+                                                "AmountBeforeTax": null,
+                                                "DiscountReason": null,
+                                                "DiscountCode": null
+                                            },
+                                            "CompatibleOffer": null
+                                        },
+                                        {
+                                            "OfferCode": "226#0",
+                                            "RPH": "226#0",
+                                            "Description": {
+                                                "Language": null,
+                                                "Description": "Final de semana 1"
+                                            },
+                                            "OfferRules": [
+                                                {
+                                                    "MaxAdvancedBookingOffset": null,
+                                                    "MinAdvancedBookingOffset": 20,
+                                                    "DateRestriction": null,
+                                                    "LengthsOfStay": null
+                                                }
+                                            ],
+                                            "Discount": {
+                                                "NightsRequired": null,
+                                                "NightsDiscounted": null,
+                                                "DiscountPattern": null,
+                                                "Percent": 50.0,
+                                                "ChargeUnitCode": 18,
+                                                "AmountBeforeTax": null,
+                                                "DiscountReason": null,
+                                                "DiscountCode": null
+                                            },
+                                            "CompatibleOffer": null
+                                        },
+                                        {
+                                            "OfferCode": "226#0",
+                                            "RPH": "226#0",
+                                            "Description": {
+                                                "Language": null,
+                                                "Description": "Final de semana 1"
+                                            },
+                                            "OfferRules": [
+                                                {
+                                                    "MaxAdvancedBookingOffset": null,
+                                                    "MinAdvancedBookingOffset": 20,
+                                                    "DateRestriction": null,
+                                                    "LengthsOfStay": null
+                                                }
+                                            ],
+                                            "Discount": {
+                                                "NightsRequired": null,
+                                                "NightsDiscounted": null,
+                                                "DiscountPattern": null,
+                                                "Percent": 50.0,
+                                                "ChargeUnitCode": 18,
+                                                "AmountBeforeTax": null,
+                                                "DiscountReason": null,
+                                                "DiscountCode": null
+                                            },
+                                            "CompatibleOffer": null
+                                        },
+                                        {
+                                            "OfferCode": "226#0",
+                                            "RPH": "226#0",
+                                            "Description": {
+                                                "Language": null,
+                                                "Description": "Final de semana 1"
+                                            },
+                                            "OfferRules": [
+                                                {
+                                                    "MaxAdvancedBookingOffset": null,
+                                                    "MinAdvancedBookingOffset": 20,
+                                                    "DateRestriction": null,
+                                                    "LengthsOfStay": null
+                                                }
+                                            ],
+                                            "Discount": {
+                                                "NightsRequired": null,
+                                                "NightsDiscounted": null,
+                                                "DiscountPattern": null,
+                                                "Percent": 50.0,
+                                                "ChargeUnitCode": 18,
+                                                "AmountBeforeTax": null,
+                                                "DiscountReason": null,
+                                                "DiscountCode": null
+                                            },
+                                            "CompatibleOffer": null
+                                        },
+                                        {
+                                            "OfferCode": "226#0",
+                                            "RPH": "226#0",
+                                            "Description": {
+                                                "Language": null,
+                                                "Description": "Final de semana 1"
+                                            },
+                                            "OfferRules": [
+                                                {
+                                                    "MaxAdvancedBookingOffset": null,
+                                                    "MinAdvancedBookingOffset": 20,
+                                                    "DateRestriction": null,
+                                                    "LengthsOfStay": null
+                                                }
+                                            ],
+                                            "Discount": {
+                                                "NightsRequired": null,
+                                                "NightsDiscounted": null,
+                                                "DiscountPattern": null,
+                                                "Percent": 50.0,
+                                                "ChargeUnitCode": 18,
+                                                "AmountBeforeTax": null,
+                                                "DiscountReason": null,
+                                                "DiscountCode": null
+                                            },
+                                            "CompatibleOffer": null
+                                        }
+                                    ],
+                                    "PaymentPolicies": {
+                                        "AcceptedPayments": []
+                                    },
+                                    "Commission": null,
+                                    "CurrencyCode": 16,
+                                    "RatePlanTypeCode": 0,
+                                    "SortOrder": null,
+                                    "PriceViewableInd": false,
+                                    "TPA_Extensions": null
+                                }
+                            ],
+                            "RoomRates": [
+                                {
+                                    "RoomStayCandidateRPH": 0,
+                                    "EffectiveDate": "2022-10-10T00:00:00",
+                                    "ExpireDate": "2022-10-15T00:00:00",
+                                    "RatePlanID": 23560,
+                                    "RoomID": 2982,
+                                    "RatesType": {
+                                        "Rates": [
+                                            {
+                                                "EffectiveDate": "2022-10-10T00:00:00",
+                                                "MinLOS": null,
+                                                "MaxLOS": null,
+                                                "Total": {
+                                                    "AmountBeforeTax": 47.81,
+                                                    "AmountAfterTax": 0.0,
+                                                    "CurrencyCode": 16,
+                                                    "AmountIncludingMarkup": false,
+                                                    "AmountIsPackage": false,
+                                                    "ChargeType": 19,
+                                                    "TPA_Extensions": null,
+                                                    "Taxes": null
+                                                },
+                                                "AgeQualifyingCode": null,
+                                                "MinAge": null,
+                                                "MaxAge": null,
+                                                "MinGuestApplicable": null,
+                                                "MaxGuestApplicable": null,
+                                                "Status": null,
+                                                "NumberOfUnits": 0,
+                                                "MinAdvancedBookingOffset": null,
+                                                "StayThrough": null,
+                                                "Duration": null,
+                                                "FPLOS": null
+                                            },
+                                            {
+                                                "EffectiveDate": "2022-10-11T00:00:00",
+                                                "MinLOS": null,
+                                                "MaxLOS": null,
+                                                "Total": {
+                                                    "AmountBeforeTax": 47.81,
+                                                    "AmountAfterTax": 0.0,
+                                                    "CurrencyCode": 16,
+                                                    "AmountIncludingMarkup": false,
+                                                    "AmountIsPackage": false,
+                                                    "ChargeType": 19,
+                                                    "TPA_Extensions": null,
+                                                    "Taxes": null
+                                                },
+                                                "AgeQualifyingCode": null,
+                                                "MinAge": null,
+                                                "MaxAge": null,
+                                                "MinGuestApplicable": null,
+                                                "MaxGuestApplicable": null,
+                                                "Status": null,
+                                                "NumberOfUnits": 0,
+                                                "MinAdvancedBookingOffset": null,
+                                                "StayThrough": null,
+                                                "Duration": null,
+                                                "FPLOS": null
+                                            },
+                                            {
+                                                "EffectiveDate": "2022-10-12T00:00:00",
+                                                "MinLOS": null,
+                                                "MaxLOS": null,
+                                                "Total": {
+                                                    "AmountBeforeTax": 47.81,
+                                                    "AmountAfterTax": 0.0,
+                                                    "CurrencyCode": 16,
+                                                    "AmountIncludingMarkup": false,
+                                                    "AmountIsPackage": false,
+                                                    "ChargeType": 19,
+                                                    "TPA_Extensions": null,
+                                                    "Taxes": null
+                                                },
+                                                "AgeQualifyingCode": null,
+                                                "MinAge": null,
+                                                "MaxAge": null,
+                                                "MinGuestApplicable": null,
+                                                "MaxGuestApplicable": null,
+                                                "Status": null,
+                                                "NumberOfUnits": 0,
+                                                "MinAdvancedBookingOffset": null,
+                                                "StayThrough": null,
+                                                "Duration": null,
+                                                "FPLOS": null
+                                            },
+                                            {
+                                                "EffectiveDate": "2022-10-13T00:00:00",
+                                                "MinLOS": null,
+                                                "MaxLOS": null,
+                                                "Total": {
+                                                    "AmountBeforeTax": 47.81,
+                                                    "AmountAfterTax": 0.0,
+                                                    "CurrencyCode": 16,
+                                                    "AmountIncludingMarkup": false,
+                                                    "AmountIsPackage": false,
+                                                    "ChargeType": 19,
+                                                    "TPA_Extensions": null,
+                                                    "Taxes": null
+                                                },
+                                                "AgeQualifyingCode": null,
+                                                "MinAge": null,
+                                                "MaxAge": null,
+                                                "MinGuestApplicable": null,
+                                                "MaxGuestApplicable": null,
+                                                "Status": null,
+                                                "NumberOfUnits": 0,
+                                                "MinAdvancedBookingOffset": null,
+                                                "StayThrough": null,
+                                                "Duration": null,
+                                                "FPLOS": null
+                                            },
+                                            {
+                                                "EffectiveDate": "2022-10-14T00:00:00",
+                                                "MinLOS": null,
+                                                "MaxLOS": null,
+                                                "Total": {
+                                                    "AmountBeforeTax": 47.81,
+                                                    "AmountAfterTax": 0.0,
+                                                    "CurrencyCode": 16,
+                                                    "AmountIncludingMarkup": false,
+                                                    "AmountIsPackage": false,
+                                                    "ChargeType": 19,
+                                                    "TPA_Extensions": null,
+                                                    "Taxes": null
+                                                },
+                                                "AgeQualifyingCode": null,
+                                                "MinAge": null,
+                                                "MaxAge": null,
+                                                "MinGuestApplicable": null,
+                                                "MaxGuestApplicable": null,
+                                                "Status": null,
+                                                "NumberOfUnits": 0,
+                                                "MinAdvancedBookingOffset": null,
+                                                "StayThrough": null,
+                                                "Duration": null,
+                                                "FPLOS": null
+                                            }
+                                        ]
+                                    },
+                                    "Total": {
+                                        "AmountBeforeTax": 239.05,
+                                        "AmountAfterTax": 539.96,
+                                        "CurrencyCode": 16,
+                                        "AmountIncludingMarkup": false,
+                                        "AmountIsPackage": false,
+                                        "ChargeType": 18,
+                                        "TPA_Extensions": null,
+                                        "Taxes": null
+                                    },
+                                    "AdvanceBookingRestriction": null,
+                                    "ServiceRPHs": [],
+                                    "Discount": null,
+                                    "PromotionCode": null,
+                                    "GroupCode": null,
+                                    "TPA_Extensions": null,
+                                    "Availability": [
+                                        {
+                                            "AvailabilityStatus": "AvailableForSale",
+                                            "WarningRPH": null
+                                        }
+                                    ]
+                                }
+                            ],
+                            "Total": {
+                                "AmountBeforeTax": 239.05,
+                                "AmountAfterTax": 539.96,
+                                "CurrencyCode": 16,
+                                "AmountIncludingMarkup": false,
+                                "AmountIsPackage": false,
+                                "ChargeType": 12,
+                                "TPA_Extensions": null,
+                                "Taxes": null
+                            },
+                            "GuestCountsType": {
+                                "GuestCounts": [
+                                    {
+                                        "Age": null,
+                                        "AgeQualifyCode": 10,
+                                        "Count": 2,
+                                        "ResGuestRPH": [
+                                            0,
+                                            1
+                                        ]
+                                    }
+                                ]
+                            },
+                            "BasicPropertyInfo": {
+                                "CurrencyCode": null,
+                                "Position": null,
+                                "Address": null,
+                                "ContactNumbersType": null,
+                                "Award": null,
+                                "HotelAmenities": null,
+                                "Policy": null,
+                                "HotelRef": {
+                                    "HotelCode": 1053,
+                                    "ChainCode": null,
+                                    "HotelName": null,
+                                    "BrandName": null,
+                                    "ChainName": null
+                                },
+                                "VendorMessagesType": null,
+                                "ImageURL": null
+                            },
+                            "Reference": null,
+                            "CommentsType": null,
+                            "SpecialRequestsType": null,
+                            "IndexNumber": "RES051263-1053/1",
+                            "RoomStayStatus": {
+                                "TransactionActionType": null,
+                                "PMS_ResStatusType": 6
+                            },
+                            "TPA_Extensions": {
+                                "ApprovalInvoiced": null,
+                                "Services": null,
+                                "GuestsTotalRate": null,
+                                "Rates": null,
+                                "TotalDiscountValue": null,
+                                "IsPreferredHotel": null,
+                                "SupplierCode": "C30463_20319"
+                            },
+                            "Guarantees": null,
+                            "RoomStayCandidateRPH": null,
+                            "AvailabilityStatus": null,
+                            "WarningRPH": null,
+                            "RoomStayLanguage": null
+                        }
+                    ],
+                    "MoreIndicator": false
+                },
+                "ResGuestsType": {
+                    "ResGuests": [
+                        {
+                            "ResGuestRPH": 0,
+                            "AgeQualifyingCode": 10,
+                            "Age": 0,
+                            "Profiles": {
+                                "ProfileInfos": [
+                                    {
+                                        "UniqueID": null,
+                                        "Profile": {
+                                            "Customer": {
+                                                "Gender": 0,
+                                                "BirthDate": null,
+                                                "Email": null,
+                                                "Telephones": null,
+                                                "PersonName": {
+                                                    "NamePrefix": 0,
+                                                    "GivenName": "Hóspede 2 Alterado",
+                                                    "MiddleName": null,
+                                                    "Surname": null
+                                                },
+                                                "Address": null,
+                                                "Document": null
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            "PrimaryIndicator": false,
+                            "SpecialRequests": null
+                        },
+                        {
+                            "ResGuestRPH": 1,
+                            "AgeQualifyingCode": 10,
+                            "Age": 0,
+                            "Profiles": {
+                                "ProfileInfos": [
+                                    {
+                                        "UniqueID": null,
+                                        "Profile": {
+                                            "Customer": {
+                                                "Gender": 0,
+                                                "BirthDate": null,
+                                                "Email": null,
+                                                "Telephones": null,
+                                                "PersonName": {
+                                                    "NamePrefix": 0,
+                                                    "GivenName": " ",
+                                                    "MiddleName": null,
+                                                    "Surname": null
+                                                },
+                                                "Address": null,
+                                                "Document": null
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            "PrimaryIndicator": false,
+                            "SpecialRequests": null
+                        },
+                        {
+                            "ResGuestRPH": 2,
+                            "AgeQualifyingCode": 10,
+                            "Age": 0,
+                            "Profiles": {
+                                "ProfileInfos": [
+                                    {
+                                        "UniqueID": null,
+                                        "Profile": {
+                                            "Customer": {
+                                                "Gender": 0,
+                                                "BirthDate": null,
+                                                "Email": "",
+                                                "Telephones": null,
+                                                "PersonName": {
+                                                    "NamePrefix": 0,
+                                                    "GivenName": "Hóspede 1 Alterado",
+                                                    "MiddleName": null,
+                                                    "Surname": "  "
+                                                },
+                                                "Address": {
+                                                    "CountryCode": null,
+                                                    "StateProvCode": null,
+                                                    "CityCode": null,
+                                                    "AddressLine": null,
+                                                    "CityName": null,
+                                                    "PostalCode": null,
+                                                    "StateProv": null,
+                                                    "CountryName": null,
+                                                    "ZoneCode": null,
+                                                    "ZoneName": null
+                                                },
+                                                "Document": null
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            "PrimaryIndicator": true,
+                            "SpecialRequests": null
+                        }
+                    ]
+                },
+                "ResGlobalInfo": {
+                    "TimeSpan": null,
+                    "Total": {
+                        "AmountBeforeTax": 239.05,
+                        "AmountAfterTax": 539.96,
+                        "CurrencyCode": 16,
+                        "AmountIncludingMarkup": false,
+                        "AmountIsPackage": false,
+                        "ChargeType": null,
+                        "TPA_Extensions": null,
+                        "Taxes": null
+                    },
+                    "HotelReservationsIDsType": {
+                        "HotelReservationIDs": [
+                            {
+                                "ResID_Type": 25,
+                                "ResID_Value": "168687"
+                            }
+                        ]
+                    },
+                    "Guarantee": {
+                        "Start": null,
+                        "Duration": null,
+                        "End": null,
+                        "GuaranteeDescription": null,
+                        "GuaranteesAcceptedType": {
+                            "GuaranteesAccepted": [
+                                {
+                                    "RPH": 0,
+                                    "GuaranteeTypeCode": 3,
+                                    "PaymentCard": null,
+                                    "GuaranteeID": null
+                                }
+                            ]
+                        },
+                        "DeadLine": null,
+                        "AmountPercent": null,
+                        "GuaranteeCode": null
+                    },
+                    "CommentsType": {
+                        "Comments": [
+                            {
+                                "Name": null,
+                                "Language": null,
+                                "Description": "Comentários da reserva\r\n\t168687\nTransações Bee2pay:\nIntegração com sucesso - 22-08-2022\nIntegração com sucesso - 22-08-2022\nIntegração com sucesso - 02-09-2022\nIntegração com sucesso - 02-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022\nIntegração com sucesso - 13-09-2022"
+                            }
+                        ]
+                    }
+                },
+                "Services": null
+            }
+        ]
+    },
+    "ResResponseType": "Pending",
+    "RetransmissionIndicator": null,
+    "TransactionIdentifier": "98d9e595-e6ac-40f8-89e1-251d39c7dcd3"
+}

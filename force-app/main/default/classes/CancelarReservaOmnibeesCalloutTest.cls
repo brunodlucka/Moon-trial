@@ -14,9 +14,18 @@ public class CancelarReservaOmnibeesCalloutTest {
 
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
+
         Administracao_de_Assuntos__c assunto = criarAssunto();
         insert assunto;
-        Case casoCancelamento = TestUtils.criarCaso(true, conta, contato, assunto);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
+        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
+        insert admHotelariaCidade;
+
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+
+        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
     }
 
     @isTest
@@ -25,8 +34,8 @@ public class CancelarReservaOmnibeesCalloutTest {
         mock.setStaticResource('PostCancelarReservaOmnibeesResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
-        Case casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
-
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        
         CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros = new CancelarReservaOmnibeesUseCase.ParametrosCancelamento (
             new DetalhesDoHotelStub(), 'RES040380-1054');
 
@@ -34,7 +43,7 @@ public class CancelarReservaOmnibeesCalloutTest {
 
         Test.startTest();
         CancelarReservaOmnibeesCallout.SendHotelResCancelResponse resposta = callout.cancelar(parametros);
-        callout.salvarLog(casoCancelamento.Id);
+        callout.salvarLog(reserva.Id);
         Integer quantidadeDeCalloutEnviados = Limits.getCallouts();
         Test.stopTest();
 
@@ -52,7 +61,7 @@ public class CancelarReservaOmnibeesCalloutTest {
         mock.setStaticResource('PostCancelarReservaOmnibeesFailResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
-        Case casoCancelamento = TestUtils.obterPrimeiroCasoEncontrado();
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
 
         CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros = new CancelarReservaOmnibeesUseCase.ParametrosCancelamento (
             new DetalhesDoHotelStub(), 'RES040380-10aa');
@@ -61,7 +70,7 @@ public class CancelarReservaOmnibeesCalloutTest {
 
         Test.startTest();
         CancelarReservaOmnibeesCallout.SendHotelResCancelResponse resposta = callout.cancelar(parametros);
-        callout.salvarLog(casoCancelamento.Id);
+        callout.salvarLog(reserva.Id);
         Integer quantidadeDeCalloutEnviados = Limits.getCallouts();
         Test.stopTest();
 

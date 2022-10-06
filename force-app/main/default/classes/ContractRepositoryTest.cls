@@ -60,4 +60,29 @@ public class ContractRepositoryTest {
         System.assertEquals(1, contratos.size());
         Test.stopTest();
     }
+    
+    @isTest
+    public static void obterPorSetTest() {
+       Contract contrato = [SELECT Id FROM Contract];
+       Set<Id> setIdTest = new Set<Id>{contrato.id};
+            
+       Test.startTest();
+       List<Contract> contratos = new ContractRepository().obterPor(setIdTest);
+       Test.stopTest();
+
+       System.assert(contratos.size() != 0);
+    }
+    
+    @isTest
+    public static void obterCasosParaCongelamentoPorTest() {
+      	Contract contrato = [SELECT ID, Congelamento_realizado__c FROM Contract];
+        		 contrato.Congelamento_realizado__c = false;
+        update contrato;
+        
+        Test.startTest();
+        List<Contract> contratosResultado = new ContractRepository().obterCasosParaCongelamentoPor(new List<String>{contrato.Id});
+        Test.stopTest();
+        
+        System.assertEquals(1, contratosResultado.size());
+    }
 }

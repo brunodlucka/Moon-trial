@@ -1,0 +1,180 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+    <div if:true={loadSpinner} class="slds-spinner_container" data-id="loadingSpinner" style="top: 50px;">
+        <lightning-spinner alternative-text="Loading" variant="brand" size="medium"></lightning-spinner>
+    </div>
+
+    <template if:true={cancelamentoBloqueado} >
+        <lightning-layout-item size="12" class="slds-p-bottom_xx-small ">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnClick}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Warning!" 
+                                        title="Fechar" 
+                                        style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+
+                    <div class="slds-modal__content slds-p-around_medium  slds-text-align_center" id="modal-content-id-11">
+                        <br><br>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
+                            <b>{labels.botaoCancelarReservaCancelamentoBloqueado}</b>
+                        </h3>
+                        <br>
+                        <div class="centralizacaoTextoBotao slds-p-vertical_large">
+                            <button class="slds-button slds-button_destructive " onclick={closeModalOnClick}>{labels.botaoCancelarReservaBotaoVoltar}</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-layout-item>
+    </template>
+
+    <template if:true={cancelamentoSemMulta} >
+        <lightning-layout-item size="12" class="slds-p-bottom_xx-small ">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnClick}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Warning!" 
+                                        title="Fechar" 
+                                        style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+
+                    <div class="slds-modal__content slds-p-around_medium slds-text-align_center" id="modal-content-id-1">
+                        <br><br>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_xx-small" data-id="cancelamentoSemMulta">
+                            <b >{labels.botaoCancelarReservaCancelamentoSemMulta}</b>
+                        </h3>
+                        <br><br>
+                        <button class="slds-button slds-button_text-destructive" onclick={closeModalOnClick}>{labels.botaoCancelarReservaBotaoVoltar}</button>
+                        <button class="slds-button slds-button_destructive"  onclick={confirmarCancelamentoSemMulta}>{labels.botaoCancelarReservaBotaoCancelar}</button>
+                        <br><br>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-layout-item>
+    </template>
+
+    <template if:true={cancelamentoComMulta}>
+        <lightning-layout-item size="12" class="slds-p-bottom_xx-small ">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnClick}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Warning!" 
+                                        title="Fechar" 
+                                        style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+
+                    <div class="slds-modal__content slds-p-around_medium slds-text-align_center" id="modal-content-id-2">
+                        <br><br>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_xx-small" data-id="atencaoMulta">
+                            <b>{labels.botaoCancelarReservaAtencaoCancelamentoComMulta}</b>
+                        </h3>
+                        <br>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_xx-small" data-id="semDevolucao">
+                            <b>{labels.botaoCancelarReservaSemDevolucaoDeDiarias}&nbsp;</b>
+                        </h3>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_xx-small" data-id="confirmacaoCancelamento">
+                            <b>{labels.botaoCancelarReservaConfirmacao}</b>
+                        </h3>
+                        <br><br>
+
+                        <lightning-layout multiple-rows horizontal-align="center">
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3" 
+                                class="margemInferior">
+                                <button class="slds-button slds-button_text-destructive largura" onclick={closeModalOnClick}>
+                                    {labels.botaoCancelarReservaBotaoVoltar}
+                                </button>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="7" large-device-size="7">
+                                <button class="slds-button slds-button_destructive espacamento"  onclick={confirmarCancelamentoComMulta}>
+                                    {labels.botaoCancelarReservaBotaoCancelarComMulta}
+                                </button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+
+                        <br><br>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-layout-item>
+    </template>
+
+    <template if:true={cancelamentoConfirmado} >
+        <lightning-layout-item size="12" class="slds-p-bottom_xx-small ">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalCancelamentoConfirmado}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Warning!" 
+                                        title="Fechar" 
+                                        style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+
+                    <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-10">
+                        <br><br>
+                        <div class="centralizacaoTextoBotao slds-p-vertical_none">
+                            <img src={images.GreenCheck} style="width: 2rem;">
+                            <h3 class="slds-text-heading_medium slds-m-bottom_xx-small slds-p-left_x-small" data-id="cancelamentoConfirmado">
+                                <b>{cancelamentoConfirmadoComSucesso}</b>
+                            </h3>
+                        </div>
+                        <br><br>
+                        <button class="slds-button slds-button_destructive" onclick={closeModalCancelamentoConfirmado} >{labels.botaoCancelarReservaBotaoVoltarHome}</button>
+                        <br><br>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </lightning-layout-item>
+    </template>
+
+    <template if:true={cancelamentoNaoConfirmado} >
+        <lightning-layout-item size="12" class="slds-p-bottom_xx-small ">
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalCancelamentoNaoConfirmado}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Warning!" 
+                                        title="Fechar" 
+                                        style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Fechar</span>
+                    </button>
+
+                    <div class="slds-modal__content slds-p-around_medium  slds-text-align_center" id="modal-content-id-110">
+                        <br><br>
+                        <div class="centralizacaoTextoBotao slds-p-vertical_large">
+                            <h3 class="slds-text-heading_small slds-m-bottom_xx-small slds-p-left_x-small" style="word-break: break-word; ">
+                                <b style="white-space: nowrap;">{labels.botaoCancelarReservaCancelamentoNaoConfirmado}</b>
+                            </h3>
+                            </p>
+                        </div>
+                        <br><br>
+                        <button class="slds-button slds-button_destructive"  onclick={closeModalCancelamentoNaoConfirmado} >{labels.botaoCancelarReservaBotaoVoltarHome}</button>
+                        <br><br>
+                    </div>
+                </div>
+            </section>
+        </lightning-layout-item>
+    </template>
+</template>

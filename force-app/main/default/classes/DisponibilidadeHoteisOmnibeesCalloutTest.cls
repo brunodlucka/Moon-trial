@@ -171,6 +171,10 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         public List<Quarto> getQuartos() {
             return new List<Quarto>{new Quarto()};
         }
+
+        public Boolean getTemPlanoDuplo() {
+            return true;
+        }
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {

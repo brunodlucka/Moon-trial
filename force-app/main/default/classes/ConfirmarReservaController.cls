@@ -12,7 +12,10 @@ public without sharing class ConfirmarReservaController
         AssetRepository ativoRepository = new AssetRepository();
         CaseRepository casoRepository = new CaseRepository();
         Case caso = casoRepository.obterPorId(entrada.idDoCaso);
-        Account conta = caso.Account;
+        Account conta = caso.Account;        
+
+        System.debug('KAISER-validacaoReserva-ENTRADA:'+JSON.SerializePretty(entrada));
+        
         try
         {
             MarcarReservaOmnibeesUseCase.Input entradaUseCase = converterEntrada(entrada);
@@ -37,7 +40,10 @@ public without sharing class ConfirmarReservaController
                 Id idAssinatura = (Id) ativos.get('SBQQ__CurrentSubscription__c');
                 Integer totalDiariasAssinatura = mapAssinaturasDiarias.get(idAssinatura);
                 setIdAssSelecionadas.add(idAssinatura);
-
+            
+                system.debug('totalDiariasAssinatura: '+totalDiariasAssinatura);
+                system.debug('totalDiariasAtivos: '+totalDiariasAtivos);
+            
                 if(totalDiariasAssinatura > totalDiariasAtivos){
                     diariaIndisponivel = true;
                     break;
@@ -101,7 +107,15 @@ public without sharing class ConfirmarReservaController
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckOut(entrada.horarioDeCheckOut);
                 marcarReservaOmnibeesUseCase.definirDataDeCheckIn(Date.parse(entrada.dataDeCheckIn));
                 marcarReservaOmnibeesUseCase.definirDataDeCheckOut(Date.parse(entrada.dataDeCheckOut));
+                marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
+                marcarReservaOmnibeesUseCase.definirPontuacao(entrada.pontuacao);
 
+                System.debug('kaiser----------------- validacaoReserva ---------------- ');
+                System.debug('kaiser-dataDeCheckIn: '+ Date.parse(entrada.dataDeCheckIn));
+                System.debug('kaiser-dataDeCheckOut: '+ Date.parse(entrada.dataDeCheckOut));
+
+				system.debug('KAISER-entradaUseCase: '+ JSON.SerializePretty(entradaUseCase));
+                
                 MarcarReservaOmnibeesUseCase.executar(entradaUseCase);
             }catch(Exception e)
             {
@@ -109,7 +123,7 @@ public without sharing class ConfirmarReservaController
                 if(msgErro.startsWith('O quarto') && msgErro.contains('não está disponível'))
                 {
                     ConfirmarReservaController.reservaEmProcessamento(caso.Id,isCommunity, false);
-                    ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);                    
+                    ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
                     return 'QUARTOINDISPONIVEL';
                 }
                 new Log().excecao(e);
@@ -163,20 +177,23 @@ public without sharing class ConfirmarReservaController
         AdministracaodeAssuntosRepository assuntoRepo = new AdministracaodeAssuntosRepository();
 
         Account conta = new UserRepository().obterUsuarioComConta(UserInfo.getUserId()).Account;
+        system.debug('conta porta: '+conta);
         Contact contato = new ContactRepository().obterContatoPrincipalDa(conta);
 
+        //1. Criar registro de Protocolo
         Protocolo__c protocolo = new Protocolo__c();
         protocolo.Conta__c = conta.Id;
         protocolo.Contato__c = contato.Id;
         protocolo.Origem__c = 'Portal do Cliente';
         protoRepo.cadastrar(protocolo);
 
+        //2. Criar registro de Caso
         Administracao_de_Assuntos__c assunto = assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.MARCACAO_DE_RESERVA);
         Case caso = new Case();
         caso.Protocolo__c = protocolo.Id;
         caso.AccountId = conta.Id;
         caso.ContactId = contato.Id;
-        caso.Assunto__c = assunto?.Id;
+        caso.Assunto__c = assunto?.Id; //Marcação de reserva.
         caso.Origin = 'Portal do Cliente';
         caso.Status = CasePickListsValues.NOVO;
         caso.Categoria__c = 'Solicitação';
@@ -308,6 +325,14 @@ public without sharing class ConfirmarReservaController
         entradaUseCase.definirHospedesDosQuartos(converterHospedesDosQuartos(entradaController.hospedesDosQuartos));
         entradaUseCase.definirQuartosTarifados(converterQuartosTarifados(entradaController.quartosEscolhidos));	//DEFEITO 2431555 - Kaiser - 30/08/2022
         entradaUseCase.definirMapaAssinaturasAtivas(converterAssinaturasAtivas(entradaController.assinaturasAtivas));
+
+        System.debug('kaiser----------------- converterEntrada ---------------- ');
+        System.debug('kaiser-entradaController: '+ entradaController);
+        System.debug('kaiser-dataDeCheckIn: '+ Date.parse(entradaController.dataDeCheckIn));
+        System.debug('kaiser-dataDeCheckOut: '+ Date.parse(entradaController.dataDeCheckOut));  
+        System.debug('kaiser-entradaUseCase.obterDataDeCheckIn(): '+ entradaUseCase.obterDataDeCheckIn());
+        System.debug('kaiser-entradaUseCase.obterDataDeCheckOut(): '+ entradaUseCase.obterDataDeCheckOut());
+
         return entradaUseCase;
     }   
 
@@ -319,6 +344,7 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public String dataDeCheckOut {get; set;}
         @AuraEnabled public String horarioDeCheckIn {get; set;}
         @AuraEnabled public String horarioDeCheckOut {get; set;}    
+        @AuraEnabled public Integer pontuacao {get; set;}
         @AuraEnabled public Integer quantidadeDeDiarias {get; set;}
         @AuraEnabled public List<HospedesDTO> hospedesDosQuartos {get; set;}
         @AuraEnabled public List<QuartosEscolhidosDTO> quartosEscolhidos {get; set;}

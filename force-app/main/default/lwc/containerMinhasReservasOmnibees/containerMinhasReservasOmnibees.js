@@ -5,20 +5,24 @@ import { getRecord } from 'lightning/uiRecordApi';
 import { label  } from 'c/minhasReservasCustomLabels';
 import UserNameFld from '@salesforce/schema/User.Name';
 import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialController.obter';
+import FORM_FACTOR from '@salesforce/client/formFactor';
 
 const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_CONSULTA_RESERVAS = 'TELA_CONSULTA_RESERVAS';
-
+const TEXTO_EXIBIR_FILTROS = 'Ver filtros';
+const TEXTO_OCULTAR_FILTROS = 'Ocultar Filtros'
 export default class ContainerMinhasReservasOmnibees extends NavigationMixin(LightningElement) {
     @track labels = label;
     userName; 
 
+    textoBotaoExibirOcultarFiltros = TEXTO_EXIBIR_FILTROS;
     quantidadeDeAssinaturasAtivas;
     quantidadeDeDiariasDisponiveis; 
     quantidadeDeResgatesConfirmados; 
     tela = null;
     numeroDaReserva;
-
+    showFiltros = false;
+    labelBtnExibirFiltros = TEXTO_EXIBIR_FILTROS;
     @track minhasReservas;
     @track carregouDados = false;
 
@@ -32,9 +36,23 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
         return this.tela === TELA_CONSULTA_RESERVAS;
     }
 
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
+    }
+
     connectedCallback() {
         console.log('idDoCaso ' + this.recordId);
         this.definirTela(TELA_INICIAL);
+        this.verificarTipoDeTela();
+    }
+
+    verificarTipoDeTela() {
+        if(this.isMobile) {
+            this.classeEstruturaTela = 'slds-grid slds-grid_align-center slds-wrap estruturaMobile';
+        }
+        else {
+            this.classeEstruturaTela = 'slds-grid slds-grid_align-center slds-wrap estruturaDesktop';
+        }
     }
 
 
@@ -59,6 +77,7 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
 
     handleMinhasReservas(event) {
         this.minhasReservas = event.detail;
+        console.log('this.minhasReservas ' + JSON.stringify(this.minhasReservas))
         this.obterInformacoesDaTela();
         this.carregouDados = true;
     }
@@ -75,5 +94,17 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
 
     definirTela(tela) {
         this.tela = tela;
+    }
+
+    filtrosOnClick() {
+        if (!this.showFiltros) {
+            this.template.querySelector('[data-id="divfiltros"]').className='slds-hide_medium';
+            this.labelBtnExibirFiltros = TEXTO_OCULTAR_FILTROS;
+            this.showFiltros = true;
+        } else {
+            this.template.querySelector('[data-id="divfiltros"]').className='slds-show_medium';
+            this.labelBtnExibirFiltros = TEXTO_EXIBIR_FILTROS;
+            this.showFiltros = false;
+        }
     }
 }

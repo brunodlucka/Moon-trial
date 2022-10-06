@@ -6,6 +6,8 @@
     visibility : hidden;
 }*/
 input[name="input8"] {
+    -webkit-appearance: textfield;
+
     border-radius: 3px;
     border: solid 1px;
     border-color: #BF0000;

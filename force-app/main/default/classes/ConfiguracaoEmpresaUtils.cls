@@ -32,7 +32,10 @@ public class ConfiguracaoEmpresaUtils {
     private static final String TARGET_OMNIBEES = 'TargetOmnibees';
     private static final String FATOR_PONTUACAO_MONTREAL = 'FatorDePontuacao';
     private static final String ISO_COUNTRY = 'ISOCountry';
-
+    private static final String DIAS_PARA_CONSULTA_DE_RESERVAS = 'DiasParaConsultarCheckOutReserva';
+    private static final String BATCH_INTERNATIONAL_STATES_BATCH_SIZE = 'BatchInternationalStates';   
+    private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';       
+    
     //Tipos de registro Casos
     public static final String CANCELAMENTO_DE_ASSINATURA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cancelamento_de_Assinaturas').getRecordTypeId();
     public static final String COBRANCA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
@@ -59,6 +62,14 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
+        if(diasArmazenamento != null) {
+            return Integer.valueOf(diasArmazenamento);
+        }
+        return UM_ANO;
+    }
+
+    public static Integer obterDiasParaVerificarAsReservas(){
+        String diasArmazenamento = Empresa__c.getInstance(DIAS_PARA_CONSULTA_DE_RESERVAS)?.Valor__c;
         if(diasArmazenamento != null) {
             return Integer.valueOf(diasArmazenamento);
         }
@@ -138,6 +149,14 @@ public class ConfiguracaoEmpresaUtils {
 
         return [select Id from Pricebook2 where isStandard = true limit 1].Id;
     }
+
+    public static Integer obterBatchSizeInternationalStates() {
+        return Integer.valueOf(Empresa__c.getInstance(BATCH_INTERNATIONAL_STATES_BATCH_SIZE)?.Valor__c);
+    }
+
+    public static Integer obterBatchSizeInternationalHotels() {
+        return Integer.valueOf(Empresa__c.getInstance(BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE)?.Valor__c);
+    }    
 
     public static Integer obterBatchSizeCriacaoDeOppRenovacaoScheduler() {
         return Integer.valueOf(Empresa__c.getInstance(CRIAR_OPP_RENOVACAO_SCHEDULER_BATCH_SIZE)?.Valor__c);

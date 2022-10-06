@@ -176,8 +176,8 @@ public class ResgateFactory {
             this.idDaAdministracaoHotelaria = idDaAdministracaoHotelaria;
         }             
         
-        public void definirPontuacaoDaReserva(Decimal pontuacaoDaReserva) {
-            this.pontuacaoDaReserva = pontuacaoDaReserva * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
+        public void definirPontuacaoDaReserva(Integer pontuacaoDaReserva) {
+            this.pontuacaoDaReserva = pontuacaoDaReserva;
         }
 
         public void definirValor(Decimal valor) {
@@ -350,8 +350,11 @@ public class ResgateFactory {
         }
 
         Time timeChange = Time.newInstance(horaAtualizada,Integer.valueOf(splitTime2[1]),0,0);
+        system.debug('timeChange==> ' + timeChange);
 
         Datetime dtToReturn = Datetime.newInstance(dtInput, timeChange);
+        system.debug('dtToReturn==> ' + dtToReturn);
+
         return dtToReturn;
     }
 

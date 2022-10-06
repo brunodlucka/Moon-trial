@@ -86,8 +86,10 @@ public class ExtratoDiariasControllerTest {
     @isTest
     public static void cenarioExcecaoAoGerarExtratoTest() {
         String base64 = ExtratoDiariasController.gerarExtrato('erro', null, null);
+        System.debug('base64: ' + base64);
 
         Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.debug('Log de excecao: ' + log);
 
         System.assert(log != null, 'Deveria ter gerado um log de exceção');
     }

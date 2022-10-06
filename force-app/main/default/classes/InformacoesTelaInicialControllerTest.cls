@@ -100,6 +100,7 @@ public class InformacoesTelaInicialControllerTest {
 
         Test.startTest();
         outPut = InformacoesTelaInicialController.obter(caso.Id);
+        System.debug('OutPut' +outPut);
         Test.stopTest();
 
         System.assertEquals(1, outPut.quantidadeDeAssinaturasAtivas);

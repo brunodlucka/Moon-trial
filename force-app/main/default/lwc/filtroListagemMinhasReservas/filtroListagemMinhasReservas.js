@@ -12,13 +12,14 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   @track labels = label;
   @track numeroDaReservaFiltro = '';
   @track statusDaReservaFiltro = '';
-  @track dataCheckinFiltro = '';
-  @track dataCheckoutFiltro = '';
+  @track dataInicio = '';
+  @track dataFim = '';
 
 
   @track
   idRecordType;
   carregouDados = true;
+  dataFimIsDisabled = true;
   btnFiltroIsDisabled = true;
 
   @track
@@ -37,7 +38,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
      })
   pickListValues({error, data}) {
     if(data) {
-      this.searchOptions = data.values;
+      this.searchOptions = [ { label: '', value: '', selected: true }, ...data.values ];
     } else if(error){
       console.log( error.body.message);
     }
@@ -59,18 +60,32 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   }
 
   handleCheckinChange(event) {
-    this.dataCheckinFiltro = event.detail.value;
-    this.buttonIsDisabled();
+    if(event.detail.value != null) {
+      this.dataInicio = event.detail.value;
+      this.dataFimIsDisabled = false;
+      this.buttonIsDisabled();
+    } else {
+      this.dataInicio = '';
+      this.dataFim = '';
+      this.dataFimIsDisabled = true;
+      this.buttonIsDisabled();
+    }
   }
 
   handleCheckoutChange(event) {
-    this.dataCheckoutFiltro = event.detail.value;
-    this.buttonIsDisabled();
+    if (event.detail.value < this.dataInicio) {
+      const inputDataFim = this.template.querySelector('.dataFimInput');
+      toastErro(this.labels.erroDataFimMenor, this)
+      inputDataFim.value = '';
+      this.buttonIsDisabled();
+    } else {
+      this.dataFim = event.detail.value;
+    }
   }
 
   buscaReservasBanco() {
     this.carregouDados = false;
-    pegarMinhasReservas({ numeroDaReserva: this.numeroDaReservaFiltro, statusDaReserva: this.statusDaReservaFiltro, dataCheckin: this.dataCheckinFiltro, dataCheckout: this.dataCheckoutFiltro }).then((response) => {
+    pegarMinhasReservas({ numeroDaReserva: this.numeroDaReservaFiltro, statusDaReserva: this.statusDaReservaFiltro, dataInicio: this.dataInicio, dataFim: this.dataFim }).then((response) => {
       if(response.Status == 'ERRO'){
           toastErro(this.labels.MensagemErroBusca, this)
           return;
@@ -79,12 +94,13 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
       if((response.minhasReservas.length == 0) && (
           (this.numeroDaReservaFiltro) ||
           (this.statusDaReservaFiltro) ||
-          (this.dataCheckinFiltro) ||
-          (this.dataCheckoutFiltro)
+          (this.dataInicio) ||
+          (this.dataFim)
         )){
           this.eventoFiltroReservas(response.minhasReservas);
           toastErro(this.labels.MensagemSemReservas, this);
       } else {
+        console.log(response);
         this.eventoFiltroReservas(response.minhasReservas);
       }
     }).catch((error) => {
@@ -109,12 +125,13 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   handleClickLimparFiltro() {
     this.numeroDaReservaFiltro = '';
     this.statusDaReservaFiltro = '';
-    this.dataCheckinFiltro = '';
-    this.dataCheckoutFiltro = '';
+    this.dataInicio = '';
+    this.dataFim = '';
 
     this.esconderBotaoLimparFiltro();
     this.buscaReservasBanco();
-    this.btnFiltroIsDisabled = true
+    this.btnFiltroIsDisabled = true;
+    this.dataFimIsDisabled = true;
   }
   
   exibirBotaoLimparFiltro() {
@@ -134,8 +151,8 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     if (
       (!this.numeroDaReservaFiltro) &&
       (!this.statusDaReservaFiltro) &&
-      (!this.dataCheckinFiltro) &&
-      (!this.dataCheckoutFiltro)
+      (!this.dataInicio) &&
+      (!this.dataFim)
     ) {
       this.btnFiltroIsDisabled = true;
     } else {

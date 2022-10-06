@@ -12,45 +12,17 @@ public class CriarSinonimoPadraoUseCase {
         this.administracaoHotelariaRepository = administracaoHotelariaRepository;
     }
 
-    private List<Id> montarListaDeIdsDeAdministracaoHotelaria (List<Administracao_Hotelaria__c> listaDeAdministracaoHotelaria) {
-        List<Id> idsDeAdministracaoHotelaria = new List<Id>();
-
-        for (Administracao_Hotelaria__c administracaoHotelaria : listaDeAdministracaoHotelaria) {
-            idsDeAdministracaoHotelaria.add(administracaoHotelaria.Id);
-        }
-
-        return idsDeAdministracaoHotelaria;
-    }
-
-    private List<Administracao_Hotelaria__c> filtrarListaDeAdministracaoHotelariaSemSinonimo (List<Administracao_Hotelaria__c> listaDeAdministracaoHotelaria) {
-        List<Administracao_Hotelaria__c> listaDeAdministracaoHotelariaComSinonimos = administracaoHotelariaRepository.obterComSinonimos(
-            montarListaDeIdsDeAdministracaoHotelaria(listaDeAdministracaoHotelaria)
-        );
-
-        List<Administracao_Hotelaria__c> listaDeAdministracaoHotelariaSemSinonimo = new List<Administracao_Hotelaria__c>();
-
-        for (Administracao_Hotelaria__c administracaoHotelaria : listaDeAdministracaoHotelariaComSinonimos) {
-            if (administracaoHotelaria.Sinonimos__r.isEmpty()) {
-                listaDeAdministracaoHotelariaSemSinonimo.add(administracaoHotelaria);
-            }
-        }
-
-        return listaDeAdministracaoHotelariaSemSinonimo;
-    }
-
     public void executar (List<Administracao_Hotelaria__c> listaDeAdministracaoHotelaria) {
-        List<Administracao_Hotelaria__c> listaDeAdministracaoHotelariaSemSinonimo = filtrarListaDeAdministracaoHotelariaSemSinonimo(listaDeAdministracaoHotelaria);
-
-        if (listaDeAdministracaoHotelariaSemSinonimo.isEmpty()) {
-            return;
-        }
-
         List<Sinonimo__c> sinonimos = new List<Sinonimo__c>();
 
-        for (Administracao_Hotelaria__c administracaoHotelaria : listaDeAdministracaoHotelariaSemSinonimo) {
-            Sinonimo__c sinonimo = sinonimoFactory.criarSinonimoPadrao(administracaoHotelaria);
-            
-            sinonimos.add(sinonimo);
+        for (Administracao_Hotelaria__c administracaoHotelaria : listaDeAdministracaoHotelaria) {
+            // Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais
+            // Só deve inserir Sinonimo para Cidades e Hoteis (Alinhado com Leo Lima)
+            if(administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.CIDADES ||
+               administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.HOTEIS){
+                Sinonimo__c sinonimo = sinonimoFactory.criarSinonimo(administracaoHotelaria);
+                sinonimos.add(sinonimo);                
+               }
         }
 
         sinonimoRepository.cadastrar(sinonimos);
@@ -69,7 +41,7 @@ public class CriarSinonimoPadraoUseCase {
             return null;
         }
 
-        private Sinonimo__c criarSinonimoPadrao (Administracao_Hotelaria__c administracaoHotelaria) {
+        private Sinonimo__c criarSinonimo (Administracao_Hotelaria__c administracaoHotelaria) {
             Sinonimo__c sinonimo = new Sinonimo__c();
 
             sinonimo.Ativo__c = true;

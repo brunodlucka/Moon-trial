@@ -71,6 +71,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String SequenceSerial { get; set; }
         public String ControlAccount { get; set; }
         public String BPL_IDAssignedToInvoice { get; set; }
+        public String Comments { get; set; }
         public String DocType { get; set; }
         public ItemPedido[] DocumentLines { get; set; }
 
@@ -90,5 +91,6 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String CostingCode { get; set; }
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }
+        public String U_BookingId { get; set; }
     }
 }

@@ -4,45 +4,43 @@
     </template>
     <template if:true={exibirTelaInicial}>
     <lightning-card> 
-        <lightning-layout multiple-rows>
-            <div class="slds-grid slds-grid_align-center slds-wrap" style="margin-top: 50px; width: 100%">
+        <lightning-layout multiple-rows class="slds-p-bottom_xx-large">
+            <div class={classeEstruturaTela}>
                 <div class="slds-col slds-size_11-of-12 slds-grid slds-grid_align-center slds-wrap">
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
                         large-device-size="12" style="border-bottom: solid; border-color: #BF0000;">
                         <div class="slds-grid slds-grid slds-wrap">
-                            <lightning-layout-item class="slds-col slds-align-middle" size="12" small-device-size="12"
-                                medium-device-size="5" large-device-size="5">
-                                <span style="font-size: 14px">Olá {userName}, bem-vindo(a) à Montreal!</span>
+                            <lightning-layout-item class="slds-col slds-align-middle bemVindo" size="12" small-device-size="12"
+                                medium-device-size="5" large-device-size="6">
+                                <span class="olaUsuario">Olá {userName}, bem-vindo(a) à Montreal!</span>
                             </lightning-layout-item>
-                            <lightning-layout-item size="4" small-device-size="5" medium-device-size="3"
-                                large-device-size="3">
-                                <div class="slds-grid slds-grid_align-end">
-                                    <p class="slds-col slds-align-middle slds-size_8-of-12"
-                                        style="font-size: 14px;text-align: end;">Assinaturas <br>ativas:</p>
+                            <lightning-layout-item size="4" small-device-size="4" medium-device-size="3"
+                                large-device-size="2">
+                                <div class="slds-grid">
+                                    <p class="slds-col slds-align-middle slds-size_8-of-12 assinaturasAtivas">
+                                        Assinaturas <br>ativas:</p>
                                     <p 
-                                        class="slds-col slds-size_3-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas"
-                                        style="padding-left: 10px;">{quantidadeDeAssinaturasAtivas}</p>
+                                        class="slds-col slds-size_4-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas">
+                                        {quantidadeDeAssinaturasAtivas}</p>
                                 </div>
                             </lightning-layout-item>
                             <lightning-layout-item size="4" small-device-size="4" medium-device-size="2"
                                 large-device-size="2">
                                 <div class="slds-grid slds-grid_align-end">
-                                    <p class="slds-col slds-align-middle slds-size_9-of-12"
-                                        style="font-size: 14px;text-align: end;">Diárias <br>disponíveis:</p>
+                                    <p class="slds-col slds-align-middle slds-size_8-of-12 diariasDisponiveis">
+                                        Diárias <br>disponíveis:</p>
                                     <p
-                                        class="slds-col slds-size_3-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas"
-                                        style="padding-left: 10px;">
+                                        class="slds-col slds-size_4-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas">
                                         {quantidadeDeDiariasDisponiveis}</p> 
                                 </div>
                             </lightning-layout-item>
-                            <lightning-layout-item size="4" small-device-size="3" medium-device-size="2"
+                            <lightning-layout-item size="4" small-device-size="4" medium-device-size="2"
                                 large-device-size="2">
                                 <div class="slds-grid slds-grid_align-center">
-                                    <p class="slds-col slds-align-middle slds-size_9-of-12"
-                                        style="font-size: 14px;text-align: end;">Reservas <br>confirmadas:</p>
+                                    <p class="slds-col slds-align-middle slds-size_8-of-12 reservasConfirmadas">
+                                        Reservas <br>confirmadas:</p>
                                     <p
-                                        class="slds-col slds-size_3-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas"
-                                        style="padding-left: 10px;">
+                                        class="slds-col slds-size_4-of-12 slds-grid slds-grid_vertical-align-center assinaturasReservas">
                                         {quantidadeDeResgatesConfirmados}</p>
                                 </div>
                             </lightning-layout-item>
@@ -64,11 +62,19 @@
                             <span class="slds-col slds-p-left_xx-small" style="font-size: 20px; font-weight: bold;">{labels.labelSuasReservas}</span>
                         </lightning-layout-item>
                         <lightning-layout-item size="12" small-device-size="12" class="slds-grid">
-                            <span class="slds-col slds-p-left_xx-small slds-p-top_x-small">{labels.minhasReservasTextoInformativo}</span>
+                            <span class="slds-col slds-p-left_xx-small slds-p-top_x-small">{labels.minhasReservasTextoInformativo} <span class="slds-show_medium">{labels.minhasReservasTextoInformativoFiltro}</span></span>
                         </lightning-layout-item>
                     </div>
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
-                            large-device-size="12">
+                            large-device-size="12" style="margin: 5px 0px 5px 0px;" class="slds-hide_medium">
+                        <button class="slds-button filtro" title="filtros"
+                            onclick={filtrosOnClick}>
+                            <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
+                            <p class="ytp-button-title right" >{labelBtnExibirFiltros}</p>
+                        </button>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
+                            large-device-size="12" class="slds-show_medium" data-id="divfiltros">
                             <c-filtro-listagem-minhas-reservas onfiltroreservas={handleMinhasReservas}>
                             </c-filtro-listagem-minhas-reservas>
                     </lightning-layout-item>

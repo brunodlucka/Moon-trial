@@ -9,21 +9,21 @@ public class ResgateMinhasReservasUseCase {
         this.ordenacaoELimitacaoDeQuantidade = ' ORDER BY CreatedDate DESC LIMIT 10'; // Verificar necessidade de parametrização
     }
     
-    public List<Resgate__c> minhasReservas(String numeroDaReserva, String statusDaReserva, String dataCheckin, String dataCheckout, String AccountId) {
+    public List<Resgate__c> minhasReservas(String numeroDaReserva, String statusDaReserva, String dataInicio, String dataFim, String AccountId) {
         String stringToWhere = '';
         List<String> campos = obterCamposParaQuery();
 
         // retornar quando não ter filtro (Inicio ou excluir filtros)
         if(String.isBlank(numeroDaReserva) &&
            String.isBlank(statusDaReserva) &&
-           String.isBlank(dataCheckin) &&
-           String.isBlank(dataCheckout)) {
+           String.isBlank(dataInicio) &&
+           String.isBlank(dataFim)) {
             stringToWhere = whereDefault(AccountId);
 
            return resgateRepository.obterPorQueryDinamica(campos, stringToWhere);
         }
 
-        stringToWhere = adicionaFiltrosAoWhereDefault(numeroDaReserva, statusDaReserva, dataCheckin, dataCheckout, AccountId);
+        stringToWhere = adicionaFiltrosAoWhereDefault(numeroDaReserva, statusDaReserva, dataInicio, dataFim, AccountId);
 
         return resgateRepository.obterPorQueryDinamica(campos, stringToWhere);
     }
@@ -35,7 +35,7 @@ public class ResgateMinhasReservasUseCase {
         return whereSemCamposDeFiltro += ' AND '+statusCondicionalDoRecordType+' AND '+this.validacaoParaTerHotel+this.ordenacaoELimitacaoDeQuantidade;
     }
 
-    private String adicionaFiltrosAoWhereDefault(String numeroDaReserva, String statusDaReserva, String dataCheckin, String dataCheckout, String AccountId) {
+    private String adicionaFiltrosAoWhereDefault(String numeroDaReserva, String statusDaReserva, String dataInicio, String dataFim, String AccountId) {
         String whereComCamposDeFiltro = 'Conta__c =\''+string.escapeSingleQuotes(AccountId) + '\'';
 
         // Adicionar filtro Numero da reserva
@@ -48,16 +48,14 @@ public class ResgateMinhasReservasUseCase {
             whereComCamposDeFiltro += ' AND Status__c =\''+string.escapeSingleQuotes(statusDaReserva) + '\'';
         }
         
-        // Adicionar filtro Data Checkin
-        if(!String.isBlank(dataCheckin)) { 
-            whereComCamposDeFiltro += ' AND DAY_ONLY(Check_in__c) ='+dataCheckin;
+        // Adicionar filtro Range Datas
+        
+        if(!String.isBlank(dataInicio) && String.isBlank(dataFim)) {
+            whereComCamposDeFiltro += ' AND DAY_ONLY(Check_in__c) >= '+dataInicio;
+        } else if (!String.isBlank(dataInicio) && !String.isBlank(dataFim)) {
+            whereComCamposDeFiltro += ' AND (DAY_ONLY(Check_in__c) >= '+dataInicio+' AND DAY_ONLY(Check_in__c) <= '+dataFim+' )';
         }
         
-        // Adicionar filtro Data Checkout
-        if(!String.isBlank(dataCheckout)) { 
-            whereComCamposDeFiltro += ' AND DAY_ONLY(Check_out__c) ='+dataCheckout;
-        }
-
         return whereComCamposDeFiltro += ' AND '+this.validacaoParaTerHotel+this.ordenacaoELimitacaoDeQuantidade;
     }
 

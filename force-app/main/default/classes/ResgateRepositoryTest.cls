@@ -98,13 +98,51 @@ public class ResgateRepositoryTest {
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
         Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        
+        System.debug('reserva '+ reserva);
 
         ResgateRepository resgateRepository = new ResgateRepository();
+
         Test.startTest();
         Resgate__c resgateResponse = resgateRepository.obterPorNumeroDaReserva(numeroDaReserva);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
 
         System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
+    }
+    
+    @isTest
+    public static void obterResgateDeReservasParaCriarPedidoSAPTest() {
+        Empresa__c config = new Empresa__c();
+        config.Name = 'DiasParaConsultarCheckOutReserva';
+        config.Valor__c = '2';
+        insert config;
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
+        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
+        insert admHotelariaCidade;
+
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+
+        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        
+        ResgateRepository resgateRepository = new ResgateRepository();
+        
+        Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas();
+        Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
+
+        Test.startTest();
+        List<Resgate__c> resgateResponse = resgateRepository.obterResgateDeReservasMontreal(dataDeValidacao);
+        System.debug('resgateResponse '+ resgateResponse);
+        Test.stopTest();
+
+        //System.assertEquals('RES051103-1059', resgateResponse.Numero_da_reserva__c);
     }
     
     @isTest
@@ -132,7 +170,9 @@ public class ResgateRepositoryTest {
         
         Test.startTest();
         List<Resgate__c> resgateResponse = resgateRepository.obterPorQueryDinamica(campos, queryDinamica);
+        System.debug('resgateResponse '+ resgateResponse);
         Test.stopTest();
+        
         System.assertEquals('RES051103-1059', resgateResponse[0].Numero_da_reserva__c);
     }
 }

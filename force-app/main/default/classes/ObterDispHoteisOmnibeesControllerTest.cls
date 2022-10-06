@@ -53,45 +53,40 @@ public class ObterDispHoteisOmnibeesControllerTest {
 
         criarProdutos();
         
-        User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE UserRole.PortalType = 'None' AND Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
         User u;
-        Account conta;
-        System.runAs(UserWithRole){
-            conta = TestUtils.criarConta(true);
-            conta.Numero_do_Documento_1__c = '39137050826';
-            update conta;
-            Contact contato = TestUtils.criarContato(conta, true);
-            
-            u = new User(
-                FirstName = 'TestFN2',
-                LastName = 'TestLN2',
-                Email = 'testsf2@invalid.com',
-                ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
-                Username = 'testsf2vjkf2@invalidtest.com',
-                Title = 'TestTitle',
-                Alias = 'TeA2',
-                TimeZoneSidKey = 'America/Sao_Paulo',
-                LanguageLocaleKey = 'pt_BR',
-                LocaleSidKey = 'pt_BR',
-                EmailEncodingKey = 'UTF-8',
-                ContactId = contato.Id,
-                isActive = true
-            );
-            insert u;
+        Account conta = TestUtils.criarConta(true);
+        conta.Numero_do_Documento_1__c = '39137050826';
+        update conta;
+        Contact contato = TestUtils.criarContato(conta, true);
         
-            System.runAs(u){
-                Contrato_Pai__c con = TestUtils.criarContratoPai(conta, false);
-                con.Forma_Pagamento__c = OpportunityPickListsValues.CARTAO_CREDITO;
-                insert con;
-            }
-
-            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-            Entitlement direito = TestUtils.criarDireito(true, conta);
-            Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-
-            Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
+        u = new User(
+            FirstName = 'TestFN2',
+            LastName = 'TestLN2',
+            Email = 'testsf2@invalid.com',
+            ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
+            Username = 'testsf2vjkf2@invalidtest.com',
+            Title = 'TestTitle',
+            Alias = 'TeA2',
+            TimeZoneSidKey = 'America/Sao_Paulo',
+            LanguageLocaleKey = 'pt_BR',
+            LocaleSidKey = 'pt_BR',
+            EmailEncodingKey = 'UTF-8',
+            ContactId = contato.Id,
+            isActive = true
+        );
+        insert u;
+    
+        System.runAs(u){
+            Contrato_Pai__c con = TestUtils.criarContratoPai(conta, false);
+            con.Forma_Pagamento__c = OpportunityPickListsValues.CARTAO_CREDITO;
+            insert con;
         }
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
     }
 
     @isTest

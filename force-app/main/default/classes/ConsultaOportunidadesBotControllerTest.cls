@@ -58,6 +58,8 @@ public class ConsultaOportunidadesBotControllerTest {
         List<ConsultaOportunidadesBotController.BotOutput> outputs = ConsultaOportunidadesBotController.iniciar (
             new List<ConsultaOportunidadesBotController.BotInput>{input});
 
+        System.debug('Outputs na classe de teste >>>>' + outputs);
+
         ConsultaOportunidadesBotController.BotOutput output = outputs.get(0);
 
         Opportunity oppParaBuscarCampoCreatedDate = [SELECT Id, Name, CreatedDate FROM Opportunity LIMIT 1];

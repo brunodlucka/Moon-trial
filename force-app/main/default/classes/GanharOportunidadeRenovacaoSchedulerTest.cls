@@ -83,6 +83,11 @@ public class GanharOportunidadeRenovacaoSchedulerTest {
         ops[0].Bypass_Validacao__c = true;
         update ops[0];
 
+        System.debug(ops[0].CloseDate);
+        System.debug(ops[0].SBQQ__PrimaryQuote__c);
+        System.debug(ops[0].StageName);
+        System.debug(ops[0].Tipo_da_Oportunidade__c);
+
         Test.startTest();
          GanharOportunidadeRenovacaoScheduler cc = new GanharOportunidadeRenovacaoScheduler();
          Id jobidBatch= Database.executeBatch(cc);

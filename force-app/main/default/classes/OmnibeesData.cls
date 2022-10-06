@@ -360,24 +360,22 @@ public class OmnibeesData {
         }
 
         public String obterRegimeDeAlimentacao(){
-            String regimeAlimentacao;
-            if(MealsIncluded == null){
-                regimeAlimentacao = 'Refeição  não inclusa';
+            String regimeAlimentacao = '';
+            
+            if(MealsIncluded == null) {
+               regimeAlimentacao = 'Refeição  não inclusa';
+               return regimeAlimentacao;
             }
-            else if(MealsIncluded.mealPlanCode == 1){
-                regimeAlimentacao = 'All inclusive';
-            }
-            else if(MealsIncluded.mealPlanCode == 10){
-                regimeAlimentacao = 'Pensão Completa';
-            }
-            else if(MealsIncluded.mealPlanCode == 3){
-                regimeAlimentacao = 'Café da manhã';
-            }
-            else if(MealsIncluded.mealPlanCode == 12 && MealsIncluded.lunch == true){
-                regimeAlimentacao = 'Meia pensão - almoço';
-            }
-            else if(MealsIncluded.mealPlanCode == 12 && MealsIncluded.dinner == true){
-                regimeAlimentacao = 'Meia pensão - jantar';
+               
+            List<RegimeAlimentacao__mdt> todosOsRegimes = RegimeAlimentacao__mdt.getAll().values();
+            for(RegimeAlimentacao__mdt regime : todosOsRegimes){
+                
+                if(MealsIncluded.mealPlanCode == regime.mealPlanCode__c && 
+                   MealsIncluded.lunch == regime.lunch__c && 
+                   MealsIncluded.dinner == regime.dinner__c ) {
+                    regimeAlimentacao = regime.MasterLabel;
+                    break;
+                }
             }
             return regimeAlimentacao;
         }
@@ -729,7 +727,11 @@ public class OmnibeesData {
         }
 
         public List<OmnibeesData.ResGuest> obterHospedesNomeados() {
-            return this.ResGuestsType?.obterHospedesNomeados();
+            if(this.ResGuestsType != null)
+            {
+                return this.ResGuestsType?.obterHospedesNomeados();
+            }
+            return this.HotelReservations[0].ResGuestsType?.ResGuests;
         }
     }
 

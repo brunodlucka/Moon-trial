@@ -1,8 +1,7 @@
 @isTest
 public class CasePickListsValuesTest {
-
     @isTest
-    public static void acertarConstantesTest() {
+    public static void deveConterConstantesValidas () {
         System.assertEquals(CasePickListsValues.ATIVO, 'Ativo');
         System.assertEquals(CasePickListsValues.RECEPTIVO, 'Receptivo');
         System.assertEquals(CasePickListsValues.PRIMEIRO_NIVEL, '1º Nível');
@@ -15,6 +14,7 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.CANCELAMENTO_DEBITO, 'Cancelamento voluntário débito');
         System.assertEquals(CasePickListsValues.CANCELAMENTO_QUITADO, 'Cancelamento voluntário quitado');
         System.assertEquals(CasePickListsValues.AUTOMACAO, 'Automação');
+        System.assertEquals(CasePickListsValues.SOLICITACAO, 'Solicitação');
         System.assertEquals(CasePickListsValues.SAC, 'SAC');
         System.assertEquals(CasePickListsValues.PRIORIDADE_ALTA, 'Alta');
         System.assertEquals(CasePickListsValues.PRIORIDADE_MEDIA, 'Média');
@@ -22,5 +22,6 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS, 'Cliente inadimplente em 4 parcelas');
         System.assertEquals(CasePickListsValues.PARCIAL, 'Parcial');
         System.assertEquals(CasePickListsValues.TOTAL, 'Total');
+        System.assertEquals(CasePickListsValues.URA, 'URA');
     }
 }

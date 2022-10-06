@@ -5,6 +5,11 @@
 .assinaturasReservas {
     font-size: 40px;
     color: #4D869E;
+    padding-left: 10px;
+}
+
+.bemVindo {
+    padding-bottom: 15px;
 }
 
 .botaoPesquisa {
@@ -16,6 +21,100 @@
     color: #ffffff;
 }
 
+.filtro {
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #BF0000;
+}
+.buttonFiltro {
+    --sds-c-icon-color-foreground-default: #BF0000;
+    padding-right: 5px;
+}
+
 .botaoPesquisa:hover {
     background-color: #9b0101;
+}
+
+.olaUsuario {
+    font-size: 14px;
+}
+
+.estruturaMobile {
+    margin-top: 0px;
+}
+
+.estruturaDesktop {
+    margin-top: 50px;
+}
+
+.assinaturasAtivas, .diariasDisponiveis, .reservasConfirmadas {
+    font-size: 14px;
+    text-align: end;
+}
+
+@media screen and (max-width: 435px) {
+    .assinaturasAtivas, .diariasDisponiveis, .reservasConfirmadas {
+        font-size: 12px;
+    }
+
+    .olaUsuario {
+        font-size: 12px;
+    }
+
+    .assinaturasReservas {
+        font-size: 28px;
+        color: #4D869E;
+        padding-left: 5px
+    }
+
+    .periodoDeReserva {
+        height: 15px;
+        font-size: 12px;
+        margin-top: 20px;
+    }
+}
+
+@media screen and (max-width: 385px) {
+    .assinaturasAtivas, .diariasDisponiveis, .reservasConfirmadas {
+        font-size: 10px;
+    }
+
+    .olaUsuario {
+        font-size: 10px;
+    }
+
+    .assinaturasReservas {
+        font-size: 25px;
+        color: #4D869E;
+        padding-left: 5px
+    }
+
+    .periodoDeReserva {
+        height: 15px;
+        font-size: 10px;
+        margin-top: 20px;
+    }
+}
+
+@media screen and (max-width: 320px) {
+
+    .olaUsuario {
+        font-size: 9px;
+    }
+
+    .assinaturasAtivas, .diariasDisponiveis, .reservasConfirmadas {
+        font-size: 9px;
+    }
+
+    .assinaturasReservas {
+        font-size: 23px;
+        color: #4D869E;
+        padding-left: 5px
+    }
+
+    .periodoDeReserva {
+        height: 15px;
+        font-size: 9px;
+        margin-top: 20px;
+    }
 }

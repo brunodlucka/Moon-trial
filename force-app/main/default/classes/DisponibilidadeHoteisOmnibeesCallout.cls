@@ -1,4 +1,6 @@
-public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesCallOut {
+public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesCallOut,
+                                                                                 AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesCallOut
+{
     Log log;
 
     private static final String ADULT = 'Adult';
@@ -37,6 +39,11 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         this.log.salvar();
     }
 
+    public Log__c obterLog()
+    {
+        return this.log.getLog();
+    }   
+
     public class Entrada {
         private Integer codigoDoHotel;
         // private Integer codigoDaCidade;
@@ -65,9 +72,8 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public HotelSearchCriteria HotelSearchCriteria { get; set; }
         public Boolean AvailRatesOnly = true;
         public Boolean BestOnly = false;
-        public Boolean OnRequestInd = false; //novo
-        public Boolean IsModify; //novo
-        //public String RequestedCurrency = 'BRL';
+        public Boolean OnRequestInd = false;
+        public Boolean IsModify;
         public Integer MaxResponses = 50	;
         public Integer PageNumber = 1;
         public OmnibeesData.POS POS {get; set;}
@@ -79,8 +85,8 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
             HotelSearchCriteria hotelSearchCriteria = new HotelSearchCriteria();
             Criterion criterion = new Criterion();
-            // criterion.TPA_Extensions = new TpaExtensions();
-
+            //criterion.TPA_Extensions = new TpaExtensions();
+            
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
 
@@ -96,6 +102,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return hotelAvailRequest;
         }
+       
 
         private Address converterEndereco(ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao) {
             Address address = new Address();
@@ -251,7 +258,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return guestCountsType;
         }
-        // parte nova acaba aqui
     }
     
     public class HotelSearchCriteria {
@@ -265,7 +271,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public RoomStayCandidatesType RoomStayCandidatesType { get; set; }
         public List<HotelRef> HotelRefs { get; set; }
         public TpaExtensions TPA_Extensions { get; set; }
-        public ProfilesType ProfilesType { get; set; } //novo
+        public ProfilesType ProfilesType { get; set; }
     }
 
     public class Address {
@@ -291,7 +297,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public GuestCountsType GuestCountsType { get; set; }
         public Integer Quantity { get; set; }
         public Integer RPH { get; set; }
-        public String BookingCode { get; set; } //novo
+        public String BookingCode { get; set; }
     }
 
     public class GuestCountsType {
@@ -304,20 +310,22 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Integer Age { get; set; }
     }
 
-    public class ProfileInfo { //novo
+    public class ProfileInfo {
         public UniqueID UniqueID { get; set; }
     }
 
-    public class ProfilesType { //novo
+    public class ProfilesType {
         public List<ProfileInfo> ProfileInfos { get; set; }
     }
 
-    public class UniqueID { //novo
+    public class UniqueID {
         public String ID { get; set; }
         public final String Type = 'Reservation';
     }
 
-    public class HotelAvailResponse implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+    public class HotelAvailResponse implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse, 
+                                               AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse 
+    {
         public String EchoToken { get; set; }
         public DateTime TimeStamp { get; set; }
         public RoomStaysType RoomStaysType { get; set; }
@@ -347,11 +355,11 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         private Decimal AmountAfterTax { get; set; }
     }
 
-	@TestVisible
+    @TestVisible
     private class PaymentPolicies {
         @TestVisible
         private List<AcceptedPayment> AcceptedPayments { get; set; }
-		
+        
         @TestVisible
         private List<Integer> obterFormasDePagamentos(){
             List<Integer> formasDePagamento = new List<Integer>();
@@ -365,12 +373,12 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return formasDePagamento;
         }
     }
-	
+    
     @TestVisible
     private class AcceptedPayment {
         @TestVisible
         private Integer GuaranteeTypeCode {get; set;}
-		
+        
         @TestVisible
         private Integer obterFormaDePagamento() {
             return GuaranteeTypeCode;

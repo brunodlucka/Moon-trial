@@ -27,22 +27,29 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     public virtual Resultado calcular() { return null;}
 
     protected void calcularMultaNaoCompensatoria() {
+		system.debug('valorDiaria:' + valorDiaria());
+        system.debug('diariasAlteradas:' + this.diariasAlteradas);
+        system.debug('percentualMultaNaoCompensatoria:' + this.percentualMultaNaoCompensatoria);
         this.resultado.multaNaoCompensatoria = valorDiaria() * this.diariasAlteradas * this.percentualMultaNaoCompensatoria;
+        system.debug('Multa Nao Compensatoria:' + resultado.multaNaoCompensatoria.format());
     }
 
     protected virtual void calcularMultaDePermanenciaMinima(Decimal desconto) {
         this.valorDescontoPermanenciaMinima = desconto == null ? 0 : desconto;
         this.resultado.multaPermanenciaMinima =  (this.valorDescontoPermanenciaMinima * this.diariasAlteradas / this.resultado.totalCiclos)*(this.resultado.totalCiclos - this.resultado.cicloAtual);
+        system.debug('Multa Permanência Mínima:' + resultado.multaPermanenciaMinima.format());
     }
 
     protected void calcularCredito() {
         this.resultado.credito = valorDiaria() * this.diariasAlteradas * this.resultado.cicloAtual / this.resultado.totalCiclos;
+        system.debug('Crédito:' + resultado.credito.format());
     }
 
     protected virtual void calcularNovaMensalidadeTotal() {}
 
     protected void calcularNovoValorTotal() {
         this.resultado.novoValorTotal = this.resultado.novaMensalidade * (this.resultado.totalCiclos - this.resultado.cicloAtual);
+        system.debug('Novo Valor Total:' + resultado.novoValorTotal.format());
     }
 
     protected FaturaVindiCallout.BillResponse consultarFaturas() {
@@ -51,18 +58,26 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     }
 
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
+        System.debug('Bills response:' + JSON.serialize(billResponse));
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                System.debug('Bills Item:' + billItem);
+                System.debug('IdVindiItemAssinatura__c:' + this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
                 if(produtoExistente(billItem, this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c)) {
+                    System.debug('entrou');
                     this.fatura.ciclosPagos++;
                     this.fatura.valorPago += Decimal.valueOf(billItem.amount);
                 }
             }
         }
+
+        system.debug('Total de faturas pagas:'+ this.fatura.valorPago);
+        system.debug('Valor total assinatura:'+ this.assinatura.Valor_Total_Liquido_da_Assinatura__c);
     }
 
     private void setSaldoDevedor() {
         this.resultado.saldoDevedor = this.assinatura.Valor_Total_Liquido_da_Assinatura__c - this.fatura.valorPago;
+        system.debug('Saldo devedor:'+ this.assinatura.UnitPrice_SAP__c);
     }
 
     protected void calcularSaldoDevedor() {

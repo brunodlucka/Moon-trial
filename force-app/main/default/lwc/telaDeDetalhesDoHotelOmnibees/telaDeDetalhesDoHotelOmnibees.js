@@ -1,18 +1,17 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, track } from 'lwc';
 import CarecteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 
 export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
 
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
-    @api selecaoquartos = {};
     @api hospedes;
     @api checkin;
     @api checkout;
     @api idDoCaso;
-    @api mostrarDetalhesDoHotelOmnibees = false;
-    @api pontostotaisquartosselecionados;
-    @api quartosescolhidos;
+    @track mostrarDetalhesDoHotelOmnibees = false; // US 2392210 - Benedito Reis Junior - 10/08/2022 
+    @track pontostotaisquartosselecionados;
+    @track quartosescolhidos;   // US 2392213 - Daniel Fehnle 19/08/2022
     @api camposParaPreenchimentoAutomaticoPesquisa;
 
     label = {

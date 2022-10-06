@@ -68,6 +68,11 @@ public class MarcarReservaOmnibeesUseCaseTest {
         Account conta = criarConta();
         insert conta;
 
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.Valor_Minimo__c = 0;
+        produto.Valor_Maximo__c = 9999;
+        insert produto;        
+
         Case caso = criarCaso(conta.Id);
         insert caso;
 
@@ -256,6 +261,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         configurarCenarioValido();
 
         Case caso = obterCaso();
+        System.debug('Caso account  1 -->' + caso.AccountId);
         Account conta = obterConta();
 
         Test.startTest();
@@ -297,6 +303,9 @@ public class MarcarReservaOmnibeesUseCaseTest {
         System.assertEquals('Hotel_Reserva_Clube_Montreal', itemDeResgate.RecordType.DeveloperName);
 
         System.assertEquals(resgate.Id, itemDeResgate.Resgate__c);
+        // System.assertEquals(hotel.id, itemDeResgate.Administracao_Hotelaria__c); //comentado temporariamente - Gabriel
+        // System.assertEquals(dataDeCheckInDaReservaEsperada, itemDeResgate.Check_in__c); //comentado temporariamente - Gabriel
+        // System.assertEquals(dataDeCheckOutDaReservaEsperada, itemDeResgate.Check_out__c); //comentado temporariamente - Gabriel
     }
 
     @IsTest
@@ -306,6 +315,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         Case caso = obterCaso();
         Account conta = obterConta();
         List<Asset> ativosAntes = obterAtivos();
+        System.debug('GABRIEL >>>>>>> ATIVOS NA CLASSE DE TESTE ANTES DA MARCACAO >>>>>> ' + ativosAntes);
 
         Test.startTest();
 
@@ -314,6 +324,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         Test.stopTest();
 
         List<Asset> ativos = obterAtivos();
+        System.debug('GABRIEL >>>>>>> ATIVOS NA CLASSE DE TESTE APOS A MARCACAO >>>>>> ' + ativos);
 
         Resgate__c resgate = obterResgate();
 

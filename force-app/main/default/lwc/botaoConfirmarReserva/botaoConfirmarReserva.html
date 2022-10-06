@@ -1,5 +1,13 @@
 <template>
-    <lightning-button disabled={naoAceitouAcordo} variant="destructive" label={label.modalFalhaReservaBotaoConfirmarReserva} slot="actions" onclick={validarReserva}></lightning-button>
+
+    <button 
+        disabled={naoAceitouAcordo} 
+        slot="actions" 
+        onclick={validarReserva} 
+        class="slds-button slds-button_destructive larguraMobile">
+        {label.modalFalhaReservaBotaoConfirmarReserva} 
+    </button>
+
     <template if:true={ShowModalProcessando}>
         <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
             <div class="slds-modal__container">

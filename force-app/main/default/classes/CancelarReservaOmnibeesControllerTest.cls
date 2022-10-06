@@ -5,14 +5,20 @@ public class CancelarReservaOmnibeesControllerTest {
 
     @TestSetup
     public static void criarDados() {
-
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
+
         Administracao_de_Assuntos__c assunto = criarAssunto();
         insert assunto;
-        Case casoCancelamento = TestUtils.criarCaso(true, conta, contato, assunto);
-        Resgate__c reserva = criarReserva();
-        insert reserva;
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
+        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
+        insert admHotelariaCidade;
+
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+
+        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
@@ -51,26 +57,74 @@ public class CancelarReservaOmnibeesControllerTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        CancelarReservaOmnibeesController.FlowInput input = new CancelarReservaOmnibeesController.FlowInput();
-        input.numeroDaReserva = obterReserva().Numero_da_reserva__c;
-        input.casoCancelamentoId = TestUtils.obterPrimeiroCasoEncontrado().Id;
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
 
         Test.startTest();
-        List<CancelarReservaOmnibeesController.FlowOutput> outputs = CancelarReservaOmnibeesController.executar(new List<CancelarReservaOmnibeesController.FlowInput>{input});
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva, true);
         Test.stopTest();
 
-        System.assertEquals(true, outputs[0].cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
-        System.assertEquals(0.0, outputs[0].custoDoCancelamento, 'O cancelamento deveria ter sido gratuito');
-        System.assertEquals(null, outputs[0].descricaoDoErro, 'A descrição do erro deveria ter sido nula');
+        System.assertEquals(true, saida.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
+        System.assertEquals(null, saida.descricaoDoErro, 'A descrição do erro deveria ter sido nula');
+    }
+
+    @isTest
+    public static void verificarTipoDeCancelamentoSemMultaTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        reserva.Check_in__c = Datetime.now().addDays(10);
+        reserva.Data_Cancelamento_Gratis__c = Date.today().addDays(9);
+        update reserva;
+
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.verificarTipoDeCancelamento(reserva.Id);
+
+        System.assertEquals(null, saida.cancelamentoBloqueado, 'Deveria ser nulo');
+        System.assertEquals(false, saida.cancelamentoComMulta,'O cancelamento não deveria ter multa');
+    }
+
+    @isTest
+    public static void verificarTipoDeCancelamentoComMultaTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        reserva.Check_in__c = Datetime.now().addDays(10);
+        reserva.Data_Cancelamento_Gratis__c = Date.today().addDays(-1);
+        update reserva;
+
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.verificarTipoDeCancelamento(reserva.Id);
+
+        System.assertEquals(null, saida.cancelamentoBloqueado, 'Deveria ser nulo');
+        System.assertEquals(true, saida.cancelamentoComMulta,'O cancelamento deveria ter multa');
+    }
+
+    @isTest
+    public static void verificarTipoDeCancelamentoBloqueadoTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.verificarTipoDeCancelamento(reserva.Id);
+
+        System.assertEquals(true, saida.cancelamentoBloqueado, 'O cancelamento deveria ser bloqueado');
+        System.assertEquals(null, saida.cancelamentoComMulta, 'Deveria ser nulo');
     }
 
     @isTest
     public static void cenarioExcecaoTest() {
-        List<CancelarReservaOmnibeesController.FlowOutput> outputs = CancelarReservaOmnibeesController.executar(new List<CancelarReservaOmnibeesController.FlowInput>());
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        delete reserva;
 
-        System.assertEquals(false, outputs[0].cancelouComSucesso, 'Não deveria ter cancelado a reserva');
-        System.assertEquals(null, outputs[0].custoDoCancelamento, 'O cancelamento deveria ter sido nulo');
-        System.assertEquals(MSG_ERRO, outputs[0].descricaoDoErro, 'A descrição do erro deveria ter sido essa');
+        Test.startTest();
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva, true);
+        Test.stopTest();
+
+        System.assertEquals(false, saida.cancelouComSucesso, 'Não deveria ter cancelado a reserva');
+        System.assertEquals(MSG_ERRO, saida.descricaoDoErro, 'A descrição do erro deveria ter sido essa');
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
+        System.assert(log != null, 'Deveria ter gerado um log de exceção');
+    }
+
+    @isTest
+    public static void cenarioExcecaoAoVerificarTipoDeCancelamentoTest() {
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.verificarTipoDeCancelamento(null);
+
+        System.assertEquals(null, saida.cancelamentoBloqueado, 'Deveria ser nulo');
+        System.assertEquals(null, saida.cancelamentoComMulta, 'Deveria ser nulo');
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
         System.assert(log != null, 'Deveria ter gerado um log de exceção');
@@ -90,18 +144,5 @@ public class CancelarReservaOmnibeesControllerTest {
         assunto.Segmentacao_URA__c = 'Ouvidoria';
 
         return assunto;
-    }
-
-    private static Resgate__c criarReserva() {
-        Resgate__c resgate = new Resgate__c();
-        resgate.Numero_da_reserva__c = 'RES040380-1054';
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
-        resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-
-        return resgate;
-    }
-
-    private static Resgate__c obterReserva() {
-        return [SELECT Id, Numero_da_reserva__c FROM Resgate__c LIMIT 1];
     }
 }

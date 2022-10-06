@@ -63,6 +63,7 @@ public class ProrrogacaoContratoUseCase {
                 realizarOperacoesSalesforce();
             }
             catch (Exception e) {
+                System.debug(e);
                 new Log().excecao(e);
             }
         }

@@ -1,10 +1,10 @@
 public without sharing class ResgateMinhasReservasController {
 	@AuraEnabled
-    public static Retorno minhasReservas(String numeroDaReserva, String statusDaReserva, String dataCheckin, String dataCheckout) {
+    public static Retorno minhasReservas(String numeroDaReserva, String statusDaReserva, String dataInicio, String dataFim) {
         try {
             String contaId = obterIdDaContaLogada();
             ResgateMinhasReservasUseCase resgateMinhasReservasUseCase = obterUseCase();
-            List<Resgate__c> resgates = resgateMinhasReservasUseCase.minhasReservas(numeroDaReserva, statusDaReserva, dataCheckin, dataCheckout, contaId);
+            List<Resgate__c> resgates = resgateMinhasReservasUseCase.minhasReservas(numeroDaReserva, statusDaReserva, dataInicio, dataFim, contaId);
         	return new Retorno().preencherListaDeReservas(resgates);
         }catch(Exception ex) {
             new Log().excecao(ex);

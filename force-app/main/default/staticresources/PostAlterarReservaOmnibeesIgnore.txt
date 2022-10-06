@@ -1,0 +1,15 @@
+{
+    "EchoToken": "string",
+    "TimeStamp": "2022-09-13T20:22:43.4628377Z",
+    "Target": 0,
+    "Version": 4.0,
+    "PrimaryLangID": 1,
+    "Success": {},
+    "WarningsType": null,
+    "ErrorsType": null,
+    "POS": null,
+    "HotelResModifiesType": null,
+    "ResResponseType": "Ignored",
+    "RetransmissionIndicator": null,
+    "TransactionIdentifier": null
+}

@@ -54,8 +54,10 @@ public class AtualizarStageNameOportunidadeUseCase {
 
             if(verificarSeVeioDoFlowAdicionarDiarias(op,quote) && cpqTerminouCalculos(quote)) {
                 if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta) && dataVigenteDaAnaliseDeCredito(conta)) {
+                    System.debug('tudo esta dentro do limite do cliente');
                     ganharOportunidade(op, conta, quote, true);
                 }else{
+                    System.debug('Caiu fora do limite do cliente');
                     passarParaAnaliseDeCredito(op, conta, quote);
                 }
                 listaOportunidadesToUpdate.add(op);

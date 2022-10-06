@@ -6,6 +6,16 @@ public class Log {
         this.logs = new List<Log__c>();
     }
 
+    public Log__c getLog()
+    {
+        return this.log;
+    }
+
+    public void add(Log__c log)
+    {
+        this.logs.add(log);
+    }
+
     public void add(HttpRequest request, HttpResponse response, String tipo){
         this.log = new Log__c();
         setEndpoint(request.getEndpoint());

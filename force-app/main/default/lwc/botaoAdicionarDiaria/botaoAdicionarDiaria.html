@@ -1,5 +1,5 @@
 <template>
-    <lightning-button variant="destructive-text" label="ADICIONAR DIÁRIAS" slot="actions" onclick={openModal}></lightning-button>
+    <button slot="actions" onclick={openModal} class="slds-button slds-button_text-destructive larguraMobile">ADICIONAR DIÁRIAS</button>
     <template if:true={ShowModal}>
         <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
             <div class="slds-modal__container">

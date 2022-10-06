@@ -4,6 +4,7 @@ import { toastErro } from 'c/showToast';
 export default class DetalhesDoHotelOmnibees extends LightningElement {
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
+    @api imagemhotel = []
 
     @api mostrarDetalhesDoHotelOmnibees = false; //US 2392210 - Benedito Reis Junior - 10/08/2022
 
@@ -16,6 +17,10 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
         try {
             this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);
             this.horarioCheckOutFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckOut);
+            this.informacoesadicionaisdohotel.urlsDasImagensDoHotel.forEach(imagem => {
+                this.imagemhotel.push(imagem);
+            });
+            
         } catch (erro) {
             toastErro("Erro innesperado", this, erro);
         }
@@ -63,4 +68,8 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
     }
 
     estaAntesDoMeioDia(abreviacao) {return abreviacao.indexOf('AM') != -1;}
+
+    get hotelLink() {
+        return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;        
+    }
 }

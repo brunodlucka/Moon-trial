@@ -8,8 +8,9 @@ trigger SBQQSubscriptionTrigger on SBQQ__Subscription__c (before update) {
 
     handler.oldRecordMap = trigger.oldMap;
     handler.newRecordList = trigger.new;
-
+    
     if(Trigger.isBefore && Trigger.isUpdate){
+        System.debug('entrou');
         handler.onBeforeUpdate();
     }
 }

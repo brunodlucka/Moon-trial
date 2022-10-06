@@ -1,7 +1,7 @@
 @IsTest
 public class PesquisarHoteisCalloutOmnibeesTest {
     @TestSetup
-    static void configurar () {
+    static void configurar () {        
         insert PesquisarHoteisCalloutOmnibeesFixtures.criarConfiguracaoPesquisarHoteisOmnibees();
     }
 
@@ -46,6 +46,8 @@ public class PesquisarHoteisCalloutOmnibeesTest {
         System.assertEquals('Clever PMS', propriedadeA.obterNomeDoHotel());
         System.assertEquals(null, propriedadeA.obterDescricaoDoHotel());
         
+        System.assertEquals('',propriedadeA.obterEnderecoHotel());
+        
         System.assertEquals(2851556, propriedadeA.obterCodigoDaCidade());
         System.assertEquals('Sao Paulo', propriedadeA.obterNomeDaCidade());
 
@@ -60,6 +62,8 @@ public class PesquisarHoteisCalloutOmnibeesTest {
         System.assertEquals(1000, propriedadeB.obterCodigoDoHotel());
         System.assertEquals('Hotel Cert 1000', propriedadeB.obterNomeDoHotel());
         System.assertEquals('Comfort, Modernity and Safety.', propriedadeB.obterDescricaoDoHotel());
+        
+        System.assertEquals('Rua do Hotel 1000 São Paulo',propriedadeB.obterEnderecoHotel());
         
         System.assertEquals(2851556, propriedadeB.obterCodigoDaCidade());
         System.assertEquals('Sao Paulo', propriedadeB.obterNomeDaCidade());

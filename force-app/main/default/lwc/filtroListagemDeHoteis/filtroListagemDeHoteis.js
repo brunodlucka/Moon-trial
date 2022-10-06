@@ -1,49 +1,56 @@
 import { LightningElement, api, track } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
 import obterAssinaturasAtivas from '@salesforce/apex/FiltroHotelController.obterAssinaturasAtivas';
+import obterCategoriasDisponiveis from'@salesforce/apex/FiltroHotelController.obterProdutosMontreal';
+import FORM_FACTOR from '@salesforce/client/formFactor';
 
 export default class FiltroListagemDeHoteis extends LightningElement {
-    categoriasSelecionadas = [];
-    categoriaMaxSelecionada = [];
     @track assinaturasAtivas = [];
     @api idDoCaso;
     @api hoteis =[];
-    activeSections = ['A', 'B'];
-    amenidadesHotel;
-    amenidadesQuarto;
     @track loadSpinner = false;
+    @api mostrarfiltros;
+    activeSections = ['A', 'B', 'C', 'D'];
+
     regimeAlimentacaoSelecionadas =[];
     @track regimeAlimentacaoChecked = [];
+    @track arrayRegimeAlimentacaoDisponivel = [];
+    @track arrayCategoriasDisponiveis = [];
 
-    @track arrayRegimeAlimentacaoDisponivel = [
-        { label: 'Café da manhã'       , value: '3' , objeto:'regimeAlimentacao', check: false},
-        { label: 'Meia pensão - almoço', value: '12', objeto:'regimeAlimentacao', check: false},
-        { label: 'Meia pensão - jantar', value: '12', objeto:'regimeAlimentacao', check: false},
-        { label: 'Pensão Completa'     , value: '10', objeto:'regimeAlimentacao', check: false},
-        { label: 'All inclusive'       , value: '1' , objeto:'regimeAlimentacao', check: false},
-    ]
+    @track categoriasAtivasTeste =[];
+    categoriasSelecionadas = [];
+    categoriaMaxSelecionada = [];
+    @track categoriasDisponiveis = [];
 
-    @track categoriasDisponiveis = [
-        { label: 'Básico Duplo', value: 'BASICODUPLO', ordemClassificação: 0, objeto: 'categoriaHotel', check: false},
-        { label: 'Básico Triplo', value: 'BASICOTRIPLO', ordemClassificação: 1, objeto: 'categoriaHotel', check: false},
-        { label: 'Completo Duplo', value: 'COMPLETODUPLO', ordemClassificação: 2, objeto: 'categoriaHotel', check: false},
-        { label: 'Completo Triplo', value: 'COMPLETOTRIPLO', ordemClassificação: 3, objeto: 'categoriaHotel', check: false},
-        { label: 'Ideal Duplo', value: 'IDEALDUPLO', ordemClassificação: 4, objeto: 'categoriaHotel', check: false},
-        { label: 'Ideal Triplo', value: 'IDEALTRIPLO', ordemClassificação: 5, objeto: 'categoriaHotel', check: false},
-        { label: 'Exclusivo Duplo', value: 'EXCLUSIVODUPLO', ordemClassificação: 6, objeto: 'categoriaHotel', check: false},
-        { label: 'Exclusivo Triplo', value: 'EXCLUSIVOTRIPLO', ordemClassificação: 7, objeto: 'categoriaHotel', check: false},
-        { label: 'Requinte Duplo', value: 'REQUINTEDUPLO', ordemClassificação: 8, objeto: 'categoriaHotel', check: false},
-        { label: 'Requinte Triplo', value: 'REQUINTETRIPLO', ordemClassificação: 9, objeto: 'categoriaHotel', check: false},
-        { label: 'Plus Duplo', value: 'PLUSDUPLO', ordemClassificação: 10, objeto: 'categoriaHotel', check: false},
-        { label: 'Plus Triplo', value: 'PLUSTRIPLO', ordemClassificação: 11, objeto: 'categoriaHotel', check: false},
-        { label: 'Black Duplo', value: 'BLACKDUPLO', ordemClassificação: 12, objeto: 'categoriaHotel', check: false},
-        { label: 'Black Triplo', value: 'BLACKTRIPLO', ordemClassificação: 13, objeto: 'categoriaHotel', check: false},
-        { label: 'Flex ', value: 'FLEX', ordemClassificação: 14, objeto: 'categoriaHotel', check: false},
-    ]
+    @track amenidadesHotelDisponivel = [];
+    @track amenidadesHotelSelecionadas = [];
+    @track amenidadesHotelChecked = [];
+
+    @track amenidadesQuartoDisponivel = [];
+    @track amenidadesQuartoSelecionadas = [];
+    @track amenidadesQuartoChecked = [];
 
     connectedCallback(){
+        this.carregarRegimeAlimentacaoDosHoteis();
+        this.montarSetDeAmenidadesQuartoEHotelDisponivel();
         this.obterAssinaturasAtivas();
+        this.obterCategoriasDisponiveis();
+        this.verificarTipoDeTela();
         this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel;
+        this.categoriasDisponiveis = this.arrayCategoriasDisponiveis;
+    }
+
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
+    }
+
+    verificarTipoDeTela() {
+        if(this.isMobile) {
+            this.activeSections = [];
+        }
+        else{
+            this.activeSections ['A', 'B', 'C', 'D'];
+        }
     }
 
     @api limpar() {
@@ -58,6 +65,198 @@ export default class FiltroListagemDeHoteis extends LightningElement {
         })
         this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel;
         this.regimeAlimentacaoSelecionadas = [];
+
+        this.amenidadesHotelDisponivel.forEach( amenidadeHotel => {
+            amenidadeHotel.check = false;
+        })
+        this.amenidadesHotelChecked = this.amenidadesHotelDisponivel;
+        this.amenidadesHotelSelecionadas = [];
+
+        this.amenidadesQuartoDisponivel.forEach( amenidadeQuarto => {
+            amenidadeQuarto.check = false;
+        })
+        this.amenidadesQuartoChecked = this.amenidadesQuartoDisponivel;
+        this.amenidadesQuartoSelecionadas = [];
+    }
+
+    carregarRegimeAlimentacaoDosHoteis(){
+        let arrayRegimeAlimentacao =[];
+        for(let hotel of this.hoteis) {
+          for(let ratePlan of hotel.ratePlans){
+            let index = arrayRegimeAlimentacao.findIndex( i => i.label === ratePlan.regimeAlimentacao);
+            if(index==-1 && ratePlan.regimeAlimentacao !== ""){
+                arrayRegimeAlimentacao.push(this.novoRegimeAlimentacao(ratePlan.regimeAlimentacao, ratePlan.AlimentacaoCode));
+            }
+          }
+        }
+        this.arrayRegimeAlimentacaoDisponivel = arrayRegimeAlimentacao.sort();
+    }
+
+    novoRegimeAlimentacao(RegimeAlimentacao, Codigo) {
+        let regimeAlimentacao = { label: RegimeAlimentacao,
+                                  value: Codigo ,
+                                  objeto:'regimeAlimentacao',
+                                  check: false}
+
+        return regimeAlimentacao;
+    }
+
+    montarSetDeAmenidadesQuartoEHotelDisponivel() {
+        let setAmHotel =[];
+        let setAmQuarto = [];
+        for(let hotel of this.hoteis) {
+          for(let amenHotel of hotel.amenidadesHotel){
+            setAmHotel.push(amenHotel.HotelAmenity);
+          }
+          for(let amenQuarto of hotel.amenidadesQuarto) {
+            setAmQuarto.push(amenQuarto.RoomAmenity);
+          }
+        }
+
+        setAmHotel = [...new Set(setAmHotel)];
+        setAmQuarto = [...new Set(setAmQuarto)];
+
+        this.montarObjetosParaCheckBoxAmenidades(setAmHotel, setAmQuarto);
+    }
+
+    montarObjetosParaCheckBoxAmenidades(setAmHotel, setAmQuarto) {
+        //codigo a deletar:
+        // let amenidadeTeste2 = {};
+        // amenidadeTeste2.label = 'Pistoleiro de Estilingue';
+        // amenidadeTeste2.value = 'Pistoleiro de Estilingue';
+        // amenidadeTeste2.objeto = 'amenidadeQuarto';
+        // amenidadeTeste2.check = false;
+        // this.amenidadesQuartoDisponivel.push(amenidadeTeste2);
+        //fim do codigo a deletar        
+
+        for(let amenHotel of setAmHotel) {
+            let amenidade ={};
+            amenidade.label = amenHotel;
+            amenidade.value = amenHotel;
+            amenidade.objeto = 'amenidadeHotel';
+            amenidade.check = false;
+            this.amenidadesHotelDisponivel.push(amenidade);
+        }
+
+        for(let amenQuarto of setAmQuarto) {
+            let amenidade ={};
+            amenidade.label = amenQuarto;
+            amenidade.value = amenQuarto;
+            amenidade.objeto = 'amenidadeQuarto';
+            amenidade.check = false;
+            this.amenidadesQuartoDisponivel.push(amenidade);
+        }
+
+        this.amenidadesHotelChecked = this.amenidadesHotelDisponivel;
+        this.amenidadesQuartoChecked = this.amenidadesQuartoDisponivel;
+    }
+
+    alterouAmenidadeHotel(event) {
+        if(this.selecionouFiltro(event)){
+            this.atribuirAmenidadeHotel(event);
+        }
+        else {
+            this.removerAmenidadeHotel(event);
+        }
+        this.dispararEventoDeFiltroDeHotel();
+
+        let posicao = this.amenidadesHotelSelecionadas.findIndex( i => i.value === 'limpar');
+        if(posicao != -1) {
+            this.amenidadesHotelSelecionadas.splice(posicao, 1);
+        }
+    }
+
+    atribuirAmenidadeHotel(event) {
+        const item = this.amenidadesHotelSelecionadas.findIndex(object => object.value == 'limpar');
+        if(item != -1) {
+            this.amenidadesHotelSelecionada[item].splice[item,1];
+        }
+
+        this.amenidadesHotelDisponivel.filter( amenidade =>{
+            if(amenidade.label == event.target.label) {
+                const index = this.amenidadesHotelSelecionadas.findIndex(object => object.label === event.target.label);
+                if(this.checkBoxNaoFoiSelecionada(index)) {
+                    amenidade.check = true;
+                    this.amenidadesHotelSelecionadas.push(amenidade);
+                }
+            }
+        })
+    }
+
+    removerAmenidadeHotel(event) {
+        let posicao = this.amenidadesHotelSelecionadas.findIndex( i => i.label === event.target.label);
+        this.amenidadesHotelSelecionadas.splice(posicao, 1);
+
+        this.amenidadesHotelDisponivel.forEach(element => {
+            if(element.label == event.target.label){
+                element.check = false;
+            }
+        });
+        this.amenidadesHotelChecked = this.amenidadesHotelDisponivel;
+
+        if(this.amenidadesHotelSelecionadas.length == 0) {
+            this.amenidadesHotelSelecionadas.push({ value: 'limpar' , objeto:'amenidadeHotel'});
+        }
+    }
+
+    alterouAmenidadeQuarto(event) {
+        if(this.selecionouFiltro(event)){
+            this.atribuirAmenidadeQuarto(event);
+        }
+        else {
+            this.removerAmenidadeQuarto(event);
+        }
+        this.dispararEventoDeFiltroDeHotel();
+
+        let posicao = this.amenidadesQuartoSelecionadas.findIndex( i => i.value === 'limpar');
+        if(posicao != -1) {
+            this.amenidadesQuartoSelecionadas.splice(posicao, 1);
+        }
+    }
+
+    atribuirAmenidadeQuarto(event) {
+        const item = this.amenidadesQuartoSelecionadas.findIndex(object => object.value == 'limpar');
+        if(item != -1) {
+            this.amenidadesQuartoSelecionadas[item].splice[item,1];
+        }
+
+        this.amenidadesQuartoDisponivel.filter( amenidade =>{
+            if(amenidade.label == event.target.label) {
+                const index = this.amenidadesQuartoSelecionadas.findIndex(object => object.label === event.target.label);
+                if(this.checkBoxNaoFoiSelecionada(index)) {
+                    amenidade.check = true;
+                    this.amenidadesQuartoSelecionadas.push(amenidade);
+                }
+            }
+        })
+    }
+
+    removerAmenidadeQuarto(event) {
+        let posicao = this.amenidadesQuartoSelecionadas.findIndex( i => i.label === event.target.label);
+        this.amenidadesQuartoSelecionadas.splice(posicao, 1);
+
+        this.amenidadesQuartoDisponivel.forEach(element => {
+            if(element.label == event.target.label){
+                element.check = false;
+            }
+        });
+        this.amenidadesQuartoChecked = this.amenidadesQuartoDisponivel;
+
+        if(this.amenidadesQuartoSelecionadas.length == 0) {
+            this.amenidadesQuartoSelecionadas.push({ value: 'limpar' , objeto:'amenidadeQuarto'});
+        }
+    }
+
+    obterAssinaturasAtivas() {
+        this.loadSpinner = true;
+        obterAssinaturasAtivas({Id : this.idDoCaso})
+        .then(result => {
+        this.assinaturasAtivas = result;
+            this.atribuirAssinaturasAtivasAsCategorias();
+        })
+        .catch(error => {
+            toastErro('Erro inesperado', this, error);
+        });
     }
 
     atribuirAssinaturasAtivasAsCategorias(){
@@ -93,68 +292,48 @@ export default class FiltroListagemDeHoteis extends LightningElement {
         else {
             var index = this.categoriasSelecionadas.findIndex( i => i.label === event.target.label);
             this.categoriasSelecionadas[index].check = false;
+
             this.categoriasSelecionadas.splice(index, 1);
         }
         this.filtroCategoriaMaximaSelecionada();
-        this.dispararEventoDeFiltroDeCategoriaHotel();
+        this.dispararEventoDeFiltroDeHotel();
 
         let posicao = this.categoriaMaxSelecionada.findIndex( i => i.value === 'limpar');
-        this.categoriaMaxSelecionada.splice(posicao, 1);   
-
+        if(posicao != -1) {
+            this.categoriaMaxSelecionada.splice(posicao, 1);
+        }
     }
 
     filtroCategoriaMaximaSelecionada(){
         const ordem = this.categoriasSelecionadas.map(object => {
             return object.ordemClassificação;
           });
-        console.log('ordem ' + JSON.stringify(ordem));
         if (ordem.length == 0){
             this.categoriaMaxSelecionada = [];
             this.categoriaMaxSelecionada.push({ value: 'limpar' , objeto:'categoriaHotel'});
         }else{
             this.categoriaMaxSelecionada = [];
-            const maxOrdem = Math.max(...ordem);
+            let maxOrdem = Math.max(...ordem);
+            console.log('maxOrdem ' + maxOrdem);
             this.categoriasSelecionadas.filter( categoriaMax => {
-                if(categoriaMax.ordemClassificação === maxOrdem){
+                if(categoriaMax.ordemClassificação == maxOrdem){
                     this.categoriaMaxSelecionada.push(categoriaMax);
+                    console.log('this.categoriaMaxSelecionada ' + JSON.stringify(this.categoriaMaxSelecionada));
                 }
             })
         }
-    }
-
-    selecionouFiltro(event){
-        return event.target.checked;
     }
 
     atribuirCategoriaFiltrada(event){
         this.categoriasDisponiveis.filter( categoria =>{
             if(categoria.label == event.target.label) {
                 const index = this.categoriasSelecionadas.findIndex(object => object.label === categoria.label);
-                if (this.categoriaNaoFoiSelacionada(index)) {
+                if (this.checkBoxNaoFoiSelecionada(index)) {
                     categoria.check = true;
                     this.categoriasSelecionadas.push(categoria);
                 }
             }
         })
-    }
-
-    categoriaNaoFoiSelacionada(index){
-        return index === -1;
-    }
-
-    dispararEventoDeFiltroDeCategoriaHotel() {
-        const eventoDeFiltroDeCategoriaHotel = new CustomEvent('filtrocategoriahotel', {
-            detail: {
-                categoriasSelecionadas: this.categoriaMaxSelecionada,
-                regimeAlimentacaoSelecionadas: this.regimeAlimentacaoSelecionadas,
-            }
-        });
-
-        this.dispatchEvent(eventoDeFiltroDeCategoriaHotel);
-    }
-
-    selecionouFiltro(event){
-        return event.target.checked;
     }
 
     alterouRegimeAlimentacao(event) {
@@ -163,9 +342,14 @@ export default class FiltroListagemDeHoteis extends LightningElement {
         }else{
             this.removeElementoFiltro(event);
         }
-        this.dispararEventoDeFiltroDeRegimeAlimentacao();
+        this.dispararEventoDeFiltroDeHotel();
+
+        let posicao = this.regimeAlimentacaoSelecionadas.findIndex( i => i.value === 'limpar');
+        if(posicao != -1) {
+            this.regimeAlimentacaoSelecionadas.splice(posicao, 1);
+        }
     }
-    
+
     adicionaElementoFiltro(event){
         this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel.filter( keyAlimentacao =>{
             if(keyAlimentacao.label == event.target.label) {
@@ -187,22 +371,60 @@ export default class FiltroListagemDeHoteis extends LightningElement {
         this.arrayRegimeAlimentacaoDisponivel.forEach(element => {
             element.check = false;
         });
-        this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel;    
-        
+        this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel;
         this.regimeAlimentacaoSelecionadas.push({ value: 'limpar' , objeto:'regimeAlimentacao'});
     }
 
-    dispararEventoDeFiltroDeRegimeAlimentacao() {
-        const eventoDeFiltroDeRegimeAlimentacao = new CustomEvent('filtroregimealimentacao', {
+    obterCategoriasDisponiveis(){
+        obterCategoriasDisponiveis().then(result => {
+        this.montarObjetosParaCheckBoxCategoria(result);
+        })
+        .catch(error => {
+            toastErro('Erro inesperado', this, error);
+        }).finally(() => {
+            this.loadSpinner = false;
+        });
+    }
+
+    montarObjetosParaCheckBoxCategoria(result) {
+        let ultimaOrdem = 0;
+        for(let categoriaProduto of result) {
+            let categoria = {};
+            categoria.label = categoriaProduto.Name;
+            categoria.value = categoriaProduto.ProductCode-1;
+            categoria.ordemClassificação = categoriaProduto.SBQQ__SortOrder__c;
+            categoria.objeto = 'categoriaHotel';
+            categoria.check = false;
+
+            ultimaOrdem +=1;
+            this.arrayCategoriasDisponiveis.push(categoria);
+        }
+
+        this.arrayCategoriasDisponiveis.push(this.categoriaFlex(ultimaOrdem));
+
+    }
+
+    categoriaFlex(ultimaOrdem) {
+        return {label: 'Flex ', value: 'FLEX', ordemClassificação: (ultimaOrdem+1), objeto: 'categoriaHotel', check: false};
+    }
+
+    selecionouFiltro(event){
+        return event.target.checked;
+    }
+
+    checkBoxNaoFoiSelecionada(index){
+        return index === -1;
+    }
+
+    dispararEventoDeFiltroDeHotel() {
+        const eventoDeFiltroDeCategoriaHotel = new CustomEvent('filtrosselecionados', {
             detail: {
-                regimeAlimentacaoSelecionadas: this.regimeAlimentacaoSelecionadas,
                 categoriasSelecionadas: this.categoriaMaxSelecionada,
+                regimeAlimentacaoSelecionadas: this.regimeAlimentacaoSelecionadas,
+                amenidadesHotelSelecionadas : this.amenidadesHotelSelecionadas,
+                amenidadesQuartoSelecionadas : this.amenidadesQuartoSelecionadas,
             }
         });
-
-        this.dispatchEvent(eventoDeFiltroDeRegimeAlimentacao);
-
-        let posicao = this.regimeAlimentacaoSelecionadas.findIndex( i => i.value === 'limpar');
-        this.regimeAlimentacaoSelecionadas.splice(posicao, 1);
+        this.dispatchEvent(eventoDeFiltroDeCategoriaHotel);
     }
 }

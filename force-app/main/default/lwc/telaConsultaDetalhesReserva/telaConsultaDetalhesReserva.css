@@ -7,6 +7,20 @@
     padding-top: 25px;
 }
 
+.textoQuantidadeQuartos {
+    text-align: left !important;
+}
+
+.marginTela{
+    margin-top: 0px;
+}
+
+.marginBotaoFechar{
+    margin-top: 0px;
+    margin-bottom: 0px;;
+    margin-right: 24px;
+}
+
 .confiraDadosTexto {
     font-style: normal;
     font-weight: 700;
@@ -35,9 +49,18 @@
     margin-left: 15px;
 }
 
+.iconeHospedesMobile {
+    padding-left: 16px;
+    padding-bottom: 16px;
+}
+
 .inputNome {
     padding-left: 15px;
     padding-right: 5px;
+}
+
+.botoesAlterarCancelarVoucher {
+    padding-bottom: 70px;
 }
 
 .roomAmenities {
@@ -66,6 +89,15 @@ hr.vertical {
     background-color: white;
     color: #BF0000;
     border-color: #BF0000;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+.botaoAlterarReservaMobile, .botaoCancelarReservaMobile, .botaoVisualizarVoucherMobile {
+    width: -webkit-fill-available;
+    background-color: #BF0000;
+    color:white;
+    border-color: white;
     padding-right: 0px;
     padding-left: 0px;
 }
@@ -119,15 +151,32 @@ hr.vertical {
 .horariosHotel {
     font-style: normal;
     font-weight: 400;
-    padding-bottom: 20px;
+    padding-bottom: 10px;
     font-size: 16px;
     line-height: 24px;
     color: #000000;
 }
 
+.hospedesHotel {
+    font-style: normal;
+    font-weight: 400;
+    padding-bottom: 15px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.porntuacaoTotal {
+    padding-top: 15px;
+}
+
 .cabecalhoTabela {
     color: black;
     font-size: initial;
+}
+
+.cabecalhoTabelaMobile {
+    color: black;
 }
 
 .iconeDestino {
@@ -136,6 +185,10 @@ hr.vertical {
 
 .iconeSelecionarQuartos{
     padding-left: 20px;
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeSelecionarQuartosMobile {
     --sds-c-icon-color-foreground-default: #BF0000;
 }
 
@@ -193,4 +246,12 @@ span.ajustar {
 
 li.divisao-quartos {
     margin-bottom: 10px;
+}
+
+.botao-width {
+    width: 220px !important;
+}
+
+.text-align-right {
+    text-align: right;
 }

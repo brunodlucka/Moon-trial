@@ -55,6 +55,14 @@ public class ConsultaOportunidadesBotUseCase {
                 oportunidade.tipoOportunidade = opp.Tipo_da_Oportunidade__c;
                 oportunidade.dataCriacao = opp.CreatedDate.format().substringBefore(' ');
 
+                if(linhasDaOpp == null || linhasDaOpp.isEmpty()) {
+                    oportunidade.planos = 'Até o momento nenhum plano foi inserido na oportunidade';
+                    oportunidade.valor = 'R$ 0,00';
+                    oportunidade.valorDeAdesao = 'R$ 0,00';
+                    this.oportunidades.add(oportunidade);
+                    continue;
+                }
+
                 Decimal valorDaOppSemAdesao = obterValorTotalDaOppSemAdesao(opp, linhasDaOpp);
 
                 if(valorDaOppSemAdesao != null) {
@@ -146,6 +154,9 @@ public class ConsultaOportunidadesBotUseCase {
         }
 
         private String formatarPtBr(Decimal valorEmDecimal) {
+            if(valorEmDecimal == null) {
+                return 'RS 0,00';
+            }
             String valor = valorEmDecimal.format();
             String cents = valor.SubstringAfter(',');
 

@@ -3,26 +3,43 @@
  * @Descrição: Permite trabalhar com vários mocks em um cenário que ocorre várias chamadas http.
  * @Data: 28/09/2021
  */
-public with sharing class MultiHttpCalloutMock implements HttpCalloutMock{
-    Map<String, HttpCalloutMock> multList;
-
-    public MultiHttpCalloutMock(){
-        multList = new Map<String, HttpCalloutMock>();
+@isTest
+public class MultiHttpCalloutMock implements HttpCalloutMock{
+    Map<String, HttpCalloutMock> mocks;
+	private Boolean validarOrdemDeChamada = false;    
+    
+    public MultiHttpCalloutMock () {
+        mocks = new Map<String, HttpCalloutMock>();
     }
 
-    public HTTPResponse respond(HTTPRequest req){
-        HttpCalloutMock mock = multList.get(req.getEndpoint());
-        if (mock != null){
-            return mock.respond(req);
-        } else{
-            throw new CallOutMockException('HTTP callout not supported for test methods');
+    public HTTPResponse respond (HTTPRequest request) {
+        String endpoint = request.getEndpoint();
+		
+        if(this.validarOrdemDeChamada) {
+            Integer ordem = Limits.getCallouts();
+            endpoint = endpoint + '{' +  ordem + '}';     
+            System.debug('Callout Nº:'+ ordem);
         }
+        
+        System.debug('Mocks:'+ mocks);	
+        System.debug('URL da requisição: ' + endpoint);
+        
+        HttpCalloutMock mock = mocks.get(endpoint);
+        
+        if (mock == null) {
+            throw new CallOutMockException('Endpoint `' + endpoint + '` was not mocked.');
+        }
+
+        return mock.respond(request);
     }
 
-    public void addRequestMock(String url, HttpCalloutMock mock){
-        multList.put(url, mock);
+    public void addRequestMock (String url, HttpCalloutMock mock) {
+        mocks.put(url, mock);
     }
-
-    public class CallOutMockException extends Exception{
+	
+    public void  validarOrdemChamada() {
+        this.validarOrdemDeChamada = true;
     }
+    
+    public class CallOutMockException extends Exception {}
 }

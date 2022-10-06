@@ -27,11 +27,13 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularNovaMensalidadeTotal() {
+        system.debug('RESULTADO:' + resultado);
 
         this.resultado.novaMensalidade = ((diariasContratadas() - this.diariasAlteradas) * valorDiariaMensal())
         +
         ((this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima) / (this.resultado.totalCiclos - this.resultado.cicloAtual))
         -
         (this.resultado.credito / (this.resultado.totalCiclos - this.resultado.cicloAtual));
+        system.debug('Nova Mensalidade:' + resultado.novaMensalidade.format());
     }
 }

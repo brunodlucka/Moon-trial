@@ -5,13 +5,16 @@ private class GettingStartedController_Test {
         User u = SurveyTestingUtil.createNewAdminPermissionSetUser();
 
         System.runAs(u){
+            System.debug('CurrentUserName ' + UserInfo.getUserName());
+            System.debug([SELECT Id, PermissionSet.Name FROM PErmissionSetAssignment WHERE AssigneeId = :UserInfo.getUserId()]);
+
 
             List<Survey__c> surveys = [SELECT Id, Name FROM Survey__c WHERE Name='SurveyForce Sample Survey'];
             System.assertEquals(0, surveys.size(), 'Should have no sample surveys');
 
-            Test.setCurrentPage(Page.Getting_Started_With_Survey_Force);
+			Test.setCurrentPage(Page.Getting_Started_With_Survey_Force);
 
-            ApexPages.StandardController sc = new ApexPages.StandardController(new Survey__c());
+			ApexPages.StandardController sc = new ApexPages.StandardController(new Survey__c());
 
             GettingStartedController gsc = new GettingStartedController(sc);
             gsc.makeTestSurvey();

@@ -37,5 +37,6 @@ public class GanharOportunidadeRenovacaoScheduler implements Database.Batchable<
     }
 
     public void finish(Database.BatchableContext bc){
+        System.debug('Batchs Finalizado as: ' + Datetime.now());
     }
 }

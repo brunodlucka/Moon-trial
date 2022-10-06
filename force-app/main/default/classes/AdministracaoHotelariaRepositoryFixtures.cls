@@ -11,7 +11,7 @@ public class AdministracaoHotelariaRepositoryFixtures {
         return sinonimo;
     }
 
-    public static Administracao_Hotelaria__c criarCidade (String nome) {
+    public static Administracao_Hotelaria__c criarCidade (String nome, Id idDaLocalizacao) {
         Administracao_Hotelaria__c cidade = new Administracao_Hotelaria__c();
 
         cidade.Ativo__c = true;
@@ -19,17 +19,30 @@ public class AdministracaoHotelariaRepositoryFixtures {
         cidade.Estado_Omnibees__c = 'São Paulo';
         cidade.Id_do_Estado_Omnibees__c = '391847';
         cidade.Pais_Omnibees__c = 'Brasil';
-        cidade.Id_do_Pais_Omnibees__c = '810416';        
+        cidade.Id_do_Pais_Omnibees__c = '810416';  
+        cidade.Localizacao__c = idDaLocalizacao;        
         
         cidade.Cidade_Omnibees__c = nome;
         
-        cidade.RecordTypeId = Schema.SObjectType.Administracao_Hotelaria__c
-            .getRecordTypeInfosByDeveloperName()
-            .get('Cidades')
-            .getRecordTypeId();
+        cidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
 
         return cidade;
     }
+
+    public static Administracao_Hotelaria__c criarEstado (String nome, Id idDaLocalizacao) {
+        Administracao_Hotelaria__c estado = new Administracao_Hotelaria__c();
+
+        estado.Ativo__c = true;
+        estado.Estado_Omnibees__c = nome;
+        estado.Id_do_Estado_Omnibees__c = '391847';
+        estado.Pais_Omnibees__c = 'Brasil';
+        estado.Id_do_Pais_Omnibees__c = '810416';  
+        estado.Localizacao__c = idDaLocalizacao;
+        
+        estado.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.ESTADOS;
+
+        return estado;
+    }    
 
     public static Administracao_Hotelaria__c criarHotel (String nome, Id idDaLocalizacao) {
         Administracao_Hotelaria__c hotel = new Administracao_Hotelaria__c();
@@ -41,10 +54,7 @@ public class AdministracaoHotelariaRepositoryFixtures {
         hotel.Hotel_Omnibees__c = nome;
         hotel.Localizacao__c = idDaLocalizacao;
 
-        hotel.RecordTypeId = Schema.SObjectType.Administracao_Hotelaria__c
-            .getRecordTypeInfosByDeveloperName()
-            .get('Hoteis')
-            .getRecordTypeId();
+        hotel.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.HOTEIS;
 
         return hotel;
     }
@@ -57,10 +67,7 @@ public class AdministracaoHotelariaRepositoryFixtures {
         pais.Id_do_pais_Omnibees__c = '810416';       
         pais.Moeda_corrente__c = 'Real';
         
-        pais.RecordTypeId = Schema.SObjectType.Administracao_Hotelaria__c
-            .getRecordTypeInfosByDeveloperName()
-            .get('Paises')
-            .getRecordTypeId();
+        pais.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.PAISES;
 
         return pais;
     }

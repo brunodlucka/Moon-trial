@@ -29,6 +29,7 @@ public class ResgateRepository extends AbstractRepository {
                                             Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                                             Check_in__c,
                                             Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
                                             Conta__c,
                                             Conta__r.Name,
                                             Conta__r.Email__c,
@@ -96,6 +97,40 @@ public class ResgateRepository extends AbstractRepository {
             return resgates[0];
         return null; 
     }
+
+    public List<Resgate__c> obterResgateDeReservasMontreal(Date dataMinimaDeValidacao) {
+        return [SELECT Id,
+                        Name,
+                        Caso__c,
+                        Conta__c,
+                        CriadoNoSAP__c,
+                        Status__c,
+                		Valor__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Numero_da_reserva__c,
+                        Administracao_Hotelaria__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Amenidades__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        CancelamentoComMulta__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE CriadoNoSAP__c = false
+                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND Administracao_Hotelaria__r.Name!=null
+                AND Check_out__c <=: dataMinimaDeValidacao
+                AND (Status__c = 'Utilizado' OR(Status__c = 'Cancelado' AND CancelamentoComMulta__c=true))];
+
+    }
+
 
     public List<Resgate__c> obterPorAccountId(String accountId, List<String> status, String recordTypeId) {
         return [ SELECT Id,

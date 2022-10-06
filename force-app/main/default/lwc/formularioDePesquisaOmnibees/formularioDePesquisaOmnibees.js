@@ -48,6 +48,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     destinoEvent(event) {
         this.destino = event.detail.inputDestino;
+        console.log('Evento Destino' +JSON.stringify(this.destino));
     }
 
     converterParaData(string) {
@@ -67,6 +68,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     calendarioEvent(event) {
         this.dataDeCheckIn = this.converterParaData(event.detail.inputEntrada);
         this.dataDeCheckOut = this.converterParaData(event.detail.inputSaida);
+
+        // this.dataDeCheckIn = event.detail.inputEntrada;
+        // this.dataDeCheckOut = event.detail.inputSaida;
     }
 
     quartosEvent(event) {
@@ -76,6 +80,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 idade: crianca.idade
             }))
         }));
+        console.log('Evento Quarto' + this.quartos);
     }
 
     validarFormulario() {
@@ -155,54 +160,55 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     atribuirOrdemDeClassificacaoDoHotel(classificacaoMinima){
         if(classificacaoMinima == 'Básico Duplo'){
-            return 0;
-        }
-        else if(classificacaoMinima == 'Básico Triplo'){
             return 1;
         }
-        else if(classificacaoMinima == 'Completo Duplo'){
+        else if(classificacaoMinima == 'Básico Triplo'){
             return 2;
         }
-        else if(classificacaoMinima == 'Completo Triplo'){
+        else if(classificacaoMinima == 'Completo Duplo'){
             return 3;
         }
-        else if(classificacaoMinima == 'Ideal Duplo'){
+        else if(classificacaoMinima == 'Completo Triplo'){
             return 4;
         }
-        else if(classificacaoMinima == 'Ideal Triplo'){
+        else if(classificacaoMinima == 'Ideal Duplo'){
             return 5;
         }
-        else if(classificacaoMinima == 'Exclusivo Duplo'){
+        else if(classificacaoMinima == 'Ideal Triplo'){
             return 6;
         }
-        else if(classificacaoMinima == 'Exclusivo Triplo'){
+        else if(classificacaoMinima == 'Exclusivo Duplo'){
             return 7;
         }
-        else if(classificacaoMinima == 'Requinte Duplo'){
+        else if(classificacaoMinima == 'Exclusivo Triplo'){
             return 8;
         }
-        else if(classificacaoMinima == 'Requinte Triplo'){
+        else if(classificacaoMinima == 'Requinte Duplo'){
             return 9;
         }
-        else if(classificacaoMinima == 'Plus Duplo'){
+        else if(classificacaoMinima == 'Requinte Triplo'){
             return 10;
+        }
+        else if(classificacaoMinima == 'Plus Duplo'){
+            return 11;
         }
         else if(classificacaoMinima == 'Plus Triplo'){
             return 11;
         }
         else if(classificacaoMinima == 'Black Duplo'){
-            return 12;
-        }
-        else if(classificacaoMinima == 'Black Triplo'){
             return 13;
         }
-        else if(classificacaoMinima == 'Flex'){
+        else if(classificacaoMinima == 'Black Triplo'){
             return 14;
+        }
+        else if(classificacaoMinima == 'Flex'){
+            return 15;
         }
     }
 
     async obterDisponibilidadeDeHoteis() {
         this.carregandoHoteis = true;
+        console.log('this.recordId FORMULARIO ' + this.recordId); 
         try {
              var result  = await obterDisponibilidadeDeHoteis({
                 requisicao: {
@@ -214,6 +220,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 },
                 idCaso : this.recordId
             });
+            console.log('result ' + JSON.stringify(result));
             if(result.erro) {
                 toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
             }
@@ -229,6 +236,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     camposAutomatico() {
         if(this.camposParaPreenchimentoAutomaticoPesquisa){
+            console.log("entrou no IF222 " +JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
+
             this.destino = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente;
             this.dataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente;
             this.dataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente;

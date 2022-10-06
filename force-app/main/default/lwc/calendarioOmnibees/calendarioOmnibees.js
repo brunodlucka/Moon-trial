@@ -3,6 +3,7 @@ import { toastAviso, toastErro } from 'c/showToast';
 import { obterDataAtual, converterParaFormatoAmericano, addDays} from 'c/utils';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
+import FORM_FACTOR from '@salesforce/client/formFactor';
 
 export default class CalendarioOmnibess extends LightningElement {
 
@@ -16,25 +17,46 @@ export default class CalendarioOmnibess extends LightningElement {
     @track dataEntrada;
     @track dataSaida;
     @track datasNaVertical;
+    labelInputData;
+
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
+    }
 
     connectedCallback(){
 
         try {
+            console.log('camposParaPreenchimentoAutomaticoPesquisa >>> ' + JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
             if(this.camposParaPreenchimentoAutomaticoPesquisa) {
                 this.datasNaVertical = true;
                 this.dataEntrada = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
                 this.dataSaida = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente);
+                console.log('dataEntrada que deveria ser preenchida automaticamente >>> ' + this.dataEntrada);
+
+                this.verificarTipoDeTela();
+
+                //console.log('dataSaida que deveria ser preenchida automaticamente >>> ' +this.dataSaida);
             }
             else{
                 this.datasNaVertical = false;
                 let hoje = obterDataAtual();
                 this.preencherDataMinimaDeCheckin(hoje);
-
+                
                 let dataLimiteChekin = this.obterLimiteMaximoDeCheckIn(hoje);
                 this.preencherDataMaximaDeCheckin(dataLimiteChekin);
+                this.verificarTipoDeTela();
             }
         }catch (erro) {
             toastErro("Erro innesperado no componente calendarioOmnibees",this, erro);
+        }
+    }
+
+    verificarTipoDeTela() {
+        if(this.isMobile) {
+            this.labelInputData = 'none';
+        }
+        else {
+            this.labelInputData = 'label-hidden';
         }
     }
 
@@ -57,15 +79,20 @@ export default class CalendarioOmnibess extends LightningElement {
     inputCheckInChange(event){
         let dataSelecionada = new Date(event.target.value);
         this.dataEntrada = event.target.value;
+        //console.log('this.dataEntrada: ' + this.dataEntrada);
 
         let dataMinimaCheckOut = this.definirDataMinimaDeCheckout(dataSelecionada);
         let dataMaximaCheckOut = this.definirDataMaximaDeCheckout(dataSelecionada);
-
+        
+        //console.log('minCheckOut: ' + dataMinimaCheckOut);
+        //console.log('maxCheckOut: ' + dataMaximaCheckOut);
+        
         this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
         this.maxcheckout = converterParaFormatoAmericano(dataMaximaCheckOut);
+        //console.log('this.maxcheckout: ' + this.maxcheckout);
 
         let detail = {
-            inputEntrada : this.dataEntrada,
+            inputEntrada : this.dataEntrada, 
             inputSaida : this.dataSaida
         }
         this.dispararEventoParaContainer('inputcalendario', detail);
@@ -79,13 +106,14 @@ export default class CalendarioOmnibess extends LightningElement {
         this.dataSaida = event.target.value;
 
         let detail = {
-            inputEntrada : this.dataEntrada,
+            inputEntrada : this.dataEntrada, 
             inputSaida : this.dataSaida
         }
         this.dispararEventoParaContainer('inputcalendario', detail);
     }
 
     renderedCallback() {
+        console.log('lightningCalendarCss');
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])

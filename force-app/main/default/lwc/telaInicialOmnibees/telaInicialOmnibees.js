@@ -5,6 +5,7 @@ import UserNameFld from '@salesforce/schema/User.Name';
 import { toastAviso, toastErro } from 'c/showToast';
 import AccountName from '@salesforce/schema/Case.Account.Name';
 import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialController.obter';
+import FORM_FACTOR from '@salesforce/client/formFactor';
 
 export default class TelaInicialOmnibees extends LightningElement {
     @track hoje;
@@ -13,11 +14,17 @@ export default class TelaInicialOmnibees extends LightningElement {
     quantidadeDeAssinaturasAtivas;
     quantidadeDeDiariasDisponiveis;
     quantidadeDeResgatesConfirmados;
+    classeEstruturaTela;
 
     @api
     recordId;
 
     userName;
+
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
+    }
+
 
     @wire(getRecord, { recordId: '$recordId', fields: [AccountName]}) 
     caseDetails({error, data}) {
@@ -44,8 +51,18 @@ export default class TelaInicialOmnibees extends LightningElement {
             this.obterDataAtual();
             this.obterDataLimiteDisponivel();
             this.obterInformacoesDaTela();
+            this.verificarTipoDeTela();
         } catch (erro) {
             toastErro("Erro innesperado", this, erro);
+        }
+    }
+
+    verificarTipoDeTela() {
+        if(this.isMobile) {
+            this.classeEstruturaTela = 'slds-grid slds-grid_align-center slds-wrap estruturaMobile';
+        }
+        else {
+            this.classeEstruturaTela = 'slds-grid slds-grid_align-center slds-wrap estruturaDesktop';
         }
     }
 

@@ -55,6 +55,22 @@ public class ResgateWrapper {
         return this.resgate.Check_out__c.format().substringAfter(' ');
     }
 
+    public Datetime obterDataHoraDeCheckIn() {
+        return this.resgate.Check_in__c;
+    }
+
+    public Datetime obterDataHoraDeCheckOut() {
+        return this.resgate.Check_out__c;
+    }
+
+    public Integer obterCodigoDoHotel() {
+        return integer.valueof(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);
+    }
+
+    public Date obterDataDeCancelamentoGratis() {
+        return this.resgate.Data_Cancelamento_Gratis__c;
+    }
+
     public Id obterIdDaConta() {
         return this.resgate.Conta__c;
     }
@@ -66,9 +82,4 @@ public class ResgateWrapper {
     public String obterEmailDaConta() {
         return this.resgate.Conta__r.Email__c;
     }
-    // Bene
-    public Integer obterCodigoDoHotel() {
-        return integer.valueof(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);//(this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c);
-    }
-    //Bene
 }

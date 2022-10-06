@@ -2,12 +2,12 @@
     <template if:false={datasNaVertical}>
         <div class="slds-col slds-size_6-of-12 slds-form-element" style="padding-right: 5px;" data-id="datasNaHorizontal">
             <div class="slds-form-element__control">
-                <lightning-input type="date" name="input8" variant="label-hidden" class="inputCheckIn" onchange={inputCheckInChange} placeholder="Data Entrada" value={dataEntrada} min={minchekin} max={maxcheckin} ></lightning-input>
+                <lightning-input type="date" name="input8" label="Check-in" variant={labelInputData}  onchange={inputCheckInChange} placeholder="Data Entrada" value={dataEntrada} min={minchekin} max={maxcheckin} ></lightning-input>
             </div>
         </div>
         <div class="slds-col slds-size_6-of-12 slds-form-element" style="padding-right: 0px;">
             <div class="slds-form-element__control">
-                <lightning-input readonly={checkinInvalido} variant="label-hidden" type="date" name="input8"  onchange={inputCheckOutChange}  placeholder="Data Saída" value={dataSaida} min={mincheckout} max={maxcheckout}></lightning-input>
+                <lightning-input readonly={checkinInvalido} label="Check-out" variant={labelInputData} type="date" name="input8"  onchange={inputCheckOutChange}  placeholder="Data Saída" value={dataSaida} min={mincheckout} max={maxcheckout}></lightning-input>
             </div>
         </div>
     </template>
@@ -15,12 +15,12 @@
     <div if:true={datasNaVertical} style="width: -webkit-fill-available;">
         <div class="slds-col slds-size_12-of-12 slds-form-element" style="padding-right: 0px; padding: down 10px;">
             <div class="slds-form-element__control" style="padding-bottom: 10px;">
-                <lightning-input type="date" name="input8" variant="label-hidden" class="inputCheckIn" onchange={inputCheckInChange} placeholder="Data Entrada" value={dataEntrada} min={minchekin} max={maxcheckin} ></lightning-input>
+                <lightning-input type="date" name="input8" label="Check-in" variant={labelInputData}  onchange={inputCheckInChange} placeholder="Data Entrada" value={dataEntrada} min={minchekin} max={maxcheckin} ></lightning-input>
             </div>
         </div>
         <div class="slds-col slds-size_12-of-12 slds-form-element" style="padding-right: 0px;">
             <div class="slds-form-element__control">
-                <lightning-input readonly={checkinInvalido} variant="label-hidden" type="date" name="input8"  onchange={inputCheckOutChange}  placeholder="Data Saída" value={dataSaida} min={mincheckout} max={maxcheckout}></lightning-input>
+                <lightning-input readonly={checkinInvalido} label="Check-out" variant={labelInputData} type="date" name="input8"  onchange={inputCheckOutChange}  placeholder="Data Saída" value={dataSaida} min={mincheckout} max={maxcheckout}></lightning-input>
             </div>
         </div>
     </div>

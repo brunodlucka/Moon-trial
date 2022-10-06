@@ -19,5 +19,6 @@ public class LogTipoTest {
         System.assertEquals('Obter Token Autenticação', LogTipo.OBTER_TOKEN_AUTENTICACAO);
         System.assertEquals('Consulta Serasa', LogTipo.CONSULTA_SERASA);
         System.assertEquals('Tarefas Agendadas', LogTipo.TAREFAS_AGENDADAS);
+        System.assertEquals('Erro ao Enviar E-mail', LogTipo.ERRO_AO_ENVIAR_EMAIL);
     }
 }

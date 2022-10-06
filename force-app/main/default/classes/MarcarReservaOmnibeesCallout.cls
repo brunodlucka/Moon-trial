@@ -15,6 +15,8 @@ public class MarcarReservaOmnibeesCallout {
 
         this.log.add(montador.getHttpRequest(), resposta, LogTipo.INTEGRACAO_OMNIBEES);
 
+        System.debug(resposta.getBody());
+
         return (MarcarReserveOmnibeesResponse) JSON.deserialize(resposta.getBody(), MarcarReserveOmnibeesResponse.class);
     }
 

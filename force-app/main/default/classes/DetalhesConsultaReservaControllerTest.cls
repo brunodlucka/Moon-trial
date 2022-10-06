@@ -95,5 +95,10 @@ public class DetalhesConsultaReservaControllerTest {
         Test.stopTest();
         System.assertEquals('20/08/2022', output.checkIn);
         System.assertEquals('23/08/2022', output.checkOut);
+        System.debug('20/08/2022' + output.resgate);
+		System.debug('23/08/2022' + output.hospedes);
+        System.debug('OUTPUT.itensDeResgate EDU ' + output.itensDeResgate);
+        System.debug('OUTPUT.dadosDiaria EDU ' + output.dadosDiaria);
+        System.debug('OUTPUT.quartosSelecionados EDU ' + output.quartosSelecionados);
     }
 }

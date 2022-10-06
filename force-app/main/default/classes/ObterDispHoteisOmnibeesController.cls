@@ -3,15 +3,33 @@ public without sharing class ObterDispHoteisOmnibeesController {
     @AuraEnabled
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
+            System.debug('EDUARDO idCaso ' + idCaso);
             Id contaId = obterIdDaConta(idCaso);
+            System.debug('EDUARDO contaId ' + contaId);
+
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
+            System.debug('EDUARDO contratoPai ' + contratoPai);
             if(contratoPai == null) {
                 throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
+            }
+
+            requisicao.temPlanoDuplo = false;
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
+            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas)
+            {
+                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo'))
+                {
+                    requisicao.temPlanoDuplo = true;
+                    break;
+                }
             }
 
             List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase ( 
                 new DisponibilidadeHoteisOmnibeesCallout(),
                 new AdministracaoHotelariaRepository()).executar(requisicao);
+            
+            System.debug('EDUARDO detalhesDosHoteis ' + detalhesDosHoteis);
+
             return new DisponibilidadeHoteisMapper().mapear(detalhesDosHoteis);
 
         } catch (Exception ex) {
@@ -32,6 +50,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
     private static Boolean estaNaComunidade(String idCaso) {return String.isBlank(idCaso);}
 
     public class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
+
+        @AuraEnabled
+        public Boolean temPlanoDuplo {get; set;}
+
         @AuraEnabled
         public Integer codigoDaCidade {get; set;}
 
@@ -66,6 +88,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
         public List<Quarto> getQuartos() {
             return this.quartos;
         }
+
+        public Boolean getTemPlanoDuplo() {
+            return this.temPlanoDuplo;
+        }        
     }
 
     public class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
@@ -107,7 +133,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.paisDoHotel = detalhesDoHotel.obterPaisDoHotel();
                 hotelDTO.descricaoDoHotel = detalhesDoHotel.obterDescricaoDoHotel();
                 hotelDTO.classificacao = detalhesDoHotel.obterClassificacao();
-                hotelDTO.pontuacao = detalhesDoHotel.obterPontuacao();  // US 2392210 - Benedito Reis Junior - 10/08/2022 
+                // hotelDTO.pontuacao = detalhesDoHotel.obterPontuacao();
                 hotelDTO.valoresTaxaDiaria = detalhesDoHotel.obterValoresDeTaxaDiaria();
                 hotelDTO.roomID = detalhesDoHotel.obterRoomID();
                 hotelDTO.hotelCode = detalhesDoHotel.obterHotelCode();
@@ -131,7 +157,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     RoomRateDTO roomRate = new RoomRateDTO();
                     roomRate.RoomID = roomRateInterface.obterRoomId();
                     roomRate.RatePlanID = roomRateInterface.obterRatePlanId();
-                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax();
+                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax();                
                     roomRates.add(roomRate);
                 }
                 hotelDTO.roomRates = roomRates;
@@ -158,10 +184,15 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.ratePlans = ratePlans;
 
                 hotelDTO.quartos = mapearRoomTypes(hotelDTO.roomTypes,hotelDTO.roomRates,hotelDTO.ratePlans,hotelDTO.classificacao, hotelDTO.pontuacao);
+                System.debug('hotelDTO.classificacao '+hotelDTO.classificacao);
+                System.debug('hotelDTO.pontuacao BENE '+hotelDTO.pontuacao); // US 2392210 - Benedito Reis Junior - 10/08/2022 
                 hotelDTO.latitude = detalhesDoHotel.obterLatitudeDoHotel();
                 hotelDTO.longitude = detalhesDoHotel.obterLongitudeDoHotel();
+                System.debug('bruno metodoMapear>>' + hotelDTO.amenidadesHotel);
+                System.debug('bruno metodomapear>>' + hotelDTO.amenidadesQuarto);
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
+            System.debug('disponibilidadeDTO->>'+disponibilidadeDTO);
             return disponibilidadeDTO;
         }
 
@@ -170,7 +201,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
             List<RoomRateDTO> roomRates,
             List<RatePlanDTO> ratePlans,
             List<String> classificacao,
-            List<Integer> listaPontuacao // US 2392210 - Benedito Reis Junior - 10/08/2022 
+            List<Decimal> listaPontuacao // US 2392210 - Benedito Reis Junior - 10/08/2022 
         ){
             Map<Integer,RoomTypeDTO> roomTypeMap = new Map<Integer, RoomTypeDTO>();
 
@@ -192,7 +223,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     RoomRateDTO taxaQuarto = new RoomRateDTO();
                     taxaQuarto.RatePlanID = roomRate.RatePlanID;
                     taxaQuarto.classificacao = classificacao[index];
-                    taxaQuarto.pontuacao = listaPontuacao[index]; // US 2392210 - Benedito Reis Junior - 10/08/2022 
+                    // taxaQuarto.pontuacao = listaPontuacao[index]; // US 2392210 - Benedito Reis Junior - 10/08/2022
                     taxaQuarto.RoomID = roomRate.RoomID;
                     taxaQuarto.TotalAfterTax = roomRate.TotalAfterTax;
                     taxaQuarto.ratePlan = new RatePlanDTO();
@@ -235,131 +266,65 @@ public without sharing class ObterDispHoteisOmnibeesController {
     }
 
     public class RoomTypeDTO {
-        @AuraEnabled
-        public Integer RoomID;
-        @AuraEnabled
-        public String RoomName;
-        @AuraEnabled
-        public Integer MaxOccupancy;
-        @AuraEnabled
-        public String Description;
-        @AuraEnabled
-        public List<RoomRateDTO> roomRates;
+        @AuraEnabled public Integer RoomID;
+        @AuraEnabled public String RoomName;
+        @AuraEnabled public Integer MaxOccupancy;
+        @AuraEnabled public String Description;
+        @AuraEnabled public List<RoomRateDTO> roomRates;
     }
 
     public class RoomRateDTO {
-        @AuraEnabled
-        public Datetime EffectiveDate;
-        @AuraEnabled
-        public Datetime ExpireDate;
-        @AuraEnabled
-        public Decimal TotalAfterTax;
-        @AuraEnabled
-        public Integer RoomID;
-        @AuraEnabled
-        public Integer RatePlanID;
-        @AuraEnabled
-        public RatePlanDTO ratePlan;
-        @AuraEnabled
-        public String classificacao;
+        @AuraEnabled public Datetime EffectiveDate;
+        @AuraEnabled public Datetime ExpireDate;
+        @AuraEnabled public Decimal TotalAfterTax;
+        @AuraEnabled public Integer RoomID;
+        @AuraEnabled public Integer RatePlanID;
+        @AuraEnabled public RatePlanDTO ratePlan;
+        @AuraEnabled public String classificacao;
         // US 2392210 - Benedito Reis Junior - 10/08/2022 
-        @AuraEnabled
-        public Integer pontuacao;
-        // Fim - US 2392210 - Benedito Reis Junior - 10/08/2022 
+        @AuraEnabled public Decimal pontuacao;
+        // Fim - US 2392210 - Benedito Reis Junior - 10/08/2022
     }
 
     public class RatePlanDTO {
-        @AuraEnabled
-        public Integer RatePlanId;
-        @AuraEnabled
-        public Boolean Almoco;
-        @AuraEnabled
-        public Boolean Janta;
-        @AuraEnabled
-        public String regimeAlimentacao;
-        @AuraEnabled
-        public Integer AlimentacaoCode;
-        @AuraEnabled
-        public List<CancelPenaltiesDTO> CancelPenalties;
+        @AuraEnabled public Integer RatePlanId;
+        @AuraEnabled public Boolean Almoco;
+        @AuraEnabled public Boolean Janta;
+        @AuraEnabled public String regimeAlimentacao;
+        @AuraEnabled public Integer AlimentacaoCode;
+        @AuraEnabled public List<CancelPenaltiesDTO> CancelPenalties;
     }
 
     public class CancelPenaltiesDTO {
-        @AuraEnabled
-        public String descricao;
-        @AuraEnabled
-        public Boolean naoReembolsavel;
+        @AuraEnabled public String descricao;
+        @AuraEnabled public Boolean naoReembolsavel;
     }
 
     public class HotelDTO {
         // US 2392210 - Benedito Reis Junior - 10/08/2022 
-        @AuraEnabled
-        public List<Integer> pontuacao; 
+        @AuraEnabled public List<Decimal> pontuacao; 
         // Fim - US 2392210 - Benedito Reis Junior - 10/08/2022 
-        
-        @AuraEnabled
-        public List<RoomTypeDTO> quartos;
-
-        @AuraEnabled
-        public List<RoomTypeDTO> roomTypes;
-
-        @AuraEnabled
-        public String urlDaImagemDoHotel;
-
-        @AuraEnabled
-        public String nomeDoHotel;
-
-        @AuraEnabled
-        public String enderecoDoHotel;
-
-        @AuraEnabled
-        public String cidadeDoHotel;
-
-        @AuraEnabled
-        public String estadoDoHotel;
-
-        @AuraEnabled
-        public String paisDoHotel;
-
-        @AuraEnabled
-        public String descricaoDoHotel;
-
-        @AuraEnabled
-        public List<String> classificacao;
-
-        @AuraEnabled
-        public List<Decimal> valoresTaxaDiaria;
-
-        @AuraEnabled
-        public List<Integer> roomID;
-
-        @AuraEnabled
-        public Integer hotelCode;
-
-        @AuraEnabled
-        public List<Integer> mealPlanCode;
-
-        @AuraEnabled
-        public String politaDeCancelento;
-
-        @AuraEnabled
-        public List<Integer> ratePlanIds;
-
-        @AuraEnabled
-        public List<RatePlanDTO> ratePlans;
-
-        @AuraEnabled
-        public List<RoomRateDTO> roomRates;
-
-        @AuraEnabled
-        public String latitude;
-
-        @AuraEnabled
-        public String longitude;
-
-        @AuraEnabled
-        public List<AdministracaoHotelariaWrapper.HotelAmenity> amenidadesHotel;
-
-        @AuraEnabled
-        public List<AdministracaoHotelariaWrapper.RoomAmenity> amenidadesQuarto;
+        @AuraEnabled public List<RoomTypeDTO> quartos;
+        @AuraEnabled public List<RoomTypeDTO> roomTypes;
+        @AuraEnabled public String urlDaImagemDoHotel;
+        @AuraEnabled public String nomeDoHotel;
+        @AuraEnabled public String enderecoDoHotel;
+        @AuraEnabled public String cidadeDoHotel;
+        @AuraEnabled public String estadoDoHotel;
+        @AuraEnabled public String paisDoHotel;
+        @AuraEnabled public String descricaoDoHotel;
+        @AuraEnabled public List<String> classificacao;
+        @AuraEnabled public List<Decimal> valoresTaxaDiaria;
+        @AuraEnabled public List<Integer> roomID;
+        @AuraEnabled public Integer hotelCode;
+        @AuraEnabled public List<Integer> mealPlanCode;
+        @AuraEnabled public String politaDeCancelento;
+        @AuraEnabled public List<Integer> ratePlanIds;
+        @AuraEnabled public List<RatePlanDTO> ratePlans;
+        @AuraEnabled public List<RoomRateDTO> roomRates;
+        @AuraEnabled public String latitude;
+        @AuraEnabled public String longitude;
+        @AuraEnabled public List<AdministracaoHotelariaWrapper.HotelAmenity> amenidadesHotel;
+        @AuraEnabled public List<AdministracaoHotelariaWrapper.RoomAmenity> amenidadesQuarto;
     }
 }

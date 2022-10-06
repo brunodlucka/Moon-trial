@@ -1,0 +1,194 @@
+import { api, LightningElement, track } from 'lwc';
+import { toastErro, toastSucesso } from 'c/showToast';
+import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar';
+
+export default class ModalAlterarReservaEditarHospede extends LightningElement {
+    modalIsOpen = {
+        modalAlterarReservaIsOpen : true,
+        modalEditarHospedesIsOpen : false,
+        modalEditarData : false,
+    }
+
+    @track loadSpinner = false;
+    @track carregouDados = false;
+    @track foraComunidade = false;
+
+
+    @track checkIn;
+    @track checkOut;
+    @api informacoesDaReserva;
+    @track activeSections = [];
+    @track hospedeASairDaReservaObject = {};
+
+    @track dadosDiaria;
+    @track quartosSelecionados;
+    @track itensDeResgate = [];
+    @track hospedes = [];
+    @track StatusClass = 'defaultStatusClass';
+    @track resgate;
+
+    modo=1;
+
+    quantidadeQuartos;
+    quantidadeAdultos;
+    quantidadeCriancas;
+    idadesDasCriancas;
+    quantidadeDeDiariasUtilizadas = [];
+    planosDasDiarias = [];
+    validadeDasDiarias = []; 
+
+    closeModalOnclick() {
+        if (this.isCommunity()) {
+            this.loadSpinner = true;
+            document.location.reload();
+        } else {
+            this.fecharModaisDeAlteracao();
+        }
+    }
+
+    returnModalOnclick() {
+        this.fecharModaisDeAlteracao();
+    }
+
+    fecharModaisDeAlteracao() {
+        this.modalIsOpen.modalAlterarReservaIsOpen = false;
+        this.modalIsOpen.modalEditarHospedesIsOpen = false;
+        this.modalIsOpen.modalEditarData = false;
+        this.criadorEventosModal();
+    }
+
+    criadorEventosModal() {
+        const modalEvents = new CustomEvent('edithospedemodal', {
+            detail: this.modalIsOpen
+        })
+        console.log(modalEvents.detail);
+        this.dispatchEvent(modalEvents);
+    }
+
+    _recordId;
+    @api set recordId(recordId) {
+        if (recordId !== this._recordId) {
+            this._recordId = recordId;
+            this.obterInformacoesResgate();
+            console.log('set: ' + this._recordId);
+        }
+    }
+
+    get recordId() {
+        console.log('get: ' + this._recordId);
+        return this._recordId;
+    }
+
+    connectedCallback() {
+        this.alimentaVariaveisDoComponente();
+        if(this.isCommunity()) {
+            this.carregouDados = true;
+        } else {
+            for (const quarto of this.quartosSelecionados) {
+                this.activeSections.push(quarto.nomeDoQuarto);
+            }
+            this.foraComunidade = true;
+        }
+    }
+
+    alimentaVariaveisDoComponente() {
+        this.resgate = this.informacoesDaReserva.resgate; 
+        this.checkIn = this.informacoesDaReserva.dataDeCheckIn; 
+        this.checkOut = this.informacoesDaReserva.dataDeCheckOut; 
+        this.hospedes = this.informacoesDaReserva.hospedes; 
+        this.dadosDiaria = this.informacoesDaReserva.dadosDiaria; 
+        this.itensDeResgate = this.informacoesDaReserva.itensDeResgate;
+        this.quartosSelecionados = this.informacoesDaReserva.quartos; 
+        this.obterQuantidadeDeQuartosEHospedes(); 
+        this.verificarStatusDaReserva();
+        this._recordId = this.informacoesDaReserva._recordId;
+    }
+
+    isCommunity() {return this.informacoesDaReserva.numeroDaReserva != undefined;}
+
+    mudaNomeHospede(event) {
+        let nomeOriginal = event.target.dataset.recordNomeoriginal;
+        let novoNome = event.target.value;
+        const dadosInput = {[nomeOriginal] :  novoNome}; 
+
+        if (novoNome != nomeOriginal && novoNome != '') {
+            this.hospedeASairDaReservaObject = {...this.hospedeASairDaReservaObject, ...dadosInput };
+        }
+    }
+
+    handleClickConfirmarDados() {
+        const hospedeAEntrarDaReserva = [];
+        const hospedeASairDaReserva = [];
+
+        for (const [chave, valor] of Object.entries(this.hospedeASairDaReservaObject)) {
+            hospedeASairDaReserva.push(chave);
+            hospedeAEntrarDaReserva.push({[chave]: valor}); // Cria um Map<String><String>
+        }
+
+        this.alterarReserva(hospedeASairDaReserva, JSON.stringify(hospedeAEntrarDaReserva));
+    }
+
+    obterNumeroDaReserva(){
+        return this.isCommunity() ? this.informacoesDaReserva.numeroDaReserva : this.informacoesDaReserva.numeroDaReservaNoResgate;
+    }
+
+    alterarReserva(hospedeASairDaReserva, hospedeAEntrarDaReserva) {
+        this.loadSpinner = true;
+        alterarHospedes({
+            hospedeAEntrarDaReserva: hospedeAEntrarDaReserva,
+            hospedeASairDaReserva: hospedeASairDaReserva,
+            codigoDoHotel: this.informacoesDaReserva.codigoDoHotel,
+            dataDeCheckIn: this.informacoesDaReserva.dataDeCheckIn,
+            dataDeCheckOut: this.informacoesDaReserva.dataDeCheckOut,
+            numeroDaReserva: this.obterNumeroDaReserva(),
+            isCommunity: this.isCommunity(),
+            numeroDeQuartos: this.quantidadeQuartos,
+        })
+        .then((response) => {
+            if (response.includes('Erro')) {
+                toastErro(response, this);
+            } else {
+                toastSucesso(response, this);
+            }
+        })
+        .catch((error) => {
+            console.log(error);
+            toastErro(error.body.message, this)
+        }).finally(() => {
+            setTimeout(() => {
+                document.location.reload();
+            }, 2000);
+        })
+    }
+
+    verificarStatusDaReserva() {
+        if(this.resgate.Status__c.includes("Confirmado")){ 
+            this.StatusClass = 'confirmadoStatusClass';
+        }
+        else if(this.resgate.Status__c.includes("Cancelado")) {
+            this.StatusClass = 'canceladoStatusClass';
+        }
+        else if(this.resgate.Status__c.includes("Utilizado")) {
+            this.StatusClass = 'utilizadoStatusClass';
+        }
+    }
+    
+    obterQuantidadeDeQuartosEHospedes() {
+        this.quantidadeQuartos = this.itensDeResgate.length;
+        let adulto = 0;
+        let  crianca = 0;
+
+        this.hospedes.forEach(hospede => {
+            console.log('hospede.Tipo__c ' + hospede.Tipo__c)
+            if( hospede.Tipo__c == 'Adulto'){
+                adulto = adulto + 1;
+            }
+            else if( hospede.Tipo__c == 'Criança') {
+                crianca = crianca + 1;
+            }
+        });
+
+        this.quantidadeAdultos = adulto;
+        this.quantidadeCriancas = crianca;
+    }
+}

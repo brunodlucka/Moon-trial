@@ -37,6 +37,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
                 contratoPai = contratoPaiRepo.obterPorId(contratoPai.Id);
                 AssinaturaVindiCallout.SubscriptionUpdateDueDay subDueDay = montarSubscriptionUpdateDueDay(contratoPai);
                 AssinaturaVindiCallout.SubscriptionResponse subResponse = assinaturaVindiCallout.atualizarDataVencimento(subDueDay, contratoPai.Id_Assinatura_Vindi__c);
+                System.debug('SUB->' + subResponse);
                 if(subResponse?.subscription != null){
                     contratoPai.Ultima_Atualizacao_Dia_Vencimento__c = Date.today();
                     contratoPaiRepo.atualizar(contratoPai);

@@ -7,7 +7,7 @@ public  class LogTest {
         Contact contato = TestUtils.criarContato(conta, true);
         Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, true);
         SBQQ__Quote__c cotacao = TestUtils.criarCotacao(opp,  OpportunityPickListsValues.CARTAO_CREDITO, true);
-        
+
         Log log = new Log();
         log.add(LogTipo.INTEGRACAO_VINDI, 'request body', cotacao.Id, 'response body');
         log.add(LogTipo.INTEGRACAO_VINDI, 'request body', 'response body');
@@ -67,7 +67,7 @@ public  class LogTest {
         List<Log__c> logs = [SELECT Id FROM Log__c];
         System.assertEquals(1, logs.size());
     }
-    
+
     @isTest
     public static void gerarLogsExcecaoSemSalvarTest() {
         try{
@@ -122,14 +122,9 @@ public  class LogTest {
     
     @isTest
     public static void gerarLogsExcecaoComResgateTest() {
-        Account conta = TestUtils.criarConta(true);
-        Contact contato = TestUtils.criarContato(conta, true);
-        Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        SBQQ__Quote__c cotacao = TestUtils.criarCotacao(opp,  OpportunityPickListsValues.CARTAO_CREDITO, true);
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
+        configurarCenarioComCriacaoDeResgate();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         try{
             Account a;
@@ -140,35 +135,47 @@ public  class LogTest {
             log.setResgateId(resgate.id);
             log.setCasoId(caso.id);
         }
-		
+
         List<Log__c> logs = [SELECT Id FROM Log__c];
         System.assertEquals(1, logs.size());
     }
     
     @isTest
     public static void execucaoAgendadaTest() {
-		String classe = 'ClasseTestExecucaoAgendada';
+        String classe = 'ClasseTestExecucaoAgendada';
         List<Account> contas = new List<Account>();
-        
+
         Account conta = TestUtils.criarConta(true);
         conta.Name = 'Teste update';
         Account conta2 = TestUtils.criarConta(false);
         conta2.Email__c = 'testeup@teste.com';
         conta2.Numero_do_Documento_1__c = '74051974855';
         conta2.Name = 'Teste update2';
-    	insert conta2;
-		contas.add(conta);
+        insert conta2;
+        contas.add(conta);
         contas.add(conta2);
-        
- 		List<Database.SaveResult> resultados = Database.update(contas,false);   
-		
+
+        List<Database.SaveResult> resultados = Database.update(contas,false);   
+
         SObjectRepository.CustomSaveResult csResult = new SObjectRepository.CustomSaveResult(resultados);
         Test.startTest();
         new Log().execucaoAgendada(classe, csResult);
         Test.StopTest();
         
-        List<Log__c> logs = [SELECT ID,tipo__c FROM Log__c WHERE tipo__c =: LogTipo.TAREFAS_AGENDADAS];
+        List<Log__c> logs = [SELECT Id ,tipo__c FROM Log__c WHERE tipo__c =: LogTipo.TAREFAS_AGENDADAS];
         System.assertEquals(1, logs.size());
+    }
+
+    // método auxiliar
+    private static void configurarCenarioComCriacaoDeResgate() {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        SBQQ__Quote__c cotacao = TestUtils.criarCotacao(opp,  OpportunityPickListsValues.CARTAO_CREDITO, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
     }
 
 }

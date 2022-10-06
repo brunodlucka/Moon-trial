@@ -45,6 +45,28 @@ public class ContactRepositoryTest {
     }
     
     @isTest 
+    static void obterContatoPrincipalDaContaComId(){
+        Account conta = [SELECT ID, Name FROM Account WHERE Name != 'Teste Conta sem Contato' LIMIT 1];
+
+        test.startTest();
+        Contact contato = new ContactRepository().obterContatoPrincipalDa(conta.Id);
+        test.stopTest();
+
+        System.assert(contato != null);
+    }
+
+    @isTest 
+    static void obterContatoPrincipalDaContaComId_Fail(){
+        Account conta = [SELECT ID, Name FROM Account WHERE Name = 'Teste Conta sem Contato' LIMIT 1];
+
+        test.startTest();
+        Contact contato = new ContactRepository().obterContatoPrincipalDa(conta.Id);
+        test.stopTest();
+
+        System.assertEquals(null, contato);
+    }
+
+    @isTest 
     static void obterPorCPF_Test(){
 
         test.startTest();

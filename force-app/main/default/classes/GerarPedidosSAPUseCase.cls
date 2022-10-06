@@ -64,7 +64,9 @@ public class GerarPedidosSAPUseCase {
             Resgate__c resgateDaIteracao;
             try {
                 this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
+                System.debug('JJ:' + JSON.serialize(this.diariasUtilizadas));
                 this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
+                System.debug('JJ2:' + JSON.serialize(this.diariasUtilizadasPorResgateMap));
                 this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
 
                 for(Resgate__c resgate : this.resgates) {

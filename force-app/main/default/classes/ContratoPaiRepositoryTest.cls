@@ -49,11 +49,14 @@ public class ContratoPaiRepositoryTest {
     static void obterPorId() {
 
         Account contaId = [SELECT ID FROM Account LIMIT 1];
+        System.debug('Conta criada: ' + contaId);
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(contaId, true);
+        System.debug('Contrato pai criado: ' + contratoPai);
 
         Test.startTest();
         Contrato_Pai__c obterContratoPai = new ContratoPaiRepository().obterPorId(contratoPai.Id);
+        System.debug('Contrato pai encontrado: ' + obterContratoPai);
         Test.stopTest();
 
         System.assert(obterContratoPai != null);
@@ -75,8 +78,10 @@ public class ContratoPaiRepositoryTest {
     static void obterContratosQueExcederamLimiteDeCobrancaTest() {
 
         Account contaId = [SELECT ID FROM Account LIMIT 1];
+        System.debug('Conta criada: ' + contaId);
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(contaId, true);
+        System.debug('Contrato pai criado: ' + contratoPai);
         contratoPai.Contador_de_casos_de_inadimplencia__c = 4;
         update contratoPai;
         
@@ -86,6 +91,7 @@ public class ContratoPaiRepositoryTest {
         List<Contrato_Pai__c> obterContratoPai = new ContratoPaiRepository().obterContratosQueExcederamLimiteDeCobranca(limiteDeCobranca);
         Test.stopTest();
 
+        System.debug('ContratoPai obtido: ' + obterContratoPai);
         System.assert(obterContratoPai != null);
     }
 }

@@ -67,6 +67,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
 
         public void iniciar() {
             try {
+                System.debug('RealizarUpgrade');
                 obterObjetos();
                 CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo = calcularValoresAssinatura();
                 realizarOperacoesSAP();
@@ -74,6 +75,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
                 realizarOperacoesSalesforce(outputsCalculo, this.quoteLineUpgrade, this.idCasoUpgrade);
             }
             catch (Exception e) {
+                System.debug(e);
                 new Log().excecao(e);
             }
         }

@@ -8,6 +8,7 @@ public class ObterDescricaoHoteisOmnibeesUseCase {
     }
 
     public DetalhesDoHotel executar(IRequisicao requisicao) {
+        System.debug('requisicao EDU ' + requisicao);
         IDescricaoDeHoteisOmnibeesResponse response = this.obterDescricaoDeHoteisOmnibees.obter(requisicao);
 
         if(response == null) {
@@ -73,6 +74,7 @@ public class ObterDescricaoHoteisOmnibeesUseCase {
         Integer obterIdQuarto();
         List<String> obterRoomAmenities();
         List<String> obterDescription();
+        List<String> obterUrlImg();
     }
 
     public interface IHorariosDeHoteisOmnibeesCallOut {

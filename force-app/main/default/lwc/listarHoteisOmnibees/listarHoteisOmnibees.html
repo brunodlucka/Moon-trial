@@ -17,7 +17,7 @@
             </div>
 
             <ul>
-                <template for:each={hoteisValidos} for:item="hotel" for:index="indiceDoHotel">
+                <template for:each={hoteisFiltrados} for:item="hotel" for:index="indiceDoHotel">
                     <li key={hotel} class="slds-box slds-box_xx-small">
                         <lightning-layout multiple-rows>
 
@@ -46,7 +46,7 @@
 
                                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12"
                                         large-device-size="12"
-                                        class="descricao-hotel slds-p-right_small slds-p-bottom_small justificar">
+                                        class="descricao-hotel slds-p-right_small slds-p-bottom_small justificar slds-show_small">
                                         {hotel.descricaoDoHotel}
                                     </lightning-layout-item>
 

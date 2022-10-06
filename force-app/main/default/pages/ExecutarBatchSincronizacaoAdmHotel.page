@@ -1,0 +1,22 @@
+<apex:page standardController="Administracao_Hotelaria__c" recordSetVar="records" extensions="ExecutarBatchSincronizacaoAdmHotel"  id="iniciado">
+    <script>
+    function myJavascriptFunc()
+    {
+        showToast();
+        CallApexMethod() ;
+    }
+    function showToast() {
+        sforce.one.showToast({
+            "title": "Atenção",
+            "message": "Processo de Sincronização de Hotelaria foi iniciado.",
+            "type": "Success"
+        });            
+    }
+    </script>     
+    
+<apex:form >
+    <apex:actionFunction name="CallApexMethod" action="{!executaBatch}" oncomplete=""/>
+    <apex:commandButton value="Iniciar Sincronização Hotelaria" onclick="myJavascriptFunc() ;" rerender="msg"/>
+    <Br/><Br/>    
+</apex:form>
+</apex:page>

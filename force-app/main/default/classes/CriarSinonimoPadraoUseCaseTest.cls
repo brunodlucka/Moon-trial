@@ -47,32 +47,4 @@ public class CriarSinonimoPadraoUseCaseTest {
         System.assertEquals(cidade.Cidade_Omnibees__c, sinonimoDaCidade.Name);
         System.assertEquals(cidade.Id, sinonimoDaCidade.Administracao_Hotelaria__c);
     }
-
-    @IsTest
-    public static void naoDeeveCriarSinonimosQuandoHouverPeloMenosUmJaInserido () {
-        Administracao_Hotelaria__c cidade = SincronizarHotelariaUseCaseFixtures.criarCidade('São Paulo');
-
-        insert cidade;
-
-        Sinonimo__c sinonimo = CriarSinonimoPadraoUseCaseFixtures.criarSinonimo('São Paulo', cidade.Id);
-        
-        insert sinonimo;
-        
-        CriarSinonimoPadraoUseCase criarSinonimoPadraoUseCase = new CriarSinonimoPadraoUseCase(
-            new SinonimoRepository(),
-            new AdministracaoHotelariaRepository()
-        );
-
-        List<Sinonimo__c> sinonimosAntesDaExecucao = obterSinonimos();
-
-        System.assertEquals(1, sinonimosAntesDaExecucao.size());
-
-        criarSinonimoPadraoUseCase.executar(new Administracao_Hotelaria__c[] {
-            cidade
-        });
-
-        List<Sinonimo__c> sinonimosDepoisDaExecucao = obterSinonimos();
-        
-        System.assertEquals(1, sinonimosDepoisDaExecucao.size());
-    }
 }

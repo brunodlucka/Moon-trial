@@ -44,6 +44,7 @@ public class FiltroHotelControllerTest {
 
         Product2 produto = TestUtils.criarProdutoCompletoDuplo();
         produto.IdVindi__c = ID_VINDI_FICTICIO;
+        produto.Valor_Maximo__c = 500;
         insert produto;
 
         PricebookEntry pricebookEntry = TestUtils.criarPricebookEntry(bookPadraoId, produto, 200);
@@ -63,11 +64,17 @@ public class FiltroHotelControllerTest {
     @isTest 
     static void sucessoObterAssinaturaAtivaDoCasoDeReservaTest(){   
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
+        System.debug('ACC ' + acc);
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        System.debug('caso ' + caso);
+        
         List<SBQQ__Subscription__c> assinaturasAtivasEncontradas = new List<SBQQ__Subscription__c>();
+        
         Test.startTest();
         assinaturasAtivasEncontradas = FiltroHotelController.obterAssinaturasAtivas(caso.id);
+        System.debug(assinaturasAtivasEncontradas);
         Test.stopTest();
+		
         System.assertEquals('Ativo', assinaturasAtivasEncontradas[0].Status__c);
         System.assertEquals('Completo Duplo', assinaturasAtivasEncontradas[0].SBQQ__ProductName__c);       
     }
@@ -76,8 +83,12 @@ public class FiltroHotelControllerTest {
    	static void sucessoObterAssinaturaAtivaDoUsuarioLogadoTest(){
         
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
+        System.debug('User ' + u);
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
+        System.debug('ACC ' + acc);
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        System.debug('caso ' + caso);
+        
         List<SBQQ__Subscription__c> assinaturasAtivasEncontradas = new List<SBQQ__Subscription__c>();
         
         Test.startTest();
@@ -88,8 +99,19 @@ public class FiltroHotelControllerTest {
             
             assinaturasAtivasEncontradas = FiltroHotelController.obterAssinaturasAtivas(caso.id);
         }
+        System.debug(assinaturasAtivasEncontradas);
         Test.stopTest();
+        
         System.assertEquals('Ativo', assinaturasAtivasEncontradas[0].Status__c);
         System.assertEquals('Completo Duplo', assinaturasAtivasEncontradas[0].SBQQ__ProductName__c);       
+    }
+    
+    @isTest
+   	static void sucessoObterProdutosTest(){
+		User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
+        System.runAs(u){
+            List<Product2> produtos = FiltroHotelController.obterProdutosMontreal();
+            System.assert(!produtos.isEmpty(), 'Deveria ter retornado produtos');
+        }
     }
 }

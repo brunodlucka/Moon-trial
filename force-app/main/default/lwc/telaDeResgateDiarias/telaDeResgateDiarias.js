@@ -76,6 +76,7 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.posicionarComponenteNaTela();
         } 
         catch(error) {
+            console.log('erro 79 ', error);
             toastErro('Erro inesperado', this, error);
         }
     }
@@ -87,12 +88,13 @@ export default class TelaDeResgateDiarias extends LightningElement
  
     obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({Id : this.idDoCaso})
+        obterAssinaturasAtivas({idCaso : this.idDoCaso})
         .then(result => 
         {
             this.assinaturasAtivasDTO = result;
         })
         .catch(error => {
+            console.log('erro 95 ', error);
             toastErro('Erro inesperado', this, error);
         }).finally(() => {
             this.loadSpinner = false;
@@ -260,6 +262,7 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.checkout = this.formatarData(this.checkout);
             this.checkin = this.formatarData(this.checkin);
         } catch (erro) {
+            console.log('erro 263 ', erro);
             toastErro("Erro innesperado", this, erro);
         }
     }
@@ -285,5 +288,9 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.hospedesAdultos = hospede.adulto;
         this.hospedesCriancas = hospede.crianca;
         this.quantidadeQuartos = this.hospedes.length;
+    }
+
+    get hotelLink() {
+        return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;        
     }
 }

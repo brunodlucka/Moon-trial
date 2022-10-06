@@ -33,6 +33,8 @@ public class CalculadoraCancelamentoAssinaturaUseCase extends CalculadoraValores
     public override Resultado calcular() {
 
         FaturaVindiCallout.BillResponse billResponse = consultarFaturas();
+        System.debug('billResponse:' + billResponse);
+
         verificarPagamentoDaAssinatura(billResponse);
         verificarPagamentoDasMultas(billResponse);
 
@@ -95,7 +97,9 @@ public class CalculadoraCancelamentoAssinaturaUseCase extends CalculadoraValores
 
     private Decimal ciclosRestantes() {return this.resultado.totalCiclos - this.fatura.ciclosPagos;}
     private Decimal diariasNaoUtilizadas() {return this.assinatura.DiariasNaoUtilizadas__c;}
-    private Decimal diariasUtilizadas() {return this.assinatura.DiariasUtilizadas__c;}
+    private Decimal diariasUtilizadas() {
+        System.debug('DiariasUtilizadas__c: ' + this.assinatura.DiariasUtilizadas__c);
+        return this.assinatura.DiariasUtilizadas__c;}
     private Decimal valorDiariasUtilizadas() {return diariasUtilizadas() * this.assinatura.SBQQ__NetPrice__c;}
     private Decimal totalMultas() {return this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima + this.resultado.multaAdesao;}
     private Boolean isUltimaAssinatura() {return this.numAssinaturasAtivas == 1;}

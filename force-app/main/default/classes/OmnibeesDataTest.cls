@@ -178,6 +178,8 @@ public class OmnibeesDataTest {
         ratePlan.setMealsIncluded(OmnibeesDataFixture.criarMealsIncluded());
 
         ratePlan.MealsIncluded.MealPlanCode = 3;
+        ratePlan.MealsIncluded.dinner = false;
+        ratePlan.MealsIncluded.lunch = false;
         System.assertEquals('Café da manhã', ratePlan.obterRegimeDeAlimentacao());
      }
 
@@ -188,6 +190,8 @@ public class OmnibeesDataTest {
         ratePlan.setMealsIncluded(OmnibeesDataFixture.criarMealsIncluded());
   
         ratePlan.MealsIncluded.MealPlanCode = 12;
+        ratePlan.MealsIncluded.dinner = false;
+        ratePlan.MealsIncluded.lunch = true;
         System.assertEquals('Meia pensão - almoço', ratePlan.obterRegimeDeAlimentacao());
      }
 
@@ -198,6 +202,8 @@ public class OmnibeesDataTest {
         ratePlan.setMealsIncluded(OmnibeesDataFixture.criarMealsIncludedSomenteJantar());
 
         ratePlan.MealsIncluded.MealPlanCode = 12;
+        ratePlan.MealsIncluded.dinner = true;
+        ratePlan.MealsIncluded.lunch = false;
         System.assertEquals('Meia pensão - jantar', ratePlan.obterRegimeDeAlimentacao());
      }
 

@@ -186,11 +186,11 @@
                     "HotelAmenities": [
                         {
                             "Code": "1",
-                            "HotelAmenity": "Recepção 24 horas"
+                            "HotelAmenity": "Recepï¿½ï¿½o 24 horas"
                         },
                         {
                             "Code": "2",
-                            "HotelAmenity": "Serviço de Quarto 24 horas"
+                            "HotelAmenity": "Serviï¿½o de Quarto 24 horas"
                         },
                         {
                             "Code": "76",
@@ -198,7 +198,7 @@
                         },
                         {
                             "Code": "23",
-                            "HotelAmenity": "Ginásio"
+                            "HotelAmenity": "Ginï¿½sio"
                         }
                     ],
                     "OwnershipManagementInfosType": {
@@ -284,7 +284,7 @@
                                             "Code": "69"
                                         },
                                         {
-                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "RoomAmenity": "Chaleira Elï¿½ctrica",
                                             "Code": "19"
                                         },
                                         {
@@ -304,7 +304,7 @@
                                             "Code": "142"
                                         },
                                         {
-                                            "RoomAmenity": "Roupão de Banho",
+                                            "RoomAmenity": "Roupï¿½o de Banho",
                                             "Code": "10"
                                         },
                                         {
@@ -320,11 +320,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         },
                                         {
@@ -345,7 +345,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Apartamento aconchegante com 27 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama de casal.\r\r\r"
+                                                        "Description": "Apartamento aconchegante com 27 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e cama de casal.\r\r\r"
                                                     }
                                                 ]
                                             },
@@ -448,11 +448,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         },
                                         {
@@ -473,7 +473,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Suíte Junior aconchegante com 25 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama casal."
+                                                        "Description": "Suï¿½te Junior aconchegante com 25 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e cama casal."
                                                     }
                                                 ]
                                             },
@@ -532,7 +532,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -560,7 +560,7 @@
                                             "Code": "69"
                                         },
                                         {
-                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "RoomAmenity": "Chaleira Elï¿½ctrica",
                                             "Code": "19"
                                         },
                                         {
@@ -584,7 +584,7 @@
                                             "Code": "142"
                                         },
                                         {
-                                            "RoomAmenity": "Roupão de Banho",
+                                            "RoomAmenity": "Roupï¿½o de Banho",
                                             "Code": "10"
                                         },
                                         {
@@ -600,11 +600,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         },
                                         {
@@ -625,7 +625,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Suíte Espaçosa com 42 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama de casal."
+                                                        "Description": "Suï¿½te Espaï¿½osa com 42 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e cama de casal."
                                                     }
                                                 ]
                                             },
@@ -684,7 +684,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -712,7 +712,7 @@
                                             "Code": "276"
                                         },
                                         {
-                                            "RoomAmenity": "Roupão de Banho",
+                                            "RoomAmenity": "Roupï¿½o de Banho",
                                             "Code": "10"
                                         },
                                         {
@@ -728,7 +728,7 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         }
                                     ]
@@ -745,7 +745,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Suíte confortável com 25 m²,TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e duas camas de solteiro."
+                                                        "Description": "Suï¿½te confortï¿½vel com 25 mï¿½,TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e duas camas de solteiro."
                                                     }
                                                 ]
                                             },
@@ -782,7 +782,7 @@
                                         }
                                     ]
                                 },
-                                "DescriptiveText": "Suíte Junior - Cama Solteiro",
+                                "DescriptiveText": "Suï¿½te Junior - Cama Solteiro",
                                 "TypeRoom": null
                             },
                             {
@@ -804,7 +804,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -832,7 +832,7 @@
                                             "Code": "69"
                                         },
                                         {
-                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "RoomAmenity": "Chaleira Elï¿½ctrica",
                                             "Code": "19"
                                         },
                                         {
@@ -872,7 +872,7 @@
                                             "Code": "142"
                                         },
                                         {
-                                            "RoomAmenity": "Roupão de Banho",
+                                            "RoomAmenity": "Roupï¿½o de Banho",
                                             "Code": "10"
                                         },
                                         {
@@ -896,11 +896,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         },
                                         {
@@ -921,7 +921,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Suíte Espaçosa com 85 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico e duas linhas telefônicas. \r"
+                                                        "Description": "Suï¿½te Espaï¿½osa com 85 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico e duas linhas telefï¿½nicas. \r"
                                                     }
                                                 ]
                                             },
@@ -958,7 +958,7 @@
                                         }
                                     ]
                                 },
-                                "DescriptiveText": "Suíte Master",
+                                "DescriptiveText": "Suï¿½te Master",
                                 "TypeRoom": null
                             },
                             {
@@ -980,7 +980,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -1024,11 +1024,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         }
                                     ]
@@ -1045,7 +1045,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Apartamento aconchegante com 27 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e duas camas de solteiro."
+                                                        "Description": "Apartamento aconchegante com 27 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e duas camas de solteiro."
                                                     }
                                                 ]
                                             },
@@ -1104,7 +1104,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -1144,7 +1144,7 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         }
                                     ]
@@ -1161,7 +1161,7 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Suíte Espaçosa com 42 m², TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acústico, duas linhas telefônicas e cama casal"
+                                                        "Description": "Suï¿½te Espaï¿½osa com 42 mï¿½, TV a cabo, ar-condicionado com controle individual, cofre digital, internet banda larga, mini-bar, janelas com isolamento acï¿½stico, duas linhas telefï¿½nicas e cama casal"
                                                     }
                                                 ]
                                             },
@@ -1198,7 +1198,7 @@
                                         }
                                     ]
                                 },
-                                "DescriptiveText": "Suíte Executiva Double",
+                                "DescriptiveText": "Suï¿½te Executiva Double",
                                 "TypeRoom": null
                             },
                             {
@@ -1220,7 +1220,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -1240,7 +1240,7 @@
                                             "Code": "101"
                                         },
                                         {
-                                            "RoomAmenity": "Apartamento para não Fumantes",
+                                            "RoomAmenity": "Apartamento para nï¿½o Fumantes",
                                             "Code": "74"
                                         },
                                         {
@@ -1252,7 +1252,7 @@
                                             "Code": "123"
                                         },
                                         {
-                                            "RoomAmenity": "Sala de reuniões",
+                                            "RoomAmenity": "Sala de reuniï¿½es",
                                             "Code": "65"
                                         },
                                         {
@@ -1272,15 +1272,15 @@
                                             "Code": "50"
                                         },
                                         {
-                                            "RoomAmenity": "Televisão",
+                                            "RoomAmenity": "Televisï¿½o",
                                             "Code": "251"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         },
                                         {
@@ -1301,10 +1301,39 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Amplo, luminoso e exterior quarto de 19 m2 e totalmente reformado. O quarto Individual conta com colchão Dreamax (fabricado e projetado por Flex com exclusividade para Meliá Hotels International), um completo banheiro de design moderno revestido com cerâmica de primeira qualidade de cor metal bronze e uma recepção independente do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função de sua presença ou ausência do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função da sua presença ou ausência do quarto."
+                                                        "Description": "Amplo, luminoso e exterior quarto de 19 m2 e totalmente reformado. O quarto Individual conta com colchï¿½o Dreamax (fabricado e projetado por Flex com exclusividade para Meliï¿½ Hotels International), um completo banheiro de design moderno revestido com cerï¿½mica de primeira qualidade de cor metal bronze e uma recepï¿½ï¿½o independente do quarto. Alï¿½m disso, dispï¿½e de um sistema domï¿½tico instalado que regula automaticamente o clima selecionado em funï¿½ï¿½o de sua presenï¿½a ou ausï¿½ncia do quarto. Alï¿½m disso, dispï¿½e de um sistema domï¿½tico instalado que regula automaticamente o clima selecionado em funï¿½ï¿½o da sua presenï¿½a ou ausï¿½ncia do quarto."
                                                     }
                                                 ]
                                             },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/24620.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image24620.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 24620 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
                                             "ID": null
                                         }
                                     ]
@@ -1337,7 +1366,7 @@
                                             "Code": "107"
                                         },
                                         {
-                                            "RoomAmenity": "Área de Estar",
+                                            "RoomAmenity": "ï¿½rea de Estar",
                                             "Code": "99"
                                         },
                                         {
@@ -1353,7 +1382,7 @@
                                             "Code": "101"
                                         },
                                         {
-                                            "RoomAmenity": "Apartamento para não Fumantes",
+                                            "RoomAmenity": "Apartamento para nï¿½o Fumantes",
                                             "Code": "74"
                                         },
                                         {
@@ -1369,11 +1398,11 @@
                                             "Code": "69"
                                         },
                                         {
-                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "RoomAmenity": "Chaleira Elï¿½ctrica",
                                             "Code": "19"
                                         },
                                         {
-                                            "RoomAmenity": "Chaleira Eléctrica",
+                                            "RoomAmenity": "Chaleira Elï¿½ctrica",
                                             "Code": "19"
                                         },
                                         {
@@ -1393,7 +1422,7 @@
                                             "Code": "228"
                                         },
                                         {
-                                            "RoomAmenity": "Roupão de Banho",
+                                            "RoomAmenity": "Roupï¿½o de Banho",
                                             "Code": "10"
                                         },
                                         {
@@ -1405,11 +1434,11 @@
                                             "Code": "18"
                                         },
                                         {
-                                            "RoomAmenity": "Serviço de Despertar",
+                                            "RoomAmenity": "Serviï¿½o de Despertar",
                                             "Code": "116"
                                         },
                                         {
-                                            "RoomAmenity": "Tábua de Passar",
+                                            "RoomAmenity": "Tï¿½bua de Passar",
                                             "Code": "56"
                                         }
                                     ]
@@ -1426,10 +1455,39 @@
                                                     {
                                                         "Name": null,
                                                         "Language": null,
-                                                        "Description": "Amplo, luminoso y exterior quarto de 27 m2 e com vistas para a Praça de Espanha e o Parque de Mª Luisa. Totalmente reformados, estes quartos contam com duas camas individuais com colchão Dreamax (fabricado e projetado por Flex com exclusividade para Meliá Hotels International), um completo banheiro de design moderno revestido com cerâmica de primeira qualidade de cor metal bronze e uma recepção independente do quarto. Além disso, dispõe de um sistema domótico instalado que regula automaticamente o clima selecionado em função de sua presença ou ausência do quarto."
+                                                        "Description": "Amplo, luminoso y exterior quarto de 27 m2 e com vistas para a Praï¿½a de Espanha e o Parque de Mï¿½ Luisa. Totalmente reformados, estes quartos contam com duas camas individuais com colchï¿½o Dreamax (fabricado e projetado por Flex com exclusividade para Meliï¿½ Hotels International), um completo banheiro de design moderno revestido com cerï¿½mica de primeira qualidade de cor metal bronze e uma recepï¿½ï¿½o independente do quarto. Alï¿½m disso, dispï¿½e de um sistema domï¿½tico instalado que regula automaticamente o clima selecionado em funï¿½ï¿½o de sua presenï¿½a ou ausï¿½ncia do quarto."
                                                     }
                                                 ]
                                             },
+                                            "ID": null
+                                        },
+                                        {
+                                            "InfoCode": 3,
+                                            "AdditionalDetailCode": 4,
+                                            "VideoItemsType": null,
+                                            "ImageItemsType": {
+                                                "ImageItems": [
+                                                    {
+                                                        "Position": {
+                                                            "Latitude": null,
+                                                            "Longitude": null
+                                                        },
+                                                        "URL": {
+                                                            "Address": "https://imageserviceV1-cert.omnibees.com/Images/1054/RoomTypes/24620.jpg",
+                                                            "URLType": 2
+                                                        },
+                                                        "Name": "Image24620.jpg",
+                                                        "Language": null,
+                                                        "Description": "Image 24620 description",
+                                                        "ImageFormat": [
+                                                            {
+                                                                "Sort": 0
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            "TextItemsType": null,
                                             "ID": null
                                         }
                                     ]

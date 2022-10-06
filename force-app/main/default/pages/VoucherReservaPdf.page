@@ -1,0 +1,279 @@
+<apex:page controller="VoucherReservaPdfController" rendered="{!renderizar}" renderAs="pdf"
+            showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+
+    <head>
+        <style type="text/css" media="print">
+
+            .fonte-tipo {
+                font-family:sans-serif;
+            }
+
+            .alinhar-direita {
+                text-align: right;
+            }
+
+            .nome-hotel {
+                font-weight: 700;
+                font-size: 18px;
+                line-height: 29px;
+            }
+
+            .fs-10 {
+                font-size: 10px;
+            }
+
+            .fs-11 {
+                font-size: 11px;
+            }
+
+            .fs-12 {
+                font-size: 12px;
+            }
+
+            .fs-16 {
+                font-size: 16px;
+            }
+
+            .fs-22 {
+                font-size: 22px;
+            }
+
+            .negrito {
+                font-weight: bold;
+            }
+
+            .pb-8 {
+                padding-bottom: 8px;
+            }
+
+            .mb-8 {
+                margin-bottom: 8px;
+            }
+
+            .mt-0 {
+                margin-top: 0px;
+            }
+
+            .mt-15 {
+                margin-top: 15px;
+            }
+
+            .mb-0 {
+                margin-bottom: 0px;
+            }
+
+            .mr-5 {
+                margin-right: 5px;
+            }
+
+            .mr-12 {
+                margin-right: 12px;
+            }
+
+            .pb-5 {
+                padding-bottom: 5px;
+            }
+
+            .h-15 {
+                height: 15px;
+            }
+
+            .fonte-verde {
+                color: green;
+            }
+
+            .w-20 {
+                width: 20%;
+            }
+
+            .w-30 {
+                width: 30%;
+            }
+
+            .w-40 {
+                width: 40%;
+            }
+
+            .w-80 {
+                width: 80%;
+            }
+
+            .w-100 {
+                width: 100%
+            }
+
+            .tabelaCheckInCheckOut {
+                width: 170px;
+            }
+
+            .justificar {
+                text-align: justify;
+            }
+
+            .spaceUnder {
+                padding-bottom: 25px;
+            }
+
+            #tabela {
+                border: 1px solid rgb(234, 10, 42);
+                border-spacing: 10px;
+                border-left:;
+            }
+
+            td {
+                vertical-align: top;
+            }
+            
+            .linha-vermelha {
+                border-right: 1px solid rgb(234, 10, 42);
+            }
+
+            @page {
+            margin-bottom: 3cm;
+
+                @bottom-center {
+                content: element(footer);
+                }
+            }
+
+            div.footer {
+                display: block;
+                padding: 10px;
+                position: running(footer);
+            }
+
+            hr {
+                color: rgb(234, 10, 42);
+            }
+
+        </style>
+    </head>
+
+    <body>
+        <div>
+            <table class="fs-12 fonte-tipo" align="center" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td class="negrito fs-22 pb-8 w-80">
+                        {!$Label.txtTituloConfiraDadosDaReserva}
+                    </td>
+                    <td class="alinhar-direita w-20" rowspan="3">
+                        <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontalSemBorda}" width="160" height="60"/>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><b>&#8226;</b>&nbsp;{!$Label.txtNumeroDaReservaVoucherReserva}&nbsp;<b>{!reserva.numero}</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span class="fonte-verde negrito">&#8226;&nbsp;{!$Label.txtConfirmadaVoucherReserva}</span></td>
+                </tr>
+
+                <tr class="h-15"><td></td></tr>
+
+                <tr>
+                    <td class="nome-hotel pb-5">{!reserva.nomeDoHotel}</td>
+                </tr>
+
+                <tr>
+                    <td class="pb-5">
+                        <apex:image id="iconeLocalizacao" value="{!$Resource.IconeLocalizacao}" width="15" height="17"/>&nbsp;
+                        {!reserva.cidadeDoHotel}/{!reserva.estadoDoHotel},&nbsp;{!reserva.enderecoDoHotel}
+                    </td>
+                </tr>
+    
+                <tr>
+                    <td class="pb-8">
+                        <apex:image id="iconeCalendario" value="{!$Resource.IconeCalendario}" width="15" height="17"/>&nbsp;
+                        {!reserva.dataDeCheckIn}&nbsp;-&nbsp;{!reserva.dataDeCheckOut}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <apex:image id="iconePessoa" value="{!$Resource.IconePessoa}" width="15" height="17"/>&nbsp;
+                        {!txtQtdAdultosECriancasEQuartos}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td ></td>
+                    <td >
+                        <table class="tabelaCheckInCheckOut">
+                            <tr>
+                                <td>{!$Label.txtHoraCheckInVoucherReserva}</td>
+                                <td>&nbsp;-&nbsp;{!reserva.horaDeCheckIn}</td>
+                            </tr>
+                            <tr>
+                                <td>{!$Label.txtHoraCheckOutVoucherReserva}</td>
+                                <td>&nbsp;-&nbsp;{!reserva.horaDeCheckOut}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="negrito fs-16 pb-8">{!$Label.txtQuartosReservadosVoucherReserva}</td>
+                </tr>
+
+            </table>
+
+            <apex:repeat value="{!reserva.quartos}" var="quarto" >
+                <div class="spaceUnder">
+                    <table class="fs-10 fonte-tipo w-100" id="tabela" align="center">
+                        <tr>
+                            <td class="w-40 linha-vermelha">
+                                <p class="fs-16 mt-0 mb-0">{!quarto.nome}</p>
+                                <p class="mr-12 justificar">{!quarto.descricao}</p>
+                            </td>
+                            <td class="w-40">
+                                <p class="fs-11 mt-0 mb-8">{!$Label.txtHospedesVoucherReserva}</p>
+                                <table>
+                                    <apex:repeat value="{!quarto.hospedes}" var="hospede">
+                                        <tr>
+                                            <td>
+                                                <apex:outputText rendered="{!hospede.isCrianca}" >
+                                                    &#8226;&nbsp;{!hospede.nome}&nbsp;|&nbsp;{!hospede.tipo}&nbsp;{!hospede.idade}&nbsp;{!$Label.txtAnosVoucherReserva} 
+                                                </apex:outputText>
+                                                <apex:outputText rendered="{!NOT(hospede.isCrianca)}" >
+                                                    &#8226;&nbsp;{!hospede.nome}&nbsp;|&nbsp;{!hospede.tipo}
+                                                </apex:outputText>
+                                            </td>
+                                        </tr>
+                                    </apex:repeat>
+                                </table>
+                            </td>
+                            <td class="w-20">
+                                <p class="mt-15"></p>
+                                <p class="mt-0"><b>&#8226;</b>&nbsp;{!quarto.politicaDeCancelamento}</p>
+                                <p><b>&#8226;</b>&nbsp;{!quarto.regimeDeAlimentacao}</p>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </apex:repeat>
+
+            <div >
+                <p class="negrito fs-16 fonte-tipo mb-8"> 
+                    {!$Label.txtTituloCondicoesGeraisVoucherReserva}
+                </p>
+                <p class="fs-10 fonte-tipo justificar">
+                    1 - A MONTREAL - HOTEIS, VIAGENS E TURISMO S.A. é uma sociedade inscrita no CNPJ/MF sob o n° 02.703.809/0001-05, e no Ministério do Turismo sob n° 07.021.451.10.0001-1, com sede em Brasília (DF), proporcionando aos seus clientes, nas condições de Regulamento(s) próprio(s), a utilização de diárias de hospedagem em hotéis contratados, com café-da-manhã. A MONTREAL paga diretamente ao Hotel exclusivamente as despesas da hospedagem autorizada no "VOUCHER", incluindo o café-da-manhã. O Hóspede arcará com quaisquer outros custos adicionais, tais como produtos, serviços e alimentação consumida no hotel, eventual prolongamento da estada, “UPGRADE” para acomodação superior, cama extra, dentre outras despesas adicionais.
+                </p>
+                <p class="fs-10 fonte-tipo justificar">
+                    2 - Este “VOUCHER” só possui validade caso o Cliente titular do(s) Plano(s) de Hospedagem a ele vinculado(s) se encontrar em situação de ADIMPLÊNCIA junto à MONTREAL, sendo automaticamente cancelado se não houver a quitação de débito eventualmente existente em até 21 (vinte e um) dias anteriores ao “CHECK-IN”, nos termos do Art. 32, §1°, do Regulamento do Serviço.
+                </p>
+                <p class="fs-10 fonte-tipo justificar">
+                    3 - A atividade da MONTREAL é de mera intermediação, sendo o Hotel o único responsável pela prestação dos seus serviços.
+                </p>
+                <p class="fs-10 fonte-tipo justificar">
+                    4 - É proibida a hospedagem de CRIANÇA ou ADOLESCENTE em hotel ou estabelecimento congênere, salvo se autorizado ou acompanhado pelos pais ou responsáveis, munidos da competente documentação (Art. 82, Lei n. 8.069/1990).
+                </p>
+                <p class="fs-10 fonte-tipo justificar">
+                    5 - A hospedagem referente aos estabelecimentos Condomínio Res. L'acqua Diroma III e Roma Hotéis e Realizações Ltda - Filial Fiori, ocorrem na forma do Art. 48 da Lei n. 4.245/1991 e é instituída na forma de locação por temporada, dado que a propriedade do imóvel objeto da acomodação é da MONTREAL e está localizado em pool hoteleiro. Desse modo, ao realizar o “CHECK-IN” na recepção do Hotel o Hóspede se declara ciente e anuente das seguintes condições: (a) a locação por temporada será destinada à sua residência temporária para a prática de lazer e recreação, tendo prazo determinado as datas identificadas como “período hospedagem”, no preâmbulo deste “VOUCHER”; (b) não se admitirá, em nenhuma hipótese, a prorrogação da estadia por prazo indeterminado; (c) o imóvel objeto da estadia se encontra mobiliado e equipado com os seguintes itens, em perfeito estado de uso e conservação: sofá cama; TV Samsung (UN40F77500); TV Samsung 32”; ar-condicionado Consul 9000btus; cofre digital; frigobar Consul 76L; cama box casal Ortobom; demais itens comuns ao tipo de acomodação; (d) findo o período de acomodação, o Hóspede deverá obrigatoriamente realizar “CHECK-OUT” (conforme as políticas de horário do próprio Hotel), responsabilizando-se pela conservação e permanência dos bens que se encontrarem no interior do imóvel, sob pena de indenizar os danos patrimoniais a quer der causa; (e) cabe ao Hóspede tomar ciência e seguir integralmente as políticas, regimentos, convenções, condições (gerais e/ou específicas), contratos e instrumento congêneres que digam respeito ao Hotel responsável pela acomodação.
+                </p>
+            </div>
+
+            <div class="footer justificar" name="footer">
+                <hr></hr>
+                <p class="fs-12 fonte-tipo justificar">
+                    {!$Label.txtRodapeVoucherReserva}
+                </p>
+            </div>
+
+        </div>
+    </body>
+
+</apex:page>

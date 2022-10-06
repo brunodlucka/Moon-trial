@@ -8,75 +8,140 @@ public class CancelarReservaOmnibeesUseCase {
     private ResgateRepository resgateRepo;
     private CaseRepository caseRepo;
     private AssetRepository assetRepo;
-    private ParametrosEntrada parametrosEntrada;
+    private Resgate__c resgate;
+    ProtocoloRepository protoRepo;
+    AdministracaodeAssuntosRepository assuntoRepo;
+    AccountRepository accountRepo;
+    ContactRepository contactRepo;
+    private Boolean semMulta;
 
-    public CancelarReservaOmnibeesUseCase(IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, ParametrosEntrada parametrosEntrada) {
+    public CancelarReservaOmnibeesUseCase (
+        IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
+        ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, 
+        Resgate__c resgate,
+        Boolean semMulta
+    ) {
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
-        this.parametrosEntrada = parametrosEntrada;
+        this.resgate = resgate;
+        this.semMulta = semMulta;
         this.resgateRepo = new ResgateRepository();
         this.caseRepo = new CaseRepository();
         this.assetRepo = new AssetRepository();
+        this.protoRepo = new ProtocoloRepository();
+        this.assuntoRepo = new AdministracaodeAssuntosRepository();
+        this.accountRepo = new AccountRepository();
+        this.contactRepo = new ContactRepository();
     }
 
     public Resposta executar() {
-        String numeroDaReserva = this.parametrosEntrada.numeroDaReserva;
 
-        Resgate__c resgate = this.resgateRepo.obterPorNumeroDaReserva(numeroDaReserva);
-
-        if(resgate == null) {
+        if(this.resgate == null) {
             return new ReservaNaoEncontrada();
         }
 
-        IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(numeroDaReserva);
+        ResgateWrapper resgateEncapsulado = new ResgateWrapper(this.resgate);
+
+        IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
 
         if(obterReservaResponse.obterDetalhesDaReserva() == null) {
             this.obterReservaOmnibeesCallout.salvarLog();
             return new ReservaNaoEncontrada();
         }
 
-        ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento(obterReservaResponse.obterDetalhesDaReserva(), numeroDaReserva);
+        ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento(obterReservaResponse.obterDetalhesDaReserva(), resgateEncapsulado.obterNumeroDaReserva());
 
         ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
 
-        this.cancelarReservaOmnibeesCallout.salvarLog(this.parametrosEntrada.casoCancelamentoId);
+        this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
 
         if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
             return new ErroNoCancelamento();
         }
 
-        atualizarRegistros(resgate);
+        executarProcessosSalesforce();
 
-        return new Sucesso(cancelarReservaResponse.obterCustoDoCancelamento());
+        return new Sucesso();
     }
 
-    private void atualizarRegistros(Resgate__c resgate) {
-        atualizarAtivos(resgate);
-        atualizarResgate(resgate);
-        atualizarCaso();
+    // US 2392221 - Benedito Reis Junior - 01/09/2022 
+
+    private void executarProcessosSalesforce() {
+        Savepoint sp = Database.setSavepoint();
+        try {
+            criarRegistros();
+            atualizarRegistros();
+        } catch (Exception ex) {
+            Database.rollback(sp);
+            throw ex;
+        }
     }
 
-    private void atualizarResgate(Resgate__c resgate) {
-        resgate.Status__c = ResgatePickListsValues.CANCELADO;
-        this.resgateRepo.atualizar(resgate);
+    private void atualizarRegistros() {
+        atualizarAtivos();
+        atualizarResgate();
     }
 
-    private void atualizarCaso() {
-        Case caso = this.caseRepo.obterPorId(this.parametrosEntrada.casoCancelamentoId);
-        caso.Status = CasePickListsValues.FINALIZADO;
-        this.caseRepo.atualizar(caso);
+    private void criarRegistros() {
+        Account conta = this.accountRepo.obterPorId(this.resgate.Conta__c);
+        Contact contato = this.contactRepo.obterContatoPrincipalDa(conta);
+
+        Protocolo__c protocolo = criarProtocolo(conta, contato);
+        criarCaso(conta, contato, protocolo);
     }
 
-    private void atualizarAtivos(Resgate__c resgate) {
-        List<Asset> ativos = this.assetRepo.obterPor(resgate, new List<String>{AssetPickListsValues.UTILIZADO});
+    private void atualizarResgate() {
+        this.resgate.Status__c = ResgatePickListsValues.CANCELADO;
+        this.resgate.CancelamentoComMulta__c = !this.semMulta;
+        this.resgateRepo.atualizar(this.resgate);
+    }
 
-        for(Asset asset : ativos) {
-            asset.Status = AssetPickListsValues.DISPONIVEL;
-            asset.Data_de_Utilizacao__c = null;
-            asset.Resgate__c = null;
+    private void atualizarAtivos() {
+        List<Asset> ativos = this.assetRepo.obterPorResgates(new List<String>{this.resgate.Id}, new List<String>{AssetPickListsValues.RESERVADO});
+
+        for(Asset ativo : ativos) {
+            if(this.semMulta) {
+                ativo.Status = AssetPickListsValues.DISPONIVEL;
+                ativo.Data_de_Utilizacao__c = null;
+                ativo.Resgate__c = null;
+            }
+            else {
+                ativo.Status = AssetPickListsValues.UTILIZADO;
+                ativo.Data_de_Utilizacao__c = Date.today();
+            }
+        }
+        this.assetRepo.atualizar(ativos);
+    }
+
+    private Boolean isCommunity(){return Site.getSiteId() != null;}
+
+    private Protocolo__c criarProtocolo(Account conta, Contact contato) {
+
+        if(isCommunity()) {
+            Protocolo__c protocolo = new Protocolo__c();
+            protocolo.Origem__c = 'Portal do Cliente';
+            protocolo.Conta__c = conta.Id;
+            protocolo.Contato__c = contato.Id;
+            this.protoRepo.cadastrar(protocolo);
+            return protocolo;
         }
 
-        this.assetRepo.atualizar(ativos);
+        return this.protoRepo.obterUltimoProtocoloCriadoDa(conta);
+    }
+
+    private void criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
+        Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
+
+        Case casoCancelamentoReserva = new Case();
+        casoCancelamentoReserva.Protocolo__c = protocolo.Id;
+        casoCancelamentoReserva.Categoria__c = CasePickListsValues.AUTOMATICO;
+        casoCancelamentoReserva.Status = CasePickListsValues.FINALIZADO;
+        casoCancelamentoReserva.Assunto__c = assunto?.Id;
+        casoCancelamentoReserva.AccountId = conta.Id;
+        casoCancelamentoReserva.ContactId = contato.Id;
+        casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
+        casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        this.caseRepo.cadastrar(casoCancelamentoReserva);
     }
 
     public interface IObterReservaOmnibeesCallout {
@@ -96,13 +161,10 @@ public class CancelarReservaOmnibeesUseCase {
 
     public interface ICancelarReservaOmnibeesCallout {
         ICancelarReservaOmnibeesResponse cancelar(ParametrosCancelamento parametrosCancelamento);
-        void salvarLog(Id casoId);
+        void salvarLog(Id resgateId);
     }
 
     public interface ICancelarReservaOmnibeesResponse {
-        Integer obterStatus();
-        Decimal obterCustoDoCancelamento();
-        String obterDescricaoDoErro();
         Boolean cancelouReservaComSucesso();
     }
 
@@ -132,22 +194,15 @@ public class CancelarReservaOmnibeesUseCase {
         }
     }
 
-    public class ParametrosEntrada {
-        public String numeroDaReserva;
-        public Id casoCancelamentoId;
-    }
-
     public abstract class Resposta {
         public Boolean cancelouComSucesso;
-        public Decimal custoDoCancelamento;
         public String descricaoDoErro;
     }
 
     public class Sucesso extends Resposta {
 
-        public Sucesso(Decimal custoDoCancelamento) {
+        public Sucesso() {
             this.cancelouComSucesso = true;
-            this.custoDoCancelamento = custoDoCancelamento;
         }
     }
 

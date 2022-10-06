@@ -51,7 +51,7 @@ public class DescontoAssinaturaVindiCallout extends BaseCallOut {
     public class Discount {
         public Integer product_item_id { get; set; }
         public String discount_type { get; set; }
-        public Integer percentage { get; set; }
+        public String percentage { get; set; }
         public Decimal amount { get; set; }
         public Integer quantity { get; set; }
         public Integer cycles { get; set; }

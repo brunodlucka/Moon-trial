@@ -1,7 +1,9 @@
 @IsTest
-public class ResgateFactoryTest {
-    @IsTest
-    static void deveCriarResgateComDadosValidos () {
+public class ResgateFactoryTest 
+{
+    @TestSetup
+    public static void criarDados() 
+    {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         Entitlement direito = TestUtils.criarDireito(true, conta);
@@ -10,67 +12,76 @@ public class ResgateFactoryTest {
 
         Decimal valorInicial = 128.00;
 
-        Carta_de_Credito__c carta = TestUtils.criarCartaDeCredito(caso, valorInicial);
+        Carta_de_Credito__c carta = TestUtils.criarCartaDeCredito(caso, 128.00);
 
         carta.Conta__c = conta.Id;
 
         insert carta;
 
-        Test.startTest();
-
         Resgate__c resgate = new ResgateFactory().criarResgate(carta);
-
-        Test.stopTest();
-        
-        System.assertEquals(resgate.Conta__c, carta.Conta__c);
+        insert resgate;
     }
 
     @IsTest
-    public static void deveCriarResgateComDadosValidosUtilizandoEntrada () {
+    public static void deveCriarResgateComDadosValidosUtilizandoEntrada() 
+    {
         ResgateFactory.CriarResgateInput entradaCriarResgate = new ResgateFactory.CriarResgateInput();
+        Account conta = [SELECT Id FROM Account LIMIT 1];
+        Case caso = [SELECT Id FROM Case LIMIT 1];
+        Resgate__c resgateAnterior = [SELECT Id FROM Resgate__c LIMIT 1];
         
         entradaCriarResgate.definirStatusComoConfirmado();
         entradaCriarResgate.definirTipoDeRegistroComoResgate();
 
-        entradaCriarResgate.definirIdDoCaso('50004000008tpHvAAI');
-        entradaCriarResgate.definirIdDaConta('00104000017ivPJAAY');
+        entradaCriarResgate.definirIdDoCaso(caso.Id);
+        entradaCriarResgate.definirIdDaConta(conta.Id);
         entradaCriarResgate.definirNumeroDaReserva('RES769394-1305');
-
+        entradaCriarResgate.definirValorDaReserva(123);
+        entradaCriarResgate.definirPontuacaoDaReserva(123);
+       
         ResgateFactory resgateFactory = new ResgateFactory();
 
+        Test.startTest();
         Resgate__c resgate = resgateFactory.criarResgate(entradaCriarResgate);
+        insert resgate;
+        Test.stopTest();
 
-        System.assertEquals('Confirmado', resgate.Status__c);
-        System.assertEquals('50004000008tpHvAAI', resgate.Caso__c);
-        System.assertEquals('00104000017ivPJAAY', resgate.Conta__c);
-        System.assertEquals('RES769394-1305', resgate.Numero_da_reserva__c);
+        System.assertEquals('Confirmado', resgate.Status__c, 'Status diferente de confirmado');
+        System.assertEquals(caso.Id, resgate.Caso__c, 'Id diferente do objeto resgate');
+        System.assertEquals(conta.Id, resgate.Conta__c, 'Id diferente do objeto resgate');
 
-        Id idDoTipoDeRegistro = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName()
-            .get('Reserva_Clube_Montreal')
-            .getRecordTypeId();
+        Id idDoTipoDeRegistro = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal') .getRecordTypeId();
 
-        System.assertEquals(idDoTipoDeRegistro, resgate.RecordTypeId);
+        System.assertEquals(idDoTipoDeRegistro, resgate.RecordTypeId, 'Id diferente do tipo de registro Reserva_Clube_Montreal');
     }
 
     @IsTest
-    public static void deveCriarItemDeResgateComDadosValidos () {
+    public static void deveCriarItemDeResgateComDadosValidos () 
+    {
         ResgateFactory.CriarItemDeResgateInput entradaCriarItemDeResgate = new ResgateFactory.CriarItemDeResgateInput();
-        
+        Resgate__c resgateAnterior = [SELECT Id FROM Resgate__c LIMIT 1];
+
         entradaCriarItemDeResgate.definirItemComoHospedagem();
         entradaCriarItemDeResgate.definirTipoDeRegistroComoHotelReservaClubeMontreal();
-        entradaCriarItemDeResgate.definirIdDoResgate('a1b04000000Brx5AAC');
+        entradaCriarItemDeResgate.definirIdDoResgate(resgateAnterior.Id);
+        entradaCriarItemDeResgate.definirNomeDoQuarto('1');
+        entradaCriarItemDeResgate.definirDescricaoDoQuarto('TESTE');
+        entradaCriarItemDeResgate.definirPoliticaDeCancelamento('TESTE');
+        entradaCriarItemDeResgate.definirRegimeDeAlimentacao('TESTE');
+        entradaCriarItemDeResgate.definirQuantidadeQuartos(1);
+        entradaCriarItemDeResgate.definirRoomId(12345);
+        entradaCriarItemDeResgate.obterQuantidadeQuartos();        
 
         ResgateFactory resgateFactory = new ResgateFactory();
 
+        Test.startTest();
         List<Item_de_Resgate__c> itemDeResgate = resgateFactory.criarItemDeResgate(new List<ResgateFactory.CriarItemDeResgateInput>{entradaCriarItemDeResgate});
-        
-        System.assertEquals('a1b04000000Brx5AAC', itemDeResgate[0].Resgate__c);
-        System.assertEquals('Hospedagem', itemDeResgate[0].Item__c);
+        Test.stopTest();        
 
-        Id idDoTipoDeRegistro = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName()
-            .get('Hotel_Reserva_Clube_Montreal')
-            .getRecordTypeId();
+        System.assertEquals('Hospedagem', itemDeResgate[0].Item__c, 'Id diferente do objeto resgate');
 
-        System.assertEquals(idDoTipoDeRegistro, itemDeResgate[0].RecordTypeId);
+        Id idDoTipoDeRegistro = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel_Reserva_Clube_Montreal').getRecordTypeId();
+
+        System.assertEquals(idDoTipoDeRegistro, itemDeResgate[0].RecordTypeId, 'Id diferente do tipo de registro Reserva_Clube_Montreal');
     }
 }

@@ -1,0 +1,54 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick}>
+                <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+            <span class="slds-assistive-text">Fechar e cancelar</span>
+            </button> 
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <template if:false={erro}>
+                <lightning-layout class="slds-grid slds-wrap slds-grid_align-center slds-grid_vertical-align-center">
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="11" style="text-align: center; font-weight: bold; font-size: 26px;">Escolha o tipo de alteração que deseja fazer</lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="8">
+                        <button
+                            class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoModal"
+                            onclick={handleClickEditarData}
+                        > Alterar datas de Checkin e Checkout
+                        </button>
+                    </lightning-layout-item>
+                    <!-- Botão será implementado na US 2405894
+                        <lightning-layout-item padding="around-small" size="11" small-device-size="8">
+                        <button
+                            class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoModal"
+                            onclick={handleClickFiltrar}
+                        > Alterar Quartos
+                        </button>
+                    </lightning-layout-item> -->
+                    <lightning-layout-item padding="around-small" size="11" small-device-size="8">
+                        <button
+                            class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoModal"
+                            onclick={handleClickEditarHospedes}
+                        > Editar Hóspedes
+                        </button>
+                    </lightning-layout-item>
+                </lightning-layout>
+                </template>
+                <template if:true={erro}>
+                    <div style="text-align: center;"> 
+                        <h3 class="title">{erro}</h3>
+                        <br />
+                        <lightning-button 
+                            class="slds-var-m-left_x-small"
+                            variant="destructive" 
+                            data-id="mostrarSelecionarData"
+                            label="FECHAR" 
+                            title="FECHAR" 
+                            onclick={closeModalOnclick}>
+                        </lightning-button>
+                    </div>
+                </template>                
+            </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

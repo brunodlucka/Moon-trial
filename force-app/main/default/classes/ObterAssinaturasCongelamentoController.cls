@@ -1,0 +1,81 @@
+public class ObterAssinaturasCongelamentoController {
+    private static final string FALHA_OBTER_ASSINATURA = 'Falha ao obter informações de assinatura';
+    
+    @InvocableMethod
+    public static List<OutPut> obterAssinaturasParaCongelamento(List<List<String>> idsAssinaturasList) {
+        List<String> idsAssinaturas = idsAssinaturasList.get(0);
+        List<OutPut> outputs= new List<Output>();
+        OutPut output = new OutPut();
+        Log log = new Log();  
+
+        ProdutoAssinaturaVindiCallout produtoCallout = new ProdutoAssinaturaVindiCallout(log);
+        SubscriptionRepository subRepo = new SubscriptionRepository();
+        
+        try{
+            List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idsAssinaturas);
+            System.debug('assinaturas ' +assinaturas);
+            List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
+            
+            for(SBQQ__Subscription__c ass : assinaturas) {
+                if(ass.Status__c != SubscriptionPickListsValues.ATIVO) {
+                    continue;
+                }
+                System.debug('assinatura' +ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                ProdutoAssinaturaVindiCallout.ProductItemResponse resposta = produtoCallout.obterPorItemDaAssinatura(ass.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                InformacaoAssinatura informacaoAssinatura = new InformacaoAssinatura(); 
+                
+                informacaoAssinatura.numeroDaAssinatura = ass.Name;
+                informacaoAssinatura.quantidadeDeParcelasRestantes = resposta.product_item.obterQuantidadeDeParcelasRestantes();
+                informacaoAssinatura.ciclo = resposta.product_item.uses.format() + '/' + resposta.product_item.cycles.format();
+                informacaoAssinatura.nomeProduto = resposta.product_item.product.name;
+                informacaoAssinatura.status = resposta.product_item.status;
+                
+                informacoesAssinaturas.add(informacaoAssinatura);
+            }
+
+            output.informacoesAssinaturas = JSON.serialize(informacoesAssinaturas);
+            output.parcelasRestantes = informacoesAssinaturas[0].quantidadeDeParcelasRestantes;
+            outputs.add(output);
+
+            log.salvar();
+        }catch(Exception e){
+            new Log().excecao(e);
+            output.falha = FALHA_OBTER_ASSINATURA;
+        }
+        return outputs;
+    }
+    
+    public class OutPut {
+        @InvocableVariable
+        public String informacoesAssinaturas;
+
+        @InvocableVariable
+        public Integer parcelasRestantes;
+
+        @InvocableVariable
+        public string falha;
+    }
+    
+    public class InformacaoAssinatura {
+        @AuraEnabled
+        public string idAssinatura;
+
+        @AuraEnabled
+        public string numeroDaAssinatura;
+        
+        @AuraEnabled
+        public String ciclo;
+
+        @AuraEnabled
+        public Integer quantidadeDeParcelasRestantes;
+
+        @AuraEnabled
+        public String nomeProduto;
+        
+        @AuraEnabled
+        public String status {
+            get{return status;}
+            set{status = value == 'active' ? 'Ativo' : 'Inativo';}
+        }
+    }
+}

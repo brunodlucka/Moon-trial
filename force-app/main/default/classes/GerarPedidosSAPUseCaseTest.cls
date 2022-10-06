@@ -115,7 +115,7 @@ public class GerarPedidosSAPUseCaseTest {
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.EM_CONVERSAO;
+            asset.Status = AssetPickListsValues.CONVERTIDO;
             asset.Resgate__c = resgate.Id;
         }
         update assets;
@@ -155,7 +155,7 @@ public class GerarPedidosSAPUseCaseTest {
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.EM_CONVERSAO;
+            asset.Status = AssetPickListsValues.CONVERTIDO;
             asset.Resgate__c = resgate.Id;
         }
         update assets;
@@ -180,7 +180,7 @@ public class GerarPedidosSAPUseCaseTest {
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         update resgate;
         Test.stopTest();
-
+        System.debug('JJ:' + [SELECT Id, Name, Excecao__c FROM Log__c]);
         resgate = TestUtils.obterPrimeiroResgateEncontrado();
         System.assertEquals(false, resgate.CriadoNoSAP__c);
 
@@ -195,7 +195,7 @@ public class GerarPedidosSAPUseCaseTest {
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.EM_CONVERSAO;
+            asset.Status = AssetPickListsValues.CONVERTIDO;
             asset.Resgate__c = resgate.Id;
         }
         update assets;
@@ -276,13 +276,13 @@ public class GerarPedidosSAPUseCaseTest {
                                         WHERE SBQQ__CurrentSubscription__c =: assCompleto.Id LIMIT 5];
 
         for(Asset assetBasico : assetsBasico) {
-            assetBasico.Status = AssetPickListsValues.EM_CONVERSAO;
+            assetBasico.Status = AssetPickListsValues.CONVERTIDO;
             assetBasico.Resgate__c = resgates[0].Id;
         }
         update assetsBasico;
 
         for(Asset assetCompleto : assetsCompleto) {
-            assetCompleto.Status = AssetPickListsValues.EM_CONVERSAO;
+            assetCompleto.Status = AssetPickListsValues.CONVERTIDO;
             assetCompleto.Resgate__c = resgates[1].Id;
         }
         update assetsCompleto;
@@ -296,13 +296,13 @@ public class GerarPedidosSAPUseCaseTest {
                             WHERE SBQQ__CurrentSubscription__c =: assCompleto.Id AND Resgate__c = null];
 
         for(Asset assetBasico : assetsBasico) {
-            assetBasico.Status = AssetPickListsValues.EM_CONVERSAO;
+            assetBasico.Status = AssetPickListsValues.CONVERTIDO;
             assetBasico.Resgate__c = resgates[1].Id;
         }
         update assetsBasico;
 
         for(Asset assetCompleto : assetsCompleto) {
-            assetCompleto.Status = AssetPickListsValues.EM_CONVERSAO;
+            assetCompleto.Status = AssetPickListsValues.CONVERTIDO;
             assetCompleto.Resgate__c = resgates[0].Id;
         }
         update assetsCompleto;

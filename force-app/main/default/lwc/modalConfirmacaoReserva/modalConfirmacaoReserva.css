@@ -49,3 +49,64 @@
     background-color: #BF0000;
     font-weight: 500;
 }
+
+.margemModal {
+    padding: 24px 24px 24px 24px;
+}
+
+.margemTexto {
+    padding: 16px 16px 16px 16px;
+}
+
+@media (max-width: 47.5em) {
+    .margemModal {
+        padding: 12px 12px 12px 12px;
+    }
+
+    .margemTexto {
+        padding: 8px 8px 8px 8px;
+    }
+
+    .texto-grande {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 1.5rem;
+        line-height: normal;
+    }
+
+    .texto-medio {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 1.1rem;
+        line-height: normal;
+    }
+
+    .texto-pequeno {
+        font-style: normal;
+        font-weight: 400;
+        font-size: 0.9rem;
+        line-height: normal;
+    }
+
+    .botao-preencher {
+        border-color: #BF0000; 
+        color: #BF0000;
+        font-weight: 500;
+        width: 95%;
+    }
+    
+    .botao-informar {
+        border-color: #BF0000; 
+        background-color: #BF0000;
+        font-weight: 500;
+        width: 95%;
+    }
+    
+    .espacamento {
+        padding-top: 8px;
+    }
+
+    .ocultarMobile {
+        display: none;
+    }
+}

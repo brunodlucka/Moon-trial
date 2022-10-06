@@ -10,8 +10,12 @@ global with sharing class AssinaturaMontrealController {
     @HttpGet
     global static Account obterConta() {
         RestRequest request = RestContext.request;
+        System.debug('Request URI >>> ' + request.requestURI);
+        // String email = request.requestURI.substring(request.requestURI.lastIndexOf('/')+1);
         String email = request.params.get('email');
         String cpf = request.params.get('cpf');
+        System.debug('Email >>> ' + email);
+        System.debug('CPF >>> ' + cpf);
         Account conta;
         AccountRepository accountRepo = new AccountRepository();
         if (cpf == null && email == null) {
@@ -28,6 +32,7 @@ global with sharing class AssinaturaMontrealController {
         else {
             conta = accountRepo.obterPeloEmail(email);
         }
+        System.debug('Conta encontrada >>> ' + conta);
 
         if (conta == null) {
             RestResponse response = RestContext.response;

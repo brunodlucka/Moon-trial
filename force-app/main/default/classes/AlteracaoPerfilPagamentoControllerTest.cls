@@ -230,6 +230,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoController.RespostaDTO resposta = AlteracaoPerfilPagamentoController.enviarDadosAlterados(dados);
+        System.debug(resposta);
         Test.stopTest();
         
         System.assertEquals('SUCESSO', resposta.status);
@@ -275,6 +276,7 @@
         
         Test.startTest();
         AlteracaoPerfilPagamentoController.RespostaDTO resposta = AlteracaoPerfilPagamentoController.enviarDadosAlterados(dados);
+        System.debug(resposta);
         Test.stopTest();
         
         System.assertEquals('EXCECAO', resposta.status);

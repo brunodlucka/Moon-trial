@@ -1,7 +1,8 @@
 <template>
     <lightning-card class="tela-Listagem-Quartos">
         <lightning-layout multiple-rows>
-            <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+            <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" 
+                class="slds-grid slds-grid_vertical menuLateral slds-show_medium">
 
                    <template if:false={mostrarDetalhesDoHotelOmnibees}> 
                        <div class="formulario" style="margin-left: 5px;">
@@ -19,7 +20,7 @@
                     <hr>
                 </div>
                 <br>
-                <template if:true={mostrarDetalhesDoHotelOmnibees}> 
+                <template if:true={mostrarDetalhesDoHotelOmnibees} > 
                     <lightning-accordion allow-multiple-sections-open
                                         onsectiontoggle={handleSectionToggle}
                                          active-section-name={activeSections}>
@@ -36,19 +37,20 @@
                 </template>
             </lightning-layout-item>
 
-            <lightning-layout-item  size="7" small-device-size="8" medium-device-size="10" large-device-size="10"
-                class="slds-p-around_x-large">
+            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
+                class="slds-p-around_small">
                     <!-- US 2392210 - Benedito Reis Junior - 10/08/2022  -->
                     <template if:true={mostrarDetalhesDoHotelOmnibees}>
-                        <c-tela-de-resgate-diarias id-do-caso={idDoCaso}
-                        hotel={hotel}
-                        pontostotaisquartosselecionados={pontostotaisquartosselecionados}
-                        hospedes={hospedes}
-                        checkin={checkin}
-                        checkout={checkout}
-                        selecaoquartos={selecaoquartos}
-                        quartosescolhidos={quartosescolhidos}
-                        informacoesadicionaisdohotel={informacoesadicionaisdohotel}></c-tela-de-resgate-diarias>
+                        <c-tela-de-resgate-diarias 
+                            id-do-caso={idDoCaso}
+                            hotel={hotel}
+                            pontostotaisquartosselecionados={pontostotaisquartosselecionados}
+                            hospedes={hospedes}
+                            checkin={checkin}
+                            checkout={checkout}
+                            quartosescolhidos={quartosescolhidos}
+                            informacoesadicionaisdohotel={informacoesadicionaisdohotel}>
+                        </c-tela-de-resgate-diarias>
                     </template>
                     <!-- Fim - US 2392210 - Benedito Reis Junior - 10/08/2022  -->
                     <template if:false={mostrarDetalhesDoHotelOmnibees}> <!-- Fim US 2392210 - Benedito Reis Junior - 10/08/2022  -->

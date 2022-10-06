@@ -17,6 +17,8 @@ public class MarcarReservaOmnibeesUseCase
     private String horarioDeCheckIn;
     private String horarioDeCheckOut;
 
+    private Integer pontuacao;
+
     // @TestVisible
     // private static Integer calcularQuantidadeDeDiarias(Date dataDeCheckIn, Date dataDeCheckOut) {
     //     return dataDeCheckIn.daysBetween(dataDeCheckOut);
@@ -51,6 +53,10 @@ public class MarcarReservaOmnibeesUseCase
     public void definirDataDeCheckOut(Date dataDeCheckOut) {
         this.dataDeCheckOut = dataDeCheckOut;
     }
+
+    public void definirPontuacao(Integer pontuacao) {
+        this.pontuacao = pontuacao;
+    }    
 
     /***********************************************/
     /* Fim US 2392213 - Daniel Fehnle - 18/08/2022 */
@@ -163,6 +169,8 @@ public class MarcarReservaOmnibeesUseCase
         
         MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade.marcar(entradaMarcarReservaOmnibeesFacade);
 
+        system.debug('KAISER-saidaMarcarReservaOmnibeesFacade:'+JSON.SerializePretty(saidaMarcarReservaOmnibeesFacade));
+        
         mapaDeIds.put('Caso', idDoCaso);
         mapaDeIds.put('Conta', conta.Id);
         mapaDeIds.put('Hotel', hotel.Id);
@@ -212,6 +220,7 @@ public class MarcarReservaOmnibeesUseCase
             ResgateRepository resgateRepo = new ResgateRepository();
             Resgate__c resgate = resgateRepo.obterPorId(resgateId);
             Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate)).enviar();
+            System.debug('enviado com suceesso >'+enviadoComSucesso);
             if(enviadoComSucesso) {
                 resgate.Data_de_envio_do_voucher__c = Datetime.now();
                 resgateRepo.atualizar(resgate);
@@ -315,7 +324,7 @@ public class MarcarReservaOmnibeesUseCase
     private Resgate__c criarResgate(Map<String,String> mapaDeIds, MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade) 
     {        
         ResgateFactory.CriarResgateInput entradaCriarResgate = new ResgateFactory.CriarResgateInput();
-        
+
         entradaCriarResgate.definirStatusComoConfirmado();
         entradaCriarResgate.definirTipoDeRegistroComoResgate();
 
@@ -331,13 +340,17 @@ public class MarcarReservaOmnibeesUseCase
         entradaCriarResgate.definirDataDeCheckIn(dataDeCheckIn, horarioDeCheckIn);
         entradaCriarResgate.definirDataDeCheckOut(dataDeCheckOut, horarioDeCheckOut);
         entradaCriarResgate.definirIdDaAdministracaoHotelaria(mapaDeIds.get('Hotel'));
-        entradaCriarResgate.definirPontuacaoDaReserva(saidaMarcarReservaOmnibeesFacade.obterValor());
+        // entradaCriarResgate.definirPontuacaoDaReserva(saidaMarcarReservaOmnibeesFacade.obterValor());
         entradaCriarResgate.definirValor(saidaMarcarReservaOmnibeesFacade.obterValor());
         // entradaCriarResgate.definirValorDaReserva(saidaMarcarReservaOmnibeesFacade.obterValorDaReserva());
 
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
         /***********************************************/
+
+        //US 2432396 - Daniel Fehnle - 20/09/2022 
+        entradaCriarResgate.definirPontuacaoDaReserva(pontuacao);                                               
+        //Fim US 2432396 - Daniel Fehnle - 20/09/2022 
 
         return resgateFactory.criarResgate(entradaCriarResgate);
     }
@@ -365,7 +378,7 @@ public class MarcarReservaOmnibeesUseCase
             
             lstItemDeResgate.add(entradaCriarItemDeResgate);
 
-		System.debug('itemDeResgate.obterRegimeDeAlimentacao(): + itemDeResgate.obterRegimeDeAlimentacao()')            ;
+		System.debug('itemDeResgate.obterRegimeDeAlimentacao(): + itemDeResgate.obterRegimeDeAlimentacao()');
             
         }
 
@@ -473,6 +486,7 @@ public class MarcarReservaOmnibeesUseCase
     // Defect 2436436 - Ajuste: Botão confirmar reserva - Erro na baixa dos ativos selecionados - Gabriel Oliveira - 31/08/2022
     private List<Asset> obterAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas) {
         List<Asset> lstAtivos = new List<Asset>();
+        System.debug('Map Assinaturas Ativas >>' + mapAssinaturasAtivas);
         Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas);
 
         for(SubscriptionOmnibees assinatura : mapaDeListaDeAtivosPorAssinatura.keySet()) {
@@ -519,10 +533,10 @@ public class MarcarReservaOmnibeesUseCase
         return assinaturaReturn;
     }
     // Fim - Defect 2436436 - Ajuste: Botão confirmar reserva - Erro na baixa dos ativos selecionados - Gabriel Oliveira - 31/08/2022
-
+    
     /***********************************************/
     /* Fim US 2392213 - Daniel Fehnle - 23/08/2022 */
-    /***********************************************/      
+    /***********************************************/   
 
     public class Input {
         private Id idDoCaso;

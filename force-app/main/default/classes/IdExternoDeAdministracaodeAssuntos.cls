@@ -1,5 +1,8 @@
 public class IdExternoDeAdministracaodeAssuntos {
     public static final String MARCACAO_DE_RESERVA = 'AS-0021';
+    public static final String CANCELAMENTO_DE_RESERVA = 'AS-0017';
     public static final String EMISSAO_DE_BOLETO = 'AS-0031';
     public static final String REDEFINICAO_DE_SENHA = 'AS-0041';
+    public static final String EMISSAO_DE_VOUCHER = 'AS-0080';
+    public static final String ADICIONAR_OU_ALTERAR_HOSPEDES = 'AS-0013';
 }

@@ -35,12 +35,18 @@ public class ConsultaCasosBotUseCaseTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
         List<Case> casos = [SELECT Id, CaseNumber, Protocolo__r.Name, Categoria__c, Status, Assunto__r.Name, CreatedDate, Data_destino__c, Nivel_de_atendimento__c, isClosed, ClosedDate FROM Case];
+        System.debug('casos: ' + casos);
+        System.debug('nome protocolo 1: ' + casos[0].Protocolo__r.Name);
+        System.debug('nome protocolo 2: ' + casos[1].Protocolo__r.Name);
 
         Case casoAFinalizar = casos[1];
         casoAFinalizar.Status = 'Finalizado';
         update casoAFinalizar;
 
+        System.debug('status do casoAFinalizar: ' + casoAFinalizar.Status);
+
         ConsultaCasosBotUseCase.DetalhesCasosDTO detalhesCasosDTO = new ConsultaCasosBotUseCase().consultarDa(conta);
+        System.debug('detalhesCasosDTO: ' + detalhesCasosDTO);
 
         casoAFinalizar = [SELECT Id, CaseNumber, Protocolo__r.Name, Categoria__c, Status, Assunto__r.Name, CreatedDate, Data_destino__c, Nivel_de_atendimento__c, isClosed, ClosedDate FROM Case WHERE Status = 'Finalizado'];
 

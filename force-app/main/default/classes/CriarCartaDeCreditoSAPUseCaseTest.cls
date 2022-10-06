@@ -53,6 +53,7 @@ public class CriarCartaDeCreditoSAPUseCaseTest {
         Case caso = obterCaso();
         Account conta = obterConta();
         SBQQ__Subscription__c assinatura = obterAssinatura();
+        System.debug('assinatura: ' + assinatura);
 
         Carta_de_Credito__c cartaDeCredito = CriarCartaDeCreditoSAPUseCaseFixtures.criarCartaDeCredito(origem, caso.Id, conta.Id, assinatura.id);
 
@@ -107,6 +108,7 @@ public class CriarCartaDeCreditoSAPUseCaseTest {
         Case caso = obterCaso();
         Account conta = obterConta();
         SBQQ__Subscription__c assinatura = obterAssinatura();
+        System.debug('assinatura 2 ' + assinatura);
 
         List<Carta_de_Credito__c> cartasDeCredito = new List<Carta_de_Credito__c>();
 
@@ -142,6 +144,8 @@ public class CriarCartaDeCreditoSAPUseCaseTest {
         Carta_de_Credito__c cartaDeCredito = obterCartaDeCredito();
 
         CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper cartaDeCreditoEncapsulada = new CriarCartaDeCreditoSAPUseCase.CartaDeCreditoWrapper(cartaDeCredito);
+		System.debug('cartaDeCredito ' + cartaDeCredito);
+        System.debug('cartaDeCreditoEncapsulada ' + cartaDeCreditoEncapsulada);
         System.assertEquals(1000, cartaDeCreditoEncapsulada.obterValorPago());
         System.assertEquals(500, cartaDeCreditoEncapsulada.obterReconcileAmountSAP());
         System.assertEquals(500, cartaDeCreditoEncapsulada.obterValorInicial());

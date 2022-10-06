@@ -59,6 +59,16 @@ public class HospedeRepositoryTest {
         System.assertEquals(3, hospedes.size(), 'Deveria ter 3 hospedes na reserva, divididos em 2 quartos');
     }
 
+    @isTest
+    public static void obterHospedesPeloIdDoResgateENomesDosHospedes() {
+        criarDados();
+
+        List<String> nomes = new List<String>{'José da Silva'};
+
+        List<Hospede__c> hospedes = new HospedeRepository().obterPor(TestUtils.obterPrimeiraReservaEncontrada().Id, nomes);
+        System.assertEquals(1, hospedes.size(), 'Deveria ter 1 hospedes no retorno');
+    }
+
     // método auxiliar
     public static void criarDados() {
         Account conta = TestUtils.criarConta(true);

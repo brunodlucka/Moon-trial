@@ -7,6 +7,7 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
         try {
             ObterDescricaoHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel = new ObterDescricaoHoteisOmnibeesUseCase ( 
                 new DescricaoDeHoteisOmnibeesCallout(log), new PesquisarHoteisCalloutOmnibees(log)).executar(requisicao);
+            System.debug('detalhesDoHotel EDU ' + detalhesDoHotel);
 
             return new DescricaodeHotelMapper().mapear(detalhesDoHotel);
 
@@ -35,6 +36,8 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
             disponibilidadeDTO.horario.horarioDeCheckOut = detalhesDoHotel.obterHoraDeCheckOut();
 
             disponibilidadeDTO.urlsDasImagensDoHotel = detalhesDoHotel.obterUrlsDeImagensDoHotel();
+            
+            system.debug('disponibilidadeDTO EDU' + disponibilidadeDTO);
 
             for(ObterDescricaoHoteisOmnibeesUseCase.IQuartoOmnibees detalheDoQuarto : detalhesDoHotel.obterDescricaoQuartos()) {
                 QuartoDTO quartoDTO = new QuartoDTO();
@@ -42,10 +45,13 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
                 quartoDTO.maxOccupancy = detalheDoQuarto.obterMaxOccupancy();
                 quartoDTO.roomAmenities = detalheDoQuarto.obterRoomAmenities();
                 quartoDTO.idQuarto = detalheDoQuarto.obterIdQuarto();
+                quartoDTO.urlImagens = detalheDoQuarto.obterUrlImg();
+                system.debug('UrlImg ' + quartoDTO.urlImagens);
                 quartoDTO.description = detalheDoQuarto.obterDescription();
+                system.debug('quartoDTO EDU' + quartoDTO);
                 disponibilidadeDTO.quartos.add(quartoDTO);
             }
-
+			system.debug('disponibilidadeDTO EDU 2' + disponibilidadeDTO);
             return disponibilidadeDTO;
         }
 
@@ -84,6 +90,9 @@ public without sharing class ObterDescricaoHotelOmnibeesController {
 
         @AuraEnabled
         public List<String> description;
+
+        @AuraEnabled
+        public List<String> urlImagens;
     }
 
     public class HorarioDTO {

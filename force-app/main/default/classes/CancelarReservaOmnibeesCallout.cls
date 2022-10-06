@@ -20,12 +20,11 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
             .send();
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
-
         return (SendHotelResCancelResponse) JSON.deserialize(response.getBody(), SendHotelResCancelResponse.class);
     }
 
-    public void salvarLog(Id casoId) {
-        this.log.setCasoId(casoId);
+    public void salvarLog(Id resgateId) {
+        this.log.setResgateId(resgateId);
         this.log.salvar();
     }
 

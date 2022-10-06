@@ -27,7 +27,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'AssuntoEmailExtratoFinanceiro' => '[Montreal Viagens] Extrato financeiro',
             'AssuntoDoEmailDeProtocolo' => '[Montreal Viagens] Protocolo',
             'TargetOmnibees' => 'Test',
-            'ISOCountry' => 'MEX'
+            'BatchInternationalStates' => '4',
+            'BatchInternationalHotels' => '2'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -76,6 +77,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals('[Montreal Viagens] Extrato financeiro', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeExtratoFinanceiro());
         System.assertEquals('[Montreal Viagens] Protocolo', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeProtocolo());
         System.assertEquals('Test', ConfiguracaoEmpresaUtils.obterTargetOmnibees());
-        System.assertEquals('MEX', ConfiguracaoEmpresaUtils.obterIsoCountry());
+        System.assertEquals(4, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates());
+        System.assertEquals(2, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalHotels());
     }
 }

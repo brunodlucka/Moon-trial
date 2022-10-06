@@ -1,4 +1,4 @@
-public with sharing class FiltroHotelController {
+public without sharing class FiltroHotelController {
 
     @AuraEnabled
     public static List<SBQQ__Subscription__c> obterAssinaturasAtivas(String Id) {
@@ -17,9 +17,16 @@ public with sharing class FiltroHotelController {
             }
 
             List<SBQQ__Subscription__c> assinaturasAtivas = new SubscriptionRepository().obterPorAccountId(usuarioLogado.AccountId);
-
-
             return assinaturasAtivas;
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
+    @AuraEnabled
+    public static List<Product2> obterProdutosMontreal() {
+        try {
+          return new ProductRepository().obterProdutosMontreal();
         } catch (Exception e) {
             throw new AuraHandledException(e.getMessage());
         }

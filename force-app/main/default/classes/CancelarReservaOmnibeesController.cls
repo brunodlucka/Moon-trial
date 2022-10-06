@@ -1,58 +1,77 @@
-public class CancelarReservaOmnibeesController {
+public without sharing class CancelarReservaOmnibeesController {
 
-    public static final String MSG_ERRO = 'Ocorreu um erro inesperado. Por favor, tente novamente ou entre em contato com o administrador do sistema.';
+    private static final String MSG_ERRO = 'Ocorreu um erro inesperado. Por favor, tente novamente ou entre em contato com o administrador do sistema.';
 
-    @InvocableMethod
-    public static List<FlowOutput> executar(List<FlowInput> inputs) {
-        FlowOutput output = new FlowOutput();
-        Log log = new Log();
-
+    @AuraEnabled
+    public static SaidaDTO verificarTipoDeCancelamento(Id resgateId) {
+        SaidaDTO saida = new SaidaDTO();
         try {
-            CancelarReservaOmnibeesUseCase.ParametrosEntrada parametrosEntrada = inputs.get(0).converterPara();
+            ResgateWrapper resgateEncapsulado = new ResgateWrapper(new ResgateRepository().obterPorId(resgateId));
 
-            CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
-                new ObterReservaOmnibeesCallout(log), new CancelarReservaOmnibeesCallout(log), parametrosEntrada).executar();
+            if(dataAtualMaiorOuIgualDataDeCheckIn(resgateEncapsulado)) {
+                saida.cancelamentoBloqueado = true;
+                return saida;
+            }
 
-            output.converterDa(resposta);
+            if(dataAtualMaiorQueDataDeCancelamentoGratis(resgateEncapsulado)) {
+                saida.cancelamentoComMulta = true;
+                return saida;
+            }
+
+            saida.cancelamentoComMulta = false;
 
         } catch (Exception ex) {
             new Log().excecao(ex);
-            output.definirErro();
+            saida.definirErro();
         }
 
-        return new List<FlowOutput> {output};
+        return saida;
     }
 
-    public class FlowInput {
-        @InvocableVariable (label = 'Número da reserva')
-        public String numeroDaReserva;
+    private static Boolean dataAtualMaiorOuIgualDataDeCheckIn(ResgateWrapper resgateEncapsulado) {
+        return Date.today() >= resgateEncapsulado.obterDataHoraDeCheckIn().date();
+    }
 
-        @InvocableVariable (label = 'Id do caso de cancelamento de reserva')
-        public Id casoCancelamentoId;
+    private static Boolean dataAtualMaiorQueDataDeCancelamentoGratis(ResgateWrapper resgateEncapsulado) {
+        return Date.today() > resgateEncapsulado.obterDataDeCancelamentoGratis();
+    }
 
-        public CancelarReservaOmnibeesUseCase.ParametrosEntrada converterPara() {
-            CancelarReservaOmnibeesUseCase.ParametrosEntrada parametrosEntrada = new CancelarReservaOmnibeesUseCase.ParametrosEntrada();
-            parametrosEntrada.numeroDaReserva = this.numeroDaReserva;
-            parametrosEntrada.casoCancelamentoId = this.casoCancelamentoId;
+    @AuraEnabled
+    public static SaidaDTO executar(Resgate__c resgate, Boolean semMulta) {
+        SaidaDTO saida = new SaidaDTO();
+        try {
+            Log log = new Log();
+            CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+                new ObterReservaOmnibeesCallout(log), 
+                new CancelarReservaOmnibeesCallout(log), 
+                resgate,
+                semMulta).executar();
 
-            return parametrosEntrada;
+            saida.converterDa(resposta);
+
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+            saida.definirErro();
         }
+
+        return saida;
     }
 
-    public class FlowOutput {
-
-        @InvocableVariable (label = 'Cancelou a reserva com sucesso?')
+    public class SaidaDTO {
+        @AuraEnabled
         public Boolean cancelouComSucesso;
 
-        @InvocableVariable (label = 'Custo do cancelamento')
-        public Decimal custoDoCancelamento;
-
-        @InvocableVariable (label = 'Descrição do erro')
+        @AuraEnabled
         public String descricaoDoErro;
+
+        @AuraEnabled
+        public Boolean cancelamentoBloqueado;
+
+        @AuraEnabled
+        public Boolean cancelamentoComMulta;
 
         public void converterDa(CancelarReservaOmnibeesUseCase.Resposta resposta) {
             this.cancelouComSucesso = resposta.cancelouComSucesso;
-            this.custoDoCancelamento = resposta.custoDoCancelamento;
             this.descricaoDoErro = resposta.descricaoDoErro;
         }
 

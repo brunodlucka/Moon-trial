@@ -31,12 +31,16 @@ public class ResgateWrapperTest {
         System.assertEquals('Rua 1', reservaEncapsulada.obterEnderecoDoHotel(), 'O endereço do hotel deveria ser Rua 1');
         System.assertEquals('Sao Paulo', reservaEncapsulada.obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
         System.assertEquals('Sao Paulo', reservaEncapsulada.obterEstadoDoHotel(), 'O estado do hotel deveria ser Sao Paulo');
+        System.assertEquals(Datetime.newInstance(2022, 08, 20, 14, 0, 0), reservaEncapsulada.obterDataHoraDeCheckIn(), 'A data de checkin deveria ser 20/08/2022');
         System.assertEquals('20/08/2022', reservaEncapsulada.obterDataDeCheckIn(), 'A data de checkin deveria ser 20/08/2022');
         System.assertEquals('23/08/2022', reservaEncapsulada.obterDataDeCheckOut(), 'A data de checkout deveria ser 23/08/2022');
+        System.assertEquals(Datetime.newInstance(2022, 08, 23, 12, 0, 0), reservaEncapsulada.obterDataHoraDeCheckOut(), 'A data de checkin deveria ser 20/08/2022');
         System.assertEquals('14:00', reservaEncapsulada.obterHoraDeCheckIn(), 'A hora de checkin deveria ser 14:00');
         System.assertEquals('12:00', reservaEncapsulada.obterHoraDeCheckOut(), 'A hora de checkout deveria ser 12:00');
         System.assertEquals(reserva.Conta__c, reservaEncapsulada.obterIdDaConta(), 'O id da conta deveria ser esse');
         System.assertEquals('Test Account', reservaEncapsulada.obterNomeDaConta(), 'O nome da conta deveria ser Test Account');
         System.assertEquals('email@test.com', reservaEncapsulada.obterEmailDaConta(), 'O email da conta deveria ser email@test.com');
+        System.assertEquals(Date.newInstance(2022, 08, 19), reservaEncapsulada.obterDataDeCancelamentoGratis(), 'A data de cancelamento grátis deveria ser 19/08/2022');
+        System.assertEquals(1054, reservaEncapsulada.obterCodigoDoHotel(), 'O código do hotel deveria ser 1054');
     }
 }

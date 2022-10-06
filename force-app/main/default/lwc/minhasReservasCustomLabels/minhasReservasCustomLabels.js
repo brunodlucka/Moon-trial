@@ -2,8 +2,9 @@ import minhasReservasTextoInformativo from '@salesforce/label/c.telaMinhasReserv
 import labelSuasReservas from '@salesforce/label/c.telaMinhasReservasLabelSuasReservas';
 import placeholderInputNumeroReserva from '@salesforce/label/c.telaMinhasReservasPlaceholderInputNumeroReserva';
 import placeholderComboboxStatusReserva from '@salesforce/label/c.telaMinhasReservasPlaceholderComboboxStatusReserva';
-import placeholderInputCheckinReserva from '@salesforce/label/c.telaMinhasReservasPlaceholderInputCheckinReserva';
-import placeholderInputCheckoutReserva from '@salesforce/label/c.telaMinhasReservasPlaceholderInputCheckoutReserva';
+import placeholderInputDataInicio from '@salesforce/label/c.telaMinhasReservasPlaceholderInputDataInicio';
+import placeholderInputDataFim from '@salesforce/label/c.telaMinhasReservasPlaceholderInputDataFim';
+import erroDataFimMenor from '@salesforce/label/c.telaMinhasReservasErroDataFimMenor';
 import textoBotaoFiltrarMinhasReservas from '@salesforce/label/c.telaMinhasReservastextoBotaoFiltrarMinhasReservas';
 import textoLimparFiltrosMinhasReservas from '@salesforce/label/c.telaMinhasReservasTextoLimparFiltrosMinhasReservas';
 import MensagemSemReservas from '@salesforce/label/c.telaMinhasReservasMensagemSemReservas';
@@ -19,8 +20,8 @@ const label = {
     minhasReservasTextoInformativo: minhasReservasTextoInformativo,
     placeholderInputNumeroReserva: placeholderInputNumeroReserva,
     placeholderComboboxStatusReserva: placeholderComboboxStatusReserva,
-    placeholderInputCheckinReserva: placeholderInputCheckinReserva,
-    placeholderInputCheckoutReserva: placeholderInputCheckoutReserva,
+    placeholderInputDataInicio: placeholderInputDataInicio,
+    placeholderInputDataFim: placeholderInputDataFim,
     textoBotaoFiltrarMinhasReservas: textoBotaoFiltrarMinhasReservas,
     textoLimparFiltrosMinhasReservas: textoLimparFiltrosMinhasReservas,
     MensagemSemReservas: MensagemSemReservas,
@@ -29,7 +30,8 @@ const label = {
     labelCheckin: labelCheckin,
     labelHotel: labelHotel,
     labelLocalizacaoHotel: labelLocalizacaoHotel,
-    labelStatus: labelStatus 
+    labelStatus: labelStatus,
+    erroDataFimMenor: erroDataFimMenor
 };
 
 export {label};

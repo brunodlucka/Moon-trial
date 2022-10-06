@@ -38,10 +38,10 @@
                                 <li key={quarto} class="divisao-quartos">
                                     <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
                                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3"
-                                            class="slds-p-horizontal_small alinharEsquerda">
+                                            class="slds-p-horizontal_small slds-p-top_small alinharEsquerda">
                                             <span class="descriptiveText">{quarto.RoomName}</span>
                                             <br>
-                                            <c-mosaico-imagens modo={modo}></c-mosaico-imagens>
+                                            <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
                                             <br>
                                             <span class="descriptionRoom">{quarto.Description}</span>
                                             <br>
@@ -113,7 +113,7 @@
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
                                                                 <div class="slds-grid slds-gutters">
-                                                                    <div class="slds-col">
+                                                                    <div class="slds-col alinharEsquerdaMobile">
                                                                         <br>
                                                                         <span class="alinharDireita">Selecione o número de quartos: </span>
                                                                     </div>
@@ -121,6 +121,7 @@
                                                                         <span>
                                                                             <lightning-combobox class="selecionar-numero-quartos" name="progress"
                                                                                 placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
+                                                                                dropdown-alignment="auto"
                                                                                 data-record-rateplanid={tarifa.RatePlanID} options={options}
                                                                                 data-record-pontuacao={tarifa.pontuacao} data-record-alimentacao={tarifa.ratePlan.regimeAlimentacao}
                                                                                 data-record-politica={tarifa.ratePlan.CancelPenalties}
@@ -153,7 +154,7 @@
                                             class="slds-p-horizontal_small">
                                             <span class="descriptiveText">{quarto.RoomName}</span>
                                             <br>
-                                            <c-mosaico-imagens modo={modo}></c-mosaico-imagens>
+                                            <c-mosaico-imagens imagensquarto={quarto.imagens} modo={modo}></c-mosaico-imagens>
                                             <br>
                                             <span class="descriptionRoom">{quarto.Description}</span>
                                             <br>
@@ -219,11 +220,11 @@
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
                                                                 <div class="slds-grid slds-gutters">
-                                                                    <div class="slds-col" style="text-align: end;">
+                                                                    <div class="slds-col alinhar-coluna" >
                                                                         <br>
                                                                         <span class="alinharDireita">Quantidade de quartos: </span>
                                                                     </div>
-                                                                    <div class="slds-col">
+                                                                    <div class="slds-col tamanhoColunaMobile">
                                                                         <span>
                                                                             <lightning-input class="numero-quartos" style="text-align: end;" name="numeroDeQuartos"
                                                                                 value={tarifa.quantidade} data-record-index={index} data-record-roomid={quarto.roomId}

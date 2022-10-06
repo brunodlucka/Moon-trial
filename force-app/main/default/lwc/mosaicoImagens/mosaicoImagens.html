@@ -1,4 +1,6 @@
+<!-- sldsValidatorIgnore -->
 <template>
+  <div class="slds-show_medium">
     <template if:true={modo2}>
       <div class="galeria" onclick={abrirModal}>
         <div class="img01"><img src={modo2imagem1}></div>
@@ -18,7 +20,7 @@
             <img class="mosaico-imagem" src={modo1imagem2}>
           </div>
           <div class="slds-col slds-size_4-of-12 div-mosaico">
-            <img class="mosaico-imagem" src={modo1imagem3} >
+            <img class="mosaico-imagem" src={modo1imagem3}>
           </div>
           <div class="slds-col slds-size_4-of-12 div-mosaico">
             <img class="mosaico-imagem" src={modo1imagem4}>
@@ -26,9 +28,63 @@
         </div>
       </div>
     </template>
-    
-        <template if:false={modalFechado}>
-            <c-carrousel-de-imagens imagens={imagens} onfechado={fecharModal}></c-carrousel-de-imagens>
-        </template>
 
+    <template if:false={modalFechado}>
+      <c-carrousel-de-imagens imagens={imagens} onfechado={fecharModal} modo={modo} imagemhotel={imagemhotel} imagensquarto={imagensquarto}></c-carrousel-de-imagens>
+    </template>
+  </div>
+  
+  <div class="slds-hide_medium">
+    <lightning-layout horizontal-align="center">
+      <lightning-layout-item size="12">
+        <div class="slds-carousel">
+          <div class="slds-carousel__stage">
+            <div class="slds-carousel__panels" style="transform:translateX(-0%)">
+              <template for:each={todasImagens} for:item="imagem">                  
+                <div key={imagem.index} class={imagem.mostrarImagem}>
+                  <a class="slds-carousel__panel-action slds-text-link_reset">
+                    <div class="slds-carousel__image">
+                      <button class="custom-botao custom-anterior" onclick={botaoAnteriorFoiClicado}>
+                        <lightning-icon icon-name="utility:chevronleft" alternative-text="Anterior" title="Anterior"></lightning-icon>
+                      </button>
+                      <img src={imagem.url} alt={imagem.texto} data-id={imagem.index} onclick={abrirImagem} />
+                      <button class="custom-botao custom-proximo" onclick={botaoProximoFoiClicado}>
+                        <lightning-icon icon-name="utility:chevronright" alternative-text="Proximo" title="Proximo"></lightning-icon>
+                      </button>
+                      <div class="custom-rotulo">
+                      {rotulo}
+                      </div>
+                    </div> 
+                  </a> 
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </lightning-layout-item>
+    </lightning-layout>
+
+    <template if:true={abrirModalImagem}>
+      <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={changeModal}>
+            <lightning-icon icon-name="utility:close" alternative-text="close!" title="close"></lightning-icon>
+          </button>
+          <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            <div class="">
+              <button class="custom-botao custom-anterior" onclick={botaoAnteriorFoiClicadoModal}>
+                <lightning-icon icon-name="utility:chevronleft" alternative-text="Anterior" title="Anterior"></lightning-icon>
+              </button>
+              <img src={imagemSelecionada.url} alt={imagemSelecionada.texto} class="custom-imagem-modal"  />
+              <button class="custom-botao custom-proximo" onclick={botaoProximoFoiClicadoModal}>
+                <lightning-icon icon-name="utility:chevronright" alternative-text="Proximo" title="Proximo"></lightning-icon>
+              </button>
+            </div> 
+          </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+  </div>
+  
 </template>

@@ -22,6 +22,8 @@ public class ConfirmarReservaControllerTest
         Administracao_Hotelaria__c hotel = TestUtils.criarHotel(true, cidade);
 
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        produto.Valor_Minimo__c = 0;
+        produto.Valor_Maximo__c = 9999;
         insert produto;
 
         Id catalogoPadraoId = Test.getStandardPricebookId();
@@ -190,6 +192,7 @@ public class ConfirmarReservaControllerTest
         Test.startTest();
         System.runAs(usuarioPortal)
         {
+            system.debug(usuarioPortal);
             Id idDoCaso = ConfirmarReservaController.criarProtocoloECaso();
             entrada.idDoCaso = idDoCaso;
             retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, true);

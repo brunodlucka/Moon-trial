@@ -47,6 +47,33 @@ public class CaseFactoryTest {
         System.assertEquals(caso.Status, 'Finalizado');
         System.assertEquals(caso.Categoria__c, 'Solicitação');
         System.assertEquals(caso.Tipo_de_atendimento__c, 'Receptivo');
+        System.assertEquals(caso.Origin, 'URA');
+
+        System.assertEquals(caso.AccountId, conta.Id);
+        System.assertEquals(caso.Protocolo__c, protocolo.Id);
+        System.assertEquals(caso.Assunto__c, assunto.Id);
+    }
+
+    @IsTest
+    public static void deveObterCasoDeAlteracaoHospede () {
+        String nomeDoAssunto = 'Alteracao de Hospedes';
+
+        Account conta = criarConta();
+        Contact con = new Contact(
+        FirstName='Joe',
+        LastName='Smith',
+        Phone='11123456789',
+        MobilePhone = '11999887766',
+        AccountId=conta.Id);
+        insert con;
+
+        Protocolo__c protocolo = criarProtocolo(conta.Id);
+        Administracao_de_Assuntos__c assunto = criarAssunto(nomeDoAssunto);
+
+        CaseFactory fabrica = new CaseFactory();
+
+        Case caso = fabrica.criarCasoDeAlteracaoHospede(conta.Id, protocolo.id, assunto.Id, CasoTipoDeRegistro.GERAL, con.Id);
+        System.assertEquals(caso.Status, 'Finalizado');
 
         System.assertEquals(caso.AccountId, conta.Id);
         System.assertEquals(caso.Protocolo__c, protocolo.Id);

@@ -1,7 +1,6 @@
 .card-container-class, .card-container-class-header {
     background-color: rgb(255, 255, 255);
     box-shadow: 1px 1px 4px 0px rgb(110, 110, 110);
-    cursor: pointer;
     font-size: 14px;
     font-weight: bold;
 }
@@ -21,9 +20,11 @@
     --sds-c-icon-color-foreground-default: rgb(191, 0, 0);
 }
 
-.defaultStatusClass, utilizadoStatusClass, canceladoStatusClass, confirmadoStatusClass {
+.defaultStatusClass, .utilizadoStatusClass, .canceladoStatusClass, .confirmadoStatusClass {
+    border-radius: 0;
+    border: none;
+    border-left: 2px solid rgba(110, 110, 110, 0.482);
     background-color: rgb(255, 255, 255);
-    margin-left: 2px solid rgb(192, 192, 192);
 }
 
 .utilizadoStatusClass {
@@ -36,4 +37,11 @@
 
 .canceladoStatusClass {
     color: rgb(255, 107, 107);
+}
+
+@media only screen and (max-width: 480px)  {
+    .defaultStatusClass, .utilizadoStatusClass, .canceladoStatusClass, .confirmadoStatusClass {
+        border-left: none;
+        border-top: 2px solid rgba(110, 110, 110, 0.482);
+    }
 }

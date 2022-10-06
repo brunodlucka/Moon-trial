@@ -25,6 +25,7 @@ public class CartaCreditoPdfUseCase {
                 criarNovoPdf(cartaCreditoIdsSet);
             }
             catch (Exception e) {
+                System.debug(e);
                 new Log().excecao(e);
             }
         }

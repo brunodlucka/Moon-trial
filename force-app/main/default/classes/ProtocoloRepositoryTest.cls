@@ -12,10 +12,10 @@ public class ProtocoloRepositoryTest {
 
     @isTest
     static void obterPorIdProtocolo() {
-        Protocolo__c protocolID = [SELECT ID FROM Protocolo__c];
+        Protocolo__c protocolId = [SELECT ID FROM Protocolo__c];
 
         Test.startTest();
-        Protocolo__c protocol = new ProtocoloRepository().obterPorId(protocolID.Id);
+        Protocolo__c protocol = new ProtocoloRepository().obterPorId(protocolId.Id);
         Test.stopTest();
 
         System.assert(protocol != null);
@@ -29,5 +29,27 @@ public class ProtocoloRepositoryTest {
         Test.stopTest();
 
         System.assert(protocol == null);
+    }
+    
+    @isTest
+    static void obterComContaPelosIdsTest() {
+        Protocolo__c protocolo = [SELECT ID FROM Protocolo__c];
+
+        Test.startTest();
+        List<Protocolo__c> protocolos = new ProtocoloRepository().obterComContaPelosIds(new List<Id>{protocolo.Id});
+        Test.stopTest();
+
+        System.assert(!protocolos.isEmpty());
+    }
+
+    @isTest
+    static void obterUltimoProtocoloCriadoDaContaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        Test.startTest();
+        Protocolo__c protocol = new ProtocoloRepository().obterUltimoProtocoloCriadoDa(conta);
+        Test.stopTest();
+
+        System.assert(protocol != null);
     }
 }

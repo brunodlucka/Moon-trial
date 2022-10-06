@@ -73,6 +73,7 @@ public class ParcelaSAPCalloutTest {
         Test.startTest();
         ParcelaSAPCallout.Parcela parcelaCriada = parcelaSAPCallout.criarParcela(parcela);
         Test.stopTest();
+        System.debug('parcelaCriada: ' + parcelaCriada);
 
         System.assertEquals('5015660', parcelaCriada.DocEntry);
         System.assertEquals('4319244', parcelaCriada.DocNum);

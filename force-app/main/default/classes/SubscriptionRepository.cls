@@ -39,6 +39,10 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__Contract__r.Id,
                     SBQQ__Contract__r.ContractNumber,
                     SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                    SBQQ__Contract__r.Congelamento_realizado__c,
+                    SBQQ__Contract__r.EndDate,
+                    SBQQ__Contract__r.Meses_de_congelamento__c,
+                    SBQQ__Contract__r.Data_do_congelamento__c,
                     SBQQ__SubscriptionType__c,
                     SBQQ__RenewalQuantity__c,
                     SBQQ__SubscriptionEndDate__c,
@@ -61,7 +65,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.SBQQ__Quote__c,
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
                     CreatedDate
-                FROM SBQQ__Subscription__c WHERE Id IN: subscriptionIds];
+                FROM SBQQ__Subscription__c WHERE Id IN: subscriptionIds
+                ORDER BY SBQQ__Product__r.Valor_Maximo__c];
     }
 
     public SBQQ__Subscription__c obterPorId(String subscriptionId) {
@@ -283,4 +288,17 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
     }
 
+    public List<SBQQ__Subscription__c> obterAssinaturasParaProcessoDeRetencao(Id contaId) {
+        return [SELECT 
+                    Id, 
+                    SBQQ__Contract__c,
+                    SBQQ__Contract__r.EndDate, 
+                    Data_Inicio_Prorrogacao__c,
+                    SBQQ__Contract__r.Status 
+                FROM SBQQ__Subscription__c 
+                WHERE Data_Inicio_Prorrogacao__c = null
+                AND SBQQ__Account__c =: contaId 
+                AND SBQQ__Contract__r.Status =: ContratoFilhoPickListsValues.ATIVO 
+                AND SBQQ__Contract__r.EndDate >=: Date.Today()];
+    }
 }

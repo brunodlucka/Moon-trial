@@ -163,6 +163,8 @@ public class MarcarReservaOmnibeesFacade {
             }
             Decimal valorFinal = respostaDeMarcacaoDeReserva.obterValor() * fatorCambio;
             saida.definirValor(valorFinal);
+            saida.definirFatorCambio(fatorCambio);
+
             //Fim DEFECT 2433700 - Daniel Fehnle 
 
             //Alinhado com os Funcionais que este ponto ficará comentado - Daniel Fehnle 01/09/2022
@@ -348,8 +350,10 @@ public class MarcarReservaOmnibeesFacade {
 
     }
 
-    public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
+    public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao
+    {
         private Integer codigoDoHotel;
+        private Boolean temPlanoDuplo;
 
         private Date dataDeCheckIn;
         private Date dataDeCheckOut;
@@ -396,6 +400,9 @@ public class MarcarReservaOmnibeesFacade {
         public List<HospedesOmnibees> getQuartos(){
             return hospedesDosQuartos;
         }
+        public Boolean getTemPlanoDuplo(){
+            return temPlanoDuplo;
+        }        
     }
 
     public class MarcarReservaOmnibeesFacadeInput {
@@ -466,6 +473,7 @@ public class MarcarReservaOmnibeesFacade {
 
     public class MarcarReservaOmnibeesFacadeOutput {
         private String numeroDaReserva;
+        private Decimal fatorCambio;
 
         /***********************************************/
         /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
@@ -527,6 +535,10 @@ public class MarcarReservaOmnibeesFacade {
             this.valor = valor;
         }
 
+        private void definirFatorCambio(Decimal fatorCambio) {
+            this.fatorCambio = fatorCambio;
+        }        
+
         // private void definirValorDaReserva(Decimal valorDaReserva) {
         //     this.valorDaReserva = valorDaReserva;
         // }
@@ -550,6 +562,10 @@ public class MarcarReservaOmnibeesFacade {
         public Decimal obterValor() {
             return valor;
         }
+
+        public Decimal obterFatorCambio() {
+            return fatorCambio;
+        }        
 
         public Integer obterCodigoHotel() {
             return codigoHotel;

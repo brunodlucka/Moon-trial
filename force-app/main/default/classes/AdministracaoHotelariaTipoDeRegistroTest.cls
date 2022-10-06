@@ -10,10 +10,12 @@ public class AdministracaoHotelariaTipoDeRegistroTest {
     public static void deveConterTiposDeRegistroValidos () {
         RecordType hoteis = obterTipoDeRegistro('Hoteis');
         RecordType cidades = obterTipoDeRegistro('Cidades');
+        RecordType estados = obterTipoDeRegistro('Estados');
         RecordType paises = obterTipoDeRegistro('Paises');
 
         System.assertEquals(AdministracaoHotelariaTipoDeRegistro.HOTEIS, hoteis.Id);
         System.assertEquals(AdministracaoHotelariaTipoDeRegistro.CIDADES, cidades.Id);
+        System.assertEquals(AdministracaoHotelariaTipoDeRegistro.estados, estados.Id);
         System.assertEquals(AdministracaoHotelariaTipoDeRegistro.PAISES, paises.Id);
     }
 }

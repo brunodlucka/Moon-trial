@@ -148,3 +148,14 @@ ul{
         text-overflow: ellipsis !important;
         }
 }
+
+@media screen and (max-width: 450px) {
+
+    .titleSelecionarQuartos {
+        font-size: small;
+    }
+
+    .selecaoquartos{
+        width: 100%;
+    }
+}

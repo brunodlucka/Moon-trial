@@ -15,4 +15,5 @@ public class LogTipo {
     public static final String OBTER_TOKEN_AUTENTICACAO = 'Obter Token Autenticação';
     public static final String CONSULTA_SERASA = 'Consulta Serasa';
     public static final String TAREFAS_AGENDADAS ='Tarefas Agendadas';
+    public static final String ERRO_AO_ENVIAR_EMAIL ='Erro ao Enviar E-mail';
 }

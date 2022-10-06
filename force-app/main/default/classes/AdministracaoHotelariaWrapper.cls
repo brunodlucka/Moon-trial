@@ -31,11 +31,15 @@ public class AdministracaoHotelariaWrapper {
         }
     
     	public List<HotelAmenity> obterAmenidadesHotel() {
+            System.debug('valor do campo amenidades ->' + this.admHotelaria.Amenidades__c);
+            System.debug('valor em String da String ->' + (String)this.admHotelaria.Amenidades__c);
             if(this.admHotelaria == null || this.admHotelaria.Amenidades__c == null) 
                 return new List<HotelAmenity>();
             
             String plainTexto = this.admHotelaria.Amenidades__c.stripHtmlTags();
+            System.debug('Valor tentado - > ' + plainTexto);
             Amenities amenidades = (Amenities) JSON.deserialize(plainTexto, Amenities.class);
+            System.debug(amenidades);
         	return amenidades.HotelAmenities;
     	}
     	

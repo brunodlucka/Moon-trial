@@ -20,6 +20,28 @@ public class ContactRepository extends AbstractRepository {
         return null;
     }
 
+    // Bloco Adicionado por Maximiliano Alvarenga
+    // 16/09/2022
+    public Contact obterContatoPrincipalDa(Id idConta) {
+        List<Contact> contatos = [SELECT Id,
+                                LastName,
+                                FirstName,
+                                MailingStreet, 
+                                MobilePhone,
+                                MailingCity,
+                                MailingState,
+                                MailingPostalCode,
+                                Email
+                        FROM Contact
+                        WHERE AccountId = : idConta
+                        AND Principal__c =: true];
+
+        if(contatos.size() > 0)
+            return contatos.get(0);
+
+        return null;
+    }
+    
     public Contact obterPor(String cpf) {
         List<Contact> contatos = [SELECT Id,
                                 LastName,
@@ -27,7 +49,8 @@ public class ContactRepository extends AbstractRepository {
                                 Email,
                                 CPF__c,
                                 RecordTypeId,
-                                AccountId
+                                AccountId,
+                                MobilePhone
                         FROM Contact
                         WHERE CPF__c =: cpf];
 

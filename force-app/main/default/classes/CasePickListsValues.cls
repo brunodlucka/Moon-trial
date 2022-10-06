@@ -18,6 +18,7 @@ public class CasePickListsValues {
 
     // Categoria__c
     public static final String AUTOMATICO = 'Automático';
+    public static final String SOLICITACAO = 'Solicitação';
     // Categoria__c
 
     // Status
@@ -54,4 +55,6 @@ public class CasePickListsValues {
     public static final String PARCIAL = 'Parcial';
     public static final String TOTAL = 'Total';
     //Cancelamento_Parcial_ou_Total__c
+
+    public static final String URA = 'URA';
 }

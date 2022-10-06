@@ -1,4 +1,5 @@
-public class ObterReservaOmnibeesCallout extends BaseCallOut implements CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesCallout {
+public class ObterReservaOmnibeesCallout extends BaseCallOut implements CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesCallout, 
+                                                                        AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesCallout {
     Log log;
 
     public ObterReservaOmnibeesCallout(Log log) {
@@ -29,6 +30,11 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
         this.log.salvar();
     }
 
+    public Log__c obterLog()
+    {
+        return this.log.getLog();
+    }  
+
     public class GetBookingsRequest extends RequisicaoOmnibees {
 
         public UniqueID UniqueID { get; set; }
@@ -47,7 +53,8 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
         public final string Type = 'Reservation';
     }
 
-    public class GetBookingsResponse implements CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse {
+    public class GetBookingsResponse implements CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse, 
+                                                AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse {
         public OmnibeesData.HotelReservationsType HotelReservationsType { get; set; }
         public OmnibeesData.RoomStay RoomStay { get; set; }
         public OmnibeesData.RoomStayCandidate RoomStayCandidate { get; set; }
@@ -72,16 +79,28 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
         }
 
         public OmnibeesData.GuestCountsType obterGuestCountsType() {
-            return this.RoomStayCandidate?.obterGuestCountsType();
+            if(this.RoomStayCandidate != null)
+            {
+                return this.RoomStayCandidate?.obterGuestCountsType();
+            }
+            return this.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays[0].GuestCountsType;
         }
 
         public List<OmnibeesData.RoomRate> obterRoomRates() {
-            return this.RoomStay?.obterRoomRates();
+            if(this.RoomStay != null)
+            {
+                return this.RoomStay?.obterRoomRates();
+            }
+            return this.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays[0].RoomRates;
         }
 
         public String obterNomeDoHospede() {
             return this.ResGuest?.obterNomeDoHospede();
         }
+
+        public String obterTransactionIdentifier() {
+            return this.TransactionIdentifier;
+        }        
     }
 
     public class ObterReservaOmnibeesCalloutException extends Exception {}

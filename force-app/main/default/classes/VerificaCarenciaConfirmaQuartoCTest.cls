@@ -65,7 +65,7 @@ public class VerificaCarenciaConfirmaQuartoCTest
         Test.stopTest();
         
         System.assert(resultadoVerificacao.emCarencia, 'Deveria retornar True(Está em carência)');
-    }
+	}
     
     @isTest
     static void passandoDataCheckinFormatoIncorretoNaControllerDeveRetornarErro() 
@@ -75,6 +75,8 @@ public class VerificaCarenciaConfirmaQuartoCTest
         Test.startTest();
             VerificaCarenciaConfirmaQuartoController.Carencia resultadoVerificacao = VerificaCarenciaConfirmaQuartoController.emCarencia(entrada);
         Test.stopTest();
+        
+        System.debug(resultadoVerificacao);
         System.assertEquals('ERRO', resultadoVerificacao.Status, 'Deveria retornar um erro(sem dados na Vindi)');
-    }
+	}
 }

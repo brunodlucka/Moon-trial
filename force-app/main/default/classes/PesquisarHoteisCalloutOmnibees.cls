@@ -14,7 +14,7 @@ public class PesquisarHoteisCalloutOmnibees implements
     }
 
     @TestVisible
-    private PesquisarHoteisRequisicaoOmnibees criarRequisicaoPeloCodigoDoEstado (Integer codigoDoEstado) {
+    public PesquisarHoteisRequisicaoOmnibees criarRequisicaoPeloCodigoDoEstado (Integer codigoDoEstado) {
         PesquisarHoteisRequisicaoOmnibees requisicao = new PesquisarHoteisRequisicaoOmnibees();
 
         Criteria criteria = new Criteria();
@@ -105,9 +105,9 @@ public class PesquisarHoteisCalloutOmnibees implements
     }
 
     @TestVisible
-    private class PesquisarHoteisRequisicaoOmnibees extends RequisicaoOmnibees {
+    public class PesquisarHoteisRequisicaoOmnibees extends RequisicaoOmnibees {
         @TestVisible
-        private Criteria Criteria;
+        private Criteria Criteria; 
 
         private void definirCriteria (Criteria criteria) {
             this.Criteria = criteria;
@@ -150,7 +150,7 @@ public class PesquisarHoteisCalloutOmnibees implements
     }
 
     @TestVisible
-    private class PesquisarHoteisRespostaOmnibees implements 
+    public class PesquisarHoteisRespostaOmnibees implements 
         SincronizarHotelariaUseCase.PesquisarHoteisRespostaOmnibees,
         ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesResponse
     {
@@ -169,16 +169,17 @@ public class PesquisarHoteisCalloutOmnibees implements
         }
     }
 
-    private class PropertiesType {
-        private List<Property> Properties; 
+    public class PropertiesType {
+        public List<Property> Properties; 
 
-        private List<Property> obterPropriedades () {
+        public List<Property> obterPropriedades () {
             return Properties;
         }
     }
 
     @TestVisible
-    private class Property implements SincronizarHotelariaUseCase.PropriedadeOmnibees {
+    public class Property implements SincronizarHotelariaUseCase.PropriedadeOmnibees , BatchInternationalHotels.PropriedadeOmnibees {
+        
         private Address Address;
         private HotelRef HotelRef;
         private VendorMessagesType VendorMessagesType;
@@ -219,6 +220,10 @@ public class PesquisarHoteisCalloutOmnibees implements
         public Integer obterCodigoDoPais () {
             return Address.obterCodigoDoPais();
         }
+
+        public String obterEnderecoHotel () {
+            return Address.obterEnderecoHotel();
+        }        
 
         public Policy obterPoliticas() {
             return this.Policy;
@@ -268,6 +273,10 @@ public class PesquisarHoteisCalloutOmnibees implements
         public Integer obterCodigoDoPais () {
             return CountryCode;
         }
+
+        public String obterEnderecoHotel () {
+            return AddressLine;
+        }        
     }
 
     @TestVisible

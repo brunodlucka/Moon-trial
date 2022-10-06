@@ -41,6 +41,7 @@ public class AssetRepositoryTest {
 
         Test.startTest();
         List<Asset> listaAssets = new AssetRepository().obterPor(listaIdTeste);
+        System.debug(listaAssets);
         Test.stopTest();
 
         System.assertEquals(7, listaAssets.size());
@@ -54,6 +55,7 @@ public class AssetRepositoryTest {
 
         Test.startTest();
         List<Asset> listaAssets = new AssetRepository().obterPor(listaIdTeste, new List<String>{AssetPickListsValues.INDISPONIVEL});
+        System.debug(listaAssets);
         Test.stopTest();
 
         System.assertEquals(7, listaAssets.size());

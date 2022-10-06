@@ -37,6 +37,7 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
                 new ErroAoObterDescricaoDeHoteisOmnibeesCalloutStub(), new HorariosDeHoteisOmnibeesCallOutStub()).executar(new RequisicaoStub());
         } 
         catch (Exception ex) {
+            System.debug('excecao >>>> ' + ex);
             System.assert(ex.getMessage().contains('Ocorreu um erro ao obter informações do hotel'));
         }
     }
@@ -48,6 +49,7 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
                 new DescricaoDeHoteisOmnibeesCalloutStub(), new ErroAoObterHorariosDeHoteisOmnibeesCallOutStub()).executar(new RequisicaoStub());
         } 
         catch (Exception ex) {
+            System.debug('excecao >>>> ' + ex);
             System.assert(ex.getMessage().contains('Ocorreu um erro ao buscar os horários de check-in e check-out'));
         }
     }
@@ -95,6 +97,7 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
         public Integer obterIdQuarto() {return 1645;}
         public List<String> obterRoomAmenities() {return new List<String>{'Ar Condicionado', 'Telefone', 'Área de Estar', 'Frigobar'};}
         public List<String> obterDescription() {return new List<String>{'Descrição 1', 'Descrição 2', 'Descrição 3', 'Descrição 4'};}
+        public List<String> obterUrlImg() {return new List<String>{'https://imagem.com/Images/1/Property/12.jpg', 'https://imagem.com/Images/1/Property/13.jpg', 'https://imagem.com/Images/1/Property/14.jpg', 'https://imagem.com/Images/1/Property/15.jpg'};}
     }
 
     public class HorariosDeHoteisOmnibeesCallOutStub implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesCallOut {

@@ -82,6 +82,8 @@ public class ProrrogacaoContratoControllerTest {
         test.stopTest();
 
         Asset assetTeste = [Select Id, Name, SBQQ__SubscriptionEndDate__c, Data_Validade_Fim__c From Asset Where SBQQ__CurrentSubscription__c =: assinaturaAtual.Id limit 1];
+        System.debug(assetTeste);
+
         System.assertEquals(assinaturaAtual.SBQQ__SubscriptionEndDate__c.addMonths(CICLOS), assetTeste.Data_Validade_Fim__c);
     }
 }

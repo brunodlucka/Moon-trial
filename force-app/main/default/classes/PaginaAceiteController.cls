@@ -5,6 +5,7 @@ public without sharing class PaginaAceiteController {
     @AuraEnabled
     public static PaginaAceiteDTO obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
         try {
+            System.debug('>>>' + quoteId);
             SBQQ__Quote__c cotacao = new QuoteRepository().obterPorId(quoteId);
             if(cotacao == null)
                 throw new GenericException('Cotação não encontrada!');
@@ -25,6 +26,7 @@ public without sharing class PaginaAceiteController {
     @AuraEnabled
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
+            System.debug('>>>' + Json.serialize(paginaAceite));
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
             if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
                 resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();

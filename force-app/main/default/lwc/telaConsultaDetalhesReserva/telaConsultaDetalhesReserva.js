@@ -3,10 +3,23 @@ import telaDeResgateDiariasTitulo from'@salesforce/label/c.telaDeResgateDiariasT
 import telaDeResgateDiariasPalavraAdultos from'@salesforce/label/c.telaDeResgateDiariasPalavraAdultos';
 import telaDeResgateDiariasPalavraCriancas from'@salesforce/label/c.telaDeResgateDiariasPalavraCriancas';
 import telaDeResgateDiariasPalavraQuartos from'@salesforce/label/c.telaDeResgateDiariasPalavraQuartos';
+import telaDeResgateDiariasTabelaColunaAssinatura from '@salesforce/label/c.telaDeResgateDiariasTabelaColunaAssinatura';
+import telaDeResgateDiariasTabelaColunaValidadeDiarias from '@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias';
+import telaDeResgateDiariasTabelaColunaPlano from '@salesforce/label/c.telaDeResgateDiariasTabelaColunaPlano';
+import telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas from '@salesforce/label/c.telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas';
+import telaDeDetalhesDaReservaNumeroDaReserva from '@salesforce/label/c.telaDeDetalhesDaReservaNumeroDaReserva';
+import telaDeDetalhesDaReservaBotaoAlterarReserva from '@salesforce/label/c.telaDeDetalhesDaReservaBotaoAlterarReserva';
+import telaDeDetalhesDaReservaBotaoCancelarReserva from '@salesforce/label/c.telaDeDetalhesDaReservaBotaoCancelarReserva';
+import telaDeDetalhesDaReservaBotaoVoltarReservas from '@salesforce/label/c.telaDeDetalhesDaReservaBotaoVoltarReservas';
+import telaDeDetalhesDaReservaQuartosSelecionados from '@salesforce/label/c.telaDeDetalhesDaReservaQuartosSelecionados';
+import telaDeDetalhesDaReservaQuantidadeDeQuartos from '@salesforce/label/c.telaDeDetalhesDaReservaQuantidadeDeQuartos';
+import telaDeDetalhesDaReservaHospedes from '@salesforce/label/c.telaDeDetalhesDaReservaHospedes';
+import telaDeDetalhesDaReservaNome from '@salesforce/label/c.telaDeDetalhesDaReservaNome';
 import nomeArquivoVoucherReserva from'@salesforce/label/c.nomeArquivoVoucherReserva';
+import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais'; 
 import obterInformacoesResgate from '@salesforce/apex/DetalhesConsultaReservaController.obter';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
-//import verificarTipoDeCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.verificarTipoDeCancelamento';
+import verificarTipoDeCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.verificarTipoDeCancelamento';
 import gerarVoucher from '@salesforce/apex/DetalhesConsultaReservaController.gerarVoucherEmBase64';
 import { toastErro, toastAviso, toastSucesso } from 'c/showToast';
 import { loadScript } from 'lightning/platformResourceLoader';
@@ -15,6 +28,16 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 import downloadjs from '@salesforce/resourceUrl/downloadjs';
 import { CurrentPageReference } from 'lightning/navigation';
 import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
+import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
+
+import FORM_FACTOR from '@salesforce/client/formFactor';
+
+//import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
+
+
+//import alteracaoDisponivel from '@salesforce/apex/AlterarReservaOmnibeesController.alteracaoDisponivel';
+//import iniciarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.iniciarAlteracao';
+//import confirmarOuCancelarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.confirmarOuCancelarAlteracao';
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado.";
 const DATA_APPLICATION = "data:application/pdf;base64,";
@@ -36,22 +59,30 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @track exibirModalDeCancelamento = false;
     @api resgate;
     @api numeroDaReserva;
+    @api minhasReservas;
+    @api dtAtualMaiorCancelamento;
 
+    @track parametrosEntradaAlterarReservas; // Max
+    
     @track cancelamentoComMulta = false;
     @track cancelamentoSemMulta = false;
     @track cancelamentoBloqueado = false;
     botaoVoltarVisivel;
+    botaoCancelarAlterarVisivel;
     
     @api recordId;
     informacoesQuarto;
     modalAlterarReservaIsOpen = false;
     modalEditarHospedesIsOpen = false;
+    modalEditarCheckinCheckout = false;
+    editarCheckinCheckout = false;
     telaConsulta = true;
     modo=1;
     
     quantidadeQuartos;
     quantidadeAdultos;
     quantidadeCriancas;
+    idadesDasCriancas;
     quantidadeDeDiariasUtilizadas = [];
     planosDasDiarias = [];
     validadeDasDiarias = [];
@@ -63,12 +94,29 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }
     }
 
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
+    }
+
     labels = {
         telaDeResgateDiariasTitulo,
+        telaDeResgateDiariasMensagemPontosTotais,
         telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas,
-        telaDeResgateDiariasPalavraQuartos
-     };
+        telaDeResgateDiariasPalavraQuartos,
+        telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas,
+        telaDeDetalhesDaReservaNumeroDaReserva,
+        telaDeDetalhesDaReservaBotaoAlterarReserva,
+        telaDeDetalhesDaReservaBotaoCancelarReserva,
+        telaDeDetalhesDaReservaBotaoVoltarReservas,
+        telaDeDetalhesDaReservaQuartosSelecionados,
+        telaDeDetalhesDaReservaQuantidadeDeQuartos,
+        telaDeDetalhesDaReservaHospedes,
+        telaDeDetalhesDaReservaNome,
+        telaDeResgateDiariasTabelaColunaAssinatura,
+        telaDeResgateDiariasTabelaColunaValidadeDiarias,
+        telaDeResgateDiariasTabelaColunaPlano
+    };
 
     connectedCallback() {
         console.log('connectedCallback: ' + this.isCommunity());
@@ -136,9 +184,11 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     obterInformacoesResgate() {
         this.loadSpinner = true;
+        console.log('this.recordId ', this.recordId)
         obterInformacoesResgate({resgateId : this.recordId, numeroDaReserva : this.numeroDaReserva})
         .then(result => {
             this.resgate = result.resgate;
+            this.dtAtualMaiorCancelamento = result.dataAtualMaiorCancelamento;
             this.checkIn = result.checkIn;
             this.checkOut = result.checkOut;
             this.hospedes = result.hospedes;
@@ -146,7 +196,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
-            
+            console.log('result ', JSON.parse(JSON.stringify(this.quartosSelecionados)))
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
@@ -154,18 +204,24 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             //this.carregouDados = true;
         }).catch(error => {
             console.log('ERRO:' + error);
+
+        }).finally(() => {
+            this.loadSpinner = false;
         });
     }
 
     verificarStatusDaReserva() {
         if(this.resgate.Status__c.includes("Confirmado")){
             this.StatusClass = 'confirmadoStatusClass';
+            this.botaoCancelarAlterarVisivel = true;
         }
         else if(this.resgate.Status__c.includes("Cancelado")) {
             this.StatusClass = 'canceladoStatusClass';
+            this.botaoCancelarAlterarVisivel = false;
         }
         else if(this.resgate.Status__c.includes("Utilizado")) {
             this.StatusClass = 'utilizadoStatusClass';
+            this.botaoCancelarAlterarVisivel = false;
         }
     }
 
@@ -190,15 +246,27 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
         .then(result => {
             this.informacoesQuarto = result;
+            console.log('this.informacoesQuarto: ' + JSON.stringify(result))
             this.atribuirOcupacaoMaximaDosQuartos();
             this.atribuirIconeOcupacaoMaxima();
             this.obterListaDivididaDeComodidades();
+            this.obterImagensDoQuarto();
             this.carregouDados = true
         }).catch(error => {
             console.log('ERRO:' + error);
         }).finally(() => {
             this.loadSpinner = false;
         });
+    }
+
+    obterImagensDoQuarto() {
+        this.quartosSelecionados.forEach(quartoSelecionado =>{
+            this.informacoesQuarto.quartos.forEach(quarto=>{
+                if(quarto.idQuarto == quartoSelecionado.IdQuarto) {
+                    quartoSelecionado.imagens = quarto.urlImagens;
+                }
+            })
+        })
     }
 
     obterListaDivididaDeComodidades() {
@@ -247,6 +315,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         this.quantidadeQuartos = result.itensDeResgate.length;
         let adulto = 0;
         let  crianca = 0;
+        const idadesDasCriancas = [];
 
         result.hospedes.forEach(hospede => {
             if( hospede.Tipo__c == 'Adulto'){
@@ -254,16 +323,41 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             }
             else if( hospede.Tipo__c == 'Criança') {
                 crianca = crianca + 1;
+                idadesDasCriancas.push(hospede.Idade__c);
             }
         });
 
         this.quantidadeAdultos = adulto;
         this.quantidadeCriancas = crianca;
-
+        this.idadesDasCriancas = idadesDasCriancas;
     }
 
-    alterarReservaOnclick() {
+    async alterarReservaOnclick() {
+        this.parametrosEntradaAlterarReservas = {
+            codigoDoHotel: this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+            dataDeCheckIn: this.checkIn, //ok
+            dataDeCheckOut: this.checkOut, //ok
+            numeroDaReserva: this.numeroDaReserva,
+            numeroDaReservaNoResgate : this.resgate.Numero_da_reserva__c,
+            hospedes: this.hospedes, //ok
+            quartos: this.quartosSelecionados, //ok
+            _recordId: this.recordId, //ok
+            dadosDiaria: this.dadosDiaria, //ok
+            resgate: this.resgate, //ok
+            itensDeResgate: this.itensDeResgate, //ok
+        }
+
+        // this.AlteracaoViavel = resultGetBookings.AlteracaoViavel;
+        // this.CustoAlteracao = resultGetBookings.CustoAlteracao;
+        // this.RoomRates = resultGetBookings.RoomRates;
+        if(this.dtAtualMaiorCancelamento)
+        {
+            this.erroAlterarData = msgAlteracaoDeReservaDataAtualMaiorDataCancelamento;
+            this.modalEditarCheckinCheckout = true;
+            return;
+        }
         this.modalAlterarReservaIsOpen = true;
+        
     }
 
     cancelarReservaOnClick() {
@@ -280,7 +374,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         verificarTipoDeCancelamento({resgateId : this.resgate.Id})
 
         .then(result => {
-            console.log('Retorno >>>> ' + JSON.stringify(result));
             if(result.cancelamentoBloqueado) {
                 this.cancelamentoBloqueado = true;
                 // this.loadSpinner = false;
@@ -296,68 +389,19 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
 
         .catch(error => {
-            toastErro('Erro inesperado', this, error);
+            toastErro(ERRO_INESPERADO_MSG, this, error);
         })
 
         .finally(() => {
             // this.loadSpinner = false;
         });
     }
-
-    /* verificarTipoCancelamento() {
-        let hoje = new Date();
-        let dataCheckIn = this.transformarDataFormatoStringParaFormatoData(this.checkIn);
-        let dataCancelamentoSemMulta = this.addDays(dataCheckIn,-1);
-
-        if(hoje >= dataCheckIn) {
-            this.cancelamentoBloqueado = true;
-            return;
-        }
-
-        if(dataCancelamentoSemMulta >= hoje) {
-            this.cancelamentoSemMulta = true;
-        }
-        else {
-            this.cancelamentoComMulta = true;
-        }
-
-        // if(hoje < dataCheckIn) {
-        //     if(dataCancelamentoSemMulta >= hoje) {
-        //         console.log('CANCELAMENTO SEM MULTA');
-        //         this.cancelamentoSemMulta = true;
-        //     }
-        //     else {
-        //         console.log('CANCELAMENTO COM MULTA');
-        //         this.cancelamentoComMulta = true;
-        //     }
-
-        // }else {
-        //     console.log('CANCELAMENTO PROIBIDO');
-        //     this.cancelamentoBloqueado = true;
-        // }
-    } */
-
-    transformarDataFormatoStringParaFormatoData(dataString) {
-        let dataFormatoString = dataString.toString();
-        let [dia, mes, ano] = dataFormatoString.split('/').map(Number);
-        let data = new Date(ano,mes-1,dia);
-        return data;
-    }
-
-    addDays(date, days)  {
-        const copy = new Date(Number(date))
-        copy.setDate(date.getDate() + days)
-        return copy
-    }
-
-    handleModalClose(event) {
+    
+    fechaModais(event) {
         console.log(event.detail);
         this.modalAlterarReservaIsOpen = event.detail.modalAlterarReservaIsOpen;
         this.modalEditarHospedesIsOpen = event.detail.modalEditarHospedesIsOpen;
-    }
-
-    closeModalEditHospede(event) {
-        this.modalEditarHospedesIsOpen = event.detail;
+        this.editarCheckinCheckout = event.detail.modalEditarData;
     }
 
     fecharModalDeCancelamento(event) {
@@ -384,4 +428,126 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }
 
     }
+
+    // Alterar Data Checkin Checkout
+    dataCheckIn;
+    dataCheckOut;
+    AlteracaoViavel;
+    CustoAlteracao;
+    erroAlterarData;
+    sucessoAlteracao;
+    telaPagamento;
+    telaFinal;
+
+    hotel;
+    informacoesAdicionaisDoHotel;
+    pontosTotaisQuartos = 0;
+    diferencaDePontos = 0;
+    quartosEscolhidos = [];
+    erroNaoPodeAlterarData;
+
+    get tituloTela(){
+        if(this.editarCheckinCheckout) {
+            return 'Alterar Data de Checkin e Checkout';
+        }
+
+        return this.labels.telaDeResgateDiariasTitulo;
+    }
+
+    get hospedesDosQuartos() {
+        let quartos = [];
+
+        for(let hospede of this.hospedes) {
+            let quartoIndex = hospede.Quarto__c - 1;
+            let quarto = {
+                adultos: 0, 
+                criancas: []
+            } 
+
+            if(quartos[quartoIndex]) {
+                quarto = quartos[quartoIndex]
+            }
+
+            if(hospede.Tipo__c == 'Adulto') {
+                quarto.adultos = quarto.adultos + 1;
+            }
+            else {
+                quarto.criancas.push({
+                    idade : hospede.Idade__c
+                })
+            }
+
+            quartos[quartoIndex] = quarto;
+        }
+
+        return quartos;
+    }
+
+    get hospedesNomeados() {
+        let quartos = [];
+
+        for(let hospede of this.hospedes) {
+            let quartoIndex = hospede.Quarto__c - 1;
+            let quarto = {
+                adultos: [], 
+                criancas: []
+            } 
+
+            if(quartos[quartoIndex]) {
+                quarto = quartos[quartoIndex]
+            }
+
+            if(hospede.Tipo__c == 'Adulto') {
+                quarto.adultos.push({
+                    nome: hospede.Name,
+                    principal: hospede.principal__c,
+                });
+            }
+            else {
+                quarto.criancas.push({
+                    nome: hospede.Name,
+                    idade : hospede.Idade__c
+                })
+            }
+
+            quartos[quartoIndex] = quarto;
+        }
+
+        return quartos;
+    }
+
+    get mostrarBotoesTelaConsulta() {
+        if(this.editarCheckinCheckout || !this.telaConsulta) {
+            return false;
+        }
+
+        return true;
+    }
+
+    alterarReservaEvent() {
+        console.log('alterar reserva')
+        try {
+            this.telaPagamento = false;
+            this.sucessoAlteracao = true;;
+            this.telaFinal = true;
+        } catch (error) {
+            this.sucessoAlteracao = false;
+            this.erroAlterarData = false;
+            
+        }
+    }
+
+    converterParaData(string) {
+        if (string == null) {
+            return null;
+        }
+
+        const [ano, mes, dia] = string.split('-');
+
+        if (ano == null || mes == null || dia == null) {
+            return null;
+        }
+
+        return new Date(ano, mes - 1, dia);
+    }    
 }

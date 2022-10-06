@@ -29,6 +29,8 @@ public class UpgradeAssinaturaVindiUseCase {
 
     public void iniciar() {
         SBQQ__Subscription__c assinaturaAntiga = subscriptionRepo.obterPorId(this.parametros.assinaturaId);
+        System.debug(assinaturaAntiga);
+        System.debug(this.parametros.linhaNovaCotacao);
         atualizarQuantidadeDoProdutoAtualCallout(assinaturaAntiga, this.parametros.linhaNovaCotacao);
 
         String idAssinaturaVindi = parametros.linhaNovaCotacao.SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c;
@@ -63,8 +65,11 @@ public class UpgradeAssinaturaVindiUseCase {
 
     private void atualizarQuantidadeDoProdutoAtualCallout(SBQQ__Subscription__c assinaturaAntiga, SBQQ__QuoteLine__c quoteLineAtual) {
         ProdutoAssinaturaVindiCallout.ProductItemBase productItem = new ProdutoAssinaturaVindiCallout.ProductItemBase();
+        System.debug('Id Vindi do Item da Assinatura salvo na Linha de Cotação >>> ' + assinaturaAntiga.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
         productItem.id = assinaturaAntiga.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
         productItem.status = ATIVO;
+        system.debug(assinaturaAntiga.SBQQ__Quantity__c);
+        system.debug(quoteLineAtual.SBQQ__Quantity__c);
         if (assinaturaAntiga.SBQQ__Quantity__c - quoteLineAtual.SBQQ__Quantity__c > 0) {
             productItem.quantity = Integer.valueof(assinaturaAntiga.SBQQ__Quantity__c - quoteLineAtual.SBQQ__Quantity__c);
         } else {

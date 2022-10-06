@@ -52,7 +52,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         Administracao_Hotelaria__c hotel = criarHotel('Hotel Cert 1010', cidadeSp.Id, '1234');
         insert hotel;
 
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeSp.Id_da_cidade_Omnibees__c), CIDADE);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeSp.Id_da_cidade_Omnibees__c), CIDADE, true);
 
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase(
             new DisponibilidadeHoteisOmnibeesCalloutStub(),
@@ -84,7 +84,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
     @isTest
     public static void requisicaoDeveConterDadosValidosTest() {
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(123456, CIDADE);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(123456, CIDADE, true);
 
         System.assertEquals(123456, requisicao.getCodigoDaCidade(), 'O codigo da cidade deveria ser 123456');
         System.assertEquals(null, requisicao.getCodigoDoHotel(), 'O codigo do hotel deveria ser nulo');
@@ -98,7 +98,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
     @isTest
     public static void requisicaoComCodigoDoHotelDeveConterDadosValidosTest() {
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(1054, HOTEL);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(1054, HOTEL, true);
 
         System.assertEquals(null, requisicao.getCodigoDaCidade(), 'O codigo da cidade deveria ser nulo');
         System.assertEquals(1054, requisicao.getCodigoDoHotel(), 'O codigo do hotel deveria ser 1054');
@@ -114,7 +114,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     public static void nenhumHotelEncontradoTest() {
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new NenhumHotelDisponivelOmnibeesCalloutStub(),
-            new AdministracaoHotelariaRepository()).executar(new Requisicao(10, CIDADE));
+            new AdministracaoHotelariaRepository()).executar(new Requisicao(10, CIDADE, true));
 
         System.assert(detalhesDosHoteis.isEmpty(), 'Deveria retornar uma lista vazia');
     }
@@ -128,7 +128,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         Administracao_Hotelaria__c hotelCopacabanaPalace = criarHotel('Copacabana Palace', cidadeRioDeJaneiro.Id, '5678');
         insert new List<Administracao_Hotelaria__c>{hotelTangara, hotelCopacabanaPalace};
 
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE, true);
 
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new MaisDeUmHotelDisponivelOmnibeesCalloutStub(),
@@ -171,7 +171,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         List<Administracao_Hotelaria__c> hoteis = obterTodosOsHoteisEncontrados();
 
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE, true);
 
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new MaisDeUmHotelDisponivelOmnibeesCalloutStub(),
@@ -185,7 +185,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         Administracao_Hotelaria__c hotelCert = criarHotel('Hotel Cert 1054', obterPrimeiraCidadeEncontrada().Id, '1054');
         insert hotelCert;
 
-        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(hotelCert.Id_do_Hotel_Omnibees__c), HOTEL);
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(hotelCert.Id_do_Hotel_Omnibees__c), HOTEL, true);
 
         List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase(
             new HotelCertDisponivelOmnibeesCalloutStub(),
@@ -208,7 +208,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             new AdministracaoHotelariaRepository()
         );
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> resposta = obterDisponiblidadeHoteisOmnibeesUseCase.executar(new Requisicao(9581, HOTEL));
+        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> resposta = obterDisponiblidadeHoteisOmnibeesUseCase.executar(new Requisicao(9581, HOTEL, true));
 
         System.assert(resposta.isEmpty());
     }
@@ -337,10 +337,12 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     private class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
         private Integer codigo;
         private String pesquisarPor;
+        private Boolean temPlanoDuplo;
 
-        public Requisicao(Integer codigo, String pesquisarPor) {
+        public Requisicao(Integer codigo, String pesquisarPor, Boolean temPlanoDuplo) {
             this.codigo = codigo;
             this.pesquisarPor = pesquisarPor;
+            this.temPlanoDuplo= temPlanoDuplo;
         }
 
         public Integer getCodigoDaCidade() {
@@ -368,6 +370,9 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<Quarto> getQuartos() {
             return new List<Quarto>{new Quarto()};
         }
+        public Boolean getTemPlanoDuplo(){
+            return temPlanoDuplo;
+        }        
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
