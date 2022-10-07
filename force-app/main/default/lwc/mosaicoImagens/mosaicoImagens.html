@@ -1,39 +1,42 @@
 <!-- sldsValidatorIgnore -->
 <template>
   <div class="slds-show_medium">
-    <template if:true={modo2}>
-      <div class="galeria" onclick={abrirModal}>
-        <div class="img01"><img src={modo2imagem1}></div>
-        <div class="img02">
-          <img class="i01" src={modo2imagem2}>
-          <img class="i02" src={modo2imagem3}>
-        </div>
-      </div>
-    </template>
+
     <template if:true={modo1}>
-      <div class="container">
-        <div class="slds-grid slds-wrap image-grid" onclick={abrirModal}>
-          <div class="slds-col slds-size_12-of-12 div-mosaico">
-            <img class="mosaico-imagem" src={modo1imagem1}>
-          </div>
-          <div class="slds-col slds-size_4-of-12 div-mosaico">
-            <img class="mosaico-imagem" src={modo1imagem2}>
-          </div>
-          <div class="slds-col slds-size_4-of-12 div-mosaico">
-            <img class="mosaico-imagem" src={modo1imagem3}>
-          </div>
-          <div class="slds-col slds-size_4-of-12 div-mosaico">
-            <img class="mosaico-imagem" src={modo1imagem4}>
-          </div>
+      <div class="galeria">
+        <div class="v-stretch">
+            <img src={modo1imagem1} alt="" onclick={abrirModal} data-indice="0">
+        </div>
+        <div>
+            <img src={modo1imagem2} alt="" onclick={abrirModal} data-indice="1">
+        </div>
+        <div>
+            <img src={modo1imagem3} alt="" onclick={abrirModal} data-indice="2">
+        </div>
+    </div>
+    </template>
+
+    <template if:true={modo2}>
+      <div class="galeria-menor">
+        <div class="v-stretch">
+          <img src={modo2imagem1} onclick={abrirModal} data-indice="0">
+        </div>
+        <div>
+          <img src={modo2imagem2} onclick={abrirModal} data-indice="1">
+        </div>
+        <div>
+          <img src={modo2imagem3} onclick={abrirModal} data-indice="2">
         </div>
       </div>
     </template>
 
-    <template if:false={modalFechado}>
+    <!-- <template if:false={modalFechado}>
       <c-carrousel-de-imagens imagens={imagens} onfechado={fecharModal} modo={modo} imagemhotel={imagemhotel} imagensquarto={imagensquarto}></c-carrousel-de-imagens>
-    </template>
+    </template> -->
   </div>
-  
+
+
+  <!-- Mobile -->
   <div class="slds-hide_medium">
     <lightning-layout horizontal-align="center">
       <lightning-layout-item size="12">
@@ -63,7 +66,7 @@
         </div>
       </lightning-layout-item>
     </lightning-layout>
-
+<!-- 
     <template if:true={abrirModalImagem}>
       <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
         <div class="slds-modal__container">
@@ -84,7 +87,9 @@
         </div>
       </section>
       <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
-    </template>
+    </template> -->
   </div>
+
+  <!-- Fim - Mobile -->
   
 </template>
