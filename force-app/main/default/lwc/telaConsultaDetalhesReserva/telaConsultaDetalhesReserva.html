@@ -74,6 +74,12 @@
                             </template>
                         </lightning-layout-item>
                     </template>
+
+                    <!-- Imagens do hotel -->
+                    <lightning-layout-item size="12" style="padding-bottom: 20px;">
+                        <c-mosaico-imagens modo={modo1} imagemhotel={urlsDasImagensDoHotel}></c-mosaico-imagens>
+                    </lightning-layout-item>
+
                     <!-- Header - Lista de assinaturas --> 
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
                         <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
@@ -130,7 +136,7 @@
                                             </lightning-layout-item>
                                             <br>
                                             <lightning-layout-item style="padding-top: 10px;" size="12">
-                                                <c-mosaico-imagens imagensquarto={quarto.imagens}  modo={modo}></c-mosaico-imagens>
+                                                <c-mosaico-imagens modo={modo} imagensquarto={quarto.urlsDasImagensDoQuarto}></c-mosaico-imagens>
                                             </lightning-layout-item>
                                             <br>
                                             <lightning-layout-item size="12" class="descriptionRoom slds-p-top_small slds-p-bottom_small">
@@ -231,6 +237,7 @@
                     </lightning-layout-item>
                 </lightning-layout>
             </template>
+
             <!-- Versao Mobile -->
             <template if:true={isMobile}>
                 <lightning-layout multiple-rows class="slds-m-around_large marginTela">
@@ -265,6 +272,12 @@
                             <span> {quantidadeAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {quantidadeCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
                         </lightning-layout-item>
                     </lightning-layout-item>
+
+                    <!-- Imagens do hotel -->
+                    <lightning-layout-item size="12" style="padding-bottom: 20px;">
+                        <c-mosaico-imagens modo={modo1} imagemhotel={urlsDasImagensDoHotel}></c-mosaico-imagens>
+                    </lightning-layout-item>
+
                     <!-- Header - Lista de assinaturas --> 
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
                         <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
@@ -310,7 +323,7 @@
                                             </lightning-layout-item>
                                             <br>
                                             <lightning-layout-item style="padding-top: 10px;" size="12">
-                                                <c-mosaico-imagens imagensquarto={quarto.imagens}  modo={modo}></c-mosaico-imagens>
+                                                <c-mosaico-imagens modo={modo} imagensquarto={quarto.urlsDasImagensDoQuarto}></c-mosaico-imagens>
                                             </lightning-layout-item>
                                             <br>
                                             <lightning-layout-item size="12" class="descriptionRoom slds-p-top_small slds-p-bottom_small">

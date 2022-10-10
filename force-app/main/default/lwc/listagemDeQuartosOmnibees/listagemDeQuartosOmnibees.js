@@ -31,7 +31,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     ratePlanId;
     verMaisComodidades = false;
     labelShowMore = 'Show More'
-    modo = 1;
+    modo = 2;
     clienteComunidade;
 
     marcandoReserva = false;
