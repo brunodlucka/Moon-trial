@@ -39,30 +39,43 @@
                                     <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
                                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3"
                                             class="slds-p-horizontal_small slds-p-top_small alinharEsquerda">
-                                            <span class="descriptiveText">{quarto.RoomName}</span>
-                                            <br>
-                                            <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
-                                            <br>
-                                            <span class="descriptionRoom">{quarto.Description}</span>
-                                            <br>
-                                            <br>
-                                            <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
-                                                <li key={comodidadeInicial}>
-                                                    <span class="roomAmenities">● {comodidadeInicial}</span>
-                                                    <br>
-                                                </li>
-                                            </template>
-                                            <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais}
-                                                for:item="comodidadesVerMais">
-                                                <li key={comodidadesVerMais}>
-                                                    <span class="roomAmenities">● {comodidadesVerMais}</span>
-                                                </li>
-                                            </template>
-                                            <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.RoomID}
-                                                onclick={verTodasComodidadesTelaListagemHoteis} variant="base" class="slds-button botaoVerTodos"
-                                                label={quarto.labelVerMais}>
-                                            </lightning-button>
+
+                                            <lightning-layout multiple-rows="">
+                                                <lightning-layout-item size="12">
+                                                    <span class="descriptiveText">{quarto.RoomName}</span>
+                                                </lightning-layout-item>
+
+                                                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                    <c-mosaico-imagens imagensquarto={quarto.urlImagens} modo={modo}></c-mosaico-imagens>
+                                                </lightning-layout-item>
+
+                                                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                    <span class="descriptionRoom">{quarto.Description}</span>
+                                                </lightning-layout-item>
+
+                                                <br>
+                                                <lightning-layout-item>
+                                                    <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
+                                                        <li key={comodidadeInicial}>
+                                                            <span class="roomAmenities">● {comodidadeInicial}</span>
+                                                            <br>
+                                                        </li>
+                                                    </template>
+                                                    <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais}
+                                                        for:item="comodidadesVerMais">
+                                                        <li key={comodidadesVerMais}>
+                                                            <span class="roomAmenities">● {comodidadesVerMais}</span>
+                                                        </li>
+                                                    </template>
+                                                    <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.RoomID}
+                                                        onclick={verTodasComodidadesTelaListagemHoteis} variant="base" class="slds-button botaoVerTodos"
+                                                        label={quarto.labelVerMais}>
+                                                    </lightning-button>
+                                                </lightning-layout-item>
+                                            </lightning-layout>
+
                                         </lightning-layout-item>
+
                                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="9" large-device-size="9"
                                             class="divListaColunaDireita">
                                             <ul class="ultimo-elemento">

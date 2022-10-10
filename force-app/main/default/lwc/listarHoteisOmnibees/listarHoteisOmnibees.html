@@ -5,7 +5,7 @@
         <lightning-spinner class="slds-align_absolute-center" alternative-text="Carregando quartos..." size="small"></lightning-spinner>
     </template>
 
-    <lightning-card>
+    <lightning-card data-id="topoDaPagina">
         <template if:true={temHoteis}>
             <div class="nome-hotel slds-p-left_small">
                 <template if:true={somenteUmHotel}>
@@ -23,7 +23,8 @@
 
                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="3"
                                 large-device-size="3" class="slds-p-around_small">
-                                <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel">
+                                <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel" 
+                                    onclick={handleClick} data-indice-do-hotel={indiceDoHotel}>
                             </lightning-layout-item>
 
                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="7"

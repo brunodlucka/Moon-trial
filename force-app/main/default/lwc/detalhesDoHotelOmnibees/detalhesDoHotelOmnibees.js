@@ -11,7 +11,7 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
     horarioCheckInFormatado;
     horarioCheckOutFormatado;
     @api moverParaSelecaoDeQuartos = false;
-    modo=2;
+    modo=1;
 
     connectedCallback() {
         try {
