@@ -58,6 +58,7 @@ public class OmnibeesData {
     public class GuestCount {
         public Integer AgeQualifyCode { get; set; }
         public Integer Count { get; set; }
+        public Integer Age { get; set; }
         public List<Integer> ResGuestRPH;
 
         public void setAgeQualifyCode (Integer ageQualifyCode) {
@@ -67,6 +68,10 @@ public class OmnibeesData {
         public void setCount (Integer count) {
             this.Count = count;
         }
+
+        public void setAge (Integer age) {
+            this.Age = age;
+        }        
 
         public void setResGuestRPH (List<Integer> resGuestRPH) {
             this.ResGuestRPH = resGuestRPH;
@@ -592,6 +597,22 @@ public class OmnibeesData {
             return Total.getAmountBeforeTax();
         }
 
+        public Integer obterNumeroAdultos () {
+            return TPA_Extensions.OccupationFor.Adults;
+        }
+
+        public Boolean getAmountIncludingMarkup () {
+            return Total.AmountIncludingMarkup;
+        }
+
+        public Boolean getAmountIsPackage () {
+            return Total.AmountIsPackage;
+        }
+
+        public Integer obterNumeroCriancas () {
+            return TPA_Extensions.OccupationFor.Childs;
+        }
+
         public Decimal getTotalAfterTax () {
             return Total.getAmountAfterTax();
         }
@@ -951,6 +972,14 @@ public class OmnibeesData {
         public void setCurrencyCode (Integer currencyCode) {
             this.CurrencyCode = currencyCode;
         }
+
+        // public Boolean getAmountIncludingMarkup () {
+        //     return AmountIncludingMarkup;
+        // }
+
+        // public Boolean getAmountIsPackage () {
+        //     return AmountIsPackage;
+        // }
 
         public Decimal getAmountAfterTax () {
             return AmountAfterTax;

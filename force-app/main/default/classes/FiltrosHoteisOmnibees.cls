@@ -18,6 +18,7 @@ public class FiltrosHoteisOmnibees {
         if(!(estadiaEmQuartos instanceof List<OmnibeesData.RoomStay>))//impede execução desse fluxo em cenários de testes que criem stubs
             return estadiaEmQuartos;
 
+        System.debug('Entrada Inicial: ' + JSON.serialize(estadiaEmQuartos));
         estadiaEmQuartos = filtrarHoteisPorFormaPagamentoVoucher(estadiaEmQuartos);
         estadiaEmQuartos = filtrarTarifasPorMoedas(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosPorMoedas(estadiaEmQuartos);
@@ -26,8 +27,8 @@ public class FiltrosHoteisOmnibees {
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarTarifasQueAceitamVoucher(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
-        filtrarQuartosDuplicados(estadiaEmQuartos);
-
+        //filtrarQuartosDuplicados(estadiaEmQuartos);
+        System.debug('Saida Final: ' + JSON.serialize(estadiaEmQuartos));
         return estadiaEmQuartos;
     }
 

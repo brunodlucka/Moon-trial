@@ -3,12 +3,9 @@ public without sharing class ObterDispHoteisOmnibeesController {
     @AuraEnabled
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
-            System.debug('EDUARDO idCaso ' + idCaso);
             Id contaId = obterIdDaConta(idCaso);
-            System.debug('EDUARDO contaId ' + contaId);
 
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
-            System.debug('EDUARDO contratoPai ' + contratoPai);
             if(contratoPai == null) {
                 throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
             }
@@ -157,7 +154,12 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     RoomRateDTO roomRate = new RoomRateDTO();
                     roomRate.RoomID = roomRateInterface.obterRoomId();
                     roomRate.RatePlanID = roomRateInterface.obterRatePlanId();
-                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax();                
+                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax();
+                    roomRate.Adults = roomRateInterface.obterNumeroAdultos();
+                    roomRate.Childs = roomRateInterface.obterNumeroCriancas();
+                    roomRate.amountIncludingMarkup = roomRateInterface.getAmountIncludingMarkup();
+                    roomRate.amountIsPackage = roomRateInterface.getAmountIsPackage();
+                    System.debug('ROOMRATE' + roomRate);
                     roomRates.add(roomRate);
                 }
                 hotelDTO.roomRates = roomRates;
@@ -184,12 +186,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.ratePlans = ratePlans;
 
                 hotelDTO.quartos = mapearRoomTypes(hotelDTO.roomTypes,hotelDTO.roomRates,hotelDTO.ratePlans,hotelDTO.classificacao, hotelDTO.pontuacao);
-                System.debug('hotelDTO.classificacao '+hotelDTO.classificacao);
-                System.debug('hotelDTO.pontuacao BENE '+hotelDTO.pontuacao); // US 2392210 - Benedito Reis Junior - 10/08/2022 
+
                 hotelDTO.latitude = detalhesDoHotel.obterLatitudeDoHotel();
                 hotelDTO.longitude = detalhesDoHotel.obterLongitudeDoHotel();
-                System.debug('bruno metodoMapear>>' + hotelDTO.amenidadesHotel);
-                System.debug('bruno metodomapear>>' + hotelDTO.amenidadesQuarto);
+
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
             System.debug('disponibilidadeDTO->>'+disponibilidadeDTO);
@@ -219,10 +219,31 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
             Integer index = 0;
             for(RoomRateDTO roomRate : roomRates){
+                List<Integer> adultoList = new List<Integer>();
+                List<Integer> criancaList = new List<Integer>();
                 if(roomTypeMap.containsKey(roomRate.RoomID)){
                     RoomRateDTO taxaQuarto = new RoomRateDTO();
                     taxaQuarto.RatePlanID = roomRate.RatePlanID;
                     taxaQuarto.classificacao = classificacao[index];
+                    taxaQuarto.Adults = roomRate.Adults;
+                    System.debug('ADULTOS ' + roomRate.Adults);
+                    for(Integer i = 0; i<roomRate.Adults; i++) {
+                        System.debug('ENTROU NO FOR ');
+                        adultoList.add(i);
+                    }
+                    taxaQuarto.listaDeAdultos = adultoList;
+                    taxaQuarto.Childs = roomRate.Childs;
+                    if(temCrianca(roomRate.Childs)) {
+                        for(Integer j = 0; j<roomRate.Childs; j++) {
+                            criancaList.add(j);
+                        }
+                        taxaQuarto.temCrianca = true;
+                    }else {
+                        taxaQuarto.temCrianca = false;
+                    }
+                    taxaQuarto.listaDeCriancas = criancaList;
+                    taxaQuarto.amountIncludingMarkup = roomRate.amountIncludingMarkup;
+                    taxaQuarto.amountIsPackage = roomRate.amountIsPackage;
                     // taxaQuarto.pontuacao = listaPontuacao[index]; // US 2392210 - Benedito Reis Junior - 10/08/2022
                     taxaQuarto.RoomID = roomRate.RoomID;
                     taxaQuarto.TotalAfterTax = roomRate.TotalAfterTax;
@@ -249,7 +270,12 @@ public without sharing class ObterDispHoteisOmnibeesController {
             }
             return roomTypeMap.values();
         }
+
+        private Boolean temCrianca(Integer crianca) {
+            return crianca>0;
+        }
     }
+
 
     public class DisponibilidadeDeHoteisDTO {
         @AuraEnabled public List<HotelDTO> hoteis;
@@ -279,8 +305,15 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Decimal TotalAfterTax;
         @AuraEnabled public Integer RoomID;
         @AuraEnabled public Integer RatePlanID;
+        @AuraEnabled public Integer Adults;
+        @AuraEnabled public Integer Childs;
+        @AuraEnabled public List<Integer> listaDeAdultos;
+        @AuraEnabled public List<Integer> listaDeCriancas;
+        @AuraEnabled public Boolean temCrianca;
         @AuraEnabled public RatePlanDTO ratePlan;
         @AuraEnabled public String classificacao;
+        @AuraEnabled public Boolean amountIncludingMarkup;
+        @AuraEnabled public Boolean amountIsPackage;
         // US 2392210 - Benedito Reis Junior - 10/08/2022 
         @AuraEnabled public Decimal pontuacao;
         // Fim - US 2392210 - Benedito Reis Junior - 10/08/2022

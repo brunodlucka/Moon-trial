@@ -16,12 +16,64 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         // Fim - Solução temporária para teste Bene 25/08
         //List<IEstadiaEmQuarto> estadiaQuartosFiltrada = estadiaQuartos;
-        if(estadiaQuartosFiltrada.isEmpty())
+        if(estadiaQuartosFiltrada.isEmpty()){
             return new List<DetalhesDoHotel>();
+        }
 
         new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada,requisicao.getDataDeCheckIn()).iniciar();
         return montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
     }
+/*
+    private List<IEstadiaEmQuarto> aplicarFiltrosDeHoteis(List<IEstadiaEmQuarto> estadiaQuartos) {
+        List<IEstadiaEmQuarto> estadiaDeQuartosFiltradasPelaFormaDePagamento = filtrarFormaDePagamentoDeEstadiaEmQuarto(estadiaQuartos);
+        //List<IEstadiaEmQuarto> estadiaDeQuartosFiltradasPelaMoeda = filtrarPorMoeda(estadiaDeQuartosFiltradasPelaFormaDePagamento);
+        //filtrarTarifas(estadiaDeQuartosFiltradasPelaMoeda);
+        //System.debug('Passei pelos dois filtros e vou retornar uma lista com tantos itens: ' + estadiaDeQuartosFiltradasPelaMoeda.size());
+        return estadiaDeQuartosFiltradasPelaFormaDePagamento;
+    }
+
+    private void filtrarTarifas(List<IEstadiaEmQuarto> estadiaQuartos) {
+        for(IEstadiaEmQuarto estadiaEmQuarto : estadiaQuartos){
+            system.debug('bruno>>> Há essas tarifas: ' + estadiaEmQuarto.obterRatePlans().size());
+            for(Integer i = estadiaEmQuarto.obterRatePlans().size()-1; i>=0; i--) {
+                if(estadiaEmQuarto.obterRatePlans()[i].obterMealPlanCode() == 0) {
+                    estadiaEmQuarto.obterRatePlans().remove(i) ;
+                }
+            }
+            system.debug('bruno>>> Filtrou e saiu essas tarifas:' + estadiaEmQuarto.obterRatePlans().size());
+        }
+    }
+
+    private List<IEstadiaEmQuarto> filtrarPorMoeda(List<IEstadiaEmQuarto> estadiaQuartos) {
+        List<IEstadiaEmQuarto> estadiaDeQuartosFiltradas = new List<IEstadiaEmQuarto>();
+
+        for(IEstadiaEmQuarto estadiaEmQuarto : estadiaQuartos){
+            system.debug('bruno>> vou verificar as moedas desse hotel>>>>> ' + estadiaEmQuarto.obterCurrencyCodeDoQuarto());
+            if(moedaEmRealDolarOuEuro(estadiaEmQuarto.obterCurrencyCodeDoQuarto())){
+                system.debug('bruno>> verifiquei se o codigo é um dos aceitos, e retornei que é verdadeiro e add na lista');
+                estadiaDeQuartosFiltradas.add(estadiaEmQuarto);
+            }
+        }
+
+        return estadiaDeQuartosFiltradas;
+    }
+
+    private Boolean moedaEmRealDolarOuEuro(Integer currencyCode) {
+        return (currencyCode == 16 || currencyCode == 109 || currencyCode ==34);
+    }
+
+    private List<IEstadiaEmQuarto> filtrarFormaDePagamentoDeEstadiaEmQuarto(List<IEstadiaEmQuarto> estadiaQuartos){
+        List<IEstadiaEmQuarto> estadiaDeQuartosFiltradas = new List<IEstadiaEmQuarto>();
+
+        for(IEstadiaEmQuarto estadiaEmQuarto : estadiaQuartos){
+            system.debug('Aqui estou verificando se ele aceita voucher');
+            if(estadiaEmQuarto.aceitaVoucher()){
+                estadiaDeQuartosFiltradas.add(estadiaEmQuarto);
+            }
+        }
+
+        return estadiaDeQuartosFiltradas;
+    }*/
 
     private List<DetalhesDoHotel> montarDetalhesDosHoteis(List<IEstadiaEmQuarto> estadiaEmQuartos,IRequisicao requisicao) {
         List<Administracao_Hotelaria__c> hoteis = obterHoteisPor(estadiaEmQuartos);
@@ -150,10 +202,14 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Integer obterRoomId();
         Integer obterRatePlanId();
         Integer obterCurrencyCode();
+        Integer obterNumeroAdultos();
+        Integer obterNumeroCriancas();
         Decimal getTotalAfterTax();
         Boolean aceitaPagamentoEmDolar();
         Boolean aceitaPagamentoEmEuro();
         Boolean aceitaPagamentoEmReal();
+        Boolean getAmountIncludingMarkup ();
+        Boolean getAmountIsPackage ();
         Datetime getEffectiveDate();
         Datetime getExpireDate();
     }

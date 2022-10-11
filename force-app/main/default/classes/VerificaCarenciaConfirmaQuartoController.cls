@@ -4,6 +4,7 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
     public static Carencia emCarencia(EntradaDTO entrada) 
     {
         try{
+            System.debug('ENTRADA' + entrada);
             entrada.idDaConta = obterIdDaConta(entrada.idDoCaso);
             VerificaCarenciaConfirmaQuartoUseCase verificaCarenciaUseCase = new VerificaCarenciaConfirmaQuartoUseCase();
             Boolean emCarencia = verificaCarenciaUseCase.estaEmCarencia(entrada);
@@ -44,7 +45,9 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
         private Carencia ocorreuErro(Exception ex) 
         {
             this.Status = 'ERRO';
-            if(ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosSuperior) || ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosInferior))
+            if(ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosSuperior) || 
+                ex.getMessage().contains(Label.msgQuantidadeDeQuartosSelecionadosInferior) ||
+                ex.getMessage().contains(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada))
             {
                 this.msgErro = ex.getMessage();
             }else
@@ -62,12 +65,26 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
         @AuraEnabled public Date dataDeCheckIn                           {get; set;}
         @AuraEnabled public Integer quantidadeDeQuartos                  {get; set;}
         @AuraEnabled public List<HospedesDTO> hospedesDosQuartos         {get; set;}
+        @AuraEnabled public List<QuartosEscolhidosDTO> quartosSelecionados   {get; set;}
     }
 
     public class HospedesDTO 
     {
         @AuraEnabled public Integer adultos {get; set;}
         @AuraEnabled public List<CriancaDTO> criancas {get; set;}
+
+    }
+
+    public class QuartosEscolhidosDTO
+    {
+        //@AuraEnabled public String RoomName {get; set;}
+        @AuraEnabled public List<TarifasDTO> tarifas {get; set;}
+    }
+
+    public class TarifasDTO 
+    {
+        @AuraEnabled public Integer Adultos {get; set;}
+        @AuraEnabled public Integer Criancas {get; set;}
     }
 
     public class CriancaDTO 

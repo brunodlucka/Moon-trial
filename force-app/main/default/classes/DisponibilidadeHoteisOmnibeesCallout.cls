@@ -31,6 +31,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .setBody(JSON.serialize(disponibilidade).replace('"End_x"', '"End"'))
             .setHeader(disponibilidade.obterCabecalhos())
             .send();
+        System.debug('ResponseGetHotelAvail: ' + response.getBody());
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
     }
@@ -72,9 +73,10 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public HotelSearchCriteria HotelSearchCriteria { get; set; }
         public Boolean AvailRatesOnly = true;
         public Boolean BestOnly = false;
-        public Boolean OnRequestInd = false;
-        public Boolean IsModify;
-        public Integer MaxResponses = 50	;
+        public Boolean OnRequestInd = false; //novo
+        public Boolean IsModify; //novo
+        //public String RequestedCurrency = 'BRL';
+        public Integer MaxResponses = 50    ;
         public Integer PageNumber = 1;
         public OmnibeesData.POS POS {get; set;}
     }    
@@ -129,9 +131,13 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         }
 
         private StayDateRange converterDatas(Date dataDeCheckIn, Date dataDeCheckOut) {
+            System.debug('JOHN -> 2' + dataDeCheckIn);
+            System.debug('JOHN -> 3' + dataDeCheckOut);
             StayDateRange stayDateRange = new StayDateRange();
             stayDateRange.Start = dataDeCheckIn;
             stayDateRange.End_x = dataDeCheckOut;
+            System.debug('JOHN -> 4' + stayDateRange.Start);
+            System.debug('JOHN -> 5' + stayDateRange.End_x);
             return stayDateRange;
         }
 
@@ -258,6 +264,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return guestCountsType;
         }
+        // parte nova acaba aqui
     }
     
     public class HotelSearchCriteria {
@@ -271,7 +278,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public RoomStayCandidatesType RoomStayCandidatesType { get; set; }
         public List<HotelRef> HotelRefs { get; set; }
         public TpaExtensions TPA_Extensions { get; set; }
-        public ProfilesType ProfilesType { get; set; }
+        public ProfilesType ProfilesType { get; set; } //novo
     }
 
     public class Address {
@@ -297,7 +304,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public GuestCountsType GuestCountsType { get; set; }
         public Integer Quantity { get; set; }
         public Integer RPH { get; set; }
-        public String BookingCode { get; set; }
+        public String BookingCode { get; set; } //novo
     }
 
     public class GuestCountsType {
@@ -310,15 +317,15 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Integer Age { get; set; }
     }
 
-    public class ProfileInfo {
+    public class ProfileInfo { //novo
         public UniqueID UniqueID { get; set; }
     }
 
-    public class ProfilesType {
+    public class ProfilesType { //novo
         public List<ProfileInfo> ProfileInfos { get; set; }
     }
 
-    public class UniqueID {
+    public class UniqueID { //novo
         public String ID { get; set; }
         public final String Type = 'Reservation';
     }

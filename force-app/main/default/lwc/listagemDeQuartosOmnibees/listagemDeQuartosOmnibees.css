@@ -10,8 +10,20 @@
     text-align: justify;
 }
 
-.iconeHospedes {
+.iconeAdd {
     flex:initial;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+.iconeHospedes {
+    flex: initial;
+    zoom: 120%;
+}
+
+.iconeHospedesCrianca {
+    flex: initial;
+    zoom: 90%;
 }
 
 .descriptiveText {
