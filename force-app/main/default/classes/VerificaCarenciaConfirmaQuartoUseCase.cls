@@ -23,13 +23,8 @@ public class VerificaCarenciaConfirmaQuartoUseCase
         for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto : entrada.quartosSelecionados) {
             quartoComportaHospedes = null;
             for(VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede : entrada.hospedesDosQuartos) {
-                System.debug('quartoComportaHospedes: ' + quartoComportaHospedes);
                 if(quartoComportaHospedes != false){
                     for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quarto.tarifas) {
-                        System.debug('hospede.adultos' + hospede.adultos);
-                        System.debug('tarifa.Adultos' + tarifa.Adultos);
-                        System.debug('hospede.criancas.size()' + hospede.criancas.size());
-                        System.debug('tarifa.Criancas' + tarifa.Criancas);
                         if(tarifa.Adultos == hospede.adultos && tarifa.Criancas == hospede.criancas.size()) {
                             quartoComportaHospedes = true;
                             break;
@@ -43,10 +38,7 @@ public class VerificaCarenciaConfirmaQuartoUseCase
             }
         }
 
-        System.debug('quartoComportaHospedes ' + quartoComportaHospedes);
-
         if(!quartoComportaHospedes) {
-            System.debug('if(!quartoComportaHospedes)');
             throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
         }
 

@@ -130,18 +130,13 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
 
     obterQuantidadeIconesAdultos() {//roomRates
         this.quartosDisponiveis.forEach(quarto => {
-            console.log('QUARTOS ')
             quarto.roomRates.forEach(tarifa=>{
                 tarifa.iconeAdultos = [];
-                console.log('LISTA ANTES' )
                 for (let i = 0; i < tarifa.Adults; i++) {
-                    console.log('LISTA ' )
                     tarifa.iconeAdultos.push(i);
-                    console.log('tarifa ' + JSON.stringify(tarifa))
                 }
             })
         });
-        console.log('QUARTOS ' + JSON.stringify(this.quartosDisponiveis))
     }
 
     obterQuantidadeIconesCriancas() {
@@ -170,8 +165,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     }
 
     botaoConfirmarQuartosClick() {
-        console.log('HOSPEDES ' + JSON.stringify(this.hospedes))
-        console.log('QUARTOS ESCOLHIDOS ' + JSON.stringify(this.quartosEscolhidos))
         if (this.validarFormulario()) {
 
                 const dataCheckin = this.convertDateIsoToOnlyDate(this.checkin);
@@ -188,7 +181,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
                 ).then((response) => {
     
                     if(response.status == 'ERRO'){
-                        console.log('response.msgErro ' + response.msgErro)
                         if(!response.msgErro || 0 === response.msgErro.length)
                         {
                             toastErro(MESSAGE_ERRO, this)
@@ -290,7 +282,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
 
     excluirQuartosDaSelecao(indiceQuarto) {
         this.quartosEscolhidos.splice(indiceQuarto, 1);
-        console.log('excluir quarto : '+JSON.stringify(this.quartosEscolhidos));
     }
 
     planoNaoAdicionadoNoQuarto(indicePlano) { return indicePlano == -1;}
@@ -424,7 +415,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
 
         if(quantidadeQuartosEscolhidoNaTela == 0 && quartoEscolhido) { 
             this.excluirPlanoDoQuarto(quartoEscolhido, indiceQuarto, idTarifa);
-            console.log('excluir plano : '+JSON.stringify(this.quartosEscolhidos));
             return;
         }
 
@@ -433,23 +423,19 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
                 return tarifa.ratePlanId == idTarifa && tarifa.Adultos == adults && tarifa.Criancas == childs
                 && tarifa.AmountIncludingMarkup.toString() === amountIncludingMarkup.toString()
                 && tarifa.AmountIsPackage.toString() === amountIsPackage.toString();});
-            console.log('indicePlano ' + indicePlano)
             
             if(this.planoNaoAdicionadoNoQuarto(indicePlano)) {
                 this.adicionarPlanoNoQuarto(quartoEscolhido, indiceQuarto, idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                     amountIsPackage, childs, adults);
-                console.log('adição de plano : '+JSON.stringify(this.quartosEscolhidos));
                 return;
             }
 
             this.alterarPlanoNoQuarto(quartoEscolhido,idTarifa, quantidadeQuartosEscolhidoNaTela, indicePlano, indiceQuarto);
-            console.log('atualização de plano : '+JSON.stringify(this.quartosEscolhidos));
             return;
         }
 
         this.adicionarQuartoComPlano(idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                                         amountIsPackage, childs, adults);
-        console.log('adicionou quarto com plano : '+JSON.stringify(this.quartosEscolhidos));
     }
 
     buscarNaListaDeQuartosEscolhidos(idQuarto){
@@ -474,7 +460,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
                 break;
             }
         }
-        console.log('tarifaEncontrada ' + JSON.stringify(tarifaEncontrada))
         return tarifaEncontrada;
     }
 
@@ -518,19 +503,5 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             this.marcandoReserva = false;
         });
 
-        //  for (let quarto of this.quartosEscolhidos) {
-        //     for(let tarifa of quarto.tarifas) {
-        //         //let valor = parseInt(tarifa.quantidade) * parseInt(tarifa.pontuacao);
-        //         let valor = tarifa.quantidade * tarifa.pontuacao;
-
-        //         console.log('tarifa.quantidade >>>>'+tarifa.quantidade);
-        //         console.log('tarifa.pontuacao >>>>'+tarifa.pontuacao);
-        //         console.log('valor >>>>'+valor);
-        //         console.log('valor round >>>>'+Math.round(Math.round(valor * 100) / 100));
-        //         this.pontostotaisquartosselecionados += Math.round(Math.round(valor * 100) / 100);
-        //         console.log('this.pontostotaisquartosselecionados >>>>'+this.pontostotaisquartosselecionados);
-        //     }
-        //     console.log('this.pontostotaisquartosselecionados ultimo >>>>'+this.pontostotaisquartosselecionados);
-        //  }
      }
 }

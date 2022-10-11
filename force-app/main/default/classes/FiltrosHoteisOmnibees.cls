@@ -27,7 +27,6 @@ public class FiltrosHoteisOmnibees {
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarTarifasQueAceitamVoucher(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
-        //filtrarQuartosDuplicados(estadiaEmQuartos);
         System.debug('Saida Final: ' + JSON.serialize(estadiaEmQuartos));
         return estadiaEmQuartos;
     }
