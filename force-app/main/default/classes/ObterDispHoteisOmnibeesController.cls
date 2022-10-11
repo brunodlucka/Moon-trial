@@ -3,12 +3,9 @@ public without sharing class ObterDispHoteisOmnibeesController {
     @AuraEnabled
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
-            System.debug('EDUARDO idCaso ' + idCaso);
             Id contaId = obterIdDaConta(idCaso);
-            System.debug('EDUARDO contaId ' + contaId);
 
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
-            System.debug('EDUARDO contratoPai ' + contratoPai);
             if(contratoPai == null) {
                 throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
             }
@@ -28,8 +25,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 new DisponibilidadeHoteisOmnibeesCallout(),
                 new AdministracaoHotelariaRepository()).executar(requisicao);
             
-            System.debug('EDUARDO detalhesDosHoteis ' + detalhesDosHoteis);
-
             return new DisponibilidadeHoteisMapper().mapear(detalhesDosHoteis);
 
         } catch (Exception ex) {
@@ -184,15 +179,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.ratePlans = ratePlans;
 
                 hotelDTO.quartos = mapearRoomTypes(hotelDTO.roomTypes,hotelDTO.roomRates,hotelDTO.ratePlans,hotelDTO.classificacao, hotelDTO.pontuacao);
-                System.debug('hotelDTO.classificacao '+hotelDTO.classificacao);
-                System.debug('hotelDTO.pontuacao BENE '+hotelDTO.pontuacao); // US 2392210 - Benedito Reis Junior - 10/08/2022 
                 hotelDTO.latitude = detalhesDoHotel.obterLatitudeDoHotel();
                 hotelDTO.longitude = detalhesDoHotel.obterLongitudeDoHotel();
-                System.debug('bruno metodoMapear>>' + hotelDTO.amenidadesHotel);
-                System.debug('bruno metodomapear>>' + hotelDTO.amenidadesQuarto);
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
-            System.debug('disponibilidadeDTO->>'+disponibilidadeDTO);
             return disponibilidadeDTO;
         }
 

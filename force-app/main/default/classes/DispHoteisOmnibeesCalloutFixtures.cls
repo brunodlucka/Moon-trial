@@ -13,6 +13,14 @@ public class DispHoteisOmnibeesCalloutFixtures {
         return request;
     }
 
+    public static Empresa__c criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina () {
+        Empresa__c configuracao = new Empresa__c();
+        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
+        configuracao.Valor__c = '50';
+
+        return configuracao;
+    }
+
     public static HttpCalloutMock criarMockDeSucesso () {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
 

@@ -24,6 +24,12 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
         } catch (erro) {
             toastErro("Erro innesperado", this, erro);
         }
+
+        this.rolarParaOTopoDaPagina();
+    }
+
+    rolarParaOTopoDaPagina() {
+        window.scrollTo({top: 0,behavior: 'smooth'});
     }
 
     handleSelecionarQuartosClick() {

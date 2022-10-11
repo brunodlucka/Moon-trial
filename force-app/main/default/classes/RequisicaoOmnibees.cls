@@ -42,7 +42,9 @@ public abstract class RequisicaoOmnibees {
     public Map<String, String> obterCabecalhos () {
         return new Map<String, String> {
             'Accept' => 'application/json',
-            'Accept-Encoding' => 'gzip, deflate',
+            // 'Accept-Encoding' => 'gzip, deflate', 
+            //comentado pois a nova API GetHotelAvailCustom não aceita gzip no header, 
+            //caso haja algum problema, criar novo método sem o gzip e chamá-lo na DisponibilidadeHoteisOmnibeesCallout
             'UserName' => '{!$Credential.UserName}',
             'Password' => '{!$Credential.Password}'
         };

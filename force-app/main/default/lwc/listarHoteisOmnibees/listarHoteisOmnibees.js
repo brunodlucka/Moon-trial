@@ -1,7 +1,6 @@
 import { LightningElement, api, track } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
-import ExternalId from '@salesforce/schema/Product2.ExternalId';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
 
@@ -37,12 +36,14 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.redefinirQuantidadeDeHoteis();
     }
 
-    connectedCallback(){
+    // validar com o John
+    @api recarregar(hoteis) {
+        this.hoteis = hoteis;
         this.hoteisFiltrados = this.hoteis;
         this.redefinirQuantidadeDeHoteis();
     }
 
-    renderedCallback(){
+    connectedCallback(){
         this.hoteisFiltrados = this.hoteis;
         this.redefinirQuantidadeDeHoteis();
     }
@@ -141,10 +142,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     rolarParaOTopoDaPagina() {
-        this.template.querySelector('[data-id="topoDaPagina"]').scrollIntoView({
-            block: 'start',
-            behavior: 'smooth'
-        });
+        window.scrollTo({top: 0,behavior: 'smooth'});
     }
 
     filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {
