@@ -503,6 +503,8 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Boolean aceitaPagamentoEmDolar() {return true;}
 		public Boolean aceitaPagamentoEmEuro() {return true;}
         public Boolean aceitaPagamentoEmReal() {return true;}
+        public Boolean getAmountIncludingMarkup() {return true;}
+        public Boolean getAmountIsPackage() {return true;}
         public Datetime getEffectiveDate() {return Datetime.newInstance(1960, 2, 17);}
         public Datetime getExpireDate() {return Datetime.newInstance(1960, 3, 17);}
     }

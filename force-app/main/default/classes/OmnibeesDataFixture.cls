@@ -115,7 +115,6 @@ public class OmnibeesDataFixture {
         roomRate.RoomId = 50;
         roomRate.RatePlanID = 40;
         roomRate.setTotal(criarTotal());
-        roomRate.setAdult(1);
         
         return roomRate;
     }

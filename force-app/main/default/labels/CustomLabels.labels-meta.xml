@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>SecaoCaracteristicaHotel</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Seção de características do hotel Omnibees</shortDescription>
+        <value>Características do Hotel</value>
+    </labels>
+</CustomLabels>

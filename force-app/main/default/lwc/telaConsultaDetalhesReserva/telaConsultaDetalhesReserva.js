@@ -28,7 +28,6 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 import downloadjs from '@salesforce/resourceUrl/downloadjs';
 import { CurrentPageReference } from 'lightning/navigation';
 import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
-import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
@@ -77,7 +76,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     modalEditarCheckinCheckout = false;
     editarCheckinCheckout = false;
     telaConsulta = true;
-    modo=1;
+    modo=2;
     
     quantidadeQuartos;
     quantidadeAdultos;
@@ -87,15 +86,24 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     planosDasDiarias = [];
     validadeDasDiarias = [];
 
-    @wire(CurrentPageReference)
-    getStateParameters(currentPageReference) {
-        if (currentPageReference) {
-            this.recordId = currentPageReference.state.recordId;
-        }
-    }
+    // comentado temporariamente, pode ser utilizado a aba Manutenção da Assinatura no registro de resgate
+    // @wire(CurrentPageReference)
+    // getStateParameters(currentPageReference) {
+    //     if (currentPageReference) {
+    //         this.recordId = currentPageReference.state.recordId;
+    //     }
+    // }
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
+    }
+
+    get urlsDasImagensDoHotel() {
+        return this.informacoesQuarto.urlsDasImagensDoHotel;
+    }
+
+    get modo1() {
+        return 1;
     }
 
     labels = {
@@ -249,6 +257,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             console.log('this.informacoesQuarto: ' + JSON.stringify(result))
             this.atribuirOcupacaoMaximaDosQuartos();
             this.atribuirIconeOcupacaoMaxima();
+            this.atribuirUrlsDasImagensDosQuartos();
             this.obterListaDivididaDeComodidades();
             this.obterImagensDoQuarto();
             this.carregouDados = true
@@ -297,6 +306,17 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.informacoesQuarto.quartos.forEach(quarto=>{
                 if(quarto.idQuarto == quartoSelecionado.IdQuarto){
                     quartoSelecionado.MaxOccupancy = quarto.maxOccupancy;
+                }
+            })
+        })
+    }
+
+    atribuirUrlsDasImagensDosQuartos() {
+        this.quartosSelecionados.forEach(quartoSelecionado => {
+            quartoSelecionado.urlsDasImagensDoQuarto = [];
+            this.informacoesQuarto.quartos.forEach(quarto => {
+                if(quarto.idQuarto == quartoSelecionado.IdQuarto) {
+                    quartoSelecionado.urlsDasImagensDoQuarto = quarto.urlImagens;
                 }
             })
         })
