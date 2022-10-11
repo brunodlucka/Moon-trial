@@ -10,6 +10,15 @@
     text-align: justify;
 }
 
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
 .iconeAdd {
     flex:initial;
     padding-left: 3px;
@@ -134,9 +143,7 @@
 .alinharDireita {
     text-align: right;
 }
-.espacamento-icones {
-    margin-left: 10px;
-}
+
 .mensagemNaoReembolsavel
 {
     color: #BF0000;
