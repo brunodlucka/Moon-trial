@@ -122,7 +122,7 @@ public class AtualizarHospedesControllerTest {
         System.assertEquals(3, hospedes.size());
         List<Case> casos = [SELECT Id FROM Case];
         System.assertEquals(2, casos.size());
-        System.assertEquals('Hospede(s) atualizado(s) com Sucesso', AtualizarHospedesController.MSG_SUCESSO);
+        System.assertEquals('Hospede(s) atualizado(s) com Sucesso', AtualizarHospedesUseCase.MSG_SUCESSO);
     }
 
     private static void criarUserCommunity() {

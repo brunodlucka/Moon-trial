@@ -89,7 +89,6 @@ public class AtualizarHospedesUseCaseTest {
         entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedeNomeado};
         entrada.hospedesDosQuartos = new List<HospedesOmnibees>{hospede};
 		entrada.hospedeAEntrarDaReserva = new Map<String, String>{'Hospede1'=>'Adulto1', 'Hospede2'=>'Adulto2', 'Hospede3'=>'Crianca1'};
-        entrada.hospedeASairDaReserva = new List<String>{'Hospede1', 'Hospede2', 'Hospede3'};
         return entrada;
     }
 

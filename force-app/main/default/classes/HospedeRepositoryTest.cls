@@ -63,7 +63,7 @@ public class HospedeRepositoryTest {
     public static void obterHospedesPeloIdDoResgateENomesDosHospedes() {
         criarDados();
 
-        List<String> nomes = new List<String>{'José da Silva'};
+        Set<String> nomes = new Set<String>{'José da Silva'};
 
         List<Hospede__c> hospedes = new HospedeRepository().obterPor(TestUtils.obterPrimeiraReservaEncontrada().Id, nomes);
         System.assertEquals(1, hospedes.size(), 'Deveria ter 1 hospedes no retorno');

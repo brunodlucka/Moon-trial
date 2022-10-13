@@ -21,40 +21,36 @@ public class AlterarReservaOmnibeesUseCase
 
     public AlterarReservaOmnibeesCallout.Entrada iniciarAlteracao(Entrada entrada) {
         AlterarReservaOmnibeesCallout.Entrada entradaAlterarReserva = new AlterarReservaOmnibeesCallout.Entrada();
-        try{
-            //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
-            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
+       
+        //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
+        IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
 
-            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida. 
-            ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
-            dispEntrada.definirCodigoDoHotel(entrada.codigoDoHotel);
-            dispEntrada.definirDataDeCheckIn(entrada.dataDeCheckIn);
-            dispEntrada.definirDataDeCheckOut(entrada.dataDeCheckOut);
-            dispEntrada.definirHospedesDosQuartos(entrada.hospedesDosQuartos);
-            
-            IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
+        //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida. 
+        ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
+        dispEntrada.definirCodigoDoHotel(entrada.codigoDoHotel);
+        dispEntrada.definirDataDeCheckIn(entrada.dataDeCheckIn);
+        dispEntrada.definirDataDeCheckOut(entrada.dataDeCheckOut);
+        dispEntrada.definirHospedesDosQuartos(entrada.hospedesDosQuartos);
+        
+        IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
 
-            if(!disponibilidadeResponse.podeAlterarReserva()) {
-                throw new AlterarReservaOmnibeesUseCaseException(Label.msgSemDispDeAlterarReserva);
-            }
-
-            //3. SendHotelResModify para iniciar o processo de alteração de reserva
-            entradaAlterarReserva = requestToInitiate(entrada, obterReservaResponse);
-            IAlterarReservaOmnibeesResponse iniciarAlteracao = this.alterarReservaCallOut.executar(entradaAlterarReserva, 'Initiate');
-
-            //Se “Success”: {}, “WarningsType”: null, “ErrorsType”: null e “ResResponseType”: “Pending”, a chamada foi bem sucedida.
-            //Se “Success”: null, “WarningsType” e “ErrorsType” diferentes de null e “ResResponseType” diferente de “Pending”, a chamada foi malsucedida.
-            if(!iniciarAlteracao.alteracaoConcluidaComSucesso(false)) {
-                throw new AlterarReservaOmnibeesUseCaseException(Label.msgFalhaInicioAlteracaoDeReserva);
-            }
-
-            if(obterReservaResponse.obterValorAposTaxas() != iniciarAlteracao.obterValorAposTaxas() && !entrada.alterarDatas) {
-                throw new AlterarReservaOmnibeesUseCaseException(Label.msgValoresAposTaxasDiferentes);
-            }
-        }catch(Exception ex){
-            throw new AlterarReservaOmnibeesUseCaseException(ex.getMessage());
+        if(!disponibilidadeResponse.podeAlterarReserva()) {
+            throw new AlterarReservaOmnibeesUseCaseException(Label.msgSemDispDeAlterarReserva);
         }
 
+        //3. SendHotelResModify para iniciar o processo de alteração de reserva
+        entradaAlterarReserva = requestToInitiate(entrada, obterReservaResponse);
+        IAlterarReservaOmnibeesResponse iniciarAlteracao = this.alterarReservaCallOut.executar(entradaAlterarReserva, 'Initiate');
+
+        //Se “Success”: {}, “WarningsType”: null, “ErrorsType”: null e “ResResponseType”: “Pending”, a chamada foi bem sucedida.
+        //Se “Success”: null, “WarningsType” e “ErrorsType” diferentes de null e “ResResponseType” diferente de “Pending”, a chamada foi malsucedida.
+        if(!iniciarAlteracao.alteracaoConcluidaComSucesso(false)) {
+            throw new AlterarReservaOmnibeesUseCaseException(Label.msgFalhaInicioAlteracaoDeReserva);
+        }
+
+        if(obterReservaResponse.obterValorAposTaxas() != iniciarAlteracao.obterValorAposTaxas() && !entrada.alterarDatas) {
+            throw new AlterarReservaOmnibeesUseCaseException(Label.msgValoresAposTaxasDiferentes);
+        }
         return entradaAlterarReserva;
     }
 
@@ -140,8 +136,6 @@ public class AlterarReservaOmnibeesUseCase
         public String numeroDoQuarto                            {get; set;}
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
-        public List<String> hospedeASairDaReserva               {get; set;}
-        public Map<String,String> hospedeAEntrarDaReserva       {get; set;}
 
         public Entrada()  {
             this.alterarDatas = false;

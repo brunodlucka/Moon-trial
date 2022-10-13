@@ -110,9 +110,10 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         let nomeOriginal = event.target.dataset.recordNomeoriginal;
         let novoNome = event.target.value;
         const dadosInput = {[nomeOriginal] :  novoNome}; 
-
+        console.log('dadosInput:' + JSON.stringify(dadosInput));
         if (novoNome != nomeOriginal && novoNome != '') {
             this.hospedeASairDaReservaObject = {...this.hospedeASairDaReservaObject, ...dadosInput };
+            console.log('this.hospedeASairDaReservaObject:' + JSON.stringify(this.hospedeASairDaReservaObject));
         }
     }
 
@@ -150,10 +151,6 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
             } else {
                 toastSucesso(response, this);
             }
-        })
-        .catch((error) => {
-            console.log(error);
-            toastErro(error.body.message, this)
         }).finally(() => {
             setTimeout(() => {
                 document.location.reload();
