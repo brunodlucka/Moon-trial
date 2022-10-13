@@ -1,4 +1,7 @@
 <template>
+    <template if:true={spinner}>
+        <lightning-spinner variant="brand" alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
     <lightning-card class="tela-Listagem-Quartos">
         <lightning-layout multiple-rows>
             <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" 
