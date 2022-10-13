@@ -17,8 +17,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
     @track filtroAmenidadeQuarto = [];
     @track quantidadeDeHoteisEncontrados;
 
-    @api camposParaPreenchimentoAutomaticoPesquisa;
-
     @api executar(parametros) {
         this.preparaFiltro(parametros);
         this.filtrarParametros();
@@ -36,7 +34,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.redefinirQuantidadeDeHoteis();
     }
 
-    // validar com o John
     @api recarregar(hoteis) {
         this.hoteis = hoteis;
         this.hoteisFiltrados = this.hoteis;
@@ -58,20 +55,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     get somenteUmHotel() {
         return this.hoteis.length == 1;
-    }
-
-    get hoteisValidos() {
-        if(!this.hoteis|| this.hoteis.length == 0) {
-            return [];
-        }
-        this.hoteisFiltrados = this.hoteis;
-        
-        if(this.parametros) {
-            this.preparaFiltro(this.parametros);
-            this.filtrarParametros();
-        }
-        
-        return this.hoteisFiltrados;
     }
 
     get isMobile() {
