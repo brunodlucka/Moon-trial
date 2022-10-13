@@ -19,10 +19,19 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
         hospede.adultos = 1;
         hospede.criancas = new List<VerificaCarenciaConfirmaQuartoController.CriancaDTO>{crianca};
 
+        VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa = new VerificaCarenciaConfirmaQuartoController.TarifasDTO();
+        tarifa.Adultos = 1;
+        tarifa.Criancas = 1;
+
+        VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto = new VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO();
+        quarto.tarifas = new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>{tarifa};
+
         VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = new VerificaCarenciaConfirmaQuartoController.EntradaDTO();
         entrada.dataDeCheckIn = Date.today().addDays(10);
         entrada.hospedesDosQuartos = new List<VerificaCarenciaConfirmaQuartoController.HospedesDTO>{hospede};
         entrada.quantidadeDeQuartos = 1;
+        entrada.quartosSelecionados = new List<VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO>{quarto};
+
 
         return entrada;
     }
@@ -56,7 +65,7 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
            
     }
     
-     @isTest
+    @isTest
     static void contratoAtivoQueJaCumpriuCarenciaNaoDeveRetornarEmCarenciaTest() {
 		Account conta = [SELECT Id FROM Account]; 
         Contrato_Pai__c contratoPai = [SELECT Id, Status__c, Em_Carencia_Contratual__c FROM Contrato_Pai__c];
@@ -99,7 +108,7 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
         System.assert(!emCarencia, 'Deveria retornar False(Não está em carência)');           
     }
     
-     @isTest
+    @isTest
     static void contratoAtivoComCarenciaNaoCumpridaNaVindiECheckinMenorQueLiberacaoPrevisaoCarenciaDeveRetornarEmCarenciaTest() {
 		Account conta = [SELECT Id, Id_Assinatura_Vindi__c FROM Account]; 
         conta.Id_Assinatura_Vindi__c = '566857';
@@ -142,6 +151,7 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
 
         System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosInferior, 'MsgErro: '+msgErro);
     }
+    
     @isTest
     static void qtdQuartoMaiorQtdHospedes() 
     {     
@@ -160,5 +170,31 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
         Test.stopTest();
 
         System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosSuperior, 'MsgErro: '+msgErro);
+    }
+    
+    @isTest
+    static void qtdDeHospedesDiferenteDaPesquisa() 
+    {     
+        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO(); 
+        VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa = new VerificaCarenciaConfirmaQuartoController.TarifasDTO();
+        tarifa.Adultos = 1;
+        tarifa.Criancas = 0;
+
+        VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto = new VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO();
+        quarto.tarifas = new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>{tarifa};
+        entrada.quartosSelecionados = new List<VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO>{quarto};
+        String msgErro;
+
+        Test.startTest();
+        try
+        {
+            Boolean emCarencia = new VerificaCarenciaConfirmaQuartoUseCase().estaEmCarencia(entrada);
+        }catch(Exception ex)
+        {
+            msgErro = ex.getMessage();
+        }
+        Test.stopTest();
+
+        System.assertEquals(msgErro, Label.msgQuantidadeDeHospedesDiferenteDaPesquisada, 'MsgErro: '+msgErro);
     }
 }

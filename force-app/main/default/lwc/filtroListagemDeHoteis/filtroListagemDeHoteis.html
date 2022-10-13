@@ -1,7 +1,7 @@
 <template>
     <template if:false={isMobile}>
     <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
-        <lightning-accordion-section name="A" label="Categoria Hotel">
+        <lightning-accordion-section name="A" label="Categoria Hotel" class="labelAccordion">
             <ul>
                 <template for:each={categoriasDisponiveis} for:item="categoria">
                     <li key={categoria}>
@@ -11,7 +11,7 @@
                 </template>
             </ul>
         </lightning-accordion-section>
-        <lightning-accordion-section name="B" label="Regime Alimentação">
+        <lightning-accordion-section name="B" label="Regime Alimentação" class="labelAccordion">
             <ul>
                 <template for:each={regimeAlimentacaoChecked} for:item="alimentacao">
                     <li key={alimentacao}>
@@ -20,14 +20,14 @@
                 </template>
             </ul>
         </lightning-accordion-section>
-        <lightning-accordion-section name="C"  label="Características Hotel"> 
+        <lightning-accordion-section name="C"  label="Características Hotel" class="labelAccordion"> 
             <template for:each={amenidadesHotelChecked} for:item="amenidadeHotel">
                 <li key={amenidadeHotel}>
                     <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" checked={amenidadeHotel.check} label={amenidadeHotel.label} value={amenidadeHotel.value} onchange={alterouAmenidadeHotel}> </lightning-input> 
                 </li>
             </template>
         </lightning-accordion-section>
-        <lightning-accordion-section name="D" label="Características Quarto">
+        <lightning-accordion-section name="D" label="Características Quarto" class="labelAccordion">
             <template for:each={amenidadesQuartoChecked} for:item="amenidadeQuarto">
                 <li key={amenidadQuarto}>
                     <lightning-input class="redBorder" name="CaracteristicaQuarto" type="checkbox" checked={amenidadeQuarto.check} label={amenidadeQuarto.label} value={amenidadeQuarto.value} onchange={alterouAmenidadeQuarto}> </lightning-input> </li>

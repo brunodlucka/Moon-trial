@@ -1,4 +1,7 @@
 <template>
+    <template if:true={spinner}>
+        <lightning-spinner variant="brand" alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
     <lightning-card class="tela-Listagem-Quartos">
         <lightning-layout multiple-rows>
             <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" 
@@ -21,10 +24,10 @@
                 </div>
                 <br>
                 <template if:true={mostrarDetalhesDoHotelOmnibees} > 
-                    <lightning-accordion allow-multiple-sections-open
+                    <lightning-accordion allow-multiple-sections-open 
                                         onsectiontoggle={handleSectionToggle}
                                          active-section-name={activeSections}>
-                        <lightning-accordion-section name="A" label={label.CarecteristicasHotel}>
+                        <lightning-accordion-section name="A" label={label.CarecteristicasHotel} class="labelAccordion">
                             <ul>
                                 <template for:each={hotel.amenidadesHotel} for:item="amenidadesHotel">
                                         <li key={amenidadesHotel} class="listaAmenidadesHotel">

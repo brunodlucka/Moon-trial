@@ -48,7 +48,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
     public class Entrada {
         private Integer codigoDoHotel;
-        // private Integer codigoDaCidade;
         private Date dataCheckIn;
         private Date dataCheckOut;
         private List<HospedesOmnibees> hospedes;
@@ -92,8 +91,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
             HotelSearchCriteria hotelSearchCriteria = new HotelSearchCriteria();
             Criterion criterion = new Criterion();
-            //criterion.TPA_Extensions = new TpaExtensions();
-            
+
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
 
@@ -236,7 +234,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
                 RoomStayCandidate roomStayCandidate = new RoomStayCandidate();
                 roomStayCandidate.Quantity = 1;
                 roomStayCandidate.RPH = hospedes.indexOf(hospede);
-                roomStayCandidate.BookingCode = numReservaEQuarto; //novo
+                roomStayCandidate.BookingCode = numReservaEQuarto;
 
                 GuestCountsType guestCountsType = criarHospedes(hospede);
                 roomStayCandidate.GuestCountsType = guestCountsType;

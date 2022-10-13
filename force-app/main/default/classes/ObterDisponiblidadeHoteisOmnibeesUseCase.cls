@@ -14,8 +14,9 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         List<IEstadiaEmQuarto> estadiaQuartos = response.obterEstadiaEmQuartos();
         List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
 
-        if(estadiaQuartosFiltrada.isEmpty())
+        if(estadiaQuartosFiltrada.isEmpty()) {
             return new List<DetalhesDoHotel>();
+        }
 
         new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada,requisicao.getDataDeCheckIn()).iniciar();
         return montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
@@ -24,7 +25,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     private List<DetalhesDoHotel> montarDetalhesDosHoteis(List<IEstadiaEmQuarto> estadiaEmQuartos,IRequisicao requisicao) {
         List<Administracao_Hotelaria__c> hoteis = obterHoteisPor(estadiaEmQuartos);
 
-        //US 2432396 - Daniel Fehnle - 19/09/2022                     
         List<Product2> listaProdutos = new ProductRepository().obterTodosProdutosValidos();
         Map<String, List<Product2>> mapProdutos = new Map<String, List<Product2>>();
 
@@ -43,9 +43,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
                 mapProdutos.put(productCode,new List<Product2>{produto});
             }
         }
-
-        //Fim US 2432396 - Daniel Fehnle - 19/09/2022
-
 
         Integer qntDias = obterQuantidadeDeDias(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
         if(hoteis.isEmpty()) {
@@ -139,10 +136,14 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Integer obterRoomId();
         Integer obterRatePlanId();
         Integer obterCurrencyCode();
+        Integer obterNumeroAdultos();
+        Integer obterNumeroCriancas();
         Decimal getTotalAfterTax();
         Boolean aceitaPagamentoEmDolar();
         Boolean aceitaPagamentoEmEuro();
         Boolean aceitaPagamentoEmReal();
+        Boolean getAmountIncludingMarkup ();
+        Boolean getAmountIsPackage ();
         Datetime getEffectiveDate();
         Datetime getExpireDate();
     }
@@ -260,11 +261,9 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             return this.estadiaEmQuarto.obterCodigoDoHotel();
         }
 
-        //US 2432396 - Daniel Fehnle - 17/09/2022
         public List<String> obterClassificacao() {
             return this.plano.calcularClassificacao();  
         }
-        //Fim US 2432396 - Daniel Fehnle - 17/09/2022 
 
         public List<Decimal> obterValoresDeTaxaDiaria() {
             return this.plano.calcularTaxaDiaria();
@@ -326,11 +325,9 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         List<Integer> currencyCode;
         Integer qntDias;
 
-        //US 2432396 - Daniel Fehnle - 17/09/2022 
         private Map<String, List<Product2>> mapProdutos;
         private Boolean temPlanoDuplo;
         private Decimal fatorCambio;
-        //Fim US 2432396 - Daniel Fehnle - 17/09/2022
 
         public PlanoHotel (Boolean temPlanoDuplo, Map<String, List<Product2>> mapProdutos, Integer qntDias, List<Decimal> amountAfterTaxMin, List<Integer> currencyCode)
         {
@@ -339,7 +336,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             this.currencyCode = currencyCode;
             this.mapProdutos = mapProdutos;
 
-            //US 2432396 - Daniel Fehnle - 17/09/2022 
             this.temPlanoDuplo = temPlanoDuplo;
             this.fatorCambio = 1;
             
@@ -347,8 +343,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             {	
                 this.fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(this.currencyCode[0])).Cambio__c;
             }
-
-            //Fim US 2432396 - Daniel Fehnle - 17/09/2022 
         }
 
         private List<String> calcularClassificacao()
@@ -378,8 +372,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             }
             return classificacao;
         }
-
-        //Fim US 2432396 - Daniel Fehnle - 17/09/2022 
 
         private List<Decimal> calcularTaxaDiaria() {
             List<Decimal> valoresDiario = new List<Decimal>();

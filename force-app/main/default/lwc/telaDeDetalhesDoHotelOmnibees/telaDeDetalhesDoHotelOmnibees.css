@@ -70,3 +70,13 @@
   width: 100%;
   height: 100%;
 }
+
+.labelAccordion {
+  zoom: 90%;
+}
+
+@media (min-width: 1031px) and (max-width: 1220px) {
+  .labelAccordion {
+    zoom: 75%;
+  }
+}

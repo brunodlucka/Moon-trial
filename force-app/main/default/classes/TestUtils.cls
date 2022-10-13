@@ -1,7 +1,8 @@
 @isTest
 public without sharing class TestUtils {
 
-    public static Account criarConta(Boolean persistir) {
+    public static Account criarConta(Boolean persistir) {   
+        
         Account acc = new Account();
         acc.Name = 'Test Account';
         acc.Data_de_Nascimento__c = Date.valueOf('1990-01-01');
@@ -697,6 +698,48 @@ public without sharing class TestUtils {
                 LIMIT 1];
     }
     
+    public static Survey__c criarSurveyTelefoniaEChat(Boolean persistir){
+        Survey__c survey = new Survey__c();
+        survey.IdExterno__c = 'SF-0001';
+        survey.Name = 'Avaliação de Atendimento Telefonia/Chat';
+
+        if(persistir)
+            insert survey;
+        return survey;
+    }
+
+    public static Survey__c obterPrimeiraSurveyTelefoniaEChatEncontrada(){
+        return [SELECT Id,
+                    Name,
+                    IdExterno__c
+                    FROM Survey__c
+                    LIMIT 1];
+    }
+
+    public static SurveyTaker__c obterPrimeiraSurveyTakerEncontrada(){
+        return [SELECT Id, 
+                    Survey__c, 
+                    Protocolo__c, 
+                    Contact__c, 
+                    User__c, 
+                    Completed__c 
+                    FROM SurveyTaker__c LIMIT 1];
+    }
+
+    public static Survey_Question__c criarSurveyQuestion(Boolean persistir, String surveyId, String nome, String idExterno, Double orderNumber){
+        Survey_Question__c question = new Survey_Question__c();
+        question.Survey__c = surveyId;
+        question.Name = nome;
+        question.Required__c = true;
+        question.Question__c = nome;
+        question.IdExterno__c = idExterno;
+        question.OrderNumber__c = orderNumber;
+
+        if(persistir)
+            insert question;
+        return question;
+    }
+
     public static Resgate_de_Credito__c criarResgateDeCredito(Resgate__c resgate, Carta_de_Credito__c carta, Account conta, Decimal valor, Boolean persistir) {
         Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c(
             Resgate__c = resgate.Id,
