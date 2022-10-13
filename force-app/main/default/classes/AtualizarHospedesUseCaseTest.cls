@@ -3,6 +3,8 @@ public class AtualizarHospedesUseCaseTest {
     @TestSetup
     public static void criarDados() {
        criarUserCommunity();
+
+       insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
             
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';

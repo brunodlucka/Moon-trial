@@ -14,7 +14,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         List<IEstadiaEmQuarto> estadiaQuartos = response.obterEstadiaEmQuartos();
         List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
 
-        if(estadiaQuartosFiltrada.isEmpty()){
+        if(estadiaQuartosFiltrada.isEmpty()) {
             return new List<DetalhesDoHotel>();
         }
 
@@ -59,7 +59,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
                                               estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode());
             detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, plano));
         }
-
         return detalhesDosHoteis;
     }
 
@@ -264,9 +263,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         public List<String> obterClassificacao() {
             return this.plano.calcularClassificacao();  
-
         }
-        
+
         public List<Decimal> obterValoresDeTaxaDiaria() {
             return this.plano.calcularTaxaDiaria();
         }
@@ -360,12 +358,11 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
                 for(Product2 produto : lstProdutos) 
                 {
                     Decimal valorMaximoProduto = (produto.Valor_Maximo__c * this.qntDias).setScale(2) * this.fatorCambio;
-                    
 
                     if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) 
                     {
                         classificacao.add(produto.Name);
-                        continue;        
+                        continue;
                     }else if(produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorMinimoDiario > produto.Valor_Maximo__c) 
                     {
                         classificacao.add('FLEX');
@@ -375,7 +372,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             }
             return classificacao;
         }
-        
+
         private List<Decimal> calcularTaxaDiaria() {
             List<Decimal> valoresDiario = new List<Decimal>();
             List<Integer> fatorCambio = new List<Integer>();

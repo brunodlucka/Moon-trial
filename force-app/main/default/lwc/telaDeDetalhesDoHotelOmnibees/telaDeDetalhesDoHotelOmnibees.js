@@ -1,5 +1,6 @@
 import { LightningElement, api, track } from 'lwc';
 import CarecteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
+import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
 
 export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
 
@@ -15,9 +16,20 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
     @track spinner = false;
     @api camposParaPreenchimentoAutomaticoPesquisa;
 
+    estaNaComunidade;
+
     label = {
         CarecteristicasHotel
     };
+
+    connectedCallback() {
+        this.verificarSeEstaNaComunidade();
+    }
+
+    async verificarSeEstaNaComunidade() {
+        let estaNaComunidade = await isCommunity();
+        this.estaNaComunidade = estaNaComunidade;
+    }
 
     exibirTelaResgateDiariasHandler(event) {
             let objectParam = JSON.parse(event.detail);
@@ -32,10 +44,19 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
         let moverParaSelecaoDeQuartos = event.detail.moverParaSelecaoDeQuartos;
 
         if (moverParaSelecaoDeQuartos) {
-            const elemento = this.template.querySelector('[data-id="listagemQuartos"]');
-            const yOffset = -170; 
-            const y = elemento.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            this.moverParaSelecaoDeQuartos();
+        }
+    }
 
+    moverParaSelecaoDeQuartos() {
+        const elemento = this.template.querySelector('[data-id="listagemQuartos"]');
+
+        if(this.estaNaComunidade) {
+            elemento.scrollIntoView({block: "start", behavior: "smooth"});
+        }
+        else {
+            const yOffset = -170;
+            const y = elemento.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({top: y, behavior: 'smooth'});
         }
     }

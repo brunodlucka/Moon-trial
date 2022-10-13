@@ -9,6 +9,8 @@ public class AlterarReservaOmnibeesUseCaseTest
     @TestSetup
     public static void criarDados() 
     {
+       insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
+
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';
         request.Endpoint__c = '/api/Pull/GetBookings';
