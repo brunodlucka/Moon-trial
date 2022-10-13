@@ -26,11 +26,20 @@ public class VerificaCarenciaConfirmaQuartoCTest
         VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede = new VerificaCarenciaConfirmaQuartoController.HospedesDTO();
         hospede.adultos = 1;
         hospede.criancas = new List<VerificaCarenciaConfirmaQuartoController.CriancaDTO>{crianca};
+        
+        VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa = new VerificaCarenciaConfirmaQuartoController.TarifasDTO();
+        tarifa.Adultos = 1;
+        tarifa.Criancas = 1;
+        
+        VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto = new VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO();
+        quarto.tarifas = new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>{tarifa};
 
         VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = new VerificaCarenciaConfirmaQuartoController.EntradaDTO();
         entrada.dataDeCheckIn = Date.today().addDays(10);
         entrada.hospedesDosQuartos = new List<VerificaCarenciaConfirmaQuartoController.HospedesDTO>{hospede};
         entrada.quantidadeDeQuartos = 1;
+        entrada.quartosSelecionados = new List<VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO>{quarto};
+
 
         return entrada;
     }     

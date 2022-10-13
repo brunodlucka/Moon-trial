@@ -10,8 +10,29 @@
     text-align: justify;
 }
 
-.iconeHospedes {
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.iconeAdd {
     flex:initial;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+.iconeHospedes {
+    flex: initial;
+    zoom: 120%;
+}
+
+.iconeHospedesCrianca {
+    flex: initial;
+    zoom: 90%;
 }
 
 .descriptiveText {
@@ -122,9 +143,7 @@
 .alinharDireita {
     text-align: right;
 }
-.espacamento-icones {
-    margin-left: 10px;
-}
+
 .mensagemNaoReembolsavel
 {
     color: #BF0000;
