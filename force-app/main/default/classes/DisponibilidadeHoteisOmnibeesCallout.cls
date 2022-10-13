@@ -33,7 +33,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
 
-        System.debug('GABRIEL >>>> RESPONSE >>>> ' + response.getBody());
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
     }
 
