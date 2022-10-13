@@ -457,13 +457,6 @@
     </div>
 
     <!-- Modais -->
-    <template if:true={modalAlterarReservaIsOpen}>
-         <c-modal-alterar-reserva onmodalevt={fechaModais} erro={erroAlteracao}></c-modal-alterar-reserva>
-    </template>
-
-    <template if:true={modalEditarHospedesIsOpen}>
-        <c-modal-alterar-reserva-editar-hospede onedithospedemodal={fechaModais} informacoes-da-reserva={parametrosEntradaAlterarReservas}></c-modal-alterar-reserva-editar-hospede>
-    </template>
 
     <template if:true={exibirModalDeCancelamento}>
         <c-modal-cancelar-reserva
