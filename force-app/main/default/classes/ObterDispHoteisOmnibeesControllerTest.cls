@@ -15,6 +15,11 @@ public class ObterDispHoteisOmnibeesControllerTest {
         request.Named_Credential__c = 'Omnibees';
         insert request;
 
+        Empresa__c configuracao = new Empresa__c();
+        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
+        configuracao.Valor__c = '50';
+        insert configuracao;
+
         Administracao_Hotelaria__c cidade = TestUtils.criarAdministracaoDeHotelaria(false);
         cidade.Id_da_cidade_Omnibees__c = '2851556';
         cidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
