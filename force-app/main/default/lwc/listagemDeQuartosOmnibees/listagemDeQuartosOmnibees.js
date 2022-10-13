@@ -4,6 +4,7 @@ import consultaCarencia from '@salesforce/apex/VerificaCarenciaConfirmaQuartoCon
 import calcularPontuacaoTarifas from '@salesforce/apex/TelaDeResgateDiariasController.calcularPontuacaoTarifas';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
+import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
 const MESSAGE_CARENCIA = 'Cliente em período de carência. Para liberar a marcação será necessário antecipar parcelas futuras';
 const MESSAGE_ERRO = 'Erro, entre em contato com o Administrador do Sistema.';
@@ -22,6 +23,10 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     @api imagemquartos = [];
     @track quartosDisponiveis = [];
     @track quartosEscolhidos = [];
+
+    label = {
+        msgAguardeCarregarSpinner
+    };
 
     roomIds = [];
     quartoteste = [];
