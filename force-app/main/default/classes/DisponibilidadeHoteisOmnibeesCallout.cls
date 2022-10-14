@@ -32,7 +32,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .setHeader(disponibilidade.obterCabecalhos())
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
-
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
     }
 
@@ -74,13 +73,8 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Boolean BestOnly = false;
         public Boolean OnRequestInd = false;
         public Boolean IsModify;
-
-        // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
-        public Integer MaxResponses = ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina();
-        public Integer PageNumber = 1; // será dinâmico, informado pelo front-end
-        public String HotelAvailId; //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
-        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
-
+        public Integer MaxResponses = 50	;
+        public Integer PageNumber = 1;
         public OmnibeesData.POS POS {get; set;}
     } 
 
@@ -90,6 +84,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
             HotelSearchCriteria hotelSearchCriteria = new HotelSearchCriteria();
             Criterion criterion = new Criterion();
+            //criterion.TPA_Extensions = new TpaExtensions();
 
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
@@ -333,41 +328,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public String EchoToken { get; set; }
         public DateTime TimeStamp { get; set; }
         public RoomStaysType RoomStaysType { get; set; }
-
-        // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
-        // OBS: Será implementado na US de paginação/scroll infinito
-
-        /* private Integer PageNumberCount; 
-        //Quantidade total de páginas disponíveis para o MaxResponses informado.
-
-        public Integer obterQuantidadeTotalDePaginas() {
-            return this.PageNumberCount;
-        }
-
-        private Integer GlobalRoomStaysCount; 
-        //Total geral de RoomStays(itens de página) da resposta sem aplicar paginação.
-
-        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {
-            return this.GlobalRoomStaysCount;
-        }
-
-        private Integer PageRoomStaysCount; 
-        //Total de RoomStays(itens de página) contidos na página. Geralmente vai ter o mesmo valor de MaxResponses, mas na última pagina pode apresentar valor inferior.
-
-        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {
-            return this.GlobalRoomStaysCount;
-        }
-
-        private String HotelAvailId;
-        //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
-
-        public String obterIdentificadorDaResposta() {
-            return this.HotelAvailId;
-        } */
-
-        // Para chamadas para outras páginas, se deve preencher MaxResponses, PageNumber e HotelAvailId.
-
-        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
 
         public List<OmnibeesData.RoomStay> obterEstadiaEmQuartos() {
             if(this.RoomStaysType == null) {

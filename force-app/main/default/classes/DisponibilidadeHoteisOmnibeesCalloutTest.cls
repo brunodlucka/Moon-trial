@@ -6,7 +6,6 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
     @TestSetup
     public static void setUp () {
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
-        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
 
     public static HospedesOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
