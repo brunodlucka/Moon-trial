@@ -1,7 +1,6 @@
 import { LightningElement, api, track } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
-import ExternalId from '@salesforce/schema/Product2.ExternalId';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
 
@@ -17,8 +16,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
     @track filtroAmenidadeHotel = [];
     @track filtroAmenidadeQuarto = [];
     @track quantidadeDeHoteisEncontrados;
-
-    @api camposParaPreenchimentoAutomaticoPesquisa;
 
     @api executar(parametros) {
         this.preparaFiltro(parametros);
@@ -37,12 +34,13 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.redefinirQuantidadeDeHoteis();
     }
 
-    connectedCallback(){
+    @api recarregar(hoteis) {
+        this.hoteis = hoteis;
         this.hoteisFiltrados = this.hoteis;
         this.redefinirQuantidadeDeHoteis();
     }
 
-    renderedCallback(){
+    connectedCallback(){
         this.hoteisFiltrados = this.hoteis;
         this.redefinirQuantidadeDeHoteis();
     }
@@ -57,20 +55,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     get somenteUmHotel() {
         return this.hoteis.length == 1;
-    }
-
-    get hoteisValidos() {
-        if(!this.hoteis|| this.hoteis.length == 0) {
-            return [];
-        }
-        this.hoteisFiltrados = this.hoteis;
-        
-        if(this.parametros) {
-            this.preparaFiltro(this.parametros);
-            this.filtrarParametros();
-        }
-        
-        return this.hoteisFiltrados;
     }
 
     get isMobile() {
@@ -141,10 +125,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     rolarParaOTopoDaPagina() {
-        this.template.querySelector('[data-id="topoDaPagina"]').scrollIntoView({
-            block: 'start',
-            behavior: 'smooth'
-        });
+        window.scrollTo({top: 0,behavior: 'smooth'});
     }
 
     filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {

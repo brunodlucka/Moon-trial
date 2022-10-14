@@ -498,9 +498,13 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Integer obterRatePlanId() {return 321;}
         public Decimal getTotalAfterTax() {return 165.25;}
         public Integer obterCurrencyCode() {return 1;}
+        public Integer obterNumeroAdultos() {return 1;}
+        public Integer obterNumeroCriancas() {return 1;}
         public Boolean aceitaPagamentoEmDolar() {return true;}
 		public Boolean aceitaPagamentoEmEuro() {return true;}
         public Boolean aceitaPagamentoEmReal() {return true;}
+        public Boolean getAmountIncludingMarkup() {return true;}
+        public Boolean getAmountIsPackage() {return true;}
         public Datetime getEffectiveDate() {return Datetime.newInstance(1960, 2, 17);}
         public Datetime getExpireDate() {return Datetime.newInstance(1960, 3, 17);}
     }

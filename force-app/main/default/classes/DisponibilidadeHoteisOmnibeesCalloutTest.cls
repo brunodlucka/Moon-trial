@@ -7,7 +7,7 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
     public static void setUp () {
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
     }
-    
+
     public static HospedesOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
         HospedesOmnibees hospedesDoQuarto = new HospedesOmnibees();
 
