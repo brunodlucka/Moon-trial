@@ -33,8 +33,10 @@ public class ConfiguracaoEmpresaUtils {
     private static final String FATOR_PONTUACAO_MONTREAL = 'FatorDePontuacao';
     private static final String ISO_COUNTRY = 'ISOCountry';
     private static final String DIAS_PARA_CONSULTA_DE_RESERVAS = 'DiasParaConsultarCheckOutReserva';
-    private static final String BATCH_INTERNATIONAL_STATES_BATCH_SIZE = 'BatchInternationalStates';   
-    private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';       
+    private static final String BATCH_INTERNATIONAL_STATES_BATCH_SIZE = 'BatchInternationalStates';
+    private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';
+    private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
+
     
     //Tipos de registro Casos
     public static final String CANCELAMENTO_DE_ASSINATURA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cancelamento_de_Assinaturas').getRecordTypeId();
@@ -192,5 +194,9 @@ public class ConfiguracaoEmpresaUtils {
 
     public static String obterTargetOmnibees () {
         return Empresa__c.getInstance(TARGET_OMNIBEES)?.Valor__c;
+    }
+
+    public static Integer obterQuantidadeMaximaDeHoteisPorPagina() {
+        return Integer.valueOf(Empresa__c.getInstance(QTD_MAXIMA_DE_HOTEIS_POR_PAGINA)?.Valor__c);
     }
 }

@@ -43,6 +43,7 @@ public class ConfirmarReservaControllerTest
         List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(true, 5, conta, produto, assinatura);
 
         insert MarcarReservaOmnibeesCalloutFixtures.criarConfiguracaoCriarReservaDeHotelOmnibees();
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
 
         Request_Parameters__c request = new Request_Parameters__c();
