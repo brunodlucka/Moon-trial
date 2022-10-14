@@ -17,11 +17,11 @@
         <value>Por favor, selecione quartos que comportem a quantidade de hóspedes pesquisada.</value>
     </labels>
     <labels>
-        <fullName>msgQuantidadeDeHospedesDiferenteDaPesquisada</fullName>
+        <fullName>msgAguardeCarregarSpinner</fullName>
         <categories>Omnibees</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>O número de hóspedes do quarto é diferente da quantidade de hóspedes pesquisada</shortDescription>
-        <value>Por favor, selecione quartos que comportem a quantidade de hóspedes pesquisada.</value>
+        <shortDescription>Aguarde carregar informações</shortDescription>
+        <value>Aguarde...</value>
     </labels>
 </CustomLabels>
