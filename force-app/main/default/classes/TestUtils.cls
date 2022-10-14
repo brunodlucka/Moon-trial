@@ -1074,6 +1074,7 @@ public without sharing class TestUtils {
                 		UnitPrice_SAP__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                        SBQQ__QuoteLine__r.DocEntry__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
                         Status__c,
                 		Multa__c,
