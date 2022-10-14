@@ -28,7 +28,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'AssuntoDoEmailDeProtocolo' => '[Montreal Viagens] Protocolo',
             'TargetOmnibees' => 'Test',
             'BatchInternationalStates' => '4',
-            'BatchInternationalHotels' => '2'
+            'BatchInternationalHotels' => '2',
+            'QtdMaximaDeHoteisPorPagina' => '50'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -79,5 +80,6 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals('Test', ConfiguracaoEmpresaUtils.obterTargetOmnibees());
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates());
         System.assertEquals(2, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalHotels());
+        System.assertEquals(50, ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina());
     }
 }

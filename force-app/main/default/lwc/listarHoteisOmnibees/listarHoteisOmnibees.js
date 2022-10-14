@@ -1,7 +1,8 @@
 import { LightningElement, api, track } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
-import ExternalId from '@salesforce/schema/Product2.ExternalId';
+import FORM_FACTOR from '@salesforce/client/formFactor';
+
 
 export default class ListarHoteisOmnibees extends LightningElement {
     @api hoteis;
@@ -16,8 +17,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
     @track filtroAmenidadeQuarto = [];
     @track quantidadeDeHoteisEncontrados;
 
-    @api camposParaPreenchimentoAutomaticoPesquisa;
-
     @api executar(parametros) {
         this.preparaFiltro(parametros);
         this.filtrarParametros();
@@ -31,6 +30,12 @@ export default class ListarHoteisOmnibees extends LightningElement {
     @api limpar() {
         this.filtroAlimentacao = [];
         this.filtroCategoria = [];
+        this.hoteisFiltrados = this.hoteis;
+        this.redefinirQuantidadeDeHoteis();
+    }
+
+    @api recarregar(hoteis) {
+        this.hoteis = hoteis;
         this.hoteisFiltrados = this.hoteis;
         this.redefinirQuantidadeDeHoteis();
     }
@@ -52,18 +57,8 @@ export default class ListarHoteisOmnibees extends LightningElement {
         return this.hoteis.length == 1;
     }
 
-    get hoteisValidos() {
-        if(!this.hoteis|| this.hoteis.length == 0) {
-            return [];
-        }
-        this.hoteisFiltrados = this.hoteis;
-        
-        if(this.parametros) {
-            this.preparaFiltro(this.parametros);
-            this.filtrarParametros();
-        }
-        
-        return this.hoteisFiltrados;
+    get isMobile() {
+        return FORM_FACTOR === 'Small';
     }
 
     preparaFiltro(parametros){
@@ -124,6 +119,13 @@ export default class ListarHoteisOmnibees extends LightningElement {
         }
 
         this.loadSpinner = false;
+        if(!this.isMobile) {
+            this.rolarParaOTopoDaPagina();
+        }
+    }
+
+    rolarParaOTopoDaPagina() {
+        window.scrollTo({top: 0,behavior: 'smooth'});
     }
 
     filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {

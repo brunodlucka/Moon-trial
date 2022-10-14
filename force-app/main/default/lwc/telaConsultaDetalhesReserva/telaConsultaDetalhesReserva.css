@@ -91,6 +91,8 @@ hr.vertical {
     border-color: #BF0000;
     padding-right: 0px;
     padding-left: 0px;
+    line-height: normal;
+    min-height: 35px;
 }
 
 .botaoAlterarReservaMobile, .botaoCancelarReservaMobile, .botaoVisualizarVoucherMobile {

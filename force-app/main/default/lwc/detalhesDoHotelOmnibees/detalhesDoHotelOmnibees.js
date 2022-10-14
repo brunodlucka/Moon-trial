@@ -11,7 +11,7 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
     horarioCheckInFormatado;
     horarioCheckOutFormatado;
     @api moverParaSelecaoDeQuartos = false;
-    modo=2;
+    modo=1;
 
     connectedCallback() {
         try {
@@ -24,6 +24,12 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
         } catch (erro) {
             toastErro("Erro innesperado", this, erro);
         }
+
+        this.rolarParaOTopoDaPagina();
+    }
+
+    rolarParaOTopoDaPagina() {
+        window.scrollTo({top: 0,behavior: 'smooth'});
     }
 
     handleSelecionarQuartosClick() {

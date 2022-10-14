@@ -3,6 +3,8 @@ public class AtualizarHospedesUseCaseTest {
     @TestSetup
     public static void criarDados() {
        criarUserCommunity();
+
+       insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
             
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';
@@ -58,8 +60,8 @@ public class AtualizarHospedesUseCaseTest {
         insert hospedes;
     }
 
-    static AlterarReservaOmnibeesUseCase.Entrada configurarEntrada() {
-        AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
+    static AtualizarHospedesUseCase.Entrada configurarEntrada() {
+        AtualizarHospedesUseCase.Entrada entrada = new AtualizarHospedesUseCase.Entrada();
 
         HospedesOmnibees hospede = new HospedesOmnibees();
         hospede.definirAdultos(2);
@@ -88,7 +90,7 @@ public class AtualizarHospedesUseCaseTest {
         entrada.numeroDoQuarto = '1';
         entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedeNomeado};
         entrada.hospedesDosQuartos = new List<HospedesOmnibees>{hospede};
-		entrada.hospedeAEntrarDaReserva = new Map<String, String>{'Hospede1'=>'Adulto1', 'Hospede2'=>'Adulto2', 'Hospede3'=>'Crianca1'};
+		entrada.nomesAlterados = new Map<String, String>{'Hospede1'=>'Adulto1', 'Hospede2'=>'Adulto2', 'Hospede3'=>'Crianca1'};
         return entrada;
     }
 
@@ -124,12 +126,14 @@ public class AtualizarHospedesUseCaseTest {
     @isTest
     static void deveAlterarNomeDosHospedesTest() {
         multiStaticMockResource();
-        AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
+        AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        entrada.idResgate = resgate.Id;
+        entrada.isCommunity = true;
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
         Test.startTest();
         System.runAs(u){
-        	new AtualizarHospedesUseCase().atualizar(entrada, resgate.Id, true);        
+        	new AtualizarHospedesUseCase(entrada).atualizar();
         }
         Test.stopTest();
         List<String> nomes = new List<String>{'Adulto1','Adulto2','Crianca1'};
