@@ -93,27 +93,19 @@ public class AtualizarHospedesControllerTest {
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
-        //entrada controller
-        Boolean isCommunity = true;
-           String hospedeAEntrarDaReserva = '[{"Hospede1":"Adulto1"},{"Hospede2":"Adulto2"},{"Hospede3":"Crianca1"}]';
-        List<String> hospedeASairDaReserva = new List<String>{'Hospede1', 'Hospede2', 'Hospede3'};
-        String codigoDoHotel = '1053';
-        String dataDeCheckIn = '20/08/2022';
-        String dataDeCheckOut = '23/08/2022';
-        String numeroDaReserva = 'RES051103-1059';
-        String numeroDeQuartos = '1';
+       AtualizarHospedesController.Entrada entrada = new AtualizarHospedesController.Entrada();
+        entrada.isCommunity = true;
+        entrada.nomesAlterados = '[{"Hospede1":"Adulto1"},{"Hospede2":"Adulto2"},{"Hospede3":"Crianca1"}]';
+        entrada.codigoDoHotel = '1053';
+        entrada.dataDeCheckIn = '20/08/2022';
+        entrada.dataDeCheckOut = '23/08/2022';
+        entrada.numeroDaReserva = 'RES051103-1059';
+        entrada.numeroDeQuartos = '1';
         //entrada controller
 
         Test.startTest();
          System.runAs(u){
-            String response = AtualizarHospedesController.atualizar(	hospedeAEntrarDaReserva,
-                                                                        hospedeASairDaReserva,
-                                                                        codigoDoHotel,
-                                                                        dataDeCheckIn,
-                                                                        dataDeCheckOut,
-                                                                        numeroDaReserva,
-                                                                        numeroDeQuartos,
-                                                                        isCommunity);
+            String response = AtualizarHospedesController.atualizar(entrada);
         }
 
         Test.stopTest();
@@ -122,7 +114,7 @@ public class AtualizarHospedesControllerTest {
         System.assertEquals(3, hospedes.size());
         List<Case> casos = [SELECT Id FROM Case];
         System.assertEquals(2, casos.size());
-        System.assertEquals('Hospede(s) atualizado(s) com Sucesso', AtualizarHospedesUseCase.MSG_SUCESSO);
+        System.assertEquals('Hóspede(s) atualizado(s) com Sucesso', AtualizarHospedesUseCase.MSG_SUCESSO);
     }
 
     private static void criarUserCommunity() {

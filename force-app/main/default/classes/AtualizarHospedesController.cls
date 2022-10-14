@@ -1,75 +1,45 @@
 public without sharing class AtualizarHospedesController {
     public class Entrada {
-        public String nomesAlterados {get; set;}
-        public String codigoDoHotel {get; set;}
-        public String dataDeCheckIn {get; set;}
-        public String dataDeCheckOut {get; set;}
-        public String numeroDaReserva {get; set;}
-        public String numeroDeQuartos {get; set;}
-        public Boolean isCommunity {get; set;}
+        @AuraEnabled public String nomesAlterados {get; set;}
+        @AuraEnabled public String codigoDoHotel {get; set;}
+        @AuraEnabled public String dataDeCheckIn {get; set;}
+        @AuraEnabled public String dataDeCheckOut {get; set;}
+        @AuraEnabled public String numeroDaReserva {get; set;}
+        @AuraEnabled public String numeroDeQuartos {get; set;}
+        @AuraEnabled public Boolean isCommunity {get; set;}
+        @AuraEnabled public Id idResgate {get; set;}
     }
 
-     @AuraEnabled
-    public static String atualizar( String hospedeAEntrarDaReserva,
-                                                    List<String> hospedeASairDaReserva,
-                                                    String codigoDoHotel,
-                                                    String dataDeCheckIn,
-                                                    String dataDeCheckOut,
-                                                    String numeroDaReserva,
-                                                    String numeroDeQuartos,
-                                                    Boolean isCommunity) {
-
-            Id idResgate = pegarIdResgate(numeroDaReserva);
-            AtualizarHospedesUseCase.Entrada entrada = obterEntrada(hospedeAEntrarDaReserva,
-                                                                        hospedeASairDaReserva,
-                                                                        codigoDoHotel,
-                                                                        dataDeCheckIn,
-                                                                        dataDeCheckOut,
-                                                                        numeroDaReserva,
-                                                                        numeroDeQuartos,
-                                                                        idResgate,
-                                                                        isCommunity);
-
-            return new AtualizarHospedesUseCase(entrada).atualizar();
+    @AuraEnabled
+    public static String atualizar(Entrada entrada) {
+            entrada.idResgate = pegarIdResgate(entrada.numeroDaReserva);
+            AtualizarHospedesUseCase.Entrada entradaUseCase = obterEntradaUseCase(entrada);
+            return new AtualizarHospedesUseCase(entradaUseCase).atualizar();
     }
 
-    private static AtualizarHospedesUseCase.Entrada obterEntrada( String hospedeAEntrarDaReserva,
-                                                                        List<String> hospedeASairDaReserva,
-                                                                        String codigoDoHotel,
-                                                                        String dataDeCheckIn,
-                                                                        String dataDeCheckOut,
-                                                                        String numeroDaReserva,
-                                                                        String numeroDeQuartos,
-                                                                        Id idResgate,
-                                                                        Boolean isCommunity) {
-        AtualizarHospedesUseCase.Entrada entrada = new AtualizarHospedesUseCase.Entrada();
+    private static AtualizarHospedesUseCase.Entrada obterEntradaUseCase(Entrada entrada) {
+        AtualizarHospedesUseCase.Entrada entradaUseCase = new AtualizarHospedesUseCase.Entrada();
 
-        // Obtem lista de hospedes da reserva
         HospedeRepository hospedeRepository = new HospedeRepository();
-        List<Hospede__c> hospedes = hospedeRepository.obterPor(idResgate);
+        List<Hospede__c> hospedes = hospedeRepository.obterPor(entrada.idResgate);
 
-        // Define Hospedes que serão alterados e suas respectivas alterações
-        Map<String, String> nomesAlteradosMap = definirHospedesAEntrar(hospedeAEntrarDaReserva);
+        Map<String, String> nomesAlteradosMap = definirHospedesAEntrar(entrada.nomesAlterados);
 
-        // Define HospedesOmnibees para cada quarto do resgate
-        List<HospedesOmnibees> hospedesOmnibees = gerarHospedesOmnibees(hospedes, integer.valueof(numeroDeQuartos));
+        List<HospedesOmnibees> hospedesOmnibees = gerarHospedesOmnibees(hospedes, integer.valueof(entrada.numeroDeQuartos));
 
-        // Define HospedesNomeadosOmnibees do resgate
         HospedesNomeadosOmnibees hospedesNomeadosOmnibees = gerarHospedesNomeadosOmnibees(hospedes, nomesAlteradosMap);
 
-        // Preenche os dados necessarios da entrada, para alteração de hospedes
-        entrada.numeroDaReserva = numeroDaReserva;
-        entrada.codigoDoHotel = Integer.valueOf(codigoDoHotel);
-        entrada.dataDeCheckIn = date.parse(dataDeCheckIn);
-        entrada.dataDeCheckOut = date.parse(dataDeCheckOut);
-        entrada.nomesAlterados = nomesAlteradosMap;
-        entrada.numeroDoQuarto = numeroDeQuartos;
-        entrada.hospedesDosQuartos = hospedesOmnibees;
-        entrada.idResgate = idResgate;
-        entrada.isCommunity = isCommunity;
-        entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
-
-        return entrada;
+        entradaUseCase.numeroDaReserva = entrada.numeroDaReserva;
+        entradaUseCase.codigoDoHotel = Integer.valueOf(entrada.codigoDoHotel);
+        entradaUseCase.dataDeCheckIn = date.parse(entrada.dataDeCheckIn);
+        entradaUseCase.dataDeCheckOut = date.parse(entrada.dataDeCheckOut);
+        entradaUseCase.nomesAlterados = nomesAlteradosMap;
+        entradaUseCase.numeroDoQuarto = entrada.numeroDeQuartos;
+        entradaUseCase.hospedesDosQuartos = hospedesOmnibees;
+        entradaUseCase.idResgate = entrada.idResgate;
+        entradaUseCase.isCommunity = entrada.isCommunity;
+        entradaUseCase.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
+        return entradaUseCase;
     }
 
     private static HospedesNomeadosOmnibees gerarHospedesNomeadosOmnibees(List<Hospede__c> hospedes, Map<String, String> nomesAlteradosMap) {
@@ -128,9 +98,9 @@ public without sharing class AtualizarHospedesController {
         return listaHospedesOmnibees;
     }
 
-    public static Map<String, String> definirHospedesAEntrar(String input) {
+    public static Map<String, String> definirHospedesAEntrar(String nomesAlterados) {
         Map<String, String> novoMap = new Map<String, String>();
-        List<Object> result = (List<Object>)JSON.deserializeUntyped(input);
+        List<Object> result = (List<Object>)JSON.deserializeUntyped(nomesAlterados);
 
         for(Object obj : result) {
             Map<String,Object> map1 = (Map<String,Object>)obj;
