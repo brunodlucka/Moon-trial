@@ -1,6 +1,7 @@
 public class AvaliacaoDeAtendimentoBotController {
+    
     @InvocableMethod
-    public static List<BotOutputs> Iniciar(List<BotInputs> inputs){
+    public static List<BotOutputs> iniciar(List<BotInputs> inputs){
         List<BotOutputs> botOutputs = new List<BotOutputs>();
         BotOutputs botOutput = new botOutputs();
 
