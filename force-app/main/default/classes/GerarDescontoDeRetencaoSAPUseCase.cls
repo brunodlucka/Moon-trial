@@ -3,7 +3,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     private static final String DOC_TYPE = 'C';
     private static final String REMARKS = 'ABATIMENTO TX.MANUTENÇÃO';
     private static final String CASHACCOUNT = '441010002';
-    private static final String INVOICETYPE = 'InvoiceType';
+    private static final String INVOICETYPE = 'it_Invoice';
     private static final String DISTRIBUTIONRULE = '11212200';
 
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
@@ -12,7 +12,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     AccountRepository contaRepo;
     String categoriaSap;
 
-    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura) {
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, TokenSap token) {
         this.assinatura = assinatura;
         this.log = log;
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log);
@@ -24,6 +24,8 @@ public class GerarDescontoDeRetencaoSAPUseCase {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
             desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta));
+            System.debug('desconto API: ' + desconto);
+            log.salvar();
         } catch (Exception ex) {
             new Log().excecao(ex);
         }

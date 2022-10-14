@@ -71,9 +71,6 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        System.debug('assinatura ' + assinatura);
-        System.debug('assinatura.SBQQ__QuoteLine__r.DocEntry__c ' + assinatura.SBQQ__QuoteLine__r.DocEntry__c);
-        //SBQQ__QuoteLine__r.DocEntry__c
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
@@ -91,10 +88,8 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, token).iniciar();
         Test.stopTest();
          
-        List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c];
-        System.debug('log: ' + logs);
-        System.assertEquals(0, logs.size());
-        //  System.assertEquals('4319244', linhaComParcela[0].DocNum__c);
-        //  System.assertEquals('7245385', linhaComParcela[0].TransNum__c);
+        List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
+        System.debug('logs' + logs[0].Codigo_Resposta__c);
+        System.assertEquals('200', logs[0].Codigo_Resposta__c);
     }
 }

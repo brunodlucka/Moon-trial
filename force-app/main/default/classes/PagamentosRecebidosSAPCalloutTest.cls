@@ -33,7 +33,6 @@ public class PagamentosRecebidosSAPCalloutTest {
     @isTest
     static void criarDescontoRetencaoTest() {
         Log log = new Log();
-        //TokenSAP token = new TokenSAP(log);
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -71,7 +70,7 @@ public class PagamentosRecebidosSAPCalloutTest {
 
   		Test.startTest();
  		PagamentosRecebidosSAPCallout.Desconto descontoCriado = descontoSAPCallout.criarDescontoRetencao(desconto);
- 		Test.stopTest();       
+ 		Test.stopTest();
 
         System.debug('descontoCriado: ' + descontoCriado);
 
