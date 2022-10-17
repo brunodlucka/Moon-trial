@@ -21,10 +21,10 @@
                 </div>
                 <br>
                 <template if:true={mostrarDetalhesDoHotelOmnibees} > 
-                    <lightning-accordion allow-multiple-sections-open
+                    <lightning-accordion allow-multiple-sections-open 
                                         onsectiontoggle={handleSectionToggle}
                                          active-section-name={activeSections}>
-                        <lightning-accordion-section name="A" label={label.CarecteristicasHotel}>
+                        <lightning-accordion-section name="A" label={label.CarecteristicasHotel} class="labelAccordion">
                             <ul>
                                 <template for:each={hotel.amenidadesHotel} for:item="amenidadesHotel">
                                         <li key={amenidadesHotel} class="listaAmenidadesHotel">
