@@ -1,64 +1,86 @@
 public without sharing class AtualizarHospedesController {
-    public class Entrada {
-        @AuraEnabled public String nomesAlterados {get; set;}
-        @AuraEnabled public String codigoDoHotel {get; set;}
-        @AuraEnabled public String dataDeCheckIn {get; set;}
-        @AuraEnabled public String dataDeCheckOut {get; set;}
-        @AuraEnabled public String numeroDaReserva {get; set;}
-        @AuraEnabled public String numeroDeQuartos {get; set;}
-        @AuraEnabled public Boolean isCommunity {get; set;}
-        @AuraEnabled public Id idResgate {get; set;}
+    public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
+     @AuraEnabled
+    public static String atualizar( String hospedeAEntrarDaReserva,
+                                                    List<String> hospedeASairDaReserva,
+                                                    String codigoDoHotel,
+                                                    String dataDeCheckIn,
+                                                    String dataDeCheckOut,
+                                                    String numeroDaReserva,
+                                                    String numeroDeQuartos,
+                                                    Boolean isCommunity) {
+        try {
+            Id idResgate = pegarIdResgate(numeroDaReserva);
+            system.debug(idResgate);
+            AlterarReservaOmnibeesUseCase.Entrada entrada = obterEntrada(   hospedeAEntrarDaReserva,
+                                                                        hospedeASairDaReserva,
+                                                                        codigoDoHotel,
+                                                                        dataDeCheckIn,
+                                                                        dataDeCheckOut,
+                                                                        numeroDaReserva,
+                                                                        numeroDeQuartos,
+                                                                        idResgate);
+            obterUseCase().atualizar(entrada, idResgate, isCommunity);
+            return MSG_SUCESSO;
+        }catch(Exception ex) {
+            new Log().excecao(ex);
+            return 'Erro ao atualizar Hóspede(s)';
+        }
+
     }
 
-    @AuraEnabled
-    public static String atualizar(Entrada entrada) {
-            entrada.idResgate = pegarIdResgate(entrada.numeroDaReserva);
-            AtualizarHospedesUseCase.Entrada entradaUseCase = obterEntradaUseCase(entrada);
-            return new AtualizarHospedesUseCase(entradaUseCase).atualizar();
-    }
+    private static alterarReservaOmnibeesUseCase.Entrada obterEntrada( 	String hospedeAEntrarDaReserva,
+                                                                        List<String> hospedeASairDaReserva,
+                                                                        String codigoDoHotel,
+                                                                        String dataDeCheckIn,
+                                                                        String dataDeCheckOut,
+                                                                        String numeroDaReserva,
+                                                                        String numeroDeQuartos,
+                                                                         Id idResgate) {
+        AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
 
-    private static AtualizarHospedesUseCase.Entrada obterEntradaUseCase(Entrada entrada) {
-        AtualizarHospedesUseCase.Entrada entradaUseCase = new AtualizarHospedesUseCase.Entrada();
-
+        // Obtem lista de hospedes da reserva
         HospedeRepository hospedeRepository = new HospedeRepository();
-        List<Hospede__c> hospedes = hospedeRepository.obterPor(entrada.idResgate);
+        List<Hospede__c> hospedes = hospedeRepository.obterPor(idResgate);
 
-        Map<String, String> nomesAlteradosMap = definirHospedesAEntrar(entrada.nomesAlterados);
+        // Define Hospedes que serão alterados e suas respectivas alterações
+        Map<String, String> mapHospedesParaAlterar = definirHospedesAEntrar(hospedeAEntrarDaReserva);
 
-        List<HospedesOmnibees> hospedesOmnibees = gerarHospedesOmnibees(hospedes, integer.valueof(entrada.numeroDeQuartos));
+        // Define HospedesOmnibees para cada quarto do resgate
+        List<HospedesOmnibees> hospedesOmnibees = gerarHospedesOmnibees(hospedes, integer.valueof(numeroDeQuartos));
 
-        HospedesNomeadosOmnibees hospedesNomeadosOmnibees = gerarHospedesNomeadosOmnibees(hospedes, nomesAlteradosMap);
+        // Define HospedesNomeadosOmnibees do resgate
+        HospedesNomeadosOmnibees hospedesNomeadosOmnibees = gerarHospedesNomeadosOmnibees(hospedes);
 
-        entradaUseCase.numeroDaReserva = entrada.numeroDaReserva;
-        entradaUseCase.codigoDoHotel = Integer.valueOf(entrada.codigoDoHotel);
-        entradaUseCase.dataDeCheckIn = date.parse(entrada.dataDeCheckIn);
-        entradaUseCase.dataDeCheckOut = date.parse(entrada.dataDeCheckOut);
-        entradaUseCase.nomesAlterados = nomesAlteradosMap;
-        entradaUseCase.numeroDoQuarto = entrada.numeroDeQuartos;
-        entradaUseCase.hospedesDosQuartos = hospedesOmnibees;
-        entradaUseCase.idResgate = entrada.idResgate;
-        entradaUseCase.isCommunity = entrada.isCommunity;
-        entradaUseCase.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
-        return entradaUseCase;
+        // Preenche os dados necessarios da entrada, para alteração de hospedes
+        entrada.numeroDaReserva = numeroDaReserva;
+        entrada.codigoDoHotel = Integer.valueOf(codigoDoHotel);
+        entrada.dataDeCheckIn = date.parse(dataDeCheckIn);
+        entrada.dataDeCheckOut = date.parse(dataDeCheckOut);
+        entrada.hospedeASairDaReserva = hospedeASairDaReserva;
+        entrada.hospedeAEntrarDaReserva = mapHospedesParaAlterar;
+        entrada.numeroDoQuarto = numeroDeQuartos;
+        entrada.hospedesDosQuartos = hospedesOmnibees;
+        entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
+
+        return entrada;
     }
 
-    private static HospedesNomeadosOmnibees gerarHospedesNomeadosOmnibees(List<Hospede__c> hospedes, Map<String, String> nomesAlteradosMap) {
+    private static HospedesNomeadosOmnibees gerarHospedesNomeadosOmnibees(List<Hospede__c> hospedes) {
         List<AdultoNomeadoOmnibees> adultoNomeadoOmnibees = new List<AdultoNomeadoOmnibees>();
         List<CriancaNomeadaOmnibees> criancaNomeadaOmnibees = new List<CriancaNomeadaOmnibees>();
-        Boolean principal = true;
+
         for(Hospede__c hospede : hospedes) {
-            string novoNome = nomesAlteradosMap.containsKey(hospede.Name) ? nomesAlteradosMap.get(hospede.Name) : hospede.Name;
-            if(hospede.Tipo__c == HospedePickListsValues.ADULTO) {
+            if(hospede.Tipo__c == 'Adulto') {
                 AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
-                adulto.definirPrincipal(principal);
-                principal = false;
-                adulto.definirNome(novoNome);
+                adulto.definirPrincipal(false);
+                adulto.definirNome(hospede.Name);
 
                 adultoNomeadoOmnibees.add(adulto);
             } else {
                 CriancaNomeadaOmnibees crianca = new CriancaNomeadaOmnibees();
-                crianca.definirIdade(hospede.Idade__c?.intValue());
-                crianca.definirNome(novoNome);
+                crianca.definirIdade(1);
+                crianca.definirNome(hospede.Name);
 
                 criancaNomeadaOmnibees.add(crianca);
             }
@@ -67,40 +89,36 @@ public without sharing class AtualizarHospedesController {
         HospedesNomeadosOmnibees hospedeNomeado = new HospedesNomeadosOmnibees();
         hospedeNomeado.definirAdultos(adultoNomeadoOmnibees);
         hospedeNomeado.definirCriancas(criancaNomeadaOmnibees);
+
         return hospedeNomeado;
     }
 
     private static List<HospedesOmnibees> gerarHospedesOmnibees(List<Hospede__c> hospedes, Integer quantidadeDeQuartos) {
         List<HospedesOmnibees> listaHospedesOmnibees = new List<HospedesOmnibees>();
 
-        for(Integer quarto = 1; quarto <= quantidadeDeQuartos; quarto ++) {
             HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
-            List<CriancaOmnibees> criancas = new List<CriancaOmnibees>();
-            Integer quantidadeHospedeAdultos = 0;
-
+            Integer quantidadeDeAdultos = 0;
             for(Hospede__c hospede : hospedes) {
-                if(hospede.Quarto__c == quarto) {
-                    if(hospede.Tipo__c == HospedePickListsValues.ADULTO) {
-                        quantidadeHospedeAdultos += 1;
-                    }else{
-                        CriancaOmnibees crianca = new CriancaOmnibees();
-                        crianca.definirIdade(hospede.Idade__c.intValue());
-                        criancas.add(crianca);
-                    }
+                if(hospede.Tipo__c == 'Adulto') {
+                    quantidadeDeAdultos += 1;
                 }
-            }
-            hospedeOmnibees.definirAdultos(quantidadeHospedeAdultos);
 
-            hospedeOmnibees.definirCriancas(criancas);
-
+            hospedeOmnibees.definirAdultos(quantidadeDeAdultos);
+            hospedeOmnibees.definirCriancas(new List<CriancaOmnibees>());
             listaHospedesOmnibees.add(hospedeOmnibees);
         }
+
         return listaHospedesOmnibees;
     }
 
-    public static Map<String, String> definirHospedesAEntrar(String nomesAlterados) {
+    private static AtualizarHospedesUseCase obterUseCase() {
+        AtualizarHospedesUseCase useCaseAlteracao = new AtualizarHospedesUseCase();
+        return useCaseAlteracao;
+    }
+
+    public static Map<String, String> definirHospedesAEntrar(String input) {
         Map<String, String> novoMap = new Map<String, String>();
-        List<Object> result = (List<Object>)JSON.deserializeUntyped(nomesAlterados);
+        List<Object> result = (List<Object>)JSON.deserializeUntyped(input);
 
         for(Object obj : result) {
             Map<String,Object> map1 = (Map<String,Object>)obj;
@@ -118,4 +136,5 @@ public without sharing class AtualizarHospedesController {
         System.debug(resgate);
         return resgate.Id;
     }
+
 }

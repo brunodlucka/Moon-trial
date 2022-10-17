@@ -1,0 +1,52 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_medium"  data-id="modalAlterarData">
+        <div class="slds-modal__container">
+            <template if:true={showCloseButton}>
+            <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick}>
+                <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+            <span class="slds-assistive-text">Fechar e cancelar</span>
+            </button> 
+            </template>
+            <div if:true={showSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+                <lightning-spinner variant="brand" size="small"></lightning-spinner>
+            </div>            
+            <div class="slds-modal__content slds-p-around_small slds-modal__content_headless margemModal" id="modal-content-id-1">
+                <template if:false={telaAlterarReservaPontuacaoIsOpen}>
+                    <lightning-layout-item size="12" class="nomeHotel slds-var-p-bottom_x-small">
+                        {labels.modalAlterarReservaDataTitulo}
+                    </lightning-layout-item>
+                    <br><br>
+                    <template if:false={closeCalendario}>
+                        <lightning-layout-item size="6" class="slds-var-p-bottom_x-small">
+                            <c-calendario-omnibees class="slds-grid slds-gutters slds-wrap slds-col slds-size_1-of-1" oninputcalendario={calendarioEvent}></c-calendario-omnibees>
+                        </lightning-layout-item>
+                    </template>
+                    <br><br>
+                    <div style="text-align: center;"> 
+                        <lightning-layout-item size="3" class="slds-var-p-bottom_x-small">
+                            <lightning-button 
+                                class="slds-var-m-left_x-small"
+                                variant="destructive" 
+                                data-id="mostrarSelecionarData"
+                                label="Verificar disponibilidade" 
+                                title="Verificar disponibilidade" 
+                                onclick={handleVerificarDisponibilidade} >
+                            </lightning-button>
+                        </lightning-layout-item>
+                    </div>
+                </template>
+                <template if:true={telaAlterarReservaPontuacaoIsOpen}>
+                    <c-tela-alterar-reserva-pontuacao checkin={dataDeCheckIn} checkout={dataDeCheckOut} 
+                    informacoes-da-reserva={informacoesDaReserva} pontuacao={pontuacao} diferenca-pontuacao={diferencaPontuacao} hotel={hotel} 
+                    hospedes-adultos={quantidadeAdultos} hospedes-criancas={quantidadeCriancas} quantidade-quartos={quantidadeQuartos}></c-tela-alterar-reserva-pontuacao>
+                </template>
+            </div>
+        </div>     
+        <template if:true={modalAlterarReservaDataMsgIsOpen}>
+            <c-modal-alterar-reserva-editar-data-mensagem erro={msgErro} msg-alteracao={msgAlteracao} informacoes-da-reserva={informacoesDaReserva}
+            checkin={dataDeCheckIn} checkout={dataDeCheckOut} onmodalmensagemevt={alterarReservaEvent} diferenca-pontuacao={diferencaPontuacao}
+            ativos-devolvidos={ativosDevolvidos}></c-modal-alterar-reserva-editar-data-mensagem>
+        </template>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>
