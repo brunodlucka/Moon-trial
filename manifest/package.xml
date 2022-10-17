@@ -20,6 +20,7 @@
         <members>OmnibeesData</members>
         <members>OmnibeesDataFixture</members>
         <members>ResgateRepository</members>
+        <members>ResgateWrapper</members>
         <members>TestUtils</members>
         <name>ApexClass</name>
     </types>

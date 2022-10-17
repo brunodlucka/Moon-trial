@@ -360,6 +360,41 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public DateTime TimeStamp { get; set; }
         public RoomStaysType RoomStaysType { get; set; }
 
+        // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+        // OBS: Será implementado na US de paginação/scroll infinito
+
+        /* private Integer PageNumberCount; 
+        //Quantidade total de páginas disponíveis para o MaxResponses informado.
+
+        public Integer obterQuantidadeTotalDePaginas() {
+            return this.PageNumberCount;
+        }
+
+        private Integer GlobalRoomStaysCount; 
+        //Total geral de RoomStays(itens de página) da resposta sem aplicar paginação.
+
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {
+            return this.GlobalRoomStaysCount;
+        }
+
+        private Integer PageRoomStaysCount; 
+        //Total de RoomStays(itens de página) contidos na página. Geralmente vai ter o mesmo valor de MaxResponses, mas na última pagina pode apresentar valor inferior.
+
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {
+            return this.GlobalRoomStaysCount;
+        }
+
+        private String HotelAvailId;
+        //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
+
+        public String obterIdentificadorDaResposta() {
+            return this.HotelAvailId;
+        } */
+
+        // Para chamadas para outras páginas, se deve preencher MaxResponses, PageNumber e HotelAvailId.
+
+        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+
         public List<OmnibeesData.RoomStay> obterEstadiaEmQuartos() {
             if(this.RoomStaysType == null) {
                 return new List<OmnibeesData.RoomStay>();

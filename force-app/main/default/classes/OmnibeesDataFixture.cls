@@ -1,3 +1,4 @@
+@IsTest
 public class OmnibeesDataFixture {
     public static final Datetime CREATE_DATE_TIME = Datetime.now().addDays(5);
     public static final Datetime LAST_MODIFY_DATE_TIME = Datetime.now().addDays(8);
@@ -115,7 +116,6 @@ public class OmnibeesDataFixture {
         roomRate.RoomId = 50;
         roomRate.RatePlanID = 40;
         roomRate.setTotal(criarTotal());
-        // roomRate.setAdult(1);
         
         return roomRate;
     }

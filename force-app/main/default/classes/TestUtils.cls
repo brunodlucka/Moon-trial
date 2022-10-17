@@ -2,6 +2,7 @@
 public without sharing class TestUtils {
 
     public static Account criarConta(Boolean persistir) {
+        
         Account acc = new Account();
         acc.Name = 'Test Account';
         acc.Data_de_Nascimento__c = Date.valueOf('1990-01-01');
@@ -686,6 +687,17 @@ public without sharing class TestUtils {
         );
     }
 
+    public static Carta_de_Credito__c oterPrimeiraCartaDeCreditoEncontrada() {
+        return [SELECT ID, 
+                Caso__c,
+                Origem__c,
+                Data_de_emissao__c,
+                Conta__c,
+                Valor_inicial__c
+                FROM Carta_de_Credito__c
+                LIMIT 1];
+    }
+    
     public static Survey__c criarSurveyTelefoniaEChat(Boolean persistir){
         Survey__c survey = new Survey__c();
         survey.IdExterno__c = 'SF-0001';
@@ -728,17 +740,6 @@ public without sharing class TestUtils {
         return question;
     }
 
-    public static Carta_de_Credito__c oterPrimeiraCartaDeCreditoEncontrada() {
-        return [SELECT ID, 
-                Caso__c,
-                Origem__c,
-                Data_de_emissao__c,
-                Conta__c,
-                Valor_inicial__c
-                FROM Carta_de_Credito__c
-                LIMIT 1];
-    }
-    
     public static Resgate_de_Credito__c criarResgateDeCredito(Resgate__c resgate, Carta_de_Credito__c carta, Account conta, Decimal valor, Boolean persistir) {
         Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c(
             Resgate__c = resgate.Id,
@@ -952,9 +953,13 @@ public without sharing class TestUtils {
                     Caso__c,
                     Conta__c,
                     Detalhes__c,
+                	Check_out__c,
+                	Administracao_Hotelaria__c,
+                	Administracao_Hotelaria__r.Name,
                     Diferenca__c,
                     Credito_convertido__c,
                     Valor_do_pacote__c,
+                    Valor__c,
                     Fatura__c,
                     IdVindiFatura__c,
                 	Resgates_de_credito__c,
@@ -1240,7 +1245,6 @@ public without sharing class TestUtils {
                     Pais_Omnibees__c,
                     Id_do_Estado_Omnibees__c,
                     Estado_Omnibees__c,
-                    Registro_inserido_SAP__c ,
                     Name,
                     Hotel_Omnibees__c,
                     Nome_padrao__c, 
