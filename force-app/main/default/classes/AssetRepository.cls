@@ -1,0 +1,345 @@
+/**
+ * @Author: Gabriel Oliveira
+ * @Descrição: Repositorio do objeto Asset
+ * @Data: 06/12/2021
+ */
+
+public class AssetRepository extends AbstractRepository {
+
+    public List<Asset> obterPor(List<Id> assinaturaIds) {
+        return [SELECT Id,
+                        Name,
+                        AccountId,
+                        SBQQ__CurrentSubscription__c, //Assinatura Atual
+                        Price,
+                        Status,
+                		Credito__c,
+                        SBQQ__SubscriptionStartDate__c,
+                        SBQQ__SubscriptionEndDate__c,
+                        Assinatura_Renovada__c,
+                        Data_de_Utilizacao__c,
+                        Utilizacao__c,
+                        CreatedDate,
+                        Data_Validade_Fim__c,
+                        SBQQ__CurrentSubscription__r.Name,
+                        Account.Name,
+                        Account.Numero_do_Documento_2__c
+        FROM Asset
+        WHERE SBQQ__CurrentSubscription__c IN: assinaturaIds];
+    }
+
+    public List<Asset> obterPor(Id assinaturaId) {
+        return [SELECT Id,
+                        Name,
+                        AccountId,
+                        SBQQ__CurrentSubscription__c, //Assinatura Atual
+                        Price,
+                        Status,
+                		Credito__c,
+                        SBQQ__SubscriptionStartDate__c,
+                        SBQQ__SubscriptionEndDate__c,
+                        Assinatura_Renovada__c,
+                        Data_de_Utilizacao__c,
+                        Utilizacao__c,
+                        CreatedDate,
+                        Data_Validade_Fim__c,
+                        SBQQ__CurrentSubscription__r.Name,
+                        Account.Name,
+                        Account.Numero_do_Documento_2__c
+        FROM Asset
+        WHERE SBQQ__CurrentSubscription__c =: assinaturaId];
+    }
+
+    public List<Asset> obterPor(String assinaturaId, List<String> status, Integer take) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c, //Assinatura Atual
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE SBQQ__CurrentSubscription__c =: assinaturaId
+                            AND Status IN: status
+                            LIMIT: take];
+        return Assets;
+    }
+
+    public List<Asset> obterPor(List<String> assinaturasIds, List<String> status) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE SBQQ__CurrentSubscription__c IN: assinaturasIds
+                            AND Status IN: status];
+        return Assets;
+    }
+
+    public List<Asset> obterPorContrato(Set<Id> contratosId, List<String> status) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__Contract__c,
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE SBQQ__CurrentSubscription__r.SBQQ__Contract__c IN: contratosId
+                            AND Status IN: status];
+        return Assets;
+    }
+
+    public List<Asset> obterPor(String accountId, List<String> status) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    Status,
+                                    AccountId,
+                                    SBQQ__CurrentSubscription__c, 
+                                    Price,
+                                    Data_de_Utilizacao__c,
+                                    Utilizacao__c,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c
+                            FROM Asset
+                            WHERE AccountId =: accountId
+                            AND Status IN: status];
+        return Assets;
+    }
+    
+    public List<Asset> diariasQueVaoExpirar(){
+        List<Asset> assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    Vigencia_da_Diaria__c,
+                                    AccountId,
+                                    Data_Validade_Inicio__c,
+                                    Data_Validade_Fim__c,
+                                    SBQQ__CurrentSubscription__c 
+                               FROM Asset 
+                               WHERE Data_Validade_Fim__c < :Date.Today() 
+                               AND Status = 'Disponível'];
+        return assets;
+
+    }
+
+    public List<Asset> obterPor(Resgate__c resgate, List<String> status) {
+        List<Asset> assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Resgate__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE Resgate__c =: resgate.Id
+                            AND Status IN: status];
+        return assets;
+    }
+
+    public List<Asset> obterPorResgates(List<String> resgatesIds, List<String> status) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Resgate__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE Resgate__c IN: resgatesIds
+                            AND Status IN: status];
+        return Assets;
+    }
+
+    public List<Asset> obterDaConta(Id contaId, Date dataInicio, Date dataFim) {
+        Time horaInicio = Time.newInstance(0, 0, 0, 0);
+        Time horaFim = Time.newInstance(23, 59, 59, 0);
+
+       return [SELECT
+                    Id,
+                    Name,
+                    CreatedDate,
+                    Data_Validade_Fim__c,
+                    Status,
+                    Utilizacao__c,
+                    Data_de_Utilizacao__c,
+                    AccountId,
+                    SBQQ__CurrentSubscription__r.Name,
+                    Account.Name,
+                    Account.Numero_do_Documento_2__c
+                FROM Asset
+                WHERE AccountId =: contaId 
+                AND Name LIKE 'Diária %' 
+                AND CreatedDate >=: Datetime.newInstance(dataInicio, horaInicio)
+                AND CreatedDate <=: Datetime.newInstance(dataFim, horaFim)
+                ORDER BY LastModifiedDate DESC];
+    }
+
+    public List<Asset> obterDaAssinatura(Id assinaturaId, Date dataInicio, Date dataFim) {
+        Time horaInicio = Time.newInstance(0, 0, 0, 0);
+        Time horaFim = Time.newInstance(23, 59, 59, 0);
+
+        return [SELECT
+                    Id,
+                    Name,
+                    CreatedDate,
+                    Data_Validade_Fim__c,
+                    Status,
+                    Utilizacao__c,
+                    Data_de_Utilizacao__c,
+                    AccountId,
+                    SBQQ__CurrentSubscription__r.Name,
+                    Account.Name,
+                    Account.Numero_do_Documento_2__c
+                FROM Asset
+                WHERE SBQQ__CurrentSubscription__c =: assinaturaId
+                AND Name LIKE 'Diária %' 
+                AND CreatedDate >=: Datetime.newInstance(dataInicio, horaInicio)
+                AND CreatedDate <=: Datetime.newInstance(dataFim, horaFim)
+                ORDER BY LastModifiedDate DESC];
+    }
+
+    public List<Asset> obterDisponiveisPorContaComLimite (Id idDaConta, Integer limite) {
+        return [SELECT Id FROM Asset WHERE AccountId = :idDaConta AND Status = 'Disponível' LIMIT :limite];
+    }
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 23/08/2022
+     * @description Busca ativos com status disponíveis relacionados ao set de Ids de Assinatura passado por parâmetro.
+     * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
+     * @return Lista de Ativos disponíveis
+     */
+    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
+                AND Status = :AssetPickListsValues.DISPONIVEL];
+    }
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 25/08/2022
+     * @description Busca a quantidade de ativos com status disponíveis relacionados ao set de Ids de Assinatura passado por parâmetro.
+     * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
+     * @return AggregateResult com a quantidade de Ativos disponíveis por Assinatura
+     */
+    public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
+                AND Status = :AssetPickListsValues.DISPONIVEL
+                GROUP BY SBQQ__CurrentSubscription__c];
+    }
+
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 03/10/2022
+     * @description Busca o tipo de produto relacionado com a assinatura e o resgate
+     * @param resgateId Id do resgate relacionado com os Ativos
+     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     */
+    public String obterTipoDeProdutoPorAssinatura(Id resgateId)
+    {
+        String tipoProduto = 'TRIPLO';
+
+        for(AggregateResult ativo: [SELECT COUNT(Id), ProductCode
+                                    FROM Asset WHERE Resgate__c =: resgateId GROUP BY ProductCode])
+        {
+            String codigoProduto = (String) ativo.get('ProductCode');
+            if(codigoProduto.containsIgnoreCase('DUPLO'))
+            {
+                tipoProduto = 'DUPLO';
+                break;
+            }
+        }
+        return tipoProduto;
+    }
+    
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 06/10/2022
+     * @description Busca o tipo de produto relacionado com a assinatura e o resgate 
+     *              (Ordenado pelo valor minimo do Produto relacionado)
+     * @param resgateId Id do resgate relacionado com os Ativos
+     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     */
+    public List<Asset> obterPorResgatesProdutoValorMinino(Set<String> setResgateIds, Set<String> status) 
+    {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    Price,
+                                    Status,
+                                    Product2Id,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Resgate__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE Resgate__c IN: setResgateIds
+                            AND Status IN: status
+                            ORDER BY Product2Id ASC];
+        return Assets;
+    }    
+}

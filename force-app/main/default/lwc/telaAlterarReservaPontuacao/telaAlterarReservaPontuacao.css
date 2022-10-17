@@ -1,0 +1,288 @@
+.textoVermelho
+{
+    color: red;
+}
+
+.table {
+    border-collapse: separate; 
+    border-spacing: 0 10px;
+}
+
+.table, table tr {
+    box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
+    /* border: solid 1px black; */
+    /* border-collapse: separate; */
+}
+
+.table thead {
+    background-color: gray;
+    vertical-align: middle;
+}
+
+.cabecalho {
+    height: 20px;
+}
+
+.tabelaRolagemHorizontal
+{
+    overflow-x: auto;
+}
+.tabelaHead
+{
+    white-space: normal;
+}
+
+.pontosTotais
+{
+    white-space: normal;
+}
+
+.pontosInsuficientes
+{
+    color: red; 
+    white-space: normal;
+}
+
+.pontosSuficientes
+{
+    color: green; 
+    white-space: normal;
+}
+
+.centralizacaoTextoBotao
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.localHorariosHotel 
+{
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.nomeHotel {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #000000;
+}
+
+.iconeDestino {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeSelecionarQuartos{
+    padding-left: 5px;
+    padding-right: 5px;
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.diferencaMaiorDoQuePontosOmnibees
+{
+    color: red; 
+}
+
+.margemBotao {
+    padding-left: 2px;
+    padding-right: 2px;
+    max-width: 4rem;
+}
+
+.buttonIncrementDisabled
+{
+    --slds-c-icon-color-foreground-default: grey;
+}
+
+.larguraUltimaColuna {
+    width: 25%;
+}
+
+.alinhar {
+    text-align: end;
+}
+
+/* responsividade, manter sempre no final do CSS */
+
+@media (max-width: 320px) {
+
+    .h-50 {
+        height: 50px;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #e3e3e3;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table, .table tbody .table tr, .table td {
+        display: block;
+        width: 100%;
+        border: 0;
+        width: 250px;
+    }
+
+    .table td {
+        align-content: center;
+    }
+
+    .corpoTabela {
+        width: 100%;
+    }
+
+    /* .table tr {
+        border: 1px solid black;
+        width: 100% !important;
+    } */
+    
+    .table, table tr {
+        box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
+        border-top: 1px solid gray;
+        border-left: 1px solid gray;
+    }
+
+    .table {
+        margin-top: -10px;
+        border-collapse: separate; 
+        border-spacing: 0 10px;
+    }
+
+    .table tr:last-child {
+        border-spacing: 0px 0px;
+    }
+
+    .table td {
+        text-align: right;
+        padding-left: 50px;
+        position: relative;
+        vertical-align: middle;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left:0;
+        width: 50%;
+        padding-left: 5px;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .centralizacaoTextoBotao {
+        display: flex;
+        flex-direction: row;
+        justify-content: right;
+        align-items: right;
+    }
+
+    .larguraUltimaColuna {
+        width: fit-content;
+    }
+
+    .negritoMobile {
+        font-weight: bold;
+        font-size: 16px;
+    }
+}
+
+
+
+@media (min-width: 321px) and (max-width: 500px) {
+
+    .table tbody tr:nth-child(even) {
+        background-color: #e3e3e3;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table, .table tbody .table tr, .table td {
+        display: block;
+        width: 100%;
+        border: 0;
+        width: 300px;
+    }
+
+    .table td {
+        align-content: center;
+    }
+
+    .corpoTabela {
+        width: 100%;
+    }
+
+    /* .table tr {
+        border: 1px solid black;
+        width: 100% !important;
+    } */
+    
+    .table, table tr {
+        box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
+        border-top: 1px solid gray;
+        border-left: 1px solid gray;
+    }
+
+    .table {
+        margin-top: -10px;
+        border-collapse: separate; 
+        border-spacing: 0 10px;
+    }
+
+    .table tr:last-child {
+        border-spacing: 0px 0px;
+    }
+
+    .table td {
+        text-align: right;
+        padding-left: 50px;
+        position: relative;
+        vertical-align: middle;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left:0;
+        width: 50%;
+        padding-left: 5px;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .centralizacaoTextoBotao {
+        display: flex;
+        flex-direction: row;
+        justify-content: right;
+        align-items: right;
+    }
+
+    .larguraUltimaColuna {
+        width: fit-content;
+    }
+
+    .negritoMobile {
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .botaoAlterarReservaMobile{
+        width: -webkit-fill-available;
+        background-color: #BF0000;
+        color:white;
+        border-color: white;
+        padding-right: 0px;
+        padding-left: 0px;
+    }    
+}

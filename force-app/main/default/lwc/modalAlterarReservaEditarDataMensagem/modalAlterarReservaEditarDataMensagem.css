@@ -1,0 +1,22 @@
+.title {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 29px;
+    color: #000000;
+    padding-top: 25px;
+}
+
+.message {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 29px;
+    color: #000000;
+    /* padding-top: 25px; */
+    padding-top: 0px;
+}
+
+.margemModal {
+    padding: 24px 24px 24px 24px;
+}

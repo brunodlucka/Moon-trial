@@ -1,0 +1,198 @@
+/**
+ * @Author: Gabriel Oliveira
+ * @Descrição: Repositorio do objeto Resgate__c
+ * @Data: 19/01/2022
+ */
+
+public class ResgateRepository extends AbstractRepository {
+
+    public Resgate__c obterPorId(Id resgateId) {
+        List<Resgate__c> resgates = [SELECT Id,
+                                            Name,
+                                            Numero_da_reserva__c,
+                                            Caso__c,
+                                            Detalhes__c,
+                                            Diferenca__c,
+                                            Credito_convertido__c,
+                                            Valor_do_pacote__c,
+                                            Fatura__c,
+                                            IdVindiFatura__c,
+                                            Status__c,
+                                            Administracao_Hotelaria__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            Check_in__c,
+                                            Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
+                                            Conta__c,
+                                            Conta__r.Name,
+                                            Conta__r.Email__c,
+                                            Pontuacao_da_reserva__c,
+                                            RecordTypeId
+                                    FROM Resgate__c
+                                    WHERE Id =: resgateId];
+
+        if(resgates.size() > 0)
+            return resgates[0];
+        return null;
+    }
+	
+    public List<Resgate__c> obterPorIds(List<Id> resgatesIds) {
+        return [SELECT Id,
+                        Name,
+                        Numero_da_reserva__c,
+                        Caso__c,
+                        Detalhes__c,
+                        Diferenca__c,
+                        Credito_convertido__c,
+                        Valor_do_pacote__c,
+                        Fatura__c,
+                        IdVindiFatura__c,
+                        Status__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Conta__c,
+                        Conta__r.Name,
+                        Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId
+            FROM Resgate__c
+            WHERE Id IN: resgatesIds];
+    }
+
+    public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
+        List<Resgate__c> resgates = [SELECT Id,
+                                            Name,
+                                            Pontuacao_da_reserva__c,
+                                            Numero_da_reserva__c,
+                                            Caso__c,
+                                            Conta__c,
+                                            Status__c,
+                                            Check_in__c,
+                                            Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
+                                            Administracao_Hotelaria__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            RecordTypeId
+                                    FROM Resgate__c 
+                                    WHERE Numero_da_reserva__c =: numeroDaReserva
+                                    AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+
+        if(resgates.size() > 0)
+            return resgates[0];
+        return null; 
+    }
+
+    public List<Resgate__c> obterResgateDeReservasMontreal(Date dataMinimaDeValidacao) {
+        return [SELECT Id,
+                        Name,
+                        Caso__c,
+                        Conta__c,
+                        CriadoNoSAP__c,
+                        Status__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Numero_da_reserva__c,
+                        Administracao_Hotelaria__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Amenidades__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        CancelamentoComMulta__c,
+                		Valor__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE CriadoNoSAP__c = false
+                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND Administracao_Hotelaria__r.Name!=null
+                AND Check_out__c <=: dataMinimaDeValidacao
+                AND (Status__c = 'Utilizado' OR(Status__c = 'Cancelado' AND CancelamentoComMulta__c=true))];
+
+    }
+
+
+    public List<Resgate__c> obterPorAccountId(String accountId, List<String> status, String recordTypeId) {
+        return [ SELECT Id,
+                            Name,
+                            Caso__c,
+                            Conta__c,
+                            Detalhes__c,
+                            Diferenca__c,
+                            Credito_convertido__c,
+                            Valor_do_pacote__c,
+                            Fatura__c,
+                            IdVindiFatura__c,
+                            Status__c,
+                            Pontuacao_da_reserva__c,
+                            RecordTypeId
+            FROM Resgate__c 
+            WHERE Conta__c =: accountId 
+            AND Status__c IN: status 
+            AND RecordTypeId =: recordTypeId];
+    }
+    
+    public List<Resgate__c> obterPorQueryDinamica(List<String> campos, String query) {
+        String selectString = 'SELECT Id';
+        String fromObjAndWhere = ' FROM Resgate__c WHERE ';
+        
+        for(String campo : campos) {
+            selectString += ', '+campo;
+        }
+        return Database.query(selectString+fromObjAndWhere+query);
+    }
+
+    public List<Resgate__c> obterUltimasReservasDaConta(Id contaId, List<String> status, Integer limite) {
+        return [SELECT Id,
+                        Name,
+                        Numero_da_reserva__c,
+                        Caso__c,
+                        Detalhes__c,
+                        Diferenca__c,
+                        Status__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Conta__c,
+                        Conta__r.Name,
+                        Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId
+                FROM Resgate__c
+                WHERE Conta__c =: contaId
+                AND Status__c IN: status
+                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                ORDER BY CreatedDate DESC
+                LIMIT : limite];
+    }
+}

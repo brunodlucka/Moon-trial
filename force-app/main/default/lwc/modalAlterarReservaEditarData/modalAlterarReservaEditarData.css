@@ -1,0 +1,46 @@
+.botao-width {
+    width: 220px !important;
+}
+
+.text-align-right {
+    text-align: right;
+}
+
+.slds-modal__content {
+    /* overflow: visible;
+    overflow-y: visible;
+    overflow-x: visible; */
+}
+
+.nomeHotel {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #000000;
+    padding-top: 25px;
+}
+
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.formatoMensagem{
+    font-weight: bold;
+    padding-left: 15px;    
+}
+
+.margemModal {
+    padding: 24px 24px 24px 24px;
+}
+
+@media (max-width: 764px) {
+    .larguraMobile {
+        width: 100%;
+    }
+}
