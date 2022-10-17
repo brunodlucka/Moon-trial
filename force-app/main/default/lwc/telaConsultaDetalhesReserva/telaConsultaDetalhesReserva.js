@@ -31,11 +31,7 @@ import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
-<<<<<<< HEAD
-//import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
-=======
 import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
->>>>>>> US2392220
 
 
 //import alteracaoDisponivel from '@salesforce/apex/AlterarReservaOmnibeesController.alteracaoDisponivel';
@@ -64,10 +60,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @api numeroDaReserva;
     @api minhasReservas;
     @api dtAtualMaiorCancelamento;
-<<<<<<< HEAD
-=======
     @api hotel;
->>>>>>> US2392220
 
     @track parametrosEntradaAlterarReservas; // Max
     
@@ -93,10 +86,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     quantidadeDeDiariasUtilizadas = [];
     planosDasDiarias = [];
     validadeDasDiarias = [];
-<<<<<<< HEAD
-=======
     erroAlteracao;
->>>>>>> US2392220
 
     // comentado temporariamente, pode ser utilizado a aba Manutenção da Assinatura no registro de resgate
     // @wire(CurrentPageReference)
@@ -208,11 +198,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         obterInformacoesResgate({resgateId : this.recordId, numeroDaReserva : this.numeroDaReserva})
         .then(result => {
             this.resgate = result.resgate;
-<<<<<<< HEAD
-            this.dtAtualMaiorCancelamento = result.dataAtualMaiorCancelamento;
-=======
             this.dtAtualMaiorCancelamento = result.dtAtualMaiorCancelamento;
->>>>>>> US2392220
             this.checkIn = result.checkIn;
             this.checkOut = result.checkOut;
             this.hospedes = result.hospedes;
@@ -220,20 +206,12 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
-<<<<<<< HEAD
-            console.log('result ', JSON.parse(JSON.stringify(this.quartosSelecionados)))
-=======
             console.log('result ', JSON.parse(JSON.stringify(result)))
->>>>>>> US2392220
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
             this.obterDescricaoDeHoteis();
             //this.carregouDados = true;
-<<<<<<< HEAD
-        }).catch(error => {
-            console.log('ERRO:' + error);
-=======
 
             this.hotel = {
                 nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
@@ -241,7 +219,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             };
         }).catch(error => {
             console.log('ERRO:' + JSON.stringify(error));
->>>>>>> US2392220
 
         }).finally(() => {
             this.loadSpinner = false;
@@ -284,18 +261,10 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
         .then(result => {
             this.informacoesQuarto = result;
-<<<<<<< HEAD
-            console.log('this.informacoesQuarto: ' + JSON.stringify(result))
-=======
->>>>>>> US2392220
             this.atribuirOcupacaoMaximaDosQuartos();
             this.atribuirIconeOcupacaoMaxima();
             this.atribuirUrlsDasImagensDosQuartos();
             this.obterListaDivididaDeComodidades();
-<<<<<<< HEAD
-            this.obterImagensDoQuarto();
-=======
->>>>>>> US2392220
             this.carregouDados = true
         }).catch(error => {
             console.log('ERRO:' + error);
@@ -304,19 +273,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         });
     }
 
-<<<<<<< HEAD
-    obterImagensDoQuarto() {
-        this.quartosSelecionados.forEach(quartoSelecionado =>{
-            this.informacoesQuarto.quartos.forEach(quarto=>{
-                if(quarto.idQuarto == quartoSelecionado.IdQuarto) {
-                    quartoSelecionado.imagens = quarto.urlImagens;
-                }
-            })
-        })
-    }
-
-=======
->>>>>>> US2392220
     obterListaDivididaDeComodidades() {
         this.informacoesQuarto.quartos.forEach(quarto => {
             quarto.comodidadesInicial = quarto.roomAmenities.slice(0, 3);
@@ -394,31 +350,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     async alterarReservaOnclick() {
         this.parametrosEntradaAlterarReservas = {
             codigoDoHotel: this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
-<<<<<<< HEAD
-            dataDeCheckIn: this.checkIn, //ok
-            dataDeCheckOut: this.checkOut, //ok
-            numeroDaReserva: this.numeroDaReserva,
-            numeroDaReservaNoResgate : this.resgate.Numero_da_reserva__c,
-            hospedes: this.hospedes, //ok
-            quartos: this.quartosSelecionados, //ok
-            _recordId: this.recordId, //ok
-            dadosDiaria: this.dadosDiaria, //ok
-            resgate: this.resgate, //ok
-            itensDeResgate: this.itensDeResgate, //ok
-        }
-
-        // this.AlteracaoViavel = resultGetBookings.AlteracaoViavel;
-        // this.CustoAlteracao = resultGetBookings.CustoAlteracao;
-        // this.RoomRates = resultGetBookings.RoomRates;
-        if(this.dtAtualMaiorCancelamento)
-        {
-            this.erroAlterarData = msgAlteracaoDeReservaDataAtualMaiorDataCancelamento;
-            this.modalEditarCheckinCheckout = true;
-            return;
-        }
-        this.modalAlterarReservaIsOpen = true;
-        
-=======
             dataDeCheckIn: this.checkIn,
             dataDeCheckOut: this.checkOut,
             numeroDaReserva: this.numeroDaReserva,
@@ -437,7 +368,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.erroAlteracao = msgAlteracaoDeReservaDataAtualMaiorDataCancelamento;
         }
         this.modalAlterarReservaIsOpen = true;
->>>>>>> US2392220
     }
 
     cancelarReservaOnClick() {
@@ -508,129 +438,4 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }
 
     }
-<<<<<<< HEAD
-
-    // Alterar Data Checkin Checkout
-    dataCheckIn;
-    dataCheckOut;
-    AlteracaoViavel;
-    CustoAlteracao;
-    erroAlterarData;
-    sucessoAlteracao;
-    telaPagamento;
-    telaFinal;
-
-    hotel;
-    informacoesAdicionaisDoHotel;
-    pontosTotaisQuartos = 0;
-    diferencaDePontos = 0;
-    quartosEscolhidos = [];
-    erroNaoPodeAlterarData;
-
-    get tituloTela(){
-        if(this.editarCheckinCheckout) {
-            return 'Alterar Data de Checkin e Checkout';
-        }
-
-        return this.labels.telaDeResgateDiariasTitulo;
-    }
-
-    get hospedesDosQuartos() {
-        let quartos = [];
-
-        for(let hospede of this.hospedes) {
-            let quartoIndex = hospede.Quarto__c - 1;
-            let quarto = {
-                adultos: 0, 
-                criancas: []
-            } 
-
-            if(quartos[quartoIndex]) {
-                quarto = quartos[quartoIndex]
-            }
-
-            if(hospede.Tipo__c == 'Adulto') {
-                quarto.adultos = quarto.adultos + 1;
-            }
-            else {
-                quarto.criancas.push({
-                    idade : hospede.Idade__c
-                })
-            }
-
-            quartos[quartoIndex] = quarto;
-        }
-
-        return quartos;
-    }
-
-    get hospedesNomeados() {
-        let quartos = [];
-
-        for(let hospede of this.hospedes) {
-            let quartoIndex = hospede.Quarto__c - 1;
-            let quarto = {
-                adultos: [], 
-                criancas: []
-            } 
-
-            if(quartos[quartoIndex]) {
-                quarto = quartos[quartoIndex]
-            }
-
-            if(hospede.Tipo__c == 'Adulto') {
-                quarto.adultos.push({
-                    nome: hospede.Name,
-                    principal: hospede.principal__c,
-                });
-            }
-            else {
-                quarto.criancas.push({
-                    nome: hospede.Name,
-                    idade : hospede.Idade__c
-                })
-            }
-
-            quartos[quartoIndex] = quarto;
-        }
-
-        return quartos;
-    }
-
-    get mostrarBotoesTelaConsulta() {
-        if(this.editarCheckinCheckout || !this.telaConsulta) {
-            return false;
-        }
-
-        return true;
-    }
-
-    alterarReservaEvent() {
-        console.log('alterar reserva')
-        try {
-            this.telaPagamento = false;
-            this.sucessoAlteracao = true;;
-            this.telaFinal = true;
-        } catch (error) {
-            this.sucessoAlteracao = false;
-            this.erroAlterarData = false;
-            
-        }
-    }
-
-    converterParaData(string) {
-        if (string == null) {
-            return null;
-        }
-
-        const [ano, mes, dia] = string.split('-');
-
-        if (ano == null || mes == null || dia == null) {
-            return null;
-        }
-
-        return new Date(ano, mes - 1, dia);
-    }    
-=======
->>>>>>> US2392220
 }
