@@ -1,7 +1,7 @@
 @isTest
 public without sharing class TestUtils {
 
-    public static Account criarConta(Boolean persistir) {   
+    public static Account criarConta(Boolean persistir) {
         
         Account acc = new Account();
         acc.Name = 'Test Account';
@@ -1199,9 +1199,71 @@ public without sharing class TestUtils {
                         Conta__c,
                         Conta__r.Name,
                         Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
                 LIMIT 1];
     }
+
+    public static List<Resgate__c> obterTodasReservasEncontradas() {
+        return  [SELECT Id,
+                        Name,
+                        Numero_da_reserva__c,
+                        Caso__c,
+                        Detalhes__c,
+                        Diferenca__c,
+                        Credito_convertido__c,
+                        Valor_do_pacote__c,
+                        Fatura__c,
+                        IdVindiFatura__c,
+                        Status__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Data_Cancelamento_Gratis__c,
+                        CancelamentoComMulta__c,
+                        Conta__c,
+                        Conta__r.Name,
+                        Conta__r.Email__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+    }
+    
+        //OS 2417125 - API SAP - Sincronização hotel - Benedito Reis Junior
+    public static Administracao_Hotelaria__c obterPrimeiroHotelAtivo () {
+        return [
+            SELECT  Id, 
+                    Id_do_Pais_Omnibees__c,
+                    Pais_Omnibees__c,
+                    Id_do_Estado_Omnibees__c,
+                    Estado_Omnibees__c,
+                    Name,
+                    Hotel_Omnibees__c,
+                    Nome_padrao__c, 
+                    Id_do_hotel_Omnibees__c,                    
+                    Endereco_do_hotel_Omnibees__c,
+                    CEP_hotel_Omnibees__c,
+                    Cidade_Omnibees__c,
+                    Sigla_do_estado_Omnibees__c,
+                    Telefone_contato_1__c,
+                    Telefone_contato_2__c,
+                    Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c,
+                    Localizacao__r.Cidade_Omnibees__c
+                FROM Administracao_Hotelaria__c
+                WHERE Ativo__c = true 
+                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+                AND Localizacao__r.Ativo__c = true
+                AND Pendente_sincronizacao_SAP__c = true LIMIT 1
+        ];               
+    }        
+    //OS 2417125 - API SAP - Sincronização hotel - Benedito Reis Junior
 }

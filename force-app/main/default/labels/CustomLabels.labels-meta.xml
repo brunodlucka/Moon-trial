@@ -24,4 +24,124 @@
         <shortDescription>Aguarde carregar informações</shortDescription>
         <value>Aguarde...</value>
     </labels>
+    <labels>
+        <fullName>botaoAlterarReservaDatas</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Alterar Reserva Pontuação - Botão Alterar Reserva</shortDescription>
+        <value>ALTERAR RESERVA</value>
+    </labels>
+    <labels>
+        <fullName>modalAlterarReservaDataTitulo</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modal Alterar Reserva Datas: Titulo</shortDescription>
+        <value>Alterar datas de Check-In e Check-Out:</value>
+    </labels>
+    <labels>
+        <fullName>msgAlteracaoDeReservaDataAtualMaiorDataCancelamento</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Data atual é maior que data de cancelamento grátis</shortDescription>
+        <value>Não será possível prosseguir, pois a reserva encontra-se fora do prazo de modificação</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaErroIntegracoes</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva (Datas): Erro Integrações</shortDescription>
+        <value>Não foi possível realizar a alteração da sua reserva. Por favor, tente novamente.</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPeriodoDisponibilidade</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Período com Disponibilidade</shortDescription>
+        <value>Encontramos disponibilidade para o novo período selecionado.</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPontuacaoIgual</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Pontuação Igual</shortDescription>
+        <value>Tem certeza que deseja prosseguir com a alteração?</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPontuacaoIgualSucesso</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Sucesso (Pontuação Igual)</shortDescription>
+        <value>Sua alteração não gerou devolução de diárias.</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPontuacaoMaiorSucesso</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Sucesso (Pontuação Maior)</shortDescription>
+        <value>Sua alteração consumiu {0} diárias das suas assinaturas.</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPontuacaoMenor</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Pontuação menor</shortDescription>
+        <value>Sua alteração custará {0} pontos a menos que sua reserva original. Por isso, {1} diárias serão devolvidas. Tem certeza que deseja prosseguir com a alteração?</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaPontuacaoMenorSucesso</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Sucesso (Pontuação Menor)</shortDescription>
+        <value>Sua alteração gerou devolução de {0} diárias.</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaQuartoIndisponivel</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva: Quarto Indisponivel</shortDescription>
+        <value>Quarto(s) indisponível(eis) para o período pesquisado</value>
+    </labels>
+    <labels>
+        <fullName>msgAlterarReservaTituloSucesso</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Alteração da Reserva (Sucesso)</shortDescription>
+        <value>Reserva {0} alterada com sucesso.</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarReservaMensagemSuaReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela Alterar Reserva Pontuação - Mensagem Sua alteração custará</shortDescription>
+        <value>Sua alteração custará</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarReservaPontuacaoPontosInsuficientes</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
+        <value>Pontos insuficientes para alteração</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarReservaPontuacaoPontosSuficientes</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
+        <value>Pontos suficientes para alteração</value>
+    </labels>    
 </CustomLabels>

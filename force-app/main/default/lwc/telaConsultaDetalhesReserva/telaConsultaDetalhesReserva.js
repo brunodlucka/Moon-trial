@@ -31,7 +31,11 @@ import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
+<<<<<<< HEAD
 //import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
+=======
+import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
+>>>>>>> US2392220
 
 
 //import alteracaoDisponivel from '@salesforce/apex/AlterarReservaOmnibeesController.alteracaoDisponivel';
@@ -60,6 +64,10 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @api numeroDaReserva;
     @api minhasReservas;
     @api dtAtualMaiorCancelamento;
+<<<<<<< HEAD
+=======
+    @api hotel;
+>>>>>>> US2392220
 
     @track parametrosEntradaAlterarReservas; // Max
     
@@ -85,6 +93,10 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     quantidadeDeDiariasUtilizadas = [];
     planosDasDiarias = [];
     validadeDasDiarias = [];
+<<<<<<< HEAD
+=======
+    erroAlteracao;
+>>>>>>> US2392220
 
     // comentado temporariamente, pode ser utilizado a aba Manutenção da Assinatura no registro de resgate
     // @wire(CurrentPageReference)
@@ -196,7 +208,11 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         obterInformacoesResgate({resgateId : this.recordId, numeroDaReserva : this.numeroDaReserva})
         .then(result => {
             this.resgate = result.resgate;
+<<<<<<< HEAD
             this.dtAtualMaiorCancelamento = result.dataAtualMaiorCancelamento;
+=======
+            this.dtAtualMaiorCancelamento = result.dtAtualMaiorCancelamento;
+>>>>>>> US2392220
             this.checkIn = result.checkIn;
             this.checkOut = result.checkOut;
             this.hospedes = result.hospedes;
@@ -204,14 +220,28 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
+<<<<<<< HEAD
             console.log('result ', JSON.parse(JSON.stringify(this.quartosSelecionados)))
+=======
+            console.log('result ', JSON.parse(JSON.stringify(result)))
+>>>>>>> US2392220
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
             this.obterDescricaoDeHoteis();
             //this.carregouDados = true;
+<<<<<<< HEAD
         }).catch(error => {
             console.log('ERRO:' + error);
+=======
+
+            this.hotel = {
+                nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                enderecoDoHotel: this.resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c
+            };
+        }).catch(error => {
+            console.log('ERRO:' + JSON.stringify(error));
+>>>>>>> US2392220
 
         }).finally(() => {
             this.loadSpinner = false;
@@ -254,12 +284,18 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
         .then(result => {
             this.informacoesQuarto = result;
+<<<<<<< HEAD
             console.log('this.informacoesQuarto: ' + JSON.stringify(result))
+=======
+>>>>>>> US2392220
             this.atribuirOcupacaoMaximaDosQuartos();
             this.atribuirIconeOcupacaoMaxima();
             this.atribuirUrlsDasImagensDosQuartos();
             this.obterListaDivididaDeComodidades();
+<<<<<<< HEAD
             this.obterImagensDoQuarto();
+=======
+>>>>>>> US2392220
             this.carregouDados = true
         }).catch(error => {
             console.log('ERRO:' + error);
@@ -268,6 +304,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         });
     }
 
+<<<<<<< HEAD
     obterImagensDoQuarto() {
         this.quartosSelecionados.forEach(quartoSelecionado =>{
             this.informacoesQuarto.quartos.forEach(quarto=>{
@@ -278,6 +315,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         })
     }
 
+=======
+>>>>>>> US2392220
     obterListaDivididaDeComodidades() {
         this.informacoesQuarto.quartos.forEach(quarto => {
             quarto.comodidadesInicial = quarto.roomAmenities.slice(0, 3);
@@ -355,6 +394,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     async alterarReservaOnclick() {
         this.parametrosEntradaAlterarReservas = {
             codigoDoHotel: this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+<<<<<<< HEAD
             dataDeCheckIn: this.checkIn, //ok
             dataDeCheckOut: this.checkOut, //ok
             numeroDaReserva: this.numeroDaReserva,
@@ -378,6 +418,26 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }
         this.modalAlterarReservaIsOpen = true;
         
+=======
+            dataDeCheckIn: this.checkIn,
+            dataDeCheckOut: this.checkOut,
+            numeroDaReserva: this.numeroDaReserva,
+            numeroDaReservaNoResgate : this.resgate.Numero_da_reserva__c,
+            hospedes: this.hospedes,
+            quartos: this.quartosSelecionados,
+            _recordId: this.recordId,
+            dadosDiaria: this.dadosDiaria,
+            resgate: this.resgate,
+            itensDeResgate: this.itensDeResgate,
+            idConta: this.resgate.Conta__c,
+        }
+
+        if(this.dtAtualMaiorCancelamento)
+        {
+            this.erroAlteracao = msgAlteracaoDeReservaDataAtualMaiorDataCancelamento;
+        }
+        this.modalAlterarReservaIsOpen = true;
+>>>>>>> US2392220
     }
 
     cancelarReservaOnClick() {
@@ -448,6 +508,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }
 
     }
+<<<<<<< HEAD
 
     // Alterar Data Checkin Checkout
     dataCheckIn;
@@ -570,4 +631,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
         return new Date(ano, mes - 1, dia);
     }    
+=======
+>>>>>>> US2392220
 }

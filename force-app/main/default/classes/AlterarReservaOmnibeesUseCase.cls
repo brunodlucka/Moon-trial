@@ -19,22 +19,45 @@ public class AlterarReservaOmnibeesUseCase
         this.alterarReservaCallOut = alterarReservaCallOut;
     }
 
-    public AlterarReservaOmnibeesCallout.Entrada iniciarAlteracao(Entrada entrada) {
+    public Output alteracaoDisponivel(Entrada entrada) 
+    {
+        Output output = new Output();
+        try{
+            //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
+            output.obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
+            System.debug('obterReservaResponse >>>> ' + JSON.serialize(output.obterReservaResponse));
+
+            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.            
+            output.disponibilidadeResponse = obterDisponibilidade(entrada);
+
+            if(!output.disponibilidadeResponse.podeAlterarReserva())
+            {
+                output.msgErro = Label.msgAlterarReservaQuartoIndisponivel;
+            }
+
+        }catch(Exception ex)
+        {
+            System.debug('Exception : ' + ex.getMessage() + ' - ' + ex.getStackTraceString());
+            output.msgErro = ex.getMessage();
+        }
+
+        return output;
+    }
+
+    public AlterarReservaOmnibeesCallout.Entrada iniciarAlteracao(Entrada entrada)
+    {
         AlterarReservaOmnibeesCallout.Entrada entradaAlterarReserva = new AlterarReservaOmnibeesCallout.Entrada();
         try{
             //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
             IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
+            System.debug('obterReservaResponse >>>> ' + JSON.serialize(obterReservaResponse));
 
-            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida. 
-            ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
-            dispEntrada.definirCodigoDoHotel(entrada.codigoDoHotel);
-            dispEntrada.definirDataDeCheckIn(entrada.dataDeCheckIn);
-            dispEntrada.definirDataDeCheckOut(entrada.dataDeCheckOut);
-            dispEntrada.definirHospedesDosQuartos(entrada.hospedesDosQuartos);
-            
-            IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
 
-            if(!disponibilidadeResponse.podeAlterarReserva()) {
+            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.            
+            IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = obterDisponibilidade(entrada);
+
+            if(!disponibilidadeResponse.podeAlterarReserva()) 
+            {
                 throw new AlterarReservaOmnibeesUseCaseException(Label.msgSemDispDeAlterarReserva);
             }
 
@@ -44,77 +67,192 @@ public class AlterarReservaOmnibeesUseCase
 
             //Se “Success”: {}, “WarningsType”: null, “ErrorsType”: null e “ResResponseType”: “Pending”, a chamada foi bem sucedida.
             //Se “Success”: null, “WarningsType” e “ErrorsType” diferentes de null e “ResResponseType” diferente de “Pending”, a chamada foi malsucedida.
-            if(!iniciarAlteracao.alteracaoConcluidaComSucesso(false)) {
+            if(!iniciarAlteracao.alteracaoConcluidaComSucesso(false)) 
+            {
                 throw new AlterarReservaOmnibeesUseCaseException(Label.msgFalhaInicioAlteracaoDeReserva);
             }
 
-            if(obterReservaResponse.obterValorAposTaxas() != iniciarAlteracao.obterValorAposTaxas() && !entrada.alterarDatas) {
+            System.debug('obterReservaResponse.obterValorAposTaxas() >>>>> ' + obterReservaResponse.obterValorAposTaxas());
+            System.debug('iniciarAlteracao.obterValorAposTaxas() >>>>> ' + iniciarAlteracao.obterValorAposTaxas());
+            System.debug('entrada.alterarDatas >>>>> ' + entrada.alterarDatas);
+
+            if(obterReservaResponse.obterValorAposTaxas() != iniciarAlteracao.obterValorAposTaxas() && !entrada.alterarDatas) 
+            {
                 throw new AlterarReservaOmnibeesUseCaseException(Label.msgValoresAposTaxasDiferentes);
             }
-        }catch(Exception ex){
+
+            Date menorDataCancelamento;
+            OmnibeesData.RatePlan ratePlan = iniciarAlteracao.obterRatePlan();
+            OmnibeesData.CancelPenalty cancelPenalty = ratePlan.CancelPenalties[0];
+            OmnibeesData.DeadLine deadLine = cancelPenalty.DeadLine;
+        
+            if(cancelPenalty.isNonRefundable())
+            {
+                entradaAlterarReserva.dataCancelamentoGratis = Date.today();
+            }
+            else {
+                menorDataCancelamento = obterMenorDataCancelamento(entrada.dataDeCheckIn, deadLine);
+            }
+        
+            if(entradaAlterarReserva.dataCancelamentoGratis == null || entradaAlterarReserva.dataCancelamentoGratis > menorDataCancelamento) {
+                entradaAlterarReserva.dataCancelamentoGratis = menorDataCancelamento;
+            }
+
+        }catch(Exception ex)
+        {
+            System.debug('Exception : ' + ex.getMessage() + ' - ' + ex.getStackTraceString());
             throw new AlterarReservaOmnibeesUseCaseException(ex.getMessage());
         }
 
         return entradaAlterarReserva;
     }
 
-    public void confirmarOuCancelarAlteracao(AlterarReservaOmnibeesCallout.Entrada entradaAlterarReserva, Boolean confirmar){
+    public void confirmarOuCancelarAlteracao(AlterarReservaOmnibeesCallout.Entrada entradaAlterarReserva, Boolean confirmar)
+    {
         String resStatus = 'Commit';
-        if(!confirmar) {
+        if(!confirmar)
+        {
             resStatus = 'Ignore';
         }
+
+        System.debug('resStatus() >>>>> ' + resStatus);
 
         //4. SendHotelResModify para finalizar ou cancelar o processo de alteração de reserva.
         IAlterarReservaOmnibeesResponse confirmarAlteracao = this.alterarReservaCallOut.executar(entradaAlterarReserva, resStatus);
 
         //Se “Success”: {}, “WarningsType”: null, “ErrorsType”: null e “ResResponseType”: “Committed” ou "Ignore", a chamada foi bem sucedida.
         //Se “Success”: null, “WarningsType” e “ErrorsType” diferentes de null e “ResResponseType” diferente de “Committed” ou "Ignore", a chamada foi malsucedida.
-        if(!confirmarAlteracao.alteracaoConcluidaComSucesso(true)) {
+        if(!confirmarAlteracao.alteracaoConcluidaComSucesso(true)) 
+        {
             throw new AlterarReservaOmnibeesUseCaseException(Label.msgFalhaFimAlteracaoDeReserva);
         }
     }
 
-    private AlterarReservaOmnibeesCallout.Entrada requestToInitiate(Entrada entrada, IObterReservaOmnibeesResponse obterReservaResponse) {
+    private IDisponibilidadeAlteracaoOmnibeesResponse obterDisponibilidade(Entrada entrada)
+    {
+        //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida. 
+        ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
+        dispEntrada.definirIsModify(true);
+        dispEntrada.definirCodigoDoHotel(entrada.codigoDoHotel);
+        dispEntrada.definirDataDeCheckIn(entrada.dataDeCheckIn);
+        dispEntrada.definirDataDeCheckOut(entrada.dataDeCheckOut);
+        dispEntrada.definirHospedesDosQuartos(entrada.hospedesDosQuartos);
+        dispEntrada.definirNumeroDaReserva(entrada.numeroDaReserva);
+        dispEntrada.definirNumeroDoQuarto(entrada.numeroDoQuarto);
+        dispEntrada.definirHospedesNomeadosDosQuartos(entrada.hospedesNomeados);
+
+        System.debug('Entrada GetHotelAvail >>> '+dispEntrada.hospedesNomeadosOmnibees);
+        
+        IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
+        System.debug('disponibilidadeResponse >>>> ' + JSON.serialize(disponibilidadeResponse));
+        System.debug('pode alterar reserva? >>>> ' + disponibilidadeResponse.podeAlterarReserva());
+
+        return disponibilidadeResponse;
+    }    
+
+    private AlterarReservaOmnibeesCallout.Entrada requestToInitiate(Entrada entrada, IObterReservaOmnibeesResponse obterReservaResponse)
+    {
+        system.debug('obterReservaResponse.obterGuestCountsType() >>>>> '+obterReservaResponse.obterGuestCountsType());
+        system.debug('obterReservaResponse.obterRoomRates() >>>>> '+obterReservaResponse.obterRoomRates());
+        
         AlterarReservaOmnibeesCallout.Entrada entradaCallout = new AlterarReservaOmnibeesCallout.Entrada();
+        entradaCallout.codigoDoHotel = entrada.codigoDoHotel;
         entradaCallout.numeroDaReserva = entrada.numeroDaReserva;
         entradaCallout.transactionIdentifier = obterReservaResponse.obterTransactionIdentifier();
         entradaCallout.numeroDoQuarto = entrada.numeroDoQuarto;
         entradaCallout.hospedesNomeados = entrada.hospedesNomeados;
         entradaCallout.guestCountsType = obterReservaResponse.obterGuestCountsType();
         entradaCallout.quartosTarifados = alterarDataCheckInCheckOut(entrada, obterReservaResponse.obterRoomRates(), entrada.alterarDatas);
+        System.debug('Debug Initiate >>> '+entradaCallout);
         return entradaCallout;
     }
 
-    private List<OmnibeesData.RoomRate> alterarDataCheckInCheckOut(Entrada entrada, List<OmnibeesData.RoomRate> roomRates, Boolean alterarDatas) {
-        if(!alterarDatas){
-            return roomRates;
-        }
+    private List<OmnibeesData.RoomRate> alterarDataCheckInCheckOut(Entrada entrada, List<OmnibeesData.RoomRate> roomRates, Boolean alterarDatas) 
+    {
         List<OmnibeesData.RoomRate> roomRatesToReturn = new List<OmnibeesData.RoomRate>();
 
-        if(entrada.dataDeCheckIn != null && entrada.dataDeCheckIn != roomRates[0].EffectiveDate){
-            roomRates[0].EffectiveDate = entrada.dataDeCheckIn;
+        for(OmnibeesData.RoomRate roomRate: roomRates)
+        {
+            OmnibeesData.RoomRate roomToReturn = new OmnibeesData.RoomRate();
+            roomToReturn.EffectiveDate = roomRate.EffectiveDate;
+            roomToReturn.ExpireDate = roomRate.ExpireDate;
+            roomToReturn.RatePlanID = roomRate.RatePlanID;
+            roomToReturn.RoomID = roomRate.RoomID;
+            roomToReturn.RoomStayCandidateRPH = roomRate.RoomStayCandidateRPH;
+
+            if(alterarDatas)
+            {
+                if(entrada.dataDeCheckIn != null && entrada.dataDeCheckIn != roomRate.EffectiveDate)
+                {
+                    roomToReturn.EffectiveDate = entrada.dataDeCheckIn;
+                }
+        
+                if(entrada.dataDeCheckOut != null && entrada.dataDeCheckIn != roomRate.ExpireDate)
+                {
+                    roomToReturn.ExpireDate = entrada.dataDeCheckOut;
+                }
+            }
+            roomRatesToReturn.add(roomToReturn);
         }
 
-        if(entrada.dataDeCheckOut != null && entrada.dataDeCheckIn != roomRates[0].ExpireDate){
-            roomRates[0].ExpireDate = entrada.dataDeCheckOut;
-        }
-        roomRatesToReturn.addAll(roomRates);
         return roomRatesToReturn;
+    }   
+    
+    private Date obterMenorDataCancelamento(Date dataDeCheckIn, OmnibeesData.DeadLine deadLine)
+    {
+        Date menorDataCancelamento;
+
+        if(deadLine.possuiDataLimiteCancelamento() && deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+            menorDataCancelamento = calcularMenorDataParaCancelamento(dataDeCheckIn, deadLine);
+        } else if(deadLine.possuiDataLimiteCancelamento() && !deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+            menorDataCancelamento = deadLine.dataLimiteCancelamento();
+        } else if(!deadLine.possuiDataLimiteCancelamento() && deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+            menorDataCancelamento = dataDeCheckIn.addDays(-(deadLine.limiteDiasParaCancelamentoAntesCheckin()));
+        } else if(!deadLine.possuiDataLimiteCancelamento() && !deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+            menorDataCancelamento = dataDeCheckIn.addDays(-1);
+        }
+
+        if(menorDataCancelamento == dataDeCheckIn) {
+            menorDataCancelamento = dataDeCheckIn.addDays(-1);
+        }
+
+        return menorDataCancelamento;
     }
 
-    public interface IDisponibilidadeAlteracaoOmnibeesCallOut {
+    private Date calcularMenorDataParaCancelamento(Date dataDeCheckIn, OmnibeesData.DeadLine deadLine) {
+        Date menorDataCancelamento;
+
+        Date dataLimiteCancelamento = deadLine.dataLimiteCancelamento();
+                
+        Integer quantidadeDias = deadLine.limiteDiasParaCancelamentoAntesCheckin();
+        Date dataLimiteCancelamentoAntesCheckin = dataDeCheckIn.addDays(-(quantidadeDias));
+
+        if(Date.today().daysBetween(dataLimiteCancelamento) < Date.today().daysBetween(dataLimiteCancelamentoAntesCheckin)){
+            menorDataCancelamento = dataLimiteCancelamento;
+        }else{
+            menorDataCancelamento = dataLimiteCancelamentoAntesCheckin;
+        }
+        return menorDataCancelamento;
+    }    
+
+    public interface IDisponibilidadeAlteracaoOmnibeesCallOut 
+    {
         IDisponibilidadeAlteracaoOmnibeesResponse obter(ObterDisponibilidadeHoteisEntrada requisicao);
     }
 
-    public interface IDisponibilidadeAlteracaoOmnibeesResponse {
+    public interface IDisponibilidadeAlteracaoOmnibeesResponse 
+    {        
         Boolean podeAlterarReserva();
+        List<OmnibeesData.RoomStay> obterEstadiaEmQuartos();        
     }
 
-    public interface IObterReservaOmnibeesCallout {
+    public interface IObterReservaOmnibeesCallout 
+    {
         IObterReservaOmnibeesResponse obter(String numeroDaReserva);   
     }
 
-    public interface IObterReservaOmnibeesResponse {
+    public interface IObterReservaOmnibeesResponse 
+    {
         List<OmnibeesData.ResGuest> obterHospedesNomeados();
         List<OmnibeesData.RoomRate> obterRoomRates();
         OmnibeesData.GuestCountsType obterGuestCountsType();
@@ -122,16 +260,20 @@ public class AlterarReservaOmnibeesUseCase
         Decimal obterValorAposTaxas();
     }
 
-    public interface IAlterarReservaOmnibeesCallout {
+    public interface IAlterarReservaOmnibeesCallout 
+    {
         IAlterarReservaOmnibeesResponse executar(AlterarReservaOmnibeesCallout.Entrada entrada, String resStatus);
     }
 
-    public interface IAlterarReservaOmnibeesResponse {
+    public interface IAlterarReservaOmnibeesResponse 
+    {
         Decimal obterValorAposTaxas();
         Boolean alteracaoConcluidaComSucesso(Boolean finalStep);
+        OmnibeesData.RatePlan obterRatePlan();
     }
     
-    public class Entrada {
+    public class Entrada 
+    {
         public Boolean alterarDatas                             {get; set;}
         public Integer codigoDoHotel                            {get; set;}
         public Date dataDeCheckIn                               {get; set;}
@@ -143,14 +285,27 @@ public class AlterarReservaOmnibeesUseCase
         public List<String> hospedeASairDaReserva               {get; set;}
         public Map<String,String> hospedeAEntrarDaReserva       {get; set;}
 
-        public Entrada()  {
+        public Entrada()
+        {
             this.alterarDatas = false;
         }
     }
 
-    public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
+    public class Output 
+    {
+        public String msgErro                                                       {get; set;}
+        public IObterReservaOmnibeesResponse obterReservaResponse                   {get; set;}
+        public IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse    {get; set;}
+    }    
+
+    public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao
+    {
         private Integer codigoDoHotel;
         private Boolean temPlanoDuplo;
+        private Boolean isModify;
+
+        private String numeroDaReserva;
+        private String numeroDoQuarto;         
 
         private Date dataDeCheckIn;
         private Date dataDeCheckOut;
@@ -173,10 +328,23 @@ public class AlterarReservaOmnibeesUseCase
         public void definirHospedesDosQuartos(List<HospedesOmnibees> hospedesDosQuartos) {
             this.hospedesDosQuartos = hospedesDosQuartos;
         }
+
+        public void definirIsModify(Boolean isModify) {
+            this.isModify = isModify; 
+        }        
 		
-        public void definirHospedesDosQuartos(List<HospedesNomeadosOmnibees> hospedesNomeadosOmnibees) {
+        // alterado Max (definirHospedesDosQuartos)
+        public void definirHospedesNomeadosDosQuartos(List<HospedesNomeadosOmnibees> hospedesNomeadosOmnibees) {
             this.hospedesNomeadosOmnibees = hospedesNomeadosOmnibees;
         }
+
+        public void definirNumeroDaReserva(String numeroDaReserva) {
+            this.numeroDaReserva = numeroDaReserva;
+        }  
+        
+        public void definirNumeroDoQuarto(String numeroDoQuarto) {
+            this.numeroDoQuarto = numeroDoQuarto;
+        }        
 
         public Integer getCodigoDaCidade(){
             return null;
@@ -200,8 +368,18 @@ public class AlterarReservaOmnibeesUseCase
 
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
-        }        
-    }    
+        }
+        
+        public Boolean getIsModify(){
+            return isModify;
+        }     
+        public String getNumeroDaReserva(){
+            return numeroDaReserva;
+        }   
+        public String getNumeroDoQuarto(){
+            return numeroDoQuarto;
+        }
+    }  
 
     public class AlterarReservaOmnibeesUseCaseException extends Exception {}
 }

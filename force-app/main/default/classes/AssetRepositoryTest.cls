@@ -180,4 +180,18 @@ public class AssetRepositoryTest {
 
         System.assert(assets.size() == 3);
     }
+
+    @isTest
+    public static void obterAtivosDisponiveis()
+    {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Set<Id> setIdAssinaturas = new Set<Id>{assinatura.Id};
+
+        Test.startTest();
+        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
+        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
+        Test.stopTest();
+
+        System.assert(assets.size() == 0, String.valueOf(assets.size()));
+    }    
 }

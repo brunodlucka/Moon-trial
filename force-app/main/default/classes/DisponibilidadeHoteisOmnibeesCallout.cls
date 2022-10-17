@@ -19,10 +19,10 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         return enviar(disponibilidade);
     }
 
-    public HotelAvailResponse obter(Entrada entrada) {
-        HotelAvailRequest disponibilidade = new HotelAvailRequestConverter().converterDa(entrada);
-        return enviar(disponibilidade);
-    }
+    // public HotelAvailResponse obter(Entrada entrada) {
+    //     HotelAvailRequest disponibilidade = new HotelAvailRequestConverter().converterDa(entrada);
+    //     return enviar(disponibilidade);
+    // }
 
     private HotelAvailResponse enviar(HotelAvailRequest disponibilidade) {
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -31,6 +31,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .setBody(JSON.serialize(disponibilidade).replace('"End_x"', '"End"'))
             .setHeader(disponibilidade.obterCabecalhos())
             .send();
+        System.debug('ResponseGetHotelAvail: ' + response.getBody());
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
     }
@@ -44,39 +45,44 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         return this.log.getLog();
     }   
 
-    public class Entrada {
-        private Integer codigoDoHotel;
-        private Date dataCheckIn;
-        private Date dataCheckOut;
-        private List<HospedesOmnibees> hospedes;
-        private String numeroDaReserva;
-        private String numeroDoQuarto;
+    // public class Entrada {
+    //     private Integer codigoDoHotel;
+    //     // private Integer codigoDaCidade;
+    //     private Date dataCheckIn;
+    //     private Date dataCheckOut;
+    //     private List<HospedesOmnibees> hospedes;
+    //     private String numeroDaReserva;
+    //     private String numeroDoQuarto;
+    //     private Boolean isModify;
 
-        public Integer getCodigoDoHotel() {return this.codigoDoHotel;}
-        public Date getDataDeCheckIn() {return this.dataCheckIn;}
-        public Date getDataDeCheckOut() {return this.dataCheckOut;}
-        public List<HospedesOmnibees> getHospedes() {return this.hospedes;}
-        public String getNumeroDaReserva() {return this.numeroDaReserva;}
-        public String getNumeroDoQuarto() {return this.numeroDoQuarto;}
+    //     public Integer getCodigoDoHotel() {return this.codigoDoHotel;}
+    //     public Date getDataDeCheckIn() {return this.dataCheckIn;}
+    //     public Date getDataDeCheckOut() {return this.dataCheckOut;}
+    //     public List<HospedesOmnibees> getHospedes() {return this.hospedes;}
+    //     public String getNumeroDaReserva() {return this.numeroDaReserva;}
+    //     public String getNumeroDoQuarto() {return this.numeroDoQuarto;}
+    //     public Boolean getIsModify() {return this.isModify;}
 
-        public void setCodigoDoHotel(Integer codigoDoHotel) {this.codigoDoHotel = codigoDoHotel;}
-        public void setDataCheckIn(Date dataCheckIn) {this.dataCheckIn = dataCheckIn;}
-        public void setDataCheckOut(Date dataCheckOut) {this.dataCheckOut = dataCheckOut;}
-        public void setHospedes(List<HospedesOmnibees> hospedes) {this.hospedes = hospedes;}
-        public void setNumeroDaReserva(String numeroDaReserva) {this.numeroDaReserva = numeroDaReserva;}
-        public void setNumeroDoQuarto(String numeroDoQuarto) {this.numeroDoQuarto = numeroDoQuarto;}
-    }
+    //     public void setCodigoDoHotel(Integer codigoDoHotel) {this.codigoDoHotel = codigoDoHotel;}
+    //     public void setDataCheckIn(Date dataCheckIn) {this.dataCheckIn = dataCheckIn;}
+    //     public void setDataCheckOut(Date dataCheckOut) {this.dataCheckOut = dataCheckOut;}
+    //     public void setHospedes(List<HospedesOmnibees> hospedes) {this.hospedes = hospedes;}
+    //     public void setNumeroDaReserva(String numeroDaReserva) {this.numeroDaReserva = numeroDaReserva;}
+    //     public void setNumeroDoQuarto(String numeroDoQuarto) {this.numeroDoQuarto = numeroDoQuarto;}
+    //     public void setIsModify(Boolean isModify) {this.isModify = isModify;}
+    // }
 
     public class HotelAvailRequest extends RequisicaoOmnibees {
         public HotelSearchCriteria HotelSearchCriteria { get; set; }
         public Boolean AvailRatesOnly = true;
         public Boolean BestOnly = false;
-        public Boolean OnRequestInd = false;
-        public Boolean IsModify;
-        public Integer MaxResponses = 50	;
+        public Boolean OnRequestInd = false; //novo
+        public Boolean IsModify; //novo
+        //public String RequestedCurrency = 'BRL';
+        public Integer MaxResponses = 50    ;
         public Integer PageNumber = 1;
         public OmnibeesData.POS POS {get; set;}
-    } 
+    }    
 
     private class HotelAvailRequestConverter {
 
@@ -86,18 +92,34 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             Criterion criterion = new Criterion();
             //criterion.TPA_Extensions = new TpaExtensions();
 
+            hotelAvailRequest.IsModify = requisicao.getIsModify();
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
 
             hotelAvailRequest.HotelSearchCriteria.Criterion = criterion;
+            
+            if(requisicao.getIsModify() != null && requisicao.getIsModify())
+            {
+                hotelAvailRequest.IsModify = true;
+                hotelAvailRequest.OnRequestInd = false;
+                criterion.ProfilesType = new ProfilesType();
+                criterion.ProfilesType.ProfileInfos = converterInformacoesDoPerfil(requisicao.getNumeroDaReserva());
+                hotelAvailRequest.HotelSearchCriteria.Criterion = criterion;
 
-            hotelAvailRequest.HotelSearchCriteria.Criterion.Address = converterEndereco(requisicao);
+                hotelAvailRequest.HotelSearchCriteria.Criterion.RoomStayCandidatesType = converterQuartos(
+                    requisicao.getQuartos(),
+                    requisicao.getNumeroDaReserva() + '/' + requisicao.getNumeroDoQuarto()
+                );                
+            }else
+            {
+                hotelAvailRequest.HotelSearchCriteria.Criterion.Address = converterEndereco(requisicao);
+                hotelAvailRequest.HotelSearchCriteria.Criterion.RoomStayCandidatesType = converterQuartos(requisicao.getQuartos(), null);
+            }
 
             hotelAvailRequest.HotelSearchCriteria.Criterion.HotelRefs = converterHotel(requisicao.getCodigoDoHotel());
 
             hotelAvailRequest.HotelSearchCriteria.Criterion.StayDateRange = converterDatas(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
 
-            hotelAvailRequest.HotelSearchCriteria.Criterion.RoomStayCandidatesType = converterQuartos(requisicao.getQuartos());
 
             return hotelAvailRequest;
         }
@@ -128,13 +150,17 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         }
 
         private StayDateRange converterDatas(Date dataDeCheckIn, Date dataDeCheckOut) {
+            System.debug('JOHN -> 2' + dataDeCheckIn);
+            System.debug('JOHN -> 3' + dataDeCheckOut);
             StayDateRange stayDateRange = new StayDateRange();
             stayDateRange.Start = dataDeCheckIn;
             stayDateRange.End_x = dataDeCheckOut;
+            System.debug('JOHN -> 4' + stayDateRange.Start);
+            System.debug('JOHN -> 5' + stayDateRange.End_x);
             return stayDateRange;
         }
 
-        private RoomStayCandidatesType converterQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto> quartos) {
+        private RoomStayCandidatesType converterQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto> quartos, String numReservaEQuarto) {
             RoomStayCandidatesType roomStayCandidatesType = new RoomStayCandidatesType();
             List<RoomStayCandidate> roomStayCandidates = new List<RoomStayCandidate>();
 
@@ -142,6 +168,10 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
                 RoomStayCandidate roomStayCandidate = new RoomStayCandidate();
                 roomStayCandidate.Quantity = 1;
                 roomStayCandidate.RPH = quartos.indexOf(quarto);
+                if(String.isNotBlank(numReservaEQuarto))
+                {
+                    roomStayCandidate.BookingCode = numReservaEQuarto;
+                }
 
                 GuestCountsType guestCountsType = criarHospedes(quarto);
                 roomStayCandidate.GuestCountsType = guestCountsType;
@@ -188,28 +218,28 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return guestCount;
         }
 
-        private HotelAvailRequest converterDa(Entrada requisicao) {
-            HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
-            hotelAvailRequest.IsModify = true;
-            hotelAvailRequest.OnRequestInd = false;
-            Criterion criterion = new Criterion();
-            criterion.ProfilesType = new ProfilesType();
-            hotelAvailRequest.HotelSearchCriteria = new HotelSearchCriteria();
-            hotelAvailRequest.HotelSearchCriteria.Criterion = criterion;
+        // private HotelAvailRequest converterDa(Entrada requisicao) {
+        //     HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
+        //     hotelAvailRequest.IsModify = true;
+        //     hotelAvailRequest.OnRequestInd = false;
+        //     Criterion criterion = new Criterion();
+        //     criterion.ProfilesType = new ProfilesType();
+        //     hotelAvailRequest.HotelSearchCriteria = new HotelSearchCriteria();
+        //     hotelAvailRequest.HotelSearchCriteria.Criterion = criterion;
 
-            criterion.ProfilesType.ProfileInfos = converterInformacoesDoPerfil(requisicao.getNumeroDaReserva());
+        //     criterion.ProfilesType.ProfileInfos = converterInformacoesDoPerfil(requisicao.getNumeroDaReserva());
 
-            hotelAvailRequest.HotelSearchCriteria.Criterion.HotelRefs = converterHotel(requisicao.getCodigoDoHotel());
+        //     hotelAvailRequest.HotelSearchCriteria.Criterion.HotelRefs = converterHotel(requisicao.getCodigoDoHotel());
 
-            hotelAvailRequest.HotelSearchCriteria.Criterion.StayDateRange = converterDatas(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
+        //     hotelAvailRequest.HotelSearchCriteria.Criterion.StayDateRange = converterDatas(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
 
-            hotelAvailRequest.HotelSearchCriteria.Criterion.RoomStayCandidatesType = converterQuartos (
-                requisicao.getHospedes(),
-                requisicao.getNumeroDaReserva() + '/' + requisicao.getNumeroDoQuarto()
-            );
+        //     hotelAvailRequest.HotelSearchCriteria.Criterion.RoomStayCandidatesType = converterQuartos (
+        //         requisicao.getHospedes(),
+        //         requisicao.getNumeroDaReserva() + '/' + requisicao.getNumeroDoQuarto()
+        //     );
 
-            return hotelAvailRequest;
-        }
+        //     return hotelAvailRequest;
+        // }
 
         private List<ProfileInfo> converterInformacoesDoPerfil(String numeroDaReserva) {
             ProfileInfo profileInfo = new ProfileInfo();
@@ -220,26 +250,26 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return new List<ProfileInfo> {profileInfo};
         }
 
-        private RoomStayCandidatesType converterQuartos(List<HospedesOmnibees> hospedes, String numReservaEQuarto) {
-            RoomStayCandidatesType roomStayCandidatesType = new RoomStayCandidatesType();
-            List<RoomStayCandidate> roomStayCandidates = new List<RoomStayCandidate>();
+        // private RoomStayCandidatesType converterQuartos(List<HospedesOmnibees> hospedes, String numReservaEQuarto) {
+        //     RoomStayCandidatesType roomStayCandidatesType = new RoomStayCandidatesType();
+        //     List<RoomStayCandidate> roomStayCandidates = new List<RoomStayCandidate>();
 
-            for(HospedesOmnibees hospede : hospedes) {
-                RoomStayCandidate roomStayCandidate = new RoomStayCandidate();
-                roomStayCandidate.Quantity = 1;
-                roomStayCandidate.RPH = hospedes.indexOf(hospede);
-                roomStayCandidate.BookingCode = numReservaEQuarto;
+        //     for(HospedesOmnibees hospede : hospedes) {
+        //         RoomStayCandidate roomStayCandidate = new RoomStayCandidate();
+        //         roomStayCandidate.Quantity = 1;
+        //         roomStayCandidate.RPH = hospedes.indexOf(hospede);
+        //         roomStayCandidate.BookingCode = numReservaEQuarto; //novo
 
-                GuestCountsType guestCountsType = criarHospedes(hospede);
-                roomStayCandidate.GuestCountsType = guestCountsType;
+        //         GuestCountsType guestCountsType = criarHospedes(hospede);
+        //         roomStayCandidate.GuestCountsType = guestCountsType;
 
-                roomStayCandidates.add(roomStayCandidate);
-            }
+        //         roomStayCandidates.add(roomStayCandidate);
+        //     }
 
-            roomStayCandidatesType.RoomStayCandidates = roomStayCandidates;
+        //     roomStayCandidatesType.RoomStayCandidates = roomStayCandidates;
 
-            return roomStayCandidatesType;
-        }
+        //     return roomStayCandidatesType;
+        // }
 
         private GuestCountsType criarHospedes(HospedesOmnibees hospede) {
             GuestCountsType guestCountsType = new GuestCountsType();
@@ -257,6 +287,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return guestCountsType;
         }
+        // parte nova acaba aqui
     }
     
     public class HotelSearchCriteria {
@@ -270,7 +301,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public RoomStayCandidatesType RoomStayCandidatesType { get; set; }
         public List<HotelRef> HotelRefs { get; set; }
         public TpaExtensions TPA_Extensions { get; set; }
-        public ProfilesType ProfilesType { get; set; }
+        public ProfilesType ProfilesType { get; set; } //novo
     }
 
     public class Address {
@@ -296,7 +327,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public GuestCountsType GuestCountsType { get; set; }
         public Integer Quantity { get; set; }
         public Integer RPH { get; set; }
-        public String BookingCode { get; set; }
+        public String BookingCode { get; set; } //novo
     }
 
     public class GuestCountsType {
@@ -309,15 +340,15 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Integer Age { get; set; }
     }
 
-    public class ProfileInfo {
+    public class ProfileInfo { //novo
         public UniqueID UniqueID { get; set; }
     }
 
-    public class ProfilesType {
+    public class ProfilesType { //novo
         public List<ProfileInfo> ProfileInfos { get; set; }
     }
 
-    public class UniqueID {
+    public class UniqueID { //novo
         public String ID { get; set; }
         public final String Type = 'Reservation';
     }
@@ -328,6 +359,41 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public String EchoToken { get; set; }
         public DateTime TimeStamp { get; set; }
         public RoomStaysType RoomStaysType { get; set; }
+
+        // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+        // OBS: Será implementado na US de paginação/scroll infinito
+
+        /* private Integer PageNumberCount; 
+        //Quantidade total de páginas disponíveis para o MaxResponses informado.
+
+        public Integer obterQuantidadeTotalDePaginas() {
+            return this.PageNumberCount;
+        }
+
+        private Integer GlobalRoomStaysCount; 
+        //Total geral de RoomStays(itens de página) da resposta sem aplicar paginação.
+
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {
+            return this.GlobalRoomStaysCount;
+        }
+
+        private Integer PageRoomStaysCount; 
+        //Total de RoomStays(itens de página) contidos na página. Geralmente vai ter o mesmo valor de MaxResponses, mas na última pagina pode apresentar valor inferior.
+
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {
+            return this.GlobalRoomStaysCount;
+        }
+
+        private String HotelAvailId;
+        //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
+
+        public String obterIdentificadorDaResposta() {
+            return this.HotelAvailId;
+        } */
+
+        // Para chamadas para outras páginas, se deve preencher MaxResponses, PageNumber e HotelAvailId.
+
+        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
 
         public List<OmnibeesData.RoomStay> obterEstadiaEmQuartos() {
             if(this.RoomStaysType == null) {
