@@ -18,29 +18,29 @@ public class VerificaCarenciaConfirmaQuartoUseCase
         // }
         Integer quantidadeDeConfiguracaoDeHospedes = entrada.hospedesDosQuartos.size();
 
-        Boolean quartoComportaHospedes;
+        // Boolean quartoComportaHospedes;
 
-        for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto : entrada.quartosSelecionados) {
-            quartoComportaHospedes = null;
-            for(VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede : entrada.hospedesDosQuartos) {
-                if(quartoComportaHospedes != false){
-                    for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quarto.tarifas) {
-                        if(tarifa.Adultos == hospede.adultos && tarifa.Criancas == hospede.criancas.size()) {
-                            quartoComportaHospedes = true;
-                            break;
-                        }
-                        quartoComportaHospedes = false;
-                    }
-                }
-                else{
-                     throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
-                }
-            }
-        }
+        // for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto : entrada.quartosSelecionados) {
+        //     quartoComportaHospedes = null;
+        //     for(VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede : entrada.hospedesDosQuartos) {
+        //         if(quartoComportaHospedes != false){
+        //             for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quarto.tarifas) {
+        //                 if(tarifa.Adultos == hospede.adultos && tarifa.Criancas == hospede.criancas.size()) {
+        //                     quartoComportaHospedes = true;
+        //                     break;
+        //                 }
+        //                 quartoComportaHospedes = false;
+        //             }
+        //         }
+        //         else{
+        //              throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
+        //         }
+        //     }
+        // }
 
-        if(!quartoComportaHospedes) {
-            throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
-        }
+        // if(!quartoComportaHospedes) {
+        //     throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
+        // }
 
         if(entrada.quantidadeDeQuartos > quantidadeDeConfiguracaoDeHospedes) 
         {
