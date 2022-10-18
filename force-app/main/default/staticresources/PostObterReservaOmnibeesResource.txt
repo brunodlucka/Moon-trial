@@ -102,7 +102,7 @@
                       "AmountRules": null
                     }
                   ],
-                  "RatePlanID": 33708,
+                  "RatePlanID": 34613,
                   "TaxPolicies": null,
                   "RatePlanDescription": {
                     "Language": null,
@@ -246,7 +246,7 @@
                   "RoomStayCandidateRPH": 0,
                   "EffectiveDate": "2022-10-15T00:00:00",
                   "ExpireDate": "2022-10-20T00:00:00",
-                  "RatePlanID": 33708,
+                  "RatePlanID": 34613,
                   "RoomID": 26997,
                   "RatesType": {
                     "Rates": [
@@ -423,10 +423,11 @@
                   {
                     "Age": null,
                     "AgeQualifyCode": 10,
-                    "Count": 2,
+                    "Count": 3,
                     "ResGuestRPH": [
                       0,
-                      1
+                      1,
+                      2
                     ]
                   }
                 ]
@@ -513,6 +514,36 @@
                         "PersonName": {
                           "NamePrefix": 0,
                           "GivenName": "Maria Silva",
+                          "MiddleName": null,
+                          "Surname": null
+                        },
+                        "Address": null,
+                        "Document": null
+                      }
+                    }
+                  }
+                ]
+              },
+              "PrimaryIndicator": false,
+              "SpecialRequests": null
+            },
+            {
+              "ResGuestRPH": 2,
+              "AgeQualifyingCode": 10,
+              "Age": 0,
+              "Profiles": {
+                "ProfileInfos": [
+                  {
+                    "UniqueID": null,
+                    "Profile": {
+                      "Customer": {
+                        "Gender": 0,
+                        "BirthDate": null,
+                        "Email": null,
+                        "Telephones": null,
+                        "PersonName": {
+                          "NamePrefix": 0,
+                          "GivenName": "José Silva",
                           "MiddleName": null,
                           "Surname": null
                         },

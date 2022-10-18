@@ -5,4 +5,5 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String REDEFINICAO_DE_SENHA = 'AS-0041';
     public static final String EMISSAO_DE_VOUCHER = 'AS-0080';
     public static final String ADICIONAR_OU_ALTERAR_HOSPEDES = 'AS-0013';
+    public static final String ALTERAR_PERIODO_DA_RESERVA = 'AS-0013';
 }

@@ -6,9 +6,8 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
     @TestSetup
     public static void setUp () {
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
-        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
-
+    
     public static HospedesOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
         HospedesOmnibees hospedesDoQuarto = new HospedesOmnibees();
 
@@ -70,25 +69,6 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
     }
 
     @isTest
-    public static void obterDisponibilidadeDeEntrada() {
-        Test.setMock(HttpCalloutMock.class, DispHoteisOmnibeesCalloutFixtures.criarMockDeCidadeNaoEncontrada());
-
-        DisponibilidadeHoteisOmnibeesCallout.Entrada entrada = new DisponibilidadeHoteisOmnibeesCallout.Entrada();
-        entrada.setHospedes(new List<HospedesOmnibees> { criarHospedesDoQuartoComDoisAdultosDuasCriancas() });
-        entrada.setCodigoDoHotel(2851556);
-        entrada.setNumeroDoQuarto('1234');
-        entrada.setNumeroDaReserva('RES040878-1054');
-        entrada.setDataCheckIn(Date.today().addDays(5));
-        entrada.setDataCheckOut(Date.today().addDays(10));
-
-        Test.startTest();
-        DisponibilidadeHoteisOmnibeesCallout.HotelAvailResponse response = new DisponibilidadeHoteisOmnibeesCallout().obter(entrada);
-        Test.stopTest();
-
-        System.assert(response.RoomStaysType == null);
-    }
-
-    @isTest
     public static void obterDisponibilidadeDeHoteisPeloCodigoDoHotelComSucessoTest() {
         Test.setMock(HttpCalloutMock.class, DispHoteisOmnibeesCalloutFixtures.criarMockDeSucesso());
 
@@ -141,10 +121,16 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
     private class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
         private Integer codigo;
         private String pesquisarPor;
+        private Boolean temPlanoDuplo;
+        private Boolean isModify;
+        private String numeroDaReserva;
+        private String numeroDoQuarto;
 
         public Requisicao(Integer codigo, String pesquisarPor) {
             this.codigo = codigo;
             this.pesquisarPor = pesquisarPor;
+            this.temPlanoDuplo = false;
+            this.isModify = false;
         }
 
         public Integer getCodigoDaCidade() {
@@ -173,9 +159,19 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
             return new List<Quarto>{new Quarto()};
         }
 
-        public Boolean getTemPlanoDuplo() {
-            return true;
+        public Boolean getTemPlanoDuplo(){
+            return temPlanoDuplo;
         }
+        public Boolean getIsModify(){
+            return isModify;
+        }
+
+        public String getNumeroDaReserva() {
+            return this.numeroDaReserva;
+        }  
+        public String getNumeroDoQuarto() {
+            return this.numeroDoQuarto;
+        }           
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {

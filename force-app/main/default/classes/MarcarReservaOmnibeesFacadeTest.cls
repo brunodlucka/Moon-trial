@@ -18,8 +18,12 @@ public class MarcarReservaOmnibeesFacadeTest {
         request.Method__c = 'POST';
         request.TimeOut__c = 120000;
         request.Named_Credential__c = 'Omnibees';
-
         insert request;
+
+        Empresa__c configuracao = new Empresa__c();
+        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
+        configuracao.Valor__c = '50';
+        insert configuracao;
     }
 
     private static void configurarCenarioValido () {

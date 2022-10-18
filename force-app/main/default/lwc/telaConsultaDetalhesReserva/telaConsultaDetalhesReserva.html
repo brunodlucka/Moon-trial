@@ -237,7 +237,6 @@
                     </lightning-layout-item>
                 </lightning-layout>
             </template>
-
             <!-- Versao Mobile -->
             <template if:true={isMobile}>
                 <lightning-layout multiple-rows class="slds-m-around_large marginTela">
@@ -462,9 +461,19 @@
     </template>
 
     <template if:true={modalEditarHospedesIsOpen}>
-        <c-modal-alterar-reserva-editar-hospede onedithospedemodal={fechaModais} informacoes-da-reserva={parametrosEntradaAlterarReservas}></c-modal-alterar-reserva-editar-hospede>
+        <c-modal-alterar-reserva-editar-hospede onedithospedemodal={fechaModais} numero-da-reserva={numeroDaReserva} param1={quartosSelecionados} param2={resgate.Numero_da_reserva__c} informacoes-da-reserva={parametrosEntradaAlterarReservas}></c-modal-alterar-reserva-editar-hospede>
     </template>
 
+    <template if:true={editarCheckinCheckout}>
+        <c-modal-alterar-reserva-editar-data 
+            onbotaoalteradataevent={fechaModais} 
+            informacoes-da-reserva={parametrosEntradaAlterarReservas}
+            hotel={hotel} 
+            quantidade-adultos={quantidadeAdultos} 
+            quantidade-criancas={quantidadeCriancas} 
+            quantidade-quartos={quantidadeQuartos}>
+        </c-modal-alterar-reserva-editar-data>
+    </template>
     <template if:true={exibirModalDeCancelamento}>
         <c-modal-cancelar-reserva
             resgate={resgate}

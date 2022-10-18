@@ -15,14 +15,18 @@ public without sharing class DetalhesConsultaReservaController {
             List<Asset> listaDiariasUtilizadas = new AssetRepository().obterPor(resgate, new List<String>{AssetPickListsValues.RESERVADO, AssetPickListsValues.UTILIZADO});
             System.debug('listaDiariasUtilizadas  ' + listaDiariasUtilizadas);
             List<Id> idAssinaturasUtilizadas = obterIdsAssinaturas(listaDiariasUtilizadas);
+            System.debug('idAssinaturasUtilizadas  ' + idAssinaturasUtilizadas);
             List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorId(idAssinaturasUtilizadas);
+            System.debug('assinaturas  ' + assinaturas);
 
+            ResgateWrapper resgateWrapper = new ResgateWrapper(resgate);
             outPut.resgate = resgate;
             outPut.hospedes = hospedes;
             outPut.itensDeResgate = itensDeResgate;
             outPut.dadosDiaria = montarDadosDiaria(assinaturas,listaDiariasUtilizadas);
-            outPut.checkIn = new ResgateWrapper(resgate).obterDataDeCheckIn();
-            outPut.checkOut = new ResgateWrapper(resgate).obterDataDeCheckOut();
+            outPut.checkIn = resgateWrapper.obterDataDeCheckIn();
+            outPut.checkOut = resgateWrapper.obterDataDeCheckOut();
+            outPut.dtAtualMaiorCancelamento = resgateWrapper.verificarDataAtualDataCancelamento();
             outPut.quartosSelecionados = montarQuartosSelecionados(itensDeResgate, hospedes);
             System.debug('outPut EDU ' + outPut.quartosSelecionados);
 
@@ -165,7 +169,10 @@ public without sharing class DetalhesConsultaReservaController {
         @AuraEnabled
         public String checkIn {get; set;}
         @AuraEnabled
-        public String checkOut {get; set;}
+        public String checkOut {get; set;}        
+        @AuraEnabled
+        public Boolean dtAtualMaiorCancelamento {get; set;}
+        
         @AuraEnabled
         public List<DadosDiaria> dadosDiaria {get; set;}
         @AuraEnabled

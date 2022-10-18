@@ -1,4 +1,4 @@
-public class ResgateWrapper {
+public without sharing class ResgateWrapper {
     private Resgate__c resgate;
 
     public ResgateWrapper(Resgate__c resgate) {
@@ -71,6 +71,10 @@ public class ResgateWrapper {
         return this.resgate.Data_Cancelamento_Gratis__c;
     }
 
+    public String obterStatusDaReserva() {
+        return this.resgate.Status__c;
+    }
+
     public Id obterIdDaConta() {
         return this.resgate.Conta__c;
     }
@@ -82,4 +86,16 @@ public class ResgateWrapper {
     public String obterEmailDaConta() {
         return this.resgate.Conta__r.Email__c;
     }
+
+    /*****************************************/
+    /* US 2392220 - Daniel Fehnle 28/09/2022 */
+    /*****************************************/
+
+    public Boolean verificarDataAtualDataCancelamento() {
+        return (this.resgate.Data_Cancelamento_Gratis__c < Date.today());
+    }
+
+    /*********************************************/
+    /* Fim US 2392220 - Daniel Fehnle 28/09/2022 */
+    /*********************************************/    
 }

@@ -1,5 +1,14 @@
 @IsTest
 public class MarcarReservaOmnibeesUseCaseTest {
+
+    @TestSetup
+    static void criarDados(){
+        Empresa__c configuracao = new Empresa__c();
+        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
+        configuracao.Valor__c = '50';
+        insert configuracao;
+    }
+    
     public static Account criarConta () {
         return new Account(
             Name = 'John Doe',

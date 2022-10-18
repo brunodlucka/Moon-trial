@@ -56,6 +56,8 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         // console.log('hoteisPesquisa na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteisPesquisa));
         console.log('hoteis na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteis));
 
+        this.template.querySelector('c-listar-hoteis-omnibees').recarregar(this.hoteis);
+
         this.lancareventosparacontainner(event.detail);
     }
 
