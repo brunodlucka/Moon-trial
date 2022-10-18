@@ -244,6 +244,7 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
   public class Product {
     public String id { get; set; }
+    public String name { get; set; }
   }
 
   public class PaymentProfile {

@@ -10,20 +10,23 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     Log log;
     SBQQ__Subscription__c assinatura;
     AccountRepository contaRepo;
+    QuoteLineRepository quoteLineRepo;
     String categoriaSap;
 
-    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, TokenSap token) {
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura) {
         this.assinatura = assinatura;
-        this.log = log;
+        this.log = new Log();
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log);
         this.contaRepo = new AccountRepository();
+        this.quoteLineRepo = new QuoteLineRepository();
     }
 
-    public void iniciar() {
+    public void iniciar(Decimal descontoAplicado, Decimal ciclosdDescontados, Integer cycles) {
         try {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
+            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta));
+            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, descontoAplicado, ciclosdDescontados, cycles, linha));
             System.debug('desconto API: ' + desconto);
             log.salvar();
         } catch (Exception ex) {
@@ -31,7 +34,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         }
     }
 
-    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(SBQQ__Subscription__c assinatura, Account conta) {
+    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(SBQQ__Subscription__c assinatura, Account conta, Decimal descontoAplicado, Decimal ciclosdDescontados, Integer cycles, SBQQ__QuoteLine__c linha) {
         PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
         PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
 
@@ -42,12 +45,13 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.DueDate = String.valueOf(Datetime.now());
         desconto.Remarks = REMARKS;
         desconto.CashAccount = CASHACCOUNT;
-        desconto.CashSum = 220.36;// Valor do desconto em montante. Deverá ser o resultado do cálculo [Valor do campo "Desconto a ser aplicado"] / [100] * [Valor do campo "Ciclos a serem descontados"] / [Valor do campo "product_items -> cycles" retornado da consulta [GET] https://sandbox-app.vindi.com.br/api/v1/subscriptions/id] * [Valor do campo "Valor_Total_Bruto_da_Assinatura__c" do registro de Inscrição que está recebendo o desconto].
-        desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;  // Deverá ser enviado "Desconto de retenção na assinatura X", onde "X" deverá ser substituído pelo campo Name do registro de Inscrição que está recebendo o desconto.
+        desconto.CashSum = ((descontoAplicado/100) * (ciclosdDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
+        System.debug('desconto.CashSum' + desconto.CashSum);
+        desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
-        paymentInvoices.DocEntry = assinatura.SBQQ__QuoteLine__r.DocEntry__c;  // Campo DocEntry__c do registro de Linha de Cotação relacionado à Inscrição (por meio do campo SBQQ__OriginalQuoteLine__c) que está recebendo o desconto.
+        paymentInvoices.DocEntry = linha.DocEntry__c;
         paymentInvoices.InvoiceType = INVOICETYPE;
-        paymentInvoices.SumApplied = 220.36;
+        paymentInvoices.SumApplied = desconto.CashSum;
         paymentInvoices.InstallmentId = UM;
         paymentInvoices.DistributionRule = DISTRIBUTIONRULE;
 
