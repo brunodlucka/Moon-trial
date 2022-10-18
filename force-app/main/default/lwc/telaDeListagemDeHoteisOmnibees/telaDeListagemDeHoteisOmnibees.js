@@ -54,11 +54,30 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     hoteisencontrados(event) {
         this.hoteis = event.detail.hoteis;
         // console.log('hoteisPesquisa na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteisPesquisa));
-        console.log('hoteis na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteis));
+        // console.log('hoteis na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteis));
 
-        this.template.querySelector('c-listar-hoteis-omnibees').recarregar(this.hoteis);
+        const acao = event.detail.acao;
+        const componenteListarHoteis = this.template.querySelector('c-listar-hoteis-omnibees');
 
-        this.lancareventosparacontainner(event.detail);
+        if(acao == 'iniciar') {
+            componenteListarHoteis.recarregar(this.hoteis);
+        }
+        else if(acao == 'scroll') {
+            componenteListarHoteis.incrementar(this.hoteis);
+        }
+
+        // this.template.querySelector('c-filtro-listagem-de-hoteis').recarregar(this.hoteis);
+
+        // comentado temporariamente, verificar necessidade
+        // this.lancareventosparacontainner(event.detail);
+    }
+
+    eventoDeUltimaPaginaHandler(event) {
+        const ultimaPagina = event.detail.ultimaPagina;
+
+        if(ultimaPagina) {
+            this.template.querySelector('c-listar-hoteis-omnibees').efetuarOperacoesDeUltimaPagina();
+        }
     }
 
     lancareventosparacontainner(detail) {

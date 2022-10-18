@@ -200,7 +200,15 @@ public class AlterarReservaOmnibeesUseCase
 
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
-        }        
+        }
+
+        public Integer getNumeroDaPagina() {
+            return null;
+        }
+
+        public String getIdentificadorDaResposta() {
+            return null;
+        }
     }    
 
     public class AlterarReservaOmnibeesUseCaseException extends Exception {}

@@ -6,10 +6,13 @@
                     <div class="formulario" style="margin-left: 5px;">
                         <p class="pesquisarHotel">Pesquisar:</p>
                         <br>
-                        <c-formulario-de-pesquisa-omnibees onhoteisencontrados={hoteisencontrados} 
-                        campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
-                        record-id={idDoCaso}
-                        estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
+                        <c-formulario-de-pesquisa-omnibees 
+                            onhoteisencontrados={hoteisencontrados}
+                            onultimapagina={eventoDeUltimaPaginaHandler}
+                            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                            record-id={idDoCaso}
+                            estrutura-vertical='true'>
+                        </c-formulario-de-pesquisa-omnibees>
                     </div>
                     <hr>
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
@@ -36,10 +39,13 @@
             <!-- Versao Mobile -->
             <div if:true={isMobile} class="slds-grid slds-wrap">
                 <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap">
-                        <c-formulario-de-pesquisa-omnibees class="slds-size_12-of-12" onhoteisencontrados={hoteisencontrados} 
+                    <c-formulario-de-pesquisa-omnibees class="slds-size_12-of-12" 
+                        onhoteisencontrados={hoteisencontrados}
+                        onultimapagina={eventoDeUltimaPaginaHandler}
                         campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
                         record-id={idDoCaso}
-                        estrutura-vertical='true'></c-formulario-de-pesquisa-omnibees>
+                        estrutura-vertical='true'>
+                    </c-formulario-de-pesquisa-omnibees>
                     <hr>
                 </lightning-layout-item>
                 <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center navbar">
@@ -61,7 +67,6 @@
                         <c-listar-hoteis-omnibees 
                             class="slds-size_12-of-12"
                             hoteis={hoteis} 
-                            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
                             ondetalhesdohotel={verQuartosDoHotelHandler}> 
                         </c-listar-hoteis-omnibees>
                     </lightning-layout-item>

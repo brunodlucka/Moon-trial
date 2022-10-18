@@ -33,7 +33,18 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
 
-        return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
+        System.debug('GABRIEL >>>> Número da página enviada na requisição >>>> ' + disponibilidade.PageNumber);
+        System.debug('GABRIEL >>>> Indentificador da resposta no cache (HotelAvailId) enviado na requisição >>>> ' + disponibilidade.HotelAvailId);
+
+        HotelAvailResponse hotelAvailResponse = (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
+        System.debug('GABRIEL >>>> Quantidade total de páginas disponíveis para o MaxResponses informado >>>> ' + hotelAvailResponse.PageNumberCount);
+        System.debug('GABRIEL >>>> Total geral de RoomStays(itens de página) da resposta sem aplicar paginação >>>> ' +  hotelAvailResponse.GlobalRoomStaysCount);
+        System.debug('GABRIEL >>>> Total de RoomStays(itens de página) contidos na página >>>> ' + hotelAvailResponse.PageRoomStaysCount);
+        System.debug('GABRIEL >>>> Identificador da resposta na cache (identificador da transação) >>>>' + hotelAvailResponse.HotelAvailId);
+        System.debug('GABRIEL >>>> Resposta veio do cache? >>>> ' + hotelAvailResponse.CacheResponse);
+        // System.debug('GABRIEL >>>> hotelAvailResponse na callout >>>> ' + JSON.serialize(hotelAvailResponse));
+
+        return hotelAvailResponse;
     }
 
     public void salvarLog() {
@@ -77,7 +88,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
         // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
         public Integer MaxResponses = ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina();
-        public Integer PageNumber = 1; // será dinâmico, informado pelo front-end
+        public Integer PageNumber; // será dinâmico, informado pelo front-end
         public String HotelAvailId; //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
         // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
 
@@ -90,6 +101,9 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             HotelAvailRequest hotelAvailRequest = new HotelAvailRequest();
             HotelSearchCriteria hotelSearchCriteria = new HotelSearchCriteria();
             Criterion criterion = new Criterion();
+
+            hotelAvailRequest.PageNumber = requisicao.getNumeroDaPagina();
+            hotelAvailRequest.HotelAvailId = requisicao.getIdentificadorDaResposta();
 
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();
             hotelAvailRequest.HotelSearchCriteria = hotelSearchCriteria;
@@ -106,7 +120,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             return hotelAvailRequest;
         }
-       
 
         private Address converterEndereco(ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao) {
             Address address = new Address();
@@ -337,33 +350,34 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
         // OBS: Será implementado na US de paginação/scroll infinito
 
-        /* private Integer PageNumberCount; 
+        private Integer PageNumberCount; 
         //Quantidade total de páginas disponíveis para o MaxResponses informado.
+        private Integer GlobalRoomStaysCount; 
+        //Total geral de RoomStays(itens de página) da resposta sem aplicar paginação.
+        private Integer PageRoomStaysCount; 
+        //Total de RoomStays(itens de página) contidos na página. Geralmente vai ter o mesmo valor de MaxResponses, mas na última pagina pode apresentar valor inferior.
+        private String HotelAvailId;
+        //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
+
+        private Boolean CacheResponse;
+        // Indica se resposta veio a partir da cache(true) ou não(false).
+        // Vou precisar utilizar?
 
         public Integer obterQuantidadeTotalDePaginas() {
             return this.PageNumberCount;
         }
 
-        private Integer GlobalRoomStaysCount; 
-        //Total geral de RoomStays(itens de página) da resposta sem aplicar paginação.
-
         public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {
             return this.GlobalRoomStaysCount;
         }
 
-        private Integer PageRoomStaysCount; 
-        //Total de RoomStays(itens de página) contidos na página. Geralmente vai ter o mesmo valor de MaxResponses, mas na última pagina pode apresentar valor inferior.
-
         public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {
-            return this.GlobalRoomStaysCount;
+            return this.PageRoomStaysCount;
         }
-
-        private String HotelAvailId;
-        //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
 
         public String obterIdentificadorDaResposta() {
             return this.HotelAvailId;
-        } */
+        } 
 
         // Para chamadas para outras páginas, se deve preencher MaxResponses, PageNumber e HotelAvailId.
 

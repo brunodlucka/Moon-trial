@@ -1,10 +1,11 @@
-import { LightningElement, api, track } from 'lwc';
-import {
-    toastErro,
-    toastAviso,
-} from 'c/showToast';
+import { LightningElement, api, wire } from 'lwc';
+import { toastErro, toastAviso } from 'c/showToast';
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
+
+import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService';
+import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
+
 
 const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
 
@@ -26,9 +27,34 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     carregandoHoteis = false;
 
+    // codigoDaCidadeAuxiliar = null;
+
+    // respostaDisponibilidade = {};
+    hoteis = [];
+
+    // informações de paginação
+    numeroDaPagina = 1;
+    informacoesDePaginacao;
+    primeiraConsulta = true;
+    // quantidadeTotalDePaginas;
+    // identificadorDaResposta;
+    // informações de paginação
+
+    inscricao = null;
+
+    @wire(MessageContext)
+    messageContext;
+
+
     connectedCallback() {
         this.camposAutomatico();
+        this.inscreverNoCanalDeMensagem();
     }
+
+    // disconnectedCallback() {
+    //     console.log('Chamou o disconnectedCallback do componente formularioDePesquisaOmnibees');
+    //     this.desinscreverNoCanalDeMensagem();
+    // }
 
     get codigoDaCidade() {
         if (this.destino.tipoRegistro === 'Cidades') {
@@ -80,7 +106,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 idade: crianca.idade
             }))
         }));
-        console.log('Evento Quarto' + this.quartos);
     }
 
     validarFormulario() {
@@ -132,21 +157,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     exibirMensagemDeIdadeDaCriancaObrigatoria(){
         toastAviso(this.mensagemDeErroDeIdadeDaCriancaObrigatoria, this);
-    }
-
-    lancarEventoDeHoteisEncontrados(hoteis) {
-        this.obterClassificacaoMinimaHotel(hoteis);
-        this.dispatchEvent(new CustomEvent('hoteisencontrados', {
-            bubbles: true,
-            composed: true,
-            detail: {
-                hoteis,
-                quartos: this.quartos,
-                destino: this.destino,
-                dataDeCheckIn: this.dataDeCheckIn,
-                dataDeCheckOut: this.dataDeCheckOut,
-            },
-        }));
     }
 
     obterClassificacaoMinimaHotel(hoteis){
@@ -206,34 +216,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         }
     }
 
-    async obterDisponibilidadeDeHoteis() {
-        this.carregandoHoteis = true;
-        console.log('this.recordId FORMULARIO ' + this.recordId); 
-        try {
-             var result  = await obterDisponibilidadeDeHoteis({
-                requisicao: {
-                    codigoDaCidade: this.codigoDaCidade,
-                    codigoDoHotel: this.codigoDoHotel,
-                    dataDeCheckIn: this.dataDeCheckIn,
-                    dataDeCheckOut: this.dataDeCheckOut,
-                    quartos: this.quartos,
-                },
-                idCaso : this.recordId
-            });
-            console.log('result ' + JSON.stringify(result));
-            if(result.erro) {
-                toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
-            }
-
-            this.lancarEventoDeHoteisEncontrados(result.hoteis);
-        } catch (error) {
-            console.error(error);
-            this.exibirMensagemDeErroAoCarregarHoteis();
-        }
-
-        this.carregandoHoteis = false;
-    }
-
     camposAutomatico() {
         if(this.camposParaPreenchimentoAutomaticoPesquisa){
             console.log("entrou no IF222 " +JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
@@ -246,8 +228,190 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     botaoPesquisarFoiClicado() {
-        if (this.validarFormulario()) {
-            this.obterDisponibilidadeDeHoteis();
+        console.log('Clicou no botão pesquisar');
+        if(this.validarFormulario()) {
+            // this.definirIdentificadorDaResposta(null);
+            // this.definirInformacoesDePaginacao(null)
+            this.definirPaginaAtual(1);
+            // this.inscreverNoCanalDeMensagem();
+            this.obterDisponibilidadeDeHoteis(true, 'iniciar');
         }
+    }
+
+    async obterDisponibilidadeDeHoteis(carregarSpinner, acao) {
+        console.log('Chamou o método assíncrono obterDisponibilidadeDeHoteis')
+        try {
+            this.carregandoHoteis = carregarSpinner;
+
+            if(this.ultrapassouAUltimaPagina()) {
+                console.log('Entrou no if da ultima página');
+                this.efetuarOperacoesDeUltimaPagina();
+                return;
+            }
+
+            console.log('Numero da página atual >>>> ' + this.numeroDaPagina);
+
+            let identificadorDaRespostaAux = !this.informacoesDePaginacao ? null : this.informacoesDePaginacao.identificadorDaResposta;
+
+            var result  = await obterDisponibilidadeDeHoteis({
+                requisicao: {
+                    codigoDaCidade: this.codigoDaCidade,
+                    codigoDoHotel: this.codigoDoHotel,
+                    dataDeCheckIn: this.dataDeCheckIn,
+                    dataDeCheckOut: this.dataDeCheckOut,
+                    quartos: this.quartos,
+                    numeroDaPagina: this.numeroDaPagina,
+                    identificadorDaResposta: identificadorDaRespostaAux
+                },
+                idCaso : this.recordId
+            });
+            console.log('GABRIEL >>>> result >>>> ' + JSON.stringify(result));
+            if(result.erro) {
+                toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
+                this.carregandoHoteis = false;
+                return;
+            }
+
+            // if(!this.quantidadeTotalDePaginas) {
+                //     this.definirQuantidadeTotalDePaginas(informacoesDePaginacao.quantidadeTotalDePaginas);
+                // }
+
+            console.log('Já existe as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+
+
+            if(result.hoteis.length == 0) {
+                console.log('Entrou no if de hoteis vazios');
+                if(!this.informacoesDePaginacao) {
+                    this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
+                }
+                this.incrementarPagina();
+                await this.obterDisponibilidadeDeHoteis(true, acao);
+            }
+            else {
+                // this.definirRespostaDaDisponibilidadeDeHoteis(result);
+                this.definirHoteis(result.hoteis);
+                if(this.primeiraConsulta) {
+                    this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
+                    console.log('Definiu as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+                    this.primeiraConsulta = false;
+                }
+                this.lancarEventoDeHoteisEncontrados(acao);
+            }
+
+        } catch (error) {
+            console.error(error);
+            this.exibirMensagemDeErroAoCarregarHoteis();
+        }
+
+        this.carregandoHoteis = false;
+    }
+
+    lancarEventoDeHoteisEncontrados(acao) {
+        console.log('Entrou no método lancarEventoDeHoteisEncontrados');
+        // console.log('GABRIEL >>>> this.respostaDisponibilidade no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(this.respostaDisponibilidade));
+
+        let hoteis = this.hoteis;
+        // console.log('hoteis no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(hoteis));
+
+        this.obterClassificacaoMinimaHotel(hoteis);
+        console.log('Ainda tem as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+
+        this.dispatchEvent(new CustomEvent('hoteisencontrados', {
+            bubbles: true,
+            composed: true,
+            detail: {
+                hoteis : hoteis,
+                numeroDaPagina : this.numeroDaPagina,
+                informacoesDePaginacao : this.informacoesDePaginacao,
+                acao : acao,
+                quartos : this.quartos,
+                destino : this.destino,
+                dataDeCheckIn : this.dataDeCheckIn,
+                dataDeCheckOut : this.dataDeCheckOut,
+            },
+        }));
+    }
+
+    efetuarOperacoesDeUltimaPagina() {
+        this.desinscreverNoCanalDeMensagem();
+        this.lancarEventoDeUltimaPagina();
+    }
+
+    lancarEventoDeUltimaPagina() {
+        this.dispatchEvent(new CustomEvent('ultimapagina', {
+            bubbles: true,
+            composed: true,
+            detail: {
+               ultimaPagina : true
+            },
+        }));
+    }
+
+    definirHoteis(hoteis) {
+        this.hoteis = hoteis;
+    }
+
+    definirInformacoesDePaginacao(informacoesDePaginacao) {
+        this.informacoesDePaginacao = informacoesDePaginacao;
+    }
+
+    // definirIdentificadorDaResposta(identificadorDaResposta) {
+    //     this.identificadorDaResposta = identificadorDaResposta;
+    // }
+
+    // definirQuantidadeTotalDePaginas(quantidadeTotalDePaginas) {
+    //     this.quantidadeTotalDePaginas = quantidadeTotalDePaginas;
+    // }
+
+    ultrapassouAUltimaPagina() {
+        if(!this.informacoesDePaginacao) {
+            return false;
+        }
+        return this.numeroDaPagina > this.informacoesDePaginacao.quantidadeTotalDePaginas;
+    }
+
+    definirPaginaAtual(numeroDaPagina) {
+        this.numeroDaPagina = numeroDaPagina;
+    }
+
+    incrementarPagina() {
+        this.numeroDaPagina++;
+    }
+
+    inscreverNoCanalDeMensagem() {
+        if(this.inscricao) {
+            console.log('Inscrição já existe? >>>> ' + JSON.stringify(this.inscricao));
+            return;
+        }
+        console.log('Se inscreveu no canal de mensagem');
+        console.log('Informacoes de paginação no método inscreverNoCanalDeMensagem >>> ' + JSON.stringify(this.informacoesDePaginacao));
+
+        this.inscricao = subscribe (
+            this.messageContext,
+            scrollInfinitoMC,
+            (message) => {
+                this.estaProximoAoFimDaPaginaEvent(message)
+            }
+        );
+    }
+
+    estaProximoAoFimDaPaginaEvent(message) {
+        const estaProximoAoFimDaPagina = message.estaProximoAoFimDaPagina;
+        console.log('Mensagem recebida do canal >>> ' + JSON.stringify(message));
+        console.log('Informacoes de paginação no método estaProximoAoFimDaPaginaEvent >>> ' + JSON.stringify(this.informacoesDePaginacao));
+
+        // this.definirRespostaDaDisponibilidadeDeHoteis(null);
+
+        if(estaProximoAoFimDaPagina) {
+            this.incrementarPagina();
+            this.obterDisponibilidadeDeHoteis(false, 'scroll');
+        }
+
+        console.log('Pagina atual no final do método estaProximoAoFimDaPaginaEvent >>> ' + this.numeroDaPagina);
+    }
+
+    desinscreverNoCanalDeMensagem() {
+        unsubscribe(this.inscricao);
+        this.inscricao = null;
     }
 }

@@ -72,7 +72,6 @@ export default class TelaInicialOmnibees extends LightningElement {
             this.quantidadeDeAssinaturasAtivas = result.quantidadeDeAssinaturasAtivas;
             this.quantidadeDeDiariasDisponiveis = result.quantidadeDeDiariasDisponiveis;
             this.quantidadeDeResgatesConfirmados = result.quantidadeDeReservasConfirmadas;
-            console.log('resultadoTesteAssAtivas'+ JSON.stringify(this.assinaturasAtivas));
         })
     }
 

@@ -21,10 +21,11 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 }
             }
 
-            List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase ( 
+            ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta respostaDaUseCase = new ObterDisponiblidadeHoteisOmnibeesUseCase ( 
                 new DisponibilidadeHoteisOmnibeesCallout(),
                 new AdministracaoHotelariaRepository()).executar(requisicao);
-            return new DisponibilidadeHoteisMapper().mapear(detalhesDosHoteis);
+
+            return new DisponibilidadeHoteisMapper().mapear(respostaDaUseCase);
 
         } catch (Exception ex) {
             new Log().excecao(ex);
@@ -63,6 +64,12 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled
         public List<Quarto> quartos {get; set;}
 
+        @AuraEnabled
+        public Integer numeroDaPagina {get; set;}
+
+        @AuraEnabled
+        public String identificadorDaResposta {get; set;}
+
         public Integer getCodigoDaCidade() {
             return this.codigoDaCidade;
         }
@@ -85,7 +92,15 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         public Boolean getTemPlanoDuplo() {
             return this.temPlanoDuplo;
-        }        
+        }
+
+        public Integer getNumeroDaPagina() {
+            return this.numeroDaPagina;
+        }
+
+        public String getIdentificadorDaResposta() {
+            return this.identificadorDaResposta;
+        }
     }
 
     public class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
@@ -114,9 +129,17 @@ public without sharing class ObterDispHoteisOmnibeesController {
     }
 
     private class DisponibilidadeHoteisMapper {
-        public DisponibilidadeDeHoteisDTO mapear (List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis) {
+        public DisponibilidadeDeHoteisDTO mapear (ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
             DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
-            for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : detalhesDosHoteis) {
+
+            InformacoesDePaginacao informacoesDePaginacao = mapearInformacoesDePaginacao(resposta.informacoesDePaginacao);
+            disponibilidadeDTO.informacoesDePaginacao = informacoesDePaginacao;
+
+            if(resposta.detalhesDosHoteis.isEmpty()) {
+                return disponibilidadeDTO;
+            }
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : resposta.detalhesDosHoteis) {
                 HotelDTO hotelDTO = new HotelDTO();
 
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
@@ -187,6 +210,8 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
+
+            System.debug('Montou informações de paginação na controller? ' + disponibilidadeDTO.informacoesDePaginacao);
             return disponibilidadeDTO;
         }
 
@@ -265,13 +290,24 @@ public without sharing class ObterDispHoteisOmnibeesController {
         private Boolean temCrianca(Integer crianca) {
             return crianca>0;
         }
+
+        private InformacoesDePaginacao mapearInformacoesDePaginacao(ObterDisponiblidadeHoteisOmnibeesUseCase.InformacoesDePaginacao informacoesDePaginacaoUseCase) {
+            InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
+
+            informacoesDePaginacao.identificadorDaResposta = informacoesDePaginacaoUseCase?.identificadorDaResposta;
+            informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = informacoesDePaginacaoUseCase.quantidadeDeEstadiaEmQuartosNaPagina;
+            informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = informacoesDePaginacaoUseCase.quantidadeTotalDeEstadiaEmQuartos;
+            informacoesDePaginacao.quantidadeTotalDePaginas = informacoesDePaginacaoUseCase.quantidadeTotalDePaginas;
+
+            return informacoesDePaginacao;
+        }
     }
 
 
     public class DisponibilidadeDeHoteisDTO {
         @AuraEnabled public List<HotelDTO> hoteis;
+        @AuraEnabled public InformacoesDePaginacao informacoesDePaginacao;
         @AuraEnabled public String erro;
-
 
         public DisponibilidadeDeHoteisDTO() {
             this.hoteis = new List<HotelDTO>();
@@ -280,6 +316,13 @@ public without sharing class ObterDispHoteisOmnibeesController {
         public void setErro(String erro) {
             this.erro = erro;
         }
+    }
+
+    public class InformacoesDePaginacao {
+        @AuraEnabled public Integer quantidadeTotalDePaginas;
+        @AuraEnabled public Integer quantidadeTotalDeEstadiaEmQuartos;
+        @AuraEnabled public Integer quantidadeDeEstadiaEmQuartosNaPagina;
+        @AuraEnabled public String identificadorDaResposta;
     }
 
     public class RoomTypeDTO {
