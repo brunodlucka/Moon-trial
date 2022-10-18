@@ -6,9 +6,6 @@ import {
 
 import obterDisponibilidadeDeHoteis from '@salesforce/apex/ObterDispHoteisOmnibeesController.executar';
 
-const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
-
-
 export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione o destino.';
     mensagemDeDataDeCheckInObrigatoria = 'Por favor, selecione a data de check-in.';
@@ -48,7 +45,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     destinoEvent(event) {
         this.destino = event.detail.inputDestino;
-        console.log('Evento Destino' +JSON.stringify(this.destino));
     }
 
     converterParaData(string) {
@@ -68,9 +64,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     calendarioEvent(event) {
         this.dataDeCheckIn = this.converterParaData(event.detail.inputEntrada);
         this.dataDeCheckOut = this.converterParaData(event.detail.inputSaida);
-
-        // this.dataDeCheckIn = event.detail.inputEntrada;
-        // this.dataDeCheckOut = event.detail.inputSaida;
     }
 
     quartosEvent(event) {
@@ -80,7 +73,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 idade: crianca.idade
             }))
         }));
-        console.log('Evento Quarto' + this.quartos);
     }
 
     validarFormulario() {
@@ -208,7 +200,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     async obterDisponibilidadeDeHoteis() {
         this.carregandoHoteis = true;
-        console.log('this.recordId FORMULARIO ' + this.recordId); 
         try {
              var result  = await obterDisponibilidadeDeHoteis({
                 requisicao: {
@@ -220,24 +211,23 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 },
                 idCaso : this.recordId
             });
-            console.log('result ' + JSON.stringify(result));
+
             if(result.erro) {
-                toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
+                toastErro(result.erro, this);
+                return;
             }
 
             this.lancarEventoDeHoteisEncontrados(result.hoteis);
         } catch (error) {
             console.error(error);
             this.exibirMensagemDeErroAoCarregarHoteis();
+        } finally {
+            this.carregandoHoteis = false;
         }
-
-        this.carregandoHoteis = false;
     }
 
     camposAutomatico() {
         if(this.camposParaPreenchimentoAutomaticoPesquisa){
-            console.log("entrou no IF222 " +JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
-
             this.destino = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente;
             this.dataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente;
             this.dataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente;
