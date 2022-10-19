@@ -574,6 +574,7 @@
         </connector>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section1</name>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section1_Column1</name>
@@ -627,6 +628,7 @@
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section2</name>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
