@@ -598,7 +598,7 @@ public class OmnibeesData {
         }
 
         public Integer obterNumeroAdultos () {
-            return TPA_Extensions?.OccupationFor?.Adults;
+            return TPA_Extensions.OccupationFor.Adults;
         }
 
         public Boolean getAmountIncludingMarkup () {
@@ -610,7 +610,7 @@ public class OmnibeesData {
         }
 
         public Integer obterNumeroCriancas () {
-            return TPA_Extensions?.OccupationFor?.Childs;
+            return TPA_Extensions.OccupationFor.Childs;
         }
 
         public Decimal getTotalAfterTax () {
