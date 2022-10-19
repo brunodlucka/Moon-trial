@@ -4,9 +4,7 @@ public class EfetuarDescontoDeRetencaoController {
         FlowInput flowInput = flowInputs.get(0);
         System.debug('EfetuarDescontoRetencaoCOntroller' + flowInput);
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametro = flowInput.converterPara();
-        // System.debug('EfetuarDescontoRetencaoCOntroller parametro: ' + parametro);
         new EfetuarProcessoDescontoRetencaoUseCase().executar(parametro);
-        //new EfetuarCongelamentoAssinaturaUseCase().executar(parametro); 
     }
 
     public class FlowInput {

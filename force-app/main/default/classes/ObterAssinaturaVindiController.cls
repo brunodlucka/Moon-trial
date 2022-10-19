@@ -9,22 +9,18 @@ global without sharing class ObterAssinaturaVindiController {
         try {
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             FlowInputs input = inputs.get(0);
-            System.debug('input ' + input);
 
             SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
             String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
             String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
 
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            System.debug('response ' + response);
             AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
-            System.debug('productItem ' + productItem);
 
             informacaoAssinatura.numeroDaAssinatura = assinatura.Name;
             informacaoAssinatura.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();
             informacaoAssinatura.nomeProduto = productItem.product.name; 
             informacaoAssinatura.valorMensalDaAssinatura = String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
-            // informacaoAssinatura.status = productItem.status;
             informacoesAssinaturas.add(informacaoAssinatura);
             flowOutput.cycles = productItem.cycles;
             flowOutput.uses = productItem.uses;
@@ -69,10 +65,5 @@ global without sharing class ObterAssinaturaVindiController {
         @AuraEnabled
         public String valorMensalDaAssinatura;
 
-        // @AuraEnabled
-        // public String status {
-        //     get{return status;}
-        //     set{status = value == 'active' ? 'Ativo' : 'Inativo';}
-        // }
     }
 }

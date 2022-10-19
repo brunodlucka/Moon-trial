@@ -70,6 +70,10 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
     static void criarDescontoRetencaoTest() {
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
+        Decimal descontoAplicado =10.00;
+        Decimal ciclosdDescontados = 3.00;
+        Integer cycles = 12;
+        
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -85,7 +89,7 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, token).iniciar();
+        new GerarDescontoDeRetencaoSAPUseCase(assinatura).iniciar(descontoAplicado, ciclosdDescontados, cycles);
         Test.stopTest();
          
         List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
