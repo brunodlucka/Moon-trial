@@ -309,7 +309,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         return quarto;
     }
 
-    novaTarifa(quantidade, classificacao, politicas, regimeAlimentacao, pontuacao, ratePlanId, TotalAfterTax, adults, childs, amountIncludingMarkup, amountIsPackage, temCrianca, listaDeAdultos, listaDeCriancas) {
+    novaTarifa(quantidade, classificacao, politicas, regimeAlimentacao, pontuacao, ratePlanId, TotalAfterTax, amountIncludingMarkup, amountIsPackage, temCrianca, listaDeAdultos, listaDeCriancas) {//, adults, childs,
         let tarifa = {
             "quantidade" : quantidade,
             "classificacao" : classificacao,
@@ -318,8 +318,8 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             "pontuacao" : pontuacao,
             "ratePlanId" : ratePlanId,
             "TotalAfterTax" : TotalAfterTax,
-            "Adultos" : adults,
-            "Criancas" : childs,
+            //"Adultos" : adults,
+            //"Criancas" : childs,
             "AmountIncludingMarkup" : amountIncludingMarkup,
             "AmountIsPackage" : amountIsPackage,
             "temCrianca" : temCrianca,
@@ -330,10 +330,10 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     }
 
     adicionarPlanoNoQuarto(quartoEscolhido, indiceQuarto, idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
-        amountIsPackage, childs, adults) {
+        amountIsPackage) {//, childs, adults
         let quartoOriginal = this.buscarQuarto(idQuarto);
         let tarifaOriginal = this.buscarTarifa(quartoOriginal, idTarifa, amountIncludingMarkup,
-            amountIsPackage, childs, adults);
+            amountIsPackage);//, childs, adults
         let tarifa = this.novaTarifa(
             quantidadeQuartosEscolhidoNaTela, 
             tarifaOriginal.classificacao,
@@ -342,8 +342,8 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             pontuacao,
             idTarifa, 
             tarifaOriginal.TotalAfterTax,
-            tarifaOriginal.Adults,
-            tarifaOriginal.Childs,
+            //tarifaOriginal.Adults,
+            //tarifaOriginal.Childs,
             tarifaOriginal.amountIncludingMarkup,
             tarifaOriginal.amountIsPackage,
             tarifaOriginal.temCrianca,
@@ -362,11 +362,11 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     }
 
     adicionarQuartoComPlano(idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
-        amountIsPackage, childs, adults) {
+        amountIsPackage,) {//, childs, adults
         
         let quartoSelecionado = this.buscarQuarto(idQuarto);
         let tarifaSelecionada = this.buscarTarifa(quartoSelecionado, idTarifa, amountIncludingMarkup,
-            amountIsPackage, childs, adults);
+            amountIsPackage);//, childs, adults
 
         let tarifa = this.novaTarifa(
             quantidadeQuartosEscolhidoNaTela, 
@@ -376,8 +376,8 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             pontuacao,
             idTarifa, 
             tarifaSelecionada.TotalAfterTax,
-            tarifaSelecionada.Adults,
-            tarifaSelecionada.Childs,
+            //tarifaSelecionada.Adults,
+            //tarifaSelecionada.Childs,
             tarifaSelecionada.amountIncludingMarkup,
             tarifaSelecionada.amountIsPackage,
             tarifaSelecionada.temCrianca,
@@ -415,8 +415,10 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         const indiceQuarto = this.quartosEscolhidos.findIndex(quartoEscolhido => {
             return quartoEscolhido.roomId == idQuarto;
         });
+        console.log('indiceQuarto ' + idQuarto)
 
         let quartoEscolhido = this.buscarNaListaDeQuartosEscolhidos(idQuarto);
+        console.log('quartoEscolhido' + JSON.stringify(quartoEscolhido))
 
         if(quantidadeQuartosEscolhidoNaTela == 0 && quartoEscolhido) { 
             this.excluirPlanoDoQuarto(quartoEscolhido, indiceQuarto, idTarifa);
@@ -425,13 +427,13 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
 
         if(quartoEscolhido) { //está alterando a quantidade de quartos no plano
             const indicePlano = quartoEscolhido.tarifas.findIndex(tarifa => {
-                return tarifa.ratePlanId == idTarifa && tarifa.Adultos == adults && tarifa.Criancas == childs
+                return tarifa.ratePlanId == idTarifa
                 && tarifa.AmountIncludingMarkup.toString() === amountIncludingMarkup.toString()
-                && tarifa.AmountIsPackage.toString() === amountIsPackage.toString();});
+                && tarifa.AmountIsPackage.toString() === amountIsPackage.toString();});//&& tarifa.Adultos == adults && tarifa.Criancas == childs
             
             if(this.planoNaoAdicionadoNoQuarto(indicePlano)) {
                 this.adicionarPlanoNoQuarto(quartoEscolhido, indiceQuarto, idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
-                    amountIsPackage, childs, adults);
+                    amountIsPackage);//, childs, adults
                 return;
             }
 
@@ -440,27 +442,29 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         }
 
         this.adicionarQuartoComPlano(idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
-                                        amountIsPackage, childs, adults);
+                                        amountIsPackage);//, childs, adults
     }
 
     buscarNaListaDeQuartosEscolhidos(idQuarto){
         let quartoEncontrado;
+        console.log('quarto.roomId' + JSON.stringify(this.quartosEscolhidos))
         for(let quarto of this.quartosEscolhidos) {
+            console.log('quarto.roomId' + quarto.roomId)
             if(quarto.roomId == idQuarto ) {
                 quartoEncontrado = quarto;
+                console.log('quartoEncontrado' + JSON.stringify(quartoEncontrado))
                 break;
             }
         }
         return quartoEncontrado;
     }
 
-    buscarTarifa(quarto, idTarifa, amountIncludingMarkup, amountIsPackage, childs, adults){
+    buscarTarifa(quarto, idTarifa, amountIncludingMarkup, amountIsPackage){//, childs, adults
 
         let tarifaEncontrada;
         for(let tarifa of  quarto.roomRates) {
-            if(tarifa.RatePlanID === parseInt(idTarifa) && tarifa.Adults === parseInt(adults)
-            && tarifa.Childs === parseInt(childs) && tarifa.amountIncludingMarkup.toString() === amountIncludingMarkup.toString()
-            && tarifa.amountIsPackage.toString() === amountIsPackage.toString()) {
+            if(tarifa.RatePlanID === parseInt(idTarifa) && tarifa.amountIncludingMarkup.toString() === amountIncludingMarkup.toString()
+            && tarifa.amountIsPackage.toString() === amountIsPackage.toString()) {//&& tarifa.Adults === parseInt(adults) && tarifa.Childs === parseInt(childs)
                 tarifaEncontrada = tarifa;
                 break;
             }
