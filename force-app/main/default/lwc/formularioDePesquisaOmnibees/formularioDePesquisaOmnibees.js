@@ -7,7 +7,10 @@ import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 
 
-const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
+// const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
+
+const INICIAR = 'iniciar';
+const SCROLL = 'scroll';
 
 
 export default class FormularioDePesquisaOmnibees extends LightningElement {
@@ -32,15 +35,15 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     // respostaDisponibilidade = {};
     hoteis = [];
 
-    // informações de paginação
-    numeroDaPagina = 1;
-    informacoesDePaginacao;
+    @api numeroDaPagina;
+    @api informacoesDePaginacao;
     primeiraConsulta = true;
     // quantidadeTotalDePaginas;
     // identificadorDaResposta;
-    // informações de paginação
 
     inscricao = null;
+
+    acao;
 
     @wire(MessageContext)
     messageContext;
@@ -49,6 +52,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     connectedCallback() {
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagem();
+        console.log('Informações de paginação foram preenchidas no connectedCallback do formulario >>>> ' + JSON.stringify(this.informacoesDePaginacao));
+        console.log('Número da pagina foi preenchido no connectedCallback da formulario >>>> ' + this.numeroDaPagina);
+
     }
 
     // disconnectedCallback() {
@@ -230,15 +236,17 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     botaoPesquisarFoiClicado() {
         console.log('Clicou no botão pesquisar');
         if(this.validarFormulario()) {
+            this.definirHoteis(null);
+            this.definirInformacoesDePaginacao(null);
             // this.definirIdentificadorDaResposta(null);
-            // this.definirInformacoesDePaginacao(null)
             this.definirPaginaAtual(1);
             // this.inscreverNoCanalDeMensagem();
-            this.obterDisponibilidadeDeHoteis(true, 'iniciar');
+            this.definirAcao(INICIAR);
+            this.obterDisponibilidadeDeHoteis(true);
         }
     }
 
-    async obterDisponibilidadeDeHoteis(carregarSpinner, acao) {
+    async obterDisponibilidadeDeHoteis(carregarSpinner) {
         console.log('Chamou o método assíncrono obterDisponibilidadeDeHoteis')
         try {
             this.carregandoHoteis = carregarSpinner;
@@ -267,7 +275,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             });
             console.log('GABRIEL >>>> result >>>> ' + JSON.stringify(result));
             if(result.erro) {
-                toastErro(CONTRATO_INATIVO_OU_CANCELADO, this);
+                toastErro(result.erro, this);
                 this.carregandoHoteis = false;
                 return;
             }
@@ -285,17 +293,17 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                     this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
                 }
                 this.incrementarPagina();
-                await this.obterDisponibilidadeDeHoteis(true, acao);
+                await this.obterDisponibilidadeDeHoteis(true);
             }
             else {
                 // this.definirRespostaDaDisponibilidadeDeHoteis(result);
                 this.definirHoteis(result.hoteis);
-                if(this.primeiraConsulta) {
+                if(!this.informacoesDePaginacao) {
                     this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
                     console.log('Definiu as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
-                    this.primeiraConsulta = false;
+                    // this.primeiraConsulta = false;
                 }
-                this.lancarEventoDeHoteisEncontrados(acao);
+                this.lancarEventoDeHoteisEncontrados();
             }
 
         } catch (error) {
@@ -306,7 +314,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.carregandoHoteis = false;
     }
 
-    lancarEventoDeHoteisEncontrados(acao) {
+    lancarEventoDeHoteisEncontrados() {
         console.log('Entrou no método lancarEventoDeHoteisEncontrados');
         // console.log('GABRIEL >>>> this.respostaDisponibilidade no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(this.respostaDisponibilidade));
 
@@ -323,7 +331,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 hoteis : hoteis,
                 numeroDaPagina : this.numeroDaPagina,
                 informacoesDePaginacao : this.informacoesDePaginacao,
-                acao : acao,
+                acao : this.acao,
                 quartos : this.quartos,
                 destino : this.destino,
                 dataDeCheckIn : this.dataDeCheckIn,
@@ -333,7 +341,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     efetuarOperacoesDeUltimaPagina() {
-        this.desinscreverNoCanalDeMensagem();
+        // this.desinscreverNoCanalDeMensagem();
         this.lancarEventoDeUltimaPagina();
     }
 
@@ -351,8 +359,16 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.hoteis = hoteis;
     }
 
+    definirPaginaAtual(numeroDaPagina) {
+        this.numeroDaPagina = numeroDaPagina;
+    }
+
     definirInformacoesDePaginacao(informacoesDePaginacao) {
         this.informacoesDePaginacao = informacoesDePaginacao;
+    }
+
+    definirAcao(acao) {
+        this.acao = acao;
     }
 
     // definirIdentificadorDaResposta(identificadorDaResposta) {
@@ -368,10 +384,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             return false;
         }
         return this.numeroDaPagina > this.informacoesDePaginacao.quantidadeTotalDePaginas;
-    }
-
-    definirPaginaAtual(numeroDaPagina) {
-        this.numeroDaPagina = numeroDaPagina;
     }
 
     incrementarPagina() {
@@ -404,7 +416,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
         if(estaProximoAoFimDaPagina) {
             this.incrementarPagina();
-            this.obterDisponibilidadeDeHoteis(false, 'scroll');
+            this.definirAcao(SCROLL);
+            this.obterDisponibilidadeDeHoteis(false);
         }
 
         console.log('Pagina atual no final do método estaProximoAoFimDaPaginaEvent >>> ' + this.numeroDaPagina);

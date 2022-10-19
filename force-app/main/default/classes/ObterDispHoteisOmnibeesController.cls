@@ -1,13 +1,19 @@
 public without sharing class ObterDispHoteisOmnibeesController {
 
+    private static final String CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.';
+    private static final String ERRO_INESPERADO_MSG = 'Ocorreu um erro inesperado.';
+
     @AuraEnabled
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
+            DisponibilidadeHoteisMapper mapeador = new DisponibilidadeHoteisMapper();
+
             Id contaId = obterIdDaConta(idCaso);
 
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
             if(contratoPai == null) {
-                throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
+                // throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
+                return mapeador.definirErro(CONTRATO_INATIVO_OU_CANCELADO);
             }
 
             requisicao.temPlanoDuplo = false;
@@ -25,13 +31,11 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 new DisponibilidadeHoteisOmnibeesCallout(),
                 new AdministracaoHotelariaRepository()).executar(requisicao);
 
-            return new DisponibilidadeHoteisMapper().mapear(respostaDaUseCase);
+            return mapeador.mapear(respostaDaUseCase);
 
         } catch (Exception ex) {
             new Log().excecao(ex);
-            DisponibilidadeDeHoteisDTO dispHotelDTO = new DisponibilidadeDeHoteisDTO();
-            dispHotelDTO.setErro(ex.getMessage());
-            return dispHotelDTO;
+            return new DisponibilidadeHoteisMapper().definirErro(ERRO_INESPERADO_MSG);
         }
     }
 
@@ -129,6 +133,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
     }
 
     private class DisponibilidadeHoteisMapper {
+
         public DisponibilidadeDeHoteisDTO mapear (ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
             DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
 
@@ -301,6 +306,13 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
             return informacoesDePaginacao;
         }
+
+        public DisponibilidadeDeHoteisDTO definirErro(String erro) {
+            DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
+            disponibilidadeDTO.erro = erro;
+
+            return disponibilidadeDTO;
+        }
     }
 
 
@@ -311,10 +323,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         public DisponibilidadeDeHoteisDTO() {
             this.hoteis = new List<HotelDTO>();
-        }
-
-        public void setErro(String erro) {
-            this.erro = erro;
         }
     }
 

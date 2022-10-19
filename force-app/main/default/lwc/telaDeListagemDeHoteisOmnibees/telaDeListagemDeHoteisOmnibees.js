@@ -7,6 +7,8 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     @api idDoCaso;
     @api camposParaPreenchimentoAutomaticoPesquisa;
     @api mostrarFiltros = false;
+    @api informacoesDePaginacao;
+    @api numeroDaPagina;
 
     carregandoQuartos
     quartos = [];
@@ -22,6 +24,12 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
+    }
+
+    connectedCallback() {
+        console.log('Informações de paginação foram preenchidas no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.informacoesDePaginacao));
+        console.log('Número da pagina foi preenchido no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + this.numeroDaPagina);
+
     }
 
     filtosOnClick() {
@@ -58,18 +66,23 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
 
         const acao = event.detail.acao;
         const componenteListarHoteis = this.template.querySelector('c-listar-hoteis-omnibees');
+        const componenteDeFiltros = this.template.querySelector('c-filtro-listagem-de-hoteis');
+
+        console.log('Encontrou o evento no telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(event.detail));
 
         if(acao == 'iniciar') {
+            console.log('Entrou no if de recarregar');
             componenteListarHoteis.recarregar(this.hoteis);
+            componenteDeFiltros.recarregar(this.hoteis);
         }
         else if(acao == 'scroll') {
+            console.log('Entrou no if de scroll');
             componenteListarHoteis.incrementar(this.hoteis);
+            componenteDeFiltros.incrementar(this.hoteis);
         }
 
-        // this.template.querySelector('c-filtro-listagem-de-hoteis').recarregar(this.hoteis);
-
         // comentado temporariamente, verificar necessidade
-        // this.lancareventosparacontainner(event.detail);
+        this.lancareventosparacontainner(event.detail);
     }
 
     eventoDeUltimaPaginaHandler(event) {

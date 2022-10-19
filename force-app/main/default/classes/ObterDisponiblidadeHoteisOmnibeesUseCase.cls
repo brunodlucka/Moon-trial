@@ -27,18 +27,18 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         // ATENÇÃO!!!!!!!! REMOVI OS FILTROS, VOLTAR COM ELES DEPOIS
 
-        // List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
-        // System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
+        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
+        System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
 
-        // if(estadiaQuartosFiltrada.isEmpty()) {
-        //     return resposta;
-        // }
+        if(estadiaQuartosFiltrada.isEmpty()) {
+            return resposta;
+        }
 
-        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartos, requisicao);
+        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
+
+        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada, requisicao.getDataDeCheckIn()).iniciar();
 
         resposta.detalhesDosHoteis = detalhesDosHoteis;
-
-        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartos, requisicao.getDataDeCheckIn()).iniciar();
 
         return resposta;
     }

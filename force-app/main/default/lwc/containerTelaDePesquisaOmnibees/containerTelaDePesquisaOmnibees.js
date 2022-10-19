@@ -17,6 +17,9 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     /*Campos da busca de hoteis/cidades */
     camposParaPreenchimentoAutomaticoPesquisa;
 
+    informacoesDePaginacao;
+    numeroDaPagina;
+
     @api
     recordId;
 
@@ -49,7 +52,11 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
         this.definirHospedes(event.detail.quartos);
         this.definirHoteis(event.detail.hoteis);
-        
+
+        this.definirInformacoesDePaginacao(event.detail.informacoesDePaginacao);
+        this.definirNumeroDaPaginaAtual(event.detail.numeroDaPagina);
+        console.log('Informações de paginação foram preenchidas no container >>>> ' + JSON.stringify(this.informacoesDePaginacao));
+        console.log('Número da pagina foi preenchido no container >>>> ' + this.numeroDaPagina);
     }
 
     botaoVerQuartosFoiClicado(event) {
@@ -88,6 +95,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     definirInformacoesAdicionaisDoHotel(informacoesAdicionaisDoHotel) {
         this.informacoesAdicionaisDoHotel = informacoesAdicionaisDoHotel;
+    }
+
+    definirInformacoesDePaginacao(informacoesDePaginacao) {
+        this.informacoesDePaginacao = informacoesDePaginacao;
+    }
+
+    definirNumeroDaPaginaAtual(numeroDaPagina) {
+        this.numeroDaPagina = numeroDaPagina;
     }
 
     definirTela(tela) {

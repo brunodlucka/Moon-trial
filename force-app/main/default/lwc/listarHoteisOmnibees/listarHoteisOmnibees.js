@@ -99,6 +99,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     limparHoteisDaPesquisaAnterior() {
         this.hoteisTotais = [];
+        this.hoteis = [];
     }
 
     redefinirQuantidadeDeHoteis() {
@@ -159,7 +160,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     filtrarParametros(){
-        let hoteisFiltradosAux = this.hoteis;
+        let hoteisFiltradosAux = this.hoteisTotais;
         this.loadSpinner = true;
 
         hoteisFiltradosAux = this.filtrarHotelPorCategoria(hoteisFiltradosAux);
@@ -329,15 +330,15 @@ export default class ListarHoteisOmnibees extends LightningElement {
     funcaoScroll = () => {
         // console.log('Chamou a funcaoScroll');
 
-        const {clientHeight, scrollHeight, scrollTop } = document.documentElement;
+        // const {clientHeight, scrollHeight, scrollTop } = document.documentElement;
 
-        const estaProximoAoFimDaPagina = scrollTop + clientHeight >= scrollHeight - 10;
+        // const estaProximoAoFimDaPagina = scrollTop + clientHeight >= scrollHeight - 10;
 
         /* se a distancia entre o topo e o topo visível do documento somada a altura entre topo e a parte final visível da página
         * é maior ou igual a altura total desse documento menos 10 pixels, então faltam 10 pixels para a página acabar 
         */
 
-        if(this.atendeuRequisitosParaPublicarNoCanalDeMensagem(estaProximoAoFimDaPagina)) {
+        if(this.atendeuRequisitosParaPublicarNoCanalDeMensagem()) {
             this.definirAguardoDeResposta(true);
             console.log('atendeuRequisitosParaPublicarNoCanalDeMensagem');
             this.exibirLoader();
@@ -345,18 +346,34 @@ export default class ListarHoteisOmnibees extends LightningElement {
         }
     }
 
-    atendeuRequisitosParaPublicarNoCanalDeMensagem(estaProximoAoFimDaPagina) {
-        return estaProximoAoFimDaPagina && !this.aguardandoResposta;
+    atendeuRequisitosParaPublicarNoCanalDeMensagem() {
+        return this.elementoEstaVisivel(this.obterLoader()) && !this.aguardandoResposta;
+    }
+
+    elementoEstaVisivel(elemento) {
+        const rect = elemento.getBoundingClientRect();
+
+        const estaVisivel = rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth);
+
+        console.log(estaVisivel);
+
+        return estaVisivel;
+    }
+
+    obterLoader() {
+        return this.template.querySelector('.loader');
     }
 
     exibirLoader() {
-        let elemento = this.template.querySelector('.loader');
-        elemento.classList.add('show');
+        this.obterLoader().classList.add('show');
     }
 
     removerLoader() {
         setTimeout(() => {
-            this.template.querySelector('.loader').classList.remove('show');
+            this.obterLoader().classList.remove('show');
         },
         1000)
     }

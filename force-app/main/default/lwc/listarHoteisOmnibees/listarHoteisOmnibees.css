@@ -103,9 +103,9 @@ img {
 }
 
 .loader{
-    position:relative;
-    display:flex;
-    width:auto;
+    position: relative;
+    display: flex;
+    width: auto;
     height: 60px;
     opacity: 0;
 }

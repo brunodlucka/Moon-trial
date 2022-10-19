@@ -8,7 +8,8 @@
                     <div class="spinnerHolder">
                         <lightning-spinner alternative-text="Carregando quartos..." variant="brand" size="small"></lightning-spinner>
                     </div>
-                    <span>Carregando quartos...</span>
+                    <!-- ATENÇÃO!!!! PASSAR PARA LABEL!!! O PO MANDOU!!!! -->
+                    <span>Aguarde, carregando quartos...</span>
                 </div> 
             </div>
         </section>
@@ -16,9 +17,9 @@
     </template>
 
     <lightning-card data-id="topoDaPagina">
-        <div class="nome-hotel slds-p-left_small">
+        <!-- <div class="nome-hotel slds-p-left_small">
             <span>{quantidadeDeHoteisEncontrados}</span>
-        </div>
+        </div> -->
 
         <ul>
             <template for:each={hoteisFiltrados} for:item="hotel" for:index="indiceDoHotel">
