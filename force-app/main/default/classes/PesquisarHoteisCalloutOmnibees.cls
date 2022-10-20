@@ -53,10 +53,12 @@ public class PesquisarHoteisCalloutOmnibees implements
             return null;
         }
 
-        return (PesquisarHoteisRespostaOmnibees) JSON.deserialize(
+        PesquisarHoteisRespostaOmnibees resp = (PesquisarHoteisRespostaOmnibees) JSON.deserialize(
             resposta.getBody(),
             PesquisarHoteisRespostaOmnibees.class
         );
+
+        return resp;
     }
 
     @TestVisible
@@ -184,6 +186,7 @@ public class PesquisarHoteisCalloutOmnibees implements
         private HotelRef HotelRef;
         private VendorMessagesType VendorMessagesType;
         private Policy Policy;
+        private ContactNumbersType ContactNumbersType;  //Kaiser - OS 2417125 - API SAP - Sincronização hotel
 
         public Integer obterCodigoDoHotel () {
             return HotelRef.obterCodigo();
@@ -224,11 +227,43 @@ public class PesquisarHoteisCalloutOmnibees implements
         public String obterEnderecoHotel () {
             return Address.obterEnderecoHotel();
         }        
+        // Kaiser - OS 2417125 - API SAP - Sincronização hotel [inicio]
+        public String obterCEPDoHotel () {
+            return Address.obterCEPDoHotel();
+        }                
+        public List<ContactNumbers> obterContatos () {
+            if(this.ContactNumbersType == null)
+                return new List<ContactNumbers>();
+
+            return this.ContactNumbersType.obterContatos();
+        }
+        // Kaiser - OS 2417125 - API SAP - Sincronização hotel [final]        
 
         public Policy obterPoliticas() {
             return this.Policy;
         }
     }
+
+    //Kaiser - OS 2417125 - API SAP - Sincronização hotel - [inicio]
+    @TestVisible    
+    public class ContactNumbersType {
+        public List<ContactNumbers> ContactNumbers; 
+
+        public List<ContactNumbers> obterContatos () {
+            return ContactNumbers;
+        }
+    }
+
+    @TestVisible
+    public class ContactNumbers{
+        public Integer ShareSyncInd     {get; set;}
+        public Integer ShareMarketInd   {get; set;}
+        public String  PhoneNumber      {get; set;}
+        public Integer PhoneTechType    {get; set;}
+        public String  Extension        {get; set;}
+        public Integer PhoneLocationType{get; set;}
+    }
+    //Kaiser - OS 2417125 - API SAP - Sincronização hotel - [final]    
 
     @TestVisible
     private class Address {
@@ -276,7 +311,12 @@ public class PesquisarHoteisCalloutOmnibees implements
 
         public String obterEnderecoHotel () {
             return AddressLine;
-        }        
+        }
+        // Kaiser - OS 2417125 - API SAP - Sincronização hotel [inicio]
+        public String obterCEPDoHotel () {
+            return PostalCode;
+        }                
+        // Kaiser - OS 2417125 - API SAP - Sincronização hotel [final]
     }
 
     @TestVisible

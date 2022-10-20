@@ -117,7 +117,7 @@ public class ExecutarBatchSincronizacaoAdmHotelTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);        
         
         System.runAs(usuario) {
-            ExecutarBatchSincronizacaoAdmHotel.executaBatch();
+            ExecutarBatchSincronizacaoAdmHotel.executaBatchOmnibees();
         }
         AsyncApexJob[] jobs = [select id from AsyncApexJob where status='Processing' AND ApexClass.Name IN ('BatchInternationalStates','BatchInternationalHotels') AND JobType='BatchApex'];        
         Test.stopTest();

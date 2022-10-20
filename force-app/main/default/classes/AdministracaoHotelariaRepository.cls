@@ -48,6 +48,51 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.PAISES
         ];
     }
+    //Kaiser - OS 2417125 - API SAP - Sincronização hotel [inicio]
+    public List<Administracao_Hotelaria__c> obterHoteisAtivosAtualizarSAP () {
+        return [
+            SELECT  Id, 
+                    Id_do_Pais_Omnibees__c,
+                    Pais_Omnibees__c,
+                    Id_do_Estado_Omnibees__c,
+                    Estado_Omnibees__c,
+                    Registro_inserido_SAP__c ,
+                    Name,
+                    Hotel_Omnibees__c,
+                    Nome_padrao__c, 
+                    Id_do_hotel_Omnibees__c,                    
+                    Endereco_do_hotel_Omnibees__c,
+                    CEP_hotel_Omnibees__c,
+                    Cidade_Omnibees__c,
+                    Sigla_do_estado_Omnibees__c,
+                    Telefone_contato_1__c,
+                    Telefone_contato_2__c,
+                    Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c,
+                    Localizacao__r.Cidade_Omnibees__c,
+                    Email_hotel_Omnibees__c
+              FROM Administracao_Hotelaria__c
+             WHERE Ativo__c = true 
+               AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+               AND Localizacao__r.Ativo__c = true
+               AND Pendente_sincronizacao_SAP__c = true
+        ];               
+    }        
+    //Kaiser - OS 2417125 - API SAP - Sincronização hotel [final]
+    
+    // Benedito Reis Junior - OS 2417125 - API SAP - Sincronização hotel [inicio]
+    public List<Administracao_Hotelaria__c> obterTodosHoteis () {
+        return [
+            SELECT  Id,
+                    Id_do_hotel_Omnibees__c, 
+                    Email_hotel_Omnibees__c,
+                    Amenidades__c
+                FROM Administracao_Hotelaria__c
+                WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];               
+    }        
+    // Benedito Reis Junior - OS 2417125 - API SAP - Sincronização hotel [final]   
+
     //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [inicio]
     public List<Administracao_Hotelaria__c> obterEstadosAtivos () {
         return [
@@ -68,10 +113,25 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                AND Localizacao__r.Ativo__c = true               
         ];
     }
-    
+
     public List<Administracao_Hotelaria__c> obterHoteisAtivosPorCidades () {
         return [
-            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c, Id_do_hotel_Omnibees__c, Descricao_do_hotel_Omnibees__c, Resetar_desc_na_proxima_sincronizacao__c
+            SELECT Id,
+                    Name,
+                    Localizacao__r.Localizacao__r.Localizacao__r.Id_do_Pais_Omnibees__c, 
+                    Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Id_do_Estado_Omnibees__c,
+                    Localizacao__r.Localizacao__r.Estado_Omnibees__c,
+                    Localizacao__r.Id_da_cidade_Omnibees__c,
+                    Localizacao__r.Cidade_Omnibees__c,
+                    Id_do_hotel_Omnibees__c,
+                    Hotel_Omnibees__c,
+                    Descricao_do_hotel_Omnibees__c,
+                    Resetar_desc_na_proxima_sincronizacao__c,
+                    Telefone_contato_1__c,
+                    Telefone_contato_2__c,
+                    Endereco_do_hotel_Omnibees__c,
+                    CEP_hotel_Omnibees__c
               FROM Administracao_Hotelaria__c
              WHERE Ativo__c = true 
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS

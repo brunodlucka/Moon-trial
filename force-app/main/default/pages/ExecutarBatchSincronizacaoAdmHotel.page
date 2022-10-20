@@ -1,22 +1,33 @@
 <apex:page standardController="Administracao_Hotelaria__c" recordSetVar="records" extensions="ExecutarBatchSincronizacaoAdmHotel"  id="iniciado">
     <script>
-    function myJavascriptFunc()
+    var message;
+    function SincronizacaoOmnibees()
     {
+        message = "Sincronização da Omnibees com Salesforce foi iniciado.";
         showToast();
-        CallApexMethod() ;
+        CallApexMethodOmnibees();
     }
+    function sincronizacaoSAP()
+    {
+        message = "Sincronização de Hotéis do Salesforce com SAP foi iniciado.";
+        showToast();
+        CallApexMethodSAP();
+    }    
     function showToast() {
+        console.log(message);
         sforce.one.showToast({
             "title": "Atenção",
-            "message": "Processo de Sincronização de Hotelaria foi iniciado.",
+            "message": message,
             "type": "Success"
-        });            
+        });
     }
-    </script>     
-    
+    </script>
 <apex:form >
-    <apex:actionFunction name="CallApexMethod" action="{!executaBatch}" oncomplete=""/>
-    <apex:commandButton value="Iniciar Sincronização Hotelaria" onclick="myJavascriptFunc() ;" rerender="msg"/>
-    <Br/><Br/>    
+    <apex:actionFunction name="CallApexMethodOmnibees" action="{!executaBatchOmnibees}" oncomplete=""/>
+    <apex:commandButton value="Sincronização Omnibees" onclick="SincronizacaoOmnibees() ;" rerender="msg"/>
+    <Br/><Br/>
+    <apex:actionFunction name="CallApexMethodSAP" action="{!executaBatchSAP}" oncomplete=""/>
+    <apex:commandButton value="Sincronização SAP" onclick="sincronizacaoSAP() ;" rerender="msg"/>
+    <Br/><Br/>
 </apex:form>
 </apex:page>
