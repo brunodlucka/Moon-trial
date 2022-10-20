@@ -1,7 +1,7 @@
-@isTest 
+@isTest
 public class PagamentosRecebidosSAPCalloutTest {
 
-    @TestSetup 
+    @TestSetup
     static void setup(){
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         Request_Parameters__c request = new Request_Parameters__c();
@@ -45,34 +45,32 @@ public class PagamentosRecebidosSAPCalloutTest {
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-		PagamentosRecebidosSAPCallout descontoSAPCallout  = new PagamentosRecebidosSAPCallout(log);
+        PagamentosRecebidosSAPCallout descontoSAPCallout  = new PagamentosRecebidosSAPCallout(log);
 
-		PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
- 		desconto.CardCode = 'SFdev-001068';
- 		desconto.BPLID = 1;
-		desconto.DocType = 'C';
- 		desconto.DocDate = String.valueOf(Date.today());
- 		desconto.DueDate = String.valueOf(Date.today());
- 		desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
- 		desconto.CashAccount = '441010002';
- 		desconto.CashSum = 220.36;
- 		desconto.JournalRemarks = 'Desconto de retenção na assinatura X';
+        PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
+        desconto.CardCode = 'SFdev-001068';
+        desconto.BPLID = 1;
+        desconto.DocType = 'C';
+        desconto.DocDate = String.valueOf(Date.today());
+        desconto.DueDate = String.valueOf(Date.today());
+        desconto.Remarks = 'ABATIMENTO TX.MANUTENÇÃO';
+        desconto.CashAccount = '441010002';
+        desconto.CashSum = 220.36;
+        desconto.JournalRemarks = 'Desconto de retenção na assinatura X';
 
- 		PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
- 		paymentInvoices.DocEntry = '5017153';
- 		paymentInvoices.InvoiceType = 'it_Invoice';
- 		paymentInvoices.SumApplied = 220.36;
- 		paymentInvoices.InstallmentId = 1;
- 		paymentInvoices.DistributionRule = '11212200';
+        PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
+        paymentInvoices.DocEntry = '5017153';
+        paymentInvoices.InvoiceType = 'it_Invoice';
+        paymentInvoices.SumApplied = 220.36;
+        paymentInvoices.InstallmentId = 1;
+        paymentInvoices.DistributionRule = '11212200';
 
- 		desconto.paymentInvoices = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>{paymentInvoices};
- 		System.debug('DESCONTO ' + desconto);
+        desconto.paymentInvoices = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>{paymentInvoices};
 
-  		Test.startTest();
- 		PagamentosRecebidosSAPCallout.Desconto descontoCriado = descontoSAPCallout.criarDescontoRetencao(desconto);
- 		Test.stopTest();
+        Test.startTest();
+        PagamentosRecebidosSAPCallout.Desconto descontoCriado = descontoSAPCallout.criarDescontoRetencao(desconto);
+        Test.stopTest();
 
-        System.debug('descontoCriado: ' + descontoCriado);
 
         System.assertEquals('SFdev-000732', descontoCriado.CardCode);
         System.assertEquals(true, descontoCriado.pedidoCriado());

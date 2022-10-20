@@ -22,9 +22,9 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         PricebookEntry bookBasico = TestUtils.criarPricebookEntry(catalogoPadraoId, basico, 300.90);
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
-        				   	linhaBasico.SBQQ__Renewal__c = false;
-        				   	linhaBasico.SBQQ__Existing__c = false;
-        					linhaBasico.IdVindiItemAssinatura__c ='872082';
+                           	linhaBasico.SBQQ__Renewal__c = false;
+                            linhaBasico.SBQQ__Existing__c = false;
+                            linhaBasico.IdVindiItemAssinatura__c ='872082';
         insert linhaBasico;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -33,7 +33,7 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
         List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>{assBasico};
         insert assinaturas;
-        
+
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto, assBasico);
@@ -60,7 +60,7 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
         requests.add(request);
-        
+
         request = new Request_Parameters__c();
         request.name = 'AdicionarDescontoNaAssinaturaVindi';
         request.Endpoint__c = '/discounts';
@@ -75,7 +75,7 @@ public class EfetuarDescontoDeRetencaoControllerTest {
 
     @isTest
     static void deveRetornarInformacoesDeAssinaturasVindiTest() {
-        
+
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
@@ -85,8 +85,8 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('PostDiscountResource');
         multiStaticMock.addRequestMock('callout:Vindi/discounts', mock);
-        
-		StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
+
+        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
         mock.setStaticResource('GetAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock1);
 
@@ -99,8 +99,7 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockParcela);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
-        System.debug('assinatura ' + assinatura);
+
         List<EfetuarDescontoDeRetencaoController.FlowInput> flowInputs = new List<EfetuarDescontoDeRetencaoController.FlowInput>();
 
         EfetuarDescontoDeRetencaoController.FlowInput flowInput = new EfetuarDescontoDeRetencaoController.FlowInput();
@@ -117,7 +116,6 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         Test.stopTest();
         
         Case casoAtualizado = [SELECT Id, Status, Desconto__c, Ciclos_descontados__c, RecordTypeId FROM Case];
-        System.debug('casoAtualizado ' + casoAtualizado);
         System.assertEquals( 'Finalizado' , casoAtualizado.Status);
         System.assertEquals( 8.00 , casoAtualizado.Desconto__c);
     	System.assertEquals( 3 , casoAtualizado.Ciclos_descontados__c);

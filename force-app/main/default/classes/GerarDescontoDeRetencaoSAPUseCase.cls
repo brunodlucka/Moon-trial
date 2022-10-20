@@ -13,9 +13,9 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     QuoteLineRepository quoteLineRepo;
     String categoriaSap;
 
-    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura) {
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log) {
         this.assinatura = assinatura;
-        this.log = new Log();
+        this.log = log;
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log);
         this.contaRepo = new AccountRepository();
         this.quoteLineRepo = new QuoteLineRepository();
@@ -27,8 +27,6 @@ public class GerarDescontoDeRetencaoSAPUseCase {
             SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
             desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, descontoAplicado, ciclosdDescontados, cycles, linha));
-            System.debug('desconto API: ' + desconto);
-            log.salvar();
         } catch (Exception ex) {
             new Log().excecao(ex);
         }
@@ -46,7 +44,6 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.Remarks = REMARKS;
         desconto.CashAccount = CASHACCOUNT;
         desconto.CashSum = ((descontoAplicado/100) * (ciclosdDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
-        System.debug('desconto.CashSum' + desconto.CashSum);
         desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
         paymentInvoices.DocEntry = linha.DocEntry__c;

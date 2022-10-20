@@ -10,7 +10,6 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
     public Desconto criarDescontoRetencao(Desconto desconto) {
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
-        System.debug('header API: ' + header);
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -19,7 +18,6 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
             .setHeader(header)
             .send();
         
-        System.debug('response API: ' + response);
         desconto = (Desconto)JSON.deserialize(response.getBody(), Desconto.class);
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
         return desconto;

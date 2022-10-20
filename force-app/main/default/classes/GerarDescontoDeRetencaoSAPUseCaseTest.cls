@@ -89,11 +89,10 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        new GerarDescontoDeRetencaoSAPUseCase(assinatura).iniciar(descontoAplicado, ciclosdDescontados, cycles);
+        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log).iniciar(descontoAplicado, ciclosdDescontados, cycles);
         Test.stopTest();
          
         List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
-        System.debug('logs' + logs[0].Codigo_Resposta__c);
         System.assertEquals('200', logs[0].Codigo_Resposta__c);
     }
 }

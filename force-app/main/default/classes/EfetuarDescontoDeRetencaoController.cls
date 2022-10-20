@@ -2,7 +2,6 @@ public class EfetuarDescontoDeRetencaoController {
     @InvocableMethod
     public static void efetuar(List<FlowInput> flowInputs) {
         FlowInput flowInput = flowInputs.get(0);
-        System.debug('EfetuarDescontoRetencaoCOntroller' + flowInput);
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametro = flowInput.converterPara();
         new EfetuarProcessoDescontoRetencaoUseCase().executar(parametro);
     }

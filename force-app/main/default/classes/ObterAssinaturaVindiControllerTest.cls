@@ -52,7 +52,7 @@ public class ObterAssinaturaVindiControllerTest {
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         
-		StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
 
@@ -61,8 +61,7 @@ public class ObterAssinaturaVindiControllerTest {
         multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
-        System.debug('assinatura ' + assinatura);
+
         List<ObterAssinaturaVindiController.FlowInputs> flowInputs = new List<ObterAssinaturaVindiController.FlowInputs>();
 
         ObterAssinaturaVindiController.FlowInputs flowInput = new ObterAssinaturaVindiController.FlowInputs();

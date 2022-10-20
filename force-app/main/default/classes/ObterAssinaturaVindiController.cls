@@ -31,7 +31,6 @@ global without sharing class ObterAssinaturaVindiController {
         } catch (Exception e) {
             new Log().excecao(e);
         }
-        System.debug('flowOutputs ' + flowOutputs);
         return flowOutputs;
     }
 

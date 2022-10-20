@@ -99,8 +99,6 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/IncomingPayments', mockParcela);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
-        System.debug('assinatura ' + assinatura);
 
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso Input = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
         Input.idAssinatura = assinatura.id;
@@ -115,7 +113,6 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         Test.stopTest();
         
         Case casoAtualizado = [SELECT Id, Status, Desconto__c, Ciclos_descontados__c, RecordTypeId FROM Case];
-        System.debug('casoAtualizado ' + casoAtualizado);
         System.assertEquals( 'Finalizado' , casoAtualizado.Status);
         System.assertEquals( 8.00 , casoAtualizado.Desconto__c);
     	System.assertEquals( 3 , casoAtualizado.Ciclos_descontados__c);
