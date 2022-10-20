@@ -7,6 +7,9 @@
         <locationY>1934</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
+        <connector>
+            <targetReference>TelaSolicitacaoEnviada</targetReference>
+        </connector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>objectId</name>
@@ -268,6 +271,7 @@
             <label>Desconto maior que 8 e menor ou igual à 100</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <formulas>
         <name>parcelasRestantes</name>
         <dataType>Number</dataType>
@@ -634,6 +638,22 @@
         <fields>
             <name>msgErro</name>
             <fieldText>&lt;p&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>TelaSolicitacaoEnviada</name>
+        <label>TelaSolicitacaoEnviada</label>
+        <locationX>842</locationX>
+        <locationY>2054</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>msgSolicitacaoEnviada</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;A solicitação de aplicação de desconto foi enviada ao gestor. O processo será concluído automaticamente&amp;nbsp;após o retorno da solicitação.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>

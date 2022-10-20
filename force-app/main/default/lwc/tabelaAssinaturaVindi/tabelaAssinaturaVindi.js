@@ -7,6 +7,7 @@ const columns = [
 ];
 
 export default class TabelaAssinaturaVindi extends LightningElement {
+
     @api assinaturas;
     columns = columns;
 
