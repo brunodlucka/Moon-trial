@@ -938,9 +938,9 @@ public without sharing class TestUtils {
                  SBQQ__Quote__c,
 				 SBQQ__Opportunity__c,
                  StartDate,
-               	 Data_do_ultimo_vencimento__c ,
+               	 Data_do_ultimo_vencimento__c,
                	 Meses_de_congelamento__c,
-               	 Data_do_congelamento__c,
+               	 Data_inicio_congelamento__c,
                	 ContractTerm,
                	 EndDate
                  FROM Contract
