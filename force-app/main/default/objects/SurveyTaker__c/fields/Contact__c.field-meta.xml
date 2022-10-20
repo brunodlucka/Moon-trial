@@ -3,7 +3,7 @@
     <fullName>Contact__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <externalId>false</externalId>
-    <label>Survey Taken By Contact</label>
+    <label>Contato</label>
     <referenceTo>Contact</referenceTo>
     <relationshipLabel>Surveys Taken</relationshipLabel>
     <relationshipName>SurveyTakers1</relationshipName>

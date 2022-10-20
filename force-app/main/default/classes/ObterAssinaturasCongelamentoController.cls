@@ -12,6 +12,16 @@ public class ObterAssinaturasCongelamentoController {
         SubscriptionRepository subRepo = new SubscriptionRepository();
         
         try{
+            //DEFEITO 2464279 - Daniel Fehnle - 19/10/2022
+            Integer qtdAtivosProrrogados = new AssetRepository().obterTotalDeAtivosProrrogados(idsAssinaturas);
+            if(qtdAtivosProrrogados != null && qtdAtivosProrrogados > 0)
+            {
+                output.falha = Label.msgBloqueioCongelamentoAtivosProrrogados;
+                outputs.add(output);
+                return outputs;
+            }
+            //FIM DEFEITO 2464279 - Daniel Fehnle - 19/10/2022
+
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idsAssinaturas);
             System.debug('assinaturas ' +assinaturas);
             List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();

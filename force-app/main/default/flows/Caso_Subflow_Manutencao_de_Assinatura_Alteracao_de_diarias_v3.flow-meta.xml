@@ -260,6 +260,7 @@
         </connector>
         <fields>
             <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1</name>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1_Column1</name>
@@ -331,6 +332,7 @@
         </connector>
         <fields>
             <name>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas_Section1</name>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas_Section1_Column1</name>
