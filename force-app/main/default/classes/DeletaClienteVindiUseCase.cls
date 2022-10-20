@@ -26,7 +26,7 @@ public class DeletaClienteVindiUseCase {
             ClienteVindiCallout clienteCallout = new ClienteVindiCallout();
             ClienteVindiCallout.CustomerResponse resposta = clienteCallout.deletar(conta);
             System.debug('resposta>>> ' + resposta);
-            if(resposta.customer != null) {
+            if(alterarTipoDaContaParaProspect(conta, resposta)) {
                 conta.Type = AccountPickListsValues.PROSPECT;
                 accountRepo.atualizar(conta);
             }
@@ -46,5 +46,9 @@ public class DeletaClienteVindiUseCase {
     
     public Boolean oportunidadeDiferenteDeRenovacao(Opportunity op) {
         return op.Tipo_da_Oportunidade__c!= 'Renovação';
+    }
+
+    public static Boolean alterarTipoDaContaParaProspect(Account conta, ClienteVindiCallout.CustomerResponse resposta){
+        return resposta.customer != null && conta.Type != AccountPickListsValues.EX_CLIENTE;
     }
 }
