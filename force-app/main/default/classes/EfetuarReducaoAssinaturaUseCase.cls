@@ -1,5 +1,4 @@
 public class EfetuarReducaoAssinaturaUseCase {
-    private static final String ASSINATURA_RENOVAVEL_NAO_ENCONTRADA = 'Não foi encontrado uma assinatura renovável';
     public static final String CREDITO = 'Crédito';
     public static final String REDUCAO = 'Redução';
 
@@ -102,17 +101,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
 
         new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
-
-/*
-        parametrosEntradaParcelaSAP.conta = conta;
-        parametrosEntradaParcelaSAP.contrato = contrato;
-        parametrosEntradaParcelaSAP.log = this.log;
-        parametrosEntradaParcelaSAP.token = this.token;
-        parametrosEntradaParcelaSAP.totalMultas = this.parametros.multa();
-        parametrosEntradaParcelaSAP.produtoMulta = this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA);
-        parametrosEntradaParcelaSAP.assinatura = assinatura;
-        parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
-        new GerarParcelaSAPUseCase(parametrosEntradaParcelaSAP).iniciarCriarParcelasParaReducaoECancelamento(linhaMulta);*/
     }
 
     private void consultarEAtualizarAssinaturaNoSAP(SBQQ__Subscription__c assinatura, Contract contrato) {
@@ -148,17 +136,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         assinatura.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
         assinatura.Multa__c = this.parametros.multa();
         assinatura.DiariasNaoUtilizadas__c = diariasNaoUtilizadas();
-        if(assinatura.SBQQ__SubscriptionType__c == SubscriptionPickListsValues.Renewable){
-            assinatura.SBQQ__RenewalQuantity__c -= this.parametros.diariasAlteradas;
-        }
-        else {
-            SBQQ__Subscription__c assinaturaRenovavel = obterAssinaturaRenovavelDo(assinatura.SBQQ__Contract__c);
-            if(assinaturaRenovavel == null){
-                throw new GenericException(ASSINATURA_RENOVAVEL_NAO_ENCONTRADA);
-            }
-            assinaturaRenovavel.SBQQ__RenewalQuantity__c -= this.parametros.diariasAlteradas;
-            assinaturasAtualizar.add(assinaturaRenovavel);
-        }
         assinatura.SBQQ__ListPrice__c = preco;
         assinatura.SBQQ__NetPrice__c = calcularPrecoLiquido(preco);
         assinatura.SBQQ__SpecialPrice__c = preco;
@@ -176,19 +153,6 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     private Decimal calcularUnitPriceSAP(SBQQ__Subscription__c assinatura, Decimal valorTotalLiquidoDaAssinaturaAntesDaAlteracao) {
         return (valorTotalLiquidoDaAssinaturaAntesDaAlteracao - (assinatura.SBQQ__NetPrice__c * assinatura.SBQQ__Quantity__c)).setScale(2);
-    }
-
-    private SBQQ__Subscription__c obterAssinaturaRenovavelDo(Id contratoId){
-        List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterDoContratoFilho(contratoId);
-        SBQQ__Subscription__c assinaturaRenovavel;
-
-        for(SBQQ__Subscription__c assinatura : assinaturas) {
-            if(assinatura.SBQQ__SubscriptionType__c == SubscriptionPickListsValues.Renewable){
-                assinaturaRenovavel = assinatura;
-                break;
-            }
-        }
-        return assinaturaRenovavel;
     }
 
     private void cancelarAssets() {
