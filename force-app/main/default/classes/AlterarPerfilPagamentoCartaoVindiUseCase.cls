@@ -31,6 +31,17 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
             atualizarObjetosObrigatorios();
             return this.resposta.cartaoInvalidoNaEntidadeEmissora();
         }
+        
+        System.debug('payment EDUM' + paymentResponse);
+        System.debug('payment EDUM' + paymentResponse.transaction_z.payment_profile_id);
+        System.debug('payment EDUM' + account.Id_Assinatura_Vindi__c);
+
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+        System.debug('payment EDUM' + assinaturaResponse.falhaNaChamada());
+        if(assinaturaResponse.falhaNaChamada()) {
+            atualizarObjetosObrigatorios();
+            return this.resposta.falhaNaChamada(assinaturaResponse.errors);
+        }
 
         return resposta.sucesso();
     }
@@ -45,5 +56,14 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
         request.gateway_token = this.parametrosProcesso.paymentProfileToken;
         request.payment_method_code = 'credit_card';
         return request;
+    }
+
+    private AssinaturaVindiCallout.PaymentProfile montarRequisicao(PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse){
+        System.debug('montarRequisicaoEDUM ' + paymentResponse.transaction_z.payment_profile_id);
+        AssinaturaVindiCallout.PaymentProfile paymentProfile = new AssinaturaVindiCallout.PaymentProfile();
+        System.debug('montarRequisicaoEDUM ');
+        paymentProfile.id = paymentResponse.transaction_z.payment_profile_id;
+        System.debug('montarRequisicaoEDUM ' + paymentProfile);
+        return paymentProfile;
     }
 }
