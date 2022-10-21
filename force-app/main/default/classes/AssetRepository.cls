@@ -341,5 +341,21 @@ public class AssetRepository extends AbstractRepository {
                             AND Status IN: status
                             ORDER BY Product2Id ASC];
         return Assets;
-    }    
+    }
+    
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 19/10/2022
+     * @description Busca a quantidade de ativos prorrogados para validação de Congelamento de Contrato
+     * @param String Lista com Ids de Assinaturas
+     * @return Quantidade de ativos prorrogados
+     */    
+    public Integer obterTotalDeAtivosProrrogados(List<String> lstAssinaturasId)
+    {
+        return [SELECT COUNT() 
+                FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :lstAssinaturasId 
+                AND Ativo_Prorrogado__c = true];
+    }
+    
 }

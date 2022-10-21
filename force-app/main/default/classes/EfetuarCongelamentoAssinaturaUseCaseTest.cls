@@ -96,10 +96,10 @@ public class EfetuarCongelamentoAssinaturaUseCaseTest {
         
         Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
         System.assertEquals(2, contrato.Meses_de_congelamento__c);
-        System.assertEquals(Date.today(), contrato.Data_do_congelamento__c);
+        System.assertEquals(Date.today().toStartOfMonth().addMonths(1), contrato.Data_inicio_congelamento__c);
         
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
-        System.assertEquals(contrato.ContractNumber, caso.Contrato_filho_congelado__c);
+        System.assertEquals(contrato.Id, caso.Contrato_filho_congelado__c);
     }
 }

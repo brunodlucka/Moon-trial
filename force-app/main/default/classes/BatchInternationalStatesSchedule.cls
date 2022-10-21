@@ -8,15 +8,14 @@
 public class BatchInternationalStatesSchedule {
 
     public static void executar(){
-		String jobId;        
-    	//                    seg min hor dia mes weekday ano
+        String jobId;        
+        //                    seg min hor dia mes weekday ano
         String cronExpressao = '0 0 1 ? * SUN';
         if(Test.isRunningTest()){
-        	jobId = System.schedule('Sincronização Hotéis - Teste', cronExpressao, new BatchInternationalStates());
+            jobId = System.schedule('Sincronização Hotéis - Teste', cronExpressao, new BatchInternationalStates());
         }else{
-        	jobId = System.schedule('Sincronização Hotéis', cronExpressao, new BatchInternationalStates());                        
+            jobId = System.schedule('Sincronização Hotéis', cronExpressao, new BatchInternationalStates());                        
         }
-        System.debug('jobId:'+ jobId);
     }
     
 }

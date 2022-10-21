@@ -143,5 +143,29 @@
         <protected>false</protected>
         <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
         <value>Pontos suficientes para alteração</value>
-    </labels>    
+    </labels>
+    <labels>
+        <fullName>msgBloqueioCongelamentoAtivosProrrogados</fullName>
+        <categories>Congelamento de Contrato</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Congelamento de Contrato - Bloquear congelamento para contratos prorrogados</shortDescription>
+        <value>Existem ativos prorrogados relacionados ao contrato.</value>
+    </labels>
+    <labels>
+        <fullName>msgBloqueioCongelamentoClienteInadimplente</fullName>
+        <categories>Congelamento de Contrato</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Congelamento de Contrato - Bloquear congelamento para clientes inadimplentes.</shortDescription>
+        <value>Não é permitido realizar congelamento para clientes inadimplentes.</value>
+    </labels>
+    <labels>
+        <fullName>msgSemContratosDisponiveisParaCongelamento</fullName>
+        <categories>Congelamento de Contrato</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Congelamento de Contrato - Sem contratos disponíveis para congelamento.</shortDescription>
+        <value>O cliente não possui contratos disponíveis para congelamento.</value>
+    </labels>
 </CustomLabels>

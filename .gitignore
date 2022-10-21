@@ -40,7 +40,6 @@ $RECYCLE.BIN/
 .env
 
 # Componentes não versionados Montreal
-manifest/
 layouts/
 flexipages/
 tabs/

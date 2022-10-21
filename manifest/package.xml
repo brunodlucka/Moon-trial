@@ -1,58 +1,45 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>AlterarDataReservaController</members>
-        <members>AlterarDataReservaControllerTest</members>
-        <members>AlterarDataReservaUseCase</members>
-        <members>AlterarReservaOmnibeesCallout</members>
-        <members>AlterarReservaOmnibeesUseCase</members>
-        <members>AlterarReservaOmnibeesUseCaseTest</members>
         <members>AssetRepository</members>
-        <members>AssetRepositoryTest</members>
-        <members>DetalhesConsultaReservaController</members>
-        <members>DisponibilidadeHoteisOmnibeesCallout</members>
-        <members>DisponibilidadeHoteisOmnibeesCalloutTest</members>
-        <members>IdExternoDeAdministracaodeAssuntos</members>
+        <members>ConfirmarReservaController</members>
+        <members>ContractRepository</members>
+        <members>ContractRepositoryTest</members>
+        <members>EfetuarCongelamentoAssControllerTest</members>
+        <members>EfetuarCongelamentoAssinaturaUseCase</members>
+        <members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
         <members>MarcarReservaOmnibeesFacade</members>
-        <members>ObterDispHoteisOmnibeesController</members>
-        <members>ObterDispHoteisOmnibeesUseCaseTest</members>
-        <members>ObterDisponiblidadeHoteisOmnibeesUseCase</members>
-        <members>OmnibeesData</members>
-        <members>OmnibeesDataFixture</members>
-        <members>ResgateRepository</members>
-        <members>ResgateWrapper</members>
+        <members>ObterAssinaturasCongelamentoController</members>
+        <members>ObterContratosParaCongelamentoController</members>
+        <members>ObterContratosCongelamentoControllerTest</members>
+        <members>QuartoTarifadoOmnibees</members>
+        <members>QuartoTarifadoOmnibeesTest</members>
+        <members>SubscriptionRepository</members>
         <members>TestUtils</members>
         <name>ApexClass</name>
-    </types>
+    </types>  
     <types>
-        <members>msgAlterarReservaPontuacaoMenor</members>
-        <members>msgAlterarReservaPontuacaoIgual</members>
-        <members>msgAlterarReservaPontuacaoMaiorSucesso</members>
-        <members>msgAlterarReservaPontuacaoIgualSucesso</members>
-        <members>msgAlterarReservaPontuacaoMenorSucesso</members>
-        <members>msgAlterarReservaTituloSucesso</members>
-        <members>msgAlteracaoDeReservaDataAtualMaiorDataCancelamento</members>
-        <members>msgAlterarReservaErroIntegracoes</members>
-        <members>msgAlterarReservaQuartoIndisponivel</members>
-        <members>telaAlterarReservaPontuacaoPontosInsuficientes</members>
-        <members>telaAlterarReservaPontuacaoPontosSuficientes</members>
-        <members>modalAlterarReservaDataTitulo</members>
-        <members>botaoAlterarReservaDatas</members>
-        <members>msgAlterarReservaPeriodoDisponibilidade</members>
-        <members>telaAlterarReservaMensagemSuaReserva</members>
+        <members>msgBloqueioCongelamentoAtivosProrrogados</members>
+        <members>msgBloqueioCongelamentoClienteInadimplente</members>
+        <members>msgSemContratosDisponiveisParaCongelamento</members>
         <name>CustomLabel</name>
     </types>
+	<types>
+        <members>Contract.Data_inicio_congelamento__c</members>
+        <members>Contract.Data_fim_congelamento__c</members>
+        <members>Case.Contrato_filho_congelado__c</members>	
+		<members>LiveChatTranscript.Data_de_Envio_NPS__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+        <members>Caso_Congelamento_de_Contrato</members>
+		<members>Transcricao_de_chat</members>
+		<members>Transcricao_de_chat_Flow_Envio_Pesquisa_NPS</members>
+		<name>Flow</name>
+	</types>
     <types>
-        <members>modalAlterarReserva</members>
-        <members>modalAlterarReservaEditarData</members>
-        <members>modalAlterarReservaEditarDataMensagem</members>
-        <members>telaAlterarReservaPontuacao</members>
-        <members>telaConsultaDetalhesReserva</members>
+        <members>botaoConfirmarReserva</members>
         <name>LightningComponentBundle</name>
-    </types>
-    <types>
-        <members>PostObterReservaOmnibeesResource</members>
-        <name>StaticResource</name>
     </types>    
-    <version>55.0</version>
+	<version>55.0</version>
 </Package>
