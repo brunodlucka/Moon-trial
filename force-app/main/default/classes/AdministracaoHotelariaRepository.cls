@@ -76,8 +76,53 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
              WHERE Ativo__c = true 
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
                AND Localizacao__r.Ativo__c = true
-        ];               
-    }    
+        ];
+    }
+
+    // Gabriel - US2473564 - Omnibees - API customizada para consulta do objeto Administração Hotelaria
+    public List<Administracao_Hotelaria__c> obterTodosOsHoteisAtivos() {
+        return [
+            SELECT Id, 
+                    Hotel_Omnibees__c,
+                    Id_do_hotel_Omnibees__c,
+                    Amenidades__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true 
+            AND Localizacao__r.Ativo__c = true
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisAtivosPeloCodigoDaCidade(String codigoDaCidade) {
+        return [
+            SELECT Id, 
+                    Hotel_Omnibees__c,
+                    Id_do_hotel_Omnibees__c,
+                    Amenidades__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND Localizacao__r.Ativo__c = true
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND Localizacao__r.Id_da_cidade_Omnibees__c =: codigoDaCidade
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisAtivosPeloCodigoDoHotel(String codigoDoHotel) {
+        return [
+            SELECT Id, 
+                    Hotel_Omnibees__c,
+                    Id_do_hotel_Omnibees__c,
+                    Amenidades__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND Localizacao__r.Ativo__c = true
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND Id_do_hotel_Omnibees__c =: codigoDoHotel
+        ];
+    }
+    // FIM - Gabriel - US2473564 - Omnibees - API customizada para consulta do objeto Administração Hotelaria
+
+
     //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [final]    
 
     public Map<String,Administracao_Hotelaria__c> obterPaisesEmMapa() {
