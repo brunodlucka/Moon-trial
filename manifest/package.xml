@@ -9,6 +9,7 @@
         <members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
         <members>ObterAssinaturasCongelamentoController</members>
         <members>ObterContratosParaCongelamentoController</members>
+        <members>ObterContratosCongelamentoControllerTest</members>
         <members>SubscriptionRepository</members>
         <members>TestUtils</members>
         <name>ApexClass</name>
