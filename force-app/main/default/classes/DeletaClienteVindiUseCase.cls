@@ -25,7 +25,7 @@ public class DeletaClienteVindiUseCase {
 
             ClienteVindiCallout clienteCallout = new ClienteVindiCallout();
             ClienteVindiCallout.CustomerResponse resposta = clienteCallout.deletar(conta);
-            System.debug('resposta>>> ' + resposta);
+            System.debug('resposta>>> ' + JSON.serialize(resposta));
             if(alterarTipoDaContaParaProspect(conta, resposta)) {
                 conta.Type = AccountPickListsValues.PROSPECT;
                 accountRepo.atualizar(conta);
@@ -51,4 +51,5 @@ public class DeletaClienteVindiUseCase {
     public static Boolean alterarTipoDaContaParaProspect(Account conta, ClienteVindiCallout.CustomerResponse resposta){
         return resposta.customer != null && conta.Type != AccountPickListsValues.EX_CLIENTE;
     }
+
 }
