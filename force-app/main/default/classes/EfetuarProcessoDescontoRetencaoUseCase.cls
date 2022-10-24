@@ -49,6 +49,16 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
 
 
         private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso, ParametrosProcesso parametroProcesso) {
+            Savepoint sp = Database.setSavepoint();
+            try {
+                atualizarRegistros(caso, assinatura, parametroProcesso);
+            } catch (Exception ex) {
+                Database.rollback(sp);
+                throw ex;
+            }
+        }
+
+        private void atualizarRegistros(Case caso, SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso){
             atualizarAssinatura(assinatura, parametroProcesso);
             atualizarCaso(caso, assinatura, parametroProcesso);
         }
@@ -83,8 +93,8 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
     
         private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
-            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log);
-            gerarDescontoSAP.iniciar(parametroProcesso.descontoAplicado, parametroProcesso.ciclosdDescontados, parametroProcesso.cycles);
+            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametroProcesso);
+            gerarDescontoSAP.iniciar();
         }
     }
 

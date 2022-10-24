@@ -70,9 +70,10 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
     static void criarDescontoRetencaoTest() {
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
-        Decimal descontoAplicado =10.00;
-        Decimal ciclosdDescontados = 3.00;
-        Integer cycles = 12;
+        EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
+        parametros.ciclosdDescontados = 3.00;
+        parametros.descontoAplicado = 10.00;
+        parametros.cycles = 12;
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
@@ -89,10 +90,11 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
-        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log).iniciar(descontoAplicado, ciclosdDescontados, cycles);
+        new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametros).iniciar();
         Test.stopTest();
          
         List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
-        System.assertEquals('200', logs[0].Codigo_Resposta__c);
+        System.debug('logs ' +logs);
+        System.assertEquals(0, logs.size());
     }
 }

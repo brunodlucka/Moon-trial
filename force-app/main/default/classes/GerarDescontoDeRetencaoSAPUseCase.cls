@@ -12,21 +12,23 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     AccountRepository contaRepo;
     QuoteLineRepository quoteLineRepo;
     String categoriaSap;
+    EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros;
 
-    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log) {
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros) {
         this.assinatura = assinatura;
         this.log = log;
+        this.parametros = parametros;
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log);
         this.contaRepo = new AccountRepository();
         this.quoteLineRepo = new QuoteLineRepository();
     }
 
-    public void iniciar(Decimal descontoAplicado, Decimal ciclosdDescontados, Integer cycles) {
+    public void iniciar() {
         try {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
             SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, descontoAplicado, ciclosdDescontados, cycles, linha));
+            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosdDescontados, parametros.cycles, linha));
         } catch (Exception ex) {
             new Log().excecao(ex);
         }
