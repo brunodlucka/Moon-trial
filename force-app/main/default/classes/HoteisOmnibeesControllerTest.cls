@@ -101,24 +101,6 @@ public class HoteisOmnibeesControllerTest {
         return requisicao;
     }
 
-    // private static void criarRequisicao(String codigo) {
-    //     RestRequest request = new RestRequest();
-    //     RestResponse response = new RestResponse();
-
-    //     request.httpMethod = 'GET';
-    //     request.addHeader('Content-Type', 'application/json');
-
-    //     if(String.isBlank(codigo)) {
-    //         request.requestUri = '/services/apexrest/Montreal/Produtos/';
-    //     }
-    //     else {
-    //         request.requestUri = '/services/apexrest/Montreal/Produtos/' + codigo;
-    //     }
-
-    //     RestContext.request = request;
-    //     RestContext.response = response;
-    // }
-
     private static Integer obterCodigoDeStatusDaRespostaAtual () {
         return RestContext.response.statusCode;
     }
