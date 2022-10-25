@@ -15,9 +15,9 @@ public class HoteisOmnibeesControllerTest {
         List<Administracao_Hotelaria__c> admHotelariaHoteis = criarHoteis(50, admHotelariaCidade);
         insert admHotelariaHoteis;
 
-        criarRequisicao(null);
+        configurarCenarioDeIntegracao('GET');
 
-        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteis();
+        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterTodosOsHoteisAtivos();
 
         System.assertEquals(50, resposta.hoteis.size(), 'Deveria ter retornado 50 hotéis cadastrados');
         System.assertEquals(50, resposta.quantidadeTotal, 'Deveria ter retornado 50 hotéis cadastrados');
@@ -31,9 +31,11 @@ public class HoteisOmnibeesControllerTest {
         List<Administracao_Hotelaria__c> admHotelariaHoteis = criarHoteis(10, admHotelariaCidade);
         insert admHotelariaHoteis;
 
-        criarRequisicao(admHotelariaCidade.Id_da_cidade_Omnibees__c);
+        configurarCenarioDeIntegracao('POST');
 
-        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteis();
+        HoteisOmnibeesController.Requisicao requisicao = montarCorpoDaRequisicao(admHotelariaCidade.Id_da_Cidade_Omnibees__c, null);
+
+        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteisPorCodigo(requisicao);
 
         System.assertEquals(10, resposta.hoteis.size(), 'Deveria ter retornado 10 hotéis para esta cidade');
         System.assertEquals(10, resposta.quantidadeTotal, 'Deveria ter retornado 10 hotéis para esta cidade');
@@ -41,15 +43,15 @@ public class HoteisOmnibeesControllerTest {
     }
 
     @isTest
-    public static void obterHotelAtivoPeloCodigoDaCidadeTest() {
-        Administracao_Hotelaria__c admHotelariaCidade = obterCidade();
-
-        List<Administracao_Hotelaria__c> admHotelariaHoteis = criarHoteis(10, admHotelariaCidade);
+    public static void obterHotelAtivoPeloCodigoDoHotelTest() {
+        List<Administracao_Hotelaria__c> admHotelariaHoteis = criarHoteis(10, obterCidade());
         insert admHotelariaHoteis;
 
-        criarRequisicao(admHotelariaHoteis.get(0).Id_do_hotel_Omnibees__c);
+        configurarCenarioDeIntegracao('POST');
 
-        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteis();
+        HoteisOmnibeesController.Requisicao requisicao = montarCorpoDaRequisicao(null, admHotelariaHoteis.get(0).Id_do_hotel_Omnibees__c);
+
+        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteisPorCodigo(requisicao);
 
         System.assertEquals(1, resposta.hoteis.size(), 'Deveria ter retornado 1 hotel para o codigo pesquisado');
         System.assertEquals(1, resposta.quantidadeTotal, 'Deveria ter retornado 1 hotel para o codigo pesquisado');
@@ -63,32 +65,59 @@ public class HoteisOmnibeesControllerTest {
         List<Administracao_Hotelaria__c> admHotelariaHoteis = criarHoteis(10, admHotelariaCidade);
         insert admHotelariaHoteis;
 
-        criarRequisicao('codigoInexistente');
+        configurarCenarioDeIntegracao('POST');
 
-        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteis();
+        HoteisOmnibeesController.Resposta resposta = HoteisOmnibeesController.obterHoteisPorCodigo(new HoteisOmnibeesController.Requisicao());
 
         System.assertEquals(0, resposta.hoteis.size(), ' Não deveria ter retornado nenhum hotel');
         System.assertEquals(0, resposta.quantidadeTotal, ' Não deveria ter retornado nenhum hotel');
         System.assertEquals(404, obterCodigoDeStatusDaRespostaAtual(), 'Deveria ter retornado 404');
     }
 
-    private static void criarRequisicao(String codigo) {
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-
-        request.httpMethod = 'GET';
-        request.addHeader('Content-Type', 'application/json');
-
-        if(String.isBlank(codigo)) {
-            request.requestUri = '/services/apexrest/Montreal/Produtos/';
-        }
-        else {
-            request.requestUri = '/services/apexrest/Montreal/Produtos/' + codigo;
-        }
-
-        RestContext.request = request;
-        RestContext.response = response;
+    private static void configurarCenarioDeIntegracao(String metodo) {
+        criarRequisicao(metodo);
+        criarResposta();
     }
+
+    private static void criarRequisicao(String metodo) {
+        RestRequest requisicao = new RestRequest(); 
+
+        requisicao.requestURI = '/services/apexrest/v1/hoteis';
+        requisicao.httpMethod = metodo;
+        RestContext.request = requisicao;
+    }
+
+    private static void criarResposta() {
+        RestResponse resposta = new RestResponse();
+        resposta.statusCode = 200;
+        RestContext.response= resposta;
+    }
+
+    private static HoteisOmnibeesController.Requisicao montarCorpoDaRequisicao(String codigoCidade, String codigoHotel) {
+        HoteisOmnibeesController.Requisicao requisicao = new HoteisOmnibeesController.Requisicao();
+        requisicao.codigoCidade = codigoCidade;
+        requisicao.codigoHotel = codigoHotel;
+
+        return requisicao;
+    }
+
+    // private static void criarRequisicao(String codigo) {
+    //     RestRequest request = new RestRequest();
+    //     RestResponse response = new RestResponse();
+
+    //     request.httpMethod = 'GET';
+    //     request.addHeader('Content-Type', 'application/json');
+
+    //     if(String.isBlank(codigo)) {
+    //         request.requestUri = '/services/apexrest/Montreal/Produtos/';
+    //     }
+    //     else {
+    //         request.requestUri = '/services/apexrest/Montreal/Produtos/' + codigo;
+    //     }
+
+    //     RestContext.request = request;
+    //     RestContext.response = response;
+    // }
 
     private static Integer obterCodigoDeStatusDaRespostaAtual () {
         return RestContext.response.statusCode;
