@@ -171,6 +171,7 @@ Flow para disparo das automações do objeto Caso antes de ser criado ou atualiz
 Adicionado o mapeamento do campo status do caso x administração de assuntos - Removido.
 06/05/2022 - Iago Silva
 Adicionado o subflow para envio da comunicação de atendimento, quando caso de segundo nível é adicionado.</description>
+    <environments>Default</environments>
     <interviewLabel>Caso - Flow  - Antes Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow  - Antes Criar e Atualizar</label>
     <processMetadataValues>

@@ -4,8 +4,8 @@ global without sharing class ObterAssinaturaVindiController {
     public static List<FlowOutputs> executar(List<FlowInputs> inputs) {
         List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
         FlowOutputs flowOutput = new FlowOutputs();
-        List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
-        InformacaoAssinatura informacaoAssinatura = new InformacaoAssinatura();
+        //List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
+        //InformacaoAssinatura informacaoAssinatura = new InformacaoAssinatura();
         try {
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             FlowInputs input = inputs.get(0);
@@ -17,14 +17,14 @@ global without sharing class ObterAssinaturaVindiController {
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
             AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
 
-            informacaoAssinatura.numeroDaAssinatura = assinatura.Name;
-            informacaoAssinatura.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();
-            informacaoAssinatura.nomeProduto = productItem.product.name; 
-            informacaoAssinatura.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
-            informacoesAssinaturas.add(informacaoAssinatura);
+            flowOutput.numeroDaAssinatura = assinatura.Name;
+            flowOutput.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();
+            flowOutput.nomeProduto = productItem.product.name; 
+            flowOutput.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
+            //informacoesAssinaturas.add(informacaoAssinatura);
             flowOutput.cycles = productItem.cycles;
             flowOutput.uses = productItem.uses;
-            flowOutput.informacoesAssinaturas = JSON.serialize(informacoesAssinaturas);
+            //flowOutput.informacoesAssinaturas = JSON.serialize(informacoesAssinaturas);
             flowOutputs.add(flowOutput);
 
             assinaturaCallout.salvarLogs(null);
@@ -46,8 +46,20 @@ global without sharing class ObterAssinaturaVindiController {
         @InvocableVariable (label = 'Total ciclos' required = true)
         public Integer uses;
 
-        @InvocableVariable
-        public String informacoesAssinaturas;
+        // @InvocableVariable
+        // public String informacoesAssinaturas;
+
+        @InvocableVariable (label = 'Número da assinatura' required = true)
+        public string numeroDaAssinatura;
+        
+        @InvocableVariable (label = 'Ciclo' required = true)
+        public string ciclo;
+
+        @InvocableVariable (label = 'Nome do produto' required = true)
+        public String nomeProduto;
+        
+        @InvocableVariable (label = 'Valor mensal da assinatura' required = true)
+        public String valorMensalDaAssinatura;
     }
 
     public class InformacaoAssinatura {

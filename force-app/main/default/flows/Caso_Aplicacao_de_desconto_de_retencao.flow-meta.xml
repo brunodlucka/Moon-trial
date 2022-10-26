@@ -35,11 +35,11 @@
         <name>Efetuar_desconto_de_retencao</name>
         <label>Efetuar desconto de retencao</label>
         <locationX>314</locationX>
-        <locationY>1574</locationY>
+        <locationY>1694</locationY>
         <actionName>EfetuarDescontoDeRetencaoController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Envio_de_email_para_desconto_de_retencao</targetReference>
+            <targetReference>C_pia_1_de_Atribuir_campos_do_caso</targetReference>
         </connector>
         <faultConnector>
             <targetReference>TelaFalha</targetReference>
@@ -80,7 +80,7 @@
         <name>Envio_de_email_para_desconto_de_retencao</name>
         <label>Envio de email para desconto de retenção</label>
         <locationX>314</locationX>
-        <locationY>1694</locationY>
+        <locationY>2054</locationY>
         <actionName>Case.Alerta_de_Email_para_desconto_de_retencao</actionName>
         <actionType>emailAlert</actionType>
         <connector>
@@ -180,6 +180,50 @@
         </connector>
     </assignments>
     <assignments>
+        <name>C_pia_1_de_Atribuir_campos_do_caso</name>
+        <label>Cópia 1 de Atribuir campos do caso</label>
+        <locationX>314</locationX>
+        <locationY>1814</locationY>
+        <assignmentItems>
+            <assignToReference>obterCaso.Desconto__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Desconto_a_ser_aplicado</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Ciclos_descontados__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Ciclos_a_serem_descontados</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Valor_total_do_desconto__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ValorTotalDoDesconto</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Desconto_aprovado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>C_pia_1_de_Atualizar_Caso</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>converterRegistroAssinaturaParaId</name>
         <label>Converter registro assinatura para Id</label>
         <locationX>468</locationX>
@@ -224,7 +268,7 @@
         <name>Qunato_de_desconto_a_ser_aplicado</name>
         <label>Qunato de desconto a ser aplicado?</label>
         <locationX>710</locationX>
-        <locationY>1334</locationY>
+        <locationY>1454</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Desconto_maior_que_0_e_menor_ou_igual_8</name>
@@ -322,11 +366,11 @@
     <recordLookups>
         <name>Obter_assinatura</name>
         <label>Obter assinatura</label>
-        <locationX>842</locationX>
-        <locationY>1574</locationY>
+        <locationX>710</locationX>
+        <locationY>1334</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Atribuir_campos_do_caso</targetReference>
+            <targetReference>Qunato_de_desconto_a_ser_aplicado</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -441,6 +485,16 @@
         </connector>
         <inputReference>obterCaso</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>C_pia_1_de_Atualizar_Caso</name>
+        <label>Cópia 1 de Atualizar Caso</label>
+        <locationX>314</locationX>
+        <locationY>1934</locationY>
+        <connector>
+            <targetReference>Envio_de_email_para_desconto_de_retencao</targetReference>
+        </connector>
+        <inputReference>obterCaso</inputReference>
+    </recordUpdates>
     <screens>
         <name>Informacoes_da_assinatura</name>
         <label>Informacoes da assinatura</label>
@@ -450,21 +504,77 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Qunato_de_desconto_a_ser_aplicado</targetReference>
+            <targetReference>Obter_assinatura</targetReference>
         </connector>
         <fields>
-            <name>informacoesAssinaturaVindi</name>
-            <extensionName>c:tabelaAssinaturaVindi</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>assinaturas</name>
-                <value>
-                    <elementReference>ObterAssinaturaVindi.informacoesAssinaturas</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <name>Informacoes_da_assinatura_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Informacoes_da_assinatura_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Assinatura</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(32, 33, 36);&quot;&gt;Nº da assinatura:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!ObterAssinaturaVindi.numeroDaAssinatura}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Informacoes_da_assinatura_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Produto</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(32, 33, 36); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Nome do produto:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ObterAssinaturaVindi.nomeProduto}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Informacoes_da_assinatura_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>valorMensalAssinatura</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(32, 33, 36); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal da assinatura:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ObterAssinaturaVindi.valorMensalDaAssinatura}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Informacoes_da_assinatura_Section1_Column4</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Ciclo</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(32, 33, 36); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Ciclo:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ObterAssinaturaVindi.ciclo}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
             <name>Desconto_a_ser_aplicado</name>
@@ -500,12 +610,12 @@
         <name>Tela_Aprovacao_do_gestor</name>
         <label>Tela Aprovação do gestor</label>
         <locationX>842</locationX>
-        <locationY>1454</locationY>
+        <locationY>1574</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Obter_assinatura</targetReference>
+            <targetReference>Atribuir_campos_do_caso</targetReference>
         </connector>
         <fields>
             <name>MsgAprovacaoDoGestor</name>
@@ -520,7 +630,7 @@
         <name>tela_Concluir_Processo_De_Aplica_o_De_Desconto</name>
         <label>Tela concluir processo de aplicação de desconto</label>
         <locationX>314</locationX>
-        <locationY>1454</locationY>
+        <locationY>1574</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -593,7 +703,7 @@
         <name>Tela_Sucesso</name>
         <label>Tela_Sucesso</label>
         <locationX>314</locationX>
-        <locationY>1814</locationY>
+        <locationY>2174</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -602,6 +712,7 @@
             <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Desconto aplicado com sucesso. O desconto aplicado será refletido na próxima fatura do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -631,7 +742,7 @@
         <name>TelaFalha</name>
         <label>TelaFalha</label>
         <locationX>578</locationX>
-        <locationY>1694</locationY>
+        <locationY>1814</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -640,6 +751,7 @@
             <fieldText>&lt;p&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -656,6 +768,7 @@
             <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;A solicitação de aplicação de desconto foi enviada ao gestor. O processo será concluído automaticamente&amp;nbsp;após o retorno da solicitação.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
