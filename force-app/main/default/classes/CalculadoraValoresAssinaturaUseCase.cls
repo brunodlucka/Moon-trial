@@ -85,7 +85,10 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         setSaldoDevedor();
     }
 
-    protected Boolean produtoExistente(FaturaVindiCallout.BillItem billItem, String idItemQuoteLine) {return billItem.product_item.id == idItemQuoteLine;}
+    protected Boolean produtoExistente(FaturaVindiCallout.BillItem billItem, String idItemQuoteLine) {
+        return billItem.product_item.id == idItemQuoteLine && billItem.discount == null;
+    }
+
     protected Decimal valorDiaria() {return this.assinatura.SBQQ__ListPrice__c;}
     protected Decimal valorDiariaMensal() {return valorDiaria() / 12;}
     protected Decimal diariasContratadas() {return this.assinatura.SBQQ__Quantity__c;}
