@@ -200,6 +200,7 @@
             <label>Redução temporária</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <formulas>
         <name>diariasRestantesContratadasDoPlanoAtual</name>
         <dataType>Number</dataType>
@@ -330,6 +331,30 @@
                 <elementReference>Id_do_caso</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>Credito__c</field>
+            <value>
+                <elementReference>credito</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Multa_nao_compensatoria__c</field>
+            <value>
+                <elementReference>multaNaoCompensatoria</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Multa_por_permanencia_minima__c</field>
+            <value>
+                <elementReference>multaPermanenciaMinima</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Saldo_Final__c</field>
+            <value>
+                <elementReference>novo_ValorTotal</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Status</field>
             <value>
