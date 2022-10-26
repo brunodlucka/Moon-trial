@@ -73,7 +73,7 @@ global class HoteisOmnibeesController {
                 HotelDTO hotel = new HotelDTO();
                 hotel.nome = admHotelariaHotel.Hotel_Omnibees__c;
                 hotel.codigo = admHotelariaHotel.Id_do_hotel_Omnibees__c;
-                hotel.amenidades = admHotelariaHotel.Amenidades__c.stripHtmlTags();
+                hotel.amenidades = admHotelariaHotel.Amenidades__c?.stripHtmlTags();
 
                 this.hoteis.add(hotel);
             }
@@ -86,6 +86,7 @@ global class HoteisOmnibeesController {
         }
     }
 
+    @TestVisible
     private class HotelDTO {
         public String nome;
         public String codigo;
