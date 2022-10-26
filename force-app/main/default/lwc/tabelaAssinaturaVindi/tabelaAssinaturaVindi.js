@@ -1,10 +1,10 @@
 import { LightningElement, api, track } from 'lwc';
 const columns = [
-    { label: 'Nome Produto', fieldName: 'nomeProduto' },
     { label: 'Número Assinatura', fieldName: 'numeroDaAssinatura' },
-    { label: 'Ciclo', fieldName: 'ciclo' },
-    { label: 'Valor Mensal', fieldName: 'valorMensalDaAssinatura' }
-];
+    { label: 'Nome Produto', fieldName: 'nomeProduto' },
+    { label: 'Valor Mensal', fieldName: 'valorMensalDaAssinatura' },
+    { label: 'Ciclo', fieldName: 'ciclo' }
+]
 
 export default class TabelaAssinaturaVindi extends LightningElement {
 

@@ -69,19 +69,17 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
-
-            if(caso.Status != CasePickListsValues.FINALIZADO) {
+            System.debug('caso.Status' + caso.Status);
+            if(caso.Desconto_aprovado__c != true) {
+                System.debug('Entrou no IF de atualizar Caso');
                 caso.RecordTypeId = ConfiguracaoEmpresaUtils.RETENCAO_RT;
-                caso.Status = CasePickListsValues.FINALIZADO;
-                caso.Desconto__c = parametroProcesso.descontoAplicado;
-                caso.Ciclos_descontados__c = parametroProcesso.ciclosdDescontados;
                 caso.Assinatura__c = assinatura.Id;
-                caso.Desconto_aprovado__c = true;
                 caseRepo.atualizar(caso);
             }
         }
 
         private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
+            System.debug('realizarOperacoesVindi');
             DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
             desconto.product_item_id = Integer.valueOf(assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
             desconto.discount_type = 'percentage';
@@ -89,10 +87,13 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
             desconto.cycles = Integer.valueOf(parametroProcesso.ciclosdDescontados);
     
             DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
+            
+            System.debug('realizarOperacoesVindi.descontoResponse' + descontoResponse);
     
         }
     
         private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
+            System.debug('realizarOperacoesSap');
             GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametroProcesso);
             gerarDescontoSAP.iniciar();
         }

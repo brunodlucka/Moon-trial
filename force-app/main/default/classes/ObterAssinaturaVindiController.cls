@@ -20,7 +20,7 @@ global without sharing class ObterAssinaturaVindiController {
             informacaoAssinatura.numeroDaAssinatura = assinatura.Name;
             informacaoAssinatura.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();
             informacaoAssinatura.nomeProduto = productItem.product.name; 
-            informacaoAssinatura.valorMensalDaAssinatura = String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
+            informacaoAssinatura.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
             informacoesAssinaturas.add(informacaoAssinatura);
             flowOutput.cycles = productItem.cycles;
             flowOutput.uses = productItem.uses;
