@@ -279,7 +279,6 @@
         </mlSlotClasses>
         <name>Mel</name>
     </botMlDomain>
-    <botUser>deloitte@montrealviagens.com.hm</botUser>
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
