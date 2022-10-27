@@ -175,6 +175,10 @@ public class MarcarReservaOmnibeesUseCaseTest {
         quartoTarifado.definirIdDoQuarto(26997);
         quartoTarifado.definirPolitica('Cancelado');
         quartoTarifado.definirPolitica('Cancelado');        
+        quartoTarifado.definirQuantidadeDeAdultos(2);
+        quartoTarifado.definirQuantidadeDeCriancas(2);
+        quartoTarifado.definirAmountIncludingMarkup(true);
+        quartoTarifado.definirAmountIsPackage(false);
 
         return quartoTarifado;
     }
