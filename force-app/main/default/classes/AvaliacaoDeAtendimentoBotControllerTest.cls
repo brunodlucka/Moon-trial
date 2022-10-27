@@ -13,10 +13,6 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         Protocolo__c protocolo = TestUtils.criarProtocolo(true, conta);
         Survey__c survey = TestUtils.criarSurveyTelefoniaEChat(true);
 
-        System.debug('conta criada -> '+conta);
-        System.debug('protocolo criado -> '+protocolo);
-        System.debug('survey criada -> '+survey);
-
         List<Survey_Question__c> questions = new List<Survey_Question__c>();
         Survey_Question__c question;
         question = TestUtils.criarSurveyQuestion(false, survey.Id, PRIMEIRA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_NOTA_ATENDIMENTO, ORDER_NUMBER_1);
@@ -24,8 +20,6 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
         question = TestUtils.criarSurveyQuestion(false, survey.Id, SEGUNDA_PERGUNTA, IdExternoQuestion.ID_EXTERNO_QUESTAO_PROBABILIDADE_INDICACAO, ORDER_NUMBER_2);
         questions.add(question);
         insert questions; 
-
-        System.debug('questions inseridas -> ' +questions);
 
     }
 

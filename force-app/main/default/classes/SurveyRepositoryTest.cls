@@ -6,7 +6,7 @@ public class SurveyRepositoryTest {
     }
 
     @isTest 
-static void obterPeloIdExterno() {
+    static void obterPeloIdExterno() {
         Test.startTest();
         Survey__c survey = new SurveyRepository().obterPeloIdExterno('SF-0001');
         Test.stopTest();
