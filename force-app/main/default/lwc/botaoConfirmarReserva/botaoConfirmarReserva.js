@@ -120,6 +120,10 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     quantidade: tarifa.quantidade,
                     politica  : tarifa.politicas[0].descricao,
                     regimeAlimentacao: tarifa.regimeAlimentacao,
+                    adultos: tarifa.Adultos,
+                    criancas: tarifa.Criancas,
+                    amountIncludingMarkup: tarifa.AmountIncludingMarkup,
+                    amountIsPackage: tarifa.AmountIsPackage
                 };
                 quartosTarifados.push(quartoTarifado);
             })

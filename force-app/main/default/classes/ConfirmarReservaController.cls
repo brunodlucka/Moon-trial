@@ -276,6 +276,10 @@ public without sharing class ConfirmarReservaController
             quartoTarifado.definirQuantidadeDeQuartos(quartoEscolhidoDTO.quantidade);
     		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final
     		
+            quartoTarifado.definirQuantidadeDeAdultos(quartoEscolhidoDTO.adultos);
+            quartoTarifado.definirQuantidadeDeCriancas(quartoEscolhidoDTO.criancas);
+            quartoTarifado.definirAmountIncludingMarkup(quartoEscolhidoDTO.amountIncludingMarkup);
+            quartoTarifado.definirAmountIsPackage(quartoEscolhidoDTO.amountIsPackage);
             quartosTarifados.add(quartoTarifado);
         }
 
@@ -371,11 +375,15 @@ public without sharing class ConfirmarReservaController
 
     public class QuartosEscolhidosDTO
     {
-        @AuraEnabled public Integer idDoQuarto        {get; set;}
-        @AuraEnabled public Integer idDaTarifa        {get; set;}
-        @AuraEnabled public Integer quantidade        {get; set;}
-        @AuraEnabled public String  politica          {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
-        @AuraEnabled public String  regimeAlimentacao {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
+        @AuraEnabled public Integer idDoQuarto            {get; set;}
+        @AuraEnabled public Integer idDaTarifa            {get; set;}
+        @AuraEnabled public Integer quantidade            {get; set;}
+        @AuraEnabled public String  politica              {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
+        @AuraEnabled public String  regimeAlimentacao     {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
+        @AuraEnabled public Integer adultos               {get; set;}
+        @AuraEnabled public Integer criancas              {get; set;}
+        @AuraEnabled public Boolean amountIncludingMarkup {get; set;}
+        @AuraEnabled public Boolean amountIsPackage       {get; set;}
     }
 
     public class ConfirmarReservaControllerException extends Exception {}    

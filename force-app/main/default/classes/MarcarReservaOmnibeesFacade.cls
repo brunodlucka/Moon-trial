@@ -54,7 +54,8 @@ public class MarcarReservaOmnibeesFacade {
                 OmnibeesData.RoomType roomType = roomStaysWrapper.obterRoomType(idDoQuarto);
                 OmnibeesData.RatePlan ratePlan = roomStaysWrapper.obterRatePlan(idDaTarifa);
                 OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRate(
-                    idDoQuarto, idDaTarifa
+                    idDoQuarto, idDaTarifa, quartoTarifado.obterQuantidadeDeAdultos(), quartoTarifado.obterQuantidadeDeCriancas(),
+                    quartoTarifado.obterAmountIncludingMarkup(), quartoTarifado.obterAmountIsPackage()
                 );
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
@@ -286,9 +287,12 @@ public class MarcarReservaOmnibeesFacade {
 
             for(OmnibeesData.RoomStay roomStay : roomStays) {
                 for(OmnibeesData.RoomRate roomRate : roomStay.RoomRates) {
-                    Integer idDoQuarto = roomRate.RoomID;
-                    Integer idDaTarifa = roomRate.RatePlanID;
-                    String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+                    // Integer idDoQuarto = roomRate.RoomID;
+                    // Integer idDaTarifa = roomRate.RatePlanID;
+                    // String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+                    OmnibeesData.OccupationFor occupationFor = roomRate.TPA_Extensions.OccupationFor;
+                    String chaveDeRoomRate = criarChaveDeRoomRate(roomRate.RoomID, roomRate.RatePlanID, occupationFor.Adults,  
+                                                                  occupationFor.Childs, roomRate.getAmountIncludingMarkup(), roomRate.getAmountIsPackage());
 
                     if(mapa.containsKey(chaveDeRoomRate)){ 
                         OmnibeesData.RoomRate roomRateMapeado = mapa.get(chaveDeRoomRate);
@@ -313,19 +317,25 @@ public class MarcarReservaOmnibeesFacade {
             return mapaDeRatePlan.get(idDaTarifa);
         }
 
-        private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
-            String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+        private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, 
+                                                    Integer qtdCriancas, Boolean amountIncludingMarkup, Boolean amountIsPackage) {
+            String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa, qtdAdultos,  qtdCriancas, amountIncludingMarkup, amountIsPackage);
+            system.debug('>>>>>>>> obterRoomRate chaveDeRoomRate: '+chaveDeRoomRate);
 
             return mapaDeRoomRate.get(chaveDeRoomRate);
         }
 
-        private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
-            String idDoQuartoComoString = String.valueOf(idDoQuarto);
-            String idDaTarifaComoString = String.valueOf(idDaTarifa);
+        // private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
+        private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, 
+                                            Integer qtdCriancas, Boolean amountIncludingMarkup, Boolean amountIsPackage)
+        {
+            String chave1 = idDoQuarto?.format() + '-' + idDaTarifa?.format() + '-' + qtdAdultos?.format() + '-';
+            String chave2 = qtdCriancas?.format() + '-' + amountIncludingMarkup + '-' + amountIsPackage;
+            system.debug('>>>>>>>>>>> chaveDeRoomRate: '+(chave1 + chave2));
 
-            return idDoQuarto?.format() + '-' + idDaTarifa?.format();
+            return (chave1 + chave2);
         }
-        
+
         /***********************************************/
         /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
         /***********************************************/
@@ -354,6 +364,10 @@ public class MarcarReservaOmnibeesFacade {
     {
         private Integer codigoDoHotel;
         private Boolean temPlanoDuplo;
+        private Boolean isModify;
+
+        private String numeroDaReserva;
+        private String numeroDoQuarto;
 
         private Date dataDeCheckIn;
         private Date dataDeCheckOut;
@@ -402,7 +416,16 @@ public class MarcarReservaOmnibeesFacade {
         }
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
-        }        
+        }
+        public Boolean getIsModify(){
+            return isModify;
+        }
+        public String getNumeroDaReserva(){
+            return numeroDaReserva;
+        }   
+        public String getNumeroDoQuarto(){
+            return numeroDoQuarto;
+        }
     }
 
     public class MarcarReservaOmnibeesFacadeInput {
