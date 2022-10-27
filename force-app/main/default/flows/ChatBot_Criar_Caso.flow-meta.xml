@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <description>15/03/2022 - Iago Silva
+Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável por registrar as solicitações e/ou auto-serviços realizado pelo participante do chat.</description>
+    <interviewLabel>Chat {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Criar Caso</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Cria um caso, para registro da solicitação ou auto-serviço realizado pelo cliente durante atendimento do chatbot.</description>
+        <name>createCaso</name>
+        <label>createCaso</label>
+        <locationX>176</locationX>
+        <locationY>278</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>contaBot.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Assunto__c</field>
+            <value>
+                <elementReference>getAsssunto.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Categoria__c</field>
+            <value>
+                <stringValue>Automático</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>cotatoBot.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Média</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Protocolo__c</field>
+            <value>
+                <elementReference>protocoloBot.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Obtém registro de Administração de assuntos, a partir da variável de entrada idExternoBot correspondente informado pelo Chatbot.</description>
+        <name>getAsssunto</name>
+        <label>getAsssunto</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>createCaso</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id_externo__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>idExternoBot</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Administracao_de_Assuntos__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getAsssunto</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Conta do participante do chatbot.
+Quando participante for igual a um dependente a conta informada será do titular da assinatura.</description>
+        <name>contaBot</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <description>Contato do participante do bot.</description>
+        <name>cotatoBot</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <description>Id Externo informado através do ChatBot, a partir das solicitações do cliente.</description>
+        <name>idExternoBot</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Protocolo de atendimento gerado e informado pelo chatbot</description>
+        <name>protocoloBot</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Protocolo__c</objectType>
+    </variables>
+</Flow>

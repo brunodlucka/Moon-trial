@@ -33,6 +33,7 @@ public class ResgateRepository extends AbstractRepository {
                                             Conta__c,
                                             Conta__r.Name,
                                             Conta__r.Email__c,
+                                            Pontuacao_da_reserva__c,
                                             RecordTypeId
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
@@ -65,6 +66,7 @@ public class ResgateRepository extends AbstractRepository {
                         Conta__c,
                         Conta__r.Name,
                         Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
                         RecordTypeId
             FROM Resgate__c
             WHERE Id IN: resgatesIds];
@@ -73,12 +75,14 @@ public class ResgateRepository extends AbstractRepository {
     public Resgate__c obterPorNumeroDaReserva(String numeroDaReserva) {
         List<Resgate__c> resgates = [SELECT Id,
                                             Name,
+                                            Pontuacao_da_reserva__c,
                                             Numero_da_reserva__c,
                                             Caso__c,
                                             Conta__c,
                                             Status__c,
                                             Check_in__c,
                                             Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
                                             Administracao_Hotelaria__r.Nome_padrao__c,
                                             Administracao_Hotelaria__r.Amenidades__c,
                                             Administracao_Hotelaria__r.Hotel_Omnibees__c,
@@ -105,7 +109,6 @@ public class ResgateRepository extends AbstractRepository {
                         Conta__c,
                         CriadoNoSAP__c,
                         Status__c,
-                		Valor__c,
                         Check_in__c,
                         Check_out__c,
                         Numero_da_reserva__c,
@@ -121,6 +124,8 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                         CancelamentoComMulta__c,
+                		Valor__c,
+                        Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
@@ -144,6 +149,7 @@ public class ResgateRepository extends AbstractRepository {
                             Fatura__c,
                             IdVindiFatura__c,
                             Status__c,
+                            Pontuacao_da_reserva__c,
                             RecordTypeId
             FROM Resgate__c 
             WHERE Conta__c =: accountId 
@@ -159,5 +165,34 @@ public class ResgateRepository extends AbstractRepository {
             selectString += ', '+campo;
         }
         return Database.query(selectString+fromObjAndWhere+query);
+    }
+
+    public List<Resgate__c> obterUltimasReservasDaConta(Id contaId, List<String> status, Integer limite) {
+        return [SELECT Id,
+                        Name,
+                        Numero_da_reserva__c,
+                        Caso__c,
+                        Detalhes__c,
+                        Diferenca__c,
+                        Status__c,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Conta__c,
+                        Conta__r.Name,
+                        Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId
+                FROM Resgate__c
+                WHERE Conta__c =: contaId
+                AND Status__c IN: status
+                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                ORDER BY CreatedDate DESC
+                LIMIT : limite];
     }
 }

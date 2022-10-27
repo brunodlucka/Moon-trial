@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <assignments>
+        <description>Define primeira tentativa para iniciar os incrementos.</description>
+        <name>Define_primeira_tentativa</name>
+        <label>Define primeira tentativa</label>
+        <locationX>50</locationX>
+        <locationY>278</locationY>
+        <assignmentItems>
+            <assignToReference>Tentativa</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Icremento</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Adiciona uma contagem a tentiva</description>
+        <name>Icremento</name>
+        <label>Icremento</label>
+        <locationX>182</locationX>
+        <locationY>494</locationY>
+        <assignmentItems>
+            <assignToReference>Tentativa</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Verifica se a variável tentativa é nula. Se sim, Define como 0, se não mantém o valor informado.</description>
+        <name>Verifica_tentativa</name>
+        <label>Verifica tentativa</label>
+        <locationX>182</locationX>
+        <locationY>158</locationY>
+        <defaultConnector>
+            <targetReference>Icremento</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não é nulo</defaultConnectorLabel>
+        <rules>
+            <name>Nulo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Tentativa</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Define_primeira_tentativa</targetReference>
+            </connector>
+            <label>Nulo</label>
+        </rules>
+    </decisions>
+    <description>Iago Silva - 09/03/2022: Flow criado para  controlar as tentativas de diálogos do chat bot.</description>
+    <interviewLabel>ChatBot - Gerenciador de tentivas {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Gerenciador de tentativas</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Verifica_tentativa</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Tentativa</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

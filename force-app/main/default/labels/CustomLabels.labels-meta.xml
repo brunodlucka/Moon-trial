@@ -24,4 +24,108 @@
         <shortDescription>Aguarde carregar informações</shortDescription>
         <value>Aguarde...</value>
     </labels>
+    <labels>
+        <fullName>assuntoVoucherReserva</fullName>
+        <categories>Assuntos de Email</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Assunto do email de voucher de reserva</shortDescription>
+        <value>[Montreal Viagens] Reserva confirmada nº {numeroDaReserva}.</value>
+    </labels>
+    <labels>
+        <fullName>nomeArquivoVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Nome do arquivo do voucher de reserva.</shortDescription>
+        <value>voucher-{numeroDaReserva}.pdf</value>
+    </labels>
+    <labels>
+        <fullName>txtAnosVoucherReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Apenas a palavra &quot;anos&quot;</shortDescription>
+        <value>anos</value>
+    </labels>
+    <labels>
+        <fullName>txtConfirmadaVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de reserva confirmada</shortDescription>
+        <value>Confirmada</value>
+    </labels>
+    <labels>
+        <fullName>txtHoraCheckInVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de horário de check-in</shortDescription>
+        <value>Horário de check-in</value>
+    </labels>
+    <labels>
+        <fullName>txtHoraCheckOutVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de horário de check-out</shortDescription>
+        <value>Horário de check-out</value>
+    </labels>
+    <labels>
+        <fullName>txtHospedesVoucherReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de Hóspedes</shortDescription>
+        <value>Hóspedes</value>
+    </labels>
+    <labels>
+        <fullName>txtNumeroDaReservaVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de número da reserva</shortDescription>
+        <value>Número da reserva</value>
+    </labels>
+    <labels>
+        <fullName>txtQtdAdultosECriancasEQuartos</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de quantidade de adultos, crianças e quartos</shortDescription>
+        <value>{qtdAdultos} adulto(s) - {qtdCriancas} criança(s) - {qtdQuartos} quarto(s)</value>
+    </labels>
+    <labels>
+        <fullName>txtQuartosReservadosVoucherReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de quartos reservados</shortDescription>
+        <value>Quartos reservados</value>
+    </labels>
+    <labels>
+        <fullName>txtRodapeVoucherReserva</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rodapé do voucher</shortDescription>
+        <value>Em caso de dúvidas, favor consultar o Regulamento do Serviço, ou entrar em contato com os nosso Canas de Atendimento. Atendimento ao Cliente: 0800 610 3311 (2ª à 6ª, das 9h às 18h, e sábados, das 8hr às 14hr); Televendas: 0800 610 2200 (2ª à 6ª, das 9h às 18h); Ouvidoria: 0800 642 6633 (2ª à 6ª, das 9h às 18h); Atendimento (WhatsApp): (61) 99686-3311; Cliente no Exterior: +55 (61) 3323-3311.</value>
+    </labels>
+    <labels>
+        <fullName>txtTituloCondicoesGeraisVoucherReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>A descrição das condições se encontram na Visualforce VoucherReserva.Page</shortDescription>
+        <value>Condições gerais de Hospedagem</value>
+    </labels>
+    <labels>
+        <fullName>txtTituloConfiraDadosDaReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de conferir dados da reserva</shortDescription>
+        <value>Confira os dados da sua reserva:</value>
+    </labels>
 </CustomLabels>
