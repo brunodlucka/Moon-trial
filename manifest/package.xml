@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
-		<members>AlterarPerfilPagamentoCartaoVindiUseCase</members>
-		<members>AlterarPerfilPagamentoDebitoVindiTest</members>
-		<members>AlterarPerfilPagamentoDebitoVindiUseCase</members>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>EnvioDadosBancarioVindiUseCase</members>
-		<name>ApexClass</name>
-	</types>
-	<version>55.0</version>
+    <types>
+        <members>Mel</members>
+        <name>Bot</name>
+    </types>
+    <types>
+        <members>ChatBot_Gerenciador_de_tentativas</members>
+        <name>Flow</name>
+    </types>
+    <version>55.0</version>
 </Package>
