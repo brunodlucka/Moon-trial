@@ -47,11 +47,16 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
   public SubscriptionResponse atualizar(PaymentProfile IdPerfilPagamento, String assinaturaId) {
 
+    PaymentProfile payment = new PaymentProfile();
+    payment.id = IdPerfilPagamento.id;
+    Subscription assinatura = new Subscription();
+    assinatura.payment_profile = payment;
+
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
       .setCustomSettings('AtualizaAssinaturaVindi')
       .addPath(assinaturaId)
-      .setBody((JSON.serialize(IdPerfilPagamento)))
+      .setBody((JSON.serialize(assinatura)))
       .send();
 
       SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
@@ -260,10 +265,17 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
   public class Product {
     public String id { get; set; }
+    public String name { get; set; }
   }
 
   public class PaymentProfile {
       public String id { get; set; }
+
+      public PaymentProfile converterDa (String IdPerfilPagamento) {
+        PaymentProfile payment = new PaymentProfile();
+        payment.id = IdPerfilPagamento;
+        return payment;
+      }
   }
 
   public class SubscriptionUpdateDueDay extends Subscription {

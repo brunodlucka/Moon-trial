@@ -55,8 +55,8 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
     }
 
     private AssinaturaVindiCallout.PaymentProfile montarRequisicao(PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse){
-        AssinaturaVindiCallout.PaymentProfile paymentProfile = new AssinaturaVindiCallout.PaymentProfile();
-        paymentProfile.id = paymentResponse.transaction_z.payment_profile_id;
-        return paymentProfile;
+        AssinaturaVindiCallout.PaymentProfile subscription = new AssinaturaVindiCallout.PaymentProfile();
+        subscription.id = paymentResponse.transaction_z.payment_profile_id;
+        return subscription;
     }
 }
