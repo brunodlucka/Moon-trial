@@ -28,7 +28,6 @@ export default class ConsultarDestino extends LightningElement {
     }
 
     connectedCallback() {
-        console.log('Consultar:' + this.camposParaPreenchimentoAutomaticoPesquisa);
         if(this.camposParaPreenchimentoAutomaticoPesquisa) {
             this.nomePesquisado = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente.nome;
             this.exibirListBoxHotelCidade = false;
@@ -39,11 +38,9 @@ export default class ConsultarDestino extends LightningElement {
 
     close() {
         this.destinosVisiveis = false;
-        console.log('isDestinoSelecionado ' + this.isDestinoSelecionado())
         if(!this.isDestinoSelecionado()) {
             this.nomePesquisado = "";
         }
-        //this.statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
     }
     
     disconnectedCallback() {
@@ -63,7 +60,6 @@ export default class ConsultarDestino extends LightningElement {
     exibirListaExibicao(result){
         this.listDestinos = result.destinos;
         if(this.exibirListBoxHotelCidade){
-            console.log('CLICK ')
             this.destinosVisiveis = true;
             this.template.querySelector("[data-id=listboxOptions]").classList.add("slds-is-open");
         }
@@ -81,18 +77,14 @@ export default class ConsultarDestino extends LightningElement {
         {
             this.listDestinosExibicao = null;
         }
-        console.log('exibir',this.listDestinosExibicao);
     }
 
     buscarDestinos(dest) {
-        console.log('teste2', this.nomePesquisado);
         buscarDestinos({destino:dest})
             .then(result => {
-                console.log('result',result);
                 this.exibirListaExibicao(result);
             })
             .catch(error => {
-                //tratarErroInesperado(error, this, error.body.message);
                 console.log('error',error);
             }).finally(()=>{
                 this.exibirListBoxHotelCidade = true;
@@ -106,12 +98,10 @@ export default class ConsultarDestino extends LightningElement {
     executarBusca(element){
         clearTimeout(this.timeoutId);
         this.nomePesquisado = element.target.value;
-        console.log('entrada',element.target.value);
         this.timeoutId = setTimeout(this.buscarDestinos.bind(this), 1000, element.target.value); // Adjust as necessary
     }
 
     elementoFilhoFoiClicado(event) {
-        console.log('TESTE')
         event.stopPropagation();
     }
 
@@ -136,9 +126,7 @@ export default class ConsultarDestino extends LightningElement {
         if(this.isDestinoSelecionado()){
             this.mudarDestinoSelecionado(false);
         }
-        console.log('Destino ' +this.nomePesquisado);
 
-        console.log('valor',element);
         if(this.isInputValidoParaPesquisa(element))
         {
             this.executarBusca(element);
@@ -150,18 +138,15 @@ export default class ConsultarDestino extends LightningElement {
 
     async verificarExistencia(event){
         let retorno;
-        console.log('this.listDestinos',this.listDestinos);
         this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
         this.nomePesquisado = event.currentTarget.dataset.control;
         this.listDestinos.forEach((destino) => {
             if(event.currentTarget.dataset.id  === destino.id) {
-                console.log('in',event.currentTarget.dataset.id);
                 if(destino.tipoRegistro === 'Cidades') {
                     retorno = new Cidade(destino.cidadeId, destino.estadoId, destino.paisId, destino.nomeApiTipoRegistro, destino.nome);
                 } else if(destino.tipoRegistro === 'Hotéis') {
                     retorno = new Hotel(destino.cidadeId, destino.estadoId, destino.paisId, destino.hotelId, destino.nomeApiTipoRegistro, destino.nome);
                 }
-
             }
         })
 
@@ -179,7 +164,6 @@ export default class ConsultarDestino extends LightningElement {
 
     async handleSelectedDestino(event) {
         let retorno = await this.verificarExistencia(event);
-        console.log('inputDestino',retorno);
         this.enviarInputDestino(retorno);
         this.mudarDestinoSelecionado(true);
 
