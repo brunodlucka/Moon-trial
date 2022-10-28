@@ -340,7 +340,7 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
         <label>Informações das assinaturas</label>
         <locationX>427</locationX>
         <locationY>906</locationY>
-        <allowBack>false</allowBack>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
