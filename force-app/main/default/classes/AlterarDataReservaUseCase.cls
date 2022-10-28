@@ -265,7 +265,7 @@ public without sharing class AlterarDataReservaUseCase
     private static String validarPontuacao(Integer diferencaPontuacao, Boolean isGreaterThanOrEqualZero, Integer qtdDiariasDevolvidas) 
     {
         String msgRetorno;
-        if(!isGreaterThanOrEqualZero)
+        if(!isGreaterThanOrEqualZero && diferencaPontuacao != 0)
         {
             msgRetorno = String.format(Label.msgAlterarReservaPontuacaoMenor, 
                         new List<String>{String.valueOf(Math.abs(diferencaPontuacao)), String.valueOf(qtdDiariasDevolvidas)});

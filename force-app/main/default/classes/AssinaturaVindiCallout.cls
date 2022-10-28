@@ -45,6 +45,25 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  public SubscriptionResponse atualizar(PaymentProfile IdPerfilPagamento, String assinaturaId) {
+
+    PaymentProfile payment = new PaymentProfile();
+    payment.id = IdPerfilPagamento.id;
+    Subscription assinatura = new Subscription();
+    assinatura.payment_profile = payment;
+
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('AtualizaAssinaturaVindi')
+      .addPath(assinaturaId)
+      .setBody((JSON.serialize(assinatura)))
+      .send();
+
+      SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      return subscriptionResponse;
+  }
+
   public SubscriptionResponse obterAssinatura(String assinaturaId) {
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
@@ -111,6 +130,8 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         public Boolean criouAssinaturaComSucesso () {
             return subscription != null;
         }
+
+        public Boolean falhaNaChamada() {return errors?.size() > 0;}
     }
 
   public virtual class Subscription {
@@ -249,6 +270,12 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
   public class PaymentProfile {
       public String id { get; set; }
+
+      public PaymentProfile converterDa (String IdPerfilPagamento) {
+        PaymentProfile payment = new PaymentProfile();
+        payment.id = IdPerfilPagamento;
+        return payment;
+      }
   }
 
   public class SubscriptionUpdateDueDay extends Subscription {

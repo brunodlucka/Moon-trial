@@ -109,7 +109,27 @@ public class ContractRepository extends AbstractRepository {
                         WHERE Id IN: contractIds];
     }
 
-    public List<Contract> obterCasosParaCongelamentoPor(List<String> contractIds) {
+    // public List<Contract> obterCasosParaCongelamentoPor(List<String> contractIds) {
+    //     return [SELECT Id,
+    //                     AccountId,
+    //                     ContractTerm,
+    //                     Contrato_Pai__c,
+    //                     Contrato_Pai__r.Name,
+    //                     Id_Assinatura_SAP__c,
+    //                     ContractNumber,
+    //                     SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
+    //                     SBQQ__Quote__c,
+    //                     StartDate,
+    //                     EndDate,
+    //                     Status,
+    //                     Data_de_cancelamento__c
+    //                     FROM Contract
+    //                     WHERE Id IN: contractIds
+    //                     AND Data_inicio_congelamento__c = null];
+    //                     // AND Congelamento_realizado__c = false];
+    // }
+
+    public List<Contract> obterCasosParaCongelamentoPor(Id accountId) {
         return [SELECT Id,
                         AccountId,
                         ContractTerm,
@@ -121,12 +141,10 @@ public class ContractRepository extends AbstractRepository {
                         SBQQ__Quote__c,
                         StartDate,
                         EndDate,
-                        Congelamento_realizado__c,
                         Status,
                         Data_de_cancelamento__c
                         FROM Contract
-                        WHERE Id IN: contractIds
-                        AND Congelamento_realizado__c = false];
-    }
-
+                        WHERE AccountId =: accountId
+                        AND Data_inicio_congelamento__c = null];
+    }    
 }

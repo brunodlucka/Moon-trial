@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>Limite_de_desconto_de_retencao__mdt.Valor_do_desconto__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Limite_data_de_cr_dito.Limite_data_de_credito</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>Limite_data_de_cr_dito__mdt</members>
-		<name>CustomObject</name>
-	</types>
-	<version>55.0</version>
+    <types>
+        <members>Mel</members>
+        <name>Bot</name>
+    </types>
+    <types>
+        <members>ChatBot_Gerenciador_de_tentativas</members>
+        <name>Flow</name>
+    </types>
+    <version>55.0</version>
 </Package>

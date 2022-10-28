@@ -5,6 +5,8 @@ import msgAlterarReservaPontuacaoMaiorSucesso from '@salesforce/label/c.msgAlter
 import msgAlterarReservaPontuacaoMenorSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoMenorSucesso';
 import msgAlterarReservaPontuacaoIgualSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoIgualSucesso';
 import msgAlterarReservaTituloSucesso from '@salesforce/label/c.msgAlterarReservaTituloSucesso';
+import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
+
 import { NavigationMixin } from 'lightning/navigation';  
 
 export default class ModalAlterarReservaEditarDataMensagem extends NavigationMixin(LightningElement) {
@@ -25,6 +27,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     showSpinner = false;
     showCloseButton = true;
     listaAssinaturas = [];
+    comunidade = false;
     
     labels = {
         msgAlterarReservaPeriodoDisponibilidade,
@@ -37,6 +40,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         console.log('>>>>>>>>>>> this.diferencaPontuacao: '+this.diferencaPontuacao);
         console.log('>>>>>>>>>>> this.ativosDevolvidos: '+JSON.stringify(this.ativosDevolvidos));
         console.log('>>>>>>>>>>> this.informacoesDaReserva: '+JSON.stringify(this.informacoesDaReserva));
+        this.getComunidade();
 
         if(this.assinaturasAtivas != null)
         {
@@ -54,8 +58,11 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         {
             this.alterarReserva();
         }
-
     }
+    
+    async getComunidade(){
+        this.comunidade = await isCommunity();
+    } 
 
     modalIsOpen = {
         modalAlterarReservaDataMsgIsOpen : true,
@@ -71,7 +78,8 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     refreshPageOnClick()
     {                       
         this.showSpinner = true;
-        if(this.isCommunity()){
+        if(this.comunidade)
+        {
             this.navegarParaMinhaReservasComunidade();
         }
         else{                
@@ -84,7 +92,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
-                name: 'Minhas_Reservas__c'
+                name: 'Home'
             }
         });
     }   
@@ -94,12 +102,12 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
 			type: 'standard__recordPage',
 			attributes: {
 				recordId: this.informacoesDaReserva._recordId,
-				actionName: 'view'
+                objectApiName: 'Resgate__c',
+				actionName: 'view',
+                nooverride: 1
 			}
 		});
     }
-
-    isCommunity() {return this.informacoesDaReserva.numeroDaReserva != undefined;}
 
     criadorEventosModal() {
         const modalEvents = new CustomEvent('modalmensagemevt', {

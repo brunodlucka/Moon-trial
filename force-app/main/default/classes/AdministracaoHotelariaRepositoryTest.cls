@@ -339,23 +339,23 @@ public class AdministracaoHotelariaRepositoryTest {
         System.assertEquals(pais.Ativo__c,true);
         System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
         insert pais;
-        
+
         Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
         System.assert(estado != null);
-        insert estado;        
-        
+        insert estado;
+
         Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('São Paulo', estado.Id);
         System.assert(cidade != null);
         insert cidade;
-        
+
         Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Hotel Teste', cidade.id);
         insert hotel;
-        
+
         AdministracaoHotelariaRepository repo = new AdministracaoHotelariaRepository();
         hotel = repo.obterPorCodigoDoHotel(739193);
         System.assert(hotel != null);
     }
-    
+
     @isTest
     static void deveObterPaises() {
         Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
@@ -369,5 +369,77 @@ public class AdministracaoHotelariaRepositoryTest {
         
         System.assert(paises != null);
         System.assert(mapPaises.get('810416') != null);
+    }
+
+    @isTest
+    static void obterTodosOsHoteisAtivosTest() {
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        System.assert(pais != null);
+        System.assertEquals(pais.Ativo__c,true);
+        System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
+        insert pais;
+
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        System.assert(estado != null);
+        insert estado;
+
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Guarulhos', estado.Id);
+		System.assert(cidade != null);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Grand Hyatt', cidade.Id);
+        insert hotel;
+
+        List<Administracao_Hotelaria__c> hoteis = new AdministracaoHotelariaRepository().obterTodosOsHoteisAtivos();
+
+        System.assert(!hoteis.isEmpty());
+    }
+
+    @isTest
+    static void obterHoteisAtivosPeloCodigoDaCidadeTest() {
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        System.assert(pais != null);
+        System.assertEquals(pais.Ativo__c,true);
+        System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
+        insert pais;
+
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        System.assert(estado != null);
+        insert estado;
+
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Guarulhos', estado.Id);
+		System.assert(cidade != null);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Grand Hyatt', cidade.Id);
+        insert hotel;
+
+        List<Administracao_Hotelaria__c> hoteis = new AdministracaoHotelariaRepository().obterHoteisAtivosPeloCodigoDaCidade(cidade.Id_da_cidade_Omnibees__c);
+
+        System.assert(!hoteis.isEmpty());
+    }
+
+    @isTest
+    static void obterHoteisAtivosPeloCodigoDoHotelTest() {
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        System.assert(pais != null);
+        System.assertEquals(pais.Ativo__c,true);
+        System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
+        insert pais;
+
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        System.assert(estado != null);
+        insert estado;
+
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Guarulhos', estado.Id);
+		System.assert(cidade != null);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Grand Hyatt', cidade.Id);
+        insert hotel;
+
+        List<Administracao_Hotelaria__c> hoteis = new AdministracaoHotelariaRepository().obterHoteisAtivosPeloCodigoDoHotel(hotel.Id_do_Hotel_Omnibees__c);
+
+        System.assert(!hoteis.isEmpty());
     }
 }

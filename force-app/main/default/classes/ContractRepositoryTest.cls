@@ -73,16 +73,16 @@ public class ContractRepositoryTest {
        System.assert(contratos.size() != 0);
     }
     
-    @isTest
-    public static void obterCasosParaCongelamentoPorTest() {
-      	Contract contrato = [SELECT ID, Congelamento_realizado__c FROM Contract];
-        		 contrato.Congelamento_realizado__c = false;
-        update contrato;
+    // @isTest
+    // public static void obterCasosParaCongelamentoPorTest() {
+    //   	Contract contrato = [SELECT ID, Congelamento_realizado__c FROM Contract];
+    //     		 contrato.Congelamento_realizado__c = false;
+    //     update contrato;
         
-        Test.startTest();
-        List<Contract> contratosResultado = new ContractRepository().obterCasosParaCongelamentoPor(new List<String>{contrato.Id});
-        Test.stopTest();
+    //     Test.startTest();
+    //     List<Contract> contratosResultado = new ContractRepository().obterCasosParaCongelamentoPor(new List<String>{contrato.Id});
+    //     Test.stopTest();
         
-        System.assertEquals(1, contratosResultado.size());
-    }
+    //     System.assertEquals(1, contratosResultado.size());
+    // }
 }

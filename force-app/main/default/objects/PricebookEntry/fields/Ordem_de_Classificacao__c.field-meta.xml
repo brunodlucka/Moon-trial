@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ordem_de_Classificacao__c</fullName>
+    <description>13/12/21 - Gabriel Oliveira
+Campo fórmula que exibe a ordem de classificação cadastrada no registro do Produto (Product2)</description>
+    <externalId>false</externalId>
+    <formula>Product2.SBQQ__SortOrder__c</formula>
+    <label>Ordem de Classificação</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
