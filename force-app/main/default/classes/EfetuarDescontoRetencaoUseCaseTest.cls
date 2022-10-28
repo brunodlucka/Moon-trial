@@ -112,9 +112,8 @@ public class EfetuarDescontoRetencaoUseCaseTest {
         efetuarDesconto.executar(Input);  
         Test.stopTest();
         
-        Case casoAtualizado = [SELECT Id, Status, Desconto__c, Ciclos_descontados__c, RecordTypeId FROM Case];
-        System.assertEquals( 'Finalizado' , casoAtualizado.Status);
-        System.assertEquals( 8.00 , casoAtualizado.Desconto__c);
-    	System.assertEquals( 3 , casoAtualizado.Ciclos_descontados__c);
+        Case casoAtualizado = [SELECT Id, Status, Desconto__c, Ciclos_descontados__c, RecordTypeId, Assinatura__c FROM Case];
+        System.assertEquals( 'Novo' , casoAtualizado.Status);
+        System.assertEquals( assinatura.Id , casoAtualizado.Assinatura__c);
     }
 }
