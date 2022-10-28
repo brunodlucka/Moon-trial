@@ -9,6 +9,7 @@ public class CaseRepository extends AbstractRepository {
         List<Case> casos = [
             SELECT Id,
                 CaseNumber,
+                Desconto_aprovado__c,
                 AccountId,
                 Account.Id,
                 Account.Name,
