@@ -95,6 +95,11 @@
                 <default>false</default>
                 <label>Integração Omnibees</label>
             </value>
+            <value>
+                <fullName>Erro ao Enviar E-mail</fullName>
+                <default>false</default>
+                <label>Erro ao Enviar E-mail</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
