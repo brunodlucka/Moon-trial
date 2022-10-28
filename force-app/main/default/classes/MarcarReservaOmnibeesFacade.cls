@@ -290,6 +290,7 @@ public class MarcarReservaOmnibeesFacade {
                     // Integer idDoQuarto = roomRate.RoomID;
                     // Integer idDaTarifa = roomRate.RatePlanID;
                     // String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+                  
                     OmnibeesData.OccupationFor occupationFor = roomRate.TPA_Extensions.OccupationFor;
                     String chaveDeRoomRate = criarChaveDeRoomRate(roomRate.RoomID, roomRate.RatePlanID, occupationFor.Adults,  
                                                                   occupationFor.Childs, roomRate.getAmountIncludingMarkup(), roomRate.getAmountIsPackage());
@@ -320,8 +321,6 @@ public class MarcarReservaOmnibeesFacade {
         private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, 
                                                     Integer qtdCriancas, Boolean amountIncludingMarkup, Boolean amountIsPackage) {
             String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa, qtdAdultos,  qtdCriancas, amountIncludingMarkup, amountIsPackage);
-            system.debug('>>>>>>>> obterRoomRate chaveDeRoomRate: '+chaveDeRoomRate);
-
             return mapaDeRoomRate.get(chaveDeRoomRate);
         }
 
@@ -335,7 +334,7 @@ public class MarcarReservaOmnibeesFacade {
 
             return (chave1 + chave2);
         }
-
+        
         /***********************************************/
         /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
         /***********************************************/

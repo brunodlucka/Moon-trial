@@ -120,6 +120,7 @@
                             </tbody>
                         </table>
                     </lightning-layout-item>
+
                     <!-- Body - Lista quartos --> 
                     <lightning-layout-item size="12" style="padding-top: 20px;">
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
@@ -237,7 +238,6 @@
                     </lightning-layout-item>
                 </lightning-layout>
             </template>
-
             <!-- Versao Mobile -->
             <template if:true={isMobile}>
                 <lightning-layout multiple-rows class="slds-m-around_large marginTela">
@@ -457,7 +457,20 @@
     </div>
 
     <!-- Modais -->
+    <template if:true={modalAlterarReservaIsOpen}>
+         <c-modal-alterar-reserva onmodalevt={fechaModais} erro={erroAlteracao}></c-modal-alterar-reserva>
+    </template>
 
+    <template if:true={editarCheckinCheckout}>
+        <c-modal-alterar-reserva-editar-data 
+            onbotaoalteradataevent={fechaModais} 
+            informacoes-da-reserva={parametrosEntradaAlterarReservas}
+            hotel={hotel} 
+            quantidade-adultos={quantidadeAdultos} 
+            quantidade-criancas={quantidadeCriancas} 
+            quantidade-quartos={quantidadeQuartos}>
+        </c-modal-alterar-reserva-editar-data>
+    </template>
     <template if:true={exibirModalDeCancelamento}>
         <c-modal-cancelar-reserva
             resgate={resgate}

@@ -1110,10 +1110,15 @@ public class OmnibeesData {
 
     public class PersonName {
         public String GivenName;
+        public String Surname;
 
         public void setGivenName (String givenName) {
             this.GivenName = givenName;
         }
+
+        public void setSurname (String surname) {
+            this.Surname = surname;
+        }        
     }
 
     public class HotelResModifiesType {
