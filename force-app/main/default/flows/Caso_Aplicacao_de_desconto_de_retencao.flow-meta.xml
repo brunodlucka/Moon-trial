@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Alerta_de_email_para_aprovar_desconto</name>
-        <label>Alerta de email para aprovar desconto</label>
+        <name>Alerta_de_Email_para_desconto_de_retencao</name>
+        <label>Alerta de Email para desconto de retenção</label>
         <locationX>50</locationX>
         <locationY>1718</locationY>
-        <actionName>Case.Alerta_de_email_para_aprovar_desconto</actionName>
+        <actionName>Case.Alerta_de_Email_para_desconto_de_retencao</actionName>
         <actionType>emailAlert</actionType>
         <connector>
             <targetReference>Tela_Sucesso</targetReference>
@@ -431,7 +431,7 @@
         <locationX>50</locationX>
         <locationY>1598</locationY>
         <connector>
-            <targetReference>Alerta_de_email_para_aprovar_desconto</targetReference>
+            <targetReference>Alerta_de_Email_para_desconto_de_retencao</targetReference>
         </connector>
         <inputReference>obterCaso</inputReference>
     </recordUpdates>
