@@ -45,6 +45,7 @@ public class ConfiguracaoEmpresaUtils {
     public static final String GERAL_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Geral').getRecordTypeId();
     public static final String MANUTENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Manutencao_de_Assinatura').getRecordTypeId();
     public static final String RESERVAS_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Reservas').getRecordTypeId();
+    public static final String RETENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Retencao').getRecordTypeId();
 
     //Tipos de registro Contato
     public static final String DEPENDENTE_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Dependente').getRecordTypeId();

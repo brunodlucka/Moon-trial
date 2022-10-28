@@ -3,30 +3,38 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     private static final String DOC_TYPE = 'C';
     private static final String REMARKS = 'ABATIMENTO TX.MANUTENÇÃO';
     private static final String CASHACCOUNT = '441010002';
-    private static final String INVOICETYPE = 'InvoiceType';
+    private static final String INVOICETYPE = 'it_Invoice';
     private static final String DISTRIBUTIONRULE = '11212200';
 
     PagamentosRecebidosSAPCallout pagamentosRecebidosSAPCallout;
     Log log;
-    Account conta;
+    SBQQ__Subscription__c assinatura;
+    AccountRepository contaRepo;
+    QuoteLineRepository quoteLineRepo;
     String categoriaSap;
+    EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros;
 
-    public GerarDescontoDeRetencaoSAPUseCase(Account conta) {
-        this.conta = conta;
+    public GerarDescontoDeRetencaoSAPUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros) {
+        this.assinatura = assinatura;
         this.log = log;
+        this.parametros = parametros;
         this.pagamentosRecebidosSAPCallout = new PagamentosRecebidosSAPCallout(log);
+        this.contaRepo = new AccountRepository();
+        this.quoteLineRepo = new QuoteLineRepository();
     }
 
     public void iniciar() {
         try {
+            Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
+            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(conta));
+            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosdDescontados, parametros.cycles, linha));
         } catch (Exception ex) {
             new Log().excecao(ex);
         }
     }
 
-    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(Account conta) {
+    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(SBQQ__Subscription__c assinatura, Account conta, Decimal descontoAplicado, Decimal ciclosdDescontados, Integer cycles, SBQQ__QuoteLine__c linha) {
         PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
         PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
 
@@ -37,12 +45,12 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.DueDate = String.valueOf(Datetime.now());
         desconto.Remarks = REMARKS;
         desconto.CashAccount = CASHACCOUNT;
-        desconto.CashSum = 220.36;// Valor do desconto em montante. Deverá ser o resultado do cálculo [Valor do campo "Desconto a ser aplicado"] / [100] * [Valor do campo "Ciclos a serem descontados"] / [Valor do campo "product_items -> cycles" retornado da consulta [GET] https://sandbox-app.vindi.com.br/api/v1/subscriptions/id] * [Valor do campo "Valor_Total_Bruto_da_Assinatura__c" do registro de Inscrição que está recebendo o desconto].
-        desconto.JournalRemarks = 'Desconto de retenção na assinatura X';  // Deverá ser enviado "Desconto de retenção na assinatura X", onde "X" deverá ser substituído pelo campo Name do registro de Inscrição que está recebendo o desconto.
+        desconto.CashSum = ((descontoAplicado/100) * (ciclosdDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
+        desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
-        paymentInvoices.DocEntry = '5017153';  // Campo DocEntry__c do registro de Linha de Cotação relacionado à Inscrição (por meio do campo SBQQ__OriginalQuoteLine__c) que está recebendo o desconto.
+        paymentInvoices.DocEntry = linha.DocEntry__c;
         paymentInvoices.InvoiceType = INVOICETYPE;
-        paymentInvoices.SumApplied = 220.36;
+        paymentInvoices.SumApplied = desconto.CashSum;
         paymentInvoices.InstallmentId = UM;
         paymentInvoices.DistributionRule = DISTRIBUTIONRULE;
 
