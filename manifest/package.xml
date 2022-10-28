@@ -1,12 +1,62 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>Mel</members>
-        <name>Bot</name>
+        <members>AvaliacaoDeAtendimentoURAController</members>
+        <members>AvaliacaoDeAtendimentoURAControllerTest</members>
+        <members>AvaliacaoDeAtendimentoUseCase</members>
+        <members>AvaliacaoDeAtendimentoUseCaseTest</members>
+        <members>EmailDeVoucherDeReservaUraController</members>
+        <members>EmailDeVoucherDeReservaUraControllerTest</members>
+        <members>EmailDeVoucherDeReservaUraUseCase</members>
+        <members>EmailDeVoucherDeReservaUraUseCaseTest</members>
+        <members>Log</members>
+        <members>LogTest</members>
+        <members>AdimplenciaController</members>
+        <members>AdimplenciaControllerTest</members>
+        <members>CaseFactory</members>
+        <members>CaseFactoryTest</members>
+        <members>CasePickListsValues</members>
+        <members>CasePickListsValuesTest</members>
+        <members>ControleAdimplenciaVindiUseCase</members>
+        <members>EmailDeBoletos</members>
+        <members>EmailDeBoletosTest</members>
+        <members>EnvioDeBoletosController</members>
+        <members>EnvioDeBoletosControllerTest</members>
+        <members>EnvioDeBoletosUseCase</members>
+        <members>EnvioDeBoletosUseCaseTest</members>
+        <members>RedefinirSenhaDeComunidadeController</members>
+        <members>RedefinirSenhaDeComunidadeControllerTest</members>
+        <members>RedefinirSenhaDeComunidadeUseCase</members>
+        <members>RedefinirSenhaDeComunidadeUseCaseTest</members>
+        <members>ReemissaoDeCobrancaAbertaVindiFacade</members>
+        <members>ReemissaoDeCobrancaAbertaVindiFacadeTest</members>
+        <members>RestUtil</members>
+        <members>RestUtilTest</members>
+        <members>StaticResourceRepository</members>
+        <members>StaticResourceRepositoryTest</members>
+        <members>StatusCode</members>
+        <members>StatusCodeTest</members>
+        <members>UserRepository</members>
+        <members>UserRepositoryTest</members>
+        <name>ApexClass</name>
     </types>
     <types>
-        <members>ChatBot_Gerenciador_de_tentativas</members>
+        <members>Activity</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Log__c.Tipo__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Lead_Subflow_Bloquear_cria_o_de_Leads_com_mesmo_Email</members>
         <name>Flow</name>
+    </types>
+    <types>
+        <members>GetChargesInternalServerError</members>
+        <members>ModeloDoEmailDeBoletoEmLoteItem</members>
+        <members>ModeloDoEmailDeBoletoEmLotePai</members>
+        <name>StaticResource</name>
     </types>
     <version>55.0</version>
 </Package>
