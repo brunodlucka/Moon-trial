@@ -66,7 +66,6 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
                 if(produtoExistente(billItem, this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c)) {
                     System.debug('entrou');
                     incrementarCiclosPagos(billItem);
-                    // this.fatura.ciclosPagos++;
                     this.fatura.valorPago += Decimal.valueOf(billItem.amount);
                 }
             }
