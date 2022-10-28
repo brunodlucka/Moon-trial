@@ -131,7 +131,7 @@
         <locationX>221</locationX>
         <locationY>457</locationY>
         <defaultConnector>
-            <targetReference>MsgEscolhaDeContrato</targetReference>
+            <targetReference>ObterAssinaturas</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Escolheu contrato</defaultConnectorLabel>
         <rules>
@@ -356,7 +356,7 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
                     <elementReference>ObterAssinaturasParaCongelamento.informacoesAssinaturas</elementReference>
                 </value>
             </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
@@ -378,26 +378,6 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>MsgEscolhaDeContrato</name>
-        <label>MsgConfirmacaoEscolhaDeContrato</label>
-        <locationX>497</locationX>
-        <locationY>581</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>ObterAssinaturas</targetReference>
-        </connector>
-        <fields>
-            <name>PrimeiraMsgDeEscolhaDoContrato</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(36, 36, 36); font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, system-ui, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Web&amp;quot;, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Após selecionar um contrato, não será possível alterar a seleção.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(36, 36, 36); font-family: -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, system-ui, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Web&amp;quot;, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Caso tenha selecionado incorretamente, favor fechar o fluxo e iniciar o processo novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>

@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Alerta_de_Email_para_desconto_de_retencao</name>
         <label>Alerta de Email para desconto de retenção</label>
-        <locationX>50</locationX>
-        <locationY>1718</locationY>
+        <locationX>314</locationX>
+        <locationY>1838</locationY>
         <actionName>Case.Alerta_de_Email_para_desconto_de_retencao</actionName>
         <actionType>emailAlert</actionType>
         <connector>
@@ -21,8 +21,8 @@
     <actionCalls>
         <name>Aprovacao_de_desconto</name>
         <label>Aprovação de desconto</label>
-        <locationX>578</locationX>
-        <locationY>1598</locationY>
+        <locationX>842</locationX>
+        <locationY>1718</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -52,8 +52,8 @@
     <actionCalls>
         <name>Efetuar_desconto_de_retencao</name>
         <label>Efetuar desconto de retenção</label>
-        <locationX>50</locationX>
-        <locationY>1358</locationY>
+        <locationX>314</locationX>
+        <locationY>1478</locationY>
         <actionName>EfetuarDescontoDeRetencaoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -97,8 +97,8 @@
     <actionCalls>
         <name>Obter_assinatura_Vindi</name>
         <label>Obter assinatura Vindi</label>
-        <locationX>314</locationX>
-        <locationY>638</locationY>
+        <locationX>578</locationX>
+        <locationY>758</locationY>
         <actionName>ObterAssinaturaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -117,8 +117,8 @@
     <assignments>
         <name>Atribuir_campos_do_caso</name>
         <label>Atribuir campos do caso</label>
-        <locationX>578</locationX>
-        <locationY>1358</locationY>
+        <locationX>842</locationX>
+        <locationY>1478</locationY>
         <assignmentItems>
             <assignToReference>obterCaso.RecordTypeId</assignToReference>
             <operator>Assign</operator>
@@ -182,8 +182,8 @@
     <assignments>
         <name>Copia_1_de_Atribuir_campos_do_caso</name>
         <label>Atribuir campos do caso</label>
-        <locationX>50</locationX>
-        <locationY>1478</locationY>
+        <locationX>314</locationX>
+        <locationY>1598</locationY>
         <assignmentItems>
             <assignToReference>obterCaso.Desconto__c</assignToReference>
             <operator>Assign</operator>
@@ -224,10 +224,35 @@
         </connector>
     </assignments>
     <decisions>
+        <name>Cliente_possui_assinaturas_elegiveis</name>
+        <label>Cliente possui assinaturas elegíveis?</label>
+        <locationX>314</locationX>
+        <locationY>518</locationY>
+        <defaultConnector>
+            <targetReference>Tela_incial</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>Nao_cliente_possui_assinaturas_elegiveis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterAssinaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_sem_assinatura</targetReference>
+            </connector>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Desconto_necessita_de_aprovacao</name>
         <label>Desconto necessita de aprovação?</label>
-        <locationX>314</locationX>
-        <locationY>1118</locationY>
+        <locationX>578</locationX>
+        <locationY>1238</locationY>
         <defaultConnector>
             <targetReference>Tela_aprovacao_do_gestor</targetReference>
         </defaultConnector>
@@ -285,8 +310,8 @@
     <recordLookups>
         <name>Obter_assinatura</name>
         <label>Obter assinatura</label>
-        <locationX>314</locationX>
-        <locationY>878</locationY>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_limite_de_desconto_de_retencao</targetReference>
@@ -306,8 +331,8 @@
     <recordLookups>
         <name>Obter_limite_de_desconto_de_retencao</name>
         <label>Obter limite de desconto de retenção</label>
-        <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationX>578</locationX>
+        <locationY>1118</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Desconto_necessita_de_aprovacao</targetReference>
@@ -359,7 +384,7 @@
         <locationY>398</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Tela_incial</targetReference>
+            <targetReference>Cliente_possui_assinaturas_elegiveis</targetReference>
         </connector>
         <filterLogic>(1) AND (2) AND (3 OR 4)</filterLogic>
         <filters>
@@ -418,8 +443,8 @@
     <recordUpdates>
         <name>Atualizar_caso</name>
         <label>Atualizar caso</label>
-        <locationX>578</locationX>
-        <locationY>1478</locationY>
+        <locationX>842</locationX>
+        <locationY>1598</locationY>
         <connector>
             <targetReference>Aprovacao_de_desconto</targetReference>
         </connector>
@@ -428,8 +453,8 @@
     <recordUpdates>
         <name>Copia_1_de_Atualizar_Caso</name>
         <label>Atualizar caso</label>
-        <locationX>50</locationX>
-        <locationY>1598</locationY>
+        <locationX>314</locationX>
+        <locationY>1718</locationY>
         <connector>
             <targetReference>Alerta_de_Email_para_desconto_de_retencao</targetReference>
         </connector>
@@ -439,8 +464,8 @@
     <screens>
         <name>Informacoes_da_assinatura</name>
         <label>Informações da assinatura</label>
-        <locationX>314</locationX>
-        <locationY>758</locationY>
+        <locationX>578</locationX>
+        <locationY>878</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -601,8 +626,8 @@
     <screens>
         <name>Tela_aprovacao_do_gestor</name>
         <label>Tela aprovação do gestor</label>
-        <locationX>578</locationX>
-        <locationY>1238</locationY>
+        <locationX>842</locationX>
+        <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -622,8 +647,8 @@
     <screens>
         <name>tela_Concluir_Processo_De_Aplica_o_De_Desconto</name>
         <label>Tela concluir processo de aplicação de desconto</label>
-        <locationX>50</locationX>
-        <locationY>1238</locationY>
+        <locationX>314</locationX>
+        <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -643,8 +668,8 @@
     <screens>
         <name>Tela_incial</name>
         <label>Tela incial</label>
-        <locationX>314</locationX>
-        <locationY>518</locationY>
+        <locationX>578</locationX>
+        <locationY>638</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -709,10 +734,27 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Tela_sem_assinatura</name>
+        <label>Tela sem assinatura</label>
+        <locationX>50</locationX>
+        <locationY>638</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>msgSemAssinatura</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(205, 89, 55); font-size: 14px;&quot;&gt;O cliente não possui assinaturas elegíveis para a aplicação do desconto de retenção.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Tela_Sucesso</name>
         <label>Tela de sucesso</label>
-        <locationX>50</locationX>
-        <locationY>1838</locationY>
+        <locationX>314</locationX>
+        <locationY>1958</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -728,8 +770,8 @@
     <screens>
         <name>TelaFalha</name>
         <label>Tela de falha</label>
-        <locationX>314</locationX>
-        <locationY>1478</locationY>
+        <locationX>578</locationX>
+        <locationY>1598</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -745,8 +787,8 @@
     <screens>
         <name>TelaSolicitacaoEnviada</name>
         <label>Tela de solicitação enviada</label>
-        <locationX>578</locationX>
-        <locationY>1718</locationY>
+        <locationX>842</locationX>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
