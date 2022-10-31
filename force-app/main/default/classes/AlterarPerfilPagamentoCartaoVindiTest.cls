@@ -68,6 +68,15 @@
         request.Company_DB_Login_SAP__c = 'J@rv15@GM';
         requests.add(request);
         
+        request = new Request_Parameters__c();
+        request.Name = 'AtualizaAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'PUT';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+        
         insert requests;
         
         Account conta = TestUtils.criarConta(true);
@@ -105,6 +114,11 @@
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+        
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PutAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock);
+
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         

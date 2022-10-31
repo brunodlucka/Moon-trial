@@ -6,6 +6,7 @@
 public virtual class EnvioDadosBancarioVindiUseCase {
 
     protected ClienteVindiCallout clienteVindiCallout;
+    protected AssinaturaVindiCallout assinaturaVindiCallout;
     protected PerfilPagamentoVindiCallOut perfilPagamentoCallOut;
 
     protected ParametrosProcesso parametrosProcesso;
@@ -31,6 +32,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         this.opportunityRepo = new OpportunityRepository();
         this.contactRepo = new ContactRepository();
         this.clienteVindiCallout = new ClienteVindiCallout();
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout();
         this.perfilPagamentoCallOut = new PerfilPagamentoVindiCallOut();
         this.resposta = new Resposta();
     }
