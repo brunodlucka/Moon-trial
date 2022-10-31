@@ -10,37 +10,46 @@
 *  ---------------------------------------------------------------------------
 */ 
 public class ExecutarBatchSincronizacaoAdmHotel {
-        
-    public ExecutarBatchSincronizacaoAdmHotel(ApexPages.StandardSetController controller) {   
-    }         
-    
-    public static void  executaBatchOmnibees() {
-    	//Integer parametroQtdeRegistrosProcessarPorBatchEstados = ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates();
-		Id IdBatchEstados;
-        
-        IF(!FeatureManagement.checkPermission('Administracao_Hotelaria_Sincronizacao')){return;}
-    	
-        AsyncApexJob[] jobs = [select id from AsyncApexJob where status='Processing' AND ApexClass.Name IN ('BatchInternationalStates','BatchInternationalHotels','BatchSincronizacaoHoteisSAP') AND JobType='BatchApex'];
 
-        if (jobs==null || jobs.size()==0) {
+    public static final String ADM_HOTELARIA_SINCRONIZACAO = 'Administracao_Hotelaria_Sincronizacao';
+
+    public ExecutarBatchSincronizacaoAdmHotel(ApexPages.StandardSetController controller) {}
+
+    public Boolean getTemPermissao() {
+        return FeatureManagement.checkPermission(ADM_HOTELARIA_SINCRONIZACAO);
+    }
+
+    public static void executaBatchOmnibees() {
+        //Integer parametroQtdeRegistrosProcessarPorBatchEstados = ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates();
+        Id idBatchEstados;
+
+        if(!FeatureManagement.checkPermission(ADM_HOTELARIA_SINCRONIZACAO)){return;}
+
+        List<AsyncApexJob> jobs = obterTrabalhosDoApexEmExecucao();
+
+        if (jobs == null || jobs.isEmpty()) {
             BatchInternationalStates batchEstados = new BatchInternationalStates();
-            //IdBatchEstados = Database.executeBatch(batchEstados, parametroQtdeRegistrosProcessarPorBatchEstados);
-            IdBatchEstados = Database.executeBatch(batchEstados, 4);
+            //idBatchEstados = Database.executeBatch(batchEstados, parametroQtdeRegistrosProcessarPorBatchEstados);
+            idBatchEstados = Database.executeBatch(batchEstados, 4);
         }
     }
 
-    public static void  executaBatchSAP() {
-    	//Integer parametroQtdeRegistrosProcessarPorBatchEstados = ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates();
-		Id IdBatchHoteisSAP;
-        
-        IF(!FeatureManagement.checkPermission('Administracao_Hotelaria_Sincronizacao')){return;}
-    	
-        AsyncApexJob[] jobs = [select id from AsyncApexJob where status='Processing' AND ApexClass.Name IN ('BatchInternationalStates','BatchInternationalHotels','BatchSincronizacaoHoteisSAP') AND JobType='BatchApex'];
+    public static void executaBatchSAP() {
+        //Integer parametroQtdeRegistrosProcessarPorBatchEstados = ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates();
+        Id idBatchHoteisSAP;
 
-        if (jobs==null || jobs.size()==0) {
+        if(!FeatureManagement.checkPermission(ADM_HOTELARIA_SINCRONIZACAO)){return;}
+
+        List<AsyncApexJob> jobs = obterTrabalhosDoApexEmExecucao();
+
+        if(jobs == null || jobs.isEmpty()) {
             BatchSincronizacaoHoteisSAP batchHoteisSAP = new BatchSincronizacaoHoteisSAP();
-            IdBatchHoteisSAP = Database.executeBatch(batchHoteisSAP, 50);
+            idBatchHoteisSAP = Database.executeBatch(batchHoteisSAP, 50);
         }
-    }    
-    
+    }
+
+    private static List<AsyncApexJob> obterTrabalhosDoApexEmExecucao() {
+        return [SELECT Id FROM AsyncApexJob WHERE status='Processing' AND ApexClass.Name IN ('BatchInternationalStates','BatchInternationalHotels','BatchSincronizacaoHoteisSAP') AND JobType='BatchApex'];
+    }
+
 }
