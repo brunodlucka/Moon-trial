@@ -79,8 +79,13 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Boolean OnRequestInd = false; //novo
         public Boolean IsModify; //novo
         //public String RequestedCurrency = 'BRL';
-        public Integer MaxResponses = 50    ;
-        public Integer PageNumber = 1;
+
+        // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+        public Integer MaxResponses = ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina();
+        public Integer PageNumber = 1; // será dinâmico, informado pelo front-end
+        public String HotelAvailId; //Identificador da resposta na cache, deverá ser enviado para obter as proximas paginas armazenadas em cache na xnet.
+        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+
         public OmnibeesData.POS POS {get; set;}
     }    
 

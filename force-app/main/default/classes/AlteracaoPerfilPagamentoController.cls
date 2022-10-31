@@ -1,4 +1,4 @@
-public class AlteracaoPerfilPagamentoController {
+public without sharing class AlteracaoPerfilPagamentoController {
     public static final String STATUS_EXCECAO = 'EXCECAO';
     public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor:';
 
@@ -13,7 +13,6 @@ public class AlteracaoPerfilPagamentoController {
             Account conta = new AccountRepository().obterPorId(usuarioLogado.AccountId);
             if(conta == null)
                 throw new GenericException('Não possui Conta!');
-
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(usuarioLogado.AccountId);
             if(contratoPai == null)
                 throw new GenericException('Não possui contrato pai');
