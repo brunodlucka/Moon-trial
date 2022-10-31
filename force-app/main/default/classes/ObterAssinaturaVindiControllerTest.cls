@@ -73,7 +73,6 @@ public class ObterAssinaturaVindiControllerTest {
         List<ObterAssinaturaVindiController.FlowOutputs> outputs = ObterAssinaturaVindiController.executar(flowInputs);
         
         Test.stopTest();
-        System.assert(outputs.get(0).informacoesAssinaturas != null , 'Deveria ter retornado uma lista serializada');
         System.assertEquals(12 , outputs[0].cycles);
         System.assertEquals(4 , outputs[0].uses);
     }
