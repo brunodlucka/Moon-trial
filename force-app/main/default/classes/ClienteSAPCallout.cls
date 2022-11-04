@@ -23,7 +23,6 @@ public class ClienteSAPCallout extends BaseCallOut {
     }
 
     public void cadastrar(Account conta, String formaPagamento, String banco) {
-        System.debug('chegamos no cadastrar conta no SAP');
         Customer cliente = new Customer();
         cliente.converterDa(conta, formaPagamento, banco);
         Map<String,String> header = new Map<String,String>();
@@ -66,6 +65,41 @@ public class ClienteSAPCallout extends BaseCallOut {
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
     }
+
+    // US 2417125 - Benedito Reis Junior - 22/09/2022
+
+    public Boolean cadastrarHotel(Administracao_Hotelaria__c cadastrarHotel) { 
+        Hotel hotel = new Hotel();
+        hotel.converterDados(cadastrarHotel);
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriaClienteSAP')
+            .setBody(JSON.serialize(hotel))
+            .setHeader(header)
+            .send();
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP );
+       return this.responseSucesso();
+    }
+
+    public Boolean atualizarHotel(Administracao_Hotelaria__c atualizarHotel) { 
+        Hotel hotel = new Hotel();
+        hotel.converterDados(atualizarHotel);
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('AtualizaClienteSAP')
+            .addPath(montarPath(atualizarHotel.Name))
+            .setBody(JSON.serialize(hotel))
+            .setHeader(header)
+            .send();
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+        return this.responseSucesso();
+    }
+
+    // Fim - US 2417125 - Benedito Reis Junior - 22/09/2022
 
     public String montarPath(String idSap){
         return '(\'' + idSap + '\')';
@@ -113,7 +147,6 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.County = null;
             enderecoBilling.Country = PAIS;
             enderecoBilling.BPCode = (String)conta.Id_SAP__c;
-            enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
             BPAddress enderecoShipping = new BPAddress();
@@ -129,7 +162,6 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoShipping.County = null;
             enderecoShipping.Country = PAIS;
             enderecoShipping.BPCode = (String)conta.Id_SAP__c;
-            enderecoShipping.RowNum = 1;
             enderecos.add(enderecoShipping);
             this.BPAddresses = enderecos;
         }
@@ -225,4 +257,79 @@ public class ClienteSAPCallout extends BaseCallOut {
         public String BPCode { get; set; }
         public String TaxId4 { get; set; }
     }
+
+    // US 2417125 - Benedito Reis Junior - 22/09/2022
+
+    public class Hotel {
+        private transient final String NOME_ENDERECO_COBRANCA = 'Cobrança';
+        private transient final String NOME_ENDERECO_CORRESPONDENCIA = 'Correspondência';
+        private transient final String CARD_TYPE = 'cSupplier';
+        private transient final Integer GROUP_CODE = 102;
+        private transient final String BUILDING_FLOOR_ROOM = null;
+        private transient final String COUNTY = ' ';
+        private transient final String ENDERECO_COBRANCA = 'bo_BillTo';
+        private transient final String ENDERECO_CORRESPONDENCIA = 'bo_ShipTo';
+        private transient final String STREET_NUMBER = '0';
+        
+
+        public String CardCode { get; set; }
+        public String CardName { get; set; }
+        public String CardType { get; set; }
+        public Integer GroupCode { get; set; }
+        public String Phone1 { get; set; }
+        public String Phone2 { get; set; }
+        public String Cellular { get; set; }
+        public String EmailAddress { get; set; }
+        public List<BPAddress> BPAddresses { get; set; }
+
+        public void converterDados (Administracao_Hotelaria__c hotel) {
+            this.CardCode = hotel.Name; //'AH-888881';
+            this.CardName = hotel.Hotel_Omnibees__c;
+            this.CardType = CARD_TYPE;
+            this.GroupCode = GROUP_CODE;
+            this.Phone1 = hotel.Telefone_contato_1__c == null?null: hotel.Telefone_contato_1__c.length() > 19?null:hotel.Telefone_contato_1__c;
+            this.Phone2 = hotel.Telefone_contato_2__c == null?null: hotel.Telefone_contato_2__c.length() > 19?null:hotel.Telefone_contato_2__c;
+            this.Cellular = hotel.Telefone_contato_2__c == null?null: hotel.Telefone_contato_2__c.length() > 50?null:hotel.Telefone_contato_2__c;
+            this.EmailAddress = hotel.Email_hotel_Omnibees__c == null?null: hotel.Email_hotel_Omnibees__c;
+
+            List<BPAddress> enderecos = new List<BPAddress>();
+            BPAddress enderecoBilling = new BPAddress();
+            enderecoBilling.AddressName = NOME_ENDERECO_COBRANCA;
+            enderecoBilling.Street = hotel.Endereco_do_hotel_Omnibees__c == null?null: hotel.Endereco_do_hotel_Omnibees__c.length() > 100?null:hotel.Endereco_do_hotel_Omnibees__c;
+            enderecoBilling.Block = ' ';
+            enderecoBilling.ZipCode = hotel.CEP_hotel_Omnibees__c == null?null: hotel.CEP_hotel_Omnibees__c.length() > 100?null:hotel.CEP_hotel_Omnibees__c;
+            enderecoBilling.City = hotel.Localizacao__r.Cidade_Omnibees__c == null? null: hotel.Localizacao__r.Cidade_Omnibees__c.length() > 100?null:hotel.Localizacao__r.Cidade_Omnibees__c;
+            enderecoBilling.County = COUNTY;
+            enderecoBilling.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c; // 'BR';  //hotel.Pais_Omnibees__c; // 'BR'; 
+            enderecoBilling.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c; //'SP'; //hotel.Sigla_do_estado_Omnibees__c; //'SP';
+            enderecoBilling.State = enderecoBilling.Country == null? null: enderecoBilling.State;
+            enderecoBilling.BuildingFloorRoom = BUILDING_FLOOR_ROOM;
+            enderecoBilling.AddressType = ENDERECO_COBRANCA;
+            enderecoBilling.StreetNo = STREET_NUMBER;
+            enderecoBilling.RowNum = 0;
+            enderecoBilling.BPCode = hotel.Name;
+
+            enderecos.add(enderecoBilling);
+
+            BPAddress enderecoShipping = new BPAddress();
+            enderecoShipping.AddressName = NOME_ENDERECO_CORRESPONDENCIA;
+            enderecoShipping.Street = hotel.Endereco_do_hotel_Omnibees__c == null?null: hotel.Endereco_do_hotel_Omnibees__c.length() > 100?null:hotel.Endereco_do_hotel_Omnibees__c;
+            enderecoShipping.Block = ' ';
+            enderecoShipping.ZipCode = hotel.CEP_hotel_Omnibees__c == null?null: hotel.CEP_hotel_Omnibees__c.length() > 100?null:hotel.CEP_hotel_Omnibees__c;
+            enderecoShipping.City = hotel.Localizacao__r.Cidade_Omnibees__c == null? null: hotel.Localizacao__r.Cidade_Omnibees__c.length() > 100?null:hotel.Localizacao__r.Cidade_Omnibees__c;
+            enderecoShipping.County = COUNTY;
+            enderecoShipping.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null ? null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c;  // 'BR'; 
+            enderecoShipping.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c; //'SP';
+            enderecoShipping.State = enderecoShipping.Country == null? null: enderecoShipping.State;
+            enderecoShipping.BuildingFloorRoom = BUILDING_FLOOR_ROOM;
+            enderecoShipping.AddressType = ENDERECO_CORRESPONDENCIA;
+            enderecoShipping.StreetNo = STREET_NUMBER;
+            enderecoShipping.RowNum = 1;
+            enderecoShipping.BPCode = hotel.Name;
+            enderecos.add(enderecoShipping);
+            this.BPAddresses = enderecos;
+        }
+    }
+
+    // Fim - US 2417125 - Benedito Reis Junior - 22/09/2022
 }

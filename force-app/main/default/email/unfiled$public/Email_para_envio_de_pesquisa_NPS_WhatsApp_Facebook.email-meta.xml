@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email enviado ao cliente, com atendimento humano pelo chat finalizado, para que possa avaliar o atendimento que acabou de receber.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email para envio de pesquisa NPS WhatsApp/Facebook</name>
+    <style>freeForm</style>
+    <subject>Protocolo de solicitação de caso encerrado</subject>
+    <textOnly>Olá, {!Contact.Name}.
+
+Sua ocorrência foi concluída no dia {!Case.ClosedDate}. Seguem abaixo os dados do atendimento:
+
+Número do protocolo: {!Case.Protocolo__c}
+Descrição: {!Case.Description}.
+
+Caso tenha alguma dúvida, entre em contato conosco pelo telefone 0800 610 3311, pelo Portal do Cliente no site ou no App Montreal Viagens.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -9,5 +9,7 @@ public class IdExternoDeAdministracaodeAssuntosTest {
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.REDEFINICAO_DE_SENHA, 'AS-0041');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.EMISSAO_DE_VOUCHER, 'AS-0080');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES, 'AS-0013');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.ALTERAR_PERIODO_DA_RESERVA, 'AS-0006');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.DESCONTO_DE_RETENCAO, 'AS-0091');
     }
 }

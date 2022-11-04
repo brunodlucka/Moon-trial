@@ -20,6 +20,12 @@ public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancari
              return this.resposta.falhaNaChamada(paymentResponse.errors);
         }
 
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+        if(assinaturaResponse.falhaNaChamada()) {
+            atualizarObjetosObrigatorios();
+            return this.resposta.falhaNaChamada(assinaturaResponse.errors);
+        }
+
         
         return resposta.sucesso();
      }
@@ -38,5 +44,11 @@ public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancari
         request.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(this.parametrosProcesso.banco);
         request.payment_company_code = this.parametrosProcesso.banco;
         return request;
+    }
+
+    private AssinaturaVindiCallout.PaymentProfile montarRequisicao(PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse){
+        AssinaturaVindiCallout.PaymentProfile paymentProfile = new AssinaturaVindiCallout.PaymentProfile();
+        paymentProfile.id = paymentResponse.payment_profile.id;
+        return paymentProfile;
     }
 }

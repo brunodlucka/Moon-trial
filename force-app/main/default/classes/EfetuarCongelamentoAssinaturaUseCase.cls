@@ -51,12 +51,19 @@ public class EfetuarCongelamentoAssinaturaUseCase {
             System.debug('GABRIEL >>>>> descontoResponse >>>>> ' + descontoResponse);
             
             Contract contrato = mapContrato.get(ass.SBQQ__Contract__c);
+            /*CAMPO EXCLUIDO 19-10-2022 
             contrato.Congelamento_realizado__c = true;
+            */
+
             //ass.SBQQ__Contract__r.EndDate = ass.SBQQ__Contract__r.EndDate.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
             contrato.ContractTerm = contrato.ContractTerm + parametroProcesso.quantidadeDeMesesParaCongelamento;
-            contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;  
-            contrato.Data_do_congelamento__c = Date.Today();
+            contrato.Meses_de_congelamento__c = parametroProcesso.quantidadeDeMesesParaCongelamento;
+            contrato.Data_inicio_congelamento__c = Date.today().toStartOfMonth().addMonths(1);
             
+            Date calculoFimCongelamento = contrato.Data_inicio_congelamento__c.addMonths(parametroProcesso.quantidadeDeMesesParaCongelamento);
+            Integer numberOfDays = Date.daysInMonth(calculoFimCongelamento.year(), calculoFimCongelamento.month());
+            contrato.Data_fim_congelamento__c = Date.newInstance(calculoFimCongelamento.year(), calculoFimCongelamento.month(), numberOfDays);
+
             if(!listaContratos.Contains(contrato)){
                 listaContratos.add(contrato);
             }
@@ -64,7 +71,7 @@ public class EfetuarCongelamentoAssinaturaUseCase {
         
         if(!listaContratos.isEmpty()) {
             caso.Status = CasePickListsValues.FINALIZADO;
-            caso.Contrato_filho_congelado__c = listaContratos[0].ContractNumber;
+            caso.Contrato_filho_congelado__c = listaContratos[0].Id;
             caseRepo.atualizar(caso);
             conRepo.atualizar(listaContratos);
         }

@@ -354,6 +354,10 @@ public class MarcarReservaOmnibeesFacade {
     {
         private Integer codigoDoHotel;
         private Boolean temPlanoDuplo;
+        private Boolean isModify;
+
+        private String numeroDaReserva;
+        private String numeroDoQuarto;
 
         private Date dataDeCheckIn;
         private Date dataDeCheckOut;
@@ -402,7 +406,16 @@ public class MarcarReservaOmnibeesFacade {
         }
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
-        }        
+        }
+        public Boolean getIsModify(){
+            return isModify;
+        }
+        public String getNumeroDaReserva(){
+            return numeroDaReserva;
+        }   
+        public String getNumeroDoQuarto(){
+            return numeroDoQuarto;
+        }
     }
 
     public class MarcarReservaOmnibeesFacadeInput {

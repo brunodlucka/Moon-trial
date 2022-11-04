@@ -108,6 +108,38 @@ public class DeletaClienteVindiUseCaseTest {
         List<Account> listaConta = [SELECT ID FROM Account WHERE Type = 'Cliente'];
         System.assertEquals(1,listaConta.size());
     }
+
+    @isTest static void exClienteDeletadoNaVindiNaoPodeTerTipoDaContaAlteradoParaProspect(){
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('DeleteCustomerResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+        
+        Account conta = [SELECT ID, Type, Id_Vindi__c FROM Account LIMIT 1];
+		conta.Id_Vindi__c = '12345';
+        conta.Type = 'Ex-Cliente';
+        update conta;
+        
+        Opportunity op = [SELECT 
+                        Id, 
+                        StageName,
+                        AccountId,
+                        Bypass_Validacao__c,
+                        Motivo_do_Insucesso__c
+                        FROM Opportunity LIMIT 1];
+
+        conta = [SELECT ID, Type, Id_Vindi__c FROM Account LIMIT 1];
+
+        Test.startTest();
+        op.Bypass_Validacao__c = true;
+        op.AccountId = conta.Id;
+        op.Motivo_do_Insucesso__c = 'Achou caro';
+        op.StageName = 'Fechado Perdido';
+        update op;
+        Test.stopTest();
+        
+        List<Account> listaConta = [SELECT ID, Type, Id_Vindi__c FROM Account];
+        System.assertEquals('Ex-Cliente', listaConta[0].Type);
+    }
     
    @isTest static void deletaClienteCatch() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
@@ -134,4 +166,5 @@ public class DeletaClienteVindiUseCaseTest {
         update op;
         Test.stopTest();
     }
+
 }

@@ -5,7 +5,7 @@
     <description>This can be used to enforce uniqueness for a survey and the people who take it</description>
     <externalId>false</externalId>
     <inlineHelpText>Was the survey completed?</inlineHelpText>
-    <label>Completed</label>
+    <label>Concluída</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

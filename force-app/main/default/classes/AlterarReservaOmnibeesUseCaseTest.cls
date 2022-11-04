@@ -9,8 +9,6 @@ public class AlterarReservaOmnibeesUseCaseTest
     @TestSetup
     public static void criarDados() 
     {
-       insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
-
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';
         request.Endpoint__c = '/api/Pull/GetBookings';
@@ -29,6 +27,7 @@ public class AlterarReservaOmnibeesUseCaseTest
         request3.Named_Credential__c = 'Omnibees';
 
         insert new List<Request_Parameters__c>{request, request2, request3};
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
 
     static AlterarReservaOmnibeesUseCase.Entrada configurarEntrada()
@@ -88,6 +87,24 @@ public class AlterarReservaOmnibeesUseCaseTest
     }
 
     @isTest
+    public static void verificarAlteracaoDisponivelTest()
+    {
+        MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
+        AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
+                                                                                  new ObterReservaOmnibeesCallout(), 
+                                                                                  new AlterarReservaOmnibeesCallout());
+        AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
+
+        Test.startTest();
+ 
+        AlterarReservaOmnibeesUseCase.Output output = alterar.alteracaoDisponivel(entrada);
+
+        Test.stopTest();
+
+        System.assert(String.isBlank(output.msgErro), 'Mensagem de Erro Preenchida: '+output.msgErro);
+    }
+
+    @isTest
     public static void cancelarAlteracaoReservaTest()
     {
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
@@ -122,8 +139,6 @@ public class AlterarReservaOmnibeesUseCaseTest
                                                                                   new AlterarReservaOmnibeesCallout(log));
 
         AlterarReservaOmnibeesUseCase.ObterDisponibilidadeHoteisEntrada obterdisp = new AlterarReservaOmnibeesUseCase.ObterDisponibilidadeHoteisEntrada();
-        obterdisp.definirHospedesDosQuartos(new List<HospedesNomeadosOmnibees>());
-
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
         entrada.alterarDatas = true;   
 

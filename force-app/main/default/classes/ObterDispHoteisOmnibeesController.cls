@@ -50,23 +50,15 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
     public class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
 
-        @AuraEnabled
-        public Boolean temPlanoDuplo {get; set;}
-
-        @AuraEnabled
-        public Integer codigoDaCidade {get; set;}
-
-        @AuraEnabled
-        public Integer codigoDoHotel {get; set;}
-
-        @AuraEnabled
-        public Date dataDeCheckIn {get; set;}
-
-        @AuraEnabled
-        public Date dataDeCheckOut {get; set;}
-
-        @AuraEnabled
-        public List<Quarto> quartos {get; set;}
+        @AuraEnabled public Boolean isModify {get; set;}
+        @AuraEnabled public Boolean temPlanoDuplo {get; set;}
+        @AuraEnabled public Integer codigoDaCidade {get; set;}
+        @AuraEnabled public Integer codigoDoHotel {get; set;}
+        @AuraEnabled public Date dataDeCheckIn {get; set;}
+        @AuraEnabled public Date dataDeCheckOut {get; set;}
+        @AuraEnabled public List<Quarto> quartos {get; set;}
+        @AuraEnabled public String numeroDaReserva {get; set;}
+        @AuraEnabled public String numeroDoQuarto {get; set;}
 
         @AuraEnabled
         public Integer numeroDaPagina {get; set;}
@@ -93,7 +85,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         public List<Quarto> getQuartos() {
             return this.quartos;
         }
-
+        
         public Boolean getTemPlanoDuplo() {
             return this.temPlanoDuplo;
         }
@@ -105,6 +97,15 @@ public without sharing class ObterDispHoteisOmnibeesController {
         public String getIdentificadorDaResposta() {
             return this.identificadorDaResposta;
         }
+        public Boolean getIsModify() {
+            return this.isModify;
+        }        
+        public String getNumeroDaReserva() {
+            return this.numeroDaReserva;
+        }  
+        public String getNumeroDoQuarto() {
+            return this.numeroDoQuarto;
+        }                          
     }
 
     public class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {

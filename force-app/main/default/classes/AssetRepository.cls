@@ -28,6 +28,28 @@ public class AssetRepository extends AbstractRepository {
         WHERE SBQQ__CurrentSubscription__c IN: assinaturaIds];
     }
 
+    public List<Asset> obterPor(Id assinaturaId) {
+        return [SELECT Id,
+                        Name,
+                        AccountId,
+                        SBQQ__CurrentSubscription__c, //Assinatura Atual
+                        Price,
+                        Status,
+                		Credito__c,
+                        SBQQ__SubscriptionStartDate__c,
+                        SBQQ__SubscriptionEndDate__c,
+                        Assinatura_Renovada__c,
+                        Data_de_Utilizacao__c,
+                        Utilizacao__c,
+                        CreatedDate,
+                        Data_Validade_Fim__c,
+                        SBQQ__CurrentSubscription__r.Name,
+                        Account.Name,
+                        Account.Numero_do_Documento_2__c
+        FROM Asset
+        WHERE SBQQ__CurrentSubscription__c =: assinaturaId];
+    }
+
     public List<Asset> obterPor(String assinaturaId, List<String> status, Integer take) {
         List<Asset> Assets = [SELECT 
                                     Id,
@@ -259,5 +281,81 @@ public class AssetRepository extends AbstractRepository {
                 WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
                 AND Status = :AssetPickListsValues.DISPONIVEL
                 GROUP BY SBQQ__CurrentSubscription__c];
-    }    
+    }
+
+
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 03/10/2022
+     * @description Busca o tipo de produto relacionado com a assinatura e o resgate
+     * @param resgateId Id do resgate relacionado com os Ativos
+     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     */
+    public String obterTipoDeProdutoPorAssinatura(Id resgateId)
+    {
+        String tipoProduto = 'TRIPLO';
+
+        for(AggregateResult ativo: [SELECT COUNT(Id), ProductCode
+                                    FROM Asset WHERE Resgate__c =: resgateId GROUP BY ProductCode])
+        {
+            String codigoProduto = (String) ativo.get('ProductCode');
+            if(codigoProduto.containsIgnoreCase('DUPLO'))
+            {
+                tipoProduto = 'DUPLO';
+                break;
+            }
+        }
+        return tipoProduto;
+    }
+    
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 06/10/2022
+     * @description Busca o tipo de produto relacionado com a assinatura e o resgate 
+     *              (Ordenado pelo valor minimo do Produto relacionado)
+     * @param resgateId Id do resgate relacionado com os Ativos
+     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     */
+    public List<Asset> obterPorResgatesProdutoValorMinino(Set<String> setResgateIds, Set<String> status) 
+    {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c,
+                                    Price,
+                                    Status,
+                                    Product2Id,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Resgate__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE Resgate__c IN: setResgateIds
+                            AND Status IN: status
+                            ORDER BY Product2Id ASC];
+        return Assets;
+    }
+    
+    /**
+     * @author Daniel Fehnle @ Deloitte
+     * @date 19/10/2022
+     * @description Busca a quantidade de ativos prorrogados para validação de Congelamento de Contrato
+     * @param String Lista com Ids de Assinaturas
+     * @return Quantidade de ativos prorrogados
+     */    
+    public Integer obterTotalDeAtivosProrrogados(List<String> lstAssinaturasId)
+    {
+        return [SELECT COUNT() 
+                FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :lstAssinaturasId 
+                AND Ativo_Prorrogado__c = true];
+    }
+    
 }
