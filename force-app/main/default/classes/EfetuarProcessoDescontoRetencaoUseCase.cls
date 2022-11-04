@@ -1,18 +1,12 @@
 public class EfetuarProcessoDescontoRetencaoUseCase {
     public static final String ATIVO = 'active';
 
-    public EfetuarProcessoDescontoRetencaoUseCase() {
-
-    }
-
     public void executar(ParametrosProcesso parametroProcesso) {
-            System.debug('EfetuarProcessoDescontoRetencaoUseCase');
-
-            System.enqueueJob(new GerarDesconto(parametroProcesso));
- 
+        System.debug('EfetuarProcessoDescontoRetencaoUseCase');
+        System.enqueueJob(new GerarDesconto(parametroProcesso));
     }
 
-    public class GerarDesconto  implements Queueable, Database.AllowsCallouts {
+    public class GerarDesconto implements Queueable, Database.AllowsCallouts {
         CaseRepository caseRepo;
         SubscriptionRepository subRepo;
         DescontoAssinaturaVindiCallout descontoCallout;
@@ -28,23 +22,23 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         public void execute(QueueableContext context) {
-            iniciar();
-        }
-
-        private void iniciar() {
             try {
-                SBQQ__Subscription__c assinatura = subRepo.obterPorId(parametroProcesso.idAssinatura);
-                Case caso = caseRepo.obterPorId(parametroProcesso.idCaso);
-                realizarOperacoesVindi(assinatura, parametroProcesso);
-                realizarOperacoesSap(assinatura, parametroProcesso);
-                realizarOperacoesSalesforce(assinatura, caso, parametroProcesso);
-
-                this.log.salvar();
+                iniciar();
             }
             catch (Exception e) {
                 System.debug(e);
                 new Log().excecao(e);
             }
+        }
+
+        private void iniciar() {
+            SBQQ__Subscription__c assinatura = subRepo.obterPorId(parametroProcesso.idAssinatura);
+            Case caso = caseRepo.obterPorId(parametroProcesso.idCaso);
+            realizarOperacoesVindi(assinatura, parametroProcesso);
+            realizarOperacoesSap(assinatura, parametroProcesso);
+            realizarOperacoesSalesforce(assinatura, caso, parametroProcesso);
+
+            this.log.salvar();
         }
 
 
@@ -64,7 +58,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void atualizarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso){
-            assinatura.SBQQ__Discount__c = parametroProcesso.descontoAplicado*(parametroProcesso.ciclosdDescontados/parametroProcesso.cycles);
+            assinatura.SBQQ__Discount__c = parametroProcesso.descontoAplicado*(parametroProcesso.ciclosdDescontados/parametroProcesso.cycles).setScale(2);
             subRepo.atualizar(assinatura);
         }
 
