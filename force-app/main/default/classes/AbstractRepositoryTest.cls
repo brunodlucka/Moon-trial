@@ -114,4 +114,21 @@ public class AbstractRepositoryTest {
         List<Account> contas = [SELECT ID FROM Account];
         System.AssertEquals(0, contas.size());
     }
+
+    @isTest
+    public static void logarErros_Test() {
+        List<Administracao_Hotelaria__c> hoteis = new List<Administracao_Hotelaria__c>();
+        Administracao_Hotelaria__c hotel = new Administracao_Hotelaria__c();
+
+        /*forçando erro criando registro sem dependências obrigatórias */
+        hotel.CEP_hotel_Omnibees__c = '88888888';
+
+        hoteis.add(hotel);
+        
+        Test.startTest();
+        AdministracaoHotelariaRepository repo = new AdministracaoHotelariaRepository();
+        /*Este método chamará o logarErros da AbstractRepository */
+        repo.inserirOuAtualizarPorCodigoDoHotel(hoteis);
+        Test.stopTest();
+    }
 }

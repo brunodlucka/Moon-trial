@@ -34,4 +34,21 @@ public abstract inherited sharing class AbstractRepository {
     public virtual void excluir(SObject obj) {
         delete obj;
     }
+
+    public virtual void logarErros(List<Database.UpsertResult> results) {
+        if(results.isEmpty())
+            return;
+
+        for(Database.UpsertResult theResult : results) {
+            if(theResult.isSuccess())
+                continue;
+
+            System.debug('Erros ao Criar/Atualizar Objetos');
+            List<Database.Error> errors = theResult.getErrors();
+            System.debug('Id do objeto:' + theResult.getId());
+            for(Database.Error theError:Errors) {
+              System.debug('Erro:' + theError);
+            }
+        }
+    }
 }
