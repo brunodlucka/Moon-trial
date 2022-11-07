@@ -370,23 +370,24 @@ public class AlterarReservaOmnibeesUseCase
             return temPlanoDuplo;
         }
 
-        public Integer getNumeroDaPagina() {
-            return null;
-        }
-
-        public String getIdentificadorDaResposta() {
-            return null;
-        }
-
         public Boolean getIsModify(){
             return isModify;
         }
+
         public String getNumeroDaReserva(){
             return numeroDaReserva;
         }
+
         public String getNumeroDoQuarto(){
             return numeroDoQuarto;
         }
+
+        // Informações irrelevantes para o processo de alteração de reservas, 
+        // apenas estão aqui pois devem respeitar o contrato (interface)
+        public Integer getNumeroDaPagina() {return null;}
+        public String getIdentificadorDaResposta() {return null;}
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> getAmenidadesDoHotel() {return null;}
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> getAmenidadesDosQuartos() {return null;}
     }
 
     public class AlterarReservaOmnibeesUseCaseException extends Exception {}

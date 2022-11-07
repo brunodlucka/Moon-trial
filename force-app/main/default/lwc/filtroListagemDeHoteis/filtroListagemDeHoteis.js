@@ -17,7 +17,7 @@ export default class FiltroListagemDeHoteis extends LightningElement {
     @track arrayRegimeAlimentacaoDisponivel = [];
     @track arrayCategoriasDisponiveis = [];
 
-    // @track categoriasAtivasTeste =[];
+    @track categoriasAtivasTeste =[];
     categoriasSelecionadas = [];
     categoriaMaxSelecionada = [];
     @track categoriasDisponiveis = [];
@@ -36,72 +36,8 @@ export default class FiltroListagemDeHoteis extends LightningElement {
         this.obterAssinaturasAtivas();
         this.obterCategoriasDisponiveis();
         this.verificarTipoDeTela();
-        this.definirRegimeDeAlimentacao(this.arrayRegimeAlimentacaoDisponivel);
-        this.definirCategoriasDisponiveis(this.arrayCategoriasDisponiveis);
-
-        console.log('GABRIEL >>>> Categorias disponíveis >>>> ' + JSON.stringify(this.categoriasDisponiveis));
-        console.log('GABRIEL >>>> Regimes de alimentação >>>> ' + JSON.stringify(this.regimeAlimentacaoChecked));
-        console.log('GABRIEL >>>> Amenidades do hotel >>>> ' + JSON.stringify(this.amenidadesHotelChecked));
-        console.log('GABRIEL >>>> Amenidades dos quartos >>>> ' + JSON.stringify(this.amenidadesQuartoChecked));
-    }
-
-    @api recarregar(hoteis) {
-        this.limparInformacoes();
-        this.definirHoteis(hoteis);
-        console.log('GABRIEL >>>> Hoteis no método recarregar do componente de filtros >>>> ' + JSON.stringify(this.hoteis));
-        this.carregarRegimeAlimentacaoDosHoteis();
-        this.montarSetDeAmenidadesQuartoEHotelDisponivel();
-        this.definirRegimeDeAlimentacao(this.arrayRegimeAlimentacaoDisponivel);
-        this.definirCategoriasDisponiveis(this.arrayCategoriasDisponiveis);
-    }
-
-    @api incrementar(hoteis) {
-        this.incrementarHoteis(hoteis);
-        console.log('GABRIEL >>>> Hoteis no método incrementar do componente de filtros >>>> ' + JSON.stringify(this.hoteis));
-        this.carregarRegimeAlimentacaoDosHoteis();
-        this.montarSetDeAmenidadesQuartoEHotelDisponivel();
-        this.definirRegimeDeAlimentacao(this.arrayRegimeAlimentacaoDisponivel);
-        this.definirCategoriasDisponiveis(this.arrayCategoriasDisponiveis);
-    }
-
-    definirHoteis(hoteis) {
-        this.hoteis = hoteis;
-    }
-
-    incrementarHoteis(hoteis) {
-        this.hoteis = [
-            ... this.hoteis,
-            ... hoteis
-        ];
-    }
-
-    definirRegimeDeAlimentacao(regimeAlimentacao) {
-        this.regimeAlimentacaoChecked = regimeAlimentacao;
-    }
-
-    definirCategoriasDisponiveis(categoriasDisponiveis) {
-        this.categoriasDisponiveis = categoriasDisponiveis;
-    }
-
-    limparInformacoes() {
-        this.hoteis = [];
-
-        this.categoriasSelecionadas = [];
-        this.categoriaMaxSelecionada = [];
-        this.categoriasDisponiveis = [];
-
-        this.regimeAlimentacaoSelecionadas = [];
-        this.arrayRegimeAlimentacaoDisponivel = [];
-        this.regimeAlimentacaoChecked = [];
-
-        this.amenidadesHotelDisponivel = [];
-        this.amenidadesHotelSelecionadas = [];
-        this.amenidadesHotelChecked = [];
-        this.amenidadesQuartoChecked = [];
-
-        this.amenidadesQuartoDisponivel = [];
-        this.amenidadesQuartoSelecionadas = [];
-        this.amenidadesQuartoChecked = [];
+        this.regimeAlimentacaoChecked = this.arrayRegimeAlimentacaoDisponivel;
+        this.categoriasDisponiveis = this.arrayCategoriasDisponiveis;
     }
 
     get isMobile() {

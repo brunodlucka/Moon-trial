@@ -25,14 +25,15 @@
                         </button>
                     </lightning-layout-item>
                     <div style="margin-left: 5px;">
-                        <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis>
+                        <!-- <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis> -->
                     </div>
                     <hr/>
                     <br/>
                 </lightning-layout-item>
                 <lightning-layout-item size="7" small-device-size="8" medium-device-size="10" large-device-size="10" class="slds-p-around_x-large">
                     <c-listar-hoteis-omnibees 
-                        hoteis={hoteis} 
+                        hoteis={hoteis}
+                        acaoaexibir={acao}
                         ondetalhesdohotel={verQuartosDoHotelHandler}> 
                     </c-listar-hoteis-omnibees>
                 </lightning-layout-item>
@@ -63,12 +64,13 @@
                     </button>
                 </div>
                     <div style="margin-left: 5px;">
-                        <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} mostrarfiltros={mostrarFiltros} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis>
+                        <!-- <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} mostrarfiltros={mostrarFiltros} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis> -->
                     </div>
                     <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap listagemHoteis">
                         <c-listar-hoteis-omnibees 
                             class="slds-size_12-of-12"
                             hoteis={hoteis} 
+                            acaoaexibir={acao}
                             ondetalhesdohotel={verQuartosDoHotelHandler}> 
                         </c-listar-hoteis-omnibees>
                     </lightning-layout-item>

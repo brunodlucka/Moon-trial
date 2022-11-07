@@ -19,24 +19,30 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     private Resposta montarResposta(IDisponibilidadeHoteisOmnibeesResponse disponibilidadeResponse, IRequisicao requisicao) {
         Resposta resposta = new Resposta();
         List<IEstadiaEmQuarto> estadiaQuartos = disponibilidadeResponse.obterEstadiaEmQuartos();
+
+        if(estadiaQuartos.isEmpty()) {
+            return resposta;
+        }
+
         // System.debug('GABRIEL >>>> estadiaQuartos na usecase >>>> ' + JSON.serialize(estadiaQuartos));
 
         InformacoesDePaginacao informacoesDePaginacao = montarInformacoesDePaginacao(disponibilidadeResponse);
         System.debug('GABRIEL >>>> informacoesDePaginacao montada na usecase >>>> ' + JSON.serialize(informacoesDePaginacao));
         resposta.informacoesDePaginacao = informacoesDePaginacao;
 
-        // ATENÇÃO!!!!!!!! REMOVI OS FILTROS, VOLTAR COM ELES DEPOIS
+        // ATENÇÃO!!!!!!!! REMOVI OS FILTROS, VERIFICAR NECESSIDADE DE VOLTAR COM ELES (ACREDITO QUE NÃO SERÁ MAIS NECESSÁRIO)
 
-        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
-        System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
+        // List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
+        // System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
 
-        if(estadiaQuartosFiltrada.isEmpty()) {
-            return resposta;
-        }
+        List<AmenidadeDoHotel> amenidadesDoHotel = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
+        List<AmenidadeDoQuarto> amenidadesDosQuartos = montarAmenidadesDosQuartos(disponibilidadeResponse.obterTodasAsAmenidadesDosQuartosDoHotel());
+        resposta.amenidadesDoHotel = amenidadesDoHotel;
+        resposta.amenidadesDosQuartos = amenidadesDosQuartos;
 
-        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
+        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartos, requisicao);
 
-        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada, requisicao.getDataDeCheckIn()).iniciar();
+        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartos, requisicao.getDataDeCheckIn()).iniciar();
 
         resposta.detalhesDosHoteis = detalhesDosHoteis;
 
@@ -101,6 +107,34 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         return informacoesDePaginacao;
     }
 
+    private List<AmenidadeDoHotel> montarAmenidadesDoHotel(List<IAmenidadeDoHotel> amenidadesInterface) {
+        List<AmenidadeDoHotel> amenidadesDoHotel = new List<AmenidadeDoHotel>();
+
+        for(IAmenidadeDoHotel amenidadeInterface : amenidadesInterface) {
+            AmenidadeDoHotel amenidadeDoHotel = new AmenidadeDoHotel();
+            amenidadeDoHotel.codigo = amenidadeInterface.obterCodigo();
+            amenidadeDoHotel.amenidade = amenidadeInterface.obterAmenidade();
+
+            amenidadesDoHotel.add(amenidadeDoHotel);
+        }
+
+        return amenidadesDoHotel;
+    }
+
+    private List<AmenidadeDoQuarto> montarAmenidadesDosQuartos(List<IAmenidadeDoQuarto> amenidadesInterface) {
+        List<AmenidadeDoQuarto> amenidadesDosQuartos = new List<AmenidadeDoQuarto>();
+
+        for(IAmenidadeDoQuarto amenidadeInterface : amenidadesInterface) {
+            AmenidadeDoQuarto amenidadeDoQuarto = new AmenidadeDoQuarto();
+            amenidadeDoQuarto.codigo = amenidadeInterface.obterCodigo();
+            amenidadeDoQuarto.amenidade = amenidadeInterface.obterAmenidade();
+
+            amenidadesDosQuartos.add(amenidadeDoQuarto);
+        }
+
+        return amenidadesDosQuartos;
+    }
+
     private List<AdministracaoHotelariaWrapper> encapsularHoteis(List<Administracao_Hotelaria__c> hoteis) {
         List<AdministracaoHotelariaWrapper> hoteisWrapper = new List<AdministracaoHotelariaWrapper>();
 
@@ -151,6 +185,21 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Integer obterQuantidadeDeEstadiaEmQuartosNaPagina();
         String obterIdentificadorDaResposta();
         // Informações de paginação
+
+        // Informações de amenidades
+        List<IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel();
+        List<IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel();
+        // Informações de amenidades
+    }
+
+    public interface IAmenidadeDoHotel {
+        String obterCodigo();
+        String obterAmenidade();
+    }
+
+    public interface IAmenidadeDoQuarto {
+        String obterCodigo();
+        String obterAmenidade();
     }
 
     public interface IEstadiaEmQuarto {
@@ -251,10 +300,24 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     public class Resposta {
         public List<DetalhesDoHotel> detalhesDosHoteis;
         public InformacoesDePaginacao informacoesDePaginacao;
+        public List<AmenidadeDoHotel> amenidadesDoHotel;
+        public List<AmenidadeDoQuarto> amenidadesDosQuartos;
 
         public Resposta() {
             this.detalhesDosHoteis = new List<DetalhesDoHotel>();
+            this.amenidadesDoHotel = new List<AmenidadeDoHotel>();
+            this.amenidadesDosQuartos = new List<AmenidadeDoQuarto>();
         }
+    }
+
+    public class AmenidadeDoHotel {
+        public String codigo;
+        public String amenidade;
+    }
+
+    public class AmenidadeDoQuarto {
+        public String codigo;
+        public String amenidade;
     }
 
     public class InformacoesDePaginacao {
@@ -343,13 +406,13 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             return this.estadiaEmQuarto.obterLongitudeDoHotel();
         }
 
-        public List<AdministracaoHotelariaWrapper.HotelAmenity> obterAmenidadesHotel() {
-            return this.admHotelaria.obterAmenidadesHotel();
-        }
+        // public List<AdministracaoHotelariaWrapper.HotelAmenity> obterAmenidadesHotel() {
+        //     return this.admHotelaria.obterAmenidadesHotel();
+        // }
 
-        public List<AdministracaoHotelariaWrapper.RoomAmenity> obterAmenidadesQuarto() {
-            return this.admHotelaria.obterAmenidadesQuarto();
-        }
+        // public List<AdministracaoHotelariaWrapper.RoomAmenity> obterAmenidadesQuarto() {
+        //     return this.admHotelaria.obterAmenidadesQuarto();
+        // }
     }
 
     public interface IRequisicao {
@@ -364,6 +427,11 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Boolean getIsModify();
         String getNumeroDaReserva();
         String getNumeroDoQuarto();
+
+        // Informações de amenidades
+        List<IAmenidadeDoHotel> getAmenidadesDoHotel();
+        List<IAmenidadeDoQuarto> getAmenidadesDosQuartos();
+        // Informações de amenidades
     }
 
     public interface IQuarto {

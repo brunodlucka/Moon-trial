@@ -52,13 +52,13 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     connectedCallback() {
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagem();
-        console.log('Informações de paginação foram preenchidas no connectedCallback do formulario >>>> ' + JSON.stringify(this.informacoesDePaginacao));
-        console.log('Número da pagina foi preenchido no connectedCallback da formulario >>>> ' + this.numeroDaPagina);
+        //console.log('Informações de paginação foram preenchidas no connectedCallback do formulario >>>> ' + JSON.stringify(this.informacoesDePaginacao));
+        //console.log('Número da pagina foi preenchido no connectedCallback da formulario >>>> ' + this.numeroDaPagina);
 
     }
 
     // disconnectedCallback() {
-    //     console.log('Chamou o disconnectedCallback do componente formularioDePesquisaOmnibees');
+    //     //console.log('Chamou o disconnectedCallback do componente formularioDePesquisaOmnibees');
     //     this.desinscreverNoCanalDeMensagem();
     // }
 
@@ -80,7 +80,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     destinoEvent(event) {
         this.destino = event.detail.inputDestino;
-        console.log('Evento Destino' +JSON.stringify(this.destino));
+        //console.log('Evento Destino' +JSON.stringify(this.destino));
     }
 
     converterParaData(string) {
@@ -224,7 +224,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     camposAutomatico() {
         if(this.camposParaPreenchimentoAutomaticoPesquisa){
-            console.log("entrou no IF222 " +JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
+            //console.log("entrou no IF222 " +JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
 
             this.destino = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente;
             this.dataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente;
@@ -234,7 +234,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     botaoPesquisarFoiClicado() {
-        console.log('Clicou no botão pesquisar');
+        //console.log('Clicou no botão pesquisar');
         if(this.validarFormulario()) {
             this.definirHoteis(null);
             this.definirInformacoesDePaginacao(null);
@@ -247,17 +247,17 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
-        console.log('Chamou o método assíncrono obterDisponibilidadeDeHoteis')
+        //console.log('Chamou o método assíncrono obterDisponibilidadeDeHoteis')
         try {
             this.carregandoHoteis = carregarSpinner;
 
             if(this.ultrapassouAUltimaPagina()) {
-                console.log('Entrou no if da ultima página');
+                //console.log('Entrou no if da ultima página');
                 this.efetuarOperacoesDeUltimaPagina();
                 return;
             }
 
-            console.log('Numero da página atual >>>> ' + this.numeroDaPagina);
+            //console.log('Numero da página atual >>>> ' + this.numeroDaPagina);
 
             let identificadorDaRespostaAux = !this.informacoesDePaginacao ? null : this.informacoesDePaginacao.identificadorDaResposta;
 
@@ -273,7 +273,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 },
                 idCaso : this.recordId
             });
-            console.log('GABRIEL >>>> result >>>> ' + JSON.stringify(result));
+            //console.log('GABRIEL >>>> result >>>> ' + JSON.stringify(result));
             if(result.erro) {
                 toastErro(result.erro, this);
                 this.carregandoHoteis = false;
@@ -284,11 +284,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 //     this.definirQuantidadeTotalDePaginas(informacoesDePaginacao.quantidadeTotalDePaginas);
                 // }
 
-            console.log('Já existe as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+            //console.log('Já existe as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
 
 
             if(result.hoteis.length == 0) {
-                console.log('Entrou no if de hoteis vazios');
+                //console.log('Entrou no if de hoteis vazios');
                 if(!this.informacoesDePaginacao) {
                     this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
                 }
@@ -300,7 +300,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 this.definirHoteis(result.hoteis);
                 if(!this.informacoesDePaginacao) {
                     this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
-                    console.log('Definiu as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+                    //console.log('Definiu as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
                     // this.primeiraConsulta = false;
                 }
                 this.lancarEventoDeHoteisEncontrados();
@@ -315,14 +315,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     lancarEventoDeHoteisEncontrados() {
-        console.log('Entrou no método lancarEventoDeHoteisEncontrados');
-        // console.log('GABRIEL >>>> this.respostaDisponibilidade no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(this.respostaDisponibilidade));
+        //console.log('Entrou no método lancarEventoDeHoteisEncontrados');
+        // //console.log('GABRIEL >>>> this.respostaDisponibilidade no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(this.respostaDisponibilidade));
 
         let hoteis = this.hoteis;
-        // console.log('hoteis no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(hoteis));
+        // //console.log('hoteis no método lancarEventoDeHoteisEncontrados >>>> ' + JSON.stringify(hoteis));
 
         this.obterClassificacaoMinimaHotel(hoteis);
-        console.log('Ainda tem as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
+        //console.log('Ainda tem as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
 
         this.dispatchEvent(new CustomEvent('hoteisencontrados', {
             bubbles: true,
@@ -392,11 +392,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     inscreverNoCanalDeMensagem() {
         if(this.inscricao) {
-            console.log('Inscrição já existe? >>>> ' + JSON.stringify(this.inscricao));
+            //console.log('Inscrição já existe? >>>> ' + JSON.stringify(this.inscricao));
             return;
         }
-        console.log('Se inscreveu no canal de mensagem');
-        console.log('Informacoes de paginação no método inscreverNoCanalDeMensagem >>> ' + JSON.stringify(this.informacoesDePaginacao));
+        //console.log('Se inscreveu no canal de mensagem');
+        //console.log('Informacoes de paginação no método inscreverNoCanalDeMensagem >>> ' + JSON.stringify(this.informacoesDePaginacao));
 
         this.inscricao = subscribe (
             this.messageContext,
@@ -409,8 +409,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     estaProximoAoFimDaPaginaEvent(message) {
         const estaProximoAoFimDaPagina = message.estaProximoAoFimDaPagina;
-        console.log('Mensagem recebida do canal >>> ' + JSON.stringify(message));
-        console.log('Informacoes de paginação no método estaProximoAoFimDaPaginaEvent >>> ' + JSON.stringify(this.informacoesDePaginacao));
+        //console.log('Mensagem recebida do canal >>> ' + JSON.stringify(message));
+        //console.log('Informacoes de paginação no método estaProximoAoFimDaPaginaEvent >>> ' + JSON.stringify(this.informacoesDePaginacao));
 
         // this.definirRespostaDaDisponibilidadeDeHoteis(null);
 
@@ -420,7 +420,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.obterDisponibilidadeDeHoteis(false);
         }
 
-        console.log('Pagina atual no final do método estaProximoAoFimDaPaginaEvent >>> ' + this.numeroDaPagina);
+        //console.log('Pagina atual no final do método estaProximoAoFimDaPaginaEvent >>> ' + this.numeroDaPagina);
     }
 
     desinscreverNoCanalDeMensagem() {

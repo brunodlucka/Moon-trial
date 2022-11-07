@@ -40,12 +40,13 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         return this.tela === TELA_DETALHES_DO_HOTEL;
     }
 
+    acao;
+
     hoteisForamEncontrados(event) {
         // Barra o evento disparado no formulário de pesquisa
         // de se propagar para fora do container LWC
         event.stopPropagation();
 
-        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
         this.definirCheckin(event.detail.dataDeCheckIn);
         this.definirCheckout(event.detail.dataDeCheckOut);
         this.definirDestino(event.detail.destino);
@@ -57,6 +58,11 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirNumeroDaPaginaAtual(event.detail.numeroDaPagina);
         console.log('Informações de paginação foram preenchidas no container >>>> ' + JSON.stringify(this.informacoesDePaginacao));
         console.log('Número da pagina foi preenchido no container >>>> ' + this.numeroDaPagina);
+
+        this.acao = event.detail.acao;
+        console.log('Acao foi preenchida no container >>>> ' + this.acao);
+
+        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
     }
 
     botaoVerQuartosFoiClicado(event) {

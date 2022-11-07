@@ -8,14 +8,18 @@ import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageCh
 
 
 export default class ListarHoteisOmnibees extends LightningElement {
-    @api hoteis;
-    hoteisTotais = []; //irá incrementar os hoteis que chegam do componente pai
+    hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
+    // @api hoteis; teste
+
+    @api
+    acao;
+
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
     loadSpinner = false;
     aguardandoResposta = false;
 
-    @track hoteisFiltrados    = [];
+    // @track hoteisFiltrados    = []; //comentado temporariamente, verificar necessidade
     @track filtroCategoria    = [];
     @track filtroAlimentacao  = [];
     @track filtroAmenidadeHotel = [];
@@ -28,10 +32,41 @@ export default class ListarHoteisOmnibees extends LightningElement {
     messageContext;
 
     connectedCallback(){
-        this.definirHoteisTotais(this.hoteis);
-        this.definirHoteisFiltrados(this.hoteisTotais);
-        this.redefinirQuantidadeDeHoteis();
+        // this.definirHoteisTotais(this.hoteis);
+        // this.definirHoteisFiltrados(this.hoteisTotais);
+        // this.redefinirQuantidadeDeHoteis();
         this.adicionarEventoDeScroll();
+    }
+
+    @api
+    get hoteis() {
+        console.log('Entrou no getter');
+        return this.hoteisAExibir;
+    }
+
+    set hoteis(value) {
+        console.log('Entrou no setter >>> ' + JSON.stringify(value));
+        console.log('Existe a acao no setter >>> ' + this.acao);
+
+        let copiaHoteis = [];
+        if(this.acao == 'scroll') {
+            // this.incrementarHoteisTotais(value);
+            copiaHoteis = [
+                ... this.hoteisAExibir,
+                ... value
+            ];
+        }
+        else {
+            copiaHoteis = value;
+            this.adicionarEventoDeScroll();
+        }
+        this.definirAguardoDeResposta(false);
+        this.hoteisAExibir = copiaHoteis;
+        console.log('Todos os hoteis a exibir >>> ' + JSON.stringify(this.hoteisAExibir));
+    }
+
+    @api redefinirAcao(acao) {
+        this.acao = acao;
     }
 
     @api executar(parametros) {
@@ -39,34 +74,34 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.filtrarParametros();
     }
 
-    @api recarregar(hoteis) {
+    /* @api recarregar(hoteis) {
         this.limparHoteisDaPesquisaAnterior();
         this.definirHoteisTotais(hoteis);
         this.definirHoteisFiltrados(this.hoteisTotais);
-        this.redefinirQuantidadeDeHoteis();
+        // this.redefinirQuantidadeDeHoteis(); a quantidade vai ser fixa
         this.adicionarEventoDeScroll();
         this.definirAguardoDeResposta(false);
-    }
+    } */
 
-    @api incrementar(hoteis) {
+    /* @api incrementar(hoteis) {
         this.incrementarHoteisTotais(hoteis);
         this.definirHoteisFiltrados(this.hoteisTotais);
-        this.redefinirQuantidadeDeHoteis();
+        // this.redefinirQuantidadeDeHoteis(); a quantidade vai ser fixa
         this.definirAguardoDeResposta(false);
         this.removerLoader();
-    }
+    } */
 
     @api efetuarOperacoesDeUltimaPagina() {
         this.removerEventoDeScroll();
         this.removerLoader();
     }
 
-    incrementarHoteisTotais(hoteis) {
+   /*  incrementarHoteisTotais(hoteis) {
         this.hoteisTotais = [
             ... this.hoteisTotais,
             ... hoteis
         ];
-    }
+    } */
 
     definirHoteisTotais(hoteis) {
         this.hoteisTotais = hoteis;
@@ -277,7 +312,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     handleClick(event) {
         this.loadSpinner = true;
         let hotelIndex = event.target.dataset.indiceDoHotel;
-        let hotel = this.hoteisFiltrados[hotelIndex];
+        let hotel = this.hoteis[hotelIndex];
 
         this.obterDescricaoDeHoteis(hotel);
     }
