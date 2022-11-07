@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Gravacao__c</fullName>
+    <description>Este campo é utilizado para armazenar a URL de interação da Genesys Cloud.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Este campo é preenchido automaticamente pela Genesys Cloud.</inlineHelpText>
+    <label>Gravação</label>
+    <required>false</required>
+    <type>Url</type>
+</CustomField>

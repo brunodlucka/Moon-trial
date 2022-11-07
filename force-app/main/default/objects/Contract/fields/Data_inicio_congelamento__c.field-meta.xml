@@ -4,7 +4,7 @@
     <description>Campo criado para armazenar a data que foi realizado o congelamento.
 16/09/2022 - João Pedro Bonini</description>
     <externalId>false</externalId>
-    <label>Data inicio congelamento</label>
+    <label>Data início congelamento</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

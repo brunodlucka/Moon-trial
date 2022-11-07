@@ -199,4 +199,24 @@ public class Log {
         this.logs.add(this.log);
         salvar();
     }
+
+    public void voucherNaoEnviado(ResgateWrapper resgate, Exception ex) {
+        String mensagem = 'Ocorreu um erro ao enviar o vocher da reserva.';
+        mensagem += '\n';
+        mensagem += 'Id do resgate: ' + resgate.obterIdDoResgate();
+        mensagem += '\n';
+        mensagem += 'Número da reserva: ' + resgate.obterNumeroDaReserva();
+
+        if(ex != null) {
+            mensagem += '\n';
+            mensagem += 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString();
+        }
+
+        this.log = new Log__c();
+        this.log.Excecao__c = mensagem;
+        this.log.Resgate__c = resgate.obterIdDoResgate();
+        this.log.Tipo__c = LogTipo.ERRO_AO_ENVIAR_EMAIL;
+
+        this.logs.add(this.log);
+    }
 }

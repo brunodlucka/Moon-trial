@@ -40,6 +40,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         console.log('>>>>>>>>>>> this.diferencaPontuacao: '+this.diferencaPontuacao);
         console.log('>>>>>>>>>>> this.ativosDevolvidos: '+JSON.stringify(this.ativosDevolvidos));
         console.log('>>>>>>>>>>> this.informacoesDaReserva: '+JSON.stringify(this.informacoesDaReserva));
+        this.getComunidade();
 
         if(this.assinaturasAtivas != null)
         {
@@ -55,10 +56,8 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
 
         if(this.iniciarAcaoAlterarReserva)
         {
-            this.getComunidade();
             this.alterarReserva();
         }
-
     }
     
     async getComunidade(){
@@ -79,7 +78,8 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     refreshPageOnClick()
     {                       
         this.showSpinner = true;
-        if(this.comunidade){
+        if(this.comunidade)
+        {
             this.navegarParaMinhaReservasComunidade();
         }
         else{                
@@ -92,7 +92,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
-                name: 'Minhas_Reservas__c'
+                name: 'Home'
             }
         });
     }   

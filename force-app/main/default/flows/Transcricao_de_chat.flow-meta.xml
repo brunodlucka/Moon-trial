@@ -54,6 +54,19 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordUpdates>
+        <name>atualizaIdContato</name>
+        <label>atualizaIdContato</label>
+        <locationX>176</locationX>
+        <locationY>695</locationY>
+        <inputAssignments>
+            <field>Id_Contato__c</field>
+            <value>
+                <elementReference>$Record.Contact.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
         <name>Atualizar_Conta</name>
         <label>Atualizar Conta</label>
         <locationX>176</locationX>
@@ -70,25 +83,12 @@
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>atualizarProtocolo</name>
-        <label>atualizarProtocolo</label>
-        <locationX>176</locationX>
-        <locationY>695</locationY>
-        <inputAssignments>
-            <field>Protocolo__c</field>
-            <value>
-                <elementReference>Criar_Protocolo</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
         <name>Vincular_Protocolo</name>
         <label>Vincular Protocolo</label>
         <locationX>176</locationX>
         <locationY>575</locationY>
         <connector>
-            <targetReference>atualizarProtocolo</targetReference>
+            <targetReference>atualizaIdContato</targetReference>
         </connector>
         <inputAssignments>
             <field>Protocolo__c</field>
@@ -117,5 +117,5 @@
         <recordTriggerType>Update</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
 </Flow>

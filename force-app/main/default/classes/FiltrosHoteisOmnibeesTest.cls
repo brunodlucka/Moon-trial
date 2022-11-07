@@ -12,6 +12,11 @@ public class FiltrosHoteisOmnibeesTest {
 
     @TestSetup
     public static void criarDados() {
+        Empresa__c configuracao = new Empresa__c();
+        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
+        configuracao.Valor__c = '50';
+        insert configuracao;
+    
         Request_Parameters__c request = new Request_Parameters__c ();
         request.Name = 'ObterDisponibilidadeDeHoteisOmnibees';
         request.Endpoint__c = '/api/Pull/GetHotelAvail';

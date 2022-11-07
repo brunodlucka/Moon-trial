@@ -8,7 +8,10 @@ public class CasoTipoDeRegistroTest {
 
     @IsTest
     public static void deveConterTiposDeRegistroValidos () {
-        RecordType geral = obterTipoDeRegistro('Geral');     
+        RecordType geral = obterTipoDeRegistro('Geral');
+        RecordType retencao = obterTipoDeRegistro('Retencao');
+
         System.assertEquals(CasoTipoDeRegistro.GERAL, geral.Id);
+        System.assertEquals(CasoTipoDeRegistro.RETENCAO, retencao.Id);
     }
 }

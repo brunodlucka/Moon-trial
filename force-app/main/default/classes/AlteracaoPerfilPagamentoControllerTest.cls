@@ -73,6 +73,15 @@
         requests.add(request);
         
         request = new Request_Parameters__c();
+        request.Name = 'AtualizaAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'PUT';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+        
+        request = new Request_Parameters__c();
         request.Name = 'LoginSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
         request.Content_Type__c = 'Application/json';
@@ -168,6 +177,10 @@
         perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
         multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
         
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PutAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock);
+        
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
@@ -216,6 +229,10 @@
         StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
         perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
         multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
+        
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PutAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock);
         
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
