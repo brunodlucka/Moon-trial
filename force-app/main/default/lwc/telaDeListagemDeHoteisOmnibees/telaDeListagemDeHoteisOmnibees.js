@@ -7,8 +7,12 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     @api idDoCaso;
     @api camposParaPreenchimentoAutomaticoPesquisa;
     @api mostrarFiltros = false;
+
     @api informacoesDePaginacao;
     @api numeroDaPagina;
+    @api acao;
+    @api amenidadesDoHotel;
+    @api amenidadesDosQuartos;
 
     carregandoQuartos
     quartos = [];
@@ -30,7 +34,8 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         console.log('Informações de paginação foram preenchidas no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.informacoesDePaginacao));
         console.log('Número da pagina foi preenchido no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + this.numeroDaPagina);
         console.log('Acao foi preenchido no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + this.acao);
-
+        console.log('Amenidades do hotel no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.amenidadesDoHotel));
+        console.log('Amenidades dos quartos no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.amenidadesDosQuartos));
     }
 
     filtosOnClick() {
@@ -60,9 +65,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
         console.log('this.filtros ' + JSON.stringify(this.filtros));
     } */
-
-    @api
-    acao;
 
     hoteisencontrados(event) {
         this.hoteis = event.detail.hoteis;

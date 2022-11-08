@@ -19,15 +19,19 @@ public class FiltrosHoteisOmnibees {
             return estadiaEmQuartos;
 
         System.debug('Entrada Inicial: ' + JSON.serialize(estadiaEmQuartos));
-        estadiaEmQuartos = filtrarHoteisPorFormaPagamentoVoucher(estadiaEmQuartos);
-        estadiaEmQuartos = filtrarTarifasPorMoedas(estadiaEmQuartos);
-        estadiaEmQuartos = filtrarQuartosPorMoedas(estadiaEmQuartos);
-        estadiaEmQuartos = filtrarTarifasQuePossuemRegimeAlimenticio(estadiaEmQuartos);
-        estadiaEmQuartos = filtrarTarifasPorMoedaLocal(estadiaEmQuartos);
+        System.debug('Entrada Inicial tamanho: ' + estadiaEmQuartos.size());
+    
+        // validar com os funcionais
+        // estadiaEmQuartos = filtrarHoteisPorFormaPagamentoVoucher(estadiaEmQuartos);
+        // estadiaEmQuartos = filtrarTarifasPorMoedas(estadiaEmQuartos);
+        // estadiaEmQuartos = filtrarQuartosPorMoedas(estadiaEmQuartos);
+        // estadiaEmQuartos = filtrarTarifasQuePossuemRegimeAlimenticio(estadiaEmQuartos);
+        // estadiaEmQuartos = filtrarTarifasPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarTarifasQueAceitamVoucher(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
         System.debug('Saida Final: ' + JSON.serialize(estadiaEmQuartos));
+        System.debug('Saida Final tamanho: ' + estadiaEmQuartos.size());
         return estadiaEmQuartos;
     }
 

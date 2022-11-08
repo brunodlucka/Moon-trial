@@ -44,6 +44,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     inscricao = null;
 
     acao;
+    // ação pode ser 'scroll', para buscar páginas seguintes na pesquisa de hotéis ou 'iniciar', para realizar uma nova busca a partir da primeira pagina
+    amenidadesDoHotel;
+    amenidadesDosQuartos;
 
     @wire(MessageContext)
     messageContext;
@@ -286,7 +289,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
             //console.log('Já existe as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
 
-
+            // refatorar isso
             if(result.hoteis.length == 0) {
                 //console.log('Entrou no if de hoteis vazios');
                 if(!this.informacoesDePaginacao) {
@@ -303,6 +306,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                     //console.log('Definiu as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
                     // this.primeiraConsulta = false;
                 }
+                if(this.primeiraPagina()) {
+                    this.definirAmenidadesDoHotel(result.amenidadesDoHotel);
+                    this.definirAmenidadesDosQuartos(result.amenidadesDosQuartos);
+                }
+
                 this.lancarEventoDeHoteisEncontrados();
             }
 
@@ -332,10 +340,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 numeroDaPagina : this.numeroDaPagina,
                 informacoesDePaginacao : this.informacoesDePaginacao,
                 acao : this.acao,
+                amenidadesDoHotel : this.amenidadesDoHotel,
+                amenidadesDosQuartos : this.amenidadesDosQuartos,
                 quartos : this.quartos,
                 destino : this.destino,
                 dataDeCheckIn : this.dataDeCheckIn,
-                dataDeCheckOut : this.dataDeCheckOut,
+                dataDeCheckOut : this.dataDeCheckOut
             },
         }));
     }
@@ -369,6 +379,18 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     definirAcao(acao) {
         this.acao = acao;
+    }
+
+    definirAmenidadesDoHotel(amenidadesDoHotel) {
+        this.amenidadesDoHotel = amenidadesDoHotel;
+    }
+
+    definirAmenidadesDosQuartos(amenidadesDosQuartos) {
+        this.amenidadesDosQuartos = amenidadesDosQuartos;
+    }
+
+    primeiraPagina() {
+        return this.numeroDaPagina == 1;
     }
 
     // definirIdentificadorDaResposta(identificadorDaResposta) {

@@ -30,9 +30,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         System.debug('GABRIEL >>>> informacoesDePaginacao montada na usecase >>>> ' + JSON.serialize(informacoesDePaginacao));
         resposta.informacoesDePaginacao = informacoesDePaginacao;
 
-        // ATENÇÃO!!!!!!!! REMOVI OS FILTROS, VERIFICAR NECESSIDADE DE VOLTAR COM ELES (ACREDITO QUE NÃO SERÁ MAIS NECESSÁRIO)
-
-        // List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
+        List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
         // System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
 
         List<AmenidadeDoHotel> amenidadesDoHotel = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
@@ -40,9 +38,9 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         resposta.amenidadesDoHotel = amenidadesDoHotel;
         resposta.amenidadesDosQuartos = amenidadesDosQuartos;
 
-        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartos, requisicao);
+        List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
 
-        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartos, requisicao.getDataDeCheckIn()).iniciar();
+        new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada, requisicao.getDataDeCheckIn()).iniciar();
 
         resposta.detalhesDosHoteis = detalhesDosHoteis;
 
