@@ -11,8 +11,8 @@ export default class ListarHoteisOmnibees extends LightningElement {
     hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
     // @api hoteis; teste
 
-    @api
-    acao;
+    @api acao;
+    @api informacoesDePaginacao;
 
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
@@ -35,7 +35,13 @@ export default class ListarHoteisOmnibees extends LightningElement {
         // this.definirHoteisTotais(this.hoteis);
         // this.definirHoteisFiltrados(this.hoteisTotais);
         // this.redefinirQuantidadeDeHoteis();
+        console.log('Informações de paginação chegando no connectedCallback do listarHoteis >>> ' + JSON.stringify(this.informacoesDePaginacao));
+        this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
+    }
+
+    renderedCallback() {
+        this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
     }
 
     @api
@@ -58,6 +64,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         }
         else {
             copiaHoteis = value;
+            // this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
             this.adicionarEventoDeScroll();
         }
         this.definirAguardoDeResposta(false);
@@ -125,20 +132,20 @@ export default class ListarHoteisOmnibees extends LightningElement {
     //     this.redefinirQuantidadeDeHoteis();
     // }
 
-    @api limpar() {
-        this.filtroAlimentacao = [];
-        this.filtroCategoria = [];
-        this.hoteisFiltrados = this.hoteis;
-        this.redefinirQuantidadeDeHoteis();
-    }
+    // @api limpar() {
+    //     this.filtroAlimentacao = [];
+    //     this.filtroCategoria = [];
+    //     this.hoteisFiltrados = this.hoteis;
+    //     this.redefinirQuantidadeDeHoteis();
+    // }
 
-    limparHoteisDaPesquisaAnterior() {
-        this.hoteisTotais = [];
-        this.hoteis = [];
-    }
+    // limparHoteisDaPesquisaAnterior() {
+    //     this.hoteisTotais = [];
+    //     this.hoteis = [];
+    // }
 
-    redefinirQuantidadeDeHoteis() {
-        this.setLabelQuantidadeDeHoteisEncontrados(this.hoteisFiltrados.length);
+    redefinirQuantidadeDeHoteis(quantidadeTotalDeEstadiaEmQuartos) {
+        this.setLabelQuantidadeDeHoteisEncontrados(quantidadeTotalDeEstadiaEmQuartos);
     }
 
     get temHoteis() {
