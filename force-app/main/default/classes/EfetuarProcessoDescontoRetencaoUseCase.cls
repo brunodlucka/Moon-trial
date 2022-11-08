@@ -32,63 +32,62 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void iniciar() {
-            SBQQ__Subscription__c assinatura = subRepo.obterPorId(parametroProcesso.idAssinatura);
-            Case caso = caseRepo.obterPorId(parametroProcesso.idCaso);
-            realizarOperacoesVindi(assinatura, parametroProcesso);
-            realizarOperacoesSap(assinatura, parametroProcesso);
-            realizarOperacoesSalesforce(assinatura, caso, parametroProcesso);
+            SBQQ__Subscription__c assinatura = subRepo.obterPorId(this.parametroProcesso.idAssinatura);
+            Case caso = caseRepo.obterPorId(this.parametroProcesso.idCaso);
+            realizarOperacoesVindi(assinatura);
+            realizarOperacoesSap(assinatura);
+            realizarOperacoesSalesforce(assinatura, caso);
 
             this.log.salvar();
         }
 
-
-        private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso, ParametrosProcesso parametroProcesso) {
+        private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Case caso) {
             Savepoint sp = Database.setSavepoint();
             try {
-                atualizarRegistros(caso, assinatura, parametroProcesso);
+                atualizarRegistros(caso, assinatura);
             } catch (Exception ex) {
                 Database.rollback(sp);
                 throw ex;
             }
         }
 
-        private void atualizarRegistros(Case caso, SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso){
-            atualizarAssinatura(assinatura, parametroProcesso);
-            atualizarCaso(caso, assinatura, parametroProcesso);
+        private void atualizarRegistros(Case caso, SBQQ__Subscription__c assinatura){
+            atualizarAssinatura(assinatura);
+            atualizarCaso(caso, assinatura);
         }
 
-        private void atualizarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso){
-            assinatura.SBQQ__Discount__c = parametroProcesso.descontoAplicado*(parametroProcesso.ciclosdDescontados/parametroProcesso.cycles).setScale(2);
+        private void atualizarAssinatura(SBQQ__Subscription__c assinatura){
+            assinatura.SBQQ__Discount__c = calcularDesconto();
             subRepo.atualizar(assinatura);
         }
 
-        private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
-            System.debug('caso.Status' + caso.Status);
-            if(caso.Desconto_aprovado__c != true) {
-                System.debug('Entrou no IF de atualizar Caso');
-                caso.RecordTypeId = ConfiguracaoEmpresaUtils.RETENCAO_RT;
-                caso.Assinatura__c = assinatura.Id;
-                caseRepo.atualizar(caso);
-            }
+        private Decimal calcularDesconto() {
+            return (this.parametroProcesso.descontoAplicado*(this.parametroProcesso.ciclosDescontados/this.parametroProcesso.cycles)).setScale(2);
         }
 
-        private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
-            System.debug('realizarOperacoesVindi');
-            DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-            desconto.product_item_id = Integer.valueOf(assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-            desconto.discount_type = 'percentage';
-            desconto.percentage = String.valueOf(parametroProcesso.descontoAplicado);
-            desconto.cycles = Integer.valueOf(parametroProcesso.ciclosdDescontados);
-    
-            DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
-            
-            System.debug('realizarOperacoesVindi.descontoResponse' + descontoResponse);
-    
+        private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura) {
+            if(caso.Desconto_aprovado__c) { return; }
+
+            caso.RecordTypeId = ConfiguracaoEmpresaUtils.RETENCAO_RT;
+            caso.Assinatura__c = assinatura.Id;
+            caseRepo.atualizar(caso);
         }
-    
-        private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, ParametrosProcesso parametroProcesso) {
+
+        private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura) {
+            DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
+            desconto.product_item_id = Integer.valueOf(assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c);
+            desconto.discount_type = 'percentage';
+            desconto.percentage = String.valueOf(this.parametroProcesso.descontoAplicado);
+            desconto.cycles = Integer.valueOf(this.parametroProcesso.ciclosDescontados);
+
+            DescontoAssinaturaVindiCallout.DiscountResponse descontoResponse = descontoCallout.adicionarDescontoNaAssinatura(desconto);
+
+            System.debug('realizarOperacoesVindi.descontoResponse' + descontoResponse);
+        }
+
+        private void realizarOperacoesSap(SBQQ__Subscription__c assinatura) {
             System.debug('realizarOperacoesSap');
-            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametroProcesso);
+            GerarDescontoDeRetencaoSAPUseCase gerarDescontoSAP = new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, this.parametroProcesso);
             gerarDescontoSAP.iniciar();
         }
     }
@@ -96,9 +95,8 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
     public class ParametrosProcesso {
         public String idAssinatura;
         public Decimal descontoAplicado;
-        public Decimal ciclosdDescontados;
+        public Decimal ciclosDescontados;
         public Integer cycles;
         public String idCaso;
     }
-
 }
