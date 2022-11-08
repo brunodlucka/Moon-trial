@@ -557,10 +557,10 @@
             <name>ClienteCadastradoNaVindi_Sim</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obterContaExistente.Id</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>obterContaExistente.Id_Assinatura_Vindi__c</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
-                    <elementReference>obterContaExistente.Id_Assinatura_Vindi__c</elementReference>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -3598,8 +3598,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email_Basico</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1187</locationX>
-        <locationY>869</locationY>
+        <locationX>1170</locationX>
+        <locationY>841</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
