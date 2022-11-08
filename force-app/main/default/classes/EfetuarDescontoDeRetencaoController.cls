@@ -22,7 +22,7 @@ public class EfetuarDescontoDeRetencaoController {
             EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametro = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
             parametro.idAssinatura = this.IdAssinatura;
             parametro.idCaso = this.idCaso;
-            parametro.ciclosdDescontados = this.ciclosdDescontados;
+            parametro.ciclosDescontados = this.ciclosdDescontados;
             parametro.descontoAplicado = this.descontoAplicado;
             parametro.cycles = this.cycles;
 

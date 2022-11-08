@@ -35,7 +35,7 @@ public class EfetuarDescontoDeRetencaoAprovadoUseCase {
 
     private EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso montarParametrosDoProcesso(Case caso) {
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
-        parametros.ciclosdDescontados = caso.Ciclos_descontados__c;
+        parametros.ciclosDescontados = caso.Ciclos_descontados__c;
         parametros.cycles = Integer.valueOf(caso.Ciclos__c);
         parametros.descontoAplicado = caso.Desconto__c;
         parametros.idCaso = caso.Id;
