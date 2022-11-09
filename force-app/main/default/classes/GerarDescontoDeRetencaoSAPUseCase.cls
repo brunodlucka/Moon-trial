@@ -26,15 +26,15 @@ public class GerarDescontoDeRetencaoSAPUseCase {
     public void iniciar() {
         try {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
-            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__QuoteLine__c);
+            SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosdDescontados, parametros.cycles, linha));
+            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosDescontados, parametros.cycles, linha));
         } catch (Exception ex) {
             new Log().excecao(ex);
         }
     }
 
-    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(SBQQ__Subscription__c assinatura, Account conta, Decimal descontoAplicado, Decimal ciclosdDescontados, Integer cycles, SBQQ__QuoteLine__c linha) {
+    private PagamentosRecebidosSAPCallout.Desconto montarDescontoDeRetencao(SBQQ__Subscription__c assinatura, Account conta, Decimal descontoAplicado, Decimal ciclosDescontados, Integer cycles, SBQQ__QuoteLine__c linha) {
         PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
         PagamentosRecebidosSAPCallout.PaymentInvoices paymentInvoices = new PagamentosRecebidosSAPCallout.PaymentInvoices();
 
@@ -45,7 +45,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
         desconto.DueDate = String.valueOf(Datetime.now());
         desconto.Remarks = REMARKS;
         desconto.CashAccount = CASHACCOUNT;
-        desconto.CashSum = ((descontoAplicado/100) * (ciclosdDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
+        desconto.CashSum = ((descontoAplicado/100) * (ciclosDescontados/cycles) * assinatura.Valor_Total_Bruto_da_Assinatura__c).setScale(2);
         desconto.JournalRemarks = 'Desconto de retenção na assinatura ' + assinatura.Name;
 
         paymentInvoices.DocEntry = linha.DocEntry__c;
