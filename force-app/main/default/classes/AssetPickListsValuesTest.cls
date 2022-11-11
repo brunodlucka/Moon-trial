@@ -11,5 +11,6 @@ public class AssetPickListsValuesTest {
         System.assertEquals(AssetPickListsValues.CONVERTIDO, 'Convertido');
         System.assertEquals(AssetPickListsValues.CANCELADO, 'Cancelado');
         System.assertEquals(AssetPickListsValues.RESERVADO, 'Reservado');
+        System.assertEquals(AssetPickListsValues.TESTE, 'Teste');
     }
 }
