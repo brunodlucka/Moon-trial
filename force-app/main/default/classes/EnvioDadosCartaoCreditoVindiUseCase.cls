@@ -33,7 +33,7 @@ public class EnvioDadosCartaoCreditoVindiUseCase extends EnvioDadosBancarioVindi
 
         if(!paymentResponse.validoNaEntidadeEmissora()) {
             this.perfilPagamentoCallOut.excluir(paymentResponse.transaction_z.payment_profile_id);
-            atualizarObjetosObrigatorios();       
+            atualizarObjetosObrigatorios();
             return this.resposta.cartaoInvalidoNaEntidadeEmissora();
         }
         
