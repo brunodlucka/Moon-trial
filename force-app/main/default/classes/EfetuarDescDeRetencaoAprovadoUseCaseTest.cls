@@ -29,7 +29,9 @@ public class EfetuarDescDeRetencaoAprovadoUseCaseTest {
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId, quote.Id, opp.Id);
 
-        SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(true, conta, basico, contratoFilho, linhaBasico);
+        SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
+        assBasico.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
+        insert assBasico;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
@@ -102,7 +104,7 @@ public class EfetuarDescDeRetencaoAprovadoUseCaseTest {
             System.assertEquals('200', log.Codigo_Resposta__c, 'Todos os logs deveriam ter o status code igual a 200');
         }
 
-        System.assertEquals(2.55, assinatura.SBQQ__Discount__c, 'O desconto depois deveria ser de 2.55');
+        System.assertEquals(2.50, assinatura.SBQQ__Discount__c, 'O desconto depois deveria ser de 2.50');
     }
 
     @isTest

@@ -37,6 +37,7 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, basico, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = linhaBasico.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
         assinaturaAtual.SBQQ__Quantity__c = 8;
         insert assinaturaAtual;
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
@@ -71,7 +72,7 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
         Log log = new Log();
         TokenSAP token = new TokenSAP(log);
         EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametros = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
-        parametros.ciclosdDescontados = 3.00;
+        parametros.ciclosDescontados = 3.00;
         parametros.descontoAplicado = 10.00;
         parametros.cycles = 12;
         

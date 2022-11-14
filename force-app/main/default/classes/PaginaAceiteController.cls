@@ -1,6 +1,6 @@
 public without sharing class PaginaAceiteController {
     public static final String STATUS_EXCECAO = 'EXCECAO';
-    public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor:';
+    public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor: ';
 
     @AuraEnabled
     public static PaginaAceiteDTO obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
@@ -17,6 +17,7 @@ public without sharing class PaginaAceiteController {
             List<SBQQ__QuoteLine__c> assinaturas = new QuoteLineRepository().obterPorCotacao(new List<String>{cotacao.Id});
 
             return new PaginaAceiteDTO(cotacao, conta, assinaturas);
+
         } catch (Exception e) {
             new Log().excecao(e);
             return new PaginaAceiteDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
@@ -34,6 +35,11 @@ public without sharing class PaginaAceiteController {
                 resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
             }
             return new RespostaDTO().converterDa(resposta);
+
+        } catch (DmlException e) {
+            new Log().excecao(e);
+            return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getDmlMessage(0));
+
         } catch (Exception e) {
             new Log().excecao(e);
             return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getMessage());

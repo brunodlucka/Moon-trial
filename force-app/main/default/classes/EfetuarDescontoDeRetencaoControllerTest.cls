@@ -31,8 +31,8 @@ public class EfetuarDescontoDeRetencaoControllerTest {
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId, quote.Id, opp.Id);
 
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
-        List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>{assBasico};
-        insert assinaturas;
+        assBasico.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
+        insert assBasico;
 
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
