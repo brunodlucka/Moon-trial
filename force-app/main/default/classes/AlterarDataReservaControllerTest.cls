@@ -9,11 +9,6 @@ public class AlterarDataReservaControllerTest
     @TestSetup
     public static void criarDados()
     {
-        Empresa__c configuracao = new Empresa__c();
-        configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
-        configuracao.Valor__c = '50';
-        insert configuracao;
-
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -102,6 +97,8 @@ public class AlterarDataReservaControllerTest
         request3.Named_Credential__c = 'Omnibees';
 
         insert new List<Request_Parameters__c>{request, request2, request3};
+        
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
 
     @isTest
