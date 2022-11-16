@@ -1,10 +1,10 @@
-import { LightningElement, track, wire} from 'lwc';
+import { LightningElement, track, wire } from 'lwc';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getCardFlag } from 'c/bandeirasCartaoCredito';
 import { toastAviso, toastErro } from 'c/showToast';
 import { cpfValido, tokenizarCartaoDeCredito } from 'c/utils';
-import {mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara, mascaraConta, mascaraAgencia} from 'c/mascaras';
+import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara, mascaraConta, mascaraAgencia } from 'c/mascaras';
 
 import obterInformacoesDoProcessoDeAssinaturaDoCliente from '@salesforce/apex/PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente';
 import enviarDadosBancarios from '@salesforce/apex/PaginaAceiteController.enviarDadosBancarios';
@@ -18,6 +18,7 @@ import utilizacaoAssinatura from '@salesforce/label/c.txtTermosAceitesUtilizacao
 import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeAssinatura';
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
+import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 
 const CARTAO_CREDITO = "Cartão de Crédito";
 const DEBITO_CONTA = "Débito em Conta";
@@ -41,12 +42,12 @@ export default class PaginaAceite extends LightningElement {
     quantidadeDigitosPorBancoMap = new Map();
     activeSections = ['Dados de Pagamento'];
 
-    tiposPagamento =  [
+    tiposPagamento = [
         { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
         { label: DEBITO_CONTA, value: DEBITO_CONTA }
     ]
 
-    bancos =  [
+    bancos = [
         { label: ITAU, value: ITAU_VALUE },
         { label: BANCO_DO_BRASIL, value: BANCO_DO_BRASIL_VALUE },
         { label: SANTANDER, value: SANTANDER_VALUE },
@@ -69,7 +70,7 @@ export default class PaginaAceite extends LightningElement {
     @track isDialogVisible;
     @track mostrarTelaPagamentoCartao = true;
     @track mostrarTelaPagamentoDebito = false;
-    @track spinner = {mostrarSpinner : false};
+    @track spinner = { mostrarSpinner: false };
     @track carregouDados = false;
     @track lengthAgencia;
     @track lengthConta;
@@ -77,8 +78,9 @@ export default class PaginaAceite extends LightningElement {
     @track botaoFinalizarDesabilitado = false;
     @track dataVencimentoMinima;
     @track dataVencimentoMaxima;
+    @track respostaDosProcessosSalesforce = {};
 
-    get isBancoDevePreencherOperacao(){
+    get isBancoDevePreencherOperacao() {
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
     }
 
@@ -86,7 +88,7 @@ export default class PaginaAceite extends LightningElement {
         this.preecherMapaDeValidacoesPorBanco();
         this.obterInformacoesDoProcessoDeAssinaturaDoCliente();
     }
- 
+
     renderedCallback() {
         console.log(lightningCalendarCss);
         Promise.all([
@@ -94,15 +96,15 @@ export default class PaginaAceite extends LightningElement {
         ])
     }
 
-    currentPageReference = null; 
+    currentPageReference = null;
     quoteId = null;
 
     @wire(CurrentPageReference)
     getStateParameters(currentPageReference) {
-       if (currentPageReference) {
-          let urlStateParameters = currentPageReference.state;
-          this.quoteId = urlStateParameters.p;
-       }
+        if (currentPageReference) {
+            let urlStateParameters = currentPageReference.state;
+            this.quoteId = urlStateParameters.p;
+        }
     }
 
     exibirMensagemDePrevisaoDeDebito() {
@@ -110,50 +112,50 @@ export default class PaginaAceite extends LightningElement {
         let dataEscolhida = '';
         //let mensagemDaData = "*O débito da sua assinatura ocorrerá na sua conta bancária todo dia DATA de cada mês.";
         let mensagemDaData = msgmDataDeDebitoEmConta;
-        if(this.dadosPagina.dadosPagamento.banco == ITAU || this.dadosPagina.dadosPagamento.banco == BANCO_DO_BRASIL || this.dadosPagina.dadosPagamento.banco == SANTANDER || this.dadosPagina.dadosPagamento.banco == CAIXA){
+        if (this.dadosPagina.dadosPagamento.banco == ITAU || this.dadosPagina.dadosPagamento.banco == BANCO_DO_BRASIL || this.dadosPagina.dadosPagamento.banco == SANTANDER || this.dadosPagina.dadosPagamento.banco == CAIXA) {
             diasASomar = 5;
-        }else {
+        } else {
             diasASomar = 4;
         }
 
         dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
         let dataEscolhidaFormatada = new Date(dataEscolhida);
         let dataDoDebito = this.addDays(dataEscolhidaFormatada, diasASomar);
-        let mensagem = mensagemDaData.replace('{0}',dataDoDebito.getDate());
+        let mensagem = mensagemDaData.replace('{0}', dataDoDebito.getDate());
         this.template.querySelector(".mensagemDiaDoDebito").innerText = mensagem;
     }
 
     obterInformacoesDoProcessoDeAssinaturaDoCliente() {
         this.spinner.mostrarSpinner = true;
-        obterInformacoesDoProcessoDeAssinaturaDoCliente({quoteId:this.quoteId})
-        .then(result => {
-                    this.dadosPagina = result;
-                    console.log(JSON.stringify(this.dadosPagina));
-                    if(this.ocorreuExcecao(this.dadosPagina.status)) {
-                        toastErro(this.dadosPagina.mensagem, this, null);
-                        return;
-                    }
+        obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
+            .then(result => {
+                this.dadosPagina = result;
+                console.log(JSON.stringify(this.dadosPagina));
+                if (this.ocorreuExcecao(this.dadosPagina.status)) {
+                    toastErro(this.dadosPagina.mensagem, this, null);
+                    return;
+                }
 
-                    this.dadosPagina.quoteId = this.quoteId;
-                    this.calcularIntervaloVencimentoDebito();
-                    this.inserirMascaras();
-                    this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
-                    this.carregouDados = true;
-        })
-        .catch(error => {
-            toastErro(ERRO_INESPERADO_MSG, this, error);
-        }).finally(() => {
-            this.spinner.mostrarSpinner = false;
-        });
+                this.dadosPagina.quoteId = this.quoteId;
+                this.calcularIntervaloVencimentoDebito();
+                this.inserirMascaras();
+                this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
+                this.carregouDados = true;
+            })
+            .catch(error => {
+                toastErro(ERRO_INESPERADO_MSG, this, error);
+            }).finally(() => {
+                this.spinner.mostrarSpinner = false;
+            });
     }
 
     alterarTipoPagamentoHandle(event) {
         this.planoPagamentoEscolhido = event.detail.value;
-        if(this.planoPagamentoEscolhido == CARTAO_CREDITO) {
+        if (this.planoPagamentoEscolhido == CARTAO_CREDITO) {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
-        }else {
+        } else {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
@@ -169,7 +171,7 @@ export default class PaginaAceite extends LightningElement {
 
         let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
 
-        if(dataEscolhida && dataEscolhida.toString() !== 'undefined') {
+        if (dataEscolhida && dataEscolhida.toString() !== 'undefined') {
             this.exibirMensagemDePrevisaoDeDebito();
         }
     }
@@ -182,70 +184,70 @@ export default class PaginaAceite extends LightningElement {
     alteracaoDadosHandle(event) {
         let name = event.target.name;
         let value = event.target.value;
-        if(name == "nome") {
-            this.dadosPagina.dadosCadastrais.nome = value; 
-        } else if(name == "sobreNome") {
-            this.dadosPagina.dadosCadastrais.sobreNome = value; 
-        } else if(name == "cpf") {
+        if (name == "nome") {
+            this.dadosPagina.dadosCadastrais.nome = value;
+        } else if (name == "sobreNome") {
+            this.dadosPagina.dadosCadastrais.sobreNome = value;
+        } else if (name == "cpf") {
             event.target.value = mascaraCpf(value);
             this.dadosPagina.dadosCadastrais.cpf = event.target.value;
-        } else if(name == "email") {
+        } else if (name == "email") {
             this.dadosPagina.dadosCadastrais.email = value;
-        } else if(name == "celular") {
+        } else if (name == "celular") {
             event.target.value = mascaraTelefone(value);
             this.dadosPagina.dadosCadastrais.celular = event.target.value;
-        } else if(name == "dataNascimento") {
+        } else if (name == "dataNascimento") {
             this.dadosPagina.dadosCadastrais.dataNascimento = value;
-        } else if(name == "cep") {
+        } else if (name == "cep") {
             event.target.value = mascaraCep(value);
             this.dadosPagina.dadosCadastrais.cep = event.target.value;
-        } else if(name == "logradouro") {
+        } else if (name == "logradouro") {
             this.dadosPagina.dadosCadastrais.logradouro = value;
-        } else if(name == "numero") {
+        } else if (name == "numero") {
             this.dadosPagina.dadosCadastrais.numero = value;
-        } else if(name == "bairro") {
+        } else if (name == "bairro") {
             this.dadosPagina.dadosCadastrais.bairro = value;
-        } else if(name == "complemento") {
+        } else if (name == "complemento") {
             this.dadosPagina.dadosCadastrais.complemento = value;
-        } else if(name == "cidade") {
+        } else if (name == "cidade") {
             this.dadosPagina.dadosCadastrais.cidade = value;
-        } else if(name == "estado") {
+        } else if (name == "estado") {
             this.dadosPagina.dadosCadastrais.estado = value;
-        } else if(name == "nomeTitularCartao") {
+        } else if (name == "nomeTitularCartao") {
             this.dadosPagina.dadosPagamento.nomeTitularCartao = value;
-        } else if(name == "numeroCartao") {
+        } else if (name == "numeroCartao") {
             event.target.value = mascaraCartaoCredito(value);
             this.setBandeiraCartao(event.target.value);
             this.dadosPagina.dadosPagamento.numeroCartao = event.target.value;
-        } else if(name == "validadeCartao") {
+        } else if (name == "validadeCartao") {
             this.dadosPagina.dadosPagamento.validadeCartao = value;
-        } else if(name == "codigoSegurancaCartao") {
+        } else if (name == "codigoSegurancaCartao") {
             this.dadosPagina.dadosPagamento.codigoSegurancaCartao = value;
-        } else if(name == "banco") {
+        } else if (name == "banco") {
             this.dadosPagina.dadosPagamento.banco = value;
-        } else if(name == "agencia") {
+        } else if (name == "agencia") {
             event.target.value = mascaraAgencia(value, this.dadosPagina.dadosPagamento.banco);
             this.dadosPagina.dadosPagamento.agencia = retirarMascara(event.target.value);
-        } else if(name == "contaCorrente") {
+        } else if (name == "contaCorrente") {
             event.target.value = mascaraConta(value, this.dadosPagina.dadosPagamento.banco)
             this.dadosPagina.dadosPagamento.contaCorrente = event.target.value;
-        } else if(name == "dataVencimentoDebitoConta") {
+        } else if (name == "dataVencimentoDebitoConta") {
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = value;
             this.exibirMensagemDePrevisaoDeDebito();
-        } else if(name == "codigoOperacao"){
+        } else if (name == "codigoOperacao") {
             this.dadosPagina.dadosPagamento.codigoOperacao = event.target.value;
         }
     }
 
     async finalizarAssinaturaClick() {
-        if(this.botaoFinalizarDesabilitado){return;}
+        if (this.botaoFinalizarDesabilitado) { return; }
         let camposObrigatoriosPreenchidos = this.validarPreenchimentoDosCampos();
-        if(!camposObrigatoriosPreenchidos) {
+        if (!camposObrigatoriosPreenchidos) {
             toastAviso('Há campos obrigatórios não preenchidos.', this);
             return;
         }
 
-        if(!cpfValido(this.dadosPagina.dadosCadastrais.cpf)) {
+        if (!cpfValido(this.dadosPagina.dadosCadastrais.cpf)) {
             toastAviso('O CPF digitado é inválido!.', this);
             return;
         }
@@ -253,12 +255,23 @@ export default class PaginaAceite extends LightningElement {
         this.setarPlanoPagamentoEscolhido();
         this.retirarMascaras();
 
-        if(this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
-            try{
+        this.spinner.mostrarSpinner = true;
+        this.respostaDosProcessosSalesforce = await atualizarAntesDaIntegracao({ paginaAceite: this.dadosPagina });
+        console.log('resposta dos processos salesforce >>>>' +JSON.stringify(this.respostaDosProcessosSalesforce));
+
+        if (this.ocorreuExcecao(this.respostaDosProcessosSalesforce.status) || !this.respostaDosProcessosSalesforce) {
+            this.spinner.mostrarSpinner = false;
+            toastErro(this.respostaDosProcessosSalesforce.mensagem, this, null);
+            return;
+        }
+
+        if (this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
+            try {
                 let response = await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this);
                 this.dadosPagina.paymentProfileToken = response.payment_profile.gateway_token;
-            }catch(error){
+            } catch (error) {
                 this.inserirMascaras();
+                this.spinner.mostrarSpinner = false;
                 return;
             };
         }
@@ -267,31 +280,32 @@ export default class PaginaAceite extends LightningElement {
     }
 
     enviarDados() {
+        console.log('se entrou aqui no enviarDados() >>>');
         this.spinner.mostrarSpinner = true;
-        enviarDadosBancarios({paginaAceite : this.dadosPagina})
-        .then(response => {
-          
-            if(this.ocorreuExcecao(response.status)) {
-                toastErro(response.mensagem, this, null);
-                return;
-            }
+        enviarDadosBancarios({ paginaAceite: this.dadosPagina })
+            .then(response => {
 
-            if(response.status == "VALIDACAO") {
-                this.showDialog(response.mensagem);
-                return;
-            }
+                if (this.ocorreuExcecao(response.status)) {
+                    toastErro(response.mensagem, this, null);
+                    return;
+                }
 
-            if(response.status == "SUCESSO") {
-                this.botaoFinalizarDesabilitado = true;
-                this.showDialog(response.mensagem);
-            }
-        })
-        .catch(error => {
-            toastErro(ERRO_INESPERADO_MSG, this, error);
-        }).finally(()=>{
-            this.spinner.mostrarSpinner = false;
-            this.inserirMascaras();
-        })
+                if (response.status == "VALIDACAO") {
+                    this.showDialog(response.mensagem);
+                    return;
+                }
+
+                if (response.status == "SUCESSO") {
+                    this.botaoFinalizarDesabilitado = true;
+                    this.showDialog(response.mensagem);
+                }
+            })
+            .catch(error => {
+                toastErro(ERRO_INESPERADO_MSG, this, error);
+            }).finally(() => {
+                this.spinner.mostrarSpinner = false;
+                this.inserirMascaras();
+            })
     }
 
     showDialog(message) {
@@ -300,18 +314,18 @@ export default class PaginaAceite extends LightningElement {
     }
 
     closeModalClick(event) {
-        if(event.detail !== 1) {
+        if (event.detail !== 1) {
             this.isDialogVisible = false;
         }
 
-        if(this.botaoFinalizarDesabilitado) {
+        if (this.botaoFinalizarDesabilitado) {
             window.open('https://www.viagensmontreal.com', '_self');
         }
     }
 
     setBandeiraCartao(value) {
         let bandeira = getCardFlag(value);
-        if(bandeira) {
+        if (bandeira) {
             this.dadosPagina.dadosPagamento.bandeiraCartao = bandeira;
         }
     }
@@ -337,7 +351,7 @@ export default class PaginaAceite extends LightningElement {
         let camposObrigatoriosPreenchidos = true;
         let elements = this.template.querySelectorAll('lightning-input, lightning-combobox');
         elements.forEach(element => {
-            if(!element.checkValidity()) {
+            if (!element.checkValidity()) {
                 element.reportValidity();
                 camposObrigatoriosPreenchidos = false;
             }
@@ -346,7 +360,7 @@ export default class PaginaAceite extends LightningElement {
         /*Validar o aceite dos termos.*/
         let checkAceites = this.template.querySelectorAll(".custom-check");
         checkAceites.forEach(element => {
-            if(!element.checked) {
+            if (!element.checked) {
                 element.setCustomValidity("Para continuar, aceite os termos.");
                 element.reportValidity();
                 camposObrigatoriosPreenchidos = false;
@@ -358,10 +372,10 @@ export default class PaginaAceite extends LightningElement {
 
     validarQuantidadeDigitosTelefone(event) {
         let element = this.template.querySelector('.celular');
-        if(event.target.value.length !== 15) {
+        if (event.target.value.length !== 15) {
             element.setCustomValidity("O número de celular com ddd deve conter 11 dígitos");
             element.reportValidity();
-        }else {
+        } else {
             element.setCustomValidity("");
             element.reportValidity();
         }
@@ -379,15 +393,15 @@ export default class PaginaAceite extends LightningElement {
         const copy = new Date(Number(date))
         copy.setDate(date.getDate() + days)
         return copy
-      }
+    }
 
     preecherMapaDeValidacoesPorBanco() {
-        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, {Agencia:4, Conta:7});
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, {Agencia:4, Conta:7});
-        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, {Agencia:4, Conta:10});
-        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, {Agencia:6, Conta:10});
-        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, {Agencia:4, Conta:9});
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, {Agencia:4, Conta:11});
+        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, { Agencia: 4, Conta: 7 });
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, { Agencia: 4, Conta: 7 });
+        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, { Agencia: 4, Conta: 10 });
+        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, { Agencia: 6, Conta: 10 });
+        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, { Agencia: 4, Conta: 9 });
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, { Agencia: 4, Conta: 11 });
     }
 
     definirLengthAgenciaEConta(digitos) {
@@ -403,12 +417,12 @@ export default class PaginaAceite extends LightningElement {
     }
 
     limparDadosDePagamentoTipo(tipoPagamento) {
-        if(tipoPagamento == CARTAO_CREDITO) {
+        if (tipoPagamento == CARTAO_CREDITO) {
             this.dadosPagina.dadosPagamento.nomeTitularCartao = "";
             this.dadosPagina.dadosPagamento.numeroCartao = "";
             this.dadosPagina.dadosPagamento.validadeCartao = ""
             this.dadosPagina.dadosPagamento.codigoSegurancaCartao = "";
-        }else{
+        } else {
             this.dadosPagina.dadosPagamento.banco = "";
             this.dadosPagina.dadosPagamento.agencia = "";
             this.dadosPagina.dadosPagamento.conta = "";
@@ -417,5 +431,5 @@ export default class PaginaAceite extends LightningElement {
 
     }
 
-    ocorreuExcecao(status) {return status == "EXCECAO";}
+    ocorreuExcecao(status) { return status == "EXCECAO"; }
 }
