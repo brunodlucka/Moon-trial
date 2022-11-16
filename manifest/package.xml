@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
-		<members>BatchInternationalHotels</members>
-		<members>BatchInternationalHotelsTest</members>
-		<members>BatchInternationalStates</members>
-		<members>BatchInternationalStatesSchedule</members>
-		<members>BatchInternationalStatesScheduleTest</members>
-		<members>BatchInternationalStatesTest</members>
-		<members>BatchSincronizacaoHoteisSAP</members>
-		<members>BatchSincronizacaoHoteisSAPTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
-		<members>DescricaoDeHoteisOmnibeesCallout</members>
-		<members>DescricaoDeHoteisOmnibeesCalloutTest</members>
-		<members>ExecutarBatchSincronizacaoAdmHotel</members>
-		<members>ExecutarBatchSincronizacaoAdmHotelTest</members>
 		<members>HttpRestBuilder</members>
 		<members>HttpRestBuilderTest</members>
 		<members>PesquisarHoteisCalloutOmnibees</members>
