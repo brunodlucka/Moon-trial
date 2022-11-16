@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Permitir_alteracao_de_status</fullName>
+    <active>true</active>
+    <description>11/11/2022 - Léo Araujo
+Valida se o status do caso pode ser alterado. Atualmente, somente é utilizada para casos de retenção.</description>
+    <errorConditionFormula>AND(
+    $Profile.Name != &quot;Administrador do sistema&quot;,
+    RecordType.DeveloperName = &quot;Retencao&quot;,
+    NOT(ISCHANGED(Toggle__c)),
+    ISCHANGED(Status) = TRUE,
+    ISPICKVAL(PRIORVALUE(Status), &quot;Novo&quot;)
+    )</errorConditionFormula>
+    <errorMessage>Não é possível alterar manualmente o status de casos de retenção.</errorMessage>
+</ValidationRule>

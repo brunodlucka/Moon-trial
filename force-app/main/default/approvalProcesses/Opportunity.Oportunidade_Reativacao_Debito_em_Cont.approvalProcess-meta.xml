@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>deloitte@montrealviagens.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Opportunity.StageName</field>
+                <operation>equals</operation>
+                <value>Análise de Crédito</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Opportunity.Forma_de_Pagamento__c</field>
+                <operation>equals</operation>
+                <value>Débito em Conta</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Opportunity.Tipo_da_Oportunidade__c</field>
+                <operation>equals</operation>
+                <value>Reativação</value>
+            </criteriaItems>
+        </entryCriteria>
+        <ifCriteriaNotMet>RejectRecord</ifCriteriaNotMet>
+        <label>Oportunidade Reativação - Débito em Cont</label>
+        <name>Oportunidade_Reativacao_Debito_em_Cont</name>
+    </approvalStep>
+    <description>04/01/2022 - Léo Araujo
+Este processo de aprovação será criado quando uma oportunidade do tipo=Reativação e com forma de pagamento=Débito em Conta tiver sua fase alterada para Análise de Crédito.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Opportunity.Tipo_da_Oportunidade__c</field>
+            <operation>equals</operation>
+            <value>Reativação</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Forma_de_Pagamento__c</field>
+            <operation>equals</operation>
+            <value>Débito em Conta</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>Análise de Crédito</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Atualizar_Fase_para_Validacao_de_Dados_B</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Bypass_Falso</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Atualizar_Fase_para_Fechado_Perdido</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Preencher_Motivo_do_Insucesso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Oportunidade Reativação - Débito em Cont</label>
+    <processOrder>6</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
