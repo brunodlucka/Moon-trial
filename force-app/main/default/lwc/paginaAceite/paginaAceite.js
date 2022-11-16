@@ -259,7 +259,7 @@ export default class PaginaAceite extends LightningElement {
         this.respostaDosProcessosSalesforce = await atualizarAntesDaIntegracao({ paginaAceite: this.dadosPagina });
         console.log('resposta dos processos salesforce >>>>' +JSON.stringify(this.respostaDosProcessosSalesforce));
 
-        if (this.ocorreuExcecao(this.respostaDosProcessosSalesforce.status) || !this.respostaDosProcessosSalesforce) {
+        if (this.ocorreuExcecao(this.respostaDosProcessosSalesforce.status)) {
             this.spinner.mostrarSpinner = false;
             toastErro(this.respostaDosProcessosSalesforce.mensagem, this, null);
             return;
