@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CreatedDate</field>
+        <field>Owner</field>
+        <field>CaseNumber</field>
+        <field>Categoria__c</field>
+        <field>Tema__c</field>
+        <field>Assunto__c</field>
+        <field>Desconto__c</field>
+        <field>Ciclos_descontados__c</field>
+        <field>Valor_total_do_desconto__c</field>
+        <field>Account</field>
+        <field>Assinatura__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>deloitte@montrealviagens.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>leoaraujo@deloitte.hm.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Etapa 1</label>
+        <name>Etapa_1</name>
+    </approvalStep>
+    <description>27/10/2022 - Eduardo Murakami
+Processo de aprovação utilizado em casos de desconto de retenção. Ao informar um desconto maior que o limite, esse desconto só será aplicado após a aprovação do gestor.</description>
+    <emailTemplate>unfiled$public/Email_para_aprovar_desconto</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Case.Subject</field>
+            <operation>equals</operation>
+            <value>Desconto de retenção</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Alerta_de_Email_para_desconto_aprovadoV2</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Atualizar_desconto_aprovado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Atualizar_status_aprovadoV2</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Alerta_de_Email_para_desconto_negadoV2</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Atualizar_desconto_negado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Atualizar_status_rejeitadoV2</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Processo de aprovação de desconto</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
