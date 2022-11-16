@@ -111,7 +111,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             OmnibeesData.PersonName personName = new OmnibeesData.PersonName();
 
             personName.setGivenName(givenName);
-            personName.setSurname(' ');
+            personName.setSurname('  ');
 
             customer.setPersonName(personName);
     
