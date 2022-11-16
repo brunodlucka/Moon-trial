@@ -265,7 +265,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
 
         public Decimal obterValorTotalReservaAposTaxas()
         {
-            return this.HotelResModifiesType.getTotalAmountAfterTax();
+            return this.HotelResModifiesType?.getTotalAmountAfterTax();
         }
 
         public OmnibeesData.RatePlan obterRatePlan()
