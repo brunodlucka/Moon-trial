@@ -4,7 +4,7 @@
     <deleteConstraint>Restrict</deleteConstraint>
     <description>Required field because a response without a survey is irrelevant</description>
     <externalId>false</externalId>
-    <label>Enquete</label>
+    <label>Nome da Pesquisa</label>
     <referenceTo>Survey__c</referenceTo>
     <relationshipLabel>Surveys Taken</relationshipLabel>
     <relationshipName>SurveyTakers1</relationshipName>

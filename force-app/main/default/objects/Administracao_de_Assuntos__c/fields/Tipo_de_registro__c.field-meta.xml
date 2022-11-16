@@ -43,6 +43,11 @@ Campo criado para definição do tipo de registro que será utilizado na abertur
                 <default>false</default>
                 <label>Reservas</label>
             </value>
+            <value>
+                <fullName>Retenção</fullName>
+                <default>false</default>
+                <label>Retenção</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

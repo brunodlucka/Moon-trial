@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email para aprovar desconto</name>
+    <style>freeForm</style>
+    <subject>[Montreal Viagens] Solicitação de aprovação de desconto</subject>
+    <textOnly>Caso {!Case.CaseNumber}. Solicitação de aprovação de desconto de retenção. Produto {!Case.Product}, porcentagem do desconto igual à {!Case.Desconto__c}, ciclos descontados igual à {!Case.Ciclos_descontados__c}, valor total do desconto igual à {!Case.Valor_total_do_desconto__c}.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

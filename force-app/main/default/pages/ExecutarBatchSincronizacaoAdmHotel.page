@@ -1,18 +1,20 @@
-<apex:page standardController="Administracao_Hotelaria__c" recordSetVar="records" extensions="ExecutarBatchSincronizacaoAdmHotel"  id="iniciado">
+<apex:page standardController="Administracao_Hotelaria__c" recordSetVar="records" extensions="ExecutarBatchSincronizacaoAdmHotel"  id="iniciado" standardStylesheets="false">
+
     <script>
     var message;
-    function SincronizacaoOmnibees()
-    {
+
+    function SincronizacaoOmnibees() {
         message = "Sincronização da Omnibees com Salesforce foi iniciado.";
         showToast();
         CallApexMethodOmnibees();
     }
-    function sincronizacaoSAP()
-    {
+
+    function sincronizacaoSAP() {
         message = "Sincronização de Hotéis do Salesforce com SAP foi iniciado.";
         showToast();
         CallApexMethodSAP();
-    }    
+    }
+
     function showToast() {
         console.log(message);
         sforce.one.showToast({
@@ -21,13 +23,19 @@
             "type": "Success"
         });
     }
+
     </script>
-<apex:form >
+
+<apex:form rendered="{!temPermissao}">
     <apex:actionFunction name="CallApexMethodOmnibees" action="{!executaBatchOmnibees}" oncomplete=""/>
     <apex:commandButton value="Sincronização Omnibees" onclick="SincronizacaoOmnibees() ;" rerender="msg"/>
     <Br/><Br/>
     <apex:actionFunction name="CallApexMethodSAP" action="{!executaBatchSAP}" oncomplete=""/>
     <apex:commandButton value="Sincronização SAP" onclick="sincronizacaoSAP() ;" rerender="msg"/>
     <Br/><Br/>
+</apex:form>
+
+<apex:form rendered="{!NOT(temPermissao)}">
+    <h2>Você não tem permissão para executar a sincronização.</h2>
 </apex:form>
 </apex:page>

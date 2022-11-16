@@ -65,7 +65,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
                 System.debug('IdVindiItemAssinatura__c:' + this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
                 if(produtoExistente(billItem, this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c)) {
                     System.debug('entrou');
-                    this.fatura.ciclosPagos++;
+                    incrementarCiclosPagos(billItem);
                     this.fatura.valorPago += Decimal.valueOf(billItem.amount);
                 }
             }
@@ -85,7 +85,16 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         setSaldoDevedor();
     }
 
-    protected Boolean produtoExistente(FaturaVindiCallout.BillItem billItem, String idItemQuoteLine) {return billItem.product_item.id == idItemQuoteLine;}
+    private void incrementarCiclosPagos(FaturaVindiCallout.BillItem billItem) {
+        if(billItem.discount == null) {
+            this.fatura.ciclosPagos++;
+        }
+    }
+
+    protected Boolean produtoExistente(FaturaVindiCallout.BillItem billItem, String idItemQuoteLine) {
+        return billItem.product_item.id == idItemQuoteLine;
+    }
+
     protected Decimal valorDiaria() {return this.assinatura.SBQQ__ListPrice__c;}
     protected Decimal valorDiariaMensal() {return valorDiaria() / 12;}
     protected Decimal diariasContratadas() {return this.assinatura.SBQQ__Quantity__c;}

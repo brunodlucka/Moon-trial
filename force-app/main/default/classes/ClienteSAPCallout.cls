@@ -66,7 +66,7 @@ public class ClienteSAPCallout extends BaseCallOut {
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
     }
 
-    // US 2417125 - Benedito Reis Junior - 22/09/2022
+    // US 2417125 - Benedito Reis Junior - 22/09/2022 xx
 
     public Boolean cadastrarHotel(Administracao_Hotelaria__c cadastrarHotel) { 
         Hotel hotel = new Hotel();
@@ -80,6 +80,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             .setHeader(header)
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP );
+
        return this.responseSucesso();
     }
 
@@ -96,6 +97,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             .setHeader(header)
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
+
         return this.responseSucesso();
     }
 
@@ -283,13 +285,13 @@ public class ClienteSAPCallout extends BaseCallOut {
         public List<BPAddress> BPAddresses { get; set; }
 
         public void converterDados (Administracao_Hotelaria__c hotel) {
-            this.CardCode = hotel.Name; //'AH-888881';
-            this.CardName = hotel.Hotel_Omnibees__c;
+            this.CardCode = hotel.Name; 
+            this.CardName = hotel.Hotel_Omnibees__c; 
             this.CardType = CARD_TYPE;
             this.GroupCode = GROUP_CODE;
             this.Phone1 = hotel.Telefone_contato_1__c == null?null: hotel.Telefone_contato_1__c.length() > 19?null:hotel.Telefone_contato_1__c;
             this.Phone2 = hotel.Telefone_contato_2__c == null?null: hotel.Telefone_contato_2__c.length() > 19?null:hotel.Telefone_contato_2__c;
-            this.Cellular = hotel.Telefone_contato_2__c == null?null: hotel.Telefone_contato_2__c.length() > 50?null:hotel.Telefone_contato_2__c;
+            this.Cellular = hotel.Telefone_contato_2__c == null?null: hotel.Telefone_contato_2__c.length() > 50?null:hotel.Telefone_contato_2__c; 
             this.EmailAddress = hotel.Email_hotel_Omnibees__c == null?null: hotel.Email_hotel_Omnibees__c;
 
             List<BPAddress> enderecos = new List<BPAddress>();
@@ -298,10 +300,10 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.Street = hotel.Endereco_do_hotel_Omnibees__c == null?null: hotel.Endereco_do_hotel_Omnibees__c.length() > 100?null:hotel.Endereco_do_hotel_Omnibees__c;
             enderecoBilling.Block = ' ';
             enderecoBilling.ZipCode = hotel.CEP_hotel_Omnibees__c == null?null: hotel.CEP_hotel_Omnibees__c.length() > 100?null:hotel.CEP_hotel_Omnibees__c;
-            enderecoBilling.City = hotel.Localizacao__r.Cidade_Omnibees__c == null? null: hotel.Localizacao__r.Cidade_Omnibees__c.length() > 100?null:hotel.Localizacao__r.Cidade_Omnibees__c;
+            enderecoBilling.City = hotel.Localizacao__r.Cidade_Omnibees__c == null? null: hotel.Localizacao__r.Cidade_Omnibees__c.length() > 100?null:hotel.Localizacao__r.Cidade_Omnibees__c; 
             enderecoBilling.County = COUNTY;
-            enderecoBilling.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c; // 'BR';  //hotel.Pais_Omnibees__c; // 'BR'; 
-            enderecoBilling.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c; //'SP'; //hotel.Sigla_do_estado_Omnibees__c; //'SP';
+            enderecoBilling.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c; 
+            enderecoBilling.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c; 
             enderecoBilling.State = enderecoBilling.Country == null? null: enderecoBilling.State;
             enderecoBilling.BuildingFloorRoom = BUILDING_FLOOR_ROOM;
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
@@ -318,14 +320,15 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoShipping.ZipCode = hotel.CEP_hotel_Omnibees__c == null?null: hotel.CEP_hotel_Omnibees__c.length() > 100?null:hotel.CEP_hotel_Omnibees__c;
             enderecoShipping.City = hotel.Localizacao__r.Cidade_Omnibees__c == null? null: hotel.Localizacao__r.Cidade_Omnibees__c.length() > 100?null:hotel.Localizacao__r.Cidade_Omnibees__c;
             enderecoShipping.County = COUNTY;
-            enderecoShipping.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null ? null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c;  // 'BR'; 
-            enderecoShipping.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c; //'SP';
+            enderecoShipping.Country = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c == null ?null: hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c.length() > 2?null:hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
+            enderecoShipping.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c == null? null: hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() > 3?null:hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c;
             enderecoShipping.State = enderecoShipping.Country == null? null: enderecoShipping.State;
             enderecoShipping.BuildingFloorRoom = BUILDING_FLOOR_ROOM;
             enderecoShipping.AddressType = ENDERECO_CORRESPONDENCIA;
             enderecoShipping.StreetNo = STREET_NUMBER;
             enderecoShipping.RowNum = 1;
             enderecoShipping.BPCode = hotel.Name;
+
             enderecos.add(enderecoShipping);
             this.BPAddresses = enderecos;
         }

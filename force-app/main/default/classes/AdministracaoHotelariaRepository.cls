@@ -1,5 +1,5 @@
 public class AdministracaoHotelariaRepository extends AbstractRepository {
-    
+
     class AdministracaoHotelariaRepositoryException extends Exception {}
 
     public List<Administracao_Hotelaria__c> obterComSinonimos (List<Id> idsDeAdministracaoHotelaria) {
@@ -25,7 +25,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Sigla_do_estado_Omnibees__c,
                 Amenidades__c
             FROM Administracao_Hotelaria__c
-            WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis 
+            WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis
             AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
         ];
     }
@@ -35,23 +35,23 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
 
         return [
             SELECT Id FROM Administracao_Hotelaria__c
-            WHERE Id_do_hotel_Omnibees__c = :codigoDoHotelComoString 
+            WHERE Id_do_hotel_Omnibees__c = :codigoDoHotelComoString
               AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
         ];
     }
-    
+
     public List<Administracao_Hotelaria__c> obterPaisesAtivos () {
         return [
             SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c
               FROM Administracao_Hotelaria__c
-             WHERE Ativo__c = true 
+             WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.PAISES
         ];
     }
-    //Kaiser - OS 2417125 - API SAP - Sincronização hotel [inicio]
+
     public List<Administracao_Hotelaria__c> obterHoteisAtivosAtualizarSAP () {
         return [
-            SELECT  Id, 
+            SELECT  Id,
                     Id_do_Pais_Omnibees__c,
                     Pais_Omnibees__c,
                     Id_do_Estado_Omnibees__c,
@@ -59,8 +59,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                     Registro_inserido_SAP__c ,
                     Name,
                     Hotel_Omnibees__c,
-                    Nome_padrao__c, 
-                    Id_do_hotel_Omnibees__c,                    
+                    Nome_padrao__c,
+                    Id_do_hotel_Omnibees__c,
                     Endereco_do_hotel_Omnibees__c,
                     CEP_hotel_Omnibees__c,
                     Cidade_Omnibees__c,
@@ -72,45 +72,41 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                     Localizacao__r.Cidade_Omnibees__c,
                     Email_hotel_Omnibees__c
               FROM Administracao_Hotelaria__c
-             WHERE Ativo__c = true 
+             WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
                AND Localizacao__r.Ativo__c = true
                AND Pendente_sincronizacao_SAP__c = true
-        ];               
-    }        
-    //Kaiser - OS 2417125 - API SAP - Sincronização hotel [final]
-    
-    // Benedito Reis Junior - OS 2417125 - API SAP - Sincronização hotel [inicio]
+        ];
+    }
+
     public List<Administracao_Hotelaria__c> obterTodosHoteis () {
         return [
             SELECT  Id,
-                    Id_do_hotel_Omnibees__c, 
+                    Id_do_hotel_Omnibees__c,
                     Email_hotel_Omnibees__c,
                     Amenidades__c
                 FROM Administracao_Hotelaria__c
                 WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
-        ];               
-    }        
-    // Benedito Reis Junior - OS 2417125 - API SAP - Sincronização hotel [final]   
+        ];
+    }
 
-    //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [inicio]
     public List<Administracao_Hotelaria__c> obterEstadosAtivos () {
         return [
-            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c 
+            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c
               FROM Administracao_Hotelaria__c
-             WHERE Ativo__c = true 
+             WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.ESTADOS
                AND Localizacao__r.Ativo__c = true
-        ];               
+        ];
     }
 
     public List<Administracao_Hotelaria__c> obterCidadesAtivasPorEstado () {
         return [
-            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c, Id_da_cidade_Omnibees__c ,Cidade_Omnibees__c 
+            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c, Id_da_cidade_Omnibees__c ,Cidade_Omnibees__c
               FROM Administracao_Hotelaria__c
-             WHERE Ativo__c = true 
+             WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.CIDADES
-               AND Localizacao__r.Ativo__c = true               
+               AND Localizacao__r.Ativo__c = true
         ];
     }
 
@@ -118,7 +114,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                     Name,
-                    Localizacao__r.Localizacao__r.Localizacao__r.Id_do_Pais_Omnibees__c, 
+                    Localizacao__r.Localizacao__r.Localizacao__r.Id_do_Pais_Omnibees__c,
                     Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                     Localizacao__r.Localizacao__r.Id_do_Estado_Omnibees__c,
                     Localizacao__r.Localizacao__r.Estado_Omnibees__c,
@@ -133,21 +129,20 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                     Endereco_do_hotel_Omnibees__c,
                     CEP_hotel_Omnibees__c
               FROM Administracao_Hotelaria__c
-             WHERE Ativo__c = true 
+             WHERE Ativo__c = true
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
                AND Localizacao__r.Ativo__c = true
         ];
     }
 
-    // Gabriel - US2473564 - Omnibees - API customizada para consulta do objeto Administração Hotelaria
     public List<Administracao_Hotelaria__c> obterTodosOsHoteisAtivos() {
         return [
-            SELECT Id, 
+            SELECT Id,
                     Hotel_Omnibees__c,
                     Id_do_hotel_Omnibees__c,
                     Amenidades__c
             FROM Administracao_Hotelaria__c
-            WHERE Ativo__c = true 
+            WHERE Ativo__c = true
             AND Localizacao__r.Ativo__c = true
             AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
         ];
@@ -155,7 +150,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
 
     public List<Administracao_Hotelaria__c> obterHoteisAtivosPeloCodigoDaCidade(String codigoDaCidade) {
         return [
-            SELECT Id, 
+            SELECT Id,
                     Hotel_Omnibees__c,
                     Id_do_hotel_Omnibees__c,
                     Amenidades__c
@@ -169,7 +164,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
 
     public List<Administracao_Hotelaria__c> obterHoteisAtivosPeloCodigoDoHotel(String codigoDoHotel) {
         return [
-            SELECT Id, 
+            SELECT Id,
                     Hotel_Omnibees__c,
                     Id_do_hotel_Omnibees__c,
                     Amenidades__c
@@ -180,10 +175,6 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
             AND Id_do_hotel_Omnibees__c =: codigoDoHotel
         ];
     }
-    // FIM - Gabriel - US2473564 - Omnibees - API customizada para consulta do objeto Administração Hotelaria
-
-
-    //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [final]    
 
     public Map<String,Administracao_Hotelaria__c> obterPaisesEmMapa() {
         List<Administracao_Hotelaria__c> listaPaises = [SELECT Id, Pais_Omnibees__c, Codigo_da_moeda_corrente__c, Id_do_pais_Omnibees__c FROM Administracao_Hotelaria__c WHERE RecordType.DeveloperName = 'Paises'];
@@ -194,8 +185,9 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         }
         return mapaPaises;
     }
-    //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [inicio]
-    public void inserirOuAtualizarPorCodigoDoEstado (List<Administracao_Hotelaria__c> estados) {
+
+     //Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais [inicio]
+     public void inserirOuAtualizarPorCodigoDoEstado (List<Administracao_Hotelaria__c> estados) {
         try {
             upsert estados; // Id_do_estado_Omnibees__c;
         } catch (Exception ex) {
@@ -207,7 +199,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
     public void inserirOuAtualizarPorCodigoDaCidade (List<Administracao_Hotelaria__c> cidades) {
         try {
             //upsert cidades Id_da_cidade_Omnibees__c;
-            Database.upsert(cidades, Administracao_Hotelaria__c.Fields.Id_da_cidade_Omnibees__c, false);
+            List<Database.UpsertResult> results = Database.upsert(cidades, Administracao_Hotelaria__c.Fields.Id_da_cidade_Omnibees__c, false);
+            logarErros(results);
         } catch (Exception ex) {
             throw new AdministracaoHotelariaRepositoryException('Não foi possível inserir/atualizar as cidades.', ex);
         }
@@ -216,7 +209,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
     public void inserirOuAtualizarPorCodigoDoHotel (List<Administracao_Hotelaria__c> hoteis) {
         try {
             //upsert hoteis Id_do_hotel_Omnibees__c;
-            Database.upsert(hoteis, Administracao_Hotelaria__c.Fields.Id_do_hotel_Omnibees__c, false);
+            List<Database.UpsertResult> results = Database.upsert(hoteis, Administracao_Hotelaria__c.Fields.Id_do_hotel_Omnibees__c, false);
+            logarErros(results);
         } catch (Exception ex) {
             throw new AdministracaoHotelariaRepositoryException('Não foi possível inserir/atualizar os hotéis.', ex);
         }

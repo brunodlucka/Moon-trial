@@ -32,6 +32,13 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
             return this.resposta.cartaoInvalidoNaEntidadeEmissora();
         }
 
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+
+        if(assinaturaResponse.falhaNaChamada()) {
+            atualizarObjetosObrigatorios();
+            return this.resposta.falhaNaChamada(assinaturaResponse.errors);
+        }
+
         return resposta.sucesso();
     }
 
@@ -45,5 +52,11 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
         request.gateway_token = this.parametrosProcesso.paymentProfileToken;
         request.payment_method_code = 'credit_card';
         return request;
+    }
+
+    private AssinaturaVindiCallout.PaymentProfile montarRequisicao(PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse){
+        AssinaturaVindiCallout.PaymentProfile subscription = new AssinaturaVindiCallout.PaymentProfile();
+        subscription.id = paymentResponse.transaction_z.payment_profile_id;
+        return subscription;
     }
 }
