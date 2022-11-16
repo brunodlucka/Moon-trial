@@ -242,7 +242,7 @@ public class PaginaAceiteControllerTest {
     //     String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","cpf":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"10-02-2022","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
     //     PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
     //     Test.startTest();
-    //     PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.enviarDadosBancarios(dto);
+    //     PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao(dto);
     //     Test.stopTest();
     //     cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
     //     System.assertEquals(cotacao.Dados_Pagamento_Enviado_a_Vindi__c, true);
