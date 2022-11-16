@@ -48,6 +48,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<OmnibeesData.RoomRate> quartosTarifados     {get; set;}
         public OmnibeesData.GuestCountsType guestCountsType     {get; set;}
+        public Decimal valorTotalReservaAposTaxas               {get; set;}
 
         public Entrada()
         {
@@ -262,10 +263,20 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             return this.HotelResModifiesType.getAmountAfterTax();
         }
 
+        public Decimal obterValorTotalReservaAposTaxas()
+        {
+            return this.HotelResModifiesType.getTotalAmountAfterTax();
+        }
+
         public OmnibeesData.RatePlan obterRatePlan()
         {
             return this.HotelResModifiesType.HotelResModifies[0].RoomStaysType.RoomStays[0].RatePlans[0];
-        }        
+        }
+
+        public List<OmnibeesData.RatePlan> obterTodosRatePlans()
+        {
+            return this.HotelResModifiesType.HotelResModifies[0].RoomStaysType.RoomStays[0].RatePlans;
+        }   
 
         public Boolean alteracaoConcluidaComSucesso(Boolean finalStep)
         {

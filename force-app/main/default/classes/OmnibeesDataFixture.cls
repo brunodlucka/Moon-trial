@@ -345,6 +345,7 @@ public class OmnibeesDataFixture {
         
         hrm.setResGuestsType(criarResGuestsType());
         hrm.setRoomStaysType(criarRoomStaysType());
+        hrm.setResGlobalInfo(criarResGlobalInfo());
         hrm.setUniqueID(criarUniqueID());
         hrm.getAmountAfterTax();
         
@@ -409,8 +410,8 @@ public class OmnibeesDataFixture {
     
     public static OmnibeesData.DeadLine criarDeadLine() {
         OmnibeesData.DeadLine deadLine = new OmnibeesData.DeadLine();
-        
-        deadLine.OffsetUnitMultiplier = 1;
+        deadLine.setAbsoluteDeadline(Date.today());
+        deadLine.setOffsetUnitMultiplier(1);
         deadLine.TimeUnitType = 2;
         deadLine.OffsetDropTime = 3;
         

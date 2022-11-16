@@ -62,6 +62,7 @@ public without sharing class AlterarDataReservaUseCase
         this.resgate.Check_Out__c = entrada.entradaUseCase.dataDeCheckOut;
         this.resgate.Pontuacao_da_reserva__c = this.resgate.Pontuacao_da_reserva__c + entrada.diferencaPontuacao;
         this.resgate.Data_Cancelamento_Gratis__c = entradaNova.dataCancelamentoGratis;
+        this.resgate.Valor__c = entradaNova.valorTotalReservaAposTaxas;
         this.resgateRepo.atualizar(this.resgate);
                 
         salvarLogs();
