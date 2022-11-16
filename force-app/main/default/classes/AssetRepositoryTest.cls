@@ -33,6 +33,53 @@ public class AssetRepositoryTest {
         insert assinatura;
     }
 
+     @isTest 
+    public static void obterTotalDeAtivosProrrogadosTest() {
+        List<String> listaIdTeste = new List<String>();
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        listaIdTeste.add(assinatura.Id);
+
+        Test.startTest();
+        Integer total = new AssetRepository().obterTotalDeAtivosProrrogados(listaIdTeste);
+        Test.stopTest();
+
+        System.assertEquals(0, total);
+    }
+    
+    @isTest
+    public static void obterDisponiveisPorContaComLimiteTest(){
+		Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        Test.startTest();
+        List<Asset> listaAssets = new AssetRepository().obterDisponiveisPorContaComLimite(conta.Id, 1);
+        Test.stopTest();
+
+        System.assert(listaAssets.size() == 0);        
+    }
+    
+    @isTest 
+    public static void obterPorAssinaturaIdTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        List<Asset> listaAssets = new AssetRepository().obterPor(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(listaAssets.size() > 0);
+    }
+
+    @isTest 
+    public static void obterPorContratoTest() {
+        List<Id> listaIdTeste = new List<Id>();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+
+        Test.startTest();
+        List<Asset> listaAssets = new AssetRepository().obterPorContrato(new Set<Id>{contrato.Id}, new List<String>{AssetPickListsValues.INDISPONIVEL});
+        Test.stopTest();
+
+        System.assert(listaAssets.size() > 0);
+    }
+    
     @isTest 
     public static void obterPorListaAssinaturaIdTest() {
         List<Id> listaIdTeste = new List<Id>();
@@ -180,4 +227,18 @@ public class AssetRepositoryTest {
 
         System.assert(assets.size() == 3);
     }
+
+    @isTest
+    public static void obterAtivosDisponiveis()
+    {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Set<Id> setIdAssinaturas = new Set<Id>{assinatura.Id};
+
+        Test.startTest();
+        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
+        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
+        Test.stopTest();
+
+        System.assert(assets.size() == 0, String.valueOf(assets.size()));
+    }    
 }

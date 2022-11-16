@@ -1,0 +1,68 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open" >
+        <div class="slds-modal__container">
+            <template if:true={showCloseButton}>
+                <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick} label="Fechar" >
+                    <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" label="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+                    <span class="slds-assistive-text" label="Fechar">Fechar e cancelar</span>
+                </button> 
+            </template>
+            <div if:true={showSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+                <lightning-spinner variant="brand" size="small"></lightning-spinner>
+            </div>
+            <div class="slds-modal__content slds-var-p-around_medium slds-modal__content_headless slds-text-align_center margemModal" id="modal-content-id-1" >
+                <div style="text-align: center;"> 
+                    <template if:true={msgAlteracao}>
+                        <h1 class="title">
+                            <lightning-icon icon-name="utility:success" variant="success" size="small"></lightning-icon>
+                            &nbsp;
+                            {labels.msgAlterarReservaPeriodoDisponibilidade}
+                        </h1>
+                        <h3 class="message">{msgAlteracao}</h3>
+                        <br />
+                        <lightning-button 
+                            class="slds-var-m-left_x-small"
+                            variant="destructive" 
+                            data-id="mostrarSelecionarData"
+                            label="ALTERAR RESERVA" 
+                            title="ALTERAR RESERVA" 
+                            onclick={alterarReserva} >
+                        </lightning-button>
+                    </template>
+
+                    <template if:true={msgFinal}>
+                        <h1 class="title">
+                            <lightning-icon icon-name="utility:success" variant="success" size="small"></lightning-icon>
+                            &nbsp;
+                            {tituloFinal}
+                        </h1>
+                        <h3 class="message">{msgFinal}</h3>
+                        <br /><br />
+                        <lightning-button 
+                            class="slds-var-m-left_x-small"
+                            variant="destructive" 
+                            data-id="mostrarSelecionarData"
+                            label="FECHAR" 
+                            title="FECHAR" 
+                            onclick={refreshPageOnClick} >
+                        </lightning-button>
+                    </template>
+
+                    <template if:true={erro}>
+                        <h3 class="title">{erro}</h3>
+                        <br />
+                        <lightning-button 
+                            class="slds-var-m-left_x-small"
+                            variant="destructive" 
+                            data-id="mostrarSelecionarData"
+                            label="FECHAR" 
+                            title="FECHAR" 
+                            onclick={closeModalOnclick} >
+                        </lightning-button>
+                    </template>
+                </div>
+            </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

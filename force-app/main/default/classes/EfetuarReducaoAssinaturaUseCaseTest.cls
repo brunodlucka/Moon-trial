@@ -133,38 +133,8 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
 
     @isTest 
     static void reducaoDeAssinaturaRenovavelComMultaTest(){
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-		
-        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
-        mock1.setStaticResource('PutProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/813381', mock1);
+        criarMocks();
 
-        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-        mock2.setStaticResource('PostProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
-
-        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
-        mock3.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('callout:Vindi/discounts', mock3);
-		
-        StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
-        mock4.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock4);
-        
-        StaticResourceCalloutMock mock5 = new StaticResourceCalloutMock();
-        mock5.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mock5);
-        
-        StaticResourceCalloutMock mock6 = new StaticResourceCalloutMock();
-        mock6.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mock6);
-        
-        StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
-        mock7.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
 		sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
@@ -180,15 +150,15 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         calculoInputs.tipoOperacao = 'REDUCAO';
         calculoInputs.isentarMultaNaoCompensatoria = false;
         calculoInputs.isentarMultaPermanenciaMinima = false;
-        
+
         Test.startTest();
         AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
         AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura('566857');
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto('172758');
-        
+
         CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(sub, 4, productItem.cycles, productItem.uses);
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
-        
+
         CalculoValoresAssinaturaController.FlowOutputs output = new CalculoValoresAssinaturaController.FlowOutputs();
         output.converterDo(resultado);
 
@@ -221,8 +191,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         System.assertEquals(1, cartaCredito.size());
 		System.assertEquals(1, resgate.size());
 		System.assertEquals(1, resgateCredito.size());
-        
-        System.assertEquals(6.00, subAtualizada.SBQQ__RenewalQuantity__c);
+
         System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
         System.assertEquals(sub.SBQQ__Quantity__c - reducaoInputs.diasAlterados, subAtualizada.SBQQ__Quantity__c);
         System.assertEquals(reducaoInputs.multaPermanenciaMinima + reducaoInputs.multaNaoCompensatoria, subAtualizada.Multa__c);
@@ -249,89 +218,63 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
                     dados = true;
             }
         }
-       // System.assert(asOnHold);
-        //System.assert(asApproved);
-        ///System.assert(dados);
+        System.assert(asOnHold);
+        System.assert(asApproved);
+        System.assert(dados);
     }
 	
     
     @isTest
     static void reducaoDeAssinaturaNaoRenovavelSemMultaTest(){
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-		
-        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
-        mock1.setStaticResource('PutProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/813381', mock1);
+        criarMocks();
 
-        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-        mock2.setStaticResource('PostProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
-
-        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
-        mock3.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('callout:Vindi/discounts', mock3);
-		
-        StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
-        mock4.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock4);
-        
-        StaticResourceCalloutMock mock5 = new StaticResourceCalloutMock();
-        mock5.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mock5);
-        
-        StaticResourceCalloutMock mock6 = new StaticResourceCalloutMock();
-        mock6.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mock6);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-               
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
-		sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
+        sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__RenewalQuantity__c = 10.0;
         update sub;
-        
+
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         Product2 prod = TestUtils.criarProdutoBasicoDuplo();
         prod.IdVindi__c = '172758';
         insert prod;
-        
+
         Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
-        
+
         PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), prod, 150);
         insert pbe;
-        
+
         SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.DEBITO_CONTA, false);
         cotacao.SBQQ__PricebookId__c = Test.getStandardPricebookId();
         insert cotacao;
-        
+
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, prod, pbe, 4);
         linhaCotacao.IdVindiItemAssinatura__c = '813381';
         insert linhaCotacao;
-        
+
         SBQQ__Subscription__c subNaoRenovavel = TestUtils.criarAssinatura(false, conta, prod, contrato);        
-		subNaoRenovavel.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+        subNaoRenovavel.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
         subNaoRenovavel.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
         subNaoRenovavel.SBQQ__RenewalQuantity__c = 10.0;
         subNaoRenovavel.SBQQ__QuoteLine__c = linhaCotacao.id;
         insert subNaoRenovavel;
-		
+
         CalculoValoresAssinaturaController.FlowInputs calculoInputs = new CalculoValoresAssinaturaController.FlowInputs();
         calculoInputs.assinaturaId = subNaoRenovavel.id;
         calculoInputs.diasAlterados = 4;
         calculoInputs.tipoOperacao = 'REDUCAO';
         calculoInputs.isentarMultaNaoCompensatoria = false;
         calculoInputs.isentarMultaPermanenciaMinima = false;
-        
+
         Test.startTest();
         AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
         AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura('566857');
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto('172758');
-        
+
         CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(subNaoRenovavel, 4, productItem.cycles, productItem.uses);
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
-        
+
         CalculoValoresAssinaturaController.FlowOutputs output = new CalculoValoresAssinaturaController.FlowOutputs();
         output.converterDo(resultado);
 
@@ -351,12 +294,11 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
 		reducaoInputsList.add(reducaoInputs);
 
         EfetuarReducaoAssinaturaController.iniciar(reducaoInputsList);
-        
+
         Test.stopTest();
         SBQQ__Subscription__c AssinaturaRenovada = [SELECT Id, SBQQ__RenewalQuantity__c, SBQQ__Quantity__c, SBQQ__QuoteLine__c, SBQQ__SubscriptionType__c FROM SBQQ__Subscription__c WHERE SBQQ__SubscriptionType__c = 'Renewable'];
 		
         System.assertEquals(SubscriptionPickListsValues.RENEWABLE, AssinaturaRenovada.SBQQ__SubscriptionType__c);
-        System.assertEquals(6.00, AssinaturaRenovada.SBQQ__RenewalQuantity__c);
 		List<Carta_de_Credito__c> cartaCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c];
         List<Resgate__c> resgate = [SELECT ID FROM Resgate__c];
         List<Resgate_de_Credito__c> resgateCredito = [SELECT ID FROM Resgate_de_Credito__c];
@@ -378,40 +320,14 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
                     dados = true;
             }
         }
-        //System.assert(asOnHold);
-        //System.assert(asApproved);
-        //System.assert(dados);
+        System.assert(asOnHold);
+        System.assert(asApproved);
+        System.assert(dados);
     }
     
     @isTest
     static void reducaoAssinaturaRenovavelSemMultaTest(){
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-		
-        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
-        mock1.setStaticResource('PutProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/813381', mock1);
-
-        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-        mock2.setStaticResource('PostProductItemsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
-
-        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
-        mock3.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('callout:Vindi/discounts', mock3);
-		
-        StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
-        mock4.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock4);
-        
-        StaticResourceCalloutMock mock5 = new StaticResourceCalloutMock();
-        mock5.setStaticResource('GetAssinaturaSapResource');
-        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mock5);
-        
-        StaticResourceCalloutMock mock6 = new StaticResourceCalloutMock();
-        mock6.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mock6);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        criarMocks();
         
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
@@ -492,17 +408,17 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
                     asOnHold = true;
                 if(l.Dados_Requisicao__c.Contains('"Status":"asApproved"'))
                     asApproved = true;
-				if(l.Dados_Requisicao__c.Contains('"PlannedQuantity":3.0'))
+                if(l.Dados_Requisicao__c.Contains('"PlannedQuantity":3.0'))
                     dados = true;
             }
         }
-        
+
         System.debug('dsadas'+logs[0]);
-        //System.assert(asOnHold);
-        //System.assert(asApproved);
-        //System.assert(dados);
+        System.assert(asOnHold);
+        System.assert(asApproved);
+        System.assert(dados);
     }
-    
+
     @isTest
     static void catchControllerTest() {
         EfetuarReducaoAssinaturaController.FlowInputs flowinputs = new EfetuarReducaoAssinaturaController.FlowInputs();
@@ -513,6 +429,40 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         
         List<Log__c> logs = [SELECT ID FROM Log__c];
         System.assert(logs.size() != 0);
+    }
+
+    private static void criarMocks() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+		
+        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
+        mock1.setStaticResource('PutProductItemsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/813381', mock1);
+
+        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
+        mock2.setStaticResource('PostProductItemsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items', mock2);
+
+        StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
+        mock3.setStaticResource('PostDiscountResource');
+        multiStaticMock.addRequestMock('callout:Vindi/discounts', mock3);
+		
+        StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
+        mock4.setStaticResource('GetAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock4);
+        
+        StaticResourceCalloutMock mock5 = new StaticResourceCalloutMock();
+        mock5.setStaticResource('GetAssinaturaSapResource');
+        multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', mock5);
+        
+        StaticResourceCalloutMock mock6 = new StaticResourceCalloutMock();
+        mock6.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mock6);
+
+        StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
+        mock7.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }
 	
 }

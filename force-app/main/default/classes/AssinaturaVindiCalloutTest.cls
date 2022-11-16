@@ -181,6 +181,25 @@ global class AssinaturaVindiCalloutTest {
         
         System.assert(response.subscription != null);
     }
+    
+    @isTest
+    static void atualizarAssinaturaTest(){
+        string ID_ASSINATURA_VINDI = '205145';
+        
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('PutAssinaturaResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        AssinaturaVindiCallout.PaymentProfile paymentProfile = new AssinaturaVindiCallout.PaymentProfile();        
+        paymentProfile.id = '929458';
+
+        Test.startTest();
+        AssinaturaVindiCallout testCallout = new AssinaturaVindiCallout();
+        AssinaturaVindiCallout.SubscriptionResponse response = testCallout.atualizar(paymentProfile, ID_ASSINATURA_VINDI);
+		Test.stopTest();
+        
+        System.assert(response.subscription != null);
+    }
 
     @isTest
     static void obterAssinaturaTest() {

@@ -338,12 +338,16 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         private Integer codigo;
         private String pesquisarPor;
         private Boolean temPlanoDuplo;
-
+        private Boolean isModify;
+        private String numeroDaReserva;
+        private String numeroDoQuarto;
+        
         public Requisicao(Integer codigo, String pesquisarPor, Boolean temPlanoDuplo) {
             this.codigo = codigo;
             this.pesquisarPor = pesquisarPor;
             this.temPlanoDuplo= temPlanoDuplo;
-        }
+            this.isModify = false;
+        } 
 
         public Integer getCodigoDaCidade() {
             if (this.pesquisarPor == CIDADE) {
@@ -372,7 +376,17 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         }
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
-        }        
+        }
+        public Boolean getIsModify(){
+            return isModify;
+        }
+
+        public String getNumeroDaReserva() {
+            return this.numeroDaReserva;
+        }  
+        public String getNumeroDoQuarto() {
+            return this.numeroDoQuarto;
+        }          
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
@@ -503,10 +517,10 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Boolean aceitaPagamentoEmDolar() {return true;}
 		public Boolean aceitaPagamentoEmEuro() {return true;}
         public Boolean aceitaPagamentoEmReal() {return true;}
-        public Boolean getAmountIncludingMarkup() {return true;}
-        public Boolean getAmountIsPackage() {return true;}
         public Datetime getEffectiveDate() {return Datetime.newInstance(1960, 2, 17);}
         public Datetime getExpireDate() {return Datetime.newInstance(1960, 3, 17);}
+        public Boolean getAmountIncludingMarkup() {return true;}
+        public Boolean getAmountIsPackage() {return true;}        
     }
 
     private class RatePlansStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan {

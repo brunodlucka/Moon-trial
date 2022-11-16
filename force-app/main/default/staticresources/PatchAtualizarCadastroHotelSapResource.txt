@@ -1,0 +1,4 @@
+{
+    "CardCode": "AH-05920", //Codigo de integração do SAP para o hotel que for criado no SAP pelo SF, ele deverá ter o mesmo codigo do tipo de registro hotel do objeto adm hotelaria "AH-0000".
+    "EmailAddress": "hotel.cert@1054.com" //E-mail do hotel
+}
