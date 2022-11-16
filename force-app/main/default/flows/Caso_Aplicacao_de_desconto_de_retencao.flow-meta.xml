@@ -175,6 +175,13 @@
                 <elementReference>Obter_assinatura.SBQQ__Product__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Alterar_toggle</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Atualizar_caso</targetReference>
         </connector>
@@ -217,6 +224,20 @@
             <operator>Assign</operator>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Assinatura__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Tabela_lista_assinaturas.firstSelectedRow.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Alterar_toggle</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -275,6 +296,11 @@
     </decisions>
     <environments>Default</environments>
     <formulas>
+        <name>Alterar_toggle</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
+    </formulas>
+    <formulas>
         <name>parcelasRestantes</name>
         <dataType>Number</dataType>
         <expression>{!Obter_assinatura_Vindi.cycles}-{!Obter_assinatura_Vindi.uses}</expression>
@@ -283,7 +309,7 @@
     <formulas>
         <name>ValorTotalDoDesconto</name>
         <dataType>Currency</dataType>
-        <expression>{!Obter_assinatura.Valor_Total_Bruto_da_Assinatura__c}*{!Desconto_a_ser_aplicado}/100</expression>
+        <expression>{!Obter_assinatura.Valor_Total_Bruto_da_Assinatura__c}*{!Desconto_a_ser_aplicado}/100*({!Ciclos_a_serem_descontados}/{!Obter_assinatura_Vindi.cycles})</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso {!$Flow.CurrentDateTime}</interviewLabel>
