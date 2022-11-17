@@ -97,6 +97,8 @@ public class AlterarDataReservaControllerTest
         request3.Named_Credential__c = 'Omnibees';
 
         insert new List<Request_Parameters__c>{request, request2, request3};
+        
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
 
     @isTest

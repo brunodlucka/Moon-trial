@@ -10,6 +10,7 @@
         <connector>
             <targetReference>Tela_Sucesso</targetReference>
         </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>SObjectRowId</name>
             <value>
@@ -27,6 +28,7 @@
         <connector>
             <targetReference>TelaSolicitacaoEnviada</targetReference>
         </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>objectId</name>
             <value>
@@ -60,6 +62,7 @@
         <faultConnector>
             <targetReference>TelaFalha</targetReference>
         </faultConnector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
             <name>ciclosdDescontados</name>
             <value>
@@ -101,6 +104,7 @@
         <connector>
             <targetReference>Informacoes_da_assinatura</targetReference>
         </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
             <value>
@@ -171,6 +175,13 @@
                 <elementReference>Obter_assinatura.SBQQ__Product__c</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Alterar_toggle</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Atualizar_caso</targetReference>
         </connector>
@@ -220,6 +231,13 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>Tabela_lista_assinaturas.firstSelectedRow.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>obterCaso.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Alterar_toggle</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -276,6 +294,12 @@
             <label>Não</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Alterar_toggle</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
+    </formulas>
     <formulas>
         <name>parcelasRestantes</name>
         <dataType>Number</dataType>
@@ -471,6 +495,7 @@
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
         <connector>
             <targetReference>Obter_assinatura</targetReference>
         </connector>
@@ -542,6 +567,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
             <name>Informacoes_da_assinatura_Section2</name>
@@ -617,7 +643,9 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -629,6 +657,7 @@
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
         <connector>
             <targetReference>Atribuir_campos_do_caso</targetReference>
         </connector>
@@ -637,6 +666,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Como o desconto indicado é maior que {!Obter_limite_de_desconto_de_retencao.Valor_do_desconto__c}%, será necessária a aprovação do gestor. Para solicitar a aprovação, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -648,6 +678,7 @@
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
         <connector>
             <targetReference>Efetuar_desconto_de_retencao</targetReference>
         </connector>
@@ -656,6 +687,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para concluir o processo de aplicação de&amp;nbsp;desconto, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -719,9 +751,11 @@
                     <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-63ce&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Nº da assinatura&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-21ef&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Plano&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Nome do produto&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;SBQQ__StartDate__c&quot;,&quot;guid&quot;:&quot;column-0382&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Data inicial&quot;,&quot;type&quot;:&quot;date&quot;},{&quot;apiName&quot;:&quot;SBQQ__EndDate__c&quot;,&quot;guid&quot;:&quot;column-c741&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Data final&quot;,&quot;type&quot;:&quot;date&quot;}]</stringValue>
                 </value>
             </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -738,6 +772,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(205, 89, 55); font-size: 14px;&quot;&gt;O cliente não possui assinaturas elegíveis para a aplicação do desconto de retenção.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -754,6 +789,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Desconto aplicado com sucesso!&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; O desconto aplicado será refletido na próxima fatura do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -770,6 +806,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -786,6 +823,7 @@
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;A &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;solicitação de aplicação de desconto&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; foi enviada ao gestor com &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;sucesso!&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; O processo será concluído automaticamente&amp;nbsp;após o retorno da solicitação.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
