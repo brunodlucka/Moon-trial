@@ -215,43 +215,61 @@ public class PaginaAceiteControllerTest {
         System.assertEquals(1, logs.size());
     }
 
-    // @isTest
-    // public static void atualizaContaEContatoAntesDaIntegracaoTest(){
-    //     MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+    @isTest
+    public static void erroAoAtualizarContaEContatoAntesDaIntegracaoTest(){
+        Account conta = TestUtils.criarConta(false);
+        conta.Email__c = 'gabrielmagelo@gmail.com';
+        conta.Numero_do_Documento_1__c = '86780558800';
+        insert conta;
 
-    //     StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
-    //     clienteGetMock.setStaticResource('GetCustomerEmpty');
-    //     multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:24537878029', clienteGetMock);
+        SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
+        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","cpf":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"10-02-2022","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
 
-    //     StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
-    //     clientePostMock.setStaticResource('PostCustomerResource');
-    //     multiStaticMock.addRequestMock('callout:Vindi/customers', clientePostMock);
+        PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
 
-    //     StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
-    //     perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
-    //     multiStaticMock.addRequestMock('callout:Vindi/payment_profiles', perfilPagamentoPostMock);
+        Test.startTest();
+        PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao(dto);
+        Test.stopTest();
 
-    //     StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
-    //     perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
-    //     multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
+        System.debug('mensagem >>>' +resposta.mensagem);
+        
+        Log__c log = [SELECT Tipo__c, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.assert(log != null, 'Deveria existir um log de exceção.' );
 
-    //     Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        System.assertEquals('EXCECAO', resposta.status, 'O status da resposta deveria ser exceção.');   
+        System.assertEquals('Ocorreu um erro ao acessar o servidor: Já existe uma Conta para o email informado!', resposta.mensagem, 'A mensagem da resposta deveria ser essa.');   
+    }
+    
+    @isTest
+    public static void sucessoAoAtualizarContaEContatoAntesDaIntegracaoTest(){
 
+        SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
+        String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","cpf":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"10-02-2022","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
 
-    //     SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-    //     String mock = '{"chavePublicaVindi":"_qlQByk4IPP9QkNNIDys2vuQVtxHL_YKeV2h4t1z91U","clienteFidelizado":true,"dadosCadastrais":{"bairro":"Parque Brasília","celular":"11986498428","cep":"28055240","cidade":"Campos dos Goytacazes","complemento":"","cpf":"24537878029","dataNascimento":"1950-09-21","email":"gabrielmagelo@gmail.com","estado":"RJ","logradouro":"Rua Eudóxio de Brito Falcão","nome":"Tiago","numero":"111","sobreNome":"Rocha"},"dadosPagamento":{"tipoPagamento":"Debito em Conta","banco":"caixa","contaCorrente":"09390668","agencia":"4316","dataVencimentoDebitoConta":"10-02-2022","codigoOperacao":"121"},"endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","mensagemCobrancaValidacaoDadosBancarios":"Um valor de R$ 0,50 será cobrado para validação dos dados bancários","totalGeral":"R$ 3.557,4","quoteId":"a0z050000001c1e"}';
-    //     PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
-    //     Test.startTest();
-    //     PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao(dto);
-    //     Test.stopTest();
-    //     cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-    //     System.assertEquals(cotacao.Dados_Pagamento_Enviado_a_Vindi__c, true);
-    //     System.assertEquals('SUCESSO', resposta.status);
-    //     List<Log__c> logs = [SELECT Dados_Requisicao__c, Endpoint__c FROM Log__c];
-    //     for(Log__c l : logs){
-    //         if(l.Endpoint__c == 'callout:Vindi/customers'){
-    //             System.assert(l.Dados_Requisicao__c.Contains('"bank_debit.caixa.operation":"121"'));
-    //         }
-    //     }
-    // }
+        PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO)Json.deserialize(mock.replace('a0z050000001c1e', cotacao.Id), PaginaAceiteController.PaginaAceiteDTO.class);
+
+        Test.startTest();
+        PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao(dto);
+        Test.stopTest();
+
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        System.assertEquals(conta.BillingCity, 'Campos dos Goytacazes', 'Deveria ter atualizado a cidade');
+        System.assertEquals('SUCESSO', resposta.status, 'O status da resposta deveria ser sucesso.');   
+    }
+
+    @isTest
+    public static void cenarioDeExcecaoTest(){
+        PaginaAceiteController.PaginaAceiteDTO pagina = new PaginaAceiteController.PaginaAceiteDTO();
+
+        Test.startTest();
+        PaginaAceiteController.RespostaDTO resposta = PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao(pagina);
+        Test.stopTest();
+
+        Log__c log = [SELECT Tipo__c, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.assert(log != null, 'Deveria existir um log de exceção.' );
+
+        System.assertEquals('EXCECAO', resposta.status, 'O status da resposta deveria ser exceção.');   
+        System.assert(resposta.mensagem != null, 'A mensagem da resposta não deveria ser nula.');
+    }
 }

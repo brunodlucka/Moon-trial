@@ -27,7 +27,6 @@ public without sharing class PaginaAceiteController {
     @AuraEnabled
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
-            System.debug('>>>' + Json.serialize(paginaAceite));
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
             if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
                 resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
@@ -35,10 +34,6 @@ public without sharing class PaginaAceiteController {
                 resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
             }
             return new RespostaDTO().converterDa(resposta);
-
-        } catch (DmlException e) {
-            new Log().excecao(e);
-            return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getDmlMessage(0));
 
         } catch (Exception e) {
             new Log().excecao(e);

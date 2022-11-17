@@ -284,7 +284,7 @@ export default class PaginaAceite extends LightningElement {
         this.spinner.mostrarSpinner = true;
         enviarDadosBancarios({ paginaAceite: this.dadosPagina })
             .then(response => {
-
+                console.log('response do enviarDados >>>>>' + JSON.stringify(response));
                 if (this.ocorreuExcecao(response.status)) {
                     toastErro(response.mensagem, this, null);
                     return;
