@@ -1,0 +1,102 @@
+public without sharing class AtualizarHospedesUseCase {
+    public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
+    public static final string MSG_FALHA = 'Erro ao atualizar Hóspede(s)';
+	private HospedeRepository hospedeRepository;
+    private AdministracaodeAssuntosRepository administracaodeAssuntosRepository;
+    private UserRepository userRepository;
+    private ContactRepository contactRepository;
+    private CaseRepository caseRepository;
+    private ProtocoloRepository protocoloRepository;
+    private CaseFactory caseFactory;
+    private AlterarReservaOmnibeesUseCase alterarReservaOmnibeesUseCase;
+    private Log logIntegracoes;
+    AtualizarHospedesUseCase.Entrada entrada;
+
+    public AtualizarHospedesUseCase(AtualizarHospedesUseCase.Entrada entrada) {
+        this.entrada = entrada;
+        this.hospedeRepository = new HospedeRepository();
+        this.administracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
+        this.userRepository = new UserRepository();
+        this.protocoloRepository = new ProtocoloRepository();
+        this.caseRepository = new CaseRepository();
+        this.contactRepository = new ContactRepository();
+        this.caseFactory = new CaseFactory();
+        this.logIntegracoes = new Log();
+        this.alterarReservaOmnibeesUseCase = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(logIntegracoes), 
+                                                                                  new ObterReservaOmnibeesCallout(logIntegracoes), 
+                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes));
+    }
+    
+    public String atualizar() {
+        try{
+            List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
+            AlterarReservaOmnibeesCallout.Entrada entradaParaEfetivacaoDaAlteracao = alterarReservaOmnibeesUseCase.iniciarAlteracao(obterEntradaParaAlteracao());
+            Boolean confirmarAlteracao = true;
+            alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
+
+            // Obtem lista de Hospedes envolvidos
+            List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
+            
+            if(this.entrada.isCommunity) {
+                Id contaId = userRepository.obterUsuarioLogado().AccountId;
+                Contact contato = contactRepository.obterContatoPrincipalDa(contaId);
+                Protocolo__c protocolo = geraProtocolo(contaId, contato);
+                this.protocoloRepository.cadastrar(protocolo);
+                Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES);
+                
+                Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede(contaId, protocolo.Id, assunto.Id, CasoTipoDeRegistro.GERAL, contato.Id);
+                this.caseRepository.cadastrar(casoCriado);
+            }
+
+            for(Hospede__c hospede : hospedesParaAtualizar){
+                hospede.Name = entrada.nomesAlterados.get(hospede.Name);
+                hospedesAtualizados.add(hospede);
+            }
+
+            if(!hospedesAtualizados.isEmpty()){
+                this.hospedeRepository.atualizar(hospedesAtualizados);
+            }
+
+            this.logIntegracoes.salvar();
+            return MSG_SUCESSO;
+        }catch(Exception ex) {
+            this.logIntegracoes.salvar();
+            new Log().excecao(ex);
+            return MSG_FALHA;
+        }
+    }
+
+    private AlterarReservaOmnibeesUseCase.Entrada obterEntradaParaAlteracao() {
+        AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
+        entrada.codigoDoHotel = this.entrada.codigoDoHotel;
+        entrada.dataDeCheckIn = this.entrada.dataDeCheckIn;
+        entrada.dataDeCheckOut = this.entrada.dataDeCheckOut;
+        entrada.hospedesDosQuartos = this.entrada.hospedesDosQuartos;
+        entrada.hospedesNomeados = this.entrada.hospedesNomeados;
+        entrada.numeroDaReserva = this.entrada.numeroDaReserva;
+        entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
+        return entrada;
+    }
+
+    private static Protocolo__c geraProtocolo(Id contaId, Contact contato) {
+        Protocolo__c prot = new Protocolo__c();
+        prot.Conta__c = contaId;
+        prot.Contato__c = contato.Id;
+        prot.Origem__c = ProtocoloPicklistsValues.PORTAL_DO_CLIENTE;
+        return prot;
+    }
+
+    public class Entrada {
+        public Id idResgate                                     {get; set;}
+        public Boolean isCommunity                              {get; set;}
+        public Boolean alterarDatas                             {get; set;}
+        public Integer codigoDoHotel                            {get; set;}
+        public Date dataDeCheckIn                               {get; set;}
+        public Date dataDeCheckOut                              {get; set;}
+        public String numeroDaReserva                           {get; set;}
+        public String numeroDoQuarto                            {get; set;}
+        public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
+        public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
+        public Map<String,String> nomesAlterados                {get; set;}
+    }
+}

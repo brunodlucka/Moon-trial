@@ -263,8 +263,6 @@ public class AlterarReservaOmnibeesUseCase
         public String numeroDoQuarto                            {get; set;}
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
-        public List<String> hospedeASairDaReserva               {get; set;}
-        public Map<String,String> hospedeAEntrarDaReserva       {get; set;}
 
         public Entrada()
         {

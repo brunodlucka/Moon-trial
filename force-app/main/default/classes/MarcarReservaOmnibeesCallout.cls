@@ -9,9 +9,9 @@ public class MarcarReservaOmnibeesCallout {
         MarcarReservaOmnibeesRequest requisicao = criadorDaRequisicao.criar();
 
         HttpResponse resposta = montador.setCustomSettings('CriarReservaDeHotelOmnibees')
-            .setHeader(requisicao.obterCabecalhos())
-            .setBody(requisicao.converterParaJSON())
-            .send();
+        .setHeader(requisicao.obterCabecalhos())
+        .setBody(requisicao.converterParaJSON())
+        .send();
 
         this.log.add(montador.getHttpRequest(), resposta, LogTipo.INTEGRACAO_OMNIBEES);
 
@@ -184,6 +184,7 @@ public class MarcarReservaOmnibeesCallout {
             OmnibeesData.PersonName personName = new OmnibeesData.PersonName();
 
             personName.setGivenName(givenName);
+            personName.setSurname('  ');
 
             customer.setPersonName(personName);
 

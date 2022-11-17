@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>AbstractRepositoryTest</testClassName>
+    <testClassName>AccountRepositoryTest</testClassName>
+    <testClassName>AdministracaodeAssuntosRepositoryTest</testClassName>
+    <testClassName>AdministracaoHotelariaRepositoryTest</testClassName>
+    <testClassName>AssetRepositoryTest</testClassName>
+    <testClassName>AttachmentRepositoryTest</testClassName>
+    <testClassName>BusinessHoursRepositoryTest</testClassName>
+    <testClassName>CartaDeCreditoRepositoryTest</testClassName>
+    <testClassName>CaseRepositoryTest</testClassName>
+    <testClassName>ContactRepositoryTest</testClassName>
+    <testClassName>ContentVersionRepositoryTest</testClassName>
+    <testClassName>ContractRepositoryTest</testClassName>
+    <testClassName>ContratoPaiRepositoryTest</testClassName>
+    <testClassName>EntitlementRepositoryTest</testClassName>
+    <testClassName>HospedeRepositoryTest</testClassName>
+    <testClassName>ItemDeResgateRepositoryTest</testClassName>
+    <testClassName>OpportunityRepositoryTest</testClassName>
+    <testClassName>PricebookEntryRepositoryTest</testClassName>
+    <testClassName>PricebookRepositoryTest</testClassName>
+    <testClassName>ProductRepositoryTest</testClassName>
+    <testClassName>ProtocoloRepositoryTest</testClassName>
+    <testClassName>QuoteLineRepositoryTest</testClassName>
+    <testClassName>QuoteRepositoryTest</testClassName>
+    <testClassName>ResgateDeCreditoRepositoryTest</testClassName>
+    <testClassName>ResgateRepositoryTest</testClassName>
+    <testClassName>SinonimoRepositoryTest</testClassName>
+    <testClassName>SObjectRepositoryTest</testClassName>
+    <testClassName>StaticResourceRepositoryTest</testClassName>
+    <testClassName>SubscriptionRepositoryTest</testClassName>
+    <testClassName>SurveyQuestionRepositoryTest</testClassName>
+    <testClassName>SurveyRepositoryTest</testClassName>
+    <testClassName>UserRepositoryTest</testClassName>
+</ApexTestSuite>
