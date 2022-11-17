@@ -27,7 +27,6 @@ public without sharing class PaginaAceiteController {
     @AuraEnabled
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
-            System.debug('>>>' + Json.serialize(paginaAceite));
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
             if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
                 resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
@@ -35,6 +34,18 @@ public without sharing class PaginaAceiteController {
                 resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
             }
             return new RespostaDTO().converterDa(resposta);
+
+        } catch (Exception e) {
+            new Log().excecao(e);
+            return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
+        }
+    }
+
+    @AuraEnabled
+    public static RespostaDTO atualizaContaEContatoAntesDaIntegracao(PaginaAceiteDTO paginaAceite){
+        try {
+            new EnvioDadosBancarioVindiUseCase(paginaAceite.obterParametrosParaPreenchimentoDeObjetosObrigatorios()).efetuarOperacoesSalesforce();
+            return new RespostaDTO().sucessoAoEfetuarOperacoesSalesforce();
 
         } catch (DmlException e) {
             new Log().excecao(e);
@@ -81,6 +92,28 @@ public without sharing class PaginaAceiteController {
                 this.detalhesAssinatura.add(new DetalhesAssinaturaDTO(assinatura));
             }
             this.totalGeral = 'R$ '+ somaTotal.format();
+        }
+
+        public EnvioDadosBancarioVindiUseCase.ParametrosProcesso obterParametrosParaPreenchimentoDeObjetosObrigatorios(){
+
+            EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametrosProcesso = new EnvioDadosBancarioVindiUseCase.ParametrosProcesso();
+
+            parametrosProcesso.nome = this.dadosCadastrais.nome;
+            parametrosProcesso.sobreNome = this.dadosCadastrais.sobreNome;
+            parametrosProcesso.cpf = this.dadosCadastrais.cpf;
+            parametrosProcesso.email = this.dadosCadastrais.email;
+            parametrosProcesso.celular = this.dadosCadastrais.celular;
+            parametrosProcesso.dataNascimento = this.dadosCadastrais.dataNascimento;
+            parametrosProcesso.cep = this.dadosCadastrais.cep;
+            parametrosProcesso.logradouro = this.dadosCadastrais.logradouro;
+            parametrosProcesso.numero = this.dadosCadastrais.numero;
+            parametrosProcesso.bairro = this.dadosCadastrais.bairro;
+            parametrosProcesso.complemento = this.dadosCadastrais.complemento;
+            parametrosProcesso.cidade = this.dadosCadastrais.cidade;
+            parametrosProcesso.estado = this.dadosCadastrais.estado;
+            parametrosProcesso.quoteId = this.quoteId;
+
+            return parametrosProcesso;
         }
 
         public void montarDadosCadastrais(Account conta) {
@@ -230,7 +263,12 @@ public without sharing class PaginaAceiteController {
             return this;
         }
 
-        public RespostaDTO sucessoAoAlterarDescontoAdesaoDebitoConta() {
+        // public RespostaDTO sucessoAoAlterarDescontoAdesaoDebitoConta() {
+        //     this.status = 'SUCESSO';
+        //     return this;
+        // }
+
+        public RespostaDTO sucessoAoEfetuarOperacoesSalesforce(){
             this.status = 'SUCESSO';
             return this;
         }
