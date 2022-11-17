@@ -62,7 +62,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         @AuraEnabled public Integer numeroDaPagina {get; set;}
         @AuraEnabled public String identificadorDaResposta {get; set;}
-        @AuraEnabled public List<AmenidadeDoHotel> amenidadesDoHotel {get; set;}
+        @AuraEnabled public List<AmenidadeDoHotel> amenidadesDosHoteis {get; set;}
         @AuraEnabled public List<AmenidadeDoQuarto> amenidadesDosQuartos {get; set;}
 
         public Integer getCodigoDaCidade() {
@@ -109,7 +109,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         }
 
         public List<AmenidadeDoHotel> getAmenidadesDoHotel() {
-            return this.amenidadesDoHotel;
+            return this.amenidadesDosHoteis;
         }
 
         public List<AmenidadeDoQuarto> getAmenidadesDosQuartos() {
@@ -179,7 +179,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
             disponibilidadeDTO.informacoesDePaginacao = mapearInformacoesDePaginacao(resposta.informacoesDePaginacao);
 
-            disponibilidadeDTO.amenidadesDoHotel = mapearAmenidadesDoHotel(resposta.amenidadesDoHotel);
+            disponibilidadeDTO.amenidadesDosHoteis = mapearAmenidadesDoHotel(resposta.amenidadesDosHoteis);
             disponibilidadeDTO.amenidadesDosQuartos = mapearAmenidadesDosQuartos(resposta.amenidadesDosQuartos);
 
             if(resposta.detalhesDosHoteis.isEmpty()) {
@@ -350,17 +350,18 @@ public without sharing class ObterDispHoteisOmnibeesController {
         }
 
         private List<AmenidadeDoHotelDTO> mapearAmenidadesDoHotel(List<ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoHotel> amenidades) {
-            List<AmenidadeDoHotelDTO> amenidadesDoHotel = new List<AmenidadeDoHotelDTO>();
+            List<AmenidadeDoHotelDTO> amenidadesDosHoteis = new List<AmenidadeDoHotelDTO>();
 
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoHotel amenidade : amenidades) {
                 AmenidadeDoHotelDTO amenidadeDoHotel = new AmenidadeDoHotelDTO();
                 amenidadeDoHotel.amenidade = amenidade.amenidade;
                 amenidadeDoHotel.codigo = amenidade.codigo;
+                amenidadeDoHotel.check = false;
 
-                amenidadesDoHotel.add(amenidadeDoHotel);
+                amenidadesDosHoteis.add(amenidadeDoHotel);
             }
 
-            return amenidadesDoHotel;
+            return amenidadesDosHoteis;
         }
 
         private List<AmenidadeDoQuartoDTO> mapearAmenidadesDosQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoQuarto> amenidades) {
@@ -370,6 +371,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 AmenidadeDoQuartoDTO amenidadeDoQuarto = new AmenidadeDoQuartoDTO();
                 amenidadeDoQuarto.amenidade = amenidade.amenidade;
                 amenidadeDoQuarto.codigo = amenidade.codigo;
+                // amenidadeDoQuarto.check = false;
 
                 amenidadesDosQuartos.add(amenidadeDoQuarto);
             }
@@ -389,7 +391,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
     public class DisponibilidadeDeHoteisDTO {
         @AuraEnabled public List<HotelDTO> hoteis;
         @AuraEnabled public InformacoesDePaginacao informacoesDePaginacao;
-        @AuraEnabled public List<AmenidadeDoHotelDTO> amenidadesDoHotel;
+        @AuraEnabled public List<AmenidadeDoHotelDTO> amenidadesDosHoteis;
         @AuraEnabled public List<AmenidadeDoQuartoDTO> amenidadesDosQuartos;
         @AuraEnabled public String erro;
 
@@ -408,11 +410,13 @@ public without sharing class ObterDispHoteisOmnibeesController {
     public class AmenidadeDoHotelDTO {
         @AuraEnabled public String codigo;
         @AuraEnabled public String amenidade;
+        @AuraEnabled public Boolean check;
     }
 
     public class AmenidadeDoQuartoDTO {
         @AuraEnabled public String codigo;
         @AuraEnabled public String amenidade;
+        // @AuraEnabled public Boolean check;
     }
 
     public class RoomTypeDTO {

@@ -25,7 +25,13 @@
                         </button>
                     </lightning-layout-item>
                     <div style="margin-left: 5px;">
-                        <!-- <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis> -->
+                        <c-filtro-listagem-de-hoteis 
+                            id-do-caso={idDoCaso}
+                            amenidades-dos-hoteis={amenidadesDosHoteis}
+                            amenidades-dos-quartos={amenidadesDosQuartos}
+                            hoteis={hoteis}
+                            onfiltrosselecionados={filtroCategoriaHotelListener}>
+                        </c-filtro-listagem-de-hoteis>
                     </div>
                     <hr/>
                     <br/>
@@ -51,9 +57,9 @@
                     </c-formulario-de-pesquisa-omnibees>
                     <hr>
                 </lightning-layout-item>
-                <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center navbar">
+                <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center">
                     <button class="slds-button filtro" title="filtros"
-                            onclick={filtosOnClick}>
+                            onclick={filtrosOnClick}>
                             <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
                             <p class="ytp-button-title right">Filtrar</p>
                     </button>
@@ -63,17 +69,24 @@
                         <p class="ytp-button-title right">Limpar Filtros</p>
                     </button>
                 </div>
-                    <div style="margin-left: 5px;">
-                        <!-- <c-filtro-listagem-de-hoteis onfiltrosselecionados={filtroCategoriaHotelListener} mostrarfiltros={mostrarFiltros} id-do-caso={idDoCaso} hoteis={hoteis}></c-filtro-listagem-de-hoteis> -->
-                    </div>
-                    <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap listagemHoteis">
-                        <c-listar-hoteis-omnibees 
-                            class="slds-size_12-of-12"
-                            hoteis={hoteis} 
-                            informacoes-de-paginacao={informacoesDePaginacao}
-                            ondetalhesdohotel={verQuartosDoHotelHandler}> 
-                        </c-listar-hoteis-omnibees>
-                    </lightning-layout-item>
+                <div style="margin-left: 5px;">
+                    <c-filtro-listagem-de-hoteis 
+                        id-do-caso={idDoCaso}
+                        amenidades-dos-hoteis={amenidadesDosHoteis}
+                        amenidades-dos-quartos={amenidadesDosQuartos}
+                        hoteis={hoteis}
+                        mostrarfiltros={mostrarFiltros}
+                        onfiltrosselecionados={filtroCategoriaHotelListener}>
+                    </c-filtro-listagem-de-hoteis>
+                </div>
+                <lightning-layout-item size="12" class="slds-col slds-p-around_x-large slds-grid slds-wrap listagemHoteis">
+                    <c-listar-hoteis-omnibees 
+                        class="slds-size_12-of-12"
+                        hoteis={hoteis} 
+                        informacoes-de-paginacao={informacoesDePaginacao}
+                        ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                    </c-listar-hoteis-omnibees>
+                </lightning-layout-item>
             </div>
         </lightning-layout>
     </lightning-card>

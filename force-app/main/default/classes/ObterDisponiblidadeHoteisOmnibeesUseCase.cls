@@ -33,10 +33,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
         // System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
 
-        List<AmenidadeDoHotel> amenidadesDoHotel = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
-        List<AmenidadeDoQuarto> amenidadesDosQuartos = montarAmenidadesDosQuartos(disponibilidadeResponse.obterTodasAsAmenidadesDosQuartosDoHotel());
-        resposta.amenidadesDoHotel = amenidadesDoHotel;
-        resposta.amenidadesDosQuartos = amenidadesDosQuartos;
+        resposta.amenidadesDosHoteis = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
+        resposta.amenidadesDosQuartos = montarAmenidadesDosQuartos(disponibilidadeResponse.obterTodasAsAmenidadesDosQuartosDoHotel());
 
         List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
 
@@ -106,17 +104,17 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     }
 
     private List<AmenidadeDoHotel> montarAmenidadesDoHotel(List<IAmenidadeDoHotel> amenidadesInterface) {
-        List<AmenidadeDoHotel> amenidadesDoHotel = new List<AmenidadeDoHotel>();
+        List<AmenidadeDoHotel> amenidadesDosHoteis = new List<AmenidadeDoHotel>();
 
         for(IAmenidadeDoHotel amenidadeInterface : amenidadesInterface) {
             AmenidadeDoHotel amenidadeDoHotel = new AmenidadeDoHotel();
             amenidadeDoHotel.codigo = amenidadeInterface.obterCodigo();
             amenidadeDoHotel.amenidade = amenidadeInterface.obterAmenidade();
 
-            amenidadesDoHotel.add(amenidadeDoHotel);
+            amenidadesDosHoteis.add(amenidadeDoHotel);
         }
 
-        return amenidadesDoHotel;
+        return amenidadesDosHoteis;
     }
 
     private List<AmenidadeDoQuarto> montarAmenidadesDosQuartos(List<IAmenidadeDoQuarto> amenidadesInterface) {
@@ -298,12 +296,12 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     public class Resposta {
         public List<DetalhesDoHotel> detalhesDosHoteis;
         public InformacoesDePaginacao informacoesDePaginacao;
-        public List<AmenidadeDoHotel> amenidadesDoHotel;
+        public List<AmenidadeDoHotel> amenidadesDosHoteis;
         public List<AmenidadeDoQuarto> amenidadesDosQuartos;
 
         public Resposta() {
             this.detalhesDosHoteis = new List<DetalhesDoHotel>();
-            this.amenidadesDoHotel = new List<AmenidadeDoHotel>();
+            this.amenidadesDosHoteis = new List<AmenidadeDoHotel>();
             this.amenidadesDosQuartos = new List<AmenidadeDoQuarto>();
         }
     }
@@ -471,7 +469,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
             this.temPlanoDuplo = temPlanoDuplo;
             this.fatorCambio = 1;
-            System.debug('currencyCode ' + this.currencyCode);
+            // System.debug('currencyCode ' + this.currencyCode);
             
             if(this.currencyCode[0] != null)
             {	
@@ -481,7 +479,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         private List<String> calcularClassificacao()
         {
-            System.debug('fatorCambio ' + fatorCambio);
+            // System.debug('fatorCambio ' + fatorCambio);
             List<String> classificacao = new List<String>();
             List<Product2> lstProdutos = mapProdutos.get('DUPLO');
             lstProdutos.addAll(mapProdutos.get('TRIPLO'));
@@ -489,16 +487,16 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             for(Decimal taxa : this.amountAfterTaxMin)
             {
                 Decimal valorMinimoDiario = (taxa / this.qntDias).setScale(2) * this.fatorCambio;
-                System.debug('>>>>>>>>> valorMinimoDiario ' + valorMinimoDiario);
+                // System.debug('>>>>>>>>> valorMinimoDiario ' + valorMinimoDiario);
 
                 for(Product2 produto : lstProdutos) 
                 {
                     Decimal valorMaximoProduto = (produto.Valor_Maximo__c * this.qntDias).setScale(2) * this.fatorCambio;
-                    System.debug('>>>>>>>>> valorMaximoProduto ' + valorMaximoProduto);
-                    System.debug('>>>>>>>>> produto.Valor_Minimo__c ' + produto.Valor_Minimo__c);
-                    System.debug('>>>>>>>>> produto.Valor_Maximo__c ' + produto.Valor_Maximo__c);
-                    System.debug('>>>>>>>>> valorMinimoDiario >= produto.Valor_Minimo__c ' + (valorMinimoDiario >= produto.Valor_Minimo__c));
-                    System.debug('>>>>>>>>> valorMinimoDiario <= produto.Valor_Maximo__c ' + (valorMinimoDiario <= produto.Valor_Maximo__c));
+                    // System.debug('>>>>>>>>> valorMaximoProduto ' + valorMaximoProduto);
+                    // System.debug('>>>>>>>>> produto.Valor_Minimo__c ' + produto.Valor_Minimo__c);
+                    // System.debug('>>>>>>>>> produto.Valor_Maximo__c ' + produto.Valor_Maximo__c);
+                    // System.debug('>>>>>>>>> valorMinimoDiario >= produto.Valor_Minimo__c ' + (valorMinimoDiario >= produto.Valor_Minimo__c));
+                    // System.debug('>>>>>>>>> valorMinimoDiario <= produto.Valor_Maximo__c ' + (valorMinimoDiario <= produto.Valor_Maximo__c));
 
                     if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) 
                     {

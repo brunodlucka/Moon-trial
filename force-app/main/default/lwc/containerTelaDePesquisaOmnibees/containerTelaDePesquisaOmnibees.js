@@ -21,7 +21,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     numeroDaPagina;
     // ação pode ser 'scroll', para buscar páginas seguintes na pesquisa de hotéis ou 'iniciar', para realizar uma nova busca a partir da primeira pagina
     acao;
-    amenidadesDoHotel;
+    amenidadesDosHoteis;
     amenidadesDosQuartos;
 
     @api
@@ -63,7 +63,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
         this.definirAcao(event.detail.acao);
         console.log('Acao foi preenchida no container >>>> ' + this.acao);
-        this.definirAmenidadesDoHotel(event.detail.amenidadesDoHotel);
+        this.definirAmenidadesDosHoteis(event.detail.amenidadesDosHoteis);
         this.definirAmenidadesDosQuartos(event.detail.amenidadesDosQuartos);
 
         this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
@@ -119,8 +119,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.acao = acao;
     }
 
-    definirAmenidadesDoHotel(amenidadesDoHotel) {
-        this.amenidadesDoHotel = amenidadesDoHotel;
+    definirAmenidadesDosHoteis(amenidadesDosHoteis) {
+        this.amenidadesDosHoteis = amenidadesDosHoteis;
     }
 
     definirAmenidadesDosQuartos(amenidadesDosQuartos) {

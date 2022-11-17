@@ -37,14 +37,17 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         System.debug('GABRIEL >>>> Número da página enviada na requisição >>>> ' + disponibilidade.PageNumber);
         System.debug('GABRIEL >>>> Indentificador da resposta no cache (HotelAvailId) enviado na requisição >>>> ' + disponibilidade.HotelAvailId);
 
+        System.debug('GABRIEL >>>> Amenidades do hotel enviadas na requisição >>>> ' + JSON.serialize(disponibilidade.HotelAmenities));
+        System.debug('GABRIEL >>>> Amenidades do quarto enviadas na requisição >>>> ' + JSON.serialize(disponibilidade.RoomAmenities));
+
         HotelAvailResponse hotelAvailResponse = (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
         System.debug('GABRIEL >>>> Quantidade total de páginas disponíveis para o MaxResponses informado >>>> ' + hotelAvailResponse.PageNumberCount);
         System.debug('GABRIEL >>>> Total geral de RoomStays(itens de página) da resposta sem aplicar paginação >>>> ' +  hotelAvailResponse.GlobalRoomStaysCount);
         System.debug('GABRIEL >>>> Total de RoomStays(itens de página) contidos na página >>>> ' + hotelAvailResponse.PageRoomStaysCount);
         System.debug('GABRIEL >>>> Identificador da resposta na cache (identificador da transação) >>>>' + hotelAvailResponse.HotelAvailId);
         System.debug('GABRIEL >>>> Resposta veio do cache? >>>> ' + hotelAvailResponse.CacheResponse);
-        System.debug('GABRIEL >>>> Amenidades do hotel >>>> ' + JSON.serializePretty(hotelAvailResponse.HotelAmenities));
-        System.debug('GABRIEL >>>> Amenidades dos quartos >>>> ' + JSON.serializePretty(hotelAvailResponse.RoomAmenities));
+        // System.debug('GABRIEL >>>> Amenidades do hotel >>>> ' + JSON.serializePretty(hotelAvailResponse.HotelAmenities));
+        // System.debug('GABRIEL >>>> Amenidades dos quartos >>>> ' + JSON.serializePretty(hotelAvailResponse.RoomAmenities));
         // System.debug('GABRIEL >>>> hotelAvailResponse na callout >>>> ' + JSON.serialize(hotelAvailResponse));
 
         return hotelAvailResponse;
@@ -171,8 +174,8 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             hotelAvailRequest.HotelSearchCriteria.Criterion.StayDateRange = converterDatas(requisicao.getDataDeCheckIn(), requisicao.getDataDeCheckOut());
 
-            // hotelAvailRequest.HotelAmenities = converterAmenidadesDoHotel(requisicao.getAmenidadesDoHotel());
-            // hotelAvailRequest.RoomAmenities = converterAmenidadesDosQuartos(requisicao.getAmenidadesDosQuartos());
+            hotelAvailRequest.HotelAmenities = converterAmenidadesDoHotel(requisicao.getAmenidadesDoHotel());
+            hotelAvailRequest.RoomAmenities = converterAmenidadesDosQuartos(requisicao.getAmenidadesDosQuartos());
 
             return hotelAvailRequest;
         }
@@ -270,12 +273,12 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             return guestCount;
         }
 
-        private List<HotelAmenity> converterAmenidadesDoHotel(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> amenidadesDoHotel) {
+        private List<HotelAmenity> converterAmenidadesDoHotel(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> amenidadesDosHoteis) {
+            if(amenidadesDosHoteis == null || amenidadesDosHoteis.isEmpty()) {return null;}
+
             List<HotelAmenity> hotelAmenities = new List<HotelAmenity>();
 
-            if(amenidadesDoHotel == null || amenidadesDoHotel.isEmpty()) {return hotelAmenities;}
-
-            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel amenidade : amenidadesDoHotel) {
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel amenidade : amenidadesDosHoteis) {
                 HotelAmenity hotelAmenity = new HotelAmenity();
                 hotelAmenity.Code = amenidade.obterCodigo();
                 // hotelAmenity.HotelAmenity = amenidade.obterAmenidade(); //na requisição só é necessário enviar o código
@@ -287,9 +290,9 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         }
 
         private List<RoomAmenity> converterAmenidadesDosQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> amenidadesDosQuartos) {
-            List<RoomAmenity> roomAmenities = new List<RoomAmenity>();
+            if(amenidadesDosQuartos == null || amenidadesDosQuartos.isEmpty()) {return null;}
 
-            if(amenidadesDosQuartos.isEmpty()) {return roomAmenities;}
+            List<RoomAmenity> roomAmenities = new List<RoomAmenity>();
 
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto amenidade : amenidadesDosQuartos) {
                 RoomAmenity roomAmenity = new RoomAmenity();

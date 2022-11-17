@@ -21,20 +21,21 @@
             </ul>
         </lightning-accordion-section>
         <lightning-accordion-section name="C"  label="Características Hotel" class="labelAccordion"> 
-            <template for:each={amenidadesHotelChecked} for:item="amenidadeHotel">
+            <template for:each={amenidadesDosHoteis} for:item="amenidadeHotel">
                 <li key={amenidadeHotel}>
-                    <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" checked={amenidadeHotel.check} label={amenidadeHotel.label} value={amenidadeHotel.value} onchange={alterouAmenidadeHotel}> </lightning-input> 
+                    <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" label={amenidadeHotel.amenidade} value={amenidadeHotel.codigo} onchange={alterouAmenidadeHotel}> </lightning-input> 
                 </li>
             </template>
         </lightning-accordion-section>
         <lightning-accordion-section name="D" label="Características Quarto" class="labelAccordion">
-            <template for:each={amenidadesQuartoChecked} for:item="amenidadeQuarto">
+            <template for:each={amenidadesDosQuartos} for:item="amenidadeQuarto">
                 <li key={amenidadQuarto}>
-                    <lightning-input class="redBorder" name="CaracteristicaQuarto" type="checkbox" checked={amenidadeQuarto.check} label={amenidadeQuarto.label} value={amenidadeQuarto.value} onchange={alterouAmenidadeQuarto}> </lightning-input> </li>
+                    <lightning-input class="redBorder" name="CaracteristicaQuarto" type="checkbox" label={amenidadeQuarto.amenidade} value={amenidadeQuarto.codigo} onchange={alterouAmenidadeQuarto}> </lightning-input> </li>
                 </template>
         </lightning-accordion-section>
     </lightning-accordion>
     </template>
+
     <!-- Versao Mobile -->
     <template if:true={isMobile}>
     <template if:true={mostrarfiltros}>
@@ -58,17 +59,17 @@
                     </template>
                 </ul>
             </lightning-accordion-section>
-            <lightning-accordion-section name="C"  label="Características Hotel"> 
-                <template for:each={amenidadesHotelChecked} for:item="amenidadeHotel">
+            <lightning-accordion-section name="C" label="Características Hotel"> 
+                <template for:each={amenidadesDosHoteis} for:item="amenidadeHotel">
                     <li key={amenidadeHotel}>
-                        <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" checked={amenidadeHotel.check} label={amenidadeHotel.label} value={amenidadeHotel.value} onchange={alterouAmenidadeHotel}> </lightning-input> 
+                        <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" label={amenidadeHotel.amenidade} value={amenidadeHotel.codigo} onchange={alterouAmenidadeHotel}> </lightning-input> 
                     </li>
                 </template>
             </lightning-accordion-section>
             <lightning-accordion-section name="D" label="Características Quarto">
-                <template for:each={amenidadesQuartoChecked} for:item="amenidadeQuarto">
+                <template for:each={amenidadesDosQuartos} for:item="amenidadeQuarto">
                     <li key={amenidadQuarto}>
-                        <lightning-input class="redBorder" name="CaracteristicaQuarto" type="checkbox" checked={amenidadeQuarto.check} label={amenidadeQuarto.label} value={amenidadeQuarto.value} onchange={alterouAmenidadeQuarto}> </lightning-input> </li>
+                        <lightning-input class="redBorder" name="CaracteristicaQuarto" type="checkbox" label={amenidadeQuarto.amenidade} value={amenidadeQuarto.codigo} onchange={alterouAmenidadeQuarto}> </lightning-input> </li>
                     </template>
             </lightning-accordion-section>
         </lightning-accordion>
