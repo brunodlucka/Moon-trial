@@ -12,4 +12,8 @@
     <testClassName>ExecutarBatchSincronizacaoAdmHotelTest</testClassName>
     <testClassName>ExpirarDiariasVencidasSchedulerTest</testClassName>
     <testClassName>GanharOportunidadeRenovacaoSchedulerTest</testClassName>
+    <testClassName>AgendarSincronizacaoHotelariaTest</testClassName>
+    <testClassName>BatchEmailAmenidadesHoteisTest</testClassName>
+    <testClassName>BatchSincronizacaoHoteisSAPTest</testClassName>
+    <testClassName>ExecutarSincronizacaoHotelariaTest</testClassName>
 </ApexTestSuite>

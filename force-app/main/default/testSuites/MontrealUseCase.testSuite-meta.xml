@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>AdministracaoHotelariaTriggerHandlerTest</testClassName>
     <testClassName>AlterarPerfilPagamentoCartaoVindiTest</testClassName>
     <testClassName>AlterarPerfilPagamentoDebitoVindiTest</testClassName>
     <testClassName>AlterarReservaOmnibeesUseCaseTest</testClassName>
@@ -39,11 +40,14 @@
     <testClassName>DowngradeAssinaturaVindiUseCaseTest</testClassName>
     <testClassName>EfetuarCancelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarCongelamentoAssinaturaUseCaseTest</testClassName>
+    <testClassName>EfetuarDescontoRetencaoUseCaseTest</testClassName>
+    <testClassName>EfetuarProcessosAdesaoAssinaturaTest</testClassName>
     <testClassName>EfetuarProcessosContratoUpdateUCTest</testClassName>
     <testClassName>EfetuarProcessosResgateCancelUseCaseTest</testClassName>
     <testClassName>EfetuarReducaoAssinaturaUseCaseTest</testClassName>
     <testClassName>EmailDeBoletosFacadeTest</testClassName>
     <testClassName>EmailDeVoucherDeReservaTest</testClassName>
+    <testClassName>EmailDeVoucherDeReservaUraUseCaseTest</testClassName>
     <testClassName>EnviarCasosParaAtribuicaoUseCaseTest</testClassName>
     <testClassName>EnviarContratoBotUseCaseTest</testClassName>
     <testClassName>EnvioDadosCartaoCreditoVindiUseCaseTest</testClassName>
@@ -67,6 +71,7 @@
     <testClassName>ObterEstadosOmnibeesUseCaseTest</testClassName>
     <testClassName>ProrrogacaoContratoUseCaseTest</testClassName>
     <testClassName>QuantMaxAntecipacaoParcelasUseCaseTest</testClassName>
+    <testClassName>RedefinirSenhaDeComunidadeUseCaseTest</testClassName>
     <testClassName>ReemissaoDeCobrancaAbertaVindiFacadeTest</testClassName>
     <testClassName>ResgateCreditoPdfUseCaseTest</testClassName>
     <testClassName>ResgateMinhasReservasUseCaseTest</testClassName>
