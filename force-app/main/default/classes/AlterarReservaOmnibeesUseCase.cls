@@ -82,7 +82,7 @@ public class AlterarReservaOmnibeesUseCase
         }catch(Exception ex)
         {
             System.debug('Exception : ' + ex.getMessage() + ' - ' + ex.getStackTraceString());
-            throw new AlterarReservaOmnibeesUseCaseException(ex.getMessage());
+            throw ex;
         }
 
         return entradaAlterarReserva;
