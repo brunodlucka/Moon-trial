@@ -9,7 +9,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
     protected AssinaturaVindiCallout assinaturaVindiCallout;
     protected PerfilPagamentoVindiCallOut perfilPagamentoCallOut;
 
-    protected ParametrosProcesso parametrosProcesso;
+    public ParametrosProcesso parametrosProcesso;
 
     protected AccountRepository accountRepo;
     QuoteRepository quoteRepo;
@@ -24,7 +24,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
     protected SBQQ__Quote__c quote;
     protected Resposta resposta;
 
-    protected EnvioDadosBancarioVindiUseCase(ParametrosProcesso parametrosProcesso) {
+    public EnvioDadosBancarioVindiUseCase(ParametrosProcesso parametrosProcesso) {
         this.parametrosProcesso = parametrosProcesso;
         this.contratoPaiRepo = new ContratoPaiRepository();
         this.accountRepo = new  AccountRepository();
@@ -45,6 +45,14 @@ public virtual class EnvioDadosBancarioVindiUseCase {
 
     public virtual Resposta iniciar() {
         return null;
+    }
+
+    public void efetuarOperacoesSalesforce(){
+        obterObjetosDoProcesso();
+        this.parametrosProcesso.preencherAlteracoesNa(this.account);
+        this.parametrosProcesso.preencherAlteracoesNo(this.contact);
+        this.accountRepo.atualizar(this.account);
+        if(this.contact != null) {this.contactRepo.atualizar(this.contact);}
     }
 
     protected virtual void atualizarObjetosObrigatorios() {
