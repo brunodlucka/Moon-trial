@@ -64,8 +64,9 @@
                                 icon-name="utility:search"
                                 size="x-small"
                                 style="cursor: pointer;"
+                                data-reserva={reserva.NumeroReserva}
                             >
-                        </lightning-icon>
+                            </lightning-icon>
                         </div>
                     </lightning-layout-item>
                     <!-- Desktop-->
@@ -75,6 +76,7 @@
                                 icon-name="utility:search"
                                 size="x-small"
                                 style="cursor: pointer;"
+                                data-reserva={reserva.NumeroReserva}
                             >
                         </lightning-icon>
                         <span data-reserva={reserva.NumeroReserva} class="slds-col slds-p-left_xx-small " style="font-weight: 400;">{reserva.Hotel}</span>
@@ -86,6 +88,7 @@
                                 icon-name="utility:home"
                                 size="x-small"
                                 style="text-align: end;"
+                                data-reserva={reserva.NumeroReserva}
                             >
                         </lightning-icon> 
                         <span data-reserva={reserva.NumeroReserva} class="slds-col slds-p-left_xx-small slds-size_10-of-12" style="font-weight: 400; text-align: start;">{reserva.Hotel}</span>

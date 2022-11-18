@@ -1,5 +1,5 @@
 import { api, LightningElement, track } from 'lwc';
-import { toastErro, toastSucesso } from 'c/showToast';
+import { toastErro, toastSucesso, toastAviso } from 'c/showToast';
 import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar';
 
 export default class ModalAlterarReservaEditarHospede extends LightningElement {
@@ -70,12 +70,10 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         if (recordId !== this._recordId) {
             this._recordId = recordId;
             this.obterInformacoesResgate();
-            console.log('set: ' + this._recordId);
         }
     }
 
     get recordId() {
-        console.log('get: ' + this._recordId);
         return this._recordId;
     }
 
@@ -110,50 +108,48 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         let nomeOriginal = event.target.dataset.recordNomeoriginal;
         let novoNome = event.target.value;
         const dadosInput = {[nomeOriginal] :  novoNome}; 
-
-        if (novoNome != nomeOriginal && novoNome != '') {
+        if (novoNome != '') {
             this.hospedeASairDaReservaObject = {...this.hospedeASairDaReservaObject, ...dadosInput };
         }
     }
 
     handleClickConfirmarDados() {
         const hospedeAEntrarDaReserva = [];
-        const hospedeASairDaReserva = [];
 
         for (const [chave, valor] of Object.entries(this.hospedeASairDaReservaObject)) {
-            hospedeASairDaReserva.push(chave);
             hospedeAEntrarDaReserva.push({[chave]: valor}); // Cria um Map<String><String>
         }
 
-        this.alterarReserva(hospedeASairDaReserva, JSON.stringify(hospedeAEntrarDaReserva));
+        if(hospedeAEntrarDaReserva.length == 0) {
+            toastAviso("Altere o nome de algum hóspede para realizar a alteração", this);
+            return;
+        }
+
+        let entrada = {
+            "nomesAlterados": JSON.stringify(hospedeAEntrarDaReserva),
+            "codigoDoHotel": this.informacoesDaReserva.codigoDoHotel,
+            "dataDeCheckIn" : this.informacoesDaReserva.dataDeCheckIn,
+            "dataDeCheckOut" : this.informacoesDaReserva.dataDeCheckOut,
+            "numeroDaReserva" : this.obterNumeroDaReserva(),
+            "isCommunity" : this.isCommunity(),
+            "numeroDeQuartos" : this.quantidadeQuartos
+        };
+        this.alterarReserva(entrada);
     }
 
     obterNumeroDaReserva(){
         return this.isCommunity() ? this.informacoesDaReserva.numeroDaReserva : this.informacoesDaReserva.numeroDaReservaNoResgate;
     }
 
-    alterarReserva(hospedeASairDaReserva, hospedeAEntrarDaReserva) {
+    alterarReserva(entrada) {
         this.loadSpinner = true;
-        alterarHospedes({
-            hospedeAEntrarDaReserva: hospedeAEntrarDaReserva,
-            hospedeASairDaReserva: hospedeASairDaReserva,
-            codigoDoHotel: this.informacoesDaReserva.codigoDoHotel,
-            dataDeCheckIn: this.informacoesDaReserva.dataDeCheckIn,
-            dataDeCheckOut: this.informacoesDaReserva.dataDeCheckOut,
-            numeroDaReserva: this.obterNumeroDaReserva(),
-            isCommunity: this.isCommunity(),
-            numeroDeQuartos: this.quantidadeQuartos,
-        })
+        alterarHospedes({entrada:entrada})
         .then((response) => {
             if (response.includes('Erro')) {
                 toastErro(response, this);
             } else {
                 toastSucesso(response, this);
             }
-        })
-        .catch((error) => {
-            console.log(error);
-            toastErro(error.body.message, this)
         }).finally(() => {
             setTimeout(() => {
                 document.location.reload();
@@ -190,5 +186,19 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
 
         this.quantidadeAdultos = adulto;
         this.quantidadeCriancas = crianca;
+    }
+
+    verTodos(event) {
+        const roomId = event.target.dataset.recordRoomid;
+        for (const quarto of this.quartosSelecionados) {
+            if (quarto.idQuarto == roomId && quarto.verMais == true) {
+                quarto.verMais = false;
+                quarto.labelVerMais = 'MOSTRAR MAIS';
+            }
+            else if (quarto.idQuarto == roomId && quarto.verMais == false) {
+                quarto.verMais = true;
+                quarto.labelVerMais = 'MOSTRAR MENOS';
+            }
+        }
     }
 }
