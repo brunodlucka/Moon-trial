@@ -26,12 +26,22 @@ import { loadScript } from 'lightning/platformResourceLoader';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import downloadjs from '@salesforce/resourceUrl/downloadjs';
+import { CurrentPageReference } from 'lightning/navigation';
+import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
+
 import FORM_FACTOR from '@salesforce/client/formFactor';
+
 import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
+
+
+//import alteracaoDisponivel from '@salesforce/apex/AlterarReservaOmnibeesController.alteracaoDisponivel';
+//import iniciarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.iniciarAlteracao';
+//import confirmarOuCancelarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.confirmarOuCancelarAlteracao';
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado.";
 const DATA_APPLICATION = "data:application/pdf;base64,";
 const TIPO_CONTEUDO = "application/pdf";
+
 
 export default class TelaConsultaDetalhesReserva extends LightningElement {
 
@@ -52,7 +62,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @api dtAtualMaiorCancelamento;
     @api hotel;
 
-    @track parametrosEntradaAlterarReservas;
+    @track parametrosEntradaAlterarReservas; // Max
     
     @track cancelamentoComMulta = false;
     @track cancelamentoSemMulta = false;
@@ -119,6 +129,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     };
 
     connectedCallback() {
+        console.log('connectedCallback: ' + this.isCommunity());
         if(this.isCommunity()) {
             this.botaoVoltarVisivel = true;
             this.txtVoucher = 'BAIXAR VOUCHER';
@@ -183,6 +194,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     obterInformacoesResgate() {
         this.loadSpinner = true;
+        console.log('this.recordId ', this.recordId)
         obterInformacoesResgate({resgateId : this.recordId, numeroDaReserva : this.numeroDaReserva})
         .then(result => {
             this.resgate = result.resgate;
@@ -190,9 +202,11 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.checkIn = result.checkIn;
             this.checkOut = result.checkOut;
             this.hospedes = result.hospedes;
+            console.log('HOSPEDES ' + JSON.stringify(this.hospedes))
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
+            console.log('result ', JSON.parse(JSON.stringify(result)))
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
