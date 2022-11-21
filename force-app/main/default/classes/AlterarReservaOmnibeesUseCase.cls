@@ -388,6 +388,7 @@ public class AlterarReservaOmnibeesUseCase
         public String getIdentificadorDaResposta() {return null;}
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> getAmenidadesDoHotel() {return null;}
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> getAmenidadesDosQuartos() {return null;}
+        public List<Integer> getRegimesDeAlimentacao() {return null;}
     }
 
     public class AlterarReservaOmnibeesUseCaseException extends Exception {}

@@ -17,9 +17,12 @@
     </template>
 
     <lightning-card data-id="quantidadeTotalDeHoteis">
-        <div class="nome-hotel slds-p-left_small">
-            <span>{quantidadeDeHoteisEncontrados}</span>
-        </div>
+
+        <template if:true={exibirQuantidadeTotalDeHoteis}>
+            <div class="nome-hotel slds-p-left_small">
+                <span>{quantidadeDeHoteisEncontrados}</span>
+            </div>
+        </template>
 
         <ul>
             <template for:each={hoteis} for:item="hotel" for:index="indiceDoHotel">

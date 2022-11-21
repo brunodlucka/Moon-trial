@@ -3,6 +3,10 @@
     <label>All inclusive</label>
     <protected>false</protected>
     <values>
+        <field>CodigoXnet__c</field>
+        <value xsi:type="xsd:double">0.0</value>
+    </values>
+    <values>
         <field>dinner__c</field>
         <value xsi:type="xsd:boolean">true</value>
     </values>

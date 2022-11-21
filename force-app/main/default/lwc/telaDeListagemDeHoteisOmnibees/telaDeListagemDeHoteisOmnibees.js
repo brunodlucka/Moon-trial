@@ -47,7 +47,7 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     // comentado temporariamente
   /*   filtroCategoriaHotelListener(event){
         this.filtroCategoriaHotel = event.detail.categoriasSelecionadas;
-        this.filtroRegimeAlimentacao = event.detail.regimeAlimentacaoSelecionadas;
+        this.filtroRegimeAlimentacao = event.detail.regimesDeAlimentacaoSelecionados;
         this.filtroAmenidadesHotel = event.detail.amenidadesHotelSelecionadas;
         this.filtroAmenidadesQuarto = event.detail.amenidadesQuartoSelecionadas;
         this.filtros = [...this.filtroCategoriaHotel,

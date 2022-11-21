@@ -39,12 +39,13 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
         System.debug('GABRIEL >>>> Amenidades do hotel enviadas na requisição >>>> ' + JSON.serialize(disponibilidade.HotelAmenities));
         System.debug('GABRIEL >>>> Amenidades do quarto enviadas na requisição >>>> ' + JSON.serialize(disponibilidade.RoomAmenities));
+        System.debug('GABRIEL >>>> Regimes de alimentação enviados na requisição >>>> ' + disponibilidade.MealsIncluded);
 
         HotelAvailResponse hotelAvailResponse = (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
-        System.debug('GABRIEL >>>> Quantidade total de páginas disponíveis para o MaxResponses informado >>>> ' + hotelAvailResponse.PageNumberCount);
-        System.debug('GABRIEL >>>> Total geral de RoomStays(itens de página) da resposta sem aplicar paginação >>>> ' +  hotelAvailResponse.GlobalRoomStaysCount);
-        System.debug('GABRIEL >>>> Total de RoomStays(itens de página) contidos na página >>>> ' + hotelAvailResponse.PageRoomStaysCount);
-        System.debug('GABRIEL >>>> Identificador da resposta na cache (identificador da transação) >>>>' + hotelAvailResponse.HotelAvailId);
+        System.debug('GABRIEL >>>> Quantidade total de páginas disponíveis para o MaxResponses informado >>>> ' + hotelAvailResponse.obterQuantidadeTotalDePaginas());
+        System.debug('GABRIEL >>>> Total geral de RoomStays(itens de página) da resposta sem aplicar paginação >>>> ' +  hotelAvailResponse.obterQuantidadeTotalDeEstadiaEmQuartos());
+        System.debug('GABRIEL >>>> Total de RoomStays(itens de página) contidos na página >>>> ' + hotelAvailResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina());
+        System.debug('GABRIEL >>>> Identificador da resposta na cache (identificador da transação) >>>>' + hotelAvailResponse.obterIdentificadorDaResposta());
         System.debug('GABRIEL >>>> Resposta veio do cache? >>>> ' + hotelAvailResponse.CacheResponse);
         // System.debug('GABRIEL >>>> Amenidades do hotel >>>> ' + JSON.serializePretty(hotelAvailResponse.HotelAmenities));
         // System.debug('GABRIEL >>>> Amenidades dos quartos >>>> ' + JSON.serializePretty(hotelAvailResponse.RoomAmenities));
@@ -104,7 +105,8 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
         public List<HotelAmenity> HotelAmenities { get; set; }
         public List<RoomAmenity> RoomAmenities { get; set; }
-        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
+        public List<Integer> MealsIncluded { get; set; } //filtros de regime de alimentação
+        // FIM - Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22
 
         public OmnibeesData.POS POS {get; set;}
     }
@@ -145,6 +147,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
 
             hotelAvailRequest.PageNumber = requisicao.getNumeroDaPagina();
             hotelAvailRequest.HotelAvailId = requisicao.getIdentificadorDaResposta();
+            hotelAvailRequest.MealsIncluded = requisicao.getRegimesDeAlimentacao();
 
             hotelAvailRequest.IsModify = requisicao.getIsModify();
             hotelAvailRequest.POS = OmnibeesData.montarEntruturaPadraoPOS();

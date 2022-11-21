@@ -1,5 +1,6 @@
 public without sharing class ObterDispHoteisOmnibeesController {
 
+    @TestVisible
     private static final String CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.';
     private static final String ERRO_INESPERADO_MSG = 'Ocorreu um erro inesperado.';
 
@@ -12,16 +13,13 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
             if(contratoPai == null) {
-                // throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
                 return mapeador.definirErro(CONTRATO_INATIVO_OU_CANCELADO);
             }
 
             requisicao.temPlanoDuplo = false;
             List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
-            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas)
-            {
-                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo'))
-                {
+            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas) {
+                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo')) {
                     requisicao.temPlanoDuplo = true;
                     break;
                 }
@@ -64,6 +62,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public String identificadorDaResposta {get; set;}
         @AuraEnabled public List<AmenidadeDoHotel> amenidadesDosHoteis {get; set;}
         @AuraEnabled public List<AmenidadeDoQuarto> amenidadesDosQuartos {get; set;}
+        @AuraEnabled public List<Integer> regimesDeAlimentacao {get; set;}
 
         public Integer getCodigoDaCidade() {
             return this.codigoDaCidade;
@@ -114,6 +113,10 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         public List<AmenidadeDoQuarto> getAmenidadesDosQuartos() {
             return this.amenidadesDosQuartos;
+        }
+
+        public List<Integer> getRegimesDeAlimentacao() {
+            return this.regimesDeAlimentacao;
         }
     }
 
@@ -341,10 +344,12 @@ public without sharing class ObterDispHoteisOmnibeesController {
         private InformacoesDePaginacao mapearInformacoesDePaginacao(ObterDisponiblidadeHoteisOmnibeesUseCase.InformacoesDePaginacao informacoesDePaginacaoUseCase) {
             InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
 
+            System.debug('informacoesDePaginacaoUseCase >>> ' + JSON.serialize(informacoesDePaginacaoUseCase));
+
             informacoesDePaginacao.identificadorDaResposta = informacoesDePaginacaoUseCase?.identificadorDaResposta;
             informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = informacoesDePaginacaoUseCase.quantidadeDeEstadiaEmQuartosNaPagina;
-            informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = informacoesDePaginacaoUseCase.quantidadeTotalDeEstadiaEmQuartos;
-            informacoesDePaginacao.quantidadeTotalDePaginas = informacoesDePaginacaoUseCase.quantidadeTotalDePaginas;
+            informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = informacoesDePaginacaoUseCase?.quantidadeTotalDeEstadiaEmQuartos;
+            informacoesDePaginacao.quantidadeTotalDePaginas = informacoesDePaginacaoUseCase?.quantidadeTotalDePaginas;
 
             return informacoesDePaginacao;
         }

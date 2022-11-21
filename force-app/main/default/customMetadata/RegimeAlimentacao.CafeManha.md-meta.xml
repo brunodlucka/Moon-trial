@@ -3,6 +3,10 @@
     <label>Café da manhã</label>
     <protected>false</protected>
     <values>
+        <field>CodigoXnet__c</field>
+        <value xsi:type="xsd:double">1.0</value>
+    </values>
+    <values>
         <field>dinner__c</field>
         <value xsi:type="xsd:boolean">false</value>
     </values>

@@ -20,10 +20,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Resposta resposta = new Resposta();
         List<IEstadiaEmQuarto> estadiaQuartos = disponibilidadeResponse.obterEstadiaEmQuartos();
 
-        if(estadiaQuartos.isEmpty()) {
-            return resposta;
-        }
-
         // System.debug('GABRIEL >>>> estadiaQuartos na usecase >>>> ' + JSON.serialize(estadiaQuartos));
 
         InformacoesDePaginacao informacoesDePaginacao = montarInformacoesDePaginacao(disponibilidadeResponse);
@@ -35,6 +31,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         resposta.amenidadesDosHoteis = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
         resposta.amenidadesDosQuartos = montarAmenidadesDosQuartos(disponibilidadeResponse.obterTodasAsAmenidadesDosQuartosDoHotel());
+
+        if(estadiaQuartosFiltrada.isEmpty()) {
+            return resposta;
+        }
 
         List<DetalhesDoHotel> detalhesDosHoteis = montarDetalhesDosHoteis(estadiaQuartosFiltrada, requisicao);
 
@@ -94,6 +94,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
     private InformacoesDePaginacao montarInformacoesDePaginacao(IDisponibilidadeHoteisOmnibeesResponse disponibilidadeResponse) {
         InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
+
+        System.debug('disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina() >>> ' + disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina());
+        System.debug('disponibilidadeResponse.obterQuantidadeTotalDeEstadiaEmQuartos() >>>>' + disponibilidadeResponse.obterQuantidadeTotalDeEstadiaEmQuartos());
+        System.debug('disponibilidadeResponse.obterQuantidadeTotalDePaginas() >>>> ' + disponibilidadeResponse.obterQuantidadeTotalDePaginas());
 
         informacoesDePaginacao.identificadorDaResposta = disponibilidadeResponse.obterIdentificadorDaResposta();
         informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina();
@@ -237,8 +241,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Boolean aceitaPagamentoEmDolar();
         Boolean aceitaPagamentoEmEuro();
         Boolean aceitaPagamentoEmReal();
-        Boolean getAmountIncludingMarkup ();
-        Boolean getAmountIsPackage ();
+        Boolean getAmountIncludingMarkup();
+        Boolean getAmountIsPackage();
         Datetime getEffectiveDate();
         Datetime getExpireDate();
     }
@@ -427,6 +431,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         // Informações de amenidades
         List<IAmenidadeDoHotel> getAmenidadesDoHotel();
         List<IAmenidadeDoQuarto> getAmenidadesDosQuartos();
+        List<Integer> getRegimesDeAlimentacao();
         // Informações de amenidades
     }
 

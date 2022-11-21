@@ -55,6 +55,17 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         System.assertEquals(1054, estadia.obterCodigoDoHotel(), 'Deveria ter encontrado uma estadia com esse código');
 
         System.assertEquals(1, quantidadeDeCalloutsEnviados, 'Deveria ter enviado somente um callout');
+
+        System.assertEquals(1, response.obterQuantidadeTotalDePaginas(), 'Deveria ter somente uma página');
+        System.assertEquals(1, response.obterQuantidadeTotalDeEstadiaEmQuartos(), 'Deveria ter somente um hotel nessa página');
+        System.assertEquals(1, response.obterQuantidadeDeEstadiaEmQuartosNaPagina(), 'Deveria ter um total de 1 hotel');
+        System.assertEquals('cd8c1ab3-d980-46de-b7da-eb82f1c971a4', response.obterIdentificadorDaResposta(), 'O identificador da resposta deveria ser esse');
+
+        System.assertEquals('23', response.obterTodasAsAmenidadesDoHotel()[0].obterCodigo(), 'O codigo da amenidade deveria ser 23');
+        System.assertEquals('Academia', response.obterTodasAsAmenidadesDoHotel()[0].obterAmenidade(), 'O rótulo da amenidade deveria ser academia');
+
+        System.assertEquals('113', response.obterTodasAsAmenidadesDosQuartosDoHotel()[0].obterCodigo(), 'O codigo da amenidade deveria ser 113');
+        System.assertEquals('120 AC', response.obterTodasAsAmenidadesDosQuartosDoHotel()[0].obterAmenidade(), 'O rótulo da amenidade deveria ser 120 AC');
     }
 
     @isTest
@@ -96,6 +107,17 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         System.assertEquals(1054, estadia.obterCodigoDoHotel(), 'Deveria ter encontrado uma estadia com esse código');
 
         System.assertEquals(1, quantidadeDeCalloutsEnviados, 'Deveria ter enviado somente um callout');
+
+        System.assertEquals(1, response.obterQuantidadeTotalDePaginas(), 'Deveria ter somente uma página');
+        System.assertEquals(1, response.obterQuantidadeTotalDeEstadiaEmQuartos(), 'Deveria ter somente um hotel nessa página');
+        System.assertEquals(1, response.obterQuantidadeDeEstadiaEmQuartosNaPagina(), 'Deveria ter um total de 1 hotel');
+        System.assertEquals('cd8c1ab3-d980-46de-b7da-eb82f1c971a4', response.obterIdentificadorDaResposta(), 'O identificador da resposta deveria ser esse');
+
+        System.assertEquals('23', response.obterTodasAsAmenidadesDoHotel()[0].obterCodigo(), 'O codigo da amenidade deveria ser 23');
+        System.assertEquals('Academia', response.obterTodasAsAmenidadesDoHotel()[0].obterAmenidade(), 'O rótulo da amenidade deveria ser academia');
+
+        System.assertEquals('113', response.obterTodasAsAmenidadesDosQuartosDoHotel()[0].obterCodigo(), 'O codigo da amenidade deveria ser 113');
+        System.assertEquals('120 AC', response.obterTodasAsAmenidadesDosQuartosDoHotel()[0].obterAmenidade(), 'O rótulo da amenidade deveria ser 120 AC');
     }
     
     @isTest
@@ -163,16 +185,27 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
         }
+
         public Boolean getIsModify(){
             return isModify;
         }
 
         public String getNumeroDaReserva() {
             return this.numeroDaReserva;
-        }  
+        }
+
         public String getNumeroDoQuarto() {
             return this.numeroDoQuarto;
-        }           
+        }
+
+        public Integer getNumeroDaPagina() {
+            return 1;
+        }
+
+        public String getIdentificadorDaResposta() {return null;}
+        public List<AmenidadeDoHotel> getAmenidadesDoHotel() {return new List<AmenidadeDoHotel>{new AmenidadeDoHotel()};}
+        public List<AmenidadeDoQuarto> getAmenidadesDosQuartos() {return new List<AmenidadeDoQuarto>{new AmenidadeDoQuarto()};}
+        public List<Integer> getRegimesDeAlimentacao() {return null;}
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
@@ -191,5 +224,17 @@ public class DisponibilidadeHoteisOmnibeesCalloutTest {
         public Integer getIdade() {
             return 5;
         }
+    }
+
+    private class AmenidadeDoHotel implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel {
+
+        public String obterCodigo() {return null;}
+        public String obterAmenidade() {return null;}
+    }
+
+    private class AmenidadeDoQuarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto {
+
+        public String obterCodigo() {return null;}
+        public String obterAmenidade() {return null;}
     }
 }

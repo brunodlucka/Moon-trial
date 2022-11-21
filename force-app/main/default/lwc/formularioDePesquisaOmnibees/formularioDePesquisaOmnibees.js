@@ -51,6 +51,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     amenidadesDosQuartos;
     amenidadesDosHoteisSelecionadas;
     amenidadesDosQuartosSelecionadas;
+    regimesDeAlimentacaoSelecionados;
 
     @wire(MessageContext)
     messageContext;
@@ -107,9 +108,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     calendarioEvent(event) {
         this.dataDeCheckIn = this.converterParaData(event.detail.inputEntrada);
         this.dataDeCheckOut = this.converterParaData(event.detail.inputSaida);
-
-        // this.dataDeCheckIn = event.detail.inputEntrada;
-        // this.dataDeCheckOut = event.detail.inputSaida;
     }
 
     quartosEvent(event) {
@@ -177,11 +175,32 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             const min = Math.min(...hotel.valoresTaxaDiaria);
             const index = hotel.valoresTaxaDiaria.indexOf(min);
             hotel.classificacaoMinima = hotel.classificacao[index];
-            hotel.ordemClassificação = this.atribuirOrdemDeClassificacaoDoHotel(hotel.classificacaoMinima);
+            hotel.ordemDeClassificacao = this.atribuirOrdemDeClassificacaoDoHotel(hotel.classificacaoMinima);
+            console.log('ordem de classificação >>>>> ' + hotel.ordemDeClassificacao);
         });
     }
 
     atribuirOrdemDeClassificacaoDoHotel(classificacaoMinima){
+        /* const plano = {
+            1: 'Básico Duplo',
+            2: 'Básico Triplo',
+            3: 'Completo Duplo',
+            4: 'Completo Triplo',
+            5: 'Ideal Duplo',
+            6: 'Ideal Triplo',
+            7: 'Exclusivo Duplo',
+            8: 'Exclusivo Triplo',
+            9: 'Requinte Duplo',
+            10: 'Requinte Triplo',
+            11: 'Plus Duplo',
+            12: 'Plus Triplo',
+            13: 'Black Duplo',
+            14: 'Black Triplo',
+            15: 'Flex'
+        }
+
+        return plano[classificacaoMinima]; */
+
         if(classificacaoMinima == 'Básico Duplo'){
             return 1;
         }
@@ -278,7 +297,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                     numeroDaPagina: this.numeroDaPagina,
                     identificadorDaResposta: identificadorDaRespostaAux,
                     amenidadesDosHoteis: this.amenidadesDosHoteisSelecionadas,
-                    amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas 
+                    amenidadesDosQuartos: this.amenidadesDosQuartosSelecionadas,
+                    regimesDeAlimentacao: this.regimesDeAlimentacaoSelecionados
                 },
                 idCaso : this.recordId
             });
@@ -296,15 +316,15 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             //console.log('Já existe as informações de paginação? ' + JSON.stringify(this.informacoesDePaginacao));
 
             // refatorar isso
-            if(result.hoteis.length == 0) {
-                //console.log('Entrou no if de hoteis vazios');
-                if(!this.informacoesDePaginacao) {
-                    this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
-                }
-                this.incrementarPagina();
-                await this.obterDisponibilidadeDeHoteis(true);
-            }
-            else {
+            // if(result.hoteis.length == 0) {
+            //     //console.log('Entrou no if de hoteis vazios');
+            //     if(!this.informacoesDePaginacao) {
+            //         this.definirInformacoesDePaginacao(result.informacoesDePaginacao);
+            //     }
+            //     this.incrementarPagina();
+            //     await this.obterDisponibilidadeDeHoteis(true);
+            // }
+            // else {
                 // this.definirRespostaDaDisponibilidadeDeHoteis(result);
                 this.definirHoteis(result.hoteis);
                 if(!this.informacoesDePaginacao) {
@@ -317,7 +337,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 this.definirAmenidadesDosQuartos(result.amenidadesDosQuartos);
 
                 this.lancarEventoDeHoteisEncontrados();
-            }
+            // }
 
         } catch (error) {
             console.error(error);
@@ -402,6 +422,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.amenidadesDosQuartosSelecionadas = amenidadesDosQuartosSelecionadas;
     }
 
+    definirRegimesDeAlimentacaoSelecionados(regimesDeAlimentacaoSelecionados) {
+        this.regimesDeAlimentacaoSelecionados = regimesDeAlimentacaoSelecionados;
+    }
+
     primeiraPagina() {
         return this.numeroDaPagina == 1;
     }
@@ -464,12 +488,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     inscreverNoCanalDeMensagemDeFiltros() {
-        if(this.inscricaoFiltrosHoteis) {
-            return;
-        }
+        if(this.inscricaoFiltrosHoteis) {return;}
 
         console.log('Se inscreveu no canal de mensagem');
-
 
         this.inscricaoFiltrosHoteis = subscribe (
             this.messageContext,
@@ -483,12 +504,15 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     selecinouFiltrosEvent(message) {
         console.log('Mensagem recebida do canal >>> ' + JSON.stringify(message));
 
+        if(message.alterouCategoria) {return;}
+
         this.definirHoteis(null);
         this.definirInformacoesDePaginacao(null);
         this.definirPaginaAtual(1);
         this.definirAcao(INICIAR);
         this.definirAmenidadesDosHoteisSelecionadas(message.amenidadesHotelSelecionadas);
         this.definirAmenidadesDosQuartosSelecionadas(message.amenidadesQuartoSelecionadas);
+        this.definirRegimesDeAlimentacaoSelecionados(message.regimesDeAlimentacaoSelecionados);
         this.obterDisponibilidadeDeHoteis(false);
     }
 }

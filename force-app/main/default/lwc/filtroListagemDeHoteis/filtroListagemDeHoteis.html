@@ -5,7 +5,7 @@
             <ul>
                 <template for:each={categoriasDisponiveis} for:item="categoria">
                     <li key={categoria}>
-                        <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" checked={categoria.check} label={categoria.label} value={categoria.value} onchange={alterouCategoria}> </lightning-input>
+                        <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" label={categoria.nome} value={categoria.codigo} onchange={alterouCategoria}> </lightning-input>
                         <span class="assinaturasAtivas">{categoria.assinatura}</span>
                     </li>
                 </template>
@@ -13,14 +13,14 @@
         </lightning-accordion-section>
         <lightning-accordion-section name="B" label="Regime Alimentação" class="labelAccordion">
             <ul>
-                <template for:each={regimeAlimentacaoChecked} for:item="alimentacao">
+                <template for:each={regimesDeAlimentacaoDisponiveis} for:item="alimentacao">
                     <li key={alimentacao}>
-                        <lightning-input class="redBorder" checked={alimentacao.check} name="regimeAlimentacao" type="checkbox" label={alimentacao.label} value={alimentacao.value} onchange={alterouRegimeAlimentacao}> </lightning-input>
+                        <lightning-input class="redBorder" name="RegimeAlimentacao" type="checkbox" label={alimentacao.nome} value={alimentacao.codigo} onchange={alterouRegimeAlimentacao}> </lightning-input>
                     </li>
                 </template>
             </ul>
         </lightning-accordion-section>
-        <lightning-accordion-section name="C"  label="Características Hotel" class="labelAccordion"> 
+        <lightning-accordion-section name="C" label="Características Hotel" class="labelAccordion"> 
             <template for:each={amenidadesDosHoteis} for:item="amenidadeHotel">
                 <li key={amenidadeHotel}>
                     <lightning-input class="redBorder" name="CaracteristicaHotel" type="checkbox" label={amenidadeHotel.amenidade} value={amenidadeHotel.codigo} onchange={alterouAmenidadeHotel}> </lightning-input> 
@@ -44,7 +44,7 @@
                 <ul>
                     <template for:each={categoriasDisponiveis} for:item="categoria">
                         <li key={categoria}>
-                            <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" checked={categoria.check} label={categoria.label} value={categoria.value} onchange={alterouCategoria}> </lightning-input>
+                            <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" label={categoria.nome} value={categoria.codigo} onchange={alterouCategoria}> </lightning-input>
                             <span class="assinaturasAtivas">{categoria.assinatura}</span>
                         </li>
                     </template>
@@ -52,9 +52,9 @@
             </lightning-accordion-section>
             <lightning-accordion-section name="B" label="Regime Alimentação">
                 <ul>
-                    <template for:each={regimeAlimentacaoChecked} for:item="alimentacao">
+                    <template for:each={regimesDeAlimentacaoDisponiveis} for:item="alimentacao">
                         <li key={alimentacao}>
-                            <lightning-input class="redBorder" checked={alimentacao.check} name="regimeAlimentacao" type="checkbox" label={alimentacao.label} value={alimentacao.value} onchange={alterouRegimeAlimentacao}> </lightning-input>
+                            <lightning-input class="redBorder" name="RegimeAlimentacao" type="checkbox" label={alimentacao.nome} value={alimentacao.codigo} onchange={alterouRegimeAlimentacao}> </lightning-input>
                         </li>
                     </template>
                 </ul>

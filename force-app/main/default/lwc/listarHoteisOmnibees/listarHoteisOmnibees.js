@@ -7,13 +7,14 @@ import { publish, MessageContext, subscribe, unsubscribe } from 'lightning/messa
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
+const SCROLL = 'scroll';
 
 export default class ListarHoteisOmnibees extends LightningElement {
     hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
     // @api hoteis; teste
 
     @api acao;
-    @api informacoesDePaginacao;
+    informacoesPagina;
 
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
@@ -27,6 +28,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     @track filtroAmenidadeHotel = [];
     @track filtroAmenidadeQuarto = [];
     @track quantidadeDeHoteisEncontrados;
+    @track exibirQuantidadeTotalDeHoteis = true;
 
     // timeoutId; // utilizada no setTimeout
 
@@ -34,6 +36,15 @@ export default class ListarHoteisOmnibees extends LightningElement {
     messageContext;
 
     inscricaoFiltrosHoteis = null;
+
+    @api 
+    get informacoesDePaginacao() {
+        return this.informacoesPagina;
+    }
+
+    set informacoesDePaginacao(value) {
+        this.informacoesPagina = value;
+    }
 
     connectedCallback(){
         // this.definirHoteisTotais(this.hoteis);
@@ -46,7 +57,14 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     renderedCallback() {
-        this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
+        let quantidade;
+        if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
+            quantidade = 0
+        }
+        else {
+            quantidade = this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos
+        }
+        this.redefinirQuantidadeDeHoteis(quantidade);
     }
 
     @api
@@ -59,8 +77,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
         // console.log('Entrou no setter >>> ' + JSON.stringify(value));
         console.log('Existe a acao no setter >>> ' + this.acao);
 
+        this.exibirQuantidadeTotalDeHoteis = true;
+
         let copiaHoteis = [];
-        if(this.acao == 'scroll') {
+        if(this.acao == SCROLL) {
             // this.incrementarHoteisTotais(value);
             copiaHoteis = [
                 ... this.hoteisAExibir,
@@ -78,7 +98,24 @@ export default class ListarHoteisOmnibees extends LightningElement {
                 this.rolarParaOTopoDaPagina();
             }
         }
+
+        if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
+            copiaHoteis = this.filtrarHotelPorCategoria(copiaHoteis);
+            console.log('copiahoteis aqui >>> ' + JSON.stringify(copiaHoteis));
+            console.log('tamanho copiahoteis aqui >>> ' + copiaHoteis.length);
+
+            if(copiaHoteis.length == 0) {
+                this.removerEventoDeScroll();
+                this.removerLoader();
+                this.redefinirQuantidadeDeHoteis(0);
+            }
+            else {
+                this.exibirQuantidadeTotalDeHoteis = false;
+            }
+        }
+
         this.definirAguardoDeResposta(false);
+
         this.loadSpinner = false;
         this.hoteisAExibir = copiaHoteis;
         // console.log('Todos os hoteis a exibir >>> ' + JSON.stringify(this.hoteisAExibir));
@@ -88,10 +125,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.acao = acao;
     }
 
-    @api executar(parametros) {
+    /* @api executar(parametros) {
         this.preparaFiltro(parametros);
         this.filtrarParametros();
-    }
+    } */
 
     /* @api recarregar(hoteis) {
         this.limparHoteisDaPesquisaAnterior();
@@ -176,7 +213,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         return FORM_FACTOR === 'Small';
     }
 
-    preparaFiltro(parametros){
+    /* preparaFiltro(parametros){
 
         if(parametros.filter(e => e.objeto === 'categoriaHotel').length > 0) {
             let categoriaHotel = parametros.filter(e => e.objeto === 'categoriaHotel');
@@ -215,9 +252,9 @@ export default class ListarHoteisOmnibees extends LightningElement {
                 this.filtroAmenidadeQuarto = amenidadeQuarto; 
             }
         }
-    }
+    } */
 
-    filtrarParametros(){
+    /* filtrarParametros(){
         let hoteisFiltradosAux = this.hoteisTotais;
         this.loadSpinner = true;
 
@@ -234,10 +271,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
         }
 
         this.loadSpinner = false;
-        if(!this.isMobile) {
-            this.rolarParaOTopoDaPagina();
-        }
-    }
+        // if(!this.isMobile) {
+        //     this.rolarParaOTopoDaPagina();
+        // }
+    } */
 
     rolarParaOTopoDaPagina() {
         window.scrollTo({top: 0, behavior: 'smooth'});
@@ -250,7 +287,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         }
     }
 
-    filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {
+    /* filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {
         if(this.filtroAmenidadeHotel.length > 0 ) {//possui filtros ativos
             hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
                 let contador = 0;
@@ -268,9 +305,9 @@ export default class ListarHoteisOmnibees extends LightningElement {
             });
         }
         return hoteisFiltradosAux;
-    }
+    } */
 
-    filtrarHotelPorAmenidadeQuarto(hoteisFiltradosAux) {
+    /* filtrarHotelPorAmenidadeQuarto(hoteisFiltradosAux) {
         if(this.filtroAmenidadeQuarto.length > 0 ) {
             hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
                 let contador = 0;
@@ -288,22 +325,22 @@ export default class ListarHoteisOmnibees extends LightningElement {
             });
         }
         return hoteisFiltradosAux;
-    }
+    } */
 
-    naoTemFiltroSelecionado() {
+    /* naoTemFiltroSelecionado() {
         return !this.filtroCategoria && !this.filtroAlimentacao && !this.filtroAmenidadeHotel && !this.filtroAmenidadeQuarto;
-    }
+    } */
 
     filtrarHotelPorCategoria(hoteisFiltradosAux){
-        if(this.filtroCategoria.length > 0) {
+        // if(this.filtroCategoria.length > 0) {
             hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
-                console.log('hotel.ordemClassificação ' + hotel.ordemClassificação)
-                console.log('this.filtroCategoria[0].ordemClassificação ' + this.filtroCategoria[0].ordemClassificação)
-                if(hotel.ordemClassificação <= this.filtroCategoria[0].ordemClassificação){
+                console.log('Ordem de Classificação do hotel ' + hotel.ordemDeClassificacao)
+                console.log('this.filtroCategoria[0].ordemClassificação ' + this.filtroCategoria[0].ordemDeClassificacao)
+                if(hotel.ordemDeClassificacao <= this.filtroCategoria[0].ordemDeClassificacao){
                     return hotel;
                 }
             });
-        }
+        // }
         return hoteisFiltradosAux;
     }
 
@@ -451,9 +488,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     inscreverNoCanalDeMensagemDeFiltros() {
-        if(this.inscricaoFiltrosHoteis) {
-            return;
-        }
+        if(this.inscricaoFiltrosHoteis) {return;}
 
         console.log('Se inscreveu no canal de mensagem para carregar spinner');
 
@@ -469,9 +504,20 @@ export default class ListarHoteisOmnibees extends LightningElement {
     selecinouFiltrosEvent(message) {
         console.log('Mensagem do canal de mensagem para carregar spinner >>>>> ' + JSON.stringify(message));
 
+        if(this.contemFiltrosDeCategoria(message.categoriasSelecionadas)) {
+            this.filtroCategoria = message.categoriasSelecionadas;
+        }
+        else {
+            this.filtroCategoria = [];
+        }
+
         if(message.carregarSpinner) {
             this.definirMensagemDoSpinner('Aguarde, aplicando filtros...');
             this.loadSpinner = true;
         }
+    }
+
+    contemFiltrosDeCategoria(categoriasSelecionadas) {
+        return categoriasSelecionadas.length > 0;
     }
 }
