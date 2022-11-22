@@ -52,7 +52,7 @@ public class AtualizarStageNameOportunidadeUseCase {
             Opportunity op = opportunitiesMap.get(quote.SBQQ__Opportunity2__c);
             Account conta = contasMap.get(quote.SBQQ__Account__c);
 
-            if(verificarSeVeioDoFlowAdicionarDiarias(op,quote) && cpqTerminouCalculos(quote)) {
+            if((verificarSeTipoDaOportunidadeEIgualAdicaoDeDiarias(op,quote) || verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(op, quote)) && cpqTerminouCalculos(quote)) {
                 if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta) && dataVigenteDaAnaliseDeCredito(conta)) {
                     System.debug('tudo esta dentro do limite do cliente');
                     ganharOportunidade(op, conta, quote, true);
@@ -61,7 +61,7 @@ public class AtualizarStageNameOportunidadeUseCase {
                     passarParaAnaliseDeCredito(op, conta, quote);
                 }
                 listaOportunidadesToUpdate.add(op);
-            }else if(verificarSeVeioDoFlowUpgradePlano(op, quote)){
+            }else if(verificarSeTipoDaOportunidadeEIgualUpgradePlano(op, quote)){
                 if(cotacaoComValorDentroDoLimiteDoCliente(quote, conta) && dataVigenteDaAnaliseDeCredito(conta)) {
                     ganharOportunidade(op, conta, quote, false);
                 }else{
@@ -79,12 +79,27 @@ public class AtualizarStageNameOportunidadeUseCase {
         }
     }
 
-    public Boolean verificarSeVeioDoFlowAdicionarDiarias(Opportunity opt,SBQQ__Quote__c cotacao ) {
-        return opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO_DIARIAS && cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA && opt.StageName != OpportunityPickListsValues.FECHADOGANHO;
+    public Boolean verificarSeTipoDaOportunidadeEIgualAdicaoDeDiarias(Opportunity opt,SBQQ__Quote__c cotacao ) {
+        return 
+            opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO_DIARIAS 
+            &&
+            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA 
+            && 
+            opt.StageName != OpportunityPickListsValues.FECHADOGANHO;
     }
 
-    public Boolean verificarSeVeioDoFlowUpgradePlano(Opportunity opt, SBQQ__Quote__c cotacao) {
-        return opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO && cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
+    public Boolean verificarSeTipoDaOportunidadeEIgualUpgradePlano(Opportunity opt, SBQQ__Quote__c cotacao) {
+        return 
+            opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO 
+            && 
+            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
+    }
+    
+    public Boolean verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(Opportunity opt, SBQQ__Quote__c cotacao) {
+        return 
+            opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO 
+            && 
+            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
     }
 
     public Boolean cotacaoComValorDentroDoLimiteDoCliente(SBQQ__Quote__c cotacao, Account conta) {
