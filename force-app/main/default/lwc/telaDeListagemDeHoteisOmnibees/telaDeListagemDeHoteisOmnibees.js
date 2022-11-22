@@ -18,22 +18,9 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     quartos = [];
     hotel = {};
     informacoesAdicionaisDoHotel = {};
-    filtroCategoriaHotel = [];
-    categoriaMaximaSelecionada = [];
-    filtroRegimeAlimentacao =[];
-    // hoteisPesquisa;
-    filtros = [];
-    filtroAmenidadesHotel =[];//bruno
-    filtroAmenidadesQuarto =[];//bruno
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
-    }
-
-    connectedCallback() {
-        // console.log('Informações de paginação foram preenchidas no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.informacoesDePaginacao));
-        // console.log('Número da pagina foi preenchido no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + this.numeroDaPagina);
-        // console.log('Acao foi preenchido no connectedCallback da telaDeListagemDeHoteisOmnibees >>>> ' + this.acao);
     }
 
     filtrosOnClick() {
@@ -44,45 +31,12 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         this.quartos = event.detail.quartos;
     }
 
-    // comentado temporariamente
-  /*   filtroCategoriaHotelListener(event){
-        this.filtroCategoriaHotel = event.detail.categoriasSelecionadas;
-        this.filtroRegimeAlimentacao = event.detail.regimesDeAlimentacaoSelecionados;
-        this.filtroAmenidadesHotel = event.detail.amenidadesHotelSelecionadas;
-        this.filtroAmenidadesQuarto = event.detail.amenidadesQuartoSelecionadas;
-        this.filtros = [...this.filtroCategoriaHotel,
-                        ...this.filtroRegimeAlimentacao,
-                        ...this.filtroAmenidadesHotel,
-                        ...this.filtroAmenidadesQuarto];
-        this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
-        console.log('this.filtros ' + JSON.stringify(this.filtros));
-    } */
-
     hoteisencontrados(event) {
         this.hoteis = event.detail.hoteis;
-        // console.log('hoteisPesquisa na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteisPesquisa));
-        // console.log('hoteis na telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(this.hoteis));
-
         this.acao = event.detail.acao;
-        const componenteListarHoteis = this.template.querySelector('c-listar-hoteis-omnibees');
-        // const componenteDeFiltros = this.template.querySelector('c-filtro-listagem-de-hoteis');
 
-        // console.log('Encontrou o evento no telaDeListagemDeHoteisOmnibees >>>> ' + JSON.stringify(event.detail));
+        this.template.querySelector('c-listar-hoteis-omnibees').redefinirAcao(this.acao);
 
-        componenteListarHoteis.redefinirAcao(this.acao);
-
-        // if(acao == 'iniciar') {
-        //     console.log('Entrou no if de recarregar');
-        //     componenteListarHoteis.recarregar(this.hoteis);
-        //     // componenteDeFiltros.recarregar(this.hoteis);
-        // }
-        // else if(acao == 'scroll') {
-        //     console.log('Entrou no if de scroll');
-        //     componenteListarHoteis.incrementar(this.hoteis);
-        //     // componenteDeFiltros.incrementar(this.hoteis);
-        // }
-
-        // comentado temporariamente, verificar necessidade
         this.lancareventosparacontainner(event.detail);
     }
 
@@ -123,21 +77,7 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         }));
     }
 
-    // está sendo usado??
     limparFiltros() {
-    //     this.filtroCategoriaHotel = [];
-    //     this.filtroRegimeAlimentacao = [];
-    //     this.filtroAmenidadesHotel =[];
-    //     this.filtroAmenidadesQuarto=[];
-    //     this.template.querySelector('c-listar-hoteis-omnibees').limpar();
         this.template.querySelector('c-filtro-listagem-de-hoteis').limpar();
     }
-
-    // filtrarHoteis() {
-    //     this.filtros = [...this.filtroCategoriaHotel,
-    //                     ...this.filtroRegimeAlimentacao,
-    //                     ...this.filtroAmenidadesHotel,
-    //                     ...this.filtroAmenidadesQuarto];
-    //     this.template.querySelector('c-listar-hoteis-omnibees').executar(this.filtros);
-    // }
 }

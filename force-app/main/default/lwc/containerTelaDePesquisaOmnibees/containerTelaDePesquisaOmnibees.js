@@ -58,11 +58,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
         this.definirInformacoesDePaginacao(event.detail.informacoesDePaginacao);
         this.definirNumeroDaPaginaAtual(event.detail.numeroDaPagina);
-        console.log('Informações de paginação foram preenchidas no container >>>> ' + JSON.stringify(this.informacoesDePaginacao));
-        console.log('Número da pagina foi preenchido no container >>>> ' + this.numeroDaPagina);
 
         this.definirAcao(event.detail.acao);
-        console.log('Acao foi preenchida no container >>>> ' + this.acao);
         this.definirAmenidadesDosHoteis(event.detail.amenidadesDosHoteis);
         this.definirAmenidadesDosQuartos(event.detail.amenidadesDosQuartos);
 

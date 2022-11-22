@@ -8,8 +8,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     }
 
     public Resposta executar(IRequisicao requisicao) {
-        System.debug('GABRIEL >>>> identificador da resposta chegando na requisicao da usecase >>>> ' + requisicao.getIdentificadorDaResposta());
-
         IDisponibilidadeHoteisOmnibeesResponse response = this.obterDisponibilidaDeHoteisOmnibees.obter(requisicao);
         this.obterDisponibilidaDeHoteisOmnibees.salvarLog();
 
@@ -20,14 +18,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Resposta resposta = new Resposta();
         List<IEstadiaEmQuarto> estadiaQuartos = disponibilidadeResponse.obterEstadiaEmQuartos();
 
-        // System.debug('GABRIEL >>>> estadiaQuartos na usecase >>>> ' + JSON.serialize(estadiaQuartos));
-
         InformacoesDePaginacao informacoesDePaginacao = montarInformacoesDePaginacao(disponibilidadeResponse);
-        System.debug('GABRIEL >>>> informacoesDePaginacao montada na usecase >>>> ' + JSON.serialize(informacoesDePaginacao));
         resposta.informacoesDePaginacao = informacoesDePaginacao;
 
         List<IEstadiaEmQuarto> estadiaQuartosFiltrada = new FiltrosHoteisOmnibees(admHotelariaRepo.obterPaisesEmMapa()).aplicar(estadiaQuartos);
-        // System.debug('GABRIEL >>>> estadiaQuartosFiltrada na usecase >>>> ' + JSON.serialize(estadiaQuartosFiltrada));
 
         resposta.amenidadesDosHoteis = montarAmenidadesDoHotel(disponibilidadeResponse.obterTodasAsAmenidadesDoHotel());
         resposta.amenidadesDosQuartos = montarAmenidadesDosQuartos(disponibilidadeResponse.obterTodasAsAmenidadesDosQuartosDoHotel());
@@ -94,10 +88,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
     private InformacoesDePaginacao montarInformacoesDePaginacao(IDisponibilidadeHoteisOmnibeesResponse disponibilidadeResponse) {
         InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
-
-        System.debug('disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina() >>> ' + disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina());
-        System.debug('disponibilidadeResponse.obterQuantidadeTotalDeEstadiaEmQuartos() >>>>' + disponibilidadeResponse.obterQuantidadeTotalDeEstadiaEmQuartos());
-        System.debug('disponibilidadeResponse.obterQuantidadeTotalDePaginas() >>>> ' + disponibilidadeResponse.obterQuantidadeTotalDePaginas());
 
         informacoesDePaginacao.identificadorDaResposta = disponibilidadeResponse.obterIdentificadorDaResposta();
         informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = disponibilidadeResponse.obterQuantidadeDeEstadiaEmQuartosNaPagina();
@@ -269,7 +259,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         void setNonRefundable(Boolean NonRefundable);
     }
 
-    public interface IDeadLine{
+    public interface IDeadLine {
         Date obterAbsoluteDeadline();
         Integer obterOffsetUnitMultiplier();
         void setAbsoluteDeadline(Date AbsoluteDeadline);
@@ -405,14 +395,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         public String obterLongitudeDoHotel() {
             return this.estadiaEmQuarto.obterLongitudeDoHotel();
         }
-
-        // public List<AdministracaoHotelariaWrapper.HotelAmenity> obterAmenidadesHotel() {
-        //     return this.admHotelaria.obterAmenidadesHotel();
-        // }
-
-        // public List<AdministracaoHotelariaWrapper.RoomAmenity> obterAmenidadesQuarto() {
-        //     return this.admHotelaria.obterAmenidadesQuarto();
-        // }
     }
 
     public interface IRequisicao {
@@ -474,17 +456,13 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
             this.temPlanoDuplo = temPlanoDuplo;
             this.fatorCambio = 1;
-            // System.debug('currencyCode ' + this.currencyCode);
-            
-            if(this.currencyCode[0] != null)
-            {	
+
+            if(this.currencyCode[0] != null) {
                 this.fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(this.currencyCode[0])).Cambio__c;
-            }              
+            }
         }
 
-        private List<String> calcularClassificacao()
-        {
-            // System.debug('fatorCambio ' + fatorCambio);
+        private List<String> calcularClassificacao() {
             List<String> classificacao = new List<String>();
             List<Product2> lstProdutos = mapProdutos.get('DUPLO');
             lstProdutos.addAll(mapProdutos.get('TRIPLO'));
@@ -492,16 +470,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             for(Decimal taxa : this.amountAfterTaxMin)
             {
                 Decimal valorMinimoDiario = (taxa / this.qntDias).setScale(2) * this.fatorCambio;
-                // System.debug('>>>>>>>>> valorMinimoDiario ' + valorMinimoDiario);
 
                 for(Product2 produto : lstProdutos) 
                 {
                     Decimal valorMaximoProduto = (produto.Valor_Maximo__c * this.qntDias).setScale(2) * this.fatorCambio;
-                    // System.debug('>>>>>>>>> valorMaximoProduto ' + valorMaximoProduto);
-                    // System.debug('>>>>>>>>> produto.Valor_Minimo__c ' + produto.Valor_Minimo__c);
-                    // System.debug('>>>>>>>>> produto.Valor_Maximo__c ' + produto.Valor_Maximo__c);
-                    // System.debug('>>>>>>>>> valorMinimoDiario >= produto.Valor_Minimo__c ' + (valorMinimoDiario >= produto.Valor_Minimo__c));
-                    // System.debug('>>>>>>>>> valorMinimoDiario <= produto.Valor_Maximo__c ' + (valorMinimoDiario <= produto.Valor_Maximo__c));
 
                     if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) 
                     {

@@ -91,6 +91,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         public Boolean getIsModify() {
             return this.isModify;
         }
+
         public String getNumeroDaReserva() {
             return this.numeroDaReserva;
         }
@@ -245,7 +246,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     for(ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties politicaCancelamento : ratePlanInterface.obterPoliticasDeCancelamento()) {
                         CancelPenaltiesDTO cancelPenalties = new CancelPenaltiesDTO();
                         cancelPenalties.descricao = politicaCancelamento.obterDescription();
-                        cancelPenalties.naoReembolsavel = politicaCancelamento.isNonRefundable();                        
+                        cancelPenalties.naoReembolsavel = politicaCancelamento.isNonRefundable();
                         cancelPenaltiesList.add(cancelPenalties);
                     }
                     ratePlan.CancelPenalties = cancelPenaltiesList;
@@ -261,7 +262,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
 
-            System.debug('Montou informações de paginação na controller? ' + disponibilidadeDTO.informacoesDePaginacao);
             return disponibilidadeDTO;
         }
 
@@ -344,8 +344,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
         private InformacoesDePaginacao mapearInformacoesDePaginacao(ObterDisponiblidadeHoteisOmnibeesUseCase.InformacoesDePaginacao informacoesDePaginacaoUseCase) {
             InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
 
-            System.debug('informacoesDePaginacaoUseCase >>> ' + JSON.serialize(informacoesDePaginacaoUseCase));
-
             informacoesDePaginacao.identificadorDaResposta = informacoesDePaginacaoUseCase?.identificadorDaResposta;
             informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = informacoesDePaginacaoUseCase.quantidadeDeEstadiaEmQuartosNaPagina;
             informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = informacoesDePaginacaoUseCase?.quantidadeTotalDeEstadiaEmQuartos;
@@ -361,7 +359,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 AmenidadeDoHotelDTO amenidadeDoHotel = new AmenidadeDoHotelDTO();
                 amenidadeDoHotel.amenidade = amenidade.amenidade;
                 amenidadeDoHotel.codigo = amenidade.codigo;
-                amenidadeDoHotel.check = false;
 
                 amenidadesDosHoteis.add(amenidadeDoHotel);
             }
@@ -376,7 +373,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 AmenidadeDoQuartoDTO amenidadeDoQuarto = new AmenidadeDoQuartoDTO();
                 amenidadeDoQuarto.amenidade = amenidade.amenidade;
                 amenidadeDoQuarto.codigo = amenidade.codigo;
-                // amenidadeDoQuarto.check = false;
 
                 amenidadesDosQuartos.add(amenidadeDoQuarto);
             }
@@ -415,13 +411,11 @@ public without sharing class ObterDispHoteisOmnibeesController {
     public class AmenidadeDoHotelDTO {
         @AuraEnabled public String codigo;
         @AuraEnabled public String amenidade;
-        @AuraEnabled public Boolean check;
     }
 
     public class AmenidadeDoQuartoDTO {
         @AuraEnabled public String codigo;
         @AuraEnabled public String amenidade;
-        // @AuraEnabled public Boolean check;
     }
 
     public class RoomTypeDTO {
