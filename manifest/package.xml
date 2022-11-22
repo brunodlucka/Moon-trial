@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlterarDataReservaControllerTest</members>
-		<members>AlterarReservaOmnibeesCallout</members>
+		<members>AtualizarStageNameOportunidadeUseCase</members>
+		<members>AtualizarStageNameOptUseCaseTest</members>
+		<members>EfetuarProcessosAdesaoAssinaturaTest</members>
+		<members>EfetuarProcessosAlteracaoAssinaturaTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Opportunity.Tipo_da_Oportunidade__c</members>
+		<members>SBQQ__Quote__c.SBQQ__Type__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Caso_Antecipacao_de_renovacao_de_assinatura</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
 	</types>
 	<version>55.0</version>
 </Package>

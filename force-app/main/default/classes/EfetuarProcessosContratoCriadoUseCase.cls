@@ -31,7 +31,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
              Contract contrato = new ContractRepository().obterPor(contractId); 
             if(adesaoOuReativacao(contrato)) {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
-            }else if(adicaoDiariasOuRenovacao(contrato)) {
+            }else if(adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
                 new EfetuarProcessosAlteracaoAssinatura(contrato).iniciar();
             }   
         }catch(Exception e){
@@ -208,13 +208,19 @@ public class EfetuarProcessosContratoCriadoUseCase {
     }
 
     public static Boolean adesaoOuReativacao(Contract contrato) {
-        return contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO ||
+        return 
+            contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO 
+            ||
             contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.REATIVACAO;
     }
 
-    public static Boolean adicaoDiariasOuRenovacao(Contract contrato) {
-        return contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO_DIARIAS ||
-                contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c== OpportunityPickListsValues.RENOVACAO;
+    public static Boolean adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(Contract contrato) {
+        return 
+            contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO_DIARIAS 
+            ||
+            contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.RENOVACAO
+            ||
+            contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
     }
 
 }
