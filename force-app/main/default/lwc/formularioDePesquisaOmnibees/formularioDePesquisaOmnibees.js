@@ -8,8 +8,6 @@ import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageCh
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
 
-// const CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.'
-
 const INICIAR = 'iniciar';
 const SCROLL = 'scroll';
 
