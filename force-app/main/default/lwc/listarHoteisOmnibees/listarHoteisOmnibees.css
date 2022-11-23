@@ -6,6 +6,15 @@
     color: #000000;
 }
 
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
 .icone-destino {
     --sds-c-icon-color-foreground-default: #BF0000;
 }
@@ -91,4 +100,16 @@ img {
 
 .justificar {
     text-align: justify;
+}
+
+.loader{
+    position: relative;
+    display: flex;
+    width: auto;
+    height: 60px;
+    opacity: 0;
+}
+
+.loader.show {
+    opacity: 1;
 }

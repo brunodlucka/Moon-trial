@@ -10,20 +10,22 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         cidade.Id_da_cidade_Omnibees__c = '2851556';
         cidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
         insert cidade;
-        
+
         criarProdutos();
-        
+
         Administracao_Hotelaria__c pais = new Administracao_Hotelaria__c();
         pais.Id_do_pais_Omnibees__c = '40';
         pais.Moeda_corrente__c = 'Real';
         pais.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.PAISES;
         pais.Pais_Omnibees__c = 'Brazil';
         insert pais;
-        
-        insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=109,Name='CodigoDolar');
-        insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=34,Name='CodigoEuro');
-        insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=6,Name='FatorConversaoDolar');
-        insert new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=7,Name='FatorConversaoEuro');
+
+        List<ConversaoOmnibees__c> conversoes = new List<ConversaoOmnibees__c>();
+        conversoes.add(new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=109,Name='CodigoDolar'));
+        conversoes.add(new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=34,Name='CodigoEuro'));
+        conversoes.add(new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=6,Name='FatorConversaoDolar'));
+        conversoes.add(new ConversaoOmnibees__c(Codigo_de_fator_de_moeda__c=7,Name='FatorConversaoEuro'));
+        insert conversoes;
     }
 
     @isTest
@@ -54,32 +56,43 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeSp.Id_da_cidade_Omnibees__c), CIDADE, true);
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase(
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = new ObterDisponiblidadeHoteisOmnibeesUseCase(
             new DisponibilidadeHoteisOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()
         ).executar(requisicao);
-        //System.debug('FLEX' + detalhesDosHoteis[0].obterClassificacao());
+        //System.debug('FLEX' + resposta.detalhesDosHoteis[0].obterClassificacao());
 
-        System.assertEquals('Hotel Cert 1010', detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Hotel Cert 1010');
-        System.assertEquals('Sao Paulo', detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
-        System.assertEquals('SP', detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser SP');
-        System.assertEquals('Brasil', detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
-        System.assertEquals('Este é um hotel qualquer', detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
-        System.assertEquals('https://imagem.com/Images/1/Property/12.jpg', detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
-        System.assertEquals('Rua do Hotel 1054 Brooklin', detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
-        System.assertEquals('FLEX', detalhesDosHoteis[0].obterClassificacao()[0]);
-        System.assertEquals(11760.00, detalhesDosHoteis[0].obterValoresDeTaxaDiaria()[0]);
+        System.assertEquals('Hotel Cert 1010', resposta.detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Hotel Cert 1010');
+        System.assertEquals('Sao Paulo', resposta.detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
+        System.assertEquals('SP', resposta.detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser SP');
+        System.assertEquals('Brasil', resposta.detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
+        System.assertEquals('Este é um hotel qualquer', resposta.detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
+        System.assertEquals('https://imagem.com/Images/1/Property/12.jpg', resposta.detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
+        System.assertEquals('Rua do Hotel 1054 Brooklin', resposta.detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
+        System.assertEquals('FLEX', resposta.detalhesDosHoteis[0].obterClassificacao()[0]);
+        System.assertEquals(11760.00, resposta.detalhesDosHoteis[0].obterValoresDeTaxaDiaria()[0]);
 
-        System.assertEquals(321, detalhesDosHoteis[0].obterRatePlanId()[0]);
-        System.assertEquals(3555, detalhesDosHoteis[0].obterRoomID()[0]);
-        System.assertEquals(1234, detalhesDosHoteis[0].obterHotelCode());
-        System.assertEquals(1, detalhesDosHoteis[0].obterRoomTypes().size());
+        System.assertEquals(321, resposta.detalhesDosHoteis[0].obterRatePlanId()[0]);
+        System.assertEquals(3555, resposta.detalhesDosHoteis[0].obterRoomID()[0]);
+        System.assertEquals(1234, resposta.detalhesDosHoteis[0].obterHotelCode());
+        System.assertEquals(1, resposta.detalhesDosHoteis[0].obterRoomTypes().size());
 
-        System.assert(!detalhesDosHoteis[0].obterRoomTypes().isEmpty(),'A lista não deveria ser vazia');
-        System.assert(!detalhesDosHoteis[0].obterRoomRates().isEmpty(),'A lista não deveria ser vazia');
-        System.assert(!detalhesDosHoteis[0].obterRatePlans().isEmpty(),'A lista não deveria ser vazia');
-        System.assertEquals('-23.5475', detalhesDosHoteis[0].obterLatitudeDoHotel(), 'A latitude devia ser -23.5475');
-        System.assertEquals('-46.63611', detalhesDosHoteis[0].obterLongitudeDoHotel(), 'A latitude devia ser -46.63611');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRoomTypes().isEmpty(),'A lista não deveria ser vazia');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRoomRates().isEmpty(),'A lista não deveria ser vazia');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRatePlans().isEmpty(),'A lista não deveria ser vazia');
+        System.assertEquals('-23.5475', resposta.detalhesDosHoteis[0].obterLatitudeDoHotel(), 'A latitude devia ser -23.5475');
+        System.assertEquals('-46.63611', resposta.detalhesDosHoteis[0].obterLongitudeDoHotel(), 'A latitude devia ser -46.63611');
+
+        System.assertEquals(1, resposta.informacoesDePaginacao.quantidadeTotalDePaginas, 'Deveria ter somente uma página');
+        System.assertEquals(1, resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos, 'Deveria ter somente um hotel nessa página');
+        System.assertEquals(1, resposta.informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina, 'Deveria ter um total de 1 hotel');
+        System.assertEquals('cd8c1ab3-d980-46de-b7da-eb82f1c971a4', resposta.informacoesDePaginacao.identificadorDaResposta, 'O identificador da resposta deveria ser esse');
+
+        System.assertEquals('23', resposta.amenidadesDosHoteis[0].codigo, 'O codigo da amenidade deveria ser 23');
+        System.assertEquals('Academia', resposta.amenidadesDosHoteis[0].amenidade, 'O rótulo da amenidade deveria ser academia');
+
+        System.assertEquals('113', resposta.amenidadesDosQuartos[0].codigo, 'O codigo da amenidade deveria ser 113');
+        System.assertEquals('120 AC', resposta.amenidadesDosQuartos[0].amenidade, 'O rótulo da amenidade deveria ser 120 AC');
     }
 
     @isTest
@@ -112,11 +125,19 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
     @isTest
     public static void nenhumHotelEncontradoTest() {
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new NenhumHotelDisponivelOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()).executar(new Requisicao(10, CIDADE, true));
 
-        System.assert(detalhesDosHoteis.isEmpty(), 'Deveria retornar uma lista vazia');
+        System.assert(resposta.detalhesDosHoteis.isEmpty(), 'Deveria retornar uma lista vazia');
+
+        System.assertEquals(1, resposta.informacoesDePaginacao.quantidadeTotalDePaginas, 'Deveria ter somente uma página');
+        System.assertEquals(0, resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos, 'Não deveria ter nenhum hotel nessa página');
+        System.assertEquals(0, resposta.informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina, 'Não deveria ter nenhum hotel');
+        System.assertEquals('cd8c1ab3-d980-46de-b7da-eb82f1c971a4', resposta.informacoesDePaginacao.identificadorDaResposta, 'O identificador da resposta deveria ser esse');
+
+        System.assert(resposta.amenidadesDosHoteis.isEmpty(), 'Não deveria ter amenidades');
+        System.assert(resposta.amenidadesDosQuartos.isEmpty(), 'Não deveria ter amenidades');
     }
 
     @isTest
@@ -130,34 +151,45 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE, true);
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new MaisDeUmHotelDisponivelOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()).executar(requisicao);
 
-        System.assertEquals(2, detalhesDosHoteis.size(), 'Deveria retornar dois hoteis');
+        System.assertEquals(2, resposta.detalhesDosHoteis.size(), 'Deveria retornar dois hoteis');
 
-        System.assertEquals('Copacabana Palace', detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Copacabana Palace');
-        System.assertEquals('Rio de Janeiro', detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Rio de Janeiro');
-        System.assertEquals('RJ', detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser RJ');
-        System.assertEquals('Brasil', detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
-        System.assertEquals('Este é um hotel qualquer', detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
-        System.assertEquals('https://imagem.com/Images/1/Property/13.jpg', detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
-        System.assertEquals('Av. Atlântica, 1702 - Copacabana, Rio de Janeiro', detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
-        System.assert(!detalhesDosHoteis[0].obterRoomTypes().isEmpty(),'A lista não deveria ser vazia');
-        System.assert(!detalhesDosHoteis[0].obterRoomRates().isEmpty(),'A lista não deveria ser vazia');
-        System.assert(!detalhesDosHoteis[0].obterRatePlans().isEmpty(),'A lista não deveria ser vazia');
-        System.assertEquals('-23.5475', detalhesDosHoteis[0].obterLatitudeDoHotel(), 'A latitude devia ser -23.5475');
-        System.assertEquals('-46.63611', detalhesDosHoteis[0].obterLongitudeDoHotel(), 'A latitude devia ser -46.63611');
+        System.assertEquals('Copacabana Palace', resposta.detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Copacabana Palace');
+        System.assertEquals('Rio de Janeiro', resposta.detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Rio de Janeiro');
+        System.assertEquals('RJ', resposta.detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser RJ');
+        System.assertEquals('Brasil', resposta.detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
+        System.assertEquals('Este é um hotel qualquer', resposta.detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
+        System.assertEquals('https://imagem.com/Images/1/Property/13.jpg', resposta.detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
+        System.assertEquals('Av. Atlântica, 1702 - Copacabana, Rio de Janeiro', resposta.detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRoomTypes().isEmpty(),'A lista não deveria ser vazia');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRoomRates().isEmpty(),'A lista não deveria ser vazia');
+        System.assert(!resposta.detalhesDosHoteis[0].obterRatePlans().isEmpty(),'A lista não deveria ser vazia');
+        System.assertEquals('-23.5475', resposta.detalhesDosHoteis[0].obterLatitudeDoHotel(), 'A latitude devia ser -23.5475');
+        System.assertEquals('-46.63611', resposta.detalhesDosHoteis[0].obterLongitudeDoHotel(), 'A latitude devia ser -46.63611');
 
-        System.assertEquals('Palacio Tangara', detalhesDosHoteis[1].obterNomeDoHotel(), 'O nome do hotel deveria ser Palacio Tangara');
-        System.assertEquals('Rio de Janeiro', detalhesDosHoteis[1].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Rio de Janeiro');
-        System.assertEquals('RJ', detalhesDosHoteis[1].obterEstadoDoHotel(), 'O estado do hotel deveria ser RJ');
-        System.assertEquals('Brasil', detalhesDosHoteis[1].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
-        System.assertEquals('Este é um hotel qualquer', detalhesDosHoteis[1].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
-        System.assertEquals('https://imagem.com/Images/1/Property/14.jpg', detalhesDosHoteis[1].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
-        System.assertEquals('R. Dep. Laércio Corte, 1501 - Panamby, São Paulo', detalhesDosHoteis[1].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
-        System.assertEquals('-25.5475', detalhesDosHoteis[1].obterLatitudeDoHotel(), 'A latitude devia ser -25.5475');
-        System.assertEquals('-49.63611', detalhesDosHoteis[1].obterLongitudeDoHotel(), 'A latitude devia ser -49.63611');
+        System.assertEquals('Palacio Tangara', resposta.detalhesDosHoteis[1].obterNomeDoHotel(), 'O nome do hotel deveria ser Palacio Tangara');
+        System.assertEquals('Rio de Janeiro', resposta.detalhesDosHoteis[1].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Rio de Janeiro');
+        System.assertEquals('RJ', resposta.detalhesDosHoteis[1].obterEstadoDoHotel(), 'O estado do hotel deveria ser RJ');
+        System.assertEquals('Brasil', resposta.detalhesDosHoteis[1].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
+        System.assertEquals('Este é um hotel qualquer', resposta.detalhesDosHoteis[1].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
+        System.assertEquals('https://imagem.com/Images/1/Property/14.jpg', resposta.detalhesDosHoteis[1].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
+        System.assertEquals('R. Dep. Laércio Corte, 1501 - Panamby, São Paulo', resposta.detalhesDosHoteis[1].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
+        System.assertEquals('-25.5475', resposta.detalhesDosHoteis[1].obterLatitudeDoHotel(), 'A latitude devia ser -25.5475');
+        System.assertEquals('-49.63611', resposta.detalhesDosHoteis[1].obterLongitudeDoHotel(), 'A latitude devia ser -49.63611');
+
+        System.assertEquals(1, resposta.informacoesDePaginacao.quantidadeTotalDePaginas, 'Deveria ter somente uma página');
+        System.assertEquals(2, resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos, 'Deveria ter 2 hotéis nessa página');
+        System.assertEquals(2, resposta.informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina, 'Deveria ter um total de 2 hotéis');
+        System.assertEquals('cd8c1ab3-d980-46de-b7da-eb82f1c971a4', resposta.informacoesDePaginacao.identificadorDaResposta, 'O identificador da resposta deveria ser esse');
+
+        System.assertEquals('23', resposta.amenidadesDosHoteis[0].codigo, 'O codigo da amenidade deveria ser 23');
+        System.assertEquals('Academia', resposta.amenidadesDosHoteis[0].amenidade, 'O rótulo da amenidade deveria ser academia');
+
+        System.assertEquals('113', resposta.amenidadesDosQuartos[0].codigo, 'O codigo da amenidade deveria ser 113');
+        System.assertEquals('120 AC', resposta.amenidadesDosQuartos[0].amenidade, 'O rótulo da amenidade deveria ser 120 AC');
     }
 
     @isTest
@@ -173,11 +205,11 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(cidadeRioDeJaneiro.Id_da_cidade_Omnibees__c), CIDADE, true);
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase (
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = new ObterDisponiblidadeHoteisOmnibeesUseCase (
             new MaisDeUmHotelDisponivelOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()).executar(requisicao);
 
-        System.assertEquals(hoteis.size(), detalhesDosHoteis.size(), 'As listas deveriam ter o mesmo tamanho');
+        System.assertEquals(hoteis.size(), resposta.detalhesDosHoteis.size(), 'As listas deveriam ter o mesmo tamanho');
     }
 
     @isTest
@@ -187,18 +219,18 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
 
         ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao requisicao = new Requisicao(Integer.valueOf(hotelCert.Id_do_Hotel_Omnibees__c), HOTEL, true);
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase(
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = new ObterDisponiblidadeHoteisOmnibeesUseCase(
             new HotelCertDisponivelOmnibeesCalloutStub(),
             new AdministracaoHotelariaRepository()
         ).executar(requisicao);
 
-        System.assertEquals('Hotel Cert 1054', detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Hotel Cert 1054');
-        System.assertEquals('Sao Paulo', detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
-        System.assertEquals('SP', detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser SP');
-        System.assertEquals('Brasil', detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
-        System.assertEquals('Este é um hotel qualquer', detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
-        System.assertEquals('https://imagem.com/Images/1054/Property/1054.jpg', detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
-        System.assertEquals('Endereco do Hotel Cert 1054', detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
+        System.assertEquals('Hotel Cert 1054', resposta.detalhesDosHoteis[0].obterNomeDoHotel(), 'O nome do hotel deveria ser Hotel Cert 1054');
+        System.assertEquals('Sao Paulo', resposta.detalhesDosHoteis[0].obterCidadeDoHotel(), 'A cidade do hotel deveria ser Sao Paulo');
+        System.assertEquals('SP', resposta.detalhesDosHoteis[0].obterEstadoDoHotel(), 'O estado do hotel deveria ser SP');
+        System.assertEquals('Brasil', resposta.detalhesDosHoteis[0].obterPaisDoHotel(), 'O país do hotel deveria ser Brasil');
+        System.assertEquals('Este é um hotel qualquer', resposta.detalhesDosHoteis[0].obterDescricaoDoHotel(), 'A descrição do hotel deveria ser "Este é um hotel qualquer"');
+        System.assertEquals('https://imagem.com/Images/1054/Property/1054.jpg', resposta.detalhesDosHoteis[0].obterUrlDaImagemDoHotel(), 'A URL da imagem do hotel deveria ser essa');
+        System.assertEquals('Endereco do Hotel Cert 1054', resposta.detalhesDosHoteis[0].obterEnderecoDoHotel(), 'O endereço do hotel deveria ser esse');
     }
 	
     @isTest
@@ -208,57 +240,60 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             new AdministracaoHotelariaRepository()
         );
 
-        List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> resposta = obterDisponiblidadeHoteisOmnibeesUseCase.executar(new Requisicao(9581, HOTEL, true));
+        ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta = obterDisponiblidadeHoteisOmnibeesUseCase.executar(new Requisicao(9581, HOTEL, true));
 
-        System.assert(resposta.isEmpty());
+        System.assert(resposta.detalhesDosHoteis.isEmpty());
     }
-    
+
+
+    // Métodos e classes auxiliares
+
     public static void criarProdutos() {
         List<Product2> produtos = new List<Product2>();
         Product2 produto;
-		
+
         produto = criarProduto(0, 10, 'BASICODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(0, 15, 'BASICOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(10.1, 20, 'COMPLETODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(15.1, 30, 'COMPLETOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(20.1, 35, 'IDEALDUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(30.1, 40, 'IDEALTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(35.1, 50, 'EXCLUSIVODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(40.1, 60, 'EXCLUSIVOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(50.1, 70, 'REQUINTEDUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(60.1, 80, 'REQUINTETRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(70.1, 90, 'PLUSDUPLO');
         produtos.add(produto);
                 
         produto = criarProduto(80.1, 100, 'PLUSTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(90.1, 103, 'BLACKDUPLO');
         produtos.add(produto);
-        
-		produto = criarProduto(100.1, 140, 'BLACKTRIPLO');
+
+        produto = criarProduto(100.1, 140, 'BLACKTRIPLO');
         produtos.add(produto);
-        
+
         insert produtos;
     }
 
@@ -326,12 +361,12 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
     
     public static Product2 criarProduto(Decimal valorMinimo, Decimal valorMaximo, String codProduto) {
-        return new Product2(
-        		Valor_Minimo__c = valorMinimo,
-        		Valor_Maximo__c = valorMaximo,
-        		ProductCode = codProduto,
-        		Name = codProduto,
-        		isActive = true);
+        return new Product2 (
+            Valor_Minimo__c = valorMinimo,
+            Valor_Maximo__c = valorMaximo,
+            ProductCode = codProduto,
+            Name = codProduto,
+            isActive = true);
     }
 
     private class Requisicao implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao {
@@ -341,7 +376,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         private Boolean isModify;
         private String numeroDaReserva;
         private String numeroDoQuarto;
-        
+
         public Requisicao(Integer codigo, String pesquisarPor, Boolean temPlanoDuplo) {
             this.codigo = codigo;
             this.pesquisarPor = pesquisarPor;
@@ -374,37 +409,54 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public List<Quarto> getQuartos() {
             return new List<Quarto>{new Quarto()};
         }
-        public Boolean getTemPlanoDuplo(){
+
+        public Boolean getTemPlanoDuplo() {
             return temPlanoDuplo;
         }
-        public Boolean getIsModify(){
+
+        public Boolean getIsModify() {
             return isModify;
         }
 
         public String getNumeroDaReserva() {
             return this.numeroDaReserva;
-        }  
+        }
+
         public String getNumeroDoQuarto() {
             return this.numeroDoQuarto;
-        }          
+        }
+
+        public Integer getNumeroDaPagina() {
+            return 1;
+        }
+
+        public String getIdentificadorDaResposta() {return null;}
+        public List<AmenidadeDoHotel> getAmenidadesDoHotel() {return new List<AmenidadeDoHotel>{new AmenidadeDoHotel()};}
+        public List<AmenidadeDoQuarto> getAmenidadesDosQuartos() {return new List<AmenidadeDoQuarto>{new AmenidadeDoQuarto()};}
+        public List<Integer> getRegimesDeAlimentacao() {return null;}
     }
 
     private class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
 
-        public Integer getAdultos() {
-            return 2;
-        }
-
-        public List<Crianca> getCriancas() {
-            return new List<Crianca>{new Crianca()};
-        }
+        public Integer getAdultos() {return 2;}
+        public List<Crianca> getCriancas() {return new List<Crianca>{new Crianca()};}
     }
 
     private class Crianca implements ObterDisponiblidadeHoteisOmnibeesUseCase.ICrianca {
 
-        public Integer getIdade() {
-            return 5;
-        }
+        public Integer getIdade() {return 5;}
+    }
+
+    private class AmenidadeDoHotel implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel {
+
+        public String obterCodigo() {return null;}
+        public String obterAmenidade() {return null;}
+    }
+
+    private class AmenidadeDoQuarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto {
+
+        public String obterCodigo() {return null;}
+        public String obterAmenidade() {return null;}
     }
 
     private class DisponibilidadeHoteisOmnibeesCalloutStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesCallOut {
@@ -418,8 +470,22 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class HotelAvailResponseStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> obterEstadiaEmQuartos() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto>{new RoomStayStub()};
+        }
+
+        public Integer obterQuantidadeTotalDePaginas() {return 1;}
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {return 1;}
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {return 1;}
+        public String obterIdentificadorDaResposta() {return 'cd8c1ab3-d980-46de-b7da-eb82f1c971a4';}
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel() {
+            return new List<AmenidadeDoHotelStub>{new AmenidadeDoHotelStub()};
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel() {
+            return new List<AmenidadeDoQuartoStub>{new AmenidadeDoQuartoStub()};
         }
     }
 
@@ -487,6 +553,18 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public String obterLongitudeDoHotel() {return '-46.63611';}
     }
 
+    private class AmenidadeDoHotelStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel {
+
+        public String obterCodigo() {return '23';}
+        public String obterAmenidade() {return 'Academia';}
+    }
+
+    private class AmenidadeDoQuartoStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto {
+
+        public String obterCodigo() {return '113';}
+        public String obterAmenidade() {return '120 AC';}
+    }
+
     private class RoomTypeStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType {
 
         public Integer obterRoomID() {return 3555;}
@@ -507,7 +585,6 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         Integer RatePlanID = 321;
         Integer RoomID = 3555;
 
-        
         public Integer obterRoomId() {return 3555;}
         public Integer obterRatePlanId() {return 321;}
         public Decimal getTotalAfterTax() {return 165.25;}
@@ -577,8 +654,22 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class NenhumHotelDisponivelStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> obterEstadiaEmQuartos() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto>();
+        }
+
+        public Integer obterQuantidadeTotalDePaginas() {return 1;}
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {return 0;}
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {return 0;}
+        public String obterIdentificadorDaResposta() {return 'cd8c1ab3-d980-46de-b7da-eb82f1c971a4';}
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel() {
+            return new List<AmenidadeDoHotelStub>();
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel() {
+            return new List<AmenidadeDoQuartoStub>();
         }
     }
 
@@ -594,11 +685,25 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class MaisDeUmHotelDisponivelStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> obterEstadiaEmQuartos() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> {
                 new CopacabanaPalaceStub(), 
                 new PalacioTangaraStub()
             };
+        }
+
+        public Integer obterQuantidadeTotalDePaginas() {return 1;}
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {return 2;}
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {return 2;}
+        public String obterIdentificadorDaResposta() {return 'cd8c1ab3-d980-46de-b7da-eb82f1c971a4';}
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel() {
+            return new List<AmenidadeDoHotelStub>{new AmenidadeDoHotelStub()};
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel() {
+            return new List<AmenidadeDoQuartoStub>{new AmenidadeDoQuartoStub()};
         }
     }
 
@@ -613,8 +718,22 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class HotelCertAvailResponseStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> obterEstadiaEmQuartos() {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto>{new HotelCertStub()};
+        }
+
+        public Integer obterQuantidadeTotalDePaginas() {return 1;}
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {return 1;}
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {return 1;}
+        public String obterIdentificadorDaResposta() {return 'cd8c1ab3-d980-46de-b7da-eb82f1c971a4';}
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel() {
+            return new List<AmenidadeDoHotelStub>{new AmenidadeDoHotelStub()};
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel() {
+            return new List<AmenidadeDoQuartoStub>{new AmenidadeDoQuartoStub()};
         }
     }
 
@@ -704,18 +823,17 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Decimal obterAmountAfterTaxMinimo() {
             return 5644.84;
         }
-        
-        
+
         public List<Decimal> obterAmountAfterTax() {
             Decimal valor = 600.00;
             return new List<Decimal>{valor};
         }
-        
+
         public List<Integer> obterCurrencyCode(){
             Integer fator = 109;
             return new List<Integer>{fator};
         }
-        
+
          public List<Integer> obterRoomId() {
             return new List<Integer>{3555};
         }
@@ -776,7 +894,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             Decimal valor = 600.00;
             return new List<Decimal>{valor};
         }
-        
+
         public List<Integer> obterCurrencyCode(){
             Integer fator = 109;
             return new List<Integer>{fator};
@@ -826,10 +944,24 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
     }
 
     private class HotelNaoAceitaVoucherResponseStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IDisponibilidadeHoteisOmnibeesResponse {
+
         public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> obterEstadiaEmQuartos () {
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> {
                 new HotelNaoAceitaVoucherStub()
             };
+        }
+
+        public Integer obterQuantidadeTotalDePaginas() {return 1;}
+        public Integer obterQuantidadeTotalDeEstadiaEmQuartos() {return 1;}
+        public Integer obterQuantidadeDeEstadiaEmQuartosNaPagina() {return 1;}
+        public String obterIdentificadorDaResposta() {return 'cd8c1ab3-d980-46de-b7da-eb82f1c971a4';}
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> obterTodasAsAmenidadesDoHotel() {
+            return new List<AmenidadeDoHotelStub>{new AmenidadeDoHotelStub()};
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> obterTodasAsAmenidadesDosQuartosDoHotel() {
+            return new List<AmenidadeDoQuartoStub>{new AmenidadeDoQuartoStub()};
         }
     }
 
@@ -893,7 +1025,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
             OmnibeesData.RoomRate roomrate = OmnibeesDataFixture.criarRoomRate();
             return new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>{roomrate};
         }
-		
+
         public Integer obterCodigoPais(){return 12;}
 
         public String obterLatitudeDoHotel() {return '-35.5475';}
