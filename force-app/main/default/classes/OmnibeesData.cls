@@ -853,7 +853,7 @@ public class OmnibeesData {
         }
         
         public Boolean possuiLimiteDiasParaCancelamentoAntesCheckin() {
-            return limiteDiasParaCancelamentoAntesCheckin() != null;
+            return limiteDiasParaCancelamentoAntesCheckin() != null && limiteDiasParaCancelamentoAntesCheckin() != 0;
         }
     }
 
@@ -904,6 +904,14 @@ public class OmnibeesData {
         public void setCommentsType(CommentsType commentsType) {
             this.CommentsType = commentsType;
         }
+
+        public Decimal getTotalAmountAfterTax () {
+            if(this.Total.isBRCurrency())
+                return this.Total.getAmountAfterTax();
+
+            return (ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal() * this.Total.getAmountAfterTax()).setScale(2);
+        }
+ 
     }
 
     public class CommentsType {
@@ -991,6 +999,10 @@ public class OmnibeesData {
 
         public Integer getCurrencyCode() {
             return this.CurrencyCode;
+        }
+
+        public Boolean isBRCurrency() {
+            return this.CurrencyCode == CURRENCY_CODE_BRL;
         }
     }
 
@@ -1131,11 +1143,17 @@ public class OmnibeesData {
         public Decimal getAmountAfterTax() {
             return this.HotelResModifies[0].getAmountAfterTax();
         }
+
+        public Decimal getTotalAmountAfterTax() {
+            return this.HotelResModifies[0].getTotalAmountAfterTax();
+        }
     }
 
     public class HotelResModify {
         public ResGuestsType ResGuestsType;
         public RoomStaysType RoomStaysType;
+        public ResGlobalInfo ResGlobalInfo;
+
         public UniqueID UniqueID;
 
         public void setResGuestsType(ResGuestsType resGuestsType) {
@@ -1145,6 +1163,10 @@ public class OmnibeesData {
         public void setRoomStaysType(RoomStaysType roomStaysType) {
             this.RoomStaysType = roomStaysType;
         }
+        
+        public void setResGlobalInfo(ResGlobalInfo resGlobalInfo) {
+            this.ResGlobalInfo = resGlobalInfo;
+        }
 
         public void setUniqueID(UniqueID uniqueID) {
             this.UniqueID = uniqueID;
@@ -1152,6 +1174,10 @@ public class OmnibeesData {
 
         public Decimal getAmountAfterTax () {
             return this.RoomStaysType.getAmountAfterTax();
+        }
+
+        public Decimal getTotalAmountAfterTax () {
+            return this.ResGlobalInfo.getTotalAmountAfterTax();
         }
     }
     

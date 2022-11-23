@@ -30,9 +30,8 @@ public class HospedeRepository extends  AbstractRepository {
                         Resgate__c
                 FROM Hospede__c WHERE Item_de_resgate__c IN: itensDeResgateIds];
     }
-    
-    //Bloco teste Max
-    public List<Hospede__c> obterPor(Id resgateId, List<String> nomeHospedes) {
+
+    public List<Hospede__c> obterPor(Id resgateId, Set<String> nomeHospedes) {
         return [SELECT Id,
                         Name,
                         Tipo__c,

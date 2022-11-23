@@ -1,6 +1,5 @@
 import { api, LightningElement, track } from 'lwc';
 import { label  } from 'c/minhasReservasCustomLabels';
-import Jigsaw from '@salesforce/schema/Account.Jigsaw';
 
 export default class ListarMinhasReservasOmnibees extends LightningElement {
     @api minhasReservas;

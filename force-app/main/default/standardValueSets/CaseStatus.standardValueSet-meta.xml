@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Novo</fullName>
+        <default>true</default>
+        <label>Novo</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Em andamento</fullName>
+        <default>false</default>
+        <label>Em andamento</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Retorno ao cliente</fullName>
+        <default>false</default>
+        <label>Retorno ao cliente</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Aguardando Pagamento</fullName>
+        <default>false</default>
+        <label>Aguardando Pagamento</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Aguardando resposta do cliente</fullName>
+        <default>false</default>
+        <label>Aguardando resposta do cliente</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Aguardando aprovação</fullName>
+        <default>false</default>
+        <label>Aguardando aprovação</label>
+        <closed>false</closed>
+    </standardValue>
+    <standardValue>
+        <fullName>Finalizado</fullName>
+        <default>false</default>
+        <label>Finalizado</label>
+        <closed>true</closed>
+    </standardValue>
+</StandardValueSet>

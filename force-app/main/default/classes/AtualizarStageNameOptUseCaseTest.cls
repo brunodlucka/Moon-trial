@@ -50,7 +50,7 @@ public class AtualizarStageNameOptUseCaseTest {
 
         PricebookEntry pb = TestUtils.criarPricebookEntry(catalogoId, produto, PRECO);
         insert pb;
-        
+
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, produto, pb , DIARIAS);
         insert linhaCotacao;
     }
@@ -59,15 +59,15 @@ public class AtualizarStageNameOptUseCaseTest {
     static void flowAdicionarDiariasDentroDoLimiteDeCredito_DeveEnviarOportunidadeParaFechadoGanhoTest() {
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
         quote.SBQQ__Status__c = QuotePickListsValues.APROVADA;
-		Test.startTest();
+        Test.startTest();
         update quote;
-        Test.stopTest();        
-                
+        Test.stopTest();
+
         SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
         System.assert(op.StageName == OpportunityPickListsValues.FECHADOGANHO);
     }
-    
+
     @isTest
     static void flowAdicionarDiariasForaDoLimiteDeCredito_DeveEnviarOportunidadeParaAnaliseDeCreditoTest() {        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
@@ -77,10 +77,10 @@ public class AtualizarStageNameOptUseCaseTest {
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
 
         quote.SBQQ__Status__c = QuotePickListsValues.APROVADA;
-		Test.startTest();
+        Test.startTest();
         update quote;
         Test.stopTest();
-        
+
         SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
         Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
         System.assertEquals(OpportunityPickListsValues.ANALISE_CREDITO, opp.StageName);
@@ -91,7 +91,7 @@ public class AtualizarStageNameOptUseCaseTest {
         List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{TestUtils.obterPrimeiraCotacaoEncontrada()};
         cotacoes[0].SBQQ__Status__c = QuotePickListsValues.APROVADA;
         update cotacoes[0];
-        
+
         Opportunity oportunidadeTeste = TestUtils.obterPrimeiraOportunidadeEncontrada();
         oportunidadeTeste.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
         update oportunidadeTeste;
@@ -164,7 +164,7 @@ public class AtualizarStageNameOptUseCaseTest {
     }
 
     @isTest
-    static void verificarSeVeioDoFlowAdicionarDiariasTest() {
+    static void verificarSeTipoDaOportunidadeEIgualAdicaoDeDiariasTest() {
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
         cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
 
@@ -173,13 +173,13 @@ public class AtualizarStageNameOptUseCaseTest {
 
         AtualizarStageNameOportunidadeUseCase handler = new AtualizarStageNameOportunidadeUseCase(cotacoes);
 
-        Boolean booleanTest = handler.verificarSeVeioDoFlowAdicionarDiarias(oportunidadeTeste, cotacoes[0]);
+        Boolean booleanTest = handler.verificarSeTipoDaOportunidadeEIgualAdicaoDeDiarias(oportunidadeTeste, cotacoes[0]);
 
         System.assertEquals(true, booleanTest);
     }
 
     @isTest
-    static void verificarSeVeioDoFlowUpgradePlanoTest() {
+    static void verificarSeTipoDaOportunidadeEIgualUpgradePlanoTest() {
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
         cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
 
@@ -192,7 +192,27 @@ public class AtualizarStageNameOptUseCaseTest {
         Boolean booleanTest;
 
         Test.startTest();
-        booleanTest = handler.verificarSeVeioDoFlowUpgradePlano(oportunidadeTeste, cotacoes[0]);
+        booleanTest = handler.verificarSeTipoDaOportunidadeEIgualUpgradePlano(oportunidadeTeste, cotacoes[0]);
+        Test.stopTest();
+
+        System.assertEquals(true, booleanTest);
+    }
+
+    @isTest
+    static void verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacaoTest() {
+        SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
+        cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
+
+        List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{cotacao};
+        Opportunity oportunidadeTeste = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        oportunidadeTeste.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+
+        AtualizarStageNameOportunidadeUseCase handler = new AtualizarStageNameOportunidadeUseCase(cotacoes);
+
+        Boolean booleanTest;
+
+        Test.startTest();
+        booleanTest = handler.verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(oportunidadeTeste, cotacoes[0]);
         Test.stopTest();
 
         System.assertEquals(true, booleanTest);

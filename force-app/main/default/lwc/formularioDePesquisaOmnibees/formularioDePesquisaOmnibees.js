@@ -7,10 +7,8 @@ import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
-
 const INICIAR = 'iniciar';
 const SCROLL = 'scroll';
-
 
 export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione o destino.';
@@ -224,9 +222,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
-        try {
-            this.carregandoHoteis = carregarSpinner;
+        this.carregandoHoteis = carregarSpinner;
 
+        try {
             if(this.ultrapassouAUltimaPagina()) {
                 this.efetuarOperacoesDeUltimaPagina();
                 return;
@@ -269,9 +267,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         } catch (error) {
             console.error(error);
             this.exibirMensagemDeErroAoCarregarHoteis();
-        }
 
-        this.carregandoHoteis = false;
+        } finally {
+            this.carregandoHoteis = false;
+        }
     }
 
     lancarEventoDeHoteisEncontrados() {

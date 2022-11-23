@@ -26,7 +26,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
             .setBody(JSON.serialize(disponibilidade).replace('"End_x"', '"End"'))
             .setHeader(disponibilidade.obterCabecalhos())
             .send();
-
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
 
         return (HotelAvailResponse) JSON.deserialize(response.getBody(), HotelAvailResponse.class);
@@ -167,19 +166,21 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         private RoomStayCandidatesType converterQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto> quartos, String numReservaEQuarto) {
             RoomStayCandidatesType roomStayCandidatesType = new RoomStayCandidatesType();
             List<RoomStayCandidate> roomStayCandidates = new List<RoomStayCandidate>();
-
+            numReservaEQuarto = numReservaEQuarto?.substringBefore('/');
+            Integer quantidadeQuarto = 1;
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto quarto : quartos) {
                 RoomStayCandidate roomStayCandidate = new RoomStayCandidate();
                 roomStayCandidate.Quantity = 1;
                 roomStayCandidate.RPH = quartos.indexOf(quarto);
                 if(String.isNotBlank(numReservaEQuarto))
                 {
-                    roomStayCandidate.BookingCode = numReservaEQuarto;
+                    roomStayCandidate.BookingCode = numReservaEQuarto + '/' + quantidadeQuarto;
                 }
 
                 GuestCountsType guestCountsType = criarHospedes(quarto);
                 roomStayCandidate.GuestCountsType = guestCountsType;
 
+                quantidadeQuarto ++;
                 roomStayCandidates.add(roomStayCandidate);
             }
 
@@ -292,7 +293,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public RoomStayCandidatesType RoomStayCandidatesType { get; set; }
         public List<HotelRef> HotelRefs { get; set; }
         public TpaExtensions TPA_Extensions { get; set; }
-        public ProfilesType ProfilesType { get; set; } //novo
+        public ProfilesType ProfilesType { get; set; }
     }
 
     public class Address {
@@ -318,7 +319,7 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public GuestCountsType GuestCountsType { get; set; }
         public Integer Quantity { get; set; }
         public Integer RPH { get; set; }
-        public String BookingCode { get; set; } //novo
+        public String BookingCode { get; set; }
     }
 
     public class GuestCountsType {
@@ -331,15 +332,15 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public Integer Age { get; set; }
     }
 
-    public class ProfileInfo { //novo
+    public class ProfileInfo {
         public UniqueID UniqueID { get; set; }
     }
 
-    public class ProfilesType { //novo
+    public class ProfilesType {
         public List<ProfileInfo> ProfileInfos { get; set; }
     }
 
-    public class UniqueID { //novo
+    public class UniqueID {
         public String ID { get; set; }
         public final String Type = 'Reservation';
     }

@@ -336,6 +336,7 @@ public class OmnibeesDataTest {
         OmnibeesData.HotelResModifiesType hrmt = OmnibeesDataFixture.criarHotelResModifiesType();
 
         System.assertEquals(251.0, hrmt.getAmountAfterTax());
+        System.assertEquals(15562.00, hrmt.getTotalAmountAfterTax());
     }
 
     @isTest
@@ -378,26 +379,36 @@ public class OmnibeesDataTest {
     }
     
     @isTest
+    static void deveCriarDeadLine() {
+        OmnibeesData.DeadLine dl = OmnibeesDataFixture.criarDeadLine();
+        System.assert(dl.obterAbsoluteDeadline() != null);
+        System.assert(dl.dataLimiteCancelamento() != null);
+        System.assertEquals(1, dl.obterOffsetUnitMultiplier());
+        System.assertEquals(1, dl.limiteDiasParaCancelamentoAntesCheckin());
+        System.assertEquals(true, dl.possuiDataLimiteCancelamento());
+		System.assertEquals(true, dl.possuiLimiteDiasParaCancelamentoAntesCheckin());
+    }
+    
     static void deveCriarResGlobalInfo() {
         OmnibeesData.ResGlobalInfo rg = OmnibeesDataFixture.criarResGlobalInfo();
         OmnibeesData.CommentsType ct = new  OmnibeesData.CommentsType();
         OmnibeesData.Comment com = new OmnibeesData.Comment('Teste');
         rg.setCommentsType(ct);
     }
-    
-    @isTest
+     
     static void deveCriarCommentsType() {
         OmnibeesData.CommentsType ct = new  OmnibeesData.CommentsType();
         OmnibeesData.Comment com = new OmnibeesData.Comment('Teste');
         ct.setComments(new List<OmnibeesData.Comment>{com});
     }
     
-    @isTest
     static void deveCriarHotelReservationsIDsType() {
         OmnibeesData.HotelReservationsIDsType hr = new  OmnibeesData.HotelReservationsIDsType();
         OmnibeesData.HotelReservationID hid = new OmnibeesData.HotelReservationID('Teste');
         
         hr.setHotelReservationIDs(new List<OmnibeesData.HotelReservationID>{hid});
     }
+    
+   
 
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>AssinaturaSAPCalloutTest</testClassName>
+    <testClassName>AssinaturaVindiCalloutTest</testClassName>
+    <testClassName>CancelarReservaOmnibeesCalloutTest</testClassName>
+    <testClassName>ClienteSAPCalloutTest</testClassName>
+    <testClassName>ClienteVindiCalloutTest</testClassName>
+    <testClassName>CobrancaVindiCalloutTest</testClassName>
+    <testClassName>CriarCartaDeCreditoSAPCalloutTest</testClassName>
+    <testClassName>DescontoAssinaturaVindiCalloutTest</testClassName>
+    <testClassName>DescricaoDeHoteisOmnibeesCalloutTest</testClassName>
+    <testClassName>DisponibilidadeHoteisOmnibeesCalloutTest</testClassName>
+    <testClassName>FaturaVindiCalloutTest</testClassName>
+    <testClassName>ItensAssinaturaSAPCalloutTest</testClassName>
+    <testClassName>LoginSAPCalloutTest</testClassName>
+    <testClassName>MarcarReservaOmnibeesCalloutTest</testClassName>
+    <testClassName>MultiHttpCalloutMock</testClassName>
+    <testClassName>ObterEstadosCalloutOmnibeesTest</testClassName>
+    <testClassName>ObterReservaOmnibeesCalloutTest</testClassName>
+    <testClassName>OpportunityCallOutTest</testClassName>
+    <testClassName>ParcelaSAPCalloutTest</testClassName>
+    <testClassName>PedidoSAPCalloutTest</testClassName>
+    <testClassName>PesquisarHoteisCalloutOmnibeesTest</testClassName>
+    <testClassName>ProdutoAssinaturaVindiCalloutTest</testClassName>
+    <testClassName>ReconciliacaoSAPCallOutTest</testClassName>
+    <testClassName>ViaCepCallOutTest</testClassName>
+</ApexTestSuite>
