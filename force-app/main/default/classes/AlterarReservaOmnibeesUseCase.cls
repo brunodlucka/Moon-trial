@@ -25,7 +25,6 @@ public class AlterarReservaOmnibeesUseCase
         try{
             //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
             output.obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
-            System.debug('obterReservaResponse >>>> ' + JSON.serialize(output.obterReservaResponse));
 
             //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
             output.disponibilidadeResponse = obterDisponibilidade(entrada);
@@ -50,8 +49,6 @@ public class AlterarReservaOmnibeesUseCase
         try{
             //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
             IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
-            System.debug('obterReservaResponse >>>> ' + JSON.serialize(obterReservaResponse));
-
 
             //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
             IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = obterDisponibilidade(entrada);
@@ -131,8 +128,6 @@ public class AlterarReservaOmnibeesUseCase
             resStatus = 'Ignore';
         }
 
-        System.debug('resStatus() >>>>> ' + resStatus);
-
         //4. SendHotelResModify para finalizar ou cancelar o processo de alteração de reserva.
         IAlterarReservaOmnibeesResponse confirmarAlteracao = this.alterarReservaCallOut.executar(entradaAlterarReserva, resStatus);
 
@@ -156,21 +151,12 @@ public class AlterarReservaOmnibeesUseCase
         dispEntrada.definirNumeroDaReserva(entrada.numeroDaReserva);
         dispEntrada.definirNumeroDoQuarto(entrada.numeroDoQuarto);
         dispEntrada.definirHospedesNomeadosDosQuartos(entrada.hospedesNomeados);
-
-        System.debug('Entrada GetHotelAvail >>> '+dispEntrada.hospedesNomeadosOmnibees);
-
         IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
-        System.debug('disponibilidadeResponse >>>> ' + JSON.serialize(disponibilidadeResponse));
-        System.debug('pode alterar reserva? >>>> ' + disponibilidadeResponse.podeAlterarReserva());
-
         return disponibilidadeResponse;
     }
 
     private AlterarReservaOmnibeesCallout.Entrada requestToInitiate(Entrada entrada, IObterReservaOmnibeesResponse obterReservaResponse)
     {
-        system.debug('obterReservaResponse.obterGuestCountsType() >>>>> '+obterReservaResponse.obterGuestCountsType());
-        system.debug('obterReservaResponse.obterRoomRates() >>>>> '+obterReservaResponse.obterRoomRates());
-
         AlterarReservaOmnibeesCallout.Entrada entradaCallout = new AlterarReservaOmnibeesCallout.Entrada();
         entradaCallout.codigoDoHotel = entrada.codigoDoHotel;
         entradaCallout.numeroDaReserva = entrada.numeroDaReserva;
@@ -179,7 +165,6 @@ public class AlterarReservaOmnibeesUseCase
         entradaCallout.hospedesNomeados = entrada.hospedesNomeados;
         entradaCallout.guestCountsType = obterReservaResponse.obterGuestCountsType();
         entradaCallout.quartosTarifados = alterarDataCheckInCheckOut(entrada, obterReservaResponse.obterRoomRates(), entrada.alterarDatas);
-        System.debug('Debug Initiate >>> '+entradaCallout);
         return entradaCallout;
     }
 
