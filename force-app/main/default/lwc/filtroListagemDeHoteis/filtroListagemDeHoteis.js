@@ -104,18 +104,15 @@ export default class FiltroListagemDeHoteis extends LightningElement {
     }
 
     alterouAmenidadeHotel(event) {
-        let posicaoDaAmenidade = this.amenidadesDosHoteisAExibir.findIndex(amenidade => amenidade.codigo === event.target.value);
+        try {
+            let posicaoDaAmenidade = this.amenidadesDosHoteisAExibir.findIndex(amenidade => amenidade.codigo === event.target.value);
 
-        if(this.checkBoxNaoFoiSelecionada(posicaoDaAmenidade)) {return;}
+            if(this.checkBoxNaoFoiSelecionada(posicaoDaAmenidade)) {return;}
 
-        let amenidadeEncontrada = this.amenidadesDosHoteisAExibir[posicaoDaAmenidade];
+            let amenidadeEncontrada = this.amenidadesDosHoteisAExibir[posicaoDaAmenidade];
 
-        if(this.selecionouFiltro(event)){
-            this.amenidadesHotelSelecionadas.push(amenidadeEncontrada);
-        }
-        else {
-            if(this.amenidadesHotelSelecionadas.length == 1) {
-                this.amenidadesHotelSelecionadas = [];
+            if(this.selecionouFiltro(event)){
+                this.amenidadesHotelSelecionadas.push(amenidadeEncontrada);
             }
             else {
                 this.amenidadesHotelSelecionadas.splice (
@@ -123,47 +120,49 @@ export default class FiltroListagemDeHoteis extends LightningElement {
                     REMOVER_UM_ELEMENTO
                 );
             }
-        }
 
-        this.publicarNoCanalDeMensagem();
+            this.publicarNoCanalDeMensagem();
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     alterouAmenidadeQuarto(event) {
-        let posicaoDaAmenidade = this.amenidadesDosQuartos.findIndex(amenidade => amenidade.codigo === event.target.value);
+        try {
+            let posicaoDaAmenidade = this.amenidadesDosQuartos.findIndex(amenidade => amenidade.codigo === event.target.value);
 
-        if(this.checkBoxNaoFoiSelecionada(posicaoDaAmenidade)) {return;}
+            if(this.checkBoxNaoFoiSelecionada(posicaoDaAmenidade)) {return;}
 
-        let amenidadeEncontrada = this.amenidadesDosQuartos[posicaoDaAmenidade];
+            let amenidadeEncontrada = this.amenidadesDosQuartos[posicaoDaAmenidade];
 
-        if(this.selecionouFiltro(event)){
-            this.amenidadesQuartoSelecionadas.push(amenidadeEncontrada);
-        }
-        else {
-            if(this.amenidadesHotelSelecionadas.length == 1) {
-                this.amenidadesHotelSelecionadas = [];
+            if(this.selecionouFiltro(event)){
+                this.amenidadesQuartoSelecionadas.push(amenidadeEncontrada);
             }
-            this.amenidadesQuartoSelecionadas.splice (
-                this.amenidadesQuartoSelecionadas.findIndex(amenidade => amenidade.codigo === amenidadeEncontrada.codigo), 
-                REMOVER_UM_ELEMENTO
-            );
-        }
+            else {
+                this.amenidadesQuartoSelecionadas.splice (
+                    this.amenidadesQuartoSelecionadas.findIndex(amenidade => amenidade.codigo === amenidadeEncontrada.codigo), 
+                    REMOVER_UM_ELEMENTO
+                );
+            }
 
-        this.publicarNoCanalDeMensagem();
+            this.publicarNoCanalDeMensagem();
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     alterouCategoria(event) {
-        let posicao = this.categoriasDisponiveis.findIndex(categoria => categoria.codigo === event.target.value);
+        try {
+            let posicao = this.categoriasDisponiveis.findIndex(categoria => categoria.codigo === event.target.value);
 
-        if(this.checkBoxNaoFoiSelecionada(posicao)) {return;}
+            if(this.checkBoxNaoFoiSelecionada(posicao)) {return;}
 
-        let categoriaEncontrada = this.categoriasDisponiveis[posicao];
+            let categoriaEncontrada = this.categoriasDisponiveis[posicao];
 
-        if(this.selecionouFiltro(event)) {
-            this.categoriaMaxSelecionada.push(categoriaEncontrada);
-        }
-        else {
-            if(this.categoriaMaxSelecionada.length == 1) {
-                this.categoriaMaxSelecionada = [];
+            if(this.selecionouFiltro(event)) {
+                this.categoriaMaxSelecionada.push(categoriaEncontrada);
             }
             else {
                 this.amenidadesHotelSelecionadas.splice (
@@ -171,26 +170,26 @@ export default class FiltroListagemDeHoteis extends LightningElement {
                     REMOVER_UM_ELEMENTO
                 );
             }
-        }
 
-        this.categoriaFoiAlterada = true;
-        this.publicarNoCanalDeMensagem();
-        this.categoriaFoiAlterada = false;
+            this.categoriaFoiAlterada = true;
+            this.publicarNoCanalDeMensagem();
+            this.categoriaFoiAlterada = false;
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     alterouRegimeAlimentacao(event) {
-        let posicao = this.regimesDeAlimentacaoDisponiveis.findIndex(regime => regime.codigo === parseInt(event.target.value));
+        try {
+            let posicao = this.regimesDeAlimentacaoDisponiveis.findIndex(regime => regime.codigo === parseInt(event.target.value));
 
-        if(this.checkBoxNaoFoiSelecionada(posicao)) {return;}
+            if(this.checkBoxNaoFoiSelecionada(posicao)) {return;}
 
-        let regimeEncontrado = this.regimesDeAlimentacaoDisponiveis[posicao];
+            let regimeEncontrado = this.regimesDeAlimentacaoDisponiveis[posicao];
 
-        if(this.selecionouFiltro(event)) {
-            this.regimesDeAlimentacaoSelecionados.push(regimeEncontrado.codigo);
-        }
-        else {
-            if(this.regimesDeAlimentacaoSelecionados.length == 1) {
-                this.regimesDeAlimentacaoSelecionados = [];
+            if(this.selecionouFiltro(event)) {
+                this.regimesDeAlimentacaoSelecionados.push(regimeEncontrado.codigo);
             }
             else {
                 this.regimesDeAlimentacaoSelecionados.splice (
@@ -198,9 +197,12 @@ export default class FiltroListagemDeHoteis extends LightningElement {
                     REMOVER_UM_ELEMENTO
                 );
             }
-        }
 
-        this.publicarNoCanalDeMensagem();
+            this.publicarNoCanalDeMensagem();
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     resetarTodasCheckbox(){

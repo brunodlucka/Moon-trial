@@ -93,9 +93,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
             ];
         }
         else {
-            copiaHoteis = hoteisFiltrados;
-            this.adicionarEventoDeScroll();
-            this.rolarTela();
+            copiaHoteis = this.executarOperacoesDaPrimeiraPagina(hoteisFiltrados);
         }
 
         this.definirAguardoDeResposta(false);
@@ -107,6 +105,13 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.redefinirQuantidadeDeHoteis(0);
             this.exibirQuantidadeTotalDeHoteis = true;
         }
+    }
+
+    executarOperacoesDaPrimeiraPagina(hoteisFiltrados) {
+        let copiaHoteis = hoteisFiltrados;
+        this.adicionarEventoDeScroll();
+        this.rolarTela();
+        return copiaHoteis;
     }
 
     @api redefinirAcao(acao) {
@@ -248,10 +253,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     atendeuRequisitosParaPublicarNoCanalDeMensagem() {
-        return this.elementoEstaVisivel(this.obterLoader()) && !this.aguardandoResposta;
+        return this.atingiuOElementoDeFimDePagina(this.obterLoader()) && !this.aguardandoResposta;
     }
 
-    elementoEstaVisivel(elemento) {
+    atingiuOElementoDeFimDePagina(elemento) {
         const rect = elemento.getBoundingClientRect();
 
         const estaVisivel = rect.top >= 0 &&

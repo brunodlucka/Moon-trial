@@ -205,8 +205,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.roomID = detalhesDoHotel.obterRoomID();
                 hotelDTO.hotelCode = detalhesDoHotel.obterHotelCode();
                 hotelDTO.ratePlanIds = detalhesDoHotel.obterRatePlanId();
-                // hotelDTO.amenidadesHotel = detalhesDoHotel.obterAmenidadesHotel(); //agora isso vem da API
-                // hotelDTO.amenidadesQuarto = detalhesDoHotel.obterAmenidadesQuarto(); //agora isso vem da API
 
                 List<RoomTypeDTO> roomTypes = new List<RoomTypeDTO>();
                 for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType rommTypeInterface : detalhesDoHotel.obterRoomTypes()) {
@@ -480,7 +478,5 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public List<RoomRateDTO> roomRates;
         @AuraEnabled public String latitude;
         @AuraEnabled public String longitude;
-        // @AuraEnabled public List<AdministracaoHotelariaWrapper.HotelAmenity> amenidadesHotel; //agora isso vem da API
-        // @AuraEnabled public List<AdministracaoHotelariaWrapper.RoomAmenity> amenidadesQuarto; //agora isso vem da API
     }
 }
