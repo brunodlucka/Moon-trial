@@ -53,6 +53,11 @@
                 <default>false</default>
                 <label>Adição de Diárias</label>
             </value>
+            <value>
+                <fullName>Antecipação de renovação</fullName>
+                <default>false</default>
+                <label>Antecipação de renovação</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
