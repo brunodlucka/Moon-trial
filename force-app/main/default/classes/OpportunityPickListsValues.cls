@@ -27,6 +27,7 @@ public class OpportunityPickListsValues {
     //Origem//
     public static final String SITE = 'Site';
     public static final String RD_STATION = 'RD Station';
+    public static final String CENTRAL_ATENDIMENTO_RECEPTIVO = 'Central_de_Atendimento_Receptivo';
     //Origem//
 
     //Tipo da Oportunidade//

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+	<types>
+		<members>Opportunity.Tipo_da_Oportunidade__c</members>
+		<members>SBQQ__Quote__c.SBQQ__Type__c</members>
+		<name>CustomField</name>
+	</types>
+	<version>55.0</version>
+</Package>
