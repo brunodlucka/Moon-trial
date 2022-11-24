@@ -17,6 +17,13 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     /*Campos da busca de hoteis/cidades */
     camposParaPreenchimentoAutomaticoPesquisa;
 
+    informacoesDePaginacao;
+    numeroDaPagina;
+    // ação pode ser 'scroll', para buscar páginas seguintes na pesquisa de hotéis ou 'iniciar', para realizar uma nova busca a partir da primeira pagina
+    acao;
+    amenidadesDosHoteis;
+    amenidadesDosQuartos;
+
     @api
     recordId;
 
@@ -42,14 +49,21 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         // de se propagar para fora do container LWC
         event.stopPropagation();
 
-        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
         this.definirCheckin(event.detail.dataDeCheckIn);
         this.definirCheckout(event.detail.dataDeCheckOut);
         this.definirDestino(event.detail.destino);
 
         this.definirHospedes(event.detail.quartos);
         this.definirHoteis(event.detail.hoteis);
-        
+
+        this.definirInformacoesDePaginacao(event.detail.informacoesDePaginacao);
+        this.definirNumeroDaPaginaAtual(event.detail.numeroDaPagina);
+
+        this.definirAcao(event.detail.acao);
+        this.definirAmenidadesDosHoteis(event.detail.amenidadesDosHoteis);
+        this.definirAmenidadesDosQuartos(event.detail.amenidadesDosQuartos);
+
+        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
     }
 
     botaoVerQuartosFoiClicado(event) {
@@ -88,6 +102,26 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     definirInformacoesAdicionaisDoHotel(informacoesAdicionaisDoHotel) {
         this.informacoesAdicionaisDoHotel = informacoesAdicionaisDoHotel;
+    }
+
+    definirInformacoesDePaginacao(informacoesDePaginacao) {
+        this.informacoesDePaginacao = informacoesDePaginacao;
+    }
+
+    definirNumeroDaPaginaAtual(numeroDaPagina) {
+        this.numeroDaPagina = numeroDaPagina;
+    }
+
+    definirAcao(acao) {
+        this.acao = acao;
+    }
+
+    definirAmenidadesDosHoteis(amenidadesDosHoteis) {
+        this.amenidadesDosHoteis = amenidadesDosHoteis;
+    }
+
+    definirAmenidadesDosQuartos(amenidadesDosQuartos) {
+        this.amenidadesDosQuartos = amenidadesDosQuartos;
     }
 
     definirTela(tela) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CodigoXnet__c</fullName>
+    <description>18/11/22 - Gabriel Oliveira
+Campo responsável por armazenar o código do regime de alimentação que será enviado na requisição da GetHotelAvailCustom para obter hotéis filtrados por estes regimes. Os valores são diferentes dos códigos retornados da Omnibees e foram definidos pela Xnet.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>Código do regime de alimentação que será enviado na requisição da GetHotelAvailCustom para obter hotéis filtrados por estes regimes.</inlineHelpText>
+    <label>Codigo Xnet</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

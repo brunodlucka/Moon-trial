@@ -82,22 +82,15 @@ public without sharing class AlterarDataReservaUseCase
     private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, List<Asset> ativosDevolvidos, Id idDoResgate)
     {
         List<Asset> lstAtivos = new List<Asset>();
-        system.debug('ativosDevolvidos: '+ativosDevolvidos);
         if(ativosDevolvidos == null || ativosDevolvidos.isEmpty())
         {
             Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas);
-            system.debug('>>>>>>>> mapaDeListaDeAtivosPorAssinatura: '+mapaDeListaDeAtivosPorAssinatura.keySet());
 
             for(SubscriptionOmnibees assinatura : mapaDeListaDeAtivosPorAssinatura.keySet()) {
                 List<Asset> todosAtivosDeUmaAssinatura = mapaDeListaDeAtivosPorAssinatura.get(assinatura);
                 Integer qtdDiariasUtilizadasDeUmaAssinatura = assinatura.diariasSelecionadas;
-                system.debug('>>>>>>>> todosAtivosDeUmaAssinatura: '+todosAtivosDeUmaAssinatura);
-                system.debug('>>>>>>>> qtdDiariasUtilizadasDeUmaAssinatura: '+qtdDiariasUtilizadasDeUmaAssinatura);
-
                 Integer ativosAdicionados = 0;
                 for(Asset ativo : todosAtivosDeUmaAssinatura) {
-                    system.debug('>>>>>>>> ativosAdicionados: '+ativosAdicionados);
-
                     if(ativosAdicionados < qtdDiariasUtilizadasDeUmaAssinatura) {
                         ativo.Status = AssetPickListsValues.RESERVADO;
                         ativo.Resgate__c = idDoResgate;
@@ -205,16 +198,14 @@ public without sharing class AlterarDataReservaUseCase
                 Integer qtdDias = obterQuantidadeDeDias(entrada.entradaUseCase.dataDeCheckIn, entrada.entradaUseCase.dataDeCheckOut);
                 Map<String, List<Product2>> mapProdutos = mapearProdutos();
                 String tipoProduto = this.assetRepo.obterTipoDeProdutoPorAssinatura(resgate.Id);
+                preencherMapaPontuacaoPorProduto(output.quartosDisponiveis, mapProdutos.get(tipoProduto));
                 output.pontuacao = calcularPontuacao(output.quartosDisponiveis, qtdDias, mapProdutos.get(tipoProduto));
 
                 Decimal diferencaPontuacao = (output.pontuacao - resgate.Pontuacao_da_reserva__c);
                 Boolean isGreaterThanOrEqualZero = (diferencaPontuacao >= 0);
                 output.diferencaPontuacao = Integer.valueOf(diferencaPontuacao.setScale(1).setScale(0));
-
                 output.ativosDevolvidos = diariasASeremDevolvidas(output.diferencaPontuacao, isGreaterThanOrEqualZero);
-                system.debug('>>>>>>>>>> fixDiferencaPontuacao: '+this.fixDiferencaPontuacao);
                 output.diferencaPontuacao += this.fixDiferencaPontuacao;
-                system.debug('>>>>>>>>>> output.diferencaPontuacao: '+output.diferencaPontuacao);
                 output.msgAlteracao = validarPontuacao(output.diferencaPontuacao, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
             }
         }    
@@ -245,11 +236,8 @@ public without sharing class AlterarDataReservaUseCase
         Set<String> setAtivos = new Set<String>{AssetPickListsValues.RESERVADO};
 
         Integer pontuacaoAtivos = 0;
-
         for(Asset ativo : this.assetRepo.obterPorResgatesProdutoValorMinino(setIds, setAtivos)) 
         {
-            system.debug('>>>>>>>>>> diferencaPontuacao: '+diferencaPontuacao);
-            system.debug('>>>>>>>>>> pontuacaoAtivos: '+pontuacaoAtivos);
             if(Math.abs(diferencaPontuacao) > pontuacaoAtivos)
             {
                 pontuacaoAtivos += this.mapPontuacaoProduto.get(ativo.Product2Id);
@@ -278,6 +266,25 @@ public without sharing class AlterarDataReservaUseCase
         return msgRetorno;
     }
 
+    private void preencherMapaPontuacaoPorProduto(List<OmnibeesData.RoomRate> roomRates, List<Product2> lstProduto) 
+    {
+
+        for(OmnibeesData.RoomRate tarifa: roomRates)
+        {
+            Decimal fatorCambio = 1;
+            
+            if(tarifa.Total.CurrencyCode != null)
+            {	
+                fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
+            }            
+            Decimal fatorTotal = fatorCambio*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
+            for(Product2 produto : lstProduto) 
+            {
+                this.mapPontuacaoProduto.put(produto.Id, Integer.valueOf((produto.Valor_Maximo__c*fatorTotal).setScale(0)));
+            }
+        }
+    }
+
     private Decimal calcularPontuacao(List<OmnibeesData.RoomRate> roomRates, Integer qtdDias, List<Product2> lstProduto) 
     {
         Decimal valorPontuacao = 0;
@@ -291,25 +298,16 @@ public without sharing class AlterarDataReservaUseCase
                 fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
             }            
             Decimal valorMinimoDiario = (tarifa.Total.AmountAfterTax / qtdDias).setScale(2); //*quantidade;
-            System.debug('>>>>>>>>> valorMinimoDiario ' + valorMinimoDiario);
 
             Decimal fatorTotal = fatorCambio*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
             for(Product2 produto : lstProduto) 
             {
                 Decimal valorMaximoProduto = produto.Valor_Maximo__c * qtdDias;
-                System.debug('>>>>>>>>> valorMaximoProduto ' + valorMaximoProduto);
-                System.debug('>>>>>>>>> produto.Valor_Minimo__c ' + produto.Valor_Minimo__c);
-                System.debug('>>>>>>>>> produto.Valor_Maximo__c ' + produto.Valor_Maximo__c);
-                System.debug('>>>>>>>>> valorMinimoDiario >= produto.Valor_Minimo__c ' + (valorMinimoDiario >= produto.Valor_Minimo__c));
-                System.debug('>>>>>>>>> valorMinimoDiario <= produto.Valor_Maximo__c ' + (valorMinimoDiario <= produto.Valor_Maximo__c));
-
-                this.mapPontuacaoProduto.put(produto.Id, Integer.valueOf((produto.Valor_Maximo__c*fatorTotal).setScale(0)));
 
                 if((valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) || 
                 (produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorMinimoDiario > produto.Valor_Maximo__c)) 
                 {
                     valorPontuacao += valorMaximoProduto*fatorTotal;
-                    System.debug('>>>>>>>>> valorPontuacao ' + valorPontuacao);
                     break;        
                 }
             }
@@ -366,9 +364,6 @@ public without sharing class AlterarDataReservaUseCase
         public void converterDa(AlterarReservaOmnibeesUseCase.Output resposta)
         {
             msgErro = resposta.msgErro;
-            system.debug('resposta.msgErro: '+msgErro);
-            system.debug('resposta.obterReservaResponse: '+JSON.serialize(resposta.obterReservaResponse));
-            system.debug('resposta.disponibilidadeResponse: '+JSON.serialize(resposta.disponibilidadeResponse));
             if(String.isBlank(msgErro))
             {
                 roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomRates(), resposta.obterReservaResponse.obterGuestCountsType());
@@ -391,14 +386,8 @@ public without sharing class AlterarDataReservaUseCase
                                                                         Map<String, OmnibeesData.RoomRate> roomRatesGetAvail)
         {
             List<OmnibeesData.RoomRate> quartosDisponiveis = new List<OmnibeesData.RoomRate>();
-            system.debug('roomRatesGetBooking: '+roomRatesGetBooking.size());
-            system.debug('roomRatesGetAvail: '+roomRatesGetAvail.size());
-            system.debug('roomRatesGetBooking keyset: '+roomRatesGetBooking.keySet());
-
             for(OmnibeesData.RoomRate tarifa: roomRatesGetAvail.values())
             {
-                system.debug('tarifa: '+getKeyMap(tarifa, null));
-
                 if(roomRatesGetBooking.containsKey(getKeyMap(tarifa, null)))
                 {
                     quartosDisponiveis.add(tarifa);
@@ -413,18 +402,11 @@ public without sharing class AlterarDataReservaUseCase
     {
         Integer adulto = 0;
         Integer crianca = 0;
-        system.debug('tarifa.RoomID: '+tarifa.RoomID);
-        system.debug('tarifa.RatePlanID: '+tarifa.RatePlanID);
-        system.debug('tarifa.TPA_Extensions: '+tarifa.TPA_Extensions);
-        if(tarifa.TPA_Extensions != null)
-        {
+        if(tarifa.TPA_Extensions != null){
             OmnibeesData.OccupationFor ocupacao = tarifa.TPA_Extensions.OccupationFor;
             adulto = ocupacao.Adults;
             crianca = ocupacao.Childs;
-        }else if(guestCountsType != null)
-        {
-            system.debug('guestCountsType: '+guestCountsType);
-
+        }else if(guestCountsType != null) {
             for(OmnibeesData.GuestCount guest: guestCountsType.GuestCounts)
             {
                 if(guest.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_CHILD)

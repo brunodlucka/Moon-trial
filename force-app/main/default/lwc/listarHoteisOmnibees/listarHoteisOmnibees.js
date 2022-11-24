@@ -1,52 +1,142 @@
-import { LightningElement, api, track } from 'lwc';
+import { LightningElement, api, track, wire } from 'lwc';
 import {toastErro} from 'c/showToast';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
+import { publish, MessageContext, subscribe, unsubscribe } from 'lightning/messageService';
+import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
+import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
+
+import msgAguardeCarregarQuartos from '@salesforce/label/c.msgAguardeCarregarQuartos';
+import msgAguardeAplicarFiltros from '@salesforce/label/c.msgAguardeAplicarFiltros';
+
+
+const SCROLL = 'scroll';
 
 export default class ListarHoteisOmnibees extends LightningElement {
-    @api hoteis;
+    hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
+
+    @api acao;
+    informacoesPagina;
+
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
     loadSpinner = false;
+    aguardandoResposta = false;
+    msgSpinner;
 
-    @track hoteisFiltrados    = [];
-    @track filtroCategoria    = [];
-    @track filtroAlimentacao  = [];
-    @track filtroAmenidadeHotel = [];
-    @track filtroAmenidadeQuarto = [];
+    @track filtroCategoria = [];
     @track quantidadeDeHoteisEncontrados;
+    @track exibirQuantidadeTotalDeHoteis = true;
 
-    @api executar(parametros) {
-        this.preparaFiltro(parametros);
-        this.filtrarParametros();
+    @wire(MessageContext)
+    messageContext;
+
+    inscricaoFiltrosHoteis = null;
+
+    @api 
+    get informacoesDePaginacao() {
+        return this.informacoesPagina;
     }
 
-    @api pesquisar(parametros) {
-        this.hoteisFiltrados = parametros;
-        this.redefinirQuantidadeDeHoteis();
-    }
-
-    @api limpar() {
-        this.filtroAlimentacao = [];
-        this.filtroCategoria = [];
-        this.hoteisFiltrados = this.hoteis;
-        this.redefinirQuantidadeDeHoteis();
-    }
-
-    @api recarregar(hoteis) {
-        this.hoteis = hoteis;
-        this.hoteisFiltrados = this.hoteis;
-        this.redefinirQuantidadeDeHoteis();
+    set informacoesDePaginacao(value) {
+        this.informacoesPagina = value;
     }
 
     connectedCallback(){
-        this.hoteisFiltrados = this.hoteis;
-        this.redefinirQuantidadeDeHoteis();
+        this.inscreverNoCanalDeMensagemDeFiltros();
+        this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
+        this.adicionarEventoDeScroll();
     }
 
-    redefinirQuantidadeDeHoteis() {
-        this.setLabelQuantidadeDeHoteisEncontrados(this.hoteisFiltrados.length);
+    disconnectedCallback() {
+        this.desinscreverNoCanalDeMensagemDeFiltros();
+    }
+
+    renderedCallback() {
+        let quantidade;
+        if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
+            quantidade = 0
+        }
+        else {
+            quantidade = this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos
+        }
+        this.redefinirQuantidadeDeHoteis(quantidade);
+    }
+
+    @api
+    get hoteis() {
+        return this.hoteisAExibir;
+    }
+
+    set hoteis(value) {
+        this.exibirQuantidadeTotalDeHoteis = true;
+
+        let hoteisFiltrados = value;
+
+        if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
+            this.exibirQuantidadeTotalDeHoteis = false;
+            hoteisFiltrados = this.filtrarHotelPorCategoria(value);
+
+            if(hoteisFiltrados.length === 0) {
+                this.removerEventoDeScroll();
+                this.removerLoader();
+            }
+        }
+
+        let copiaHoteis = [];
+
+        if(this.acao == SCROLL) {
+            copiaHoteis = [
+                ... this.hoteisAExibir,
+                ... hoteisFiltrados
+            ];
+        }
+        else {
+            copiaHoteis = this.executarOperacoesDaPrimeiraPagina(hoteisFiltrados);
+        }
+
+        this.definirAguardoDeResposta(false);
+
+        this.loadSpinner = false;
+        this.definirHoteisAExibir(copiaHoteis);
+
+        if(this.hoteisAExibir.length === 0) {
+            this.redefinirQuantidadeDeHoteis(0);
+            this.exibirQuantidadeTotalDeHoteis = true;
+        }
+    }
+
+    executarOperacoesDaPrimeiraPagina(hoteisFiltrados) {
+        let copiaHoteis = hoteisFiltrados;
+        this.adicionarEventoDeScroll();
+        this.rolarTela();
+        return copiaHoteis;
+    }
+
+    @api redefinirAcao(acao) {
+        this.acao = acao;
+    }
+
+    @api efetuarOperacoesDeUltimaPagina() {
+        this.removerEventoDeScroll();
+        this.removerLoader();
+    }
+
+    definirHoteisAExibir(hoteis) {
+        this.hoteisAExibir = hoteis;
+    }
+
+    definirAguardoDeResposta(aguardandoResposta) {
+        this.aguardandoResposta = aguardandoResposta;
+    }
+
+    definirMensagemDoSpinner(msgSpinner) {
+        this.msgSpinner = msgSpinner;
+    }
+
+    redefinirQuantidadeDeHoteis(quantidadeTotalDeEstadiaEmQuartos) {
+        this.setLabelQuantidadeDeHoteisEncontrados(quantidadeTotalDeEstadiaEmQuartos);
     }
 
     get temHoteis() {
@@ -61,148 +151,32 @@ export default class ListarHoteisOmnibees extends LightningElement {
         return FORM_FACTOR === 'Small';
     }
 
-    preparaFiltro(parametros){
-
-        if(parametros.filter(e => e.objeto === 'categoriaHotel').length > 0) {
-            let categoriaHotel = parametros.filter(e => e.objeto === 'categoriaHotel');
-
-            if (categoriaHotel.filter(e => e.value === 'limpar').length > 0) {
-                this.filtroCategoria = [];
-            }else{
-                this.filtroCategoria = categoriaHotel; 
-            }
+    rolarTela() {
+        if (this.isMobile) {
+            this.rolarParaAPrimeiraDiv();
         }
-
-        if(parametros.filter(e => e.objeto === 'regimeAlimentacao').length > 0){
-            let regimeAlimentacao = parametros.filter(e => e.objeto === 'regimeAlimentacao');
-            if (regimeAlimentacao.filter(e => e.value === 'limpar').length > 0) {
-                this.filtroAlimentacao = [];
-            }else{
-                this.filtroAlimentacao = regimeAlimentacao;
-            }
-        }
-
-        if(parametros.filter(e => e.objeto === 'amenidadeHotel').length > 0){
-            let amenidadeHotel = parametros.filter(e => e.objeto === 'amenidadeHotel');
-
-            if (amenidadeHotel.filter(e => e.value === 'limpar').length > 0) {
-                this.filtroAmenidadeHotel = [];
-            }else{
-                this.filtroAmenidadeHotel = amenidadeHotel;
-            }
-        }
-        if(parametros.filter(e => e.objeto === 'amenidadeQuarto').length > 0) {
-            let amenidadeQuarto = parametros.filter(e => e.objeto === 'amenidadeQuarto');
-
-            if (amenidadeQuarto.filter(e => e.value === 'limpar').length > 0) { 
-                this.filtroAmenidadeQuarto = [];
-            }else{
-                this.filtroAmenidadeQuarto = amenidadeQuarto; 
-            }
-        }
-    };
-
-    filtrarParametros(){
-        let hoteisFiltradosAux = this.hoteis;
-        this.loadSpinner = true;
-
-        hoteisFiltradosAux = this.filtrarHotelPorCategoria(hoteisFiltradosAux);
-        hoteisFiltradosAux = this.filtrarHotelPorAlimentacao(hoteisFiltradosAux);
-        hoteisFiltradosAux = this.filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux);
-        hoteisFiltradosAux = this.filtrarHotelPorAmenidadeQuarto(hoteisFiltradosAux);
-
-        this.hoteisFiltrados = hoteisFiltradosAux;
-        this.setLabelQuantidadeDeHoteisEncontrados(this.hoteisFiltrados.length);
-
-        if(this.naoTemFiltroSelecionado()){
-            this.hoteisFiltrados = this.hoteis;
-        }
-
-        this.loadSpinner = false;
-        if(!this.isMobile) {
+        else {
             this.rolarParaOTopoDaPagina();
         }
     }
 
     rolarParaOTopoDaPagina() {
-        window.scrollTo({top: 0,behavior: 'smooth'});
+        window.scrollTo({top: 0, behavior: 'smooth'});
     }
 
-    filtrarHotelPorAmenidadeHotel(hoteisFiltradosAux) {
-        if(this.filtroAmenidadeHotel.length > 0 ) {//possui filtros ativos
-            hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
-                let contador = 0;
-
-                hotel.amenidadesHotel.forEach( amenidadeHotelDoHotel => {
-                    this.filtroAmenidadeHotel.forEach( filtro =>{
-                        if(filtro.label == amenidadeHotelDoHotel.HotelAmenity){
-                            contador++;
-                        }
-                    })
-                });
-                if(contador == this.filtroAmenidadeHotel.length){//Verifica se hotel possui as amenidades selecionadas no filtro
-                    return hotel;
-                }
-            });
+    rolarParaAPrimeiraDiv() {
+        const elemento = this.template.querySelector('[data-id="quantidadeTotalDeHoteis"]');
+        if(elemento) {
+            elemento.scrollIntoView({block: "start", behavior: "smooth"});
         }
-        return hoteisFiltradosAux;
-    }
-
-    filtrarHotelPorAmenidadeQuarto(hoteisFiltradosAux) {
-
-        if(this.filtroAmenidadeQuarto.length > 0 ) {
-            hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
-                let contador = 0;
-
-                hotel.amenidadesQuarto.forEach( amenidadeQuartoDoHotel => {
-                    this.filtroAmenidadeQuarto.forEach( filtro => {
-                        if(filtro.label == amenidadeQuartoDoHotel.RoomAmenity){
-                            contador++;
-                        }
-                    })
-                });
-                if(contador == this.filtroAmenidadeQuarto.length){//Verifica se hotel possui as amenidades selecionadas no filtro
-                    return hotel;
-                }
-            });
-        }
-        return hoteisFiltradosAux;
-    }
-
-    naoTemFiltroSelecionado() {
-        return !this.filtroCategoria && !this.filtroAlimentacao && !this.filtroAmenidadeHotel && !this.filtroAmenidadeQuarto;
     }
 
     filtrarHotelPorCategoria(hoteisFiltradosAux){
-        if(this.filtroCategoria.length > 0) {
-            hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
-                console.log('hotel.ordemClassificação ' + hotel.ordemClassificação)
-                console.log('this.filtroCategoria[0].ordemClassificação ' + this.filtroCategoria[0].ordemClassificação)
-                if(hotel.ordemClassificação <= this.filtroCategoria[0].ordemClassificação){
-                    return hotel;
-                }
-            });
-        }
-        return hoteisFiltradosAux;
-    }
-
-    filtrarHotelPorAlimentacao(hoteisFiltradosAux) {
-        if(this.filtroAlimentacao.length > 0) {
-            hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
-                let temAlimentacao  = false;
-                this.filtroAlimentacao.forEach(alimentacao => {
-                    hotel.ratePlans.forEach(plans => {
-                        if(plans.regimeAlimentacao == alimentacao.label){
-                            temAlimentacao  = true;
-                        }
-                    })
-                });
-
-                if(temAlimentacao){
-                    return hotel;
-                }
-            })
-        }
+        hoteisFiltradosAux = hoteisFiltradosAux.filter( hotel => {
+            if(hotel.ordemDeClassificacao <= this.filtroCategoria[0].ordemDeClassificacao){
+                return hotel;
+            }
+        });
         return hoteisFiltradosAux;
     }
 
@@ -219,6 +193,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     handleClick(event) {
+        this.definirMensagemDoSpinner(msgAguardeCarregarQuartos);
         this.loadSpinner = true;
         let hotelIndex = event.target.dataset.indiceDoHotel;
         let hotel = this.hoteis[hotelIndex];
@@ -259,5 +234,91 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     exibirMensagemDeErroAoCarregarQuartos() {
         toastErro(this.mensagemDeErroQuartos, this);
+    }
+
+    adicionarEventoDeScroll() {
+        window.addEventListener(SCROLL, this.funcaoScroll);
+    }
+
+    removerEventoDeScroll() {
+        window.removeEventListener(SCROLL, this.funcaoScroll);
+    }
+
+    funcaoScroll = () => {
+        if(this.atendeuRequisitosParaPublicarNoCanalDeMensagem()) {
+            this.definirAguardoDeResposta(true);
+            this.exibirLoader();
+            this.publicarNoCanalDeMensagem();
+        }
+    }
+
+    atendeuRequisitosParaPublicarNoCanalDeMensagem() {
+        return this.atingiuOElementoDeFimDePagina(this.obterLoader()) && !this.aguardandoResposta;
+    }
+
+    atingiuOElementoDeFimDePagina(elemento) {
+        const rect = elemento.getBoundingClientRect();
+
+        const estaVisivel = rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth);
+
+        return estaVisivel;
+    }
+
+    obterLoader() {
+        return this.template.querySelector('.loader');
+    }
+
+    exibirLoader() {
+        this.obterLoader().classList.add('show');
+    }
+
+    removerLoader() {
+        setTimeout(() => {
+            this.obterLoader().classList.remove('show');
+        },
+        1000)
+    }
+
+    publicarNoCanalDeMensagem() {
+        const payload = { estaProximoAoFimDaPagina : true };
+        publish(this.messageContext, scrollInfinitoMC, payload);
+    }
+
+    inscreverNoCanalDeMensagemDeFiltros() {
+        if(this.inscricaoFiltrosHoteis) {return;}
+
+        this.inscricaoFiltrosHoteis = subscribe (
+            this.messageContext,
+            filtrosHoteisMC,
+            (message) => {
+                this.selecinouFiltrosEvent(message)
+            }
+        );
+    }
+
+    selecinouFiltrosEvent(message) {
+        if(this.contemFiltrosDeCategoria(message.categoriasSelecionadas)) {
+            this.filtroCategoria = message.categoriasSelecionadas;
+        }
+        else {
+            this.filtroCategoria = [];
+        }
+
+        if(message.carregarSpinner) {
+            this.definirMensagemDoSpinner(msgAguardeAplicarFiltros);
+            this.loadSpinner = true;
+        }
+    }
+
+    contemFiltrosDeCategoria(categoriasSelecionadas) {
+        return categoriasSelecionadas.length > 0;
+    }
+
+    desinscreverNoCanalDeMensagemDeFiltros() {
+        unsubscribe(this.inscricaoFiltrosHoteis);
+        this.inscricaoFiltrosHoteis = null;
     }
 }

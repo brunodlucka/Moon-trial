@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+   <masterLabel>ScrollInfinitoMessageChannel</masterLabel>
+   <isExposed>true</isExposed>
+   <description>
+        Este "Lightning Message Service (LMS) | MessageChannel" é utilizado para comunicar os componentes listarHoteisOmnibees 
+        e formularioDePesquisaOmnibees toda vez que o usuário atingir o fim da página na listagem de hotéis.
+   </description>
+
+   <!-- <lightningMessageFields>
+       <fieldName>messageToSend</fieldName>
+       <description>message To Send</description>
+   </lightningMessageFields>
+
+   <lightningMessageFields>
+       <fieldName>sourceSystem</fieldName>
+       <description>My source?</description>
+   </lightningMessageFields> -->
+
+</LightningMessageChannel>

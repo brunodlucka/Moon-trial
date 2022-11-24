@@ -2,7 +2,7 @@ import { LightningElement, track, api, wire } from 'lwc';
 import UserId from '@salesforce/user/Id';
 import { getRecord } from 'lightning/uiRecordApi';
 import UserNameFld from '@salesforce/schema/User.Name';
-import { toastAviso, toastErro } from 'c/showToast';
+import { toastErro } from 'c/showToast';
 import AccountName from '@salesforce/schema/Case.Account.Name';
 import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialController.obter';
 import FORM_FACTOR from '@salesforce/client/formFactor';
@@ -72,7 +72,6 @@ export default class TelaInicialOmnibees extends LightningElement {
             this.quantidadeDeAssinaturasAtivas = result.quantidadeDeAssinaturasAtivas;
             this.quantidadeDeDiariasDisponiveis = result.quantidadeDeDiariasDisponiveis;
             this.quantidadeDeResgatesConfirmados = result.quantidadeDeReservasConfirmadas;
-            console.log('resultadoTesteAssAtivas'+ JSON.stringify(this.assinaturasAtivas));
         })
     }
 
