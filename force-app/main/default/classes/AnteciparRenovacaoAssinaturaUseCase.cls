@@ -2,25 +2,28 @@ public class AnteciparRenovacaoAssinaturaUseCase {
 
     SBQQ__Subscription__c assinatura;
     Case caso;
+    String pricebookEntryId;
+
+    AccountRepository accountRepo;
     SubscriptionRepository subscriptionRepo;
     CaseRepository caseRepo;
     OpportunityRepository opportunityRepo;
     QuoteRepository quoteRepo;
     QuoteLineRepository quoteLineRepo;
     PricebookRepository pricebookRepo;
-    PricebookEntryRepository pricebookEntryRepo;
     ContactRepository contactRepo;
 
-    public AnteciparRenovacaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case caso) {
+    public AnteciparRenovacaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Case caso, String pricebookEntryId) {
         this.assinatura = assinatura;
         this.caso = caso;
+        this.pricebookEntryId = pricebookEntryId;
+        this.accountRepo = new AccountRepository();
         this.subscriptionRepo = new SubscriptionRepository();
         this.caseRepo = new CaseRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.quoteRepo = new QuoteRepository();
         this.quoteLineRepo = new QuoteLineRepository();
         this.pricebookRepo = new PricebookRepository();
-        this.pricebookEntryRepo = new PricebookEntryRepository();
         this.contactRepo = new ContactRepository();
     }
 
@@ -29,21 +32,20 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         try {
             criarRegistros();
             atualizarRegistros();
-
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             Database.rollback(sp);
             throw ex;
         }
     }
 
     private void criarRegistros() {
-        Account conta = this.caso.Account;
+        Account conta = this.accountRepo.obterPorId(this.caso.AccountId);
         Pricebook2 pricebook = this.pricebookRepo.obterPricebookDeRenovacao();
-        PricebookEntry entrada = this.pricebookEntryRepo.obterPor(pricebook.Id, this.assinatura.SBQQ__Product__r.ProductCode);
 
         Opportunity oportunidade = criarOportunidade(conta, pricebook);
         SBQQ__Quote__c cotacao = criarCotacao(conta, oportunidade, pricebook);
-        criarLinhaDeCotacao(cotacao, entrada);
+        criarLinhaDeCotacao(cotacao);
         aprovarCotacao(cotacao);
     }
 
@@ -58,7 +60,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         oportunidade.AccountId = conta.Id;
         oportunidade.CPF__c = conta.Numero_do_Documento_1__c;
         oportunidade.CloseDate = Date.today();
-        oportunidade.Name = conta.Name;
+        oportunidade.Name = '(' + OpportunityPickListsValues.ANTECIPACAO_RENOVACAO + ') ' + conta.Name;
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.CENTRAL_ATENDIMENTO_RECEPTIVO;
         oportunidade.Pricebook2Id = pricebook.Id;
         oportunidade.RecordTypeId = ConfiguracaoEmpresaUtils.PADRAO_RT;
@@ -88,11 +90,11 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         return cotacao;
     }
 
-    private void criarLinhaDeCotacao(SBQQ__Quote__c cotacao, PricebookEntry entrada) {
+    private void criarLinhaDeCotacao(SBQQ__Quote__c cotacao) {
         SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
 
         linha.SBQQ__DefaultSubscriptionTerm__c = 12;
-        linha.SBQQ__PricebookEntryId__c = entrada.Id;
+        linha.SBQQ__PricebookEntryId__c = this.pricebookEntryId;
         linha.SBQQ__PricingMethod__c = 'List';
         linha.SBQQ__Product__c = this.assinatura.SBQQ__Product__c;
         linha.SBQQ__Quantity__c = this.assinatura.SBQQ__RenewalQuantity__c;

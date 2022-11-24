@@ -10,4 +10,16 @@ public class PricebookRepositoryTest {
 
         System.assert(standardPricebook != null, 'Deveria existir um pricebook padrão');
     }
+
+    @isTest
+    public static void obterPricebookDeRenovacaoTest() {
+        Pricebook2 catalogoRenovacao = new Pricebook2();
+        catalogoRenovacao.Name = 'Renovação';
+        catalogoRenovacao.IsActive = true;
+        insert catalogoRenovacao;
+
+        catalogoRenovacao = new PricebookRepository().obterPricebookDeRenovacao();
+
+        System.assert(catalogoRenovacao != null, 'Deveria existir um pricebook de renovação');
+    }
 }
