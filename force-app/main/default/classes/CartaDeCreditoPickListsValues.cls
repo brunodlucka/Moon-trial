@@ -7,4 +7,8 @@ public class CartaDeCreditoPickListsValues {
      public static final String DOWNGRADE_PLANO = 'Downgrade de plano';
      public static final String INDICACOES = 'Indicações';
      // Origem__c
+
+     // Status__c
+     public static final String VALIDA = 'Válida';
+     // Status__c
 }

@@ -971,6 +971,16 @@ public without sharing class TestUtils {
                 LIMIT 1];
     }
 
+    public static Resgate_de_Credito__c obterPrimeiroResgateDeCreditoEncontrado() {
+        return [SELECT Id,
+                        Conta__c,
+                        Carta_de_credito__c,
+                        Resgate__c,
+                        Valor_resgatado__c
+                FROM Resgate_de_Credito__c
+                LIMIT 1];
+    }
+
     public static Case obterPrimeiroCasoEncontrado() {
         return [SELECT Id,
                 CaseNumber,
