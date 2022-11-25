@@ -303,4 +303,17 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND SBQQ__Contract__r.Status =: ContratoFilhoPickListsValues.ATIVO 
                 AND SBQQ__Contract__r.EndDate >=: Date.Today()];
     }
+
+    public List<SBQQ__Subscription__c> obterPorProductItem(List<String> productItemIds){
+        return [SELECT 
+                    id,
+                	Name,
+					SBQQ__ProductName__c,
+                	SBQQ__Quantity__c,
+                    SBQQ__QuoteLine__r.IdVindiItemAssinatura__c
+                FROM SBQQ__Subscription__c 
+                WHERE SBQQ__QuoteLine__r.IdVindiItemAssinatura__c IN: productItemIds
+                AND Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
+
 }

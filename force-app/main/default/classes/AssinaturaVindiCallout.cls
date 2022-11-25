@@ -261,6 +261,14 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
     public Integer id { get; set; }
     public String status { get; set; }
     public Product product {get; set; }
+      
+    public Decimal obterValorTotalDesconto() {
+        Decimal descontoTotal = 0;
+        for(Discount desconto : discounts) {
+            descontoTotal += desconto.amount;
+        }
+        return descontoTotal;
+     }
   }
 
   public class Product {
