@@ -165,7 +165,7 @@ export default class FiltroListagemDeHoteis extends LightningElement {
                 this.categoriaMaxSelecionada.push(categoriaEncontrada);
             }
             else {
-                this.amenidadesHotelSelecionadas.splice (
+                this.categoriaMaxSelecionada.splice (
                     this.categoriaMaxSelecionada.findIndex(categoria => categoria.codigo === categoriaEncontrada.codigo), 
                     REMOVER_UM_ELEMENTO
                 );
