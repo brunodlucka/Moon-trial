@@ -5,6 +5,14 @@ public class CartaDeCreditoPickListsValuesTest {
     public static void acertarConstantesTest() {
         // Origem__c
         System.assertEquals('Cancelamento', CartaDeCreditoPickListsValues.CANCELAMENTO);
+        System.assertEquals('Redução de diárias', CartaDeCreditoPickListsValues.REDUCAO_DIARIAS);
+        System.assertEquals('Upgrade de plano', CartaDeCreditoPickListsValues.UPGRADE_PLANO);
+        System.assertEquals('Downgrade de plano', CartaDeCreditoPickListsValues.DOWNGRADE_PLANO);
+        System.assertEquals('Indicações', CartaDeCreditoPickListsValues.INDICACOES);
         // Origem__c
+
+        // Status__c
+        System.assertEquals('Válida', CartaDeCreditoPickListsValues.VALIDA);
+        // Status__c
     }
 }

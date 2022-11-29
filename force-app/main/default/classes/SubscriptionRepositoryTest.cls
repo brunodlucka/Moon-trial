@@ -80,4 +80,15 @@ public class SubscriptionRepositoryTest {
         SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorCotacao(quote.Id);
         System.assert(assinatura != null);
     }
+
+    @isTest
+    static void obterPorProductItemTest(){
+        
+        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
+        // SubscriptionRepository repo = new SubscriptionRepository();
+
+        // List<SBQQ__Subscription__c> assinaturasResposta = repo.obterPorProductItem(new List<Id> {quoteLine.Id_Assinatura_Vindi__c});
+
+        System.assert(assinaturasResposta.size() > 0);
+    }
 }

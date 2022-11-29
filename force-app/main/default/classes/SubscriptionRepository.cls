@@ -66,6 +66,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                     SBQQ__QuoteLine__r.SBQQ__Quote__c,
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+                	SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                	SBQQ__OriginalQuoteLine__r.TransNum__c,
                     CreatedDate
                 FROM SBQQ__Subscription__c WHERE Id IN: subscriptionIds
                 ORDER BY SBQQ__Product__r.Valor_Maximo__c];

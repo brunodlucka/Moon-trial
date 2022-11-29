@@ -272,4 +272,12 @@
         <shortDescription>Texto de conferir dados da reserva</shortDescription>
         <value>Confira os dados da sua reserva:</value>
     </labels>
+    <labels>
+        <fullName>assuntoEmailDescontoManual</fullName>
+        <categories>Assuntos de Email</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>assuntoEmailDescontoManual</shortDescription>
+        <value>[Montreal Viagens] Seu desconto foi aplicado!</value>
+    </labels>
 </CustomLabels>

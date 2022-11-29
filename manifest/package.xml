@@ -1,9 +1,38 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>AssinaturaVindiCallout</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoRepository</members>
+		<members>CaseRepository</members>
+		<members>CriarCartaDeCreditoSAPUseCase</members>
+		<members>DescontoManualAssinaturaDTO</members>
 		<members>EfetuarDescontoManualAssController</members>
 		<members>EfetuarDescontoManualAssUseCase</members>
+		<members>ObterAssinaturasDescontoManualController</members>
+		<members>ResgateDeCreditoFactory</members>
+		<members>ResgateFactory</members>
+		<members>ResgateTipoDeRegistro</members>
+		<members>SubscriptionRepository</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Carta_de_Credito__c.TransNum_SAP__c</members>
+		<members>Resgate__c.Assinatura__c</members>
+		<members>Resgate__c.Quantidade_de_ciclos_descontados__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>assuntoEmailDescontoManual</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Utilizacao_Manual_Cartas_Credito</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>ModeloDeEmailDescontoManual</members>
+		<name>StaticResource</name>
 	</types>
 	<version>55.0</version>
 </Package>

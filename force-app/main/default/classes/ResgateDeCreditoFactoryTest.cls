@@ -47,6 +47,24 @@ public class ResgateDeCreditoFactoryTest {
         System.assertEquals(128.0, resgateCredito.Valor_resgatado__c);
         System.Assert(resgateCredito != null);
     }
+
+    @isTest
+    static void criarResgateDeCreditoParaDescontoManualTest(){
+        Carta_de_Credito__c cartaCredito = TestUtils.oterPrimeiraCartaDeCreditoEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+		ResgateDeCreditoFactory.ParametrosResgateCredito parametros = new ResgateDeCreditoFactory.ParametrosResgateCredito();
+
+        parametros.cartaCredito = cartaCredito;
+        parametros.resgate = resgate;
+
+        Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCreditoParaDescontoManual(parametros);
+
+        insert resgateCredito;
+
+        resgateCredito = [SELECT Id, Carta_de_Credito__c, Resgate__c FROM Resgate_de_Credito__c];
+
+        System.assert(resgateCredito != null);
+    }
     
      @isTest
     static void criarResgateDeCreditoParaReducaoTest() {

@@ -20,6 +20,15 @@ public class ResgateDeCreditoFactory {
         }
         return resgateCredito;
     }
+    
+    public Resgate_de_Credito__c criarResgateDeCreditoParaDescontoManual(ParametrosResgateCredito parametros) {
+        Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c();
+        resgateCredito.Conta__c = parametros.cartaCredito.Conta__c;
+        resgateCredito.Carta_de_credito__c = parametros.cartaCredito.Id;
+        resgateCredito.Resgate__c = parametros.resgate.Id;
+        resgateCredito.Valor_resgatado__c = parametros.valorResgatado;
+        return resgateCredito;
+    }
 
     public class ParametrosResgateCredito {
         public Carta_de_Credito__c cartaCredito;
@@ -28,6 +37,7 @@ public class ResgateDeCreditoFactory {
         public Integer novaQntdContratada;
         public Integer cicloAtual;
         public Integer totalCiclos;
+        public Decimal valorResgatado;
     }
 
     public Integer calcularCiclosRestantes(Integer cicloAtual, Integer totalCiclos) {

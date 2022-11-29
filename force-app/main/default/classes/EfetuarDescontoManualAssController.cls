@@ -16,7 +16,11 @@ public class EfetuarDescontoManualAssController {
     
     public class FlowInput {
         @InvocableVariable
-        public String IdAssinatura;
+        public String idAssinatura;
+        @InvocableVariable
+        public String idCaso;
+        @InvocableVariable
+        public String idCartaDeCredito;
         @InvocableVariable
         public Decimal valorCartaCredito;
         @InvocableVariable
@@ -27,7 +31,9 @@ public class EfetuarDescontoManualAssController {
         public EfetuarDescontoManualAssUseCase.Parametros montarParametros() {
             EfetuarDescontoManualAssUseCase.Parametros param = new EfetuarDescontoManualAssUseCase.Parametros();
             param.ciclosDescontados = ciclosDescontados;
-            param.IdAssinatura = IdAssinatura;
+            param.idAssinatura = IdAssinatura;
+            param.idCaso = IdCaso;
+            param.idCartaDeCredito = IdCartaDeCredito;
             param.valorCartaCredito = valorCartaCredito;
             param.valorProximaMensalidade = valorProximaMensalidade;
             return param;
