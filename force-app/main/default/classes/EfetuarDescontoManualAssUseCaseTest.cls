@@ -47,10 +47,7 @@ public class EfetuarDescontoManualAssUseCaseTest {
         insert caso;
 
         Carta_de_Credito__c cartaDeCredito = CriarCartaDeCreditoSAPUseCaseFixtures.criarCartaDeCredito('Redução de diárias', caso.Id, conta.Id, assinatura.Id);
-<<<<<<< HEAD
         cartaDeCredito.Data_de_emissao__c = Date.today();
-=======
->>>>>>> c4f35296fc77d9fdde82e0f42dc6abef0e2957d5
         insert cartaDeCredito;
     }
 
@@ -73,16 +70,9 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-<<<<<<< HEAD
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         Carta_de_Credito__c carta = [SELECT Id, Valor_disponivel__c, Conta__c, Status__c FROM Carta_de_Credito__c LIMIT 1];
-=======
-        System.debug('valor total líquido da assinatura >>>> ' + assinatura.Valor_Total_Liquido_da_Assinatura__c);
-
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-        Carta_de_Credito__c carta = [SELECT Id, Valor_disponivel__c FROM Carta_de_Credito__c LIMIT 1];
->>>>>>> c4f35296fc77d9fdde82e0f42dc6abef0e2957d5
 
         EfetuarDescontoManualAssUseCase.Parametros parametros = new EfetuarDescontoManualAssUseCase.Parametros();
         parametros.IdAssinatura = assinatura.Id;
@@ -94,10 +84,7 @@ public class EfetuarDescontoManualAssUseCaseTest {
 
         Test.startTest();
         new EfetuarDescontoManualAssUseCase(parametros).iniciar();
-<<<<<<< HEAD
         Integer quantidadeDeCalloutEnviados = Limits.getCallouts();
-=======
->>>>>>> c4f35296fc77d9fdde82e0f42dc6abef0e2957d5
         Test.stopTest();
 
         assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
@@ -106,7 +93,6 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
         List<Log__c> logs = [SELECT Id, Tipo__c, Excecao__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
 
-<<<<<<< HEAD
         System.assertEquals(8.93, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
 
@@ -120,12 +106,3 @@ public class EfetuarDescontoManualAssUseCaseTest {
         System.assertEquals(3, quantidadeDeCalloutEnviados);
     }
 }
-=======
-        System.debug('desconto da ass >>>> ' + assinatura.SBQQ__Discount__c);
-        System.debug('status do caso >>>> ' + caso.Status);
-        System.debug('resgate >>>> ' + resgate);
-        System.debug('resgateDeCredito >>>> ' + resgateDeCredito);
-        System.debug('logs >>>> ' + logs);
-    }
-}
->>>>>>> c4f35296fc77d9fdde82e0f42dc6abef0e2957d5
