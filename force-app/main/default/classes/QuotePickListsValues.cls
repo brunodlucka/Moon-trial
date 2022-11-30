@@ -2,6 +2,7 @@ public class QuotePickListsValues {
 
     // SBQQ__Status__c
     public static final String APROVADA = 'Approved';
+    public static final String DRAFT = 'Draft';
     public static final String ADICAO_DIARIAS= 'Adição de Diárias';
     // SBQQ__Status__c
 

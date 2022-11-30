@@ -24,7 +24,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         opt.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
         opt.Carencia__c = '1 Parcela';
         insert opt;
-        
+
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         Request_Parameters__c request = new Request_Parameters__c ();
         request.Name = 'AdicionarProdutoNaAssinaturaVindi';
@@ -41,7 +41,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         requests.add(request);
-        
+
         request = new Request_Parameters__c();
         request.Name = 'LoginSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
@@ -52,7 +52,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         request.Password_Login_SAP__c = 'Jarvis';
         request.Company_DB_Login_SAP__c = 'J@rv15@GM';
         requests.add(request);
-        
+
         request = new Request_Parameters__c ();
         request.Name = 'ConsultaItensAssinaturaSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/items';
@@ -61,14 +61,14 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         request.TimeOut__c = 20000;
         requests.add(request);
 
- 		request = new Request_Parameters__c();
+        request = new Request_Parameters__c();
         request.Name = 'CriarAssinaturaSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         requests.add(request);
-        
+
         request = new Request_Parameters__c();
         request.Name = 'CriarParcelaSAP';
         request.Endpoint__c = '/Invoices';
@@ -77,7 +77,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
         requests.add(request);
-        
+
         insert requests;
 
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
@@ -102,36 +102,44 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
 
     @isTest
     static void adicionarDiariasDentroDoLimiteTest() {
-    MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        StaticResourceCalloutMock addProdutos = new StaticResourceCalloutMock();
-        addProdutos.setStaticResource('PutProductItemsResource');
-        multiStaticMock.addRequestMock('https://sandbox-app.vindi.com.br/api/v1/product_items', addProdutos);
-
-        StaticResourceCalloutMock addDescontos = new StaticResourceCalloutMock();
-        addDescontos.setStaticResource('PostDiscountResource');
-        multiStaticMock.addRequestMock('https://sandbox-app.vindi.com.br/api/v1/discounts', addDescontos);
-        
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
-        mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);
-        
-        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
-        mockAssinatura.setStaticResource('PostAssinaturaSAPResource');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
-        
-        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        mockParcela.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);     
+        criarMocksDeSucesso();
 
         Id catalogoId = Test.getStandardPricebookId();
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
+        contrato.SBQQ__Opportunity__c = op.Id;
+        contrato.SBQQ__Quote__c = quote.Id;
+
+        Test.startTest();
+        Test.enableChangeDataCapture();
+        insert contrato;
+        Test.getEventBus().deliver();
+        Test.stopTest();
+   
+        Contract contratoAtualizado = [SELECT Id, Id_Assinatura_SAP__C FROM Contract LIMIT 1];        
+        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
+        
+        System.assertEquals('5015660', quoteLine.DocEntry__c);
+        System.assertEquals('4319244', quoteLine.DocNum__c);
+        System.assertEquals('7245385', quoteLine.TransNum__c);     
+        System.assert(quoteLine.IdVindiItemAssinatura__c == '813381');
+        System.assert(quoteLine.IdVindiItemAssinaturaDesconto__c == '73563');
+        System.assertEquals('620783', contratoAtualizado.ID_Assinatura_SAP__c);
+    }
+
+    @isTest
+    static void antecipacaoDeRenovacaoDentroDoLimiteTest() {
+        criarMocksDeSucesso();
+
+        Id catalogoId = Test.getStandardPricebookId();
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        op.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+        update op;
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -187,6 +195,35 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
 
         List<Log__c> logs = [SELECT ID FROM Log__c];
         System.assert(logs.size()>0);
+    }
+
+    private static void criarMocksDeSucesso() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+        StaticResourceCalloutMock addProdutos = new StaticResourceCalloutMock();
+        addProdutos.setStaticResource('PutProductItemsResource');
+        multiStaticMock.addRequestMock('https://sandbox-app.vindi.com.br/api/v1/product_items', addProdutos);
+
+        StaticResourceCalloutMock addDescontos = new StaticResourceCalloutMock();
+        addDescontos.setStaticResource('PostDiscountResource');
+        multiStaticMock.addRequestMock('https://sandbox-app.vindi.com.br/api/v1/discounts', addDescontos);
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
+        mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);
+
+        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
+        mockAssinatura.setStaticResource('PostAssinaturaSAPResource');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }
 
 }

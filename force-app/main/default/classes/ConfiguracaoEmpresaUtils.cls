@@ -56,6 +56,7 @@ public class ConfiguracaoEmpresaUtils {
     public static final String HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel_Reserva_Clube_Montreal').getRecordTypeId();
 
     //Tipos de registro Oportunidade
+    public static final String PADRAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Padrao').getRecordTypeId();
     public static final String RENOVACAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Renovacao').getRecordTypeId();
 
     //Tipos de registro Resgate

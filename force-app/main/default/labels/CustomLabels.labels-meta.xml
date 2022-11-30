@@ -280,4 +280,20 @@
         <shortDescription>assuntoEmailDescontoManual</shortDescription>
         <value>[Montreal Viagens] Seu desconto foi aplicado!</value>
     </labels>
+    <labels>
+        <fullName>msgAguardeAplicarFiltros</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem de spinner para aguardar a aplicação dos filtros</shortDescription>
+        <value>Aguarde, aplicando filtros...</value>
+    </labels>
+    <labels>
+        <fullName>msgAguardeCarregarQuartos</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem de spinner para aguardar o carregamento dos quartos</shortDescription>
+        <value>Aguarde, carregando quartos...</value>
+    </labels>
 </CustomLabels>
