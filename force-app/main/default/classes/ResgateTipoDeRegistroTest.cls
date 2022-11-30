@@ -1,0 +1,20 @@
+@isTest
+public class ResgateTipoDeRegistroTest {
+
+    private static RecordType obterTipoDeRegistro(String developerName) {
+        return [
+            SELECT Id FROM RecordType WHERE SobjectType = 'Resgate__c' AND DeveloperName =: developerName
+        ];
+    }
+
+    @isTest
+    public static void deveConterTiposDeRegistroValidos (){
+        RecordType conversao = obterTipoDeRegistro('Conversao');
+        RecordType descontoMensalidade = obterTipoDeRegistro('Desconto_em_Mensalidade');
+        RecordType reservaClubeMontreal = obterTipoDeRegistro('Reserva_Clube_Montreal');
+
+        System.assertEquals(ResgateTipoDeRegistro.CONVERSAO, conversao.Id);
+        System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, descontoMensalidade.Id);
+        System.assertEquals(ResgateTipoDeRegistro.RESERVA, reservaClubeMontreal.Id);
+    }
+}

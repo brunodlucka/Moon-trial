@@ -70,11 +70,9 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        System.debug('valor total líquido da assinatura >>>> ' + assinatura.Valor_Total_Liquido_da_Assinatura__c);
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         Carta_de_Credito__c carta = [SELECT Id, Valor_disponivel__c, Conta__c, Status__c FROM Carta_de_Credito__c LIMIT 1];
-        System.debug('carta >>>> ' + carta);
 
         EfetuarDescontoManualAssUseCase.Parametros parametros = new EfetuarDescontoManualAssUseCase.Parametros();
         parametros.IdAssinatura = assinatura.Id;
@@ -94,12 +92,6 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
         List<Log__c> logs = [SELECT Id, Tipo__c, Excecao__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
-
-        System.debug('desconto da ass >>>> ' + assinatura.SBQQ__Discount__c);
-        System.debug('status do caso >>>> ' + caso.Status);
-        System.debug('resgate >>>> ' + resgate);
-        System.debug('resgateDeCredito >>>> ' + resgateDeCredito);
-        System.debug('logs >>>> ' + logs);
 
         System.assertEquals(8.93, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);

@@ -9,6 +9,7 @@ public class EfetuarDescontoManualAssController {
             new EfetuarDescontoManualAssUseCase(paramUseCase).iniciar();
         }catch(Exception ex) {
             new Log().excecao(ex);
+            System.debug('excecão ex >>>'+ex.getMessage());
             return new List<FlowOutput>{new FlowOutput().falha()};
         }
         return new List<FlowOutput>{new FlowOutput().sucesso()};

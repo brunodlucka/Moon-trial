@@ -89,6 +89,51 @@ public with sharing class EfetuarDescontoManualAssControllerTest {
         Test.startTest();
         List<EfetuarDescontoManualAssController.FlowOutput> outputs = EfetuarDescontoManualAssController.iniciar(inputs);
         Test.stopTest();
-        System.debug('outputs >>>>' +outputs);
+
+        List<Log__c> logs = [SELECT Id, Excecao__c, Tipo__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
+
+        System.assertEquals('sucesso', outputs.get(0).status, 'Deveria ter retornado sucesso!');
+    }
+
+    @isTest
+    public static void deveEfetuarDescontoManualComFalhaTest(){
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockDescontoVindi = new StaticResourceCalloutMock();
+        mockDescontoVindi.setStaticResource('PostDiscountResource');
+        multiStaticMock.addRequestMock('callout:Vindi/discounts', mockDescontoVindi);
+
+        StaticResourceCalloutMock mockLoginSap = new StaticResourceCalloutMock();
+        mockLoginSap.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('callout:SAP/Login', mockLoginSap);
+
+        StaticResourceCalloutMock mockReconciliacaoSap = new StaticResourceCalloutMock();
+        mockReconciliacaoSap.setStaticResource('PostReconciliacaoSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/InternalReconciliations', mockReconciliacaoSap);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Carta_de_Credito__c cartaCredito = TestUtils.oterPrimeiraCartaDeCreditoEncontrada();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+        Decimal valorDaCarta = cartaCredito.Valor_disponivel__c;
+        Decimal valorAssProximaMensalidade = 109.80;
+        Integer ciclosDesc = 4;
+
+        List<EfetuarDescontoManualAssController.FlowInput> inputs = new List<EfetuarDescontoManualAssController.FlowInput>();
+        EfetuarDescontoManualAssController.FlowInput input = new EfetuarDescontoManualAssController.FlowInput();
+        input.valorCartaCredito = valorDaCarta;
+        input.valorProximaMensalidade = valorAssProximaMensalidade;
+        input.ciclosDescontados = ciclosDesc;
+
+        inputs.add(input);
+
+        Test.startTest();
+        List<EfetuarDescontoManualAssController.FlowOutput> outputs = EfetuarDescontoManualAssController.iniciar(inputs);
+        Test.stopTest();
+
+        List<Log__c> logs = [SELECT Id, Excecao__c, Tipo__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
+
+        System.assertEquals('falha', outputs.get(0).status, 'Deveria ter retornado falha!');
     }
 }
