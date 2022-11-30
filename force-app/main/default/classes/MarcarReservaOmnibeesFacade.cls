@@ -404,17 +404,41 @@ public class MarcarReservaOmnibeesFacade {
         public List<HospedesOmnibees> getQuartos(){
             return hospedesDosQuartos;
         }
+
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
         }
+
         public Boolean getIsModify(){
             return isModify;
         }
+
         public String getNumeroDaReserva(){
             return numeroDaReserva;
-        }   
+        }
+
         public String getNumeroDoQuarto(){
             return numeroDoQuarto;
+        }
+
+        public Integer getNumeroDaPagina() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public String getIdentificadorDaResposta() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> getAmenidadesDoHotel() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> getAmenidadesDosQuartos() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<Integer> getRegimesDeAlimentacao() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
         }
     }
 
