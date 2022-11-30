@@ -112,7 +112,11 @@ public class EfetuarDescontoManualAssUseCase {
         string srcObjAbsCartaDeCredito = this.cartaCredito.DocEntry_SAP__c;
         comando.srcObjAbsCartaDeCredito = String.isNotBlank(srcObjAbsCartaDeCredito) ? Integer.valueOf(srcObjAbsCartaDeCredito) : 0;
         
+<<<<<<< HEAD
         string transIdCartaDeCredito = this.cartaCredito.TransNum_SAP__c;
+=======
+        string transIdCartaDeCredito = this.cartaCredito.TransNum_para_diarias_utilzadas__c;
+>>>>>>> c4f35296fc77d9fdde82e0f42dc6abef0e2957d5
         comando.transIdCartaDeCredito = String.isNotBlank(transIdCartaDeCredito) ? Integer.valueOf(transIdCartaDeCredito) : 0;
         
         return comando;
