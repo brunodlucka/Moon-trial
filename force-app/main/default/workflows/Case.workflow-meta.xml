@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_aprovado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>1</literalValue>
+        <name>Atualizar desconto aprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_negado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>0</literalValue>
+        <name>Atualizar desconto negado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_aprovadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status aprovadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_rejeitadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status rejeitadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>
