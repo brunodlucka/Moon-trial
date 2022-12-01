@@ -1,111 +1,157 @@
 <!-- sldsValidatorIgnore -->
 <template>
-    <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
-        <div class="slds-modal__container">
-            <div class="slds-modal__content modal-quadrado margemModal">
-                <div class="slds-is-absolute slds-p-right_large" style="right: 0;">
+    <lightning-layout-item size="12" class="slds-p-bottom_xx-small">
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
                     <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
-                        title="Fechar" onclick={botaoPreencherDepois}>
-                        <lightning-icon icon-name="utility:close" alternative-text="Fechar" size="small" label="Fechar">
+                        onclick={botaoPreencherDepois}>
+                        <lightning-icon icon-name="utility:close" 
+                                        alternative-text="Fechar" 
+                                        variant="inverse"
+                                        label="Fechar"
+                                        title="Fechar">
                         </lightning-icon>
                         <span class="slds-assistive-text">Fechar</span>
                     </button>
-                </div>
-                <div class="slds-grid slds-wrap">
-                    <div class="slds-col">
-                        <div class="logo-montreal">
-                            <img src={images.LogoMontrealHorizontalSemBorda} style="width: 10.5rem;">
-                        </div>
-                    </div>
-                    <div class="slds-col margemTexto">
-                        <div class="icone-com-texto slds-p-vertical_large">
-                            <img src={images.GreenCheck} style="width: 2rem;">
-                            <p class="texto-grande slds-p-left_x-small" style="word-break: break-word;">
-                                <span style="white-space: nowrap;">
-                                    {labels.modalConfirmacaoReservaReserva}&nbsp;
-                                </span>
-                                <span style="color: #3DBF00; white-space: nowrap;">
-                                    {labels.modalConfirmacaoReservaConfirmada}&nbsp;
-                                </span>
-                                <span style="white-space: nowrap;">
-                                    {labels.modalConfirmacaoReservaComSucesso}
-                                </span>
-                            </p>
-                        </div>
-                        <p class="slds-p-vertical_x-small texto-medio">
-                            {detalhesDoHotel.nomeDoHotel}
-                        </p>
-                        <div class="icone-com-texto slds-p-bottom_xx-small ocultarMobile">
-                            <img src={images.IconeLocalizacao} class="slds-p-vertical_x-small slds-var-p-horizontal_xx-small">
-                            <p class="texto-pequeno">{detalhesDoHotel.enderecoDoHotel},
-                                {detalhesDoHotel.cidadeDoHotel}/{detalhesDoHotel.estadoDoHotel},
-                                {detalhesDoHotel.paisDoHotel}</p>
-                        </div>
-                        <div class="slds-grid slds-wrap">
-                            <div class="slds-col slds-p-right_large" style="flex-grow: 0;">
-                                <div class="icone-com-texto">
-                                    <img src={images.IconeCalendario} class="slds-p-around_xx-small">
-                                    <p class="texto-pequeno">
-                                        {checkin} - {checkout}
-                                    </p>
-                                </div>
+
+                <div class="slds-modal__content modal-quadrado margemModal">
+
+                    <lightning-layout multiple-rows>
+
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3">
+                            <div class="logo-montreal">
+                                <img src={images.LogoMontrealHorizontalSemBorda} style="width: 10.5rem;">
                             </div>
-                            <div class="slds-col">
-                                <div class="icone-com-texto slds-p-bottom_x-small">
-                                    <img src={images.IconePessoa} class="slds-p-around_xx-small">
-                                    <p class="texto-pequeno">
-                                        {hospedesAdultos} {labels.modalConfirmacaoReservaAdultos} - {hospedesCriancas}
-                                        {labels.modalConfirmacaoReservaCriancas} - {quantidadeQuartos}
-                                        {labels.modalConfirmacaoReservaQuartos}
+                        </lightning-layout-item>
+
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="9" large-device-size="9" class="margemTexto">
+                            <lightning-layout multiple-rows>
+
+                                <!-- Somente desktop e tablet -->
+                                <lightning-layout-item size="12" class="icone-com-texto margem-reserva-confirmada slds-show_medium">
+                                    <img src={images.GreenCheck} style="width: 2rem;">
+                                    <p class="texto-grande slds-p-left_x-small" style="word-break: break-word;">
+                                        <span style="white-space: nowrap;">
+                                            {labels.modalConfirmacaoReservaReserva}&nbsp;
+                                        </span>
+                                        <span style="color: #3DBF00; white-space: nowrap;">
+                                            {labels.modalConfirmacaoReservaConfirmada}&nbsp;
+                                        </span>
+                                        <span style="white-space: nowrap;">
+                                            {labels.modalConfirmacaoReservaComSucesso}
+                                        </span>
                                     </p>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="slds-p-vertical_xx-small texto-medio">
-                            {labels.modalConfirmacaoReservaConsumo}
-                            <span style="color: #BF0000;">
-                                &nbsp;{quantidadeDiarias}&nbsp;
-                                <template if:true={diariaSingular}>
-                                    {labels.modalConfirmacaoReservaDiaria}&nbsp;
-                                </template>
-                                <template if:false={diariaSingular}>
-                                    {labels.modalConfirmacaoReservaDiarias}&nbsp;
-                                </template>
-                                <template if:true={assinaturaSingular}>
-                                    {labels.modalConfirmacaoReservaAssinatura}
-                                </template>
-                                <template if:false={assinaturaSingular}>
-                                    {labels.modalConfirmacaoReservaAssinaturas}
-                                </template>
-                            </span>
-                        </p>
-                        <p class="slds-p-top_medium texto-pequeno">
-                            {labels.modalConfirmacaoReservaInformacoesHospedes}</p>
-                    </div>
-                    <div class="slds-col slds-size_1-of-1 slds-align_absolute-center slds-p-top_x-small">
-                        <lightning-layout multiple-rows>
-                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6">
-                                <span class="slds-p-around_x-small">
-                                    <button onclick={botaoPreencherDepois}
-                                    class="slds-button slds-button_neutral botao-preencher">
-                                    {labels.modalConfirmacaoReservaPreencherDepois}
-                                    </button>
-                                </span>
-                            </lightning-layout-item>
-                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
-                                class="espacamento"> 
-                                <span class="slds-p-around_x-small">
-                                    <!-- Navegação a ser acrescentada posteriormente em outra US -->
-                                    <button class="slds-button slds-button_destructive botao-informar">
-                                        {labels.modalConfirmacaoReservaInformarHospedes}
-                                    </button>
-                                </span>
-                            </lightning-layout-item>
+                                </lightning-layout-item>
+                                <!-- FIM - Somente desktop e tablet -->
+
+                                <!-- Somente mobile -->
+                                <lightning-layout-item size="12" class="icone-com-texto margem-reserva-confirmada slds-hide_medium">
+                                    <img src={images.GreenCheck} style="width: 2rem;">
+                                    <p class="texto-grande slds-p-left_x-small">
+                                        {labels.modalConfirmacaoReservaReserva}
+                                        &nbsp;{labels.modalConfirmacaoReservaConfirmada}
+                                        &nbsp;{labels.modalConfirmacaoReservaComSucesso}
+                                    </p>
+                                </lightning-layout-item>
+                                <!-- FIM - Somente mobile -->
+
+                                <lightning-layout-item size="12">
+                                    <p class="slds-p-vertical_x-small texto-medio">
+                                        {detalhesDoHotel.nomeDoHotel}
+                                    </p>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12" class="icone-com-texto slds-p-bottom_xx-small ocultarMobile">
+                                    <img src={images.IconeLocalizacao} class="slds-p-vertical_x-small slds-var-p-horizontal_xx-small">
+                                    <p class="texto-pequeno">{detalhesDoHotel.enderecoDoHotel},
+                                        {detalhesDoHotel.cidadeDoHotel}/{detalhesDoHotel.estadoDoHotel},
+                                        {detalhesDoHotel.paisDoHotel}
+                                    </p>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="5" large-device-size="5">
+                                    <div class="slds-col" style="flex-grow: 0;">
+                                        <div class="icone-com-texto">
+                                            <img src={images.IconeCalendario} class="slds-p-around_xx-small">
+                                            <p class="texto-pequeno">
+                                                {checkin} - {checkout}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="7" large-device-size="7">
+                                    <div class="slds-col">
+                                        <div class="icone-com-texto slds-p-bottom_x-small">
+                                            <img src={images.IconePessoa} class="slds-p-around_xx-small">
+                                            <p class="texto-pequeno">
+                                                {hospedesAdultos} {labels.modalConfirmacaoReservaAdultos} - {hospedesCriancas}
+                                                {labels.modalConfirmacaoReservaCriancas} - {quantidadeQuartos}
+                                                {labels.modalConfirmacaoReservaQuartos}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12">
+                                    <p class="slds-p-vertical_xx-small texto-medio">
+                                        {labels.modalConfirmacaoReservaConsumo}
+                                        <span style="color: #BF0000;">
+                                            &nbsp;{quantidadeDiarias}&nbsp;
+                                            <template if:true={diariaSingular}>
+                                                {labels.modalConfirmacaoReservaDiaria}&nbsp;
+                                            </template>
+                                            <template if:false={diariaSingular}>
+                                                {labels.modalConfirmacaoReservaDiarias}&nbsp;
+                                            </template>
+                                            <template if:true={assinaturaSingular}>
+                                                {labels.modalConfirmacaoReservaAssinatura}
+                                            </template>
+                                            <template if:false={assinaturaSingular}>
+                                                {labels.modalConfirmacaoReservaAssinaturas}
+                                            </template>
+                                        </span>
+                                    </p>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="12">
+                                    <p class="slds-p-top_medium texto-pequeno">
+                                        {labels.modalConfirmacaoReservaInformacoesHospedes}
+                                    </p>
+                                </lightning-layout-item>
+
+                            </lightning-layout>
+                        </lightning-layout-item>
+
+                        <lightning-layout-item size="12">
+                            <lightning-layout multiple-rows horizontal-align="center" class="slds-p-top_x-small">
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
+                                    class="alinhar-direita">
+                                    <span class="slds-p-around_x-small">
+                                        <button onclick={botaoPreencherDepois}
+                                                class="slds-button slds-button_neutral botao-preencher">
+                                                {labels.modalConfirmacaoReservaPreencherDepois}
+                                        </button>
+                                    </span>
+                                </lightning-layout-item>
+                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
+                                    class="espacamento"> 
+                                    <span class="slds-p-around_x-small">
+                                        <!-- Navegação a ser acrescentada posteriormente em outra US -->
+                                        <button class="slds-button slds-button_destructive botao-informar">
+                                            {labels.modalConfirmacaoReservaInformarHospedes}
+                                        </button>
+                                    </span>
+                                </lightning-layout-item>
+                            </lightning-layout>
+                        </lightning-layout-item>
+
                     </lightning-layout>
-                    </div>
                 </div>
             </div>
-        </div>
-    </section>
-    <div class="slds-backdrop slds-backdrop_open"></div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </lightning-layout-item>
+
 </template>

@@ -118,8 +118,6 @@ img {
     .galeria {
         display: grid;
         grid-auto-rows: 160px;
-        grid-auto-flow: dense;
-        grid-template-columns: 1fr; 
     }
 
     .galeria img {
