@@ -108,6 +108,10 @@ const converterParaFormatoAmericano = (date) => {
     return date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate()
 }
 
+const converterParaFormatoBrasileiro = (date) => {
+    return date.toLocaleString([], { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+}
+
 const obterDataAtual = () => {
     let currentYear = new Date().getFullYear();
     let currentMonth = new Date().getMonth();
@@ -123,4 +127,4 @@ const addDays = (date, days) => {
     return copy
   }
 
-export { cpfValido, tokenizarCartaoDeCredito, obterDataAtual, converterParaFormatoAmericano, addDays }
+export { cpfValido, tokenizarCartaoDeCredito, obterDataAtual, converterParaFormatoAmericano, addDays, converterParaFormatoBrasileiro }

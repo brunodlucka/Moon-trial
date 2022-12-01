@@ -29,9 +29,11 @@
                     <lightning-layout multiple-rows>
 
                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="3"
-                            large-device-size="3" class="slds-p-around_small">
-                            <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel" 
+                            large-device-size="3" class="slds-p-bottom_small">
+                            <div class="galeria">
+                                <img src={hotel.urlDaImagemDoHotel} alt="&nbsp;Imagem do hotel" 
                                 onclick={handleClick} data-indice-do-hotel={indiceDoHotel}>
+                            </div>
                         </lightning-layout-item>
 
                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="7"
