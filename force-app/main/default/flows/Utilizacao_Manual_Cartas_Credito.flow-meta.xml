@@ -3,8 +3,8 @@
     <actionCalls>
         <name>EfetuarDescontoManualAssControllerAction</name>
         <label>EfetuarDescontoManualAssControllerAction</label>
-        <locationX>831</locationX>
-        <locationY>540</locationY>
+        <locationX>270</locationX>
+        <locationY>1718</locationY>
         <actionName>EfetuarDescontoManualAssController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -52,8 +52,8 @@
     <actionCalls>
         <name>ObterAssinaturasDescontoManualControllerAction</name>
         <label>ObterAssinaturasDescontoManualControllerAction</label>
-        <locationX>286</locationX>
-        <locationY>476</locationY>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
         <actionName>ObterAssinaturasDescontoManualController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -83,8 +83,8 @@
     <assignments>
         <name>Encontrou_Assinatura_Assigment</name>
         <label>Encontrou Assinatura Assigment</label>
-        <locationX>826</locationX>
-        <locationY>53</locationY>
+        <locationX>270</locationX>
+        <locationY>1358</locationY>
         <assignmentItems>
             <assignToReference>AssinaturaDTO</assignToReference>
             <operator>Assign</operator>
@@ -109,8 +109,8 @@
     <decisions>
         <name>FormaDeUtilizacaoCartaCredito</name>
         <label>FormaDeUtilizacaoCartaCredito</label>
-        <locationX>64</locationX>
-        <locationY>405</locationY>
+        <locationX>380</locationX>
+        <locationY>638</locationY>
         <defaultConnector>
             <targetReference>ReembolsoTextWarning</targetReference>
         </defaultConnector>
@@ -134,8 +134,8 @@
     <decisions>
         <name>isAssinaturaProcurada</name>
         <label>isAssinaturaProcurada</label>
-        <locationX>616</locationX>
-        <locationY>53</locationY>
+        <locationX>468</locationX>
+        <locationY>1238</locationY>
         <defaultConnector>
             <targetReference>encontrarAssinaturaDTO</targetReference>
         </defaultConnector>
@@ -159,8 +159,8 @@
     <decisions>
         <name>Status_do_Processo</name>
         <label>Status do Processo</label>
-        <locationX>981</locationX>
-        <locationY>642</locationY>
+        <locationX>270</locationX>
+        <locationY>1838</locationY>
         <defaultConnector>
             <targetReference>ErroAoExecutarAcao</targetReference>
         </defaultConnector>
@@ -184,8 +184,8 @@
     <decisions>
         <name>Status_do_Processo_0</name>
         <label>Status do Processo</label>
-        <locationX>446</locationX>
-        <locationY>480</locationY>
+        <locationX>182</locationX>
+        <locationY>878</locationY>
         <defaultConnector>
             <targetReference>ErroAoExecutarAcao_0</targetReference>
         </defaultConnector>
@@ -221,14 +221,15 @@
     <loops>
         <name>encontrarAssinaturaDTO</name>
         <label>encontrarAssinaturaDTO</label>
-        <locationX>624</locationX>
-        <locationY>252</locationY>
+        <locationX>50</locationX>
+        <locationY>1118</locationY>
         <collectionReference>AssinaturasDTOList</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>isAssinaturaProcurada</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Exibir_Informacoes_Assinatura_Screen</targetReference>
         </noMoreValuesConnector>
     </loops>
@@ -241,7 +242,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -254,8 +255,8 @@
     <recordLookups>
         <name>CartasCreditoRelacionadas</name>
         <label>Obter Cartas de Crédito</label>
-        <locationX>194</locationX>
-        <locationY>257</locationY>
+        <locationX>380</locationX>
+        <locationY>278</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>SelecionarCartaCreditoScreen</targetReference>
@@ -289,8 +290,8 @@
     <recordLookups>
         <name>ObterCaso</name>
         <label>Obter Caso</label>
-        <locationX>70</locationX>
-        <locationY>257</locationY>
+        <locationX>380</locationX>
+        <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CartasCreditoRelacionadas</targetReference>
@@ -312,8 +313,8 @@
     <screens>
         <name>ComoUsarCartaCredito</name>
         <label>Como deseja usar a Carta de Crédito</label>
-        <locationX>490</locationX>
-        <locationY>349</locationY>
+        <locationX>380</locationX>
+        <locationY>518</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -357,8 +358,8 @@
     <screens>
         <name>doubleCheckScreen</name>
         <label>doubleCheckScreen</label>
-        <locationX>826</locationX>
-        <locationY>390</locationY>
+        <locationX>270</locationX>
+        <locationY>1598</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -378,8 +379,8 @@
     <screens>
         <name>ErroAoExecutarAcao</name>
         <label>Erro ao executar ação</label>
-        <locationX>554</locationX>
-        <locationY>643</locationY>
+        <locationX>402</locationX>
+        <locationY>1958</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -395,8 +396,8 @@
     <screens>
         <name>ErroAoExecutarAcao_0</name>
         <label>Erro ao executar ação</label>
-        <locationX>411</locationX>
-        <locationY>653</locationY>
+        <locationX>314</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -412,8 +413,8 @@
     <screens>
         <name>Exibir_Informacoes_Assinatura_Screen</name>
         <label>Exibir Informações Assinatura Screen</label>
-        <locationX>825</locationX>
-        <locationY>249</locationY>
+        <locationX>270</locationX>
+        <locationY>1478</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -440,7 +441,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>AssinaturaText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Assinatura&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;: &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;{!AssinaturaDTO.nome}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;Assinatura&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;: &lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;{!AssinaturaDTO.nome}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -456,7 +457,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ProdutoText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(250, 3, 3);&quot;&gt;﻿&lt;/strong&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Produto&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;:     &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;{!AssinaturaDTO.nomeProduto}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(250, 3, 3); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;﻿&lt;/strong&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;Produto&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt;:&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); font-size: 12px;&quot;&gt; {!AssinaturaDTO.nomeProduto}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -500,7 +501,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorNaProximaMensalidadeText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Valor da &lt;/strong&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Assinatura na próxima mensalidade&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;: &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;{!AssinaturaDTO.valorProximaMensalidade}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 12px;&quot;&gt;Valor da &lt;/strong&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Assinatura na próxima mensalidade&lt;/strong&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;: R$&lt;/span&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;{!AssinaturaDTO.valorProximaMensalidade}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -516,7 +517,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>UsesCyclesText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Ciclos: &lt;/strong&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;{!AssinaturaDTO.uses} &lt;/strong&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;/&lt;/strong&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; {!AssinaturaDTO.cycles} &lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;Ciclos: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;{!AssinaturaDTO.uses} / {!AssinaturaDTO.cycles} &lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -560,7 +561,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorDisponivelText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor disponível da Carta de Crédito&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;: &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;{!ValorDisponivelExibicao}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Valor disponível da Carta de Crédito&lt;/strong&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;: &lt;/span&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;{!ValorDisponivelExibicao}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -625,15 +626,15 @@
     <screens>
         <name>ReembolsoTextWarning</name>
         <label>Texto de aviso para opção Reembolso</label>
-        <locationX>73</locationX>
-        <locationY>628</locationY>
+        <locationX>578</locationX>
+        <locationY>758</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <fields>
             <name>ReembolsoText</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(211, 28, 28);&quot;&gt;Você selecionou a opção {!ReembolsoChoice}.  Volte e tente com a opção Desconto em Assinatura&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(211, 28, 28);&quot;&gt;Você selecionou a opção {!ReembolsoChoice}. Esta opção ainda não está disponível. &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -642,8 +643,8 @@
     <screens>
         <name>SelecionarAssinaturaScreen</name>
         <label>SelecionarAssinaturaScreen</label>
-        <locationX>617</locationX>
-        <locationY>474</locationY>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -698,7 +699,7 @@
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-056a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Subscription #&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-056a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Subscription #&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-2031&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Product Name&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Valor_Mensal_da_Assinatura__c&quot;,&quot;guid&quot;:&quot;column-3388&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;type&quot;:&quot;currency&quot;},{&quot;apiName&quot;:&quot;SBQQ__SubscriptionStartDate__c&quot;,&quot;guid&quot;:&quot;column-ab7e&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data início assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Subscription Start Date&quot;,&quot;type&quot;:&quot;date&quot;},{&quot;apiName&quot;:&quot;SBQQ__SubscriptionEndDate__c&quot;,&quot;guid&quot;:&quot;column-1cdf&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data fim assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Subscription End Date&quot;,&quot;type&quot;:&quot;date&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -712,8 +713,8 @@
     <screens>
         <name>SelecionarCartaCreditoScreen</name>
         <label>Selecionar Carta de Crédito</label>
-        <locationX>339</locationX>
-        <locationY>257</locationY>
+        <locationX>380</locationX>
+        <locationY>398</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -797,8 +798,8 @@
     <screens>
         <name>SucessoStatusScreen</name>
         <label>SucessoStatusScreen</label>
-        <locationX>983</locationX>
-        <locationY>428</locationY>
+        <locationX>138</locationX>
+        <locationY>1958</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -812,13 +813,13 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>151</locationX>
-        <locationY>66</locationY>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>ObterCaso</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <variables>
         <name>AssinaturaDTO</name>
         <apexClass>DescontoManualAssinaturaDTO</apexClass>

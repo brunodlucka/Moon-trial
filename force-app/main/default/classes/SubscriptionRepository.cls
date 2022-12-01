@@ -312,7 +312,10 @@ public class SubscriptionRepository extends AbstractRepository {
                 	Name,
 					SBQQ__ProductName__c,
                 	SBQQ__Quantity__c,
-                    SBQQ__QuoteLine__r.IdVindiItemAssinatura__c
+                    SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                    Valor_Mensal_da_Assinatura__c,
+                    SBQQ__EndDate__c,
+                    SBQQ__StartDate__c
                 FROM SBQQ__Subscription__c 
                 WHERE SBQQ__QuoteLine__r.IdVindiItemAssinatura__c IN: productItemIds
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
