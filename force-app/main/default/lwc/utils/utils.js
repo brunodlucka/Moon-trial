@@ -103,7 +103,6 @@ const tokenizarCartaoDeCredito = async (dadosPagina, spinner, eventDispatcher) =
     }
 }
 
-    
 const converterParaFormatoAmericano = (date) => {
     return date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate()
 }
