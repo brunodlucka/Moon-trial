@@ -30,40 +30,40 @@ public class FiltrosHoteisOmnibeesTest {
         cidade.Id_da_cidade_Omnibees__c = '2851556';
         cidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
         insert cidade;
-        
+
         Administracao_Hotelaria__c pais = new Administracao_Hotelaria__c();
         pais.Id_do_pais_Omnibees__c = '40';
         pais.Moeda_corrente__c = 'Real';
         pais.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.PAISES;
         pais.Pais_Omnibees__c = 'Brazil';
         insert pais;
-        
+
         List<ConversaoOmnibees__c> conversoes = new List<ConversaoOmnibees__c>();
-        
+
         ConversaoOmnibees__c cv = new ConversaoOmnibees__c();
         cv.Name = 'CodigoDolar';
         cv.Codigo_de_fator_de_moeda__c = 109;
         conversoes.add(cv);
-        
+
         cv = new ConversaoOmnibees__c();
         cv.Name = 'FatorConversaoDolar';
         cv.Codigo_de_fator_de_moeda__c = 6;
         conversoes.add(cv);
-        
+
         cv = new ConversaoOmnibees__c();
         cv.Name = 'CodigoEuro';
         cv.Codigo_de_fator_de_moeda__c = 34;
         conversoes.add(cv);
-        
+
         cv = new ConversaoOmnibees__c();
         cv.Name = 'FatorConversaoEuro';
         cv.Codigo_de_fator_de_moeda__c = 7;
         conversoes.add(cv);
-        
+
         insert conversoes;
 
         criarProdutos();
-        
+
         User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE UserRole.PortalType = 'None' AND Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
         User u;
         Account conta;
@@ -101,7 +101,6 @@ public class FiltrosHoteisOmnibeesTest {
             Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
 
             Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
         }
     }
 
@@ -110,7 +109,7 @@ public class FiltrosHoteisOmnibeesTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetHotelAvailResource');
         Test.setMock(HttpCalloutMock.class, mock);
-        
+
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         Administracao_Hotelaria__c cidadeSp = obterPrimeiraCidadeEncontrada();
@@ -123,11 +122,12 @@ public class FiltrosHoteisOmnibeesTest {
         Test.startTest();
         ObterDispHoteisOmnibeesController.DisponibilidadeDeHoteisDTO dto = ObterDispHoteisOmnibeesController.executar(requisicao, caso.Id);
         Test.stopTest();
-		List<Log__c> l = [SELECT Excecao__c FROM Log__c];
+
+        List<Log__c> l = [SELECT Excecao__c FROM Log__c];
         for(Log__c lo : l) {
-        	System.debug('Excecao:' + lo);
+            System.debug('Excecao:' + lo);
         }
-        
+
         System.assertEquals('Hotel Cert 1054', dto.hoteis[0].nomeDoHotel, 'O nome do hotel deveria ser Hotel Cert 1054');
         System.assertEquals('Sao Paulo', dto.hoteis[0].cidadeDoHotel, 'A cidade do hotel deveria ser Sao Paulo');
         System.assertEquals('SP', dto.hoteis[0].estadoDoHotel, 'A estado do hotel deveria ser SP');
@@ -139,62 +139,62 @@ public class FiltrosHoteisOmnibeesTest {
 
     public static Product2 criarProduto(Decimal valorMinimo, Decimal valorMaximo, String codProduto) {
         return new Product2(
-        		Valor_Minimo__c = valorMinimo,
-        		Valor_Maximo__c = valorMaximo,
-        		ProductCode = codProduto,
-        		Name = codProduto,
-        		isActive = true);
+            Valor_Minimo__c = valorMinimo,
+            Valor_Maximo__c = valorMaximo,
+            ProductCode = codProduto,
+            Name = codProduto,
+            isActive = true);
     }
-    
+
     public static void criarProdutos() {
         List<Product2> produtos = new List<Product2>();
         Product2 produto;
-		
+
         produto = criarProduto(0, 161.37, 'BASICODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(0, 198.63, 'BASICOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(161.38, 271.26, 'COMPLETODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(198.64, 321.66, 'COMPLETOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(271.27, 381.15, 'IDEALDUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(312.67, 444.69, 'IDEALTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(381.16, 558.49, 'EXCLUSIVODUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(447.70, 618.30, 'EXCLUSIVOTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(558.49, 758.49, 'REQUINTEDUPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(618.31, 818.31, 'REQUINTETRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(758.5, 958.5, 'PLUSDUPLO');
         produtos.add(produto);
-                
+
         produto = criarProduto(818.32, 1018.32, 'PLUSTRIPLO');
         produtos.add(produto);
-        
+
         produto = criarProduto(958.51, 1395, 'BLACKDUPLO');
         produtos.add(produto);
-        
-		produto = criarProduto(1018.33, 1460.09, 'BLACKTRIPLO');
+
+        produto = criarProduto(1018.33, 1460.09, 'BLACKTRIPLO');
         produtos.add(produto);
-        
+
         insert produtos;
     }
-    
+
     public static Administracao_Hotelaria__c obterPrimeiraCidadeEncontrada() {
         return [SELECT Id,
                     Cidade_Omnibees__c,
@@ -205,7 +205,7 @@ public class FiltrosHoteisOmnibeesTest {
                 FROM Administracao_Hotelaria__c
                 WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.CIDADES LIMIT 1];
     }
-    
+
     public static Administracao_Hotelaria__c criarHotel(String nome, Id idCidade, String idHotel) {
         Administracao_Hotelaria__c hotel = new Administracao_Hotelaria__c();
 
@@ -218,7 +218,7 @@ public class FiltrosHoteisOmnibeesTest {
 
         return hotel;
     }
-    
+
     private static ObterDispHoteisOmnibeesController.Requisicao montarRequisicao(Integer codigo, String pesquisarPor) {
         ObterDispHoteisOmnibeesController.Requisicao requisicao = new ObterDispHoteisOmnibeesController.Requisicao();
 
@@ -234,7 +234,7 @@ public class FiltrosHoteisOmnibeesTest {
 
         ObterDispHoteisOmnibeesController.Quarto quarto = new ObterDispHoteisOmnibeesController.Quarto();
         quarto.adultos = 2;
-        
+
         ObterDispHoteisOmnibeesController.Crianca crianca = new ObterDispHoteisOmnibeesController.Crianca();
         crianca.idade = 5;
 

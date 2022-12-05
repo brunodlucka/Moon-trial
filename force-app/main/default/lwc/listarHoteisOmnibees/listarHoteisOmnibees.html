@@ -2,16 +2,29 @@
 <template>
 
     <template if:true={loadSpinner}>
-        <lightning-spinner class="slds-align_absolute-center" alternative-text="Carregando quartos..." size="small"></lightning-spinner>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
+                    <div class="spinnerHolder">
+                        <lightning-spinner alternative-text="Carregando quartos..." variant="brand" size="small"></lightning-spinner>
+                    </div>
+                    <span>{msgSpinner}</span>
+                </div> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
     </template>
 
-    <lightning-card data-id="topoDaPagina">
-        <div class="nome-hotel slds-p-left_small">
-            <span>{quantidadeDeHoteisEncontrados}</span>
-        </div>
+    <lightning-card data-id="quantidadeTotalDeHoteis">
+
+        <template if:true={exibirQuantidadeTotalDeHoteis}>
+            <div class="nome-hotel slds-p-left_small">
+                <span>{quantidadeDeHoteisEncontrados}</span>
+            </div>
+        </template>
 
         <ul>
-            <template for:each={hoteisFiltrados} for:item="hotel" for:index="indiceDoHotel">
+            <template for:each={hoteis} for:item="hotel" for:index="indiceDoHotel">
                 <li key={hotel} class="slds-box slds-box_xx-small">
                     <lightning-layout multiple-rows>
 
@@ -82,4 +95,9 @@
         </ul>
 
     </lightning-card>
+
+    <!-- Scroll infinito -->
+    <div class="loader" data-id="loader">
+        <lightning-spinner alternative-text="Buscando mais hotéis..." size="small"></lightning-spinner>
+    </div>
 </template>

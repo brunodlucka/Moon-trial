@@ -976,5 +976,22 @@
             }
         }
     ],
-    "TPA_Extensions": null
+    "TPA_Extensions": null,
+    "RoomAmenities": [
+        {
+            "Code": "113",
+            "RoomAmenity": "120 AC"
+        }
+    ],
+    "HotelAmenities": [
+        {
+            "Code": "23",
+            "HotelAmenity": "Academia"
+        }
+    ],
+    "PageNumberCount": 1,
+    "GlobalRoomStaysCount": 1,
+    "PageRoomStaysCount": 1,
+    "HotelAvailId": "cd8c1ab3-d980-46de-b7da-eb82f1c971a4",
+    "CacheResponse": false
 }

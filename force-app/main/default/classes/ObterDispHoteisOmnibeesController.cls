@@ -1,36 +1,39 @@
 public without sharing class ObterDispHoteisOmnibeesController {
 
+    @TestVisible
+    private static final String CONTRATO_INATIVO_OU_CANCELADO = 'Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.';
+    private static final String ERRO_INESPERADO_MSG = 'Ocorreu um erro inesperado.';
+
     @AuraEnabled
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
+            DisponibilidadeHoteisMapper mapeador = new DisponibilidadeHoteisMapper();
+
             Id contaId = obterIdDaConta(idCaso);
 
             Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
             if(contratoPai == null) {
-                throw new GenericException(' Não foi possível dar andamento em sua consulta, pois o seu contrato se encontra Inativo ou Cancelado.');
+                return mapeador.definirErro(CONTRATO_INATIVO_OU_CANCELADO);
             }
 
             requisicao.temPlanoDuplo = false;
             List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
-            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas)
-            {
-                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo'))
-                {
+            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas) {
+                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo')) {
                     requisicao.temPlanoDuplo = true;
                     break;
                 }
             }
 
-            List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis = new ObterDisponiblidadeHoteisOmnibeesUseCase ( 
+            ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta respostaDaUseCase = new ObterDisponiblidadeHoteisOmnibeesUseCase ( 
                 new DisponibilidadeHoteisOmnibeesCallout(),
                 new AdministracaoHotelariaRepository()).executar(requisicao);
-            return new DisponibilidadeHoteisMapper().mapear(detalhesDosHoteis);
+
+            return mapeador.mapear(respostaDaUseCase);
 
         } catch (Exception ex) {
             new Log().excecao(ex);
-            DisponibilidadeDeHoteisDTO dispHotelDTO = new DisponibilidadeDeHoteisDTO();
-            dispHotelDTO.setErro(ex.getMessage());
-            return dispHotelDTO;
+            return new DisponibilidadeHoteisMapper().definirErro(ERRO_INESPERADO_MSG);
         }
     }
 
@@ -54,6 +57,12 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public List<Quarto> quartos {get; set;}
         @AuraEnabled public String numeroDaReserva {get; set;}
         @AuraEnabled public String numeroDoQuarto {get; set;}
+
+        @AuraEnabled public Integer numeroDaPagina {get; set;}
+        @AuraEnabled public String identificadorDaResposta {get; set;}
+        @AuraEnabled public List<AmenidadeDoHotel> amenidadesDosHoteis {get; set;}
+        @AuraEnabled public List<AmenidadeDoQuarto> amenidadesDosQuartos {get; set;}
+        @AuraEnabled public List<Integer> regimesDeAlimentacao {get; set;}
 
         public Integer getCodigoDaCidade() {
             return this.codigoDaCidade;
@@ -81,13 +90,35 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         public Boolean getIsModify() {
             return this.isModify;
-        }        
+        }
+
         public String getNumeroDaReserva() {
             return this.numeroDaReserva;
-        }  
+        }
+
         public String getNumeroDoQuarto() {
             return this.numeroDoQuarto;
-        }                          
+        }
+
+        public Integer getNumeroDaPagina() {
+            return this.numeroDaPagina;
+        }
+
+        public String getIdentificadorDaResposta() {
+            return this.identificadorDaResposta;
+        }
+
+        public List<AmenidadeDoHotel> getAmenidadesDoHotel() {
+            return this.amenidadesDosHoteis;
+        }
+
+        public List<AmenidadeDoQuarto> getAmenidadesDosQuartos() {
+            return this.amenidadesDosQuartos;
+        }
+
+        public List<Integer> getRegimesDeAlimentacao() {
+            return this.regimesDeAlimentacao;
+        }
     }
 
     public class Quarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IQuarto {
@@ -115,10 +146,51 @@ public without sharing class ObterDispHoteisOmnibeesController {
         }
     }
 
+    public class AmenidadeDoHotel implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel {
+        @AuraEnabled 
+        public String codigo {get; set;}
+        @AuraEnabled 
+        public String amenidade {get; private set;} //na requisição só é necessário enviar o código
+
+        public String obterCodigo() {
+            return this.codigo;
+        }
+
+        public String obterAmenidade() {
+            return this.amenidade;
+        }
+    }
+
+    public class AmenidadeDoQuarto implements ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto {
+        @AuraEnabled 
+        public String codigo {get; set;}
+        @AuraEnabled 
+        public String amenidade {get; private set;} //na requisição só é necessário enviar o código
+
+        public String obterCodigo() {
+            return this.codigo;
+        }
+
+        public String obterAmenidade() {
+            return this.amenidade;
+        }
+    }
+
     private class DisponibilidadeHoteisMapper {
-        public DisponibilidadeDeHoteisDTO mapear (List<ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel> detalhesDosHoteis) {
+
+        public DisponibilidadeDeHoteisDTO mapear (ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
             DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
-            for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : detalhesDosHoteis) {
+
+            disponibilidadeDTO.informacoesDePaginacao = mapearInformacoesDePaginacao(resposta.informacoesDePaginacao);
+
+            disponibilidadeDTO.amenidadesDosHoteis = mapearAmenidadesDoHotel(resposta.amenidadesDosHoteis);
+            disponibilidadeDTO.amenidadesDosQuartos = mapearAmenidadesDosQuartos(resposta.amenidadesDosQuartos);
+
+            if(resposta.detalhesDosHoteis.isEmpty()) {
+                return disponibilidadeDTO;
+            }
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : resposta.detalhesDosHoteis) {
                 HotelDTO hotelDTO = new HotelDTO();
 
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
@@ -133,8 +205,6 @@ public without sharing class ObterDispHoteisOmnibeesController {
                 hotelDTO.roomID = detalhesDoHotel.obterRoomID();
                 hotelDTO.hotelCode = detalhesDoHotel.obterHotelCode();
                 hotelDTO.ratePlanIds = detalhesDoHotel.obterRatePlanId();
-                hotelDTO.amenidadesHotel = detalhesDoHotel.obterAmenidadesHotel();
-                hotelDTO.amenidadesQuarto = detalhesDoHotel.obterAmenidadesQuarto();
 
                 List<RoomTypeDTO> roomTypes = new List<RoomTypeDTO>();
                 for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType rommTypeInterface : detalhesDoHotel.obterRoomTypes()) {
@@ -174,7 +244,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     for(ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties politicaCancelamento : ratePlanInterface.obterPoliticasDeCancelamento()) {
                         CancelPenaltiesDTO cancelPenalties = new CancelPenaltiesDTO();
                         cancelPenalties.descricao = politicaCancelamento.obterDescription();
-                        cancelPenalties.naoReembolsavel = politicaCancelamento.isNonRefundable();                        
+                        cancelPenalties.naoReembolsavel = politicaCancelamento.isNonRefundable();
                         cancelPenaltiesList.add(cancelPenalties);
                     }
                     ratePlan.CancelPenalties = cancelPenaltiesList;
@@ -189,6 +259,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
                 disponibilidadeDTO.hoteis.add(hotelDTO);
             }
+
             return disponibilidadeDTO;
         }
 
@@ -267,21 +338,82 @@ public without sharing class ObterDispHoteisOmnibeesController {
         private Boolean temCrianca(Integer crianca) {
             return crianca>0;
         }
+
+        private InformacoesDePaginacao mapearInformacoesDePaginacao(ObterDisponiblidadeHoteisOmnibeesUseCase.InformacoesDePaginacao informacoesDePaginacaoUseCase) {
+            InformacoesDePaginacao informacoesDePaginacao = new InformacoesDePaginacao();
+
+            informacoesDePaginacao.identificadorDaResposta = informacoesDePaginacaoUseCase?.identificadorDaResposta;
+            informacoesDePaginacao.quantidadeDeEstadiaEmQuartosNaPagina = informacoesDePaginacaoUseCase.quantidadeDeEstadiaEmQuartosNaPagina;
+            informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = informacoesDePaginacaoUseCase?.quantidadeTotalDeEstadiaEmQuartos;
+            informacoesDePaginacao.quantidadeTotalDePaginas = informacoesDePaginacaoUseCase?.quantidadeTotalDePaginas;
+
+            return informacoesDePaginacao;
+        }
+
+        private List<AmenidadeDoHotelDTO> mapearAmenidadesDoHotel(List<ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoHotel> amenidades) {
+            List<AmenidadeDoHotelDTO> amenidadesDosHoteis = new List<AmenidadeDoHotelDTO>();
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoHotel amenidade : amenidades) {
+                AmenidadeDoHotelDTO amenidadeDoHotel = new AmenidadeDoHotelDTO();
+                amenidadeDoHotel.amenidade = amenidade.amenidade;
+                amenidadeDoHotel.codigo = amenidade.codigo;
+
+                amenidadesDosHoteis.add(amenidadeDoHotel);
+            }
+
+            return amenidadesDosHoteis;
+        }
+
+        private List<AmenidadeDoQuartoDTO> mapearAmenidadesDosQuartos(List<ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoQuarto> amenidades) {
+            List<AmenidadeDoQuartoDTO> amenidadesDosQuartos = new List<AmenidadeDoQuartoDTO>();
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.AmenidadeDoQuarto amenidade : amenidades) {
+                AmenidadeDoQuartoDTO amenidadeDoQuarto = new AmenidadeDoQuartoDTO();
+                amenidadeDoQuarto.amenidade = amenidade.amenidade;
+                amenidadeDoQuarto.codigo = amenidade.codigo;
+
+                amenidadesDosQuartos.add(amenidadeDoQuarto);
+            }
+
+            return amenidadesDosQuartos;
+        }
+
+        public DisponibilidadeDeHoteisDTO definirErro(String erro) {
+            DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
+            disponibilidadeDTO.erro = erro;
+
+            return disponibilidadeDTO;
+        }
     }
 
 
     public class DisponibilidadeDeHoteisDTO {
         @AuraEnabled public List<HotelDTO> hoteis;
+        @AuraEnabled public InformacoesDePaginacao informacoesDePaginacao;
+        @AuraEnabled public List<AmenidadeDoHotelDTO> amenidadesDosHoteis;
+        @AuraEnabled public List<AmenidadeDoQuartoDTO> amenidadesDosQuartos;
         @AuraEnabled public String erro;
-
 
         public DisponibilidadeDeHoteisDTO() {
             this.hoteis = new List<HotelDTO>();
         }
+    }
 
-        public void setErro(String erro) {
-            this.erro = erro;
-        }
+    public class InformacoesDePaginacao {
+        @AuraEnabled public Integer quantidadeTotalDePaginas;
+        @AuraEnabled public Integer quantidadeTotalDeEstadiaEmQuartos;
+        @AuraEnabled public Integer quantidadeDeEstadiaEmQuartosNaPagina;
+        @AuraEnabled public String identificadorDaResposta;
+    }
+
+    public class AmenidadeDoHotelDTO {
+        @AuraEnabled public String codigo;
+        @AuraEnabled public String amenidade;
+    }
+
+    public class AmenidadeDoQuartoDTO {
+        @AuraEnabled public String codigo;
+        @AuraEnabled public String amenidade;
     }
 
     public class RoomTypeDTO {
@@ -346,7 +478,5 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public List<RoomRateDTO> roomRates;
         @AuraEnabled public String latitude;
         @AuraEnabled public String longitude;
-        @AuraEnabled public List<AdministracaoHotelariaWrapper.HotelAmenity> amenidadesHotel;
-        @AuraEnabled public List<AdministracaoHotelariaWrapper.RoomAmenity> amenidadesQuarto;
     }
 }
