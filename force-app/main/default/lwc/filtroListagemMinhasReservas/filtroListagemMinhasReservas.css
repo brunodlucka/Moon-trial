@@ -8,6 +8,10 @@
   display: none;
 }
 
+.h-34 {
+  height: 34px;
+}
+
 .btn-show {
   display: flex;
     padding-left: 15px;
@@ -43,4 +47,16 @@
 
 .botaoFiltro:hover {
     background-color: #9b0101;
+}
+
+@media (max-width: 764px) {
+  .margem-botao-filtrar {
+    padding-top: 16px;
+  }
+
+  input[type="date"] {
+    min-width:95.6%;
+    -webkit-appearance : none;
+    min-height: calc(var(--lwc-heightInput,1.875rem) + (1px * 2) + 1px) !important;
+  }
 }

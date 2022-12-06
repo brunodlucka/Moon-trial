@@ -1,9 +1,11 @@
 <!-- sldsValidatorIgnore -->
 <!-- sldsValidatorIgnore -->
 <template>
+
     <div if:true={loadSpinner} class="slds-spinner_container" data-id="loadingSpinner">
         <lightning-spinner variant="brand" size="small"></lightning-spinner>
     </div>
+
     <div if:true={carregouDados} class="main">
         <lightning-card>
             <template if:true={telaConsulta}>
@@ -14,8 +16,10 @@
                     </template>
                 </lightning-layout-item>
             </template>
+
             <template if:false={isMobile}>
                 <lightning-layout multiple-rows class="slds-m-around_large marginTela">
+
                     <!-- Header - Dados da reserva -->
                     <lightning-layout-item size="10" small-device-size="10" medium-device-size="10" large-device-size="10"
                         class="slds-grid slds-wrap" data-id="dados-Reserva">
@@ -45,6 +49,7 @@
                             <span> {quantidadeAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {quantidadeCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
                         </lightning-layout-item>
                     </lightning-layout-item>
+
                     <!-- Header - Botoes (Alterar, Cancelar, Baixar) --> 
                     <template if:true={telaConsulta}>
                         <lightning-layout-item size="2" small-device-size="2" medium-device-size="2" large-device-size="2"
@@ -81,45 +86,48 @@
                     </lightning-layout-item>
 
                     <!-- Header - Lista de assinaturas --> 
-                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
-                        <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
-                            aria-labelledby="element-with-table-label other-element-with-table-label">
-                            <thead class="cabecalhoTabela">
-                                <tr class="slds-line-height_reset">
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">{labels.telaDeResgateDiariasTabelaColunaAssinatura}</div>
-                                    </th>
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">{labels.telaDeResgateDiariasTabelaColunaPlano}</div>
-                                    </th>
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Validade das diárias">{labels.telaDeResgateDiariasTabelaColunaValidadeDiarias}</div>
-                                    </th>
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">{labels.telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas}</div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={dadosDiaria} for:item="dado">
-                                    <tr  key={dado}  class="slds-hint-parent ">
-                                        <th data-label="Assinatura" scope="row">
-                                            <div class="slds-truncate slds-text-align_center">{dado.assinatura}</div>
+                    <template if:true={listaDeAssinaturasVisivel}>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
+                                aria-labelledby="element-with-table-label other-element-with-table-label">
+                                <thead class="cabecalhoTabela">
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">{labels.telaDeResgateDiariasTabelaColunaAssinatura}</div>
                                         </th>
-                                        <td class="slds-cell-wrap" data-label="Produto">
-                                            <div class="slds-truncate slds-text-align_center">{dado.plano}</div>
-                                        </td>
-                                        <td  class="slds-cell-wrap" data-label="Validade das diárias">
-                                            <div class="slds-truncate slds-text-align_center">{dado.validade}</div>
-                                        </td>
-                                        <td class="slds-cell-wrap" data-label="Diárias Disponíveis">
-                                            <div class="slds-truncate slds-text-align_center">{dado.diariaUtilizada}</div>
-                                        </td>
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">{labels.telaDeResgateDiariasTabelaColunaPlano}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Validade das diárias">{labels.telaDeResgateDiariasTabelaColunaValidadeDiarias}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">{labels.telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas}</div>
+                                        </th>
                                     </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </lightning-layout-item>
+                                </thead>
+                                <tbody>
+                                    <template for:each={dadosDiaria} for:item="dado">
+                                        <tr  key={dado}  class="slds-hint-parent ">
+                                            <th data-label="Assinatura" scope="row">
+                                                <div class="slds-truncate slds-text-align_center">{dado.assinatura}</div>
+                                            </th>
+                                            <td class="slds-cell-wrap" data-label="Produto">
+                                                <div class="slds-truncate slds-text-align_center">{dado.plano}</div>
+                                            </td>
+                                            <td  class="slds-cell-wrap" data-label="Validade das diárias">
+                                                <div class="slds-truncate slds-text-align_center">{dado.validade}</div>
+                                            </td>
+                                            <td class="slds-cell-wrap" data-label="Diárias Disponíveis">
+                                                <div class="slds-truncate slds-text-align_center">{dado.diariaUtilizada}</div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </lightning-layout-item>
+                    </template>
+
                     <!-- Body - Lista quartos --> 
                     <lightning-layout-item size="12" style="padding-top: 20px;">
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
@@ -237,19 +245,22 @@
                     </lightning-layout-item>
                 </lightning-layout>
             </template>
+
+
             <!-- Versao Mobile -->
             <template if:true={isMobile}>
                 <lightning-layout multiple-rows class="slds-m-around_large marginTela">
+
                     <!-- Header - Dados da reserva -->
                     <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
                         class="slds-grid slds-wrap" data-id="dados-Reserva">
                         <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="confiraDadosTexto slds-col slds-p-bottom_x-small">
                             {labels.telaDeResgateDiariasTitulo}
                         </lightning-layout-item> 
-                        <lightning-layout-item class="slds-col" size="12" small-device-size="8" medium-device-size="5" large-device-size="5">
+                        <lightning-layout-item class="slds-col slds-p-bottom_xx-small" size="12" small-device-size="8" medium-device-size="5" large-device-size="5">
                             ● {labels.telaDeDetalhesDaReservaNumeroDaReserva}: <b>{resgate.Numero_da_reserva__c}</b>
                         </lightning-layout-item>
-                        <lightning-layout-item class={StatusClass} size="6" small-device-size="4" medium-device-size="6" large-device-size="6">
+                        <lightning-layout-item class={StatusClass}  size="6" small-device-size="4" medium-device-size="6" large-device-size="6">
                             ● {resgate.Status__c}
                         </lightning-layout-item>
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
@@ -277,35 +288,38 @@
                         <c-mosaico-imagens modo={modo1} imagemhotel={urlsDasImagensDoHotel}></c-mosaico-imagens>
                     </lightning-layout-item>
 
-                    <!-- Header - Lista de assinaturas --> 
-                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
-                        <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
-                            aria-labelledby="element-with-table-label other-element-with-table-label">
-                            <thead class="cabecalhoTabelaMobile">
-                                <tr class="slds-line-height_reset">
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">{labels.telaDeResgateDiariasTabelaColunaPlano}</div>
-                                    </th>
-                                    <th scope="col">
-                                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">{labels.telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas}</div>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={dadosDiaria} for:item="dado">
-                                    <tr  key={dado}  class="slds-hint-parent ">
-                                        <td class="slds-cell-wrap" data-label="Produto">
-                                            <div class="slds-truncate slds-text-align_center">{dado.plano}</div>
-                                        </td>
-                                        <td class="slds-cell-wrap" data-label="Diárias Disponíveis">
-                                            <div class="slds-truncate slds-text-align_center">{dado.diariaUtilizada}</div>
-                                        </td>
+                    <!-- Header - Lista de assinaturas -->
+                    <template if:true={listaDeAssinaturasVisivel}>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12" class="tabelaRolagemHorizontal">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered tabelaDadosDiarias"
+                                aria-labelledby="element-with-table-label other-element-with-table-label">
+                                <thead class="cabecalhoTabelaMobile">
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">{labels.telaDeResgateDiariasTabelaColunaPlano}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">{labels.telaDeDetalhesDaReservaTabelaColunaDiariasUtilizadas}</div>
+                                        </th>
                                     </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </lightning-layout-item>
-                    {labels.telaDeResgateDiariasMensagemPontosTotais} {resgate.Pontuacao_da_reserva__c}
+                                </thead>
+                                <tbody>
+                                    <template for:each={dadosDiaria} for:item="dado">
+                                        <tr  key={dado}  class="slds-hint-parent ">
+                                            <td class="slds-cell-wrap" data-label="Produto">
+                                                <div class="slds-truncate slds-text-align_center">{dado.plano}</div>
+                                            </td>
+                                            <td class="slds-cell-wrap" data-label="Diárias Disponíveis">
+                                                <div class="slds-truncate slds-text-align_center">{dado.diariaUtilizada}</div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </lightning-layout-item>
+                    </template>
+
+
                     <!-- Body - Lista quartos --> 
                     <lightning-layout-item size="12" style="padding-top: 20px;">
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">

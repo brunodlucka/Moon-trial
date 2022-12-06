@@ -7,6 +7,7 @@ import STATUS_FIELD from '@salesforce/schema/Resgate__c.Status__c';
 import { label  } from 'c/minhasReservasCustomLabels';
 import pegarMinhasReservas from '@salesforce/apex/ResgateMinhasReservasController.minhasReservas';
 import obtemIdRecordType from '@salesforce/apex/ResgateMinhasReservasController.obtemIdRecordType';
+import FORM_FACTOR from '@salesforce/client/formFactor';
  
 export default class FiltroListagemMinhasReservas extends LightningElement {
   @track labels = label;
@@ -47,6 +48,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   
   connectedCallback() {
     this.buscaReservasBanco();
+    this.verificarTipoDeTela();
   }
 
   handleNumeroDaReservaChange(event) {
@@ -158,5 +160,18 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     } else {
       this.btnFiltroIsDisabled = false;
     }
+  }
+
+  verificarTipoDeTela() {
+    if(this.isMobile) {
+        this.labelInputData = 'none';
+    }
+    else {
+        this.labelInputData = 'label-hidden';
+    }
+  }
+
+  get isMobile() {
+    return FORM_FACTOR === 'Small';
   }
 }
