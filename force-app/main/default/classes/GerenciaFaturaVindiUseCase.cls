@@ -143,6 +143,7 @@ public class GerenciaFaturaVindiUseCase {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.status = bill?.status;
+                fatura.statusClass = bill?.status;
                 fatura.parcela = bill?.period?.cycle;
                 fatura.id = bill?.id;
                 if(bill?.status == CANCELADO) {
@@ -158,6 +159,8 @@ public class GerenciaFaturaVindiUseCase {
                         /* a Vindi não recomenda Reissue para cobranças em status processing, porém foi validado pelo PO */
                         fatura.idCobrancaAberta = charge?.id;
                         fatura.urlBoleto = charge?.print_url;
+                        fatura.codigoDeBarras = charge?.last_transaction?.gateway_response_fields?.typable_barcode;
+
                         fatura.formaPagamento = charge?.payment_method?.code;
 
                         if (charge?.payment_method?.code == BOLETO) {
@@ -191,8 +194,10 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String dataPagamento {get; set;}
         @AuraEnabled public String valorParcela {get; set;}
         @AuraEnabled public String status {get {return status;} set{status = deParaStatus(value);}}
+        @AuraEnabled public String statusClass {get {return statusClass;} set{statusClass = deParaStatusClass(value);}}
         @AuraEnabled public String parcela {get; set;}
         @AuraEnabled public String urlBoleto {get; set;}
+        @AuraEnabled public String codigoDeBarras {get; set;}
         @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
         @AuraEnabled public String formaPagamento {get; set;}
         @AuraEnabled public Boolean pagamentoEmBoleto {get; set;}
@@ -203,7 +208,14 @@ public class GerenciaFaturaVindiUseCase {
             'pending' => 'Pendente',
             'canceled' => 'Cancelada',
             'processing' => 'Processando',
-            'fraud_review' => 'Revisão de fraude'
+            'fraud_review' => 'Em revisão de fraude'
+        };
+
+        Map<String, String> statusClassMap = new Map<String,String>
+        {
+            'paid' => 'pagaStatusClass',
+            'pending' => 'pendenteStatusClass',
+            'canceled' => 'canceladaStatusClass'
         };
 
         public FaturaDTO() {
@@ -240,6 +252,15 @@ public class GerenciaFaturaVindiUseCase {
             return value;
         }
 
+        // Utilizado somente no mobile
+        public String deParaStatusClass(String value) {
+            if(statusClassMap.containsKey(value)) {
+                return statusClassMap.get(value);
+            }
+
+            return 'defaultStatusClass';
+        }
+
         // Específico para Chatbot da Montreal
         public Boolean isFaturaEmAberto() {
             return statusPendente() || statusProcessandoEDataDeVencimentoMenorQueHojeMenosDiasParametrizados();
@@ -265,6 +286,7 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public string idCobrancaBoleto { get; set; }
         @AuraEnabled public string status { get; set; }
         @AuraEnabled public String urlBoleto {get; set;}
+        @AuraEnabled public String codigoDeBarras {get; set;}
         @AuraEnabled public String formaPagamento {get; set;}
         @AuraEnabled public String dataVencimento {get; set;}
         @AuraEnabled public Boolean ocorreuExcecao {get; set;}
@@ -273,6 +295,7 @@ public class GerenciaFaturaVindiUseCase {
             idCobrancaBoleto = chargeResponse?.charge?.id;
             status = chargeResponse?.charge?.status;
             urlBoleto = chargeResponse?.charge?.print_url;
+            codigoDeBarras = chargeResponse?.charge?.last_transaction?.gateway_response_fields?.typable_barcode;
             formaPagamento = chargeResponse?.charge?.payment_method.code;
             dataVencimento = chargeResponse?.charge?.due_at?.format('dd/MM/yyyy');
         }

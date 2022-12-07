@@ -225,6 +225,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public String id { get; set; } 
         public PaymentMethod payment_method { get; set; }
         public String payment_method_code { get; set; }
+        public LastTransaction last_transaction { get; set; }
         
         public Boolean isCobrancaBoleto() {
             return this.payment_method.code == 'bank_slip';
@@ -256,5 +257,14 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     public class PricingSchema {
         public string price { get; set; }
         public string schema_type { get; set; }
+    }
+
+    public class LastTransaction {
+        public GatewayResponseFields gateway_response_fields { get; set; }
+    }
+
+    public class GatewayResponseFields {
+        // public string barcode { get; set; }
+        public string typable_barcode { get; set; }
     }
 }

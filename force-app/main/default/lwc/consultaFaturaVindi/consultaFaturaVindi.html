@@ -5,16 +5,30 @@
 
     <div if:true={carregouDados}>
         <div>
-            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover fonte">
                 <thead>
                     <tr class="slds-line-height_reset">
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior" >Parcela</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito" >Data de Vencimento</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >Valor da Parcela</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >Status</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >Data do Pagamento</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >Boleto</th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >Detalhes do Plano</th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior">
+                            <div class="slds-truncate">Parcela</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito">
+                            <div class="slds-truncate">Data de Vencimento</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >
+                            <div class="slds-truncate">Valor da Parcela</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >
+                            <div class="slds-truncate">Status</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >
+                            <div class="slds-truncate">Data do Pagamento</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >
+                            <div class="slds-truncate">Boleto</div>
+                        </th>
+                        <th class="slds-text-align_center slds-is-sortable divisao-colunas" >
+                            <div class="slds-truncate">Detalhes do Plano</div>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -57,14 +71,20 @@
                             <td colspan="7">
                                 <lightning-layout>
                                     <lightning-layout-item size="12">
-                                        <table class="detalhes-produtos slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                                        <table class="detalhes-produtos fonte slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
                                             <thead>
                                                 <tr class="slds-hint-parent">
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
-                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita preenchimento-direito">Nome do Produto</th>
-                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita-menor">Valor</th>
+                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita preenchimento-direito">
+                                                        <div class="slds-truncate">Nome do Produto</div>
+                                                    </th>
+                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita-menor">
+                                                        <div class="slds-truncate">Valor</div>
+                                                    </th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
-                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas">Quantidade de Diárias</th>
+                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas">
+                                                        <div class="slds-truncate">Quantidade de Diárias</div>
+                                                    </th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
                                                 </tr>
@@ -72,13 +92,13 @@
                                             <tbody>
                                                 <template for:each={fatura.produtos} for:item="produto">
                                                     <tr class="slds-hint-parent " key={produto.Id}>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos"></td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos enquadramento-direita preenchimento-direito">{produto.nomeProduto}</td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos enquadramento-direita-menor"> R$ {produto.valorProduto}</td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos"></td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos">{produto.quantidadeProduto}</td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos"></td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center linhas-detalhes-produtos"></td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center "></td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita preenchimento-direito">{produto.nomeProduto}</td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita-menor"> R$ {produto.valorProduto}</td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center">{produto.quantidadeProduto}</td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
                                                     </tr>
                                                 </template>
                                             </tbody>
