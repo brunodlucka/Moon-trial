@@ -49,6 +49,8 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   connectedCallback() {
     this.buscaReservasBanco();
     this.verificarTipoDeTela();
+    console.log('Iphone??? ' + this.iOS);
+    this.aumentarInputsParaIphone();
   }
 
   handleNumeroDaReservaChange(event) {
@@ -171,7 +173,27 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     }
   }
 
+  aumentarInputsParaIphone() {
+    if(!this.iOS) {return;}
+
+    const element = this.template.querySelector("[data-name='checkin']");
+    console.log('element aqui >>> ' + JSON.stringify(element));
+
+    console.log('Elemento aqui >>> ' + element);
+    if(element){
+      element.classList.add('zoom');
+    }
+  }
+
   get isMobile() {
     return FORM_FACTOR === 'Small';
+  }
+
+  get iOS() {
+    return navigator.userAgent.match(/iPhone/i) 
+    ||
+    navigator.userAgent.match(/iPad/i)
+    ||
+    navigator.userAgent.match(/iPod/i)
   }
 }

@@ -3,8 +3,11 @@ import consultarPagamento from '@salesforce/apex/ConverterDiariasController.cons
 import { CurrentPageReference } from 'lightning/navigation';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import { toastErro } from 'c/showToast';
+import { loadStyle } from 'lightning/platformResourceLoader';
+import successAnimation from '@salesforce/resourceUrl/successAnimation';
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado";
+
 
 export default class ConsultarPagamento extends LightningElement {
     @api recordId;
@@ -12,6 +15,7 @@ export default class ConsultarPagamento extends LightningElement {
     @track carregouDados = false;
     @track loadSpinner = false;
     @track isDialogVisible = false;
+    carregouCssExterno = false;
 
     @wire(CurrentPageReference)
     getStateParameters(currentPageReference) {
@@ -22,6 +26,10 @@ export default class ConsultarPagamento extends LightningElement {
 
     connectedCallback() {
         this.consultarPagamento();
+    }
+
+    renderedCallback() {
+        this.carregarCssExterno();
     }
 
     consultarPagamento() {
@@ -45,6 +53,20 @@ export default class ConsultarPagamento extends LightningElement {
         }).finally(() => {
             this.loadSpinner = false;
         });
+    }
+
+    carregarCssExterno() {
+        if(this.carregouCssExterno) {return;}
+
+        Promise.all([
+            loadStyle(this, successAnimation)
+        ])
+        .then(() => {
+            this.carregouCssExterno = true;
+        })
+        .catch((error) => {
+            console.error('erro: ', error);
+        })
     }
 
     concluirClick() {

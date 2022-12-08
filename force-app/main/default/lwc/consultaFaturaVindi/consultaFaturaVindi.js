@@ -9,6 +9,8 @@ import FORM_FACTOR from '@salesforce/client/formFactor';
 import templateDesktop from './consultaFaturaVindi.html';
 import templateMobile from './consultaFaturaVindiMobile.html';
 import { copyTextToClipboard } from 'c/utils';
+import { loadStyle } from 'lightning/platformResourceLoader';
+import successAnimation from '@salesforce/resourceUrl/successAnimation';
 
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado";
@@ -22,6 +24,12 @@ const MOSTRAR_NA_TELA = 'mostrar-tela';
 const CANCELAR_ACAO = 'cancelarAcao';
 const ANTERIOR = 'anterior';
 const CONCLUIR = 'concluir';
+
+// Somente mobile
+const CODIGO_COPIADO_MSG = "O código de barras foi copiado!";
+const COPIAR_CODIGO_BARRAS = 'copiar-codigo-barras';
+// Somente mobile
+
 
 export default class ConsultaFaturaVindi extends LightningElement {
     @api recordId;
@@ -45,7 +53,7 @@ export default class ConsultaFaturaVindi extends LightningElement {
     @track exibirDetalhesDaFatura = false;
     @track faturaAExibir = {};
     @track activeSections = [];
-    // @track statusClass = 'defaultStatusClass';
+    carregouCssExterno = false;
     // Somente mobile
 
     render() {
@@ -62,6 +70,10 @@ export default class ConsultaFaturaVindi extends LightningElement {
         }
         this.consultarFaturas();
         this.exibirListagemDeFaturas = true;
+    }
+
+    renderedCallback() {
+        this.carregarCssExterno();
     }
 
     consultarFaturas() {
@@ -118,10 +130,8 @@ export default class ConsultaFaturaVindi extends LightningElement {
 
     handleClick(event){
         if(event.target.name === OPEN_CONFIRMATION) {
-            console.log('Entrou no primeiro if');
             this.idCobrancaSelecionado = event.target.dataset.cobranca;
             if(event.target.dataset.formapagamento == BOLETO) {
-                console.log('Entrou no segundo if');
                 this.exibirDetalhesDaFatura = false;
                 this.exibirListagemDeFaturas = false;
                 this.mostrarAcao = true;
@@ -192,7 +202,7 @@ export default class ConsultaFaturaVindi extends LightningElement {
         else if (event.target.name === MOSTRAR_NA_TELA) {
             window.open(this.cobranca.urlBoleto, '_blank');
         }
-        else if(event.target.name === 'copiar-codigo-barras') {
+        else if(event.target.name === COPIAR_CODIGO_BARRAS) {
             this.copiarCodigoDeBarras();
         }
         else if(event.target.name === CANCELAR_ACAO) {
@@ -215,17 +225,6 @@ export default class ConsultaFaturaVindi extends LightningElement {
         });
     }
 
-    copiarCodigoDeBarras() {
-        console.log('Entrou no if do copyTextToClipboard');
-        console.log('Codigo de barras >>> ' + this.cobranca.codigoDeBarras);
-        console.log('Cobrança >>>> ' + JSON.stringify(this.cobranca));
-        const codigo = this.cobranca.codigoDeBarras;
-        if(codigo) {
-            copyTextToClipboard(codigo);
-            toastSucesso('O código de barras foi copiado!', this);
-        }
-    }
-
     closeModalClick(event) {
         if(event.target.name === ANTERIOR) {
             this.boletoEnviado = false;
@@ -238,6 +237,29 @@ export default class ConsultaFaturaVindi extends LightningElement {
     }
 
     // Somente mobile
+    carregarCssExterno() {
+        if(!this.isMobile) {return;}
+        if(this.carregouCssExterno) {return;}
+
+        Promise.all([
+            loadStyle(this, successAnimation)
+        ])
+        .then(() => {
+            this.carregouCssExterno = true;
+        })
+        .catch((error) => {
+            console.error('erro: ', error);
+        })
+    }
+
+    copiarCodigoDeBarras() {
+        const codigo = this.cobranca.codigoDeBarras;
+        if(codigo) {
+            copyTextToClipboard(codigo);
+            toastSucesso(CODIGO_COPIADO_MSG, this);
+        }
+    }
+
     voltarClick() {
         this.boletoEnviado = false;
         this.mostrarAcao = false;
@@ -247,16 +269,13 @@ export default class ConsultaFaturaVindi extends LightningElement {
 
     exibirDetalhesDaFaturaClick(event) {
         this.loadSpinner = true;
-        // console.log('teste gabriel');
-        console.log('event.target.dataset.id >>> ' + event.target.dataset.id);
         const faturaId = event.target.dataset.id;
         if(!faturaId) {
             this.loadSpinner = false;
-            toastErro('Ocorreu um erro ao acessar a fatura', this, error);
+            toastErro('Ocorreu um erro ao acessar a fatura: ', this, error);
             return;
         }
-        this.faturaAExibir = this.detalhesFatura.faturas.find(fatura => fatura.id ===  faturaId);
-        console.log('faturaAExibir >>> ' + JSON.stringify(this.faturaAExibir));
+        this.faturaAExibir = this.detalhesFatura.faturas.find(fatura => fatura.id === faturaId);
 
         this.boletoEnviado = false;
         this.mostrarAcao = false;
