@@ -8,6 +8,8 @@ import { label  } from 'c/minhasReservasCustomLabels';
 import pegarMinhasReservas from '@salesforce/apex/ResgateMinhasReservasController.minhasReservas';
 import obtemIdRecordType from '@salesforce/apex/ResgateMinhasReservasController.obtemIdRecordType';
 import FORM_FACTOR from '@salesforce/client/formFactor';
+import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
+import { loadStyle } from 'lightning/platformResourceLoader';
  
 export default class FiltroListagemMinhasReservas extends LightningElement {
   @track labels = label;
@@ -15,16 +17,12 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   @track statusDaReservaFiltro = '';
   @track dataInicio = '';
   @track dataFim = '';
-
-
-  @track
-  idRecordType;
+  @track idRecordType;
   carregouDados = true;
   dataFimIsDisabled = true;
   btnFiltroIsDisabled = true;
-
-  @track
-  searchOptions;
+  @track searchOptions;
+  carregouLightningCalendarCss = false;
 
   @wire(obtemIdRecordType)  
   responseObtemIdRecordType({data}) {
@@ -49,8 +47,26 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   connectedCallback() {
     this.buscaReservasBanco();
     this.verificarTipoDeTela();
-    console.log('Iphone??? ' + this.iOS);
-    this.aumentarInputsParaIphone();
+  }
+
+  renderedCallback() {
+    this.carregarLightningCalendarCss();
+  }
+
+  carregarLightningCalendarCss() {
+    if(!this.isMobile) {return;}
+    if(this.carregouLightningCalendarCss) {return;}
+
+    Promise.all([
+      loadStyle(this, lightningCalendarCss)
+    ])
+    .then(() => {
+      this.carregouLightningCalendarCss = true;
+      console.log('Carregou >>> ' + this.carregouLightningCalendarCss);
+    })
+    .catch((error) => {
+        console.error('erro: ', error);
+    })
   }
 
   handleNumeroDaReservaChange(event) {
@@ -173,27 +189,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     }
   }
 
-  aumentarInputsParaIphone() {
-    if(!this.iOS) {return;}
-
-    const element = this.template.querySelector("[data-name='checkin']");
-    console.log('element aqui >>> ' + JSON.stringify(element));
-
-    console.log('Elemento aqui >>> ' + element);
-    if(element){
-      element.classList.add('zoom');
-    }
-  }
-
   get isMobile() {
     return FORM_FACTOR === 'Small';
-  }
-
-  get iOS() {
-    return navigator.userAgent.match(/iPhone/i) 
-    ||
-    navigator.userAgent.match(/iPad/i)
-    ||
-    navigator.userAgent.match(/iPod/i)
   }
 }

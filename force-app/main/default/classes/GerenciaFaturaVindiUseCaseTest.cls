@@ -114,6 +114,7 @@ public class GerenciaFaturaVindiUseCaseTest {
         System.assertEquals('6156435', cobranca.idCobrancaBoleto);
         System.assertEquals('pending', cobranca.status);
         System.assertEquals('https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912', cobranca.urlBoleto);
+        System.assertEquals('34191.75009 00011.951118 11111.160005 1 88610000301644', cobranca.codigoDeBarras, 'O código de barras deveria ser esse');
         System.assertEquals('bank_slip', cobranca.formaPagamento);
     }
 
@@ -150,6 +151,8 @@ public class GerenciaFaturaVindiUseCaseTest {
         System.assertEquals('6156435', cobranca.idCobrancaBoleto);
         System.assertEquals('pending', cobranca.status);
         System.assertEquals('https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912', cobranca.urlBoleto);
+        System.assertEquals('34191.75009 00011.951118 11111.160005 1 88610000301644', cobranca.codigoDeBarras, 'O código de barras deveria ser esse');
+
         System.assertEquals('bank_slip', cobranca.formaPagamento);
     }
 

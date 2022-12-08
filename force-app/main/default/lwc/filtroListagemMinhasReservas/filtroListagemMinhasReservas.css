@@ -8,10 +8,6 @@
   display: none;
 }
 
-.h-34 {
-  height: 34px;
-}
-
 .btn-show {
   display: flex;
     padding-left: 15px;
@@ -51,13 +47,24 @@
 
 @media (max-width: 764px) {
   .margem-botao-filtrar {
-    padding-top: 16px;
+    padding-top: 0px;
+    padding-bottom: 32px;
   }
 
-  .input-data {
-    min-width:95.6%;
-    -webkit-appearance : none;
-    min-height: calc(var(--lwc-heightInput,1.875rem) + (1px * 2) + 1px) !important;
-    /* transform: scale(1.2); */
+  .h-37 {
+    height: 37px;
   }
+
+  .margem-mobile {
+    padding-bottom: 16px;
+  }
+
+  .margem-esquerda-mobile {
+    padding-left: 4px;
+  }
+
+  .margem-direita-mobile {
+    padding-right: 4px;
+  }
+
 }

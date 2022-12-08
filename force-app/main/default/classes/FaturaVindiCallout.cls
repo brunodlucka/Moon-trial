@@ -264,7 +264,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public class GatewayResponseFields {
-        // public string barcode { get; set; }
         public string typable_barcode { get; set; }
     }
 }

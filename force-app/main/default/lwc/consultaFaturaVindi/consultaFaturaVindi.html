@@ -41,7 +41,13 @@
                                 <div class="slds-align_absolute-center preenchimento-direito">{fatura.dataVencimento}</div>
                             </td>
                             <td class="primeira-linha" data-id={fatura.id}>
-                                <div class="slds-align_absolute-center"> R$ {fatura.valorParcela}</div>
+                                <div class="slds-align_absolute-center"> 
+                                    <lightning-formatted-number 
+                                        value={fatura.valorParcelaEmDecimal} 
+                                        format-style="currency" 
+                                        currency-code="BRL">
+                                    </lightning-formatted-number>
+                                </div>
                             </td>
                             <td class="primeira-linha" data-id={fatura.id}>
                                 <div class="slds-align_absolute-center">{fatura.status}</div>
@@ -93,10 +99,25 @@
                                                 <template for:each={fatura.produtos} for:item="produto">
                                                     <tr class="slds-hint-parent " key={produto.Id}>
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center "></td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita preenchimento-direito">{produto.nomeProduto}</td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita-menor"> R$ {produto.valorProduto}</td>
+
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita preenchimento-direito">
+                                                            {produto.nomeProduto}
+                                                        </td>
+
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita-menor"> 
+                                                            <lightning-formatted-number 
+                                                                value={produto.valorProdutoEmDecimal} 
+                                                                format-style="currency" 
+                                                                currency-code="BRL">
+                                                            </lightning-formatted-number>
+                                                        </td>
+
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
-                                                        <td class="slds-cell-wrap fit-text slds-text-align_center">{produto.quantidadeProduto}</td>
+
+                                                        <td class="slds-cell-wrap fit-text slds-text-align_center">
+                                                            {produto.quantidadeProduto}
+                                                        </td>
+
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center"></td>
                                                     </tr>

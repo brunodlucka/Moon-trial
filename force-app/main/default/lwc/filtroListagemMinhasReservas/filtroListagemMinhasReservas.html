@@ -4,23 +4,25 @@
         <lightning-spinner></lightning-spinner>
     </template>
 
-    <lightning-layout multiple-rows class="slds-gutters_xx-small slds-grid_align-center slds-grid_vertical-align-end" style="margin-bottom:5px;">
+    <lightning-layout multiple-rows  horizontal-align="spread" style="align-items: end;">
 
-        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3">
-            <lightning-input
-                data-name="inputNumeroDaReserva"
-                class="slds-col inputs "
-                type="text"
-                value={numeroDaReservaFiltro}
-                placeholder={labels.placeholderInputNumeroReserva}
-                onchange={handleNumeroDaReservaChange}>
-            </lightning-input>
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3" class="margem-mobile">
+            <div class="slds-form-element__control">
+                <lightning-input
+                    data-name="inputNumeroDaReserva"
+                    class=" inputs h-37"
+                    type="text"
+                    value={numeroDaReservaFiltro}
+                    placeholder={labels.placeholderInputNumeroReserva}
+                    onchange={handleNumeroDaReservaChange}>
+                </lightning-input>
+            </div>
         </lightning-layout-item> 
 
-        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2">
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-combobox
                 data-name="checkboxStatus"
-                class="slds-col inputs "
+                class=" inputs h-37"
                 value={statusDaReservaFiltro}
                 options={searchOptions}
                 onchange={handleSearchOptionChange}
@@ -28,14 +30,14 @@
             </lightning-combobox>
         </lightning-layout-item>
 
-        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2">
+        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-input
-                class="slds-col inputs input-data"
+                class=" inputs input-data margem-direita-mobile"
                 type="date"
                 value={dataInicio}
                 date-style="short"
                 data-name="checkin"
-                name={labels.placeholderInputDataInicio}
+                name=input8
                 placeholder={labels.placeholderInputDataInicio}
                 label="Check-in"
                 variant={labelInputData}
@@ -43,13 +45,13 @@
             </lightning-input>
         </lightning-layout-item>
 
-        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2">
+        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-input
-                class="slds-col inputs input-data slds-input-has-icon"
+                class=" inputs input-data slds-input-has-icon margem-esquerda-mobile"
                 type="date"
                 date-style="short"
                 value={dataFim}
-                name={labels.placeholderInputDataFim}
+                name=input8
                 data-name="checkout"
                 placeholder={labels.placeholderInputDataFim}
                 label="Check-out"
@@ -59,9 +61,9 @@
             </lightning-input>
         </lightning-layout-item>
 
-        <lightning-layout-item size="11" small-device-size="11" medium-device-size="2" large-device-size="2"
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2"
             class="margem-botao-filtrar" style="background-color: transparent;" >
-            <button class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoFiltro "
+            <button class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoFiltro h-37"
                     disabled={btnFiltroIsDisabled}
                     onclick={handleClickFiltrar}>
                 {labels.textoBotaoFiltrarMinhasReservas}

@@ -142,6 +142,7 @@ public class GerenciaFaturaVindiUseCase {
             for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
+                fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
                 fatura.parcela = bill?.period?.cycle;
@@ -193,6 +194,7 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String dataPagamento {get; set;}
         @AuraEnabled public String valorParcela {get; set;}
+        @AuraEnabled public Decimal valorParcelaEmDecimal {get; set;}
         @AuraEnabled public String status {get {return status;} set{status = deParaStatus(value);}}
         @AuraEnabled public String statusClass {get {return statusClass;} set{statusClass = deParaStatusClass(value);}}
         @AuraEnabled public String parcela {get; set;}
@@ -227,6 +229,7 @@ public class GerenciaFaturaVindiUseCase {
                 ProdutoDTO produto = new ProdutoDTO();
                 produto.nomeProduto = billItem?.product?.name;
                 produto.valorProduto = setValorProduto(billItem?.amount);
+                produto.valorProdutoEmDecimal = Decimal.valueOf(billItem?.amount);
 
                 if (billItem.quantity > '0' && billItem.product.name != PRODUTO_TAXA_ADESAO) {
                     produto.quantidadeProduto = billItem?.quantity;
@@ -279,6 +282,7 @@ public class GerenciaFaturaVindiUseCase {
     public class ProdutoDTO {
         @AuraEnabled public String nomeProduto {get; set;}
         @AuraEnabled public String valorProduto {get; set;}
+        @AuraEnabled public Decimal valorProdutoEmDecimal {get; set;}
         @AuraEnabled public String quantidadeProduto {get; set;}
     }
 
