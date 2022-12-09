@@ -122,8 +122,15 @@ public class GerenciaFaturaVindiControllerTest {
         Contrato_Pai__c contratoPai = [SELECT Id, Name, Conta__c FROM Contrato_Pai__c];
 
         String urlBoleto = 'https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912';
+        String codigoDeBarras = '34191.75009 00088.851118 11111.160005 3 91940000541961';
 
-        GerenciaFaturaVindiController.enviarEmailBoleto(contratoPai.Id, urlBoleto);
+        Integer quantidadeDeEmailsEnviados;
+        Test.startTest();
+        GerenciaFaturaVindiController.enviarEmailBoleto(contratoPai.Id, urlBoleto, codigoDeBarras);
+        quantidadeDeEmailsEnviados = Limits.getEmailInvocations();
+        Test.stopTest();
+
+        System.assertEquals(1, quantidadeDeEmailsEnviados, 'Deveria ter enviado um email');
     }
 
     @isTest
@@ -134,8 +141,18 @@ public class GerenciaFaturaVindiControllerTest {
         Contrato_Pai__c contratoPai = [SELECT Id, Name, Conta__c FROM Contrato_Pai__c];
 
         String urlBoleto = 'https://sandbox-app.vindi.com.br/customer/charges/6156435?b=5751777&m=6236&t=5098c7fe-0ec4-49cc-a226-b9c4e6ff9912';
+        String codigoDeBarras = '34191.75009 00088.851118 11111.160005 3 91940000541961';
 
-        GerenciaFaturaVindiController.enviarEmailBoleto(conta.Id, urlBoleto);
+        Integer quantidadeDeEmailsEnviados;
+        Test.startTest();
+        GerenciaFaturaVindiController.enviarEmailBoleto(contratoPai.Id, urlBoleto, codigoDeBarras);
+        quantidadeDeEmailsEnviados = Limits.getEmailInvocations();
+        Test.stopTest();
+
+        System.assertEquals(0, quantidadeDeEmailsEnviados, 'Não deveria ter enviado nenhum email');
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
+        System.assert(log != null, 'Deveria ter gerado um log de exceção');
     }
 
     @isTest

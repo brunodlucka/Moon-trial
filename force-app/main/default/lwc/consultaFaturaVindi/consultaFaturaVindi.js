@@ -156,19 +156,11 @@ export default class ConsultaFaturaVindi extends LightningElement {
     }
 
     preencherInformacoesDaCobranca(event) {
-        if(this.isMobile) {
             this.cobranca = { 
                 urlBoleto : event.target.dataset.urlboleto, 
                 idCobrancaBoleto : event.target.dataset.cobranca,
                 codigoDeBarras : event.target.dataset.codigobarras
             };
-        }
-        else {
-            this.cobranca = {
-                urlBoleto : event.target.dataset.urlboleto, 
-                idCobrancaBoleto : event.target.dataset.cobranca
-            }
-        }
     }
 
     reemitirCobranca() {
@@ -213,7 +205,11 @@ export default class ConsultaFaturaVindi extends LightningElement {
 
     enviarEmailBoleto() {
         this.loadSpinner = true;
-        enviarEmailBoleto({idContratoPai : this.recordId, urlBoleto : this.cobranca.urlBoleto})
+        enviarEmailBoleto ({
+            idContratoPai : this.recordId, 
+            urlBoleto : this.cobranca.urlBoleto,
+            codigoDeBarras : this.cobranca.codigoDeBarras
+        })
         .then(() => {
             this.boletoEnviado = true;
         })
