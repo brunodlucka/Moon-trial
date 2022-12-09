@@ -27,6 +27,7 @@ const CONCLUIR = 'concluir';
 
 // Somente mobile
 const CODIGO_COPIADO_MSG = "O código de barras foi copiado!";
+const ERRO_ACESSAR_FATURA_MSG = "'Ocorreu um erro ao acessar a fatura";
 const COPIAR_CODIGO_BARRAS = 'copiar-codigo-barras';
 // Somente mobile
 
@@ -156,11 +157,11 @@ export default class ConsultaFaturaVindi extends LightningElement {
     }
 
     preencherInformacoesDaCobranca(event) {
-            this.cobranca = { 
-                urlBoleto : event.target.dataset.urlboleto, 
-                idCobrancaBoleto : event.target.dataset.cobranca,
-                codigoDeBarras : event.target.dataset.codigobarras
-            };
+        this.cobranca = { 
+            urlBoleto : event.target.dataset.urlboleto, 
+            idCobrancaBoleto : event.target.dataset.cobranca,
+            codigoDeBarras : event.target.dataset.codigobarras
+        };
     }
 
     reemitirCobranca() {
@@ -268,7 +269,7 @@ export default class ConsultaFaturaVindi extends LightningElement {
         const faturaId = event.target.dataset.id;
         if(!faturaId) {
             this.loadSpinner = false;
-            toastErro('Ocorreu um erro ao acessar a fatura: ', this, error);
+            toastErro(ERRO_ACESSAR_FATURA_MSG, this, error);
             return;
         }
         this.faturaAExibir = this.detalhesFatura.faturas.find(fatura => fatura.id === faturaId);
