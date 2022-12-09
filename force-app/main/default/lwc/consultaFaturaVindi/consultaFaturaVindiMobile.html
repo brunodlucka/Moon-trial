@@ -19,14 +19,6 @@
 
                                     <lightning-layout multiple-rows data-id={fatura.id} class="slds-p-left_x-small">
 
-                                        <!-- <lightning-layout-item size="12" data-id={fatura.id} class="slds-p-bottom_x-small">
-                                            <lightning-layout data-id={fatura.id}>
-                                                <lightning-layout-item size="6" data-id={fatura.id} class={fatura.statusClass}>
-                                                    Fatura {fatura.status}
-                                                </lightning-layout-item>
-                                            </lightning-layout>
-                                        </lightning-layout-item> -->
-
                                         <lightning-layout-item size="12" data-id={fatura.id} class={fatura.statusClass}>
                                             <p class="slds-text-heading_small">Fatura {fatura.status}</p>
                                         </lightning-layout-item>
@@ -148,9 +140,12 @@
             <lightning-layout multiple-rows class="slds-p-around_x-small">
                 <lightning-layout-item size="12" class="slds-p-bottom_x-small">
                     <p class="slds-align_absolute-center">Valor da Parcela:</p>
-                    <!-- <p class="slds-align_absolute-center slds-text-heading_medium negrito">R$ {faturaAExibir.valorParcela}</p> -->
                     <p class="slds-align_absolute-center slds-text-heading_medium negrito">
-                        <lightning-formatted-number value={faturaAExibir.valorParcelaEmDecimal} format-style="currency" currency-code="BRL"></lightning-formatted-number>
+                        <lightning-formatted-number 
+                            value={faturaAExibir.valorParcelaEmDecimal} 
+                            format-style="currency" 
+                            currency-code="BRL">
+                        </lightning-formatted-number>
                     </p>
                 </lightning-layout-item>
 
