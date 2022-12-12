@@ -180,7 +180,6 @@ export default class ConsultaFaturaVindi extends LightningElement {
         })
         .catch(error => {
             toastErro(ERRO_INESPERADO_MSG, this, error);
-
         })
         .finally(() => {
             this.loadSpinner = false;
