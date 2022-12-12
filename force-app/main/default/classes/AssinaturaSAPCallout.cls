@@ -122,6 +122,8 @@ public class AssinaturaSAPCallout extends BaseCallOut{
         public String U_CancMemo { get; set; }
         public String TerminateDate { get; set; }
         public List<BlanketAgreementsItemsLine> BlanketAgreements_ItemsLines { get; set; }
+        public String U_StartDate { get; set; }
+        public String U_EndDate { get; set; }
 
         public Subscription converterItensRecebidosPeloGetDa(List<SBQQ__QuoteLine__c> quoteLines, Account conta, ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse, Contract contrato) {
             List<BlanketAgreementsItemsLine> listaItemsLine = new List<BlanketAgreementsItemsLine>();
@@ -141,6 +143,8 @@ public class AssinaturaSAPCallout extends BaseCallOut{
             this.U_PeriodSeq = Integer.valueOf(contrato.ContractNumber.remove('CF'));
             this.Description = 'CP'+this.U_TitNumber + ' - ' + 'CF'+this.U_PeriodSeq;
             this.BPCode = conta.Id_SAP__c;
+            this.U_StartDate = String.valueOf(contrato.StartDate.addYears(-1));
+            this.U_EndDate = String.valueOf(contrato.EndDate.addYears(1));
 
             for(ItensAssinaturaSAPCallout.Value value : productItemsResponse.value) {
                 BlanketAgreementsItemsLine itemRecebido = new BlanketAgreementsItemsLine();
