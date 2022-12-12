@@ -2,12 +2,41 @@
     <article class="slds-card">
         <lightning-accordion>
             <template for:each={subscriptions.data} for:item="sub">
-                <lightning-accordion-section name={sub.Name} label={sub.Name} key={sub.Name}>
-                    <div class="ComponenteQuery"><c-query-parametrizada query={QUERY_CONTRATADAS} query-data={QUERY_DATA_CONTRATADAS} titulo="Diárias Contratadas" card-color={cardColor1} text-color={textColor1} record-id={sub.Id}></c-query-parametrizada></div>
-                    <div class="ComponenteQuery"><c-query-parametrizada query={QUERY_DISPONIVEIS} query-data={QUERY_DATA_DISPONIVEIS} titulo="Diárias Disponíveis" card-color={cardColor2} text-color={textColor1} record-id={sub.Id}></c-query-parametrizada></div>
-                    <div class="ComponenteQuery"><c-query-parametrizada query={QUERY_RENOVADAS} query-data={QUERY_DATA_RENOVADAS} titulo="Diárias Renovadas" card-color={cardColor3} text-color={textColor1} record-id={sub.Id}></c-query-parametrizada></div>
+                <lightning-accordion-section name={sub.SBQQ__ProductName__c} label={sub.SBQQ__ProductName__c} key={sub.SBQQ__ProductName__c}>
+
+                    <!-- Informações da Assinatura -->
+                    <div class="slds-box">
+                        <h1>Informações da Assinatura:</h1>
+                        <p class="identar slds-p-vertical_xx-small">&#8226;&nbsp;Nº da Assinatura:&nbsp;{sub.Name}</p>
+                        <p class="identar">&#8226;&nbsp;Data de início:&nbsp;
+                            <lightning-formatted-date-time value={sub.SBQQ__StartDate__c} 
+                                                            time-zone="UTC" year="numeric" month="numeric" day="numeric">
+                            </lightning-formatted-date-time>
+                        </p>
+                    </div>
+
+                    <!-- Informações de diárias -->
+                    <div class="ComponenteQuery">
+                        <c-query-parametrizada query={QUERY_CONTRATADAS} query-data={QUERY_DATA_CONTRATADAS} titulo="Diárias Contratadas" 
+                                                card-color={cardColor1} text-color={textColor1} record-id={sub.Id}>
+                        </c-query-parametrizada>
+                    </div>
+
+                    <div class="ComponenteQuery">
+                        <c-query-parametrizada query={QUERY_DISPONIVEIS} query-data={QUERY_DATA_DISPONIVEIS} titulo="Diárias Disponíveis" 
+                                                card-color={cardColor2} text-color={textColor1} record-id={sub.Id}>
+                        </c-query-parametrizada>
+                    </div>
+
+                    <div class="ComponenteQuery">
+                        <c-query-parametrizada query={QUERY_RENOVADAS} query-data={QUERY_DATA_RENOVADAS} titulo="Diárias Renovadas" 
+                                                card-color={cardColor3} text-color={textColor1} record-id={sub.Id}>
+                        </c-query-parametrizada>
+                    </div>
+
                 </lightning-accordion-section>
             </template>
         </lightning-accordion>
     </article>
+    <div style="padding-bottom: 70px;"></div>
 </template>

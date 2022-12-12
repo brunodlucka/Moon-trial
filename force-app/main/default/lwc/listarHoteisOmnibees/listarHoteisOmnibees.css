@@ -113,3 +113,16 @@ img {
 .loader.show {
     opacity: 1;
 }
+
+@media (max-width: 764px) {
+    .galeria {
+        display: grid;
+        grid-auto-rows: 160px;
+    }
+
+    .galeria img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}

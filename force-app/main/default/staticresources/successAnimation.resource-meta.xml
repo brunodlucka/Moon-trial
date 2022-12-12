@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>text/css</contentType>
+    <description>08/12/2022 - Gabriel Oliveira
+Arquivo CSS para exibir uma animação de sucesso.</description>
+</StaticResource>

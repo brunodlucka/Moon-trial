@@ -76,6 +76,8 @@ public class CobrancaVindiCalloutTest {
         System.assertEquals(1145125, chargeResponse.charge.customer.id, 'O id do cliente da cobrança deveria ser 1145125');
         System.assertEquals('Gabriel Teste 28 AssinaturaMontrealViaSiteUseCase', chargeResponse.charge.customer.name, 'O nome do cliente da cobrança deveria ser Gabriel Teste 28 AssinaturaMontrealViaSiteUseCase');
         System.assertEquals('gabrieltesteint28@teste.com', chargeResponse.charge.customer.email, 'O email do cliente da cobrança deveria ser gabrieltesteint28@teste.com');
+        System.assertEquals('34191.75009 00011.951118 11111.160005 1 88610000301644', chargeResponse.charge.last_transaction.gateway_response_fields.typable_barcode, 'O código de barras deveria ser esse');
+        System.assert(chargeResponse.charge.isBoleto(), 'Deveria ser boleto');
     }
 
     @isTest

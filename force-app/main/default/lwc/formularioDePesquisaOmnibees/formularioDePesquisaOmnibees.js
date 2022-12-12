@@ -222,6 +222,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
+        console.log('Número da página >>>> ' + this.numeroDaPagina);
         this.carregandoHoteis = carregarSpinner;
 
         try {

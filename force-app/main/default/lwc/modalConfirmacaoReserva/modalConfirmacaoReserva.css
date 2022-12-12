@@ -42,12 +42,14 @@
     border-color: #BF0000; 
     color: #BF0000;
     font-weight: 500;
+    height: 35px;
 }
 
 .botao-informar {
     border-color: #BF0000; 
     background-color: #BF0000;
     font-weight: 500;
+    height: 35px;
 }
 
 .margemModal {
@@ -56,6 +58,15 @@
 
 .margemTexto {
     padding: 16px 16px 16px 16px;
+}
+
+.alinhar-direita {
+    text-align: right;
+}
+
+.margem-reserva-confirmada {
+    padding-top: 24px;
+    padding-bottom: 24px;
 }
 
 @media (max-width: 47.5em) {
@@ -70,7 +81,7 @@
     .texto-grande {
         font-style: normal;
         font-weight: 700;
-        font-size: 1.5rem;
+        font-size: 1.4rem;
         line-height: normal;
     }
 
@@ -108,5 +119,10 @@
 
     .ocultarMobile {
         display: none;
+    }
+
+    .margem-reserva-confirmada {
+        padding-top: 8px;
+        padding-bottom: 8px;
     }
 }

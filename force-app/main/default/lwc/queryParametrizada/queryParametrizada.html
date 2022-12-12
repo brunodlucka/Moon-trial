@@ -7,14 +7,20 @@
             <header class="slds-media slds-media_center slds-has-flexi-truncate">
                 <div class="slds-media__body">
                     <h2 class="slds-card__header-title">
-                        <p>{titulo}</p>
+                        <p class="fonte-mobile">
+                            {titulo}
+                        </p>
                     </h2>
                 </div>
             </header>
             <div if:true={mostrarData}>
                 <h2 class="slds-card__header-title">
-                    <p>
-                        Data fim utilização: <lightning-formatted-date-time value={data} time-zone="UTC" year="numeric" month="numeric" day="numeric"></lightning-formatted-date-time>
+                    <p class="fonte-mobile">
+                        Data fim utilização
+                        <br>
+                        <lightning-formatted-date-time class="slds-float_right"
+                            value={data} time-zone="UTC" year="numeric" month="numeric" day="numeric">
+                        </lightning-formatted-date-time>
                     </p>
                 </h2>
             </div>

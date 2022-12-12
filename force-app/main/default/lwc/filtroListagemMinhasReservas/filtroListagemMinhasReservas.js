@@ -7,6 +7,9 @@ import STATUS_FIELD from '@salesforce/schema/Resgate__c.Status__c';
 import { label  } from 'c/minhasReservasCustomLabels';
 import pegarMinhasReservas from '@salesforce/apex/ResgateMinhasReservasController.minhasReservas';
 import obtemIdRecordType from '@salesforce/apex/ResgateMinhasReservasController.obtemIdRecordType';
+import FORM_FACTOR from '@salesforce/client/formFactor';
+import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
+import { loadStyle } from 'lightning/platformResourceLoader';
  
 export default class FiltroListagemMinhasReservas extends LightningElement {
   @track labels = label;
@@ -14,16 +17,12 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   @track statusDaReservaFiltro = '';
   @track dataInicio = '';
   @track dataFim = '';
-
-
-  @track
-  idRecordType;
+  @track idRecordType;
   carregouDados = true;
   dataFimIsDisabled = true;
   btnFiltroIsDisabled = true;
-
-  @track
-  searchOptions;
+  @track searchOptions;
+  carregouLightningCalendarCss = false;
 
   @wire(obtemIdRecordType)  
   responseObtemIdRecordType({data}) {
@@ -47,6 +46,27 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   
   connectedCallback() {
     this.buscaReservasBanco();
+    this.verificarTipoDeTela();
+  }
+
+  renderedCallback() {
+    this.carregarLightningCalendarCss();
+  }
+
+  carregarLightningCalendarCss() {
+    if(!this.isMobile) {return;}
+    if(this.carregouLightningCalendarCss) {return;}
+
+    Promise.all([
+      loadStyle(this, lightningCalendarCss)
+    ])
+    .then(() => {
+      this.carregouLightningCalendarCss = true;
+      console.log('Carregou >>> ' + this.carregouLightningCalendarCss);
+    })
+    .catch((error) => {
+        console.error('erro: ', error);
+    })
   }
 
   handleNumeroDaReservaChange(event) {
@@ -158,5 +178,18 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     } else {
       this.btnFiltroIsDisabled = false;
     }
+  }
+
+  verificarTipoDeTela() {
+    if(this.isMobile) {
+        this.labelInputData = 'none';
+    }
+    else {
+        this.labelInputData = 'label-hidden';
+    }
+  }
+
+  get isMobile() {
+    return FORM_FACTOR === 'Small';
   }
 }

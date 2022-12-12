@@ -1,0 +1,317 @@
+<!-- sldsValidatorIgnore -->
+<template>
+
+    <template if:true={loadSpinner} class="slds-spinner_container">
+        <lightning-spinner variant="brand" alternative-text="Loading" size="small"></lightning-spinner>
+    </template>
+
+    <!-- Tela de listagem de faturas -->
+    <template if:true={carregouDados}>
+        <template if:true={exibirListagemDeFaturas}>
+            <ol>
+                <template for:each={detalhesFatura.faturas} for:item="fatura" for:index="indiceDaFatura">
+                    <li key={fatura}>
+
+                        <div onclick={exibirDetalhesDaFaturaClick} data-id={fatura.id}>
+                            <lightning-layout multiple-rows style="align-items: center;" data-id={fatura.id}>
+
+                                <lightning-layout-item size="11" class="slds-p-around_x-small" data-id={fatura.id}>
+
+                                    <lightning-layout multiple-rows data-id={fatura.id} class="slds-p-left_x-small">
+
+                                        <lightning-layout-item size="12" data-id={fatura.id} class={fatura.statusClass}>
+                                            <p class="slds-text-heading_small">Fatura {fatura.status}</p>
+                                        </lightning-layout-item>
+
+                                        <lightning-layout-item size="12" data-id={fatura.id} class="slds-p-bottom_xx-small slds-text-body_regular">
+                                            Vencimento em: {fatura.dataVencimento}
+                                        </lightning-layout-item>
+
+                                        <lightning-layout-item size="12" data-id={fatura.id}>
+                                            Valor:&nbsp;
+                                            <lightning-formatted-number 
+                                                data-id={fatura.id}
+                                                value={fatura.valorParcelaEmDecimal} 
+                                                format-style="currency" 
+                                                currency-code="BRL">
+                                            </lightning-formatted-number>
+                                        </lightning-layout-item>
+
+                                        <lightning-layout-item size="12" if:true={fatura.dataPagamento} data-id={fatura.id} class="slds-p-top_xx-small">
+                                            Paga em: {fatura.dataPagamento}
+                                        </lightning-layout-item>
+
+                                    </lightning-layout>
+                                </lightning-layout-item>
+
+                                <lightning-layout-item size="1" data-id={fatura.id}>
+                                    <lightning-icon size="x-small" 
+                                                    icon-name="utility:chevronright" 
+                                                    alternative-text="Proximo" 
+                                                    title="Proximo"
+                                                    data-id={fatura.id}>
+                                    </lightning-icon>
+                                </lightning-layout-item>
+
+                            </lightning-layout> 
+                        </div>
+
+                        <lightning-layout multiple-rows style="align-items: center;">
+                            <lightning-layout-item size="12" if:true={fatura.pagamentoEmBoleto}>
+                                <div if:false={fatura.dataPagamento} class="slds-p-vertical_x-small slds-p-horizontal_small">
+                                    <button if:false={fatura.faturaCancelada} 
+                                            title="Visualizar Boleto" onclick={handleClick}
+                                            data-id="idBoleto"
+                                            data-formapagamento={fatura.formaPagamento} 
+                                            data-cobranca={fatura.idCobrancaAberta} 
+                                            data-urlboleto={fatura.urlBoleto} 
+                                            data-codigobarras={fatura.codigoDeBarras}
+                                            name="openConfirmation"
+                                            class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
+                                        Visualizar Boleto
+                                    </button>
+                                </div>
+                            </lightning-layout-item>
+
+                            <lightning-layout-item size="12" if:false={fatura.pagamentoEmBoleto}>
+                                <div if:false={fatura.dataPagamento} class="slds-p-vertical_x-small slds-p-horizontal_small">
+                                    <button if:false={fatura.faturaCancelada} 
+                                            title="Gerar Boleto" onclick={handleClick}
+                                            data-id="idBoleto"
+                                            data-formapagamento={fatura.formaPagamento} 
+                                            data-cobranca={fatura.idCobrancaAberta} 
+                                            data-urlboleto={fatura.urlBoleto}
+                                            data-codigobarras={fatura.codigoDeBarras}
+                                            name="openConfirmation"
+                                            class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
+                                        Gerar Boleto
+                                    </button>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </li>
+                </template>
+            </ol>
+            <div style="padding-bottom: 70px;"></div>
+        </template>
+    </template>
+
+    <!-- Tela de detalhes da fatura -->
+    <template if:true={exibirDetalhesDaFatura}>
+        <lightning-card>
+            <div class="slds-p-left_medium">
+                <lightning-icon icon-name="utility:back" alternative-text="Voltar" onclick={voltarClick} size="small"></lightning-icon>
+            </div>
+
+            <lightning-layout multiple-rows style="align-items: center;">
+                <lightning-layout-item size="12" if:true={faturaAExibir.pagamentoEmBoleto}>
+                    <div if:false={faturaAExibir.dataPagamento} class="slds-p-around_small">
+                        <button if:false={faturaAExibir.faturaCancelada} 
+                                title="Visualizar Boleto" onclick={handleClick}
+                                data-id="idBoleto"
+                                data-formapagamento={faturaAExibir.formaPagamento} 
+                                data-cobranca={faturaAExibir.idCobrancaAberta} 
+                                data-urlboleto={faturaAExibir.urlBoleto} 
+                                data-codigobarras={faturaAExibir.codigoDeBarras}
+                                name="openConfirmation"
+                                class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
+                            Visualizar Boleto
+                        </button>
+                    </div>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" if:false={faturaAExibir.pagamentoEmBoleto}>
+                    <div if:false={faturaAExibir.dataPagamento} class="slds-p-around_small">
+                        <button if:false={faturaAExibir.faturaCancelada} 
+                                title="Gerar Boleto" onclick={handleClick}
+                                data-id="idBoleto"
+                                data-formapagamento={faturaAExibir.formaPagamento} 
+                                data-cobranca={faturaAExibir.idCobrancaAberta} 
+                                data-urlboleto={faturaAExibir.urlBoleto}
+                                data-codigobarras={faturaAExibir.codigoDeBarras}
+                                name="openConfirmation"
+                                class="slds-button slds-button_brand botoesAcao slds-p-around_x-small">
+                            Gerar Boleto
+                        </button>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <lightning-layout multiple-rows class="slds-p-around_x-small">
+                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                    <p class="slds-align_absolute-center">Valor da Parcela:</p>
+                    <p class="slds-align_absolute-center slds-text-heading_medium negrito">
+                        <lightning-formatted-number 
+                            value={faturaAExibir.valorParcelaEmDecimal} 
+                            format-style="currency" 
+                            currency-code="BRL">
+                        </lightning-formatted-number>
+                    </p>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-bottom_x-small ">
+                    <p class="slds-align_absolute-center">Parcela:</p>
+                    <p class="negrito slds-align_absolute-center slds-text-heading_small">{faturaAExibir.parcela}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-bottom_x-small ">
+                    <p class="slds-align_absolute-center">Data de Vencimento:</p>
+                    <p class="negrito slds-align_absolute-center slds-text-heading_small">{faturaAExibir.dataVencimento}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-bottom_x-small ">
+                    <p class="slds-align_absolute-center">Status:</p>
+                    <p class="negrito slds-align_absolute-center slds-text-heading_small">{faturaAExibir.status}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" if:true={faturaAExibir.dataPagamento} class="slds-p-bottom_x-small ">
+                    <p class="slds-align_absolute-center">Data do Pagamento:</p>
+                    <p class="negrito slds-align_absolute-center slds-text-heading_small">{faturaAExibir.dataPagamento}</p>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                    <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                        <lightning-accordion-section name="detalhesDoPlano" label="Detalhes do Plano" style="text-align: center;">
+                            <ol>
+                                <template for:each={faturaAExibir.produtos} for:item="produto">
+                                    <li key={produto}>
+
+                                        <lightning-layout multiple-rows class="slds-p-around_x-small">
+
+                                            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                                                <p>Nome do Produto:</p>
+                                                <p class="negrito">{produto.nomeProduto}</p>
+                                            </lightning-layout-item>
+
+                                            <lightning-layout-item size="12">
+                                                <p>Valor:</p>
+                                                <p class="negrito">
+                                                    <lightning-formatted-number 
+                                                        value={produto.valorProdutoEmDecimal}
+                                                        format-style="currency" 
+                                                        currency-code="BRL">
+                                                    </lightning-formatted-number>
+                                                </p>
+                                            </lightning-layout-item>
+
+                                            <lightning-layout-item size="12" if:true={produto.quantidadeProduto} class="slds-p-top_x-small">
+                                                <p>Quantidade de Diárias:</p>
+                                                <p class="negrito">{produto.quantidadeProduto}</p>
+                                            </lightning-layout-item>
+
+                                        </lightning-layout>
+                                    </li>
+                                </template>
+                            </ol>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </lightning-layout-item>
+
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+    <!-- Modal de confirmação para geração de boleto -->
+    <c-confirmation-dialog title='Montreal Viagens'
+                           message='Confirmar geração de boleto para pagamento desta fatura?'
+                           confirm-label='Confirmar'
+                           cancel-label='Cancelar'
+                           visible={isDialogConfirmacaoVisible}
+                           show-cancel-button={showCancelButton}
+                           original-message={originalMessage}
+                           name="confirmModal"
+                           onclick={handleClick}>
+    </c-confirmation-dialog>
+
+    <!-- Tela de ações disponíveis para o usuário após gerar o boleto (Enviar por email, Baixar ou Copiar o código de barras) -->
+    <template if:true={mostrarAcao}>
+        <lightning-card>
+            <div class="slds-p-left_medium">
+                <lightning-icon icon-name="utility:back" alternative-text="Voltar" onclick={voltarClick} size="small"></lightning-icon>
+            </div>
+
+            <div class="success-animation">
+                <svg class="checkmark" 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" 
+                                fill="none" 
+                                d="M14.1 27.2l7.1 7.2 16.7-16.8">
+                        </path>
+                </svg>
+            </div>
+
+            <div class="slds-align_absolute-center slds-p-bottom_xx-small">
+                <p>Boleto gerado com sucesso. Qual ação deseja realizar?</p>
+            </div>
+
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12" class="slds-p-vertical_xx-small slds-p-horizontal_small">
+                    <button name="enviar-email"
+                            value="Enviar por email"
+                            class="slds-p-around_x-small slds-button slds-button_brand botoesAcao"
+                            onclick={iniciarAcao} >
+                        Enviar por email
+                        &nbsp;&nbsp;
+                        <lightning-icon icon-name="utility:email" size="x-small" class="icone"></lightning-icon>
+                    </button>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-vertical_xx-small slds-p-horizontal_small">
+                    <button name="mostrar-tela"
+                            value="Baixar"
+                            class="slds-p-around_x-small slds-button slds-button_brand botoesAcao"
+                            onclick={iniciarAcao} >
+                        Baixar
+                        &nbsp;&nbsp;
+                        <lightning-icon icon-name="utility:download" size="x-small" class="icone"></lightning-icon>
+                    </button>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" class="slds-p-vertical_xx-small slds-p-horizontal_small">
+                    <button name="copiar-codigo-barras"
+                            value="Copiar código de barras"
+                            class="slds-p-around_x-small slds-button slds-button_brand botoesAcao"
+                            onclick={iniciarAcao}>
+                        Copiar código de barras
+                        &nbsp;&nbsp;
+                        <lightning-icon icon-name="utility:products" size="x-small" class="icone"></lightning-icon>
+                    </button>
+                </lightning-layout-item>
+            </lightning-layout>
+
+        </lightning-card>
+    </template>
+
+    <!-- Modal de confirmação de email enviado -->
+    <template if:true={boletoEnviado}>
+        <div class="slds-container_small">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <p>Boleto enviado com sucesso!</p>
+                    </div>
+                     <footer class="slds-modal__footer">
+                        <lightning-button variant="neutral"
+                                          name="anterior"
+                                          label="Anterior"
+                                          title={cancelLabel}
+                                          onclick={closeModalClick}></lightning-button>
+                        &nbsp;
+                        <lightning-button variant="brand"
+                                        name="concluir"
+                                        label="Concluir"
+                                        title={confirmLabel}
+                                        onclick={closeModalClick}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+
+</template>
