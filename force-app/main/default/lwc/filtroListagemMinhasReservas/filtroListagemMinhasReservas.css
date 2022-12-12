@@ -45,6 +45,10 @@
     background-color: #9b0101;
 }
 
+.botaoLimparFiltros {
+  justify-content: flex-end;
+}
+
 @media (max-width: 764px) {
   .margem-botao-filtrar {
     padding-top: 0px;
@@ -65,6 +69,10 @@
 
   .margem-direita-mobile {
     padding-right: 4px;
+  }
+
+  .botaoLimparFiltros {
+    justify-content: center;
   }
 
 }
