@@ -25,6 +25,7 @@ public class ClienteSAPCallout extends BaseCallOut {
     public void cadastrar(Account conta, String formaPagamento, String banco) {
         Customer cliente = new Customer();
         cliente.converterDa(conta, formaPagamento, banco);
+        populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -39,6 +40,7 @@ public class ClienteSAPCallout extends BaseCallOut {
     public void atualizar(Account conta, String formaPagamento, String banco) {
         Customer cliente = new Customer();
         cliente.converterDa(conta, formaPagamento, banco);
+        populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -54,6 +56,7 @@ public class ClienteSAPCallout extends BaseCallOut {
     public void atualizar(Account conta) {
         CustomerUpdate cliente = new CustomerUpdate();
         cliente.converterDa(conta);
+        populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -65,6 +68,39 @@ public class ClienteSAPCallout extends BaseCallOut {
             .send();
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
     }
+
+    public String recuperaAbsIdPorCodigoIbge(String codigoIbge) {
+        Map<String,String> params = new Map<String,String>();
+        params.put('codibge', montarParamComAspas(codigoIbge));
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ObterAbsIdPorCodigoIbge')
+            .setHeader(header)
+            .setParams(params)
+            .send();
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP); 
+
+        if (this.responseSucesso()) {
+            Map<String, Object> mapResponse = (Map<String, Object>) JSON.deserializeUntyped(response.getBody());
+            List<Map<String, Object>> myMaps = new List<Map<String, Object>>();
+            List<Object> valores = (List<Object>) mapResponse.get('value');
+
+            if (valores != null) {
+                for (Object obj : valores) {
+                    myMaps.add((Map<String, Object>)obj);
+                }
+            }
+
+            if (!myMaps.isEmpty()) {
+                return String.valueOf(myMaps[0].get('AbsId'));
+            }
+        }
+        
+        return null;
+    } 
 
     // US 2417125 - Benedito Reis Junior - 22/09/2022 xx
 
@@ -107,12 +143,25 @@ public class ClienteSAPCallout extends BaseCallOut {
         return '(\'' + idSap + '\')';
     }
 
+    public String montarParamComAspas(String valor){
+        return '\'' + valor + '\'';
+    }    
+
     public void salvarLogs() {
         this.log.salvar();
     }
 
     public Boolean responseSucesso(){
         return response.getStatusCode() == 200 || response.getStatusCode() == 201 || response.getStatusCode() == 204;
+    }
+
+    // recupera AbsId (County) para request com o SAP
+    public void populaCountyRequest(List<BPAddress> listAddress, String codigoIbge) {
+        String county = recuperaAbsIdPorCodigoIbge(codigoIbge);
+
+        for (BPAddress address : listAddress) {
+            address.County = county;
+        }
     }
 
     public class CustomerUpdate {
@@ -146,9 +195,9 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.City = conta.BillingCity;
             enderecoBilling.State = conta.BillingState;
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
-            enderecoBilling.County = null;
             enderecoBilling.Country = PAIS;
             enderecoBilling.BPCode = (String)conta.Id_SAP__c;
+            enderecoBilling.RowNum = 0;
             enderecos.add(enderecoBilling);
 
             BPAddress enderecoShipping = new BPAddress();
@@ -161,9 +210,9 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoShipping.City = conta.BillingCity;
             enderecoShipping.State = conta.BillingState;
             enderecoShipping.AddressType = ENDERECO_ENTREGA;
-            enderecoShipping.County = null;
             enderecoShipping.Country = PAIS;
             enderecoShipping.BPCode = (String)conta.Id_SAP__c;
+            enderecoShipping.RowNum = 1;
             enderecos.add(enderecoShipping);
             this.BPAddresses = enderecos;
         }
@@ -196,6 +245,7 @@ public class ClienteSAPCallout extends BaseCallOut {
             this.Cellular = conta.Celular__c;
             this.Phone1 = conta.Phone;
             this.U_SBZ_CodCart = ContratoPaiPickListsValues.getCodigoOperacao(formaPagamento, banco);
+
             List<BPAddress> enderecos = new List<BPAddress>();
             BPAddress enderecoBilling = new BPAddress();
             enderecoBilling.AddressName = COBRANCA;
@@ -207,7 +257,6 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.City = conta.BillingCity;
             enderecoBilling.State = conta.BillingState;
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
-            enderecoBilling.County = null;
             enderecoBilling.Country = PAIS;
             enderecoBilling.BPCode = (String)conta.Id_SAP__c;
             enderecoBilling.RowNum = 0;
@@ -222,7 +271,6 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoShipping.City = conta.BillingCity;
             enderecoShipping.State = conta.BillingState;
             enderecoShipping.AddressType = ENDERECO_ENTREGA;
-            enderecoShipping.County = null;
             enderecoShipping.Country = PAIS;
             enderecoShipping.BPCode = (String)conta.Id_SAP__c;
             enderecoShipping.RowNum = 1;
