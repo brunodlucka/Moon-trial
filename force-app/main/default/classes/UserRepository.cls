@@ -25,4 +25,12 @@ public class UserRepository extends AbstractRepository{
     public User obterUsuarioComConta (Id idDoUsuario) {
         return [SELECT Id, Account.Id, Account.Name, Account.Id_Vindi__c FROM User WHERE Id = :idDoUsuario];
     }
+
+    public User obterPor(String cpf) {
+        List<User> usuarios = [SELECT Id, Username, IsActive FROM User WHERE CPF__c =: cpf];
+
+        if(usuarios.size() > 0)
+            return usuarios[0];
+        return null;
+    }
 }

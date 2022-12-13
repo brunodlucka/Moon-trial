@@ -1,0 +1,52 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+
+    <template if:true={exibirMensagemDeErro}>
+        <div class="slds-p-bottom_small">
+            <p class="mensagem-de-erro"><b>{mensagemDeErro}</b></p>
+        </div>
+    </template>
+
+    <!-- Input CPF -->
+    <lightning-layout multiple-rows>
+        <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                <lightning-icon size="x-small" 
+                                class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" 
+                                icon-name="utility:user">
+                </lightning-icon>
+                <input type="text" class="h-45 slds-input"
+                        name="cpf" minlength="14" placeholder="&nbsp;CPF"
+                        oninput={alteracaoDadosHandle} />
+            </div>
+        </lightning-layout-item>
+
+        <!-- Input Senha -->
+        <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                <lightning-icon size="x-small" 
+                                class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" 
+                                icon-name="utility:lock">
+                </lightning-icon>
+                <input type="password" class="h-45 slds-input"
+                        name="senha" placeholder="&nbsp;Senha"
+                        onchange={alteracaoDadosHandle} />
+            </div>
+        </lightning-layout-item>
+
+        <!-- Botão de Login -->
+        <lightning-layout-item size="12" class="slds-p-vertical_x-small">
+            <button class="slds-button slds-button_brand botao-login h-45"
+                    title={textButton}
+                    onclick={loginClick}>
+                <b>{textButton}</b>
+            </button>
+        </lightning-layout-item>
+    </lightning-layout>
+
+    <div class="slds-p-top_xx-small">
+        <a onclick={navegarParaEsqueciMinhaSenha} class="esqueci-senha">{esqueciMinhaSenha}</a>
+    </div>
+
+</template>

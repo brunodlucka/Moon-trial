@@ -1,0 +1,21 @@
+.mensagem-de-erro {
+    color: rgb(255, 158, 158);
+    text-align: center;
+}
+
+.botao-login {
+    width: -webkit-fill-available;
+}
+
+.botao-login:hover {
+    filter:grayscale(0.2);
+}
+
+.h-45 {
+    height: 45px;
+}
+
+.esqueci-senha {
+    color: white;
+    transition: 0.3s;
+}

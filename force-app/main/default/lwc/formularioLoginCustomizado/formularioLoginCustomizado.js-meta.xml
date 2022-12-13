@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+
+    <masterLabel>Formulário de Login Customizado</masterLabel>
+
+    <targetConfigs >
+        <targetConfig targets="lightningCommunity__Default">
+
+            <property name="inputsColor" type="String" label="Cor dos campos de CPF e Senha"/>
+
+            <property name="buttonColor" type="String" label="Cor do botão de login"/>
+
+            <property name="textButtonColor" type="String" label="Cor do texto do botão de login"/>
+
+            <property name="textButton" type="String" label="Rótulo do botão de login"/>
+
+            <property name="esqueciMinhaSenha" type="String" label="Rótulo do link Esqueci minha senha"
+                    description="O rótulo do link em que um usuário aciona o envio de senha esquecida por email."/>
+
+            <property name="msgErroCpfVazio" type="String" label="Mensagem de erro para CPF vazio"
+                    description="Mensagem que será exibida ao usuário caso ele não preencha o cpf."/>
+
+            <property name="msgErroSenhaVazia" type="String" label="Mensagem de erro para senha vazia"
+                    description="Mensagem que será exibida ao usuário caso ele não preencha a senha."/>
+
+            <property name="msgErroFalhaLogin" type="String" label="Mensagem de erro falha de login"
+                    description="Mensagem que será exibida ao usuário caso haja uma falha na tentativa de login."/>
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

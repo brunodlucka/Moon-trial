@@ -1,0 +1,46 @@
+global without sharing class FormularioLoginCustomizadoController {
+
+    @AuraEnabled
+    public static Resposta login(String cpf, String password, String startUrl) {
+        try {
+            User usuario = new UserRepository().obterPor(cpf.replace('.','').replace('-',''));
+            if(usuario == null) {
+                return new Falha();
+            }
+            if(!usuario.IsActive) {
+                return new Falha();
+            }
+
+            ApexPages.PageReference lgn = Site.login(usuario.Username, password, startUrl);
+
+            // aura.redirect(lgn);
+            return new Sucesso(lgn.getUrl());
+        }
+        catch (Exception ex) {
+            new Log().excecao(ex);
+            return new Falha();
+        }
+    }
+
+    public abstract class Resposta {
+        @AuraEnabled
+        public Boolean logouComSucesso;
+        @AuraEnabled 
+        public String url;
+    }
+
+    public class Sucesso extends Resposta {
+
+        public Sucesso(String url) {
+            this.logouComSucesso = true;
+            this.url = url;
+        }
+    }
+
+    public class Falha extends Resposta {
+
+        public Falha() {
+            this.logouComSucesso = false;
+        }
+    }
+}
