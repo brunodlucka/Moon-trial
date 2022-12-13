@@ -42,9 +42,13 @@ export default class PaginaAceite extends LightningElement {
     quantidadeDigitosPorBancoMap = new Map();
     activeSections = ['Dados de Pagamento'];
 
+    // tiposPagamento = [
+    //     { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
+    //     { label: DEBITO_CONTA, value: DEBITO_CONTA }
+    // ]
+
     tiposPagamento = [
-        { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
-        { label: DEBITO_CONTA, value: DEBITO_CONTA }
+        { label: CARTAO_CREDITO, value: CARTAO_CREDITO }
     ]
 
     bancos = [
