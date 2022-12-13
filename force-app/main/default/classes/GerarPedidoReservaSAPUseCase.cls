@@ -156,11 +156,15 @@ public class GerarPedidoReservaSAPUseCase {
             item.LineTotal = item.UnitPrice;
             item.CostingCode = COSTING_CODE_COMPRA;
             item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-            item.U_Category = assinatura.SBQQ__Product__r.Name;
+            item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
             itens.add(item);
         }
+
+        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE_COMPRA;
+        pedido.TaxExtension = taxExtension;
 
         return montarPedido(assinatura, resgate, pedido, itens);
     }
@@ -202,13 +206,16 @@ public class GerarPedidoReservaSAPUseCase {
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-                item.U_Category = assinatura.SBQQ__Product__r.Name;
+                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
                 itens.add(item);                
             }
         }
 
+        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE_COMPRA;
+        pedido.TaxExtension = taxExtension;
         pedido.DocumentLines = itens;
 
         return pedido;
