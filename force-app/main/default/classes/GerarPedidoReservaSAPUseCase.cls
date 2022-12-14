@@ -120,11 +120,15 @@ public class GerarPedidoReservaSAPUseCase {
             item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
             item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
             item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-            item.U_Category = assinatura.SBQQ__Product__r.Name;
+            item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
             itens.add(item);
         }
+
+        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE_COMPRA;
+        pedido.TaxExtension = taxExtension;
 
         return montarPedido(assinatura, resgate, pedido, itens);
     }
