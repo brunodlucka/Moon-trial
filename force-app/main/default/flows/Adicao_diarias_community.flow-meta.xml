@@ -160,7 +160,7 @@
                 <leftValueReference>Obter_oportunidade_em_Analise_de_Credito</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -278,6 +278,13 @@
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Análise de Crédito</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_conta.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
