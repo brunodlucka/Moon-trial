@@ -75,10 +75,6 @@ public class GerarPedidoReservaSAPUseCase {
             return;
         }
 
-        // SBQQ__Subscription__c assinaturaComMenorPreco = assinaturas[0]; //Primeira assinatura da lista corresponde a assinatura com plano com menor preço
-        // Integer totalDiarias = diariasUtilizadasPorAssinaturaIdMap.get(assinaturaComMenorPreco.Id).size();
-        // List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinaturaIdMap.get(assinaturaComMenorPreco.Id);
-        //pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompra(assinaturaComMenorPreco, totalDiarias, resgate, ativosPorAssinatura));
         pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
 
         this.log.setResgateId(resgate.Id);
@@ -127,7 +123,7 @@ public class GerarPedidoReservaSAPUseCase {
         }
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE_COMPRA;
+        taxExtension.MainUsage = USAGE_MARCACAO_RESERVA;
         pedido.TaxExtension = taxExtension;
 
         return montarPedido(assinatura, resgate, pedido, itens);
