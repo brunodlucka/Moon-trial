@@ -23,6 +23,7 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.PARCIAL, 'Parcial');
         System.assertEquals(CasePickListsValues.TOTAL, 'Total');
         System.assertEquals(CasePickListsValues.URA, 'URA');
+        System.assertEquals(CasePickListsValues.WEB, 'Web');
         System.assertEquals(CasePickListsValues.AGUARDANDO_APROVACAO, 'Aguardando aprovação');
     }
 }

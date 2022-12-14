@@ -1,10 +1,6 @@
 public class OpportunityCallOut extends BaseCallOut {
-	private static final String BEARER = 'Bearer ';
-	private static final String AUTHORIZATION = 'Authorization';
-	private static final String APPLICATION_JSON = 'application/json';
-	private static final String CONTENT_TYPE = 'Content-Type';
+
     Log log;
-    Id quote;
     TokenOrg token;
 
     public OpportunityCallOut(Log log) {
@@ -13,7 +9,7 @@ public class OpportunityCallOut extends BaseCallOut {
     }
 
     public void atualizar(Opportunity oportunidade, String id) {
-        Request_Parameters__c params = Request_Parameters__c.getValues('GanharOportunidade');
+        Request_Parameters__c params = Request_Parameters__c.getValues('AtualizarOportunidade');
         String body = Json.serialize(oportunidade);
         String token = this.token.obter();
 
@@ -22,7 +18,7 @@ public class OpportunityCallOut extends BaseCallOut {
         headers.put(AUTHORIZATION, BEARER + token);
 
         HttpResponse response = new HttpRestBuilder()
-            .setEndpoint(params.EndPoint__c + id)
+            .setEndpoint(Url.getOrgDomainUrl().toExternalForm() + params.EndPoint__c + id)
             .setMethod(params.Method__c)
             .setHeader(headers)
             .setBody(body)

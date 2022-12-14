@@ -18,14 +18,12 @@ public class CaseFactory {
 
         return caso;
     }
-    
-    // Bloco de Codigo Adicionado por Maximiliano Alvarenga
-    // 16/09/2022
+
     public Case criarCasoDeAlteracaoHospede (
         Id idDaConta, Id idDoProtocolo, Id idDoAssunto, Id idTipoRegistro, Id idContato
     ) {
         Case caso = new Case();
-		
+
         caso.RecordTypeId = idTipoRegistro;
         caso.Protocolo__c = idDoProtocolo;
         caso.AccountId = idDaConta;

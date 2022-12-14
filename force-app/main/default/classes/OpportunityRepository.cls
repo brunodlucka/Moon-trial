@@ -83,6 +83,17 @@ public class OpportunityRepository extends AbstractRepository {
         return oportunidades;
     }
 
+    public List<Opportunity> obterPorTipo(String accountId, List<String> tipos) {
+        return [SELECT 
+                    Id,
+                    Carencia__c,
+                    Forma_de_Pagamento__c,
+                    Data_de_Vencimento__c
+            FROM Opportunity
+            WHERE AccountId =: accountId
+            AND Tipo_da_Oportunidade__c IN: tipos];
+    }
+
     public Opportunity obterPor(String idVindiFatura, String identificador) {
         List<Opportunity> oportunidades = [SELECT 
                                                 Id, 
