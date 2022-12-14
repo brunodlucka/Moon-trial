@@ -13,3 +13,7 @@
     --slds-c-input-color-border: #BF0000;
     --slds-c-input-color-border-focus: #BF0000;
 }
+
+.h-35 {
+    height: 35px;
+}

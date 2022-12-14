@@ -1,91 +1,147 @@
 <template>
-    <lightning-card>
-        <lightning-layout multiple-rows>
-            <div if:false={isMobile} class="slds-grid">
-                <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
-                    <div class="formulario" style="margin-left: 5px;">
-                        <p class="pesquisarHotel">Pesquisar:</p>
-                        <br>
-                        <c-formulario-de-pesquisa-omnibees 
-                            onhoteisencontrados={hoteisencontrados}
-                            onultimapagina={eventoDeUltimaPaginaHandler}
-                            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
-                            informacoes-de-paginacao={informacoesDePaginacao}
-                            numero-da-pagina={numeroDaPagina}
-                            record-id={idDoCaso}
-                            estrutura-vertical='true'>
-                        </c-formulario-de-pesquisa-omnibees>
-                    </div>
-                    <hr>
-                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
-                        <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
-                                    onclick={limparFiltros}>
-                            <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
-                            <p class="ytp-button-title right">Limpar Filtros</p>
-                        </button>
+    <template if:false={isMobile}>
+        <lightning-card>
+            <lightning-layout multiple-rows>
+                <div class="slds-grid">
+                    <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+                        <div class="formulario" style="margin-left: 5px;">
+                            <p class="pesquisarHotel">Pesquisar:</p>
+                            <br>
+                            <c-formulario-de-pesquisa-omnibees 
+                                onhoteisencontrados={hoteisencontrados}
+                                onultimapagina={eventoDeUltimaPaginaHandler}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                informacoes-de-paginacao={informacoesDePaginacao}
+                                numero-da-pagina={numeroDaPagina}
+                                record-id={idDoCaso}
+                                estrutura-vertical='true'>
+                            </c-formulario-de-pesquisa-omnibees>
+                        </div>
+                        <hr>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
+                            <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                        onclick={limparFiltros}>
+                                <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                <p class="ytp-button-title right">Limpar Filtros</p>
+                            </button>
+                        </lightning-layout-item>
+                        <div style="margin-left: 5px;">
+                            <c-filtro-listagem-de-hoteis 
+                                id-do-caso={idDoCaso}
+                                amenidades-dos-hoteis={amenidadesDosHoteis}
+                                amenidades-dos-quartos={amenidadesDosQuartos}
+                                hoteis={hoteis}>
+                            </c-filtro-listagem-de-hoteis>
+                        </div>
+                        <hr/>
+                        <br/>
                     </lightning-layout-item>
-                    <div style="margin-left: 5px;">
-                        <c-filtro-listagem-de-hoteis 
-                            id-do-caso={idDoCaso}
-                            amenidades-dos-hoteis={amenidadesDosHoteis}
-                            amenidades-dos-quartos={amenidadesDosQuartos}
-                            hoteis={hoteis}>
-                        </c-filtro-listagem-de-hoteis>
-                    </div>
-                    <hr/>
-                    <br/>
-                </lightning-layout-item>
-                <lightning-layout-item size="7" small-device-size="8" medium-device-size="10" large-device-size="10" class="slds-p-around_x-large">
-                    <c-listar-hoteis-omnibees 
-                        hoteis={hoteis}
-                        informacoes-de-paginacao={informacoesDePaginacao}
-                        ondetalhesdohotel={verQuartosDoHotelHandler}> 
-                    </c-listar-hoteis-omnibees>
-                </lightning-layout-item>
+                    <lightning-layout-item size="7" small-device-size="8" medium-device-size="10" large-device-size="10" class="slds-p-around_x-large">
+                        <c-listar-hoteis-omnibees 
+                            hoteis={hoteis}
+                            informacoes-de-paginacao={informacoesDePaginacao}
+                            ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                        </c-listar-hoteis-omnibees>
+                    </lightning-layout-item>
+                </div>
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+
+    <!-- Versao Mobile -->
+    <template if:true={isMobile}>
+
+        <template if:true={exibirListagem}>
+
+            <div class="slds-p-bottom_small">
+                <lightning-card onclick={exibirListagemClick}>
+                    <lightning-layout multiple-rows class="slds-p-horizontal_small">
+
+                        <lightning-layout-item size="12" class="slds-p-bottom_small">
+                            <h2>
+                                <lightning-icon size="small" class="iconeDestino" icon-name="utility:checkin"></lightning-icon>&nbsp;
+                                <b>{nomeLocal}</b>
+                            </h2>
+                        </lightning-layout-item>
+
+                        <lightning-layout-item size="12">
+                            <lightning-icon size="small" class="iconeData" icon-name="utility:event"></lightning-icon>&nbsp;
+                            {checkin}&nbsp;&nbsp;-&nbsp;&nbsp;{checkout}
+                        </lightning-layout-item>
+
+                    </lightning-layout>
+                </lightning-card>
             </div>
 
-            <!-- Versao Mobile -->
-            <div if:true={isMobile} class="slds-grid slds-wrap">
-                <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap">
-                    <c-formulario-de-pesquisa-omnibees class="slds-size_12-of-12" 
-                        onhoteisencontrados={hoteisencontrados}
-                        onultimapagina={eventoDeUltimaPaginaHandler}
-                        campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
-                        record-id={idDoCaso}
-                        estrutura-vertical='true'>
-                    </c-formulario-de-pesquisa-omnibees>
-                    <hr>
-                </lightning-layout-item>
-                <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center">
-                    <button class="slds-button filtro" title="filtros"
-                            onclick={filtrosOnClick}>
-                            <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
-                            <p class="ytp-button-title right">Filtrar</p>
-                    </button>
-                    <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
-                                onclick={limparFiltros}>
-                        <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
-                        <p class="ytp-button-title right">Limpar Filtros</p>
-                    </button>
-                </div>
-                <div style="margin-left: 5px;">
-                    <c-filtro-listagem-de-hoteis 
-                        id-do-caso={idDoCaso}
-                        amenidades-dos-hoteis={amenidadesDosHoteis}
-                        amenidades-dos-quartos={amenidadesDosQuartos}
-                        hoteis={hoteis}
-                        mostrarfiltros={mostrarFiltros}>
-                    </c-filtro-listagem-de-hoteis>
-                </div>
-                <lightning-layout-item size="12" class="slds-col slds-p-around_x-large slds-grid slds-wrap listagemHoteis">
-                    <c-listar-hoteis-omnibees 
-                        class="slds-size_12-of-12"
-                        hoteis={hoteis} 
-                        informacoes-de-paginacao={informacoesDePaginacao}
-                        ondetalhesdohotel={verQuartosDoHotelHandler}> 
-                    </c-listar-hoteis-omnibees>
-                </lightning-layout-item>
-            </div>
-        </lightning-layout>
-    </lightning-card>
+            <lightning-card>
+                <lightning-layout multiple-rows>
+                    <div class="slds-grid slds-wrap">
+                        <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap" style="display: none;">
+                            <c-formulario-de-pesquisa-omnibees class="slds-size_12-of-12" 
+                                onhoteisencontrados={hoteisencontrados}
+                                onultimapagina={eventoDeUltimaPaginaHandler}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                informacoes-de-paginacao={informacoesDePaginacao}
+                                numero-da-pagina={numeroDaPagina}
+                                record-id={idDoCaso}
+                                estrutura-vertical='true'>
+                            </c-formulario-de-pesquisa-omnibees>
+                            <hr>
+                        </lightning-layout-item>
+                        <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center">
+                            <button class="slds-button filtro" title="filtros"
+                                    onclick={filtrosOnClick}>
+                                    <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
+                                    <p class="ytp-button-title right">Filtrar</p>
+                            </button>
+                            <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                        onclick={limparFiltros}>
+                                <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                <p class="ytp-button-title right">Limpar Filtros</p>
+                            </button>
+                        </div>
+                        <div style="margin-left: 5px;">
+                            <c-filtro-listagem-de-hoteis 
+                                id-do-caso={idDoCaso}
+                                amenidades-dos-hoteis={amenidadesDosHoteis}
+                                amenidades-dos-quartos={amenidadesDosQuartos}
+                                hoteis={hoteis}
+                                mostrarfiltros={mostrarFiltros}>
+                            </c-filtro-listagem-de-hoteis>
+                        </div>
+                        <lightning-layout-item size="12" class="slds-col slds-var-p-around_small slds-grid slds-wrap listagemHoteis">
+                            <c-listar-hoteis-omnibees 
+                                class="slds-size_12-of-12"
+                                hoteis={hoteis} 
+                                informacoes-de-paginacao={informacoesDePaginacao}
+                                ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                            </c-listar-hoteis-omnibees>
+                        </lightning-layout-item>
+                    </div>
+                </lightning-layout>
+            </lightning-card>
+        </template>
+
+        <template if:false={exibirListagem}>
+           <lightning-layout multiple-rows>
+            <lightning-layout-item>
+                <lightning-icon icon-name="utility:back" alternative-text="Voltar" onclick={exibirListagemClick} size="small"></lightning-icon>
+            </lightning-layout-item>
+            <lightning-layout-item size="12"  class="slds-col slds-p-around_x-large slds-grid slds-wrap">
+                <c-formulario-de-pesquisa-omnibees class="slds-size_12-of-12" 
+                    onhoteisencontrados={hoteisencontrados}
+                    onultimapagina={eventoDeUltimaPaginaHandler}
+                    informacoes-de-paginacao={informacoesDePaginacao}
+                    numero-da-pagina={numeroDaPagina}
+                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                    record-id={idDoCaso}
+                    estrutura-vertical='true'>
+                </c-formulario-de-pesquisa-omnibees>
+                <!-- <hr> -->
+            </lightning-layout-item>
+           </lightning-layout>
+        </template>
+    </template>
+
 </template>

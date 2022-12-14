@@ -18,6 +18,7 @@ public without sharing class TestUtils {
         acc.BillingState = 'SP';
         acc.Bairro__c = 'Centro';
         acc.Numero_Local__c = '666';
+        acc.Codigo_IBGE__c = '3505708';
         acc.Type = 'Prospect';
         acc.Id_Vindi__c = '1260087';
         acc.Id_Assinatura_Vindi__c = '566857';
@@ -1047,7 +1048,8 @@ public without sharing class TestUtils {
                     Complemento__c,
                     Cliente_Inserido_no_SAP__c,
                     Type,
-                    Data_de_Ativacao__c
+                    Data_de_Ativacao__c,
+                    Codigo_IBGE__c
                 FROM Account LIMIT 1];
     }
 

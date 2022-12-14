@@ -1,0 +1,16 @@
+{
+    "odata.metadata": "https://hana.clubemontreal.com.br:50000/b1s/v1/$metadata#SAPB1.SQLQueryResult",
+    "SqlText": "SELECT T0.\"AbsId\", T0.\"Code\", T0.\"Country\", T0.\"State\", T0.\"Name\", T0.\"TaxZone\", T0.\"IbgeCode\", T0.\"GiaCode\" FROM \"OCNT\" T0 WHERE T0.\"IbgeCode\" = :codibge",
+    "value": [
+        {
+            "AbsId": 4844,
+            "Code": "6213",
+            "Country": "BR",
+            "GiaCode": "2069",
+            "IbgeCode": "3505708",
+            "Name": "Barueri",
+            "State": "SP",
+            "TaxZone": "N"
+        }
+    ]
+}

@@ -13,3 +13,9 @@ lightning-button-icon {
 .slds-card {
     padding-bottom: 1px;
 }
+
+@media (max-width: 764px) {
+    .fonte-mobile {
+        font-size: 12px;
+    }
+}

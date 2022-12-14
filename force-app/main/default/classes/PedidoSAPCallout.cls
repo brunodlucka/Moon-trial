@@ -74,6 +74,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String Comments { get; set; }
         public String DocType { get; set; }
         public ItemPedido[] DocumentLines { get; set; }
+        public Tax TaxExtension  { get; set; }
 
         public Boolean pedidoCriado() {return String.isNotBlank(DocEntry);}
     }
@@ -92,5 +93,9 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String U_TypeId { get; set; }
         public String FreeText { get; set; }
         public String U_BookingId { get; set; }
+    }
+
+    public class Tax {
+        public String MainUsage { get; set; }
     }
 }

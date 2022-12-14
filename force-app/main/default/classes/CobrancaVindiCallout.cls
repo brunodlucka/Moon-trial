@@ -146,6 +146,7 @@ public class CobrancaVindiCallout extends BaseCallOut {
         public Bill bill { get; set; }
         public String payment_method_code { get; set; }
         public Customer customer { get; set; }
+        public LastTransaction last_transaction { get; set; }
 
         public Boolean isBoleto () {
             return payment_method.code == BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO;
@@ -167,5 +168,14 @@ public class CobrancaVindiCallout extends BaseCallOut {
         public String public_name { get; set; }
         public String name { get; set; }
         public String code { get; set; }
+    }
+
+    public class LastTransaction {
+        public GatewayResponseFields gateway_response_fields { get; set; }
+    }
+
+    public class GatewayResponseFields {
+        // public string barcode { get; set; }
+        public string typable_barcode { get; set; }
     }
 }

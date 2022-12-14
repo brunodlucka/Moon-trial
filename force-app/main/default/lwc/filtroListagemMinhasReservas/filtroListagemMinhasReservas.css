@@ -44,3 +44,35 @@
 .botaoFiltro:hover {
     background-color: #9b0101;
 }
+
+.botaoLimparFiltros {
+  justify-content: flex-end;
+}
+
+@media (max-width: 764px) {
+  .margem-botao-filtrar {
+    padding-top: 0px;
+    padding-bottom: 32px;
+  }
+
+  .h-37 {
+    height: 37px;
+  }
+
+  .margem-mobile {
+    padding-bottom: 16px;
+  }
+
+  .margem-esquerda-mobile {
+    padding-left: 4px;
+  }
+
+  .margem-direita-mobile {
+    padding-right: 4px;
+  }
+
+  .botaoLimparFiltros {
+    justify-content: center;
+  }
+
+}

@@ -55,6 +55,7 @@ public without sharing class ResgateMinhasReservasController {
         @AuraEnabled public String Cidade {get; set;}
         @AuraEnabled public String Estado {get; set;}
         @AuraEnabled public Datetime Checkin {get; set;}
+        @AuraEnabled public Datetime Checkout {get; set;}
         @AuraEnabled public String Status {get; set;}
         @AuraEnabled public String NumeroReserva {get; set;}
         @AuraEnabled public String StatusClass {get; set;}
@@ -64,9 +65,9 @@ public without sharing class ResgateMinhasReservasController {
             this.Cidade = resgate.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
             this.Estado = resgate.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
             this.Checkin = resgate.Check_in__c;
+            this.Checkout = resgate.Check_out__c;
             this.NumeroReserva = resgate.Numero_da_reserva__c;
             this.Status = resgate.Status__c;
-            
 
             if(resgate.Status__c == ResgatePickListsValues.CANCELADO){
                 this.StatusClass = 'canceladoStatusClass slds-box slds-grid slds-grid_align-center';

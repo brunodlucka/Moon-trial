@@ -25,6 +25,10 @@
     padding-right: 5px;
 }
 
+.iconeDestino, .iconeData {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
 @media (min-width: 64em) {
     .menuLateral {
         width: 216px;

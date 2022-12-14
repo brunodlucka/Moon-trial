@@ -88,13 +88,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     validadeDasDiarias = [];
     erroAlteracao;
 
-    // comentado temporariamente, pode ser utilizado a aba Manutenção da Assinatura no registro de resgate
-    // @wire(CurrentPageReference)
-    // getStateParameters(currentPageReference) {
-    //     if (currentPageReference) {
-    //         this.recordId = currentPageReference.state.recordId;
-    //     }
-    // }
+    listaDeAssinaturasVisivel = true;
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
@@ -233,6 +227,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         else if(this.resgate.Status__c.includes("Cancelado")) {
             this.StatusClass = 'canceladoStatusClass';
             this.botaoCancelarAlterarVisivel = false;
+            this.listaDeAssinaturasVisivel = false;
         }
         else if(this.resgate.Status__c.includes("Utilizado")) {
             this.StatusClass = 'utilizadoStatusClass';

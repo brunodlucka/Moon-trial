@@ -40,11 +40,10 @@ margin-left: 5px;
 }
 
 .header-detalhes-produtos {
-    font-size: 13px;
     font-weight: bold;
 }
 
-.linhas-detalhes-produtos {
+.fonte {
     font-size: 13px;
 }
 
@@ -70,4 +69,10 @@ margin-left: 5px;
 
 .preenchimento-direito-maior {
     padding-right: 32px;
+}
+
+@media (min-width: 300) and (max-width: 900px) {
+    .fonte {
+        font-size: 12px;
+    }
 }
