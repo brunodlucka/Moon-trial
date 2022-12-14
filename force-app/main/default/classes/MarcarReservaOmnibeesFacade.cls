@@ -54,8 +54,7 @@ public class MarcarReservaOmnibeesFacade {
                 OmnibeesData.RoomType roomType = roomStaysWrapper.obterRoomType(idDoQuarto);
                 OmnibeesData.RatePlan ratePlan = roomStaysWrapper.obterRatePlan(idDaTarifa);
                 OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRate(
-                    idDoQuarto, idDaTarifa, quartoTarifado.obterQuantidadeDeAdultos(), quartoTarifado.obterQuantidadeDeCriancas(),
-                    quartoTarifado.obterAmountIncludingMarkup(), quartoTarifado.obterAmountIsPackage()
+                    idDoQuarto, idDaTarifa
                 );
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
@@ -287,13 +286,9 @@ public class MarcarReservaOmnibeesFacade {
 
             for(OmnibeesData.RoomStay roomStay : roomStays) {
                 for(OmnibeesData.RoomRate roomRate : roomStay.RoomRates) {
-                    // Integer idDoQuarto = roomRate.RoomID;
-                    // Integer idDaTarifa = roomRate.RatePlanID;
-                    // String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
-                  
-                    OmnibeesData.OccupationFor occupationFor = roomRate.TPA_Extensions.OccupationFor;
-                    String chaveDeRoomRate = criarChaveDeRoomRate(roomRate.RoomID, roomRate.RatePlanID, occupationFor.Adults,  
-                                                                  occupationFor.Childs, roomRate.getAmountIncludingMarkup(), roomRate.getAmountIsPackage());
+                    Integer idDoQuarto = roomRate.RoomID;
+                    Integer idDaTarifa = roomRate.RatePlanID;
+                    String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
 
                     if(mapa.containsKey(chaveDeRoomRate)){ 
                         OmnibeesData.RoomRate roomRateMapeado = mapa.get(chaveDeRoomRate);
@@ -318,21 +313,17 @@ public class MarcarReservaOmnibeesFacade {
             return mapaDeRatePlan.get(idDaTarifa);
         }
 
-        private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, 
-                                                    Integer qtdCriancas, Boolean amountIncludingMarkup, Boolean amountIsPackage) {
-            String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa, qtdAdultos,  qtdCriancas, amountIncludingMarkup, amountIsPackage);
+        private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
+            String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+
             return mapaDeRoomRate.get(chaveDeRoomRate);
         }
 
-        // private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
-        private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, 
-                                            Integer qtdCriancas, Boolean amountIncludingMarkup, Boolean amountIsPackage)
-        {
-            String chave1 = idDoQuarto?.format() + '-' + idDaTarifa?.format() + '-' + qtdAdultos?.format() + '-';
-            String chave2 = qtdCriancas?.format() + '-' + amountIncludingMarkup + '-' + amountIsPackage;
-            system.debug('>>>>>>>>>>> chaveDeRoomRate: '+(chave1 + chave2));
+        private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
+            String idDoQuartoComoString = String.valueOf(idDoQuarto);
+            String idDaTarifaComoString = String.valueOf(idDaTarifa);
 
-            return (chave1 + chave2);
+            return idDoQuarto?.format() + '-' + idDaTarifa?.format();
         }
         
         /***********************************************/
@@ -413,17 +404,41 @@ public class MarcarReservaOmnibeesFacade {
         public List<HospedesOmnibees> getQuartos(){
             return hospedesDosQuartos;
         }
+
         public Boolean getTemPlanoDuplo(){
             return temPlanoDuplo;
         }
+
         public Boolean getIsModify(){
             return isModify;
         }
+
         public String getNumeroDaReserva(){
             return numeroDaReserva;
-        }   
+        }
+
         public String getNumeroDoQuarto(){
             return numeroDoQuarto;
+        }
+
+        public Integer getNumeroDaPagina() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public String getIdentificadorDaResposta() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoHotel> getAmenidadesDoHotel() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<ObterDisponiblidadeHoteisOmnibeesUseCase.IAmenidadeDoQuarto> getAmenidadesDosQuartos() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
+        }
+
+        public List<Integer> getRegimesDeAlimentacao() {
+            return null; //Informação irrelevante para o processo de marcação de reserva
         }
     }
 
