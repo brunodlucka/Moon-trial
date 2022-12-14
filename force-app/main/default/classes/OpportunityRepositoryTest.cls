@@ -59,6 +59,15 @@ public class OpportunityRepositoryTest {
     }
 
     @isTest 
+    static void obterPorContaETiposTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        List<String> tipos = new List<String>();
+        tipos.add(OpportunityPickListsValues.ADESAO);
+        List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, tipos);
+        System.assertEquals(1, listaOpt.size());
+    }
+
+    @isTest 
     static void obterPorIdFaturaEIdentificadorTest() {	
         Opportunity opt = new OpportunityRepository().obterPor(IDS_TESTE, IDS_TESTE);
         System.assert(opt != null);

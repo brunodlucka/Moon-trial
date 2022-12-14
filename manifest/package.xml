@@ -1,19 +1,54 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
+		<members>AdicaoDiariasCommunityCallOut</members>
+		<members>AdicaoDiariasCommunityCallOutTest</members>
+		<members>AdicaoDiariasCommunityController</members>
+		<members>AdicaoDiariasCommunityControllerTest</members>
+		<members>AdicaoDiariasCommunityParametros</members>
+		<members>AdicaoDiariasCommunityUseCase</members>
+		<members>AdicaoDiariasCommunityUseCaseTest</members>
+		<members>BaseCallOut</members>
+		<members>CaseFactory</members>
+		<members>CaseFactoryTest</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>ContractRepository</members>
+		<members>ContractRepositoryTest</members>
+		<members>EfetuarProcessosAdesaoAssinaturaTest</members>
+		<members>EfetuarProcessosAlteracaoAssinaturaTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>IAdicaoDiariasCommunityUseCase</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>LogTipo</members>
+		<members>LogTipoTest</members>
+		<members>OpportunityCallOut</members>
+		<members>OpportunityCallOutTest</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
+		<members>ProtocoloFactory</members>
+		<members>ProtocoloFactoryTest</members>
 		<members>TestUtils</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Request_Parameters__c</members>
-		<name>CustomObject</name>
+		<members>Log__c.Tipo__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ObterAbsIdResource</members>
+		<members>Adicao_diarias_community</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Case.Solicitacao_de_Adicao_de_Diarias</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>AdicionarDiariasResource</members>
 		<name>StaticResource</name>
 	</types>
 	<version>55.0</version>

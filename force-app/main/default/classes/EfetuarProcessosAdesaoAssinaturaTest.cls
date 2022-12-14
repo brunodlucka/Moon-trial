@@ -20,6 +20,15 @@ public class EfetuarProcessosAdesaoAssinaturaTest {
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         requests.add(request);
+        
+        request = new Request_Parameters__c();
+        request.Name = 'ObterAbsIdPorCodigoIbge';
+        request.Endpoint__c = '/SQLQueries(\'sql02\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);        
 
         Request_Parameters__c request2 = new Request_Parameters__c();
         request2.Name = 'LoginSAP';
@@ -119,6 +128,10 @@ public class EfetuarProcessosAdesaoAssinaturaTest {
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+        
+         StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         

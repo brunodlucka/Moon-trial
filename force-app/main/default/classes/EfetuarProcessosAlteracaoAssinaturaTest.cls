@@ -23,6 +23,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         opt.Bypass_Validacao__c = true;
         opt.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
         opt.Carencia__c = '1 Parcela';
+        opt.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         insert opt;
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();

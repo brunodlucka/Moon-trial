@@ -20,5 +20,6 @@ public class LogTipoTest {
         System.assertEquals('Consulta Serasa', LogTipo.CONSULTA_SERASA);
         System.assertEquals('Tarefas Agendadas', LogTipo.TAREFAS_AGENDADAS);
         System.assertEquals('Erro ao Enviar E-mail', LogTipo.ERRO_AO_ENVIAR_EMAIL);
+        System.assertEquals('Adição diária comunidade', LogTipo.ADICAO_DIARIA_COMUNIDADE);
     }
 }

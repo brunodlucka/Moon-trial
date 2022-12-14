@@ -1258,7 +1258,6 @@ public without sharing class TestUtils {
                 WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
     }
     
-        //OS 2417125 - API SAP - Sincronização hotel - Benedito Reis Junior
     public static Administracao_Hotelaria__c obterPrimeiroHotelAtivo () {
         return [
             SELECT  Id, 
@@ -1286,5 +1285,4 @@ public without sharing class TestUtils {
                 AND Pendente_sincronizacao_SAP__c = true LIMIT 1
         ];               
     }        
-    //OS 2417125 - API SAP - Sincronização hotel - Benedito Reis Junior
 }

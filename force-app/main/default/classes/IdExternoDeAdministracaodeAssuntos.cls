@@ -7,4 +7,5 @@ public class IdExternoDeAdministracaodeAssuntos {
     public static final String ADICIONAR_OU_ALTERAR_HOSPEDES = 'AS-0013';
     public static final String ALTERAR_PERIODO_DA_RESERVA = 'AS-0006';
     public static final String DESCONTO_DE_RETENCAO = 'AS-0091';
+    public static final String ADICAO_DIARIAS = 'AS-0002';
 }
