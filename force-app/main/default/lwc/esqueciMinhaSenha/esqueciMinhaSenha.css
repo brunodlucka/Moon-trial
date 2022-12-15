@@ -1,0 +1,15 @@
+.mensagem-de-erro {
+    text-align: center;
+}
+
+.botao-resetar {
+    width: -webkit-fill-available;
+}
+
+.botao-resetar:hover {
+    filter:grayscale(0.2);
+}
+
+.h-45 {
+    height: 45px;
+}

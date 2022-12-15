@@ -19,7 +19,8 @@ public class UserRepositoryTest {
                 LocaleSidKey = 'pt_BR',
                 EmailEncodingKey = 'UTF-8',
                 ContactId = c.Id,
-                isActive = true
+                isActive = true,
+                CPF__c = '22265356670'
             );
             insert u;
         }
@@ -74,5 +75,16 @@ public class UserRepositoryTest {
         User usuarioObtido = repositorioDeUsuario.obterUsuarioComConta(usuario.Id);
 
         System.assertEquals(conta.Id, usuarioObtido.Account.Id);
+    }
+
+    @IsTest
+    public static void obterUsuarioPeloCpf() {
+        Account conta = [SELECT Id FROM Account];
+
+        UserRepository repositorioDeUsuario = new UserRepository();
+
+        User usuario = repositorioDeUsuario.obterPor('22265356670');
+
+        System.assertNotEquals(null, usuario);
     }
 }
