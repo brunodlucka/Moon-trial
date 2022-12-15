@@ -4,5 +4,22 @@
 		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Case.Solicitacao_de_Adicao_de_Diarias</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>Case.Geral</members>
+		<members>Case.Manutencao_de_Assinatura</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>CaseOrigin</members>
+		<name>StandardValueSet</name>
+	</types>
+	<types>
+		<members>AdicionarDiariasResource</members>
+		<name>StaticResource</name>
+	</types>
 	<version>55.0</version>
 </Package>
