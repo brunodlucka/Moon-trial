@@ -88,13 +88,14 @@ public class CriarCartaDeCreditoSAPUseCase {
 
         public void execute (QueueableContext context) {
             try {
+
                 CartaDeCreditoFactory cartaDeCreditoFactory = new CartaDeCreditoFactory(this.cartaDeCredito);
 
                 CriarCartaDeCredito cartaDeCreditoPrincipal = cartaDeCreditoFactory.criarPrincipal();
                 CriarCartaDeCredito cartaDeCreditoSecundaria = cartaDeCreditoFactory.criarSecundaria();
-
+                
                 CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoPrincipal = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoPrincipal);
-                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria);
+                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria, 22);
 
                 Boolean integrouCartaDeCreditoPrincipalComSucesso = respostaDeCartaDeCreditoPrincipal != null;
                 Boolean integrouCartaDeCreditoSecundariaComSucesso = respostaDeCartaDeCreditoSecundaria != null;
@@ -285,6 +286,10 @@ public class CriarCartaDeCreditoSAPUseCase {
 
         public Id obterIdDoCaso () {
             return cartaDeCredito.Caso__c;
+        }
+
+        public Id obterIdDaCarta () {
+            return cartaDeCredito.Id;
         }
 
         public Decimal obterValorDaParcelaUnicaDaMulta () {

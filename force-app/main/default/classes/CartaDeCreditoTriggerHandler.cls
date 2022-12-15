@@ -4,6 +4,7 @@ public class CartaDeCreditoTriggerHandler {
         Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito
     ) {
         Log log = new Log();
+        System.debug('CARTADECREDITOTRIGGER: onAfterInsert init ');
         CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoSAPUseCase = new CriarCartaDeCreditoSAPUseCase(
             new CartaDeCreditoRepository(),
             new CriarCartaDeCreditoSAPCallout(log),
