@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Email - Fale Conosco</fullName>
+        <default>false</default>
+        <label>Email - Fale Conosco</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Telefone</fullName>
+        <default>false</default>
+        <label>Telefone</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Whatsapp</fullName>
+        <default>false</default>
+        <label>Whatsapp</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Messenger</fullName>
+        <default>false</default>
+        <label>Messenger</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Automático</fullName>
+        <default>false</default>
+        <label>Automático</label>
+    </standardValue>
+    <standardValue>
+        <fullName>URA</fullName>
+        <default>false</default>
+        <label>URA</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Email - Ressarcimento</fullName>
+        <default>false</default>
+        <label>Email - Ressarcimento</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Web</fullName>
+        <default>false</default>
+        <label>Web</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Portal do Cliente</fullName>
+        <default>false</default>
+        <label>Portal do Cliente</label>
+    </standardValue>
+</StandardValueSet>

@@ -11,5 +11,6 @@ public class IdExternoDeAdministracaodeAssuntosTest {
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES, 'AS-0013');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.ALTERAR_PERIODO_DA_RESERVA, 'AS-0006');
         System.assertEquals(IdExternoDeAdministracaodeAssuntos.DESCONTO_DE_RETENCAO, 'AS-0091');
+        System.assertEquals(IdExternoDeAdministracaodeAssuntos.ADICAO_DIARIAS, 'AS-0002');
     }
 }

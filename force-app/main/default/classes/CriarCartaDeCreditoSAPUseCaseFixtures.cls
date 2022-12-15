@@ -109,6 +109,9 @@ public class CriarCartaDeCreditoSAPUseCaseFixtures {
         public CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface criar (CriarCartaDeCreditoSAPCallout.ComandoInterface comando) {
             return new CorpoDaRespostaCriarCartaDeCreditoStub();
         }
+        public CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface criar (CriarCartaDeCreditoSAPCallout.ComandoInterface comando, Integer usage) {
+            return new CorpoDaRespostaCriarCartaDeCreditoStub();
+        }
     }
 
     public class ReconciliacaoSAPCallotStub implements ReconciliacaoSAPCallOut.CalloutInterface {

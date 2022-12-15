@@ -175,11 +175,11 @@ export default class ConsultaFaturaVindi extends LightningElement {
             }
             this.cobranca = result;
             this.exibirListagemDeFaturas = false;
+            this.exibirDetalhesDaFatura = false;
             this.mostrarAcao = true;
         })
         .catch(error => {
             toastErro(ERRO_INESPERADO_MSG, this, error);
-
         })
         .finally(() => {
             this.loadSpinner = false;

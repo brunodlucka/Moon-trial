@@ -1,4 +1,9 @@
 public abstract class BaseCallOut {
+    protected final String BEARER = 'Bearer ';
+	protected final String AUTHORIZATION = 'Authorization';
+	protected final String APPLICATION_JSON = 'application/json';
+	protected final String CONTENT_TYPE = 'Content-Type';
+    
     protected HttpResponse response {get; set;}
     protected HttpRestBuilder httpBuilder;
     protected HttpRequest request;

@@ -6,8 +6,8 @@ public class WebHookFaturaPagaUseCaseTest {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c ();
-        request.Name = 'GanharOportunidade';
-        request.Endpoint__c = 'https://montrealviagens--dev1.my.salesforce.com/services/data/v51.0/sobjects/Opportunity/';
+        request.Name = 'AtualizarOportunidade';
+        request.Endpoint__c = '/services/data/v51.0/sobjects/Opportunity/';
         request.Method__c = 'PATCH';
         request.TimeOut__c = 20000;
         requests.add(request);
@@ -60,7 +60,7 @@ public class WebHookFaturaPagaUseCaseTest {
         StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
         ganharOportunidade.setStaticResource('GanharOportunidadeResource');
         ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock('https://montrealviagens--dev1.my.salesforce.com/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -136,7 +136,7 @@ public class WebHookFaturaPagaUseCaseTest {
         StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
         ganharOportunidade.setStaticResource('GanharOportunidadeResource');
         ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock('https://montrealviagens--dev1.my.salesforce.com/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

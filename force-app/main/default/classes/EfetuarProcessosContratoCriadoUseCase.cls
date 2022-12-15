@@ -116,6 +116,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
         private AccountRepository accountRepo;
         private QuoteLineRepository quoteLineRepo;
         private ProdutoAssinaturaVindiCallout produtoAssinaturaCallout;
+        private CarenciaContratualUseCase carenciaContratualUseCase;
         DescontoAssinaturaVindiCallout descontoCallout;
         private ContractRepository contractRepository;
         private TokenSAP token;
@@ -128,6 +129,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
             this.accountRepo = new AccountRepository();
             this.quoteLineRepo = new QuoteLineRepository();
             this.produtoAssinaturaCallout = new ProdutoAssinaturaVindiCallout(log);
+            this.carenciaContratualUseCase = new CarenciaContratualUseCase();
             this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
             this.contractRepository = new ContractRepository();
         }
@@ -143,8 +145,11 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 criarAssinaturaSAP(log, contrato, conta, cotacao, quoteLines);
                 
                 if(assinaturaCriadaNoSAP(contrato)) {
-                    	System.debug('conta: '+ conta.Id_Assinatura_Vindi__c);
-                        new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();    
+                    new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();    
+                }
+
+                if(adicaoDiariasPelaComunidade(contrato)) {
+                    validarPossibilidadeDeLiberacaoDeDiarias(contrato);
                 }
 
                 quoteLineRepo.atualizar(quoteLines);
@@ -152,8 +157,20 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 this.log.setCotacao(cotacao.Id);
                 this.log.salvar();
             }catch(Exception e){
-                System.debug(e);
                 new Log().excecao(e);
+            }
+        }
+
+        private Boolean adicaoDiariasPelaComunidade(Contract contrato) {
+            return contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO_DIARIAS &&
+                contrato.SBQQ__Opportunity__r.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE;
+        } 
+
+        private void validarPossibilidadeDeLiberacaoDeDiarias(Contract contrato) {
+            try{
+                this.carenciaContratualUseCase.verificarCumprimentoDaCarencia(contrato.Contrato_Pai__c);
+            }catch(Exception ex) {
+                new Log().excecao(ex);
             }
         }
 
@@ -205,6 +222,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
         public Boolean produtoEnviadoTemDesconto(SBQQ__QuoteLine__c line) {
             return line.SBQQ__TotalDiscountAmount__c > 0;
         }
+
     }
 
     public static Boolean adesaoOuReativacao(Contract contrato) {
@@ -222,5 +240,4 @@ public class EfetuarProcessosContratoCriadoUseCase {
             ||
             contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
     }
-
 }
