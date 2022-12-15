@@ -17,6 +17,10 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         return cabecalhos;
     }
 
+    public CorpoDaRequisicao montarCorpoDaRequisicaoPeloComando (ComandoInterface comando) {
+        return montarCorpoDaRequisicaoPeloComando(comando, 18);
+    }
+
     public CorpoDaRequisicao montarCorpoDaRequisicaoPeloComando (ComandoInterface comando, Integer usage) {
         CorpoDaRequisicao corpo = new CorpoDaRequisicao();
 
