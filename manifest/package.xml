@@ -1,46 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdicaoDiariasCommunityCallOut</members>
-		<members>AdicaoDiariasCommunityCallOutTest</members>
-		<members>AdicaoDiariasCommunityController</members>
-		<members>AdicaoDiariasCommunityControllerTest</members>
-		<members>AdicaoDiariasCommunityParametros</members>
-		<members>AdicaoDiariasCommunityUseCase</members>
-		<members>AdicaoDiariasCommunityUseCaseTest</members>
-		<members>BaseCallOut</members>
-		<members>CaseFactory</members>
-		<members>CaseFactoryTest</members>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
-		<members>ContractRepository</members>
-		<members>ContractRepositoryTest</members>
-		<members>EfetuarProcessosAdesaoAssinaturaTest</members>
-		<members>EfetuarProcessosAlteracaoAssinaturaTest</members>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>IAdicaoDiariasCommunityUseCase</members>
-		<members>IdExternoDeAdministracaodeAssuntos</members>
-		<members>IdExternoDeAdministracaodeAssuntosTest</members>
-		<members>LogTipo</members>
-		<members>LogTipoTest</members>
-		<members>OpportunityCallOut</members>
-		<members>OpportunityCallOutTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>ProtocoloFactory</members>
-		<members>ProtocoloFactoryTest</members>
-		<members>TestUtils</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Log__c.Tipo__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Adicao_diarias_community</members>
+		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
 		<name>Flow</name>
 	</types>
 	<types>

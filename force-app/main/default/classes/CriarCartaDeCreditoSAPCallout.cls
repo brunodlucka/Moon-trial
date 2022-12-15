@@ -18,6 +18,10 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
     }
 
     public CorpoDaRequisicao montarCorpoDaRequisicaoPeloComando (ComandoInterface comando) {
+        return montarCorpoDaRequisicaoPeloComando(comando, 18);
+    }
+
+    public CorpoDaRequisicao montarCorpoDaRequisicaoPeloComando (ComandoInterface comando, Integer usage) {
         CorpoDaRequisicao corpo = new CorpoDaRequisicao();
 
         corpo.CardCode = comando.obterCardCode();
@@ -29,6 +33,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
         item.FreeText = comando.obterTextoLivre();
         item.UnitPrice = comando.obterPrecoUnitario();
+        item.Usage = usage;
 
         corpo.DocumentLines.add(item);
 
@@ -43,8 +48,12 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
     }
 
     public CorpoDaRespostaInterface criar (ComandoInterface comando) {
-        CorpoDaRequisicao corpo = montarCorpoDaRequisicaoPeloComando(comando);
+        return criar(comando, 18);
+    }
 
+    public CorpoDaRespostaInterface criar (ComandoInterface comando, Integer usage) {
+        CorpoDaRequisicao corpo = montarCorpoDaRequisicaoPeloComando(comando, usage);
+        System.debug('CARTADECREDITOTRIGGER: requisicao para o sap: payload = ' + corpo.converterParaJSON());
         HttpRestBuilder montador = new HttpRestBuilder();
 
         montador
@@ -78,6 +87,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public interface CalloutInterface {
         CorpoDaRespostaInterface criar (ComandoInterface comando);
+        CorpoDaRespostaInterface criar (ComandoInterface comando, Integer usage);
     }
 
     public class CorpoDaRequisicao {
@@ -101,7 +111,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public String FreeText;
         public Decimal UnitPrice;
 
-        public final Integer Usage = 18;
+        public Integer Usage = 18;
         public final Integer Quantity = 1;
         public final String ItemCode = '000000';
         public final String CostingCode = '11212200';
