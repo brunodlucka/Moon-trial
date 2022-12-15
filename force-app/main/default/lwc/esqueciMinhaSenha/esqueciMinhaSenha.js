@@ -82,9 +82,8 @@ export default class EsqueciMinhaSenha extends NavigationMixin(LightningElement)
 
     efetuarOperacoesDeEsqueciASenha() {
         esqueciMinhaSenha({cpf : this.cpf})
-        .then (result => {
-            console.log('result >>> ' + JSON.stringify(result));
-            if(!result) {
+        .then (sucesso => {
+            if(!sucesso) {
                 this.exibirMensagemDeErroParaFalhaNoEnvioDoEmail();
                 return;
             }

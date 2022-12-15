@@ -12,12 +12,7 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <formulas>
         <name>varNickname</name>
         <dataType>String</dataType>
-        <expression>TRIM({!$Record.FirstName}+LEFT({!$Record.LastName}, 10))</expression>
-    </formulas>
-    <formulas>
-        <name>varUsername</name>
-        <dataType>String</dataType>
-        <expression>{!$Record.FirstName}+LEFT({!$Record.LastName}, 2)+&quot;@montrealviagens.com.dev1&quot;</expression>
+        <expression>LEFT({!$Record.Email}, FIND(&quot;@&quot;, {!$Record.Email})-1)&amp;{!$Record.CPF__c}</expression>
     </formulas>
     <interviewLabel>DEV - Subflow - Criar usuario portal para cliente dependente {!$Flow.CurrentDateTime}</interviewLabel>
     <label>DEV - Subflow - Criar usuario portal para cliente dependente</label>
@@ -129,7 +124,7 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <inputAssignments>
             <field>Username</field>
             <value>
-                <elementReference>varUsername</elementReference>
+                <elementReference>$Record.Email</elementReference>
             </value>
         </inputAssignments>
         <object>User</object>

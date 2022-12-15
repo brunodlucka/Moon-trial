@@ -44,7 +44,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
         this.template.querySelector(".botao-login").style =
         `background: ${this.buttonColor};` +
         `border-color: ${this.buttonColor};` +
-        `color: ${this.textButtonColor};`
+        `color: ${this.textButtonColor};`;
     }
 
     preencherCoresDasMensagensDeErro() {
@@ -131,7 +131,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
         try {
             const inputSenha = this.obterInputDeSenha();
             if(inputSenha.type === 'password') {
-                this.exibirSenha(inputSenha) 
+                this.exibirSenha(inputSenha);
             }
             else {
                 this.esconderSenha(inputSenha);
@@ -148,12 +148,12 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
 
     exibirSenha(inputSenha) {
         inputSenha.type = 'text';
-        this.iconName = 'utility:hide'
+        this.iconName = 'utility:hide';
     }
 
     esconderSenha(inputSenha) {
         inputSenha.type = 'password';
-        this.iconName = 'utility:preview'
+        this.iconName = 'utility:preview';
     }
 
     navegarParaEsqueciMinhaSenha() {

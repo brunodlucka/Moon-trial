@@ -5,9 +5,9 @@
  */
 
 public without sharing class EsqueciMinhaSenhaController {
-    
+
     @AuraEnabled
-    public static Boolean executar(String cpf){
+    public static Boolean executar(String cpf) {
         try {
             User usuario = new UserRepository().obterPor(cpf.replace('.','').replace('-',''));
             if(usuario == null) {

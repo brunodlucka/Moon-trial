@@ -19,8 +19,7 @@ public without sharing class FormularioLoginCustomizadoController {
 
             ApexPages.PageReference lgn = Site.login(usuario.Username, password, startUrl);
 
-            // aura.redirect(lgn);
-            return new Sucesso(lgn.getUrl());
+            return new Sucesso(lgn?.getUrl());
         }
         catch (Exception ex) {
             new Log().excecao(ex);

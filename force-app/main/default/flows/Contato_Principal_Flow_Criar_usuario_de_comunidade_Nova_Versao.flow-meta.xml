@@ -107,12 +107,7 @@ Incluídas verificação se o flow está habilitado, execução em modo assíncr
     <formulas>
         <name>varNickname</name>
         <dataType>String</dataType>
-        <expression>{!$Record.Name}+{!$Record.Numero_do_Documento_1__c}</expression>
-    </formulas>
-    <formulas>
-        <name>varUsername</name>
-        <dataType>String</dataType>
-        <expression>{!Obter_Contato.FirstName}+LEFT({!$Record.Numero_do_Documento_1__c}, 3)+&quot;@montrealviagens.com&quot;</expression>
+        <expression>LEFT({!Obter_Contato.Email}, FIND(&quot;@&quot;, {!Obter_Contato.Email})-1)&amp;{!Obter_Contato.CPF__c}</expression>
     </formulas>
     <interviewLabel>Contato Principal - Flow Criar usuário de comunidade  (Nova Versão) {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contato Principal - Flow Criar usuário de comunidade  (Nova Versão)</label>
@@ -221,7 +216,7 @@ Incluídas verificação se o flow está habilitado, execução em modo assíncr
         <inputAssignments>
             <field>Username</field>
             <value>
-                <elementReference>varUsername</elementReference>
+                <elementReference>Obter_Contato.Email</elementReference>
             </value>
         </inputAssignments>
         <object>User</object>
