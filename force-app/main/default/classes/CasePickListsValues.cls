@@ -32,6 +32,7 @@ public class CasePickListsValues {
     public static final String AUTOMACAO = 'Automação';
     public static final String URA = 'URA';
     public static final String WEB = 'Web';
+    public static final String PORTAL_CLIENTE = 'Portal do Cliente';
     // Origem__c
 
     // Segmentacao_URA__c

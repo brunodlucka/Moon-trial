@@ -56,7 +56,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         Administracao_de_Assuntos__c assunto = this.admRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICAO_DIARIAS);
 
         Case caso = new CaseFactory().criarCasoDeAtendimento(this.input.contaId, protocolo.Id, assunto.Id);
-        caso.Origin = CasePickListsValues.WEB;
+        caso.Origin = CasePickListsValues.PORTAL_CLIENTE;
         this.caseRepo.cadastrar(caso);
     }
 

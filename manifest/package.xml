@@ -48,6 +48,15 @@
 		<name>ListView</name>
 	</types>
 	<types>
+		<members>Case.Geral</members>
+		<members>Case.Manutencao_de_Assinatura</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>CaseOrigin</members>
+		<name>StandardValueSet</name>
+	</types>
+	<types>
 		<members>AdicionarDiariasResource</members>
 		<name>StaticResource</name>
 	</types>

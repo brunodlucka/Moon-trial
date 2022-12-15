@@ -25,5 +25,6 @@ public class CasePickListsValuesTest {
         System.assertEquals(CasePickListsValues.URA, 'URA');
         System.assertEquals(CasePickListsValues.WEB, 'Web');
         System.assertEquals(CasePickListsValues.AGUARDANDO_APROVACAO, 'Aguardando aprovação');
+        System.assertEquals(CasePickListsValues.PORTAL_CLIENTE, 'Portal do Cliente');
     }
 }
