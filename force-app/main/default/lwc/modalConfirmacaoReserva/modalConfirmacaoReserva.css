@@ -64,6 +64,10 @@
     text-align: right;
 }
 
+.alinhar-esquerda {
+    text-align: left;
+}
+
 .margem-reserva-confirmada {
     padding-top: 24px;
     padding-bottom: 24px;
