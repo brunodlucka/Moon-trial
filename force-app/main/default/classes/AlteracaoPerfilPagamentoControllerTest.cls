@@ -100,6 +100,15 @@
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'SAP';
         requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ObterAbsIdPorCodigoIbge';
+        request.Endpoint__c = '/SQLQueries(\'sql02\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);           
         
         insert requests;
     }
@@ -185,6 +194,10 @@
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
         
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
+
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         String s = 'callout:SAP/BusinessPartners(\''+acc.id_Sap__c+'\')';
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
@@ -237,6 +250,10 @@
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
         
         String s = 'callout:SAP/BusinessPartners(\''+acc.id_Sap__c+'\')';
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
@@ -280,6 +297,10 @@
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
         
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         acc.Cliente_Inserido_no_SAP__c = false;
