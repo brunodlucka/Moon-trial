@@ -1,4 +1,10 @@
-global without sharing class FormularioLoginCustomizadoController {
+/**
+ * @Author: Gabriel Oliveira
+ * @Descrição: Classe responsável pelo login do usuário de comunidade através do CPF.
+ * @Data: 13/12/2022
+ */
+
+public without sharing class FormularioLoginCustomizadoController {
 
     @AuraEnabled
     public static Resposta login(String cpf, String password, String startUrl) {

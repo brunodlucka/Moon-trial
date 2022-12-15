@@ -1,6 +1,5 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
-// import { toastAviso, toastErro } from 'c/showToast';
 import {  mascaraCpf } from 'c/mascaras';
 import login from '@salesforce/apex/FormularioLoginCustomizadoController.login';
 
@@ -11,6 +10,8 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
     @api buttonColor;
     @api textButtonColor;
     @api textButton;
+    @api errorTextColor;
+    @api errorBackgroudColor;
     @api esqueciMinhaSenha;
     @api msgErroCpfVazio;
     @api msgErroSenhaVazia;
@@ -21,6 +22,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
     startUrl = '';
     exibirMensagemDeErro = false;
     mensagemDeErro;
+    iconName = "utility:preview";
 
     renderedCallback() {
         this.preencherCores();
@@ -29,6 +31,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
     preencherCores() {
         this.preencherCoresDosCamposDeInput();
         this.preencherCoresDoBotaoDeLogin();
+        this.preencherCoresDasMensagensDeErro();
     }
 
     preencherCoresDosCamposDeInput() {
@@ -38,10 +41,19 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
     }
 
     preencherCoresDoBotaoDeLogin() {
-        this.template.querySelector(".slds-button").style =
+        this.template.querySelector(".botao-login").style =
         `background: ${this.buttonColor};` +
         `border-color: ${this.buttonColor};` +
         `color: ${this.textButtonColor};`
+    }
+
+    preencherCoresDasMensagensDeErro() {
+        const mensagemDeErro = this.template.querySelector(".mensagem-de-erro");
+        if(mensagemDeErro) {
+            mensagemDeErro.style = 
+            `color: ${this.errorTextColor};` +
+            `background: ${this.errorBackgroudColor};`;
+        }
     }
 
     alteracaoDadosHandle(event) {
@@ -58,61 +70,104 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
     }
 
     loginClick() {
-        this.exibirMensagemDeErro = false;
-        console.log('cpf >>> ' + this.cpf);
+        try {
+            this.exibirMensagemDeErro = false;
+            this.esconderSenha(this.obterInputDeSenha());
 
-        if(!this.cpf) {
-            this.mensagemDeErro = this.msgErroCpfVazio;
-            this.exibirMensagemDeErro = true;
-            return;
+            if(!this.cpf) {
+                this.exibirMensagemDeErroParaCpfVazio();
+                return;
+            }
+
+            if(!this.senha) {
+                this.exibirMensagemDeErroParaSenhaVazia();
+                return;
+            }
+
+            this.definirUrlDeInicio();
+            this.efetuarLogin();
+        } 
+        catch (error) {
+            console.error(error);
         }
+    }
 
-        if(!this.senha) {
-            this.mensagemDeErro = this.msgErroSenhaVazia;
-            this.exibirMensagemDeErro = true;
-            return;
-        }
+    exibirMensagemDeErroParaCpfVazio() {
+        this.mensagemDeErro = this.msgErroCpfVazio;
+        this.exibirMensagemDeErro = true;
+    }
 
-        this.definirUrlDeInicio();
-        this.efetuarLogin();
+    exibirMensagemDeErroParaSenhaVazia() {
+        this.mensagemDeErro = this.msgErroSenhaVazia;
+        this.exibirMensagemDeErro = true;
     }
 
     definirUrlDeInicio() {
         var url = new URL(window.location.href);
         var link = url.searchParams.get('startURL');
-        console.log('link >>>', link);
-
         this.startUrl = link;
     }
 
     efetuarLogin() {
         login({cpf : this.cpf, password : this.senha, startUrl: this.startUrl})
         .then (result => {
-            console.log('result >>> ' + JSON.stringify(result));
             if(!result.logouComSucesso) {
-                console.log('Entrou no if de erro');
-                this.mensagemDeErro = this.msgErroFalhaLogin;
-                this.exibirMensagemDeErro = true;
+                this.exibirMensagemDeErroParaFalhaDeLogin();
                 return;
             }
-
             window.location.href = result.url;
-
-            console.log('Logou');
         })
         .catch(error => {
             console.error('erro: ' + error);
-            console.log('erro >>>> ' + JSON.stringify(error));
         })
     }
 
-    navegarParaEsqueciMinhaSenha() {
-        this[NavigationMixin.Navigate]({
-            type: 'comm__namedPage',
-            attributes: {
-                name: 'Forgot_Password'
+    exibirMensagemDeErroParaFalhaDeLogin() {
+        this.mensagemDeErro = this.msgErroFalhaLogin;
+        this.exibirMensagemDeErro = true;
+    }
+
+    exibirEsconderSenhaClick() {
+        try {
+            const inputSenha = this.obterInputDeSenha();
+            if(inputSenha.type === 'password') {
+                this.exibirSenha(inputSenha) 
             }
-        });
+            else {
+                this.esconderSenha(inputSenha);
+            }
+        }
+        catch (error) {
+            console.error('erro: ' + error);
+        }
+    }
+
+    obterInputDeSenha() {
+        return this.template.querySelector('[data-id="inputSenha"]');
+    }
+
+    exibirSenha(inputSenha) {
+        inputSenha.type = 'text';
+        this.iconName = 'utility:hide'
+    }
+
+    esconderSenha(inputSenha) {
+        inputSenha.type = 'password';
+        this.iconName = 'utility:preview'
+    }
+
+    navegarParaEsqueciMinhaSenha() {
+        try {
+            this[NavigationMixin.Navigate]({
+                type: 'comm__namedPage',
+                attributes: {
+                    name: 'Forgot_Password'
+                }
+            });
+        } 
+        catch (error) {
+            console.error('erro: ' + error);
+        }
     }
 
 }

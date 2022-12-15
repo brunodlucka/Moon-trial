@@ -1,6 +1,6 @@
 .mensagem-de-erro {
-    color: rgb(255, 158, 158);
     text-align: center;
+    font-weight: bold;
 }
 
 .botao-login {

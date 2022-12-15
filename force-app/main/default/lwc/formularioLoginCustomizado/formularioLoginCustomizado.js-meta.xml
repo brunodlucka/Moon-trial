@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>55.0</apiVersion>
+
     <isExposed>true</isExposed>
+
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>
@@ -12,16 +14,21 @@
     <targetConfigs >
         <targetConfig targets="lightningCommunity__Default">
 
-            <property name="inputsColor" type="String" label="Cor dos campos de CPF e Senha"/>
+            <property name="inputsColor" type="Color" label="Cor dos campos de CPF e Senha" default="#FFFFFF"/>
 
-            <property name="buttonColor" type="String" label="Cor do botão de login"/>
+            <property name="buttonColor" type="Color" label="Cor do botão de login" default="#EC1E37"/>
 
-            <property name="textButtonColor" type="String" label="Cor do texto do botão de login"/>
+            <property name="textButtonColor" type="Color" label="Cor do texto do botão de login" default="#FFFFFF"/>
 
-            <property name="textButton" type="String" label="Rótulo do botão de login"/>
+            <property name="textButton" type="String" label="Rótulo do botão de login" default="Log in"/>
 
-            <property name="esqueciMinhaSenha" type="String" label="Rótulo do link Esqueci minha senha"
+            <property name="esqueciMinhaSenha" type="String" label="Rótulo do link Esqueci minha senha" default="Esqueci minha senha?"
                     description="O rótulo do link em que um usuário aciona o envio de senha esquecida por email."/>
+
+            <property name="errorTextColor" type="Color" label="Cor do texto das mensagens de erro"/>
+
+            <property name="errorBackgroudColor" type="Color" label="Cor de fundo das mensagens de erro"
+                    description="Cor de fundo para as mensagens de erro, utilizar em caso de dificuldade de leitura das mensagens."/>
 
             <property name="msgErroCpfVazio" type="String" label="Mensagem de erro para CPF vazio"
                     description="Mensagem que será exibida ao usuário caso ele não preencha o cpf."/>
@@ -29,7 +36,7 @@
             <property name="msgErroSenhaVazia" type="String" label="Mensagem de erro para senha vazia"
                     description="Mensagem que será exibida ao usuário caso ele não preencha a senha."/>
 
-            <property name="msgErroFalhaLogin" type="String" label="Mensagem de erro falha de login"
+            <property name="msgErroFalhaLogin" type="String" label="Mensagem de erro para falha de login"
                     description="Mensagem que será exibida ao usuário caso haja uma falha na tentativa de login."/>
 
         </targetConfig>
