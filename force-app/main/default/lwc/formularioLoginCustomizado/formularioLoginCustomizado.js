@@ -118,7 +118,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
             window.location.href = result.url;
         })
         .catch(error => {
-            console.error('erro: ' + error);
+            console.error(error);
         })
     }
 
@@ -138,7 +138,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
             }
         }
         catch (error) {
-            console.error('erro: ' + error);
+            console.error(error);
         }
     }
 
@@ -166,7 +166,7 @@ export default class FormularioLoginCustomizado extends NavigationMixin(Lightnin
             });
         } 
         catch (error) {
-            console.error('erro: ' + error);
+            console.error(error);
         }
     }
 
