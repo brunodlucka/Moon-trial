@@ -10,11 +10,11 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
     @api checkin;
     @api checkout;
     @api idDoCaso;
-    @track mostrarDetalhesDoHotelOmnibees = false; // US 2392210 - Benedito Reis Junior - 10/08/2022 
-    @track pontostotaisquartosselecionados;
-    @track quartosescolhidos;   // US 2392213 - Daniel Fehnle 19/08/2022
+    pontostotaisquartosselecionados;
+    quartosescolhidos;
     @api camposParaPreenchimentoAutomaticoPesquisa;
-
+    activeSections = ['A'];
+    activeSectionsMessage = '';
     estaNaComunidade;
 
     label = {
@@ -32,9 +32,18 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
 
     exibirTelaResgateDiariasHandler(event) {
             let objectParam = JSON.parse(event.detail);
-            this.mostrarDetalhesDoHotelOmnibees = true;
             this.pontostotaisquartosselecionados = objectParam.totalPontosQuartos;
             this.quartosescolhidos = objectParam.quartosEscolhidos;
+            this.enviarEventoProContainer();
+    }
+
+    enviarEventoProContainer(){
+        this.dispatchEvent(new CustomEvent('exibirtelaresgatediarias', {
+            detail: {
+                pontosTotaisQuartosSelecionados: this.pontostotaisquartosselecionados,
+                quartosEscolhidos: this.quartosescolhidos
+            },
+        }))
     }
 
     botaoMoverParaSelecaoDeQuartosFoiClicado(event) {
@@ -75,9 +84,6 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
             },
         }));
     }
-
-    activeSections = ['A'];
-    activeSectionsMessage = '';
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;

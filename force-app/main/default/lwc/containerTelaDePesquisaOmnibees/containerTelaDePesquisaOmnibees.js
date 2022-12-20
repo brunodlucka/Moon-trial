@@ -3,6 +3,7 @@ import { LightningElement, api, track } from 'lwc';
 const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
 const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
+const TELA_RESGATE_DIARIAS =  'TELA_RESGATE_DIARIAS';
 
 export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     tela = null;
@@ -13,6 +14,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     datacheckin;
     datacheckout;
     destino;
+    pontosTotaisQuartosSelecionados;
+    quartosEscolhidos;
     
     /*Campos da busca de hoteis/cidades */
     camposParaPreenchimentoAutomaticoPesquisa;
@@ -44,6 +47,10 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         return this.tela === TELA_DETALHES_DO_HOTEL;
     }
 
+    get exibirTelaDeResgateDiarias(){
+        return this.tela === TELA_RESGATE_DIARIAS;
+    }
+
     hoteisForamEncontrados(event) {
         // Barra o evento disparado no formulário de pesquisa
         // de se propagar para fora do container LWC
@@ -70,6 +77,20 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirHotel(event.detail.hotel);
         this.definirInformacoesAdicionaisDoHotel(event.detail.informacoesAdicionaisDoHotel);
         this.definirTela(TELA_DETALHES_DO_HOTEL);
+    }
+
+    botaoConfirmarQuartosFoiClicado(event){
+        this.definirPontosTotaisDosQuartosSelecionados(event.detail.pontosTotaisQuartosSelecionados);
+        this.definirquartosEscolhidos(event.detail.quartosEscolhidos);
+        this.definirTela(TELA_RESGATE_DIARIAS);
+    }
+
+    definirPontosTotaisDosQuartosSelecionados(pontosTotaisQuartosSelecionados){
+        this.pontosTotaisQuartosSelecionados = pontosTotaisQuartosSelecionados;
+    }
+    
+    definirquartosEscolhidos(quartosEscolhidos) {
+        this.quartosEscolhidos = quartosEscolhidos;
     }
 
     definirCheckin(data) {
