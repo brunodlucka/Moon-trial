@@ -152,7 +152,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
             this.definirAcao(detalhesDoEvento.acao);
             this.definirAmenidadesDosHoteis(detalhesDoEvento.amenidadesDosHoteis);
             this.definirAmenidadesDosQuartos(detalhesDoEvento.amenidadesDosQuartos);
-            this.definirCategoriaMaxSelecionada(detalhesDoEvento.categoriaMaxSelecionada);
+            this.definirCategoriasSelecionadas(detalhesDoEvento.categoriasSelecionadas);
             this.definirAmenidadesDosHoteisSelecionadas(detalhesDoEvento.amenidadesHotelSelecionadas);
             this.definirAmenidadesDosQuartosSelecionadas(detalhesDoEvento.amenidadesQuartoSelecionadas);
             this.definirRegimesDeAlimentacaoSelecionados(detalhesDoEvento.regimesDeAlimentacaoSelecionados);
@@ -238,8 +238,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.amenidadesDosQuartos = amenidadesDosQuartos;
     }
 
-    definirCategoriaMaxSelecionada(categoriaMaxSelecionada){
-        this.grupoDeFiltrosSelecionados.categoriaMaxSelecionada = categoriaMaxSelecionada
+    definirCategoriasSelecionadas(categoriasSelecionadas){
+        this.grupoDeFiltrosSelecionados.categoriasSelecionadas = categoriasSelecionadas
     }
 
 

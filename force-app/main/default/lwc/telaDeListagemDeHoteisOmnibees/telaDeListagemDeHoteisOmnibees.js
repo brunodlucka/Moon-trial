@@ -13,6 +13,7 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     @api acao;
     @api amenidadesDosHoteis;
     @api amenidadesDosQuartos;
+    @api grupoDeFiltrosSelecionados;
 
     carregandoQuartos
     quartos = [];
