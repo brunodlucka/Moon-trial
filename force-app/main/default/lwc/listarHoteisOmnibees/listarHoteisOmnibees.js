@@ -223,8 +223,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     lancarEventoDeDetalhesDoHotel(hotel, informacoesAdicionaisDoHotel) {
         this.dispatchEvent(new CustomEvent('detalhesdohotel', {
-            bubbles: true,
-            composed: true,
             detail: {
                 hotel, 
                 informacoesAdicionaisDoHotel,

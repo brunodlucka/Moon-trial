@@ -1,4 +1,15 @@
 <template>
+    <lightning-breadcrumbs class="slds-var-p-bottom_medium slds-var-p-left_small fonte-bread-crumb">
+        <template for:each={crumbNavigation} for:item="crumb">
+            <lightning-breadcrumb
+                key={crumb.index}
+                label={crumb.label}
+                name={crumb.name}
+                onclick={handleCrumbNavigationClicado}>
+            </lightning-breadcrumb>
+        </template>
+    </lightning-breadcrumbs>
+
     <template if:true={exibirTelaInicial}>
         <c-tela-inicial-omnibees onhoteisencontrados={hoteisForamEncontrados} record-id={recordId}>
         </c-tela-inicial-omnibees>
@@ -14,7 +25,8 @@
             acao={acao}
             amenidades-dos-hoteis={amenidadesDosHoteis}
             amenidades-dos-quartos={amenidadesDosQuartos}
-            onquartosencontrados={botaoVerQuartos} ondetalhesdohotel={botaoVerQuartosFoiClicado}
+            grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+            ondetalhesdohotel={botaoVerQuartosFoiClicado}
             onhoteisencontrados={hoteisForamEncontrados}>
         </c-tela-de-listagem-de-hoteis-omnibees>
     </template>

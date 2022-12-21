@@ -114,8 +114,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         const informacoesAdicionaisDoHotel = this.informacoesAdicionaisDoHotel;
 
         this.dispatchEvent(new CustomEvent('detalhesdohotel', {
-            bubbles: true,
-            composed: true,
             detail: {
                 hotel, 
                 informacoesAdicionaisDoHotel,

@@ -5,9 +5,17 @@ const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
 const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
 const TELA_RESGATE_DIARIAS =  'TELA_RESGATE_DIARIAS';
 
+const CRUMB_MARCAR_RESERVA_LABEL = 'Marcar reserva';
+const CRUMB_MARCAR_RESERVA_NAME = 'MARCAR_RESERVA';
+const CRUMB_SELECAO_QUARTOS_LABEL = 'Seleção de quartos';
+const CRUMB_SELECAO_QUARTOS_NAME = 'SELECIONAR_QUARTOS';
+const CRUMB_CONFIRMAR_RESERVA_LABEL = 'Confirmar reserva';
+const CRUMB_CONFIRMAR_RESERVA_NAME = 'CONFIRMAR_RESERVA';
+const CRUMB_LISTAGEM_HOTEIS_LABEL = 'Lista de hotéis';
+const CRUMB_LISTAGEM_HOTEIS_NAME = 'LISTAGEM_HOTEL';
 export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     tela = null;
-    @track hoteis = [];
+    hoteis = [];
     hospedes = [];
     hotel = {};
     informacoesAdicionaisDoHotel = {};
@@ -16,7 +24,9 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     destino;
     pontosTotaisQuartosSelecionados;
     quartosEscolhidos;
-    
+
+    grupoDeFiltrosSelecionados = {};
+
     /*Campos da busca de hoteis/cidades */
     camposParaPreenchimentoAutomaticoPesquisa;
 
@@ -30,9 +40,79 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     @api
     recordId;
 
+    // lista de breadCrumbs (objetos)
+    @track crumbNavigation = [];
+
     connectedCallback() {
         this.definirTela(TELA_INICIAL);
+        this.breadCrumbHome();
         this.camposParaPreenchimentoAutomaticoPesquisa = new CamposParaPreenchimentoAutomaticoPesquisa(null);
+    }
+
+    breadCrumbHome(){
+        this.adicionarCrumbNavigation(CRUMB_MARCAR_RESERVA_LABEL, CRUMB_MARCAR_RESERVA_NAME);
+    }
+
+    adicionarCrumbNavigation(label, name){
+        this.crumbNavigation.push({label:label, name:name, index:this.crumbNavigation.length});
+    }
+
+    adicionarCrumb(){
+        if(this.crumbNavigation.length === 2){
+            this.adicionarCrumbNavigation(CRUMB_SELECAO_QUARTOS_LABEL ,CRUMB_SELECAO_QUARTOS_NAME);
+        } else if(this.crumbNavigation.length === 3){
+            this.adicionarCrumbNavigation(CRUMB_CONFIRMAR_RESERVA_LABEL,CRUMB_CONFIRMAR_RESERVA_NAME);
+        }
+    }
+
+    mostrarCrumbSelecionado(event){
+        const name = event.currentTarget.name;
+        event.preventDefault();
+
+        let crumbEncontrado = this.crumbNavigation.find(crumb => crumb.name == name);
+        if(crumbEncontrado.index > 0){
+            this.crumbNavigation = [...this.crumbNavigation.filter(crumb => crumb.index <= crumbEncontrado.index)];
+        }
+    }
+
+    handleCrumbNavigationClicado(event){
+        const name = event.target.name;
+        event.preventDefault();
+
+        this.mostrarCrumbSelecionado(event);
+        this.navegarPara(name);
+    }
+
+    navegarPara(crumbSelecionado) {
+        if(crumbSelecionado === CRUMB_MARCAR_RESERVA_NAME){
+            this.definirTela(TELA_INICIAL);
+            this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_LISTAGEM_HOTEIS_NAME));
+        }
+        if(crumbSelecionado === CRUMB_LISTAGEM_HOTEIS_NAME){
+            this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
+        }
+        if(crumbSelecionado === CRUMB_SELECAO_QUARTOS_NAME){
+            this.definirTela(TELA_DETALHES_DO_HOTEL);
+        }
+        if(crumbSelecionado === CRUMB_CONFIRMAR_RESERVA_NAME){
+            this.definirTela(TELA_RESGATE_DIARIAS);
+        }
+    }
+
+    atualizaCrumb(){
+        let tamanhoAtualdoCrumb = this.crumbNavigation.length;
+        if(tamanhoAtualdoCrumb > 1){
+            this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_SELECAO_QUARTOS_NAME));
+            
+        } else {
+            this.adicionarCrumbNavigation(CRUMB_LISTAGEM_HOTEIS_LABEL,CRUMB_LISTAGEM_HOTEIS_NAME);
+        }
+    }
+
+    removeCrumb(indiceInicial) {
+        if(indiceInicial != -1){
+            this.crumbNavigation.splice(indiceInicial);
+        }
     }
 
     get exibirTelaInicial() {
@@ -52,37 +132,50 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     }
 
     hoteisForamEncontrados(event) {
-        // Barra o evento disparado no formulário de pesquisa
-        // de se propagar para fora do container LWC
-        event.stopPropagation();
+        try {
+            // Barra o evento disparado no formulário de pesquisa
+            // de se propagar para fora do container LWC
+            event.stopPropagation();
 
-        this.definirCheckin(event.detail.dataDeCheckIn);
-        this.definirCheckout(event.detail.dataDeCheckOut);
-        this.definirDestino(event.detail.destino);
+            const detalhesDoEvento = event.detail;
 
-        this.definirHospedes(event.detail.quartos);
-        this.definirHoteis(event.detail.hoteis);
+            this.definirCheckin(detalhesDoEvento.dataDeCheckIn);
+            this.definirCheckout(detalhesDoEvento.dataDeCheckOut);
+            this.definirDestino(detalhesDoEvento.destino);
 
-        this.definirInformacoesDePaginacao(event.detail.informacoesDePaginacao);
-        this.definirNumeroDaPaginaAtual(event.detail.numeroDaPagina);
+            this.definirHospedes(detalhesDoEvento.quartos);
+            this.definirHoteis(detalhesDoEvento.hoteis);
 
-        this.definirAcao(event.detail.acao);
-        this.definirAmenidadesDosHoteis(event.detail.amenidadesDosHoteis);
-        this.definirAmenidadesDosQuartos(event.detail.amenidadesDosQuartos);
+            this.definirInformacoesDePaginacao(detalhesDoEvento.informacoesDePaginacao);
+            this.definirNumeroDaPaginaAtual(detalhesDoEvento.numeroDaPagina);
 
-        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
+            this.definirAcao(detalhesDoEvento.acao);
+            this.definirAmenidadesDosHoteis(detalhesDoEvento.amenidadesDosHoteis);
+            this.definirAmenidadesDosQuartos(detalhesDoEvento.amenidadesDosQuartos);
+            this.definirCategoriaMaxSelecionada(detalhesDoEvento.categoriaMaxSelecionada);
+            this.definirAmenidadesDosHoteisSelecionadas(detalhesDoEvento.amenidadesHotelSelecionadas);
+            this.definirAmenidadesDosQuartosSelecionadas(detalhesDoEvento.amenidadesQuartoSelecionadas);
+            this.definirRegimesDeAlimentacaoSelecionados(detalhesDoEvento.regimesDeAlimentacaoSelecionados);
+
+            this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
+            this.atualizaCrumb();
+        }catch(error){
+            console.error(error);
+        }
     }
 
     botaoVerQuartosFoiClicado(event) {
         this.definirHotel(event.detail.hotel);
         this.definirInformacoesAdicionaisDoHotel(event.detail.informacoesAdicionaisDoHotel);
         this.definirTela(TELA_DETALHES_DO_HOTEL);
+        this.adicionarCrumb();
     }
 
     botaoConfirmarQuartosFoiClicado(event){
         this.definirPontosTotaisDosQuartosSelecionados(event.detail.pontosTotaisQuartosSelecionados);
         this.definirquartosEscolhidos(event.detail.quartosEscolhidos);
         this.definirTela(TELA_RESGATE_DIARIAS);
+        this.adicionarCrumb();
     }
 
     definirPontosTotaisDosQuartosSelecionados(pontosTotaisQuartosSelecionados){
@@ -143,6 +236,23 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     definirAmenidadesDosQuartos(amenidadesDosQuartos) {
         this.amenidadesDosQuartos = amenidadesDosQuartos;
+    }
+
+    definirCategoriaMaxSelecionada(categoriaMaxSelecionada){
+        this.grupoDeFiltrosSelecionados.categoriaMaxSelecionada = categoriaMaxSelecionada
+    }
+
+
+    definirAmenidadesDosHoteisSelecionadas(amenidadesHotelSelecionadas){
+        this.grupoDeFiltrosSelecionados.amenidadesHotelSelecionadas = amenidadesHotelSelecionadas
+    }
+
+    definirAmenidadesDosQuartosSelecionadas(amenidadesQuartoSelecionadas) {
+        this.grupoDeFiltrosSelecionados.amenidadesQuartoSelecionadas = amenidadesQuartoSelecionadas
+    }
+
+    definirRegimesDeAlimentacaoSelecionados(regimesDeAlimentacaoSelecionados){
+        this.grupoDeFiltrosSelecionados.regimesDeAlimentacaoSelecionados = regimesDeAlimentacaoSelecionados
     }
 
     definirTela(tela) {
