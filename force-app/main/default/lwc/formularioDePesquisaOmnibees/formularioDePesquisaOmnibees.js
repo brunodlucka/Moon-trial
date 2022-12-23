@@ -223,7 +223,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
-        console.log('Número da página >>>> ' + this.numeroDaPagina);
         this.carregandoHoteis = carregarSpinner;
 
         try {
@@ -291,8 +290,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 amenidadesDosHoteis : this.amenidadesDosHoteis,
                 amenidadesDosQuartos : this.amenidadesDosQuartos,
                 categoriasSelecionadas : this.categoriasSelecionadas,
-                amenidadesHotelSelecionadas : this.amenidadesHotelSelecionadas,
-                amenidadesQuartoSelecionadas : this.amenidadesQuartoSelecionadas,
+                amenidadesHotelSelecionadas : this.amenidadesDosHoteisSelecionadas,
+                amenidadesQuartoSelecionadas : this.amenidadesDosQuartosSelecionadas,
                 regimesDeAlimentacaoSelecionados : this.regimesDeAlimentacaoSelecionados,
                 quartos : this.quartos,
                 destino : this.destino,
@@ -406,7 +405,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     selecinouFiltrosEvent(message) {
-        if(message.categoriaFoiAlterada) {
+        if(message.alterouCategoria) {
             this.lancarEventoDeHoteisEncontrados();
             return;
         }

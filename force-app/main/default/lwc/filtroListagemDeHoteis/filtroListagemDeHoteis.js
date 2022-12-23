@@ -7,6 +7,7 @@ import { publish, MessageContext } from 'lightning/messageService';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
 const REMOVER_UM_ELEMENTO = 1;
+const LIMITE_EXECUCOES_RENDERED_CALLBACK = 2;
 
 export default class FiltroListagemDeHoteis extends LightningElement {
     @track assinaturasAtivas = [];
@@ -15,22 +16,22 @@ export default class FiltroListagemDeHoteis extends LightningElement {
     @track loadSpinner = false;
     exibirFiltros;
     activeSections = ['A', 'B', 'C', 'D'];
+    execucoesRenderedCallback = 0;
 
     regimesDeAlimentacaoSelecionados =[];
-    @track regimesDeAlimentacaoDisponiveis = [];
-
+    amenidadesHotelSelecionadas = [];
+    amenidadesQuartoSelecionadas = [];
     categoriasSelecionadas = [];
+
+    @track regimesDeAlimentacaoDisponiveis = [];
     @track categoriasDisponiveis = [];
-
     categoriaFoiAlterada = false;
-
-    @track amenidadesHotelSelecionadas = [];
-    @track amenidadesQuartoSelecionadas = [];
 
     amenidadesDosHoteisAExibir;
     amenidadesDosQuartosAExibir;
 
     @api grupoDeFiltrosSelecionados;
+    marcouFiltrosSelecionados = false;
 
     @api 
     get amenidadesDosHoteis() {
@@ -65,21 +66,46 @@ export default class FiltroListagemDeHoteis extends LightningElement {
     messageContext;
 
     connectedCallback() {
-        this.verificarTipoDeTela();
-        this.carregarFiltros();
+        try {
+            this.verificarTipoDeTela();
+            this.carregarFiltros();
+            this.preencherFiltrosSelecionadosPreviamente();
+        }catch(error) {
+            console.error(error);
+        }
     }
 
     renderedCallback(){
         try {
-            this.preencherCheckBoxes();
+            if(this.execucoesRenderedCallback < LIMITE_EXECUCOES_RENDERED_CALLBACK) {
+                this.preencherCheckBoxes();
+                this.execucoesRenderedCallback++;
+            }
         } catch (error) {
             console.error(error);
         }
     }
 
+    preencherFiltrosSelecionadosPreviamente() {
+        if(this.grupoDeFiltrosSelecionados.regimesDeAlimentacaoSelecionados) {
+            this.regimesDeAlimentacaoSelecionados = [...this.grupoDeFiltrosSelecionados.regimesDeAlimentacaoSelecionados];
+        }
+        
+        if(this.grupoDeFiltrosSelecionados.amenidadesHotelSelecionadas) {
+            this.amenidadesHotelSelecionadas = [...this.grupoDeFiltrosSelecionados.amenidadesHotelSelecionadas];
+        }
+
+        if(this.grupoDeFiltrosSelecionados.amenidadesQuartoSelecionadas) {
+            this.amenidadesQuartoSelecionadas = [...this.grupoDeFiltrosSelecionados.amenidadesQuartoSelecionadas];
+        }
+
+        if(this.grupoDeFiltrosSelecionados.categoriasSelecionadas) {
+            this.categoriasSelecionadas = [...this.grupoDeFiltrosSelecionados.categoriasSelecionadas];
+        }
+    }
+
     preencherCheckBoxes(){
         const inputs = this.template.querySelectorAll('lightning-input');
-
         inputs.forEach(element => {
             if(element.type === 'checkbox' || element.type === 'checkbox-button'){
 
@@ -175,7 +201,6 @@ export default class FiltroListagemDeHoteis extends LightningElement {
             amenidadesHotelSelecionadas : this.amenidadesHotelSelecionadas,
             amenidadesQuartoSelecionadas : this.amenidadesQuartoSelecionadas,
         };
-
         publish(this.messageContext, filtrosHoteisMC, payload);
     }
 

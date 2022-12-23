@@ -47,6 +47,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirTela(TELA_INICIAL);
         this.breadCrumbHome();
         this.camposParaPreenchimentoAutomaticoPesquisa = new CamposParaPreenchimentoAutomaticoPesquisa(null);
+        this.grupoDeFiltrosSelecionados.hoteis = [];
     }
 
     breadCrumbHome(){
@@ -70,9 +71,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         event.preventDefault();
 
         let crumbEncontrado = this.crumbNavigation.find(crumb => crumb.name == name);
-        if(crumbEncontrado.index > 0){
-            this.crumbNavigation = [...this.crumbNavigation.filter(crumb => crumb.index <= crumbEncontrado.index)];
-        }
+        this.crumbNavigation = [...this.crumbNavigation.filter(crumb => crumb.index <= crumbEncontrado.index)];
     }
 
     handleCrumbNavigationClicado(event){
@@ -86,9 +85,11 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     navegarPara(crumbSelecionado) {
         if(crumbSelecionado === CRUMB_MARCAR_RESERVA_NAME){
             this.definirTela(TELA_INICIAL);
+            limparGrupoDeFiltros();
             this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_LISTAGEM_HOTEIS_NAME));
         }
         if(crumbSelecionado === CRUMB_LISTAGEM_HOTEIS_NAME){
+            this.hoteis = this.grupoDeFiltrosSelecionados.hoteis;
             this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
         }
         if(crumbSelecionado === CRUMB_SELECAO_QUARTOS_NAME){
@@ -113,6 +114,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         if(indiceInicial != -1){
             this.crumbNavigation.splice(indiceInicial);
         }
+    }
+
+    limparGrupoDeFiltros() {
+        this.grupoDeFiltrosSelecionados.hoteis = [];
+        this.grupoDeFiltrosSelecionados.categoriasSelecionadas = null;
+        this.grupoDeFiltrosSelecionados.amenidadesHotelSelecionadas = null;
+        this.grupoDeFiltrosSelecionados.amenidadesQuartoSelecionadas = null;
+        this.grupoDeFiltrosSelecionados.regimesDeAlimentacaoSelecionados = null;
     }
 
     get exibirTelaInicial() {
@@ -212,6 +221,14 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     definirHoteis(hoteis) {
         this.hoteis = hoteis;
+
+        if(this.grupoDeFiltrosSelecionados.hoteis.length == 0) {
+            this.grupoDeFiltrosSelecionados.hoteis = hoteis;
+        }
+    }
+
+    hoteisemexibicaoListener(event) {
+        this.grupoDeFiltrosSelecionados.hoteis = event.detail;
     }
 
     definirInformacoesAdicionaisDoHotel(informacoesAdicionaisDoHotel) {

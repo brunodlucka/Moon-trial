@@ -5,6 +5,10 @@
 		<name>Flow</name>
 	</types>
 	<types>
+		<members>Case-Layout de página - Caso - Manutenção de assinatura - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
 		<members>Case.Solicitacao_de_Adicao_de_Diarias</members>
 		<name>ListView</name>
 	</types>
