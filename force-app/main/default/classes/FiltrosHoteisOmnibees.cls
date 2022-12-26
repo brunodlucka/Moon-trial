@@ -19,9 +19,7 @@ public class FiltrosHoteisOmnibees {
         estadiaEmQuartos = filtrarTarifasPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
-        System.debug('filtrarQuartosSemTarifas estadiaaEmQuartos: ' + JSON.serialize(estadiaEmQuartos));
         estadiaEmQuartos = filtrarTarifasPorQuarto(estadiaEmQuartos);
-        System.debug('filtrarTarifasPorQuarto estadiaaEmQuartos: ' + JSON.serialize(estadiaEmQuartos));
 
         return estadiaEmQuartos;
     }
@@ -41,11 +39,9 @@ public class FiltrosHoteisOmnibees {
                 }
             }
 
-            System.debug('MAPA RoomRate' + JSON.serialize(mapaRoomRate));
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) { //Filtrar tarifas por quarto
                 List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux = new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>();
                 roomRateAux.addAll(mapaRoomRate.get(quarto.obterRoomID()));
-                System.debug('quartos roomRateAux' + JSON.serialize(roomRateAux));
                 if (roomRateAux.size()>1) {
                     tarifas.addAll(filtroTarifaRepetida(roomRateAux));
                 }
