@@ -601,6 +601,10 @@ public class OmnibeesData {
             return TPA_Extensions?.OccupationFor?.Adults;
         }
 
+        public Integer obterRoomStayCandidateRPH() {
+            return this.RoomStayCandidateRPH;
+        }
+
         public Boolean getAmountIncludingMarkup () {
             return Total.AmountIncludingMarkup;
         }

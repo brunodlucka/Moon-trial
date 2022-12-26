@@ -19,8 +19,88 @@ public class FiltrosHoteisOmnibees {
         estadiaEmQuartos = filtrarTarifasPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
+        estadiaEmQuartos = filtrarTarifasPorQuarto(estadiaEmQuartos);
 
         return estadiaEmQuartos;
+    }
+
+    private List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> filtrarTarifasPorQuarto(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> estadiaEmQuartos) {
+        List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> estadiaDeQuartosFiltradas = new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto>();
+
+        for(ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto iHotel : estadiaEmQuartos) {
+            List<OmnibeesData.RoomRate> tarifas = new List<OmnibeesData.RoomRate>();
+            Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>> mapaRoomRate =  new Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>>();
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate roomRate : iHotel.obterRoomRates()) {
+                if(mapaRoomRate.containsKey(roomRate.obterRoomId())) {
+                    mapaRoomRate.get(roomRate.obterRoomId()).add(roomRate);
+                } else {
+                    mapaRoomRate.put(roomRate.obterRoomId(), new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> {roomRate});
+                }
+            }
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) { //Filtrar tarifas por quarto
+                List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux = new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>();
+                roomRateAux.addAll(mapaRoomRate.get(quarto.obterRoomID()));
+                if (roomRateAux.size()>1) {
+                    tarifas.addAll(filtroTarifaRepetida(roomRateAux));
+                }
+
+                if(roomRateAux.size()==1) {
+                    tarifas.add((OmnibeesData.RoomRate)roomRateAux[0]);
+                }
+            }
+
+            if(!tarifas.isEmpty()) {
+                ((OmnibeesData.RoomStay)iHotel).setRoomRates(tarifas);
+                estadiaDeQuartosFiltradas.add(iHotel);
+            }
+
+        }
+
+        return estadiaDeQuartosFiltradas;
+    }
+
+    private List<OmnibeesData.RoomRate> filtroTarifaRepetida(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux) {
+        List<OmnibeesData.RoomRate> tarifas = new List<OmnibeesData.RoomRate>();
+
+        for (Integer i=0; i<roomRateAux.size(); i++) {
+            Integer index = i;
+            if(i+1 == roomRateAux.size()){
+                break;
+            }
+
+            if(tarifasComMesmasCaracteristicas(roomRateAux, index)) {
+                if(tarifasComTaxasDiferentes(roomRateAux, index)){
+                    ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate tarifa;
+                    tarifa = obterMenorTarifa(roomRateAux, index);
+                    tarifas.add((OmnibeesData.RoomRate)tarifa);
+                    continue;
+                }
+                tarifas.add((OmnibeesData.RoomRate)roomRateAux[i]);
+                continue;
+            }
+        }
+        return tarifas;
+    }
+
+    private boolean tarifasComMesmasCaracteristicas (List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux, integer i) {
+        return (roomRateAux[i].obterRoomId()==roomRateAux[i+1].obterRoomId() && roomRateAux[i].obterNumeroAdultos()==roomRateAux[i+1].obterNumeroAdultos() && roomRateAux[i].obterNumeroCriancas()==roomRateAux[i+1].obterNumeroCriancas() && roomRateAux[i].obterRoomStayCandidateRPH() == roomRateAux[i+1].obterRoomStayCandidateRPH());
+    }
+
+    private boolean tarifasComTaxasDiferentes (List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux, integer i) {
+        return (roomRateAux[i].getTotalAfterTax()!=roomRateAux[i+1].getTotalAfterTax());
+    }
+
+    private ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate obterMenorTarifa(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> tarifas, integer i) {
+        ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate tarifa;
+        if(tarifas[i].getTotalAfterTax() < tarifas[i+1].getTotalAfterTax()){
+            tarifa = tarifas[i];
+        }
+        if(tarifas[i].getTotalAfterTax() > tarifas[i+1].getTotalAfterTax()){
+            tarifa = tarifas[i+1];
+        }
+        return tarifa;
     }
 
     private List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> filtrarTarifasPorMoedaLocal(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto> estadiaEmQuartos) {
