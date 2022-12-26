@@ -33,7 +33,7 @@ public class FiltrosHoteisOmnibees {
             List<OmnibeesData.RoomRate> tarifas = new List<OmnibeesData.RoomRate>();
             Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>> mapaRoomRate =  new Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>>();
 
-            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate roomRate : iHotel.obterRoomRates()) { //Mapeia todas tarifas do hotel
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate roomRate : iHotel.obterRoomRates()) {
                 if(mapaRoomRate.containsKey(roomRate.obterRoomId())) {
                     mapaRoomRate.get(roomRate.obterRoomId()).add(roomRate);
                 } else {
@@ -47,16 +47,13 @@ public class FiltrosHoteisOmnibees {
                 roomRateAux.addAll(mapaRoomRate.get(quarto.obterRoomID()));
                 System.debug('quartos roomRateAux' + JSON.serialize(roomRateAux));
                 if (roomRateAux.size()>1) {
-                    System.debug('TEM MAIS DE UM ROOMRATE');
                     tarifas.addAll(filtroTarifaRepetida(roomRateAux));
-                    //tarifas.add((OmnibeesData.RoomRate)roomRateAux[0]);
                 }
 
                 if(roomRateAux.size()==1) {
                     tarifas.add((OmnibeesData.RoomRate)roomRateAux[0]);
                 }
             }
-            System.debug('TARIFAS FILTRADAS' + JSON.serialize(tarifas));
 
             if(!tarifas.isEmpty()) {
                 ((OmnibeesData.RoomStay)iHotel).setRoomRates(tarifas);
@@ -73,24 +70,12 @@ public class FiltrosHoteisOmnibees {
 
         for (Integer i=0; i<roomRateAux.size(); i++) {
             Integer index = i;
-            System.debug('LOOP  ' + i);
             if(i+1 == roomRateAux.size()){
-                System.debug('LOOP NULL ');
                 break;
             }
 
-            System.debug('LOOP COMPARA RoomId ' + roomRateAux[i].obterRoomId());
-            System.debug('LOOP COMPARA RoomId ' + roomRateAux[i+1].obterRoomId());
-            System.debug('LOOP COMPARA Adultos ' + roomRateAux[i].obterNumeroAdultos());
-            System.debug('LOOP COMPARA Adultos ' + roomRateAux[i+1].obterNumeroAdultos());
-            System.debug('LOOP COMPARA Criancas ' + roomRateAux[i].obterNumeroCriancas());
-            System.debug('LOOP COMPARA Criancas ' + roomRateAux[i+1].obterNumeroCriancas());
-            System.debug('LOOP COMPARA RoomStayCandidateRPH ' + roomRateAux[i].obterRoomStayCandidateRPH());
-            System.debug('LOOP COMPARA RoomStayCandidateRPH ' + roomRateAux[i+1].obterRoomStayCandidateRPH());
             if(tarifasComMesmasCaracteristicas(roomRateAux, index)) {
-                System.debug('É IGUAL ' + i);
                 if(tarifasComTaxasDiferentes(roomRateAux, index)){
-                    System.debug('TARIFA DIFERENTE ');
                     ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate tarifa;
                     tarifa = obterMenorTarifa(roomRateAux, index);
                     tarifas.add((OmnibeesData.RoomRate)tarifa);
