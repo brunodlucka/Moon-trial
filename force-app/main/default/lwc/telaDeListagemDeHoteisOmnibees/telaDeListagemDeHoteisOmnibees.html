@@ -27,10 +27,12 @@
                         </lightning-layout-item>
                         <div style="margin-left: 5px;">
                             <c-filtro-listagem-de-hoteis 
+                                grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
                                 id-do-caso={idDoCaso}
                                 amenidades-dos-hoteis={amenidadesDosHoteis}
                                 amenidades-dos-quartos={amenidadesDosQuartos}
-                                hoteis={hoteis}>
+                                hoteis={hoteis}
+                                >
                             </c-filtro-listagem-de-hoteis>
                         </div>
                         <hr/>
@@ -40,7 +42,9 @@
                         <c-listar-hoteis-omnibees 
                             hoteis={hoteis}
                             informacoes-de-paginacao={informacoesDePaginacao}
-                            ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                            ondetalhesdohotel={verQuartosDoHotelHandler}
+                            grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                            > 
                         </c-listar-hoteis-omnibees>
                     </lightning-layout-item>
                 </div>
@@ -107,6 +111,7 @@
                                 amenidades-dos-hoteis={amenidadesDosHoteis}
                                 amenidades-dos-quartos={amenidadesDosQuartos}
                                 hoteis={hoteis}
+                                grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
                                 mostrarfiltros={mostrarFiltros}>
                             </c-filtro-listagem-de-hoteis>
                         </div>
@@ -115,6 +120,7 @@
                                 class="slds-size_12-of-12"
                                 hoteis={hoteis} 
                                 informacoes-de-paginacao={informacoesDePaginacao}
+                                grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
                                 ondetalhesdohotel={verQuartosDoHotelHandler}> 
                             </c-listar-hoteis-omnibees>
                         </lightning-layout-item>

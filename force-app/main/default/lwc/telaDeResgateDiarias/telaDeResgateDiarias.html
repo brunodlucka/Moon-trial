@@ -1,220 +1,425 @@
 <template>
-    <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
-        class="slds-p-bottom_x-small" data-id="dados-Reserva">
+    <lightning-card>
         <lightning-layout multiple-rows>
-            <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
-                {labels.telaDeResgateDiariasTitulo}
-            </lightning-layout-item>
-            <br>
-            <br>
-            <br>
-            <br>
-            <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
-                {hotel.nomeDoHotel}
-            </lightning-layout-item>
-            <br>
-            <lightning-layout-item size="12" class="localHorariosHotel slds-p-bottom_x-small">
-                <lightning-icon class="iconeDestino" icon-name="utility:checkin" size="small"></lightning-icon>
-                &nbsp;
-                <span class="slds-show_medium">{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</span>
-                <a href={hotelLink} target="_blank" class="slds-hide_medium">{hotel.enderecoDoHotel}, {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</a>
-            </lightning-layout-item>
-            <br>
-            <lightning-layout-item size="12" class="slds-p-bottom_xx-small localHorariosHotel ">
-                <lightning-layout multiple-rows>
-                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                        class="slds-p-bottom_x-small">
-                        <lightning-icon icon-name="utility:event" size="small" class="iconeDestino"></lightning-icon>
-                        &nbsp;
-                        <span> {checkin} - {checkout}</span>
-                    </lightning-layout-item>
-                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="8" large-device-size="8">
-                        <lightning-icon class="iconeSelecionarQuartos left" icon-name="utility:user" size="x-small"></lightning-icon>
-                        &nbsp;
-                        <span>{hospedesAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {hospedesCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
-                    </lightning-layout-item>
-                </lightning-layout>
-            </lightning-layout-item>
-            <br>
-        </lightning-layout>
-    </lightning-layout-item>
-    <br>
-    <br>
-    <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
-        <!--<b>Como você gostaria de pagar?</b>-->
-        <b>{labels.telaDeResgateDiariasPagamento}</b>
-    </h3>
-    <br>
-    <div class="tabelaRolagemHorizontal">
-        <table class="slds-table table"
-            aria-labelledby="element-with-table-label other-element-with-table-label">
-            <thead>
-                <tr class="slds-line-height_reset cabecalho">
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaAssinatura}</b>
-                        </div>
-                    </th>
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaPlano}</b>
-                        </div>
-                    </th>
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Validade das diárias">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaValidadeDiarias}</b>
-                        </div>
-                    </th>
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Disponíveis">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaDiariasDisponiveis}</b>
-                        </div>
-                    </th>
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Selecionadas">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
-                        </div>
-                    </th>
-                    <th scope="col" class="larguraUltimaColuna">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Pontos equivalentes">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
-                        </div>
-                    </th>
-                </tr>
-            </thead>
-            <tbody class="corpoTabela">
-                <template for:each={assinaturasAtivasDTO.listaAssinaturas} for:item="assinaturaDTO">
-                    <tr key={assinaturaDTO.Id} class="slds-hint-parent ">
-                        <td class="slds-truncate slds-text-align_center" data-label={labels.telaDeResgateDiariasTabelaColunaAssinatura}>
-                            {assinaturaDTO.nomeAssinatura}
-                        </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label={labels.telaDeResgateDiariasTabelaColunaPlano}>
-                            {assinaturaDTO.nomeProduto}
-                        </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Validade">
-                            {assinaturaDTO.dataInicial} a {assinaturaDTO.dataFinal}
-                        </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label={labels.telaDeResgateDiariasTabelaColunaDiariasDisponiveis}>
-                            {assinaturaDTO.diariasDisponiveis}
-                        </td>
-                        <td class="slds-cell-wrap" data-label={labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}>
-                            <div class="slds-form-element ">
-                                <div class="slds-form-element__control centralizacaoTextoBotao">
-                                    <button class=" slds-button slds-button_icon slds-button_icon-small "
-                                        title="Decrementar contador" onclick={handleDecrement} name='decrementar'
-                                        data-value={assinaturaDTO.pontosEquivalentes}>
-                                        <lightning-icon icon-name="utility:ban" alternative-text="Decrementar contador"
-                                            title="Decrementar contador" size="small" variant="error"
-                                            data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
-                                            data-id={assinaturaDTO.id}></lightning-icon>
-                                        <span class="slds-assistive-text ">Decrementar contador</span>
-                                    </button>
-                                    <div>
-                                        <input type="number" readonly class="slds-input slds-input_counter margemBotao negritoMobile"
-                                            value={assinaturaDTO.diariasSelecionadas} />
-                                    </div>
-                                    <button data-id={assinaturaDTO.idBotaoSomar}
-                                        class="slds-button slds-button_icon slds-button_icon-small"
-                                        title="Incrementar contador" onclick={handleIncrement} name='incrementar'
-                                        data-value={assinaturaDTO.pontosEquivalentes}> 
-                                        <lightning-icon  icon-name="utility:new"
-                                            alternative-text="Incrementar contador" title="Incrementar contador"
-                                            size="small" variant="success"
-                                            data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
-                                            data-id={assinaturaDTO.id}></lightning-icon>
-                                        <span class="slds-assistive-text ">Incrementar contador</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50" data-label={labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}>
-                            {assinaturaDTO.pontosEquivalentesPorAssinatura}
-                        </td>
-                    </tr>
-                </template>
+            <lightning-layout-item size="2" class="slds-grid slds-grid_vertical menuLateral slds-show_medium">
 
-                <!-- tablet e desktop -->
-                <tr class="slds-hint-parent slds-show_medium">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td class="slds-cell-wrap">
-                        <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
-                        <br>
-                        <h3 class="pontosInsuficientes slds-text-align_center" if:false={pontosSuficientesReserva}
-                            data-id="pontos-Insuficientes-Reserva">
+                <div style="margin-left: 5px;">
+                    <c-mapa-hotel latitude={hotel.latitude} longitude={hotel.longitude}></c-mapa-hotel>
+                    <hr>
+                </div>
+                <br>
+
+                <lightning-accordion allow-multiple-sections-open onsectiontoggle={handleSectionToggle}
+                    active-section-name={activeSections}>
+                    <lightning-accordion-section name="A" label={labels.caracteristicasHotel} class="labelAccordion">
+                        <ul>
+                            <template for:each={hotel.amenidadesHotel} for:item="amenidadesHotel">
+                                <li key={amenidadesHotel} class="listaAmenidadesHotel">
+                                    ● {amenidadesHotel.HotelAmenity}
+                                </li>
+                            </template>
+                        </ul>
+                    </lightning-accordion-section>
+                </lightning-accordion>
+            </lightning-layout-item>
+
+
+            <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
+                class="slds-p-bottom_x-small slds-p-around_small" data-id="dados-Reserva">
+                <lightning-layout multiple-rows>
+                    <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
+                        {labels.telaDeResgateDiariasTitulo}
+                    </lightning-layout-item>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
+                        {hotel.nomeDoHotel}
+                    </lightning-layout-item>
+                    <br>
+                    <lightning-layout-item size="12" class="localHorariosHotel slds-p-bottom_x-small">
+                        <lightning-icon class="iconeDestino" icon-name="utility:checkin" size="small"></lightning-icon>
+                        &nbsp;
+                        <span class="slds-show_medium">{hotel.enderecoDoHotel},
+                            {hotel.cidadeDoHotel}/{hotel.estadoDoHotel},
+                            {hotel.paisDoHotel}</span>
+                        <a href={hotelLink} target="_blank" class="slds-hide_medium">{hotel.enderecoDoHotel},
+                            {hotel.cidadeDoHotel}/{hotel.estadoDoHotel}, {hotel.paisDoHotel}</a>
+                    </lightning-layout-item>
+                    <br>
+                    <lightning-layout-item size="12" class="slds-p-bottom_xx-small localHorariosHotel ">
+                        <lightning-layout multiple-rows>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                                large-device-size="4" class="slds-p-bottom_x-small">
+                                <lightning-icon icon-name="utility:event" size="small" class="iconeDestino">
+                                </lightning-icon>
+                                &nbsp;
+                                <span> {checkin} - {checkout}</span>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="8"
+                                large-device-size="8">
+                                <lightning-icon class="iconeSelecionarQuartos left" icon-name="utility:user"
+                                    size="x-small">
+                                </lightning-icon>
+                                &nbsp;
+                                <span>{hospedesAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {hospedesCriancas}
+                                    {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos}
+                                    {labels.telaDeResgateDiariasPalavraQuartos}</span>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </lightning-layout-item>
+                    <br>
+                </lightning-layout>
+                <br>
+                <br>
+                <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
+                    <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span
+                            class="textoVermelho">{pontostotaisquartosselecionadosformatado}
+                            {labels.telaDeResgateDiariasPalavraPontos}</span></b>
+                </h3>
+                <br>
+                <br>
+                <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
+                    <!--<b>Como você gostaria de pagar?</b>-->
+                    <b>{labels.telaDeResgateDiariasPagamento}</b>
+                </h3>
+                <br>
+                <div class="tabelaRolagemHorizontal">
+                    <table class="slds-table table"
+                        aria-labelledby="element-with-table-label other-element-with-table-label">
+                        <thead>
+                            <tr class="slds-line-height_reset cabecalho">
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Assinatura">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaAssinatura}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title="Plano">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaPlano}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title="Validade das diárias">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaValidadeDiarias}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title="Diárias Disponíveis">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaDiariasDisponiveis}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title="Diárias Selecionadas">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                                    </div>
+                                </th>
+                                <th scope="col" class="larguraUltimaColuna">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title="Pontos equivalentes">
+                                        <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="corpoTabela">
+                            <template for:each={assinaturasAtivasDTO.listaAssinaturas} for:item="assinaturaDTO">
+                                <tr key={assinaturaDTO.Id} class="slds-hint-parent ">
+                                    <td class="slds-truncate slds-text-align_center"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaAssinatura}>
+                                        {assinaturaDTO.nomeAssinatura}
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaPlano}>
+                                        {assinaturaDTO.nomeProduto}
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center"
+                                        data-label="Validade">
+                                        {assinaturaDTO.dataInicial} a {assinaturaDTO.dataFinal}
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaDiariasDisponiveis}>
+                                        {assinaturaDTO.diariasDisponiveis}
+                                    </td>
+                                    <td class="slds-cell-wrap"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}>
+                                        <div class="slds-form-element ">
+                                            <div class="slds-form-element__control centralizacaoTextoBotao">
+                                                <button class=" slds-button slds-button_icon slds-button_icon-small "
+                                                    title="Decrementar contador" onclick={handleDecrement}
+                                                    name='decrementar' data-value={assinaturaDTO.pontosEquivalentes}>
+                                                    <lightning-icon icon-name="utility:ban"
+                                                        alternative-text="Decrementar contador"
+                                                        title="Decrementar contador" size="small" variant="error"
+                                                        data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
+                                                        data-id={assinaturaDTO.id}></lightning-icon>
+                                                    <span class="slds-assistive-text ">Decrementar contador</span>
+                                                </button>
+                                                <div>
+                                                    <input type="number" readonly
+                                                        class="slds-input slds-input_counter margemBotao negritoMobile"
+                                                        value={assinaturaDTO.diariasSelecionadas} />
+                                                </div>
+                                                <button data-id={assinaturaDTO.idBotaoSomar}
+                                                    class="slds-button slds-button_icon slds-button_icon-small"
+                                                    title="Incrementar contador" onclick={handleIncrement}
+                                                    name='incrementar' data-value={assinaturaDTO.pontosEquivalentes}>
+                                                    <lightning-icon icon-name="utility:new"
+                                                        alternative-text="Incrementar contador"
+                                                        title="Incrementar contador" size="small" variant="success"
+                                                        data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
+                                                        data-id={assinaturaDTO.id}></lightning-icon>
+                                                    <span class="slds-assistive-text ">Incrementar contador</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}>
+                                        {assinaturaDTO.pontosEquivalentesPorAssinatura}
+                                    </td>
+                                </tr>
+                            </template>
+
+                            <!-- tablet e desktop -->
+                            <tr class="slds-hint-parent slds-show_medium">
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="slds-cell-wrap">
+                                    <h3 class="slds-text-align_center pontosTotais">
+                                        <b>{labels.telaDeResgateDiariasMensagemPontosTotais}
+                                            {pontosEquivalentesTotaisFormatado}</b>
+                                    </h3>
+                                    <br>
+                                    <h3 class="pontosInsuficientes slds-text-align_center"
+                                        if:false={pontosSuficientesReserva} data-id="pontos-Insuficientes-Reserva">
+                                        <b>{labels.telaDeResgateDiariasPontosInsuficientes}</b>
+                                    </h3>
+                                    <h3 class="pontosSuficientes slds-text-align_center"
+                                        if:true={pontosSuficientesReserva} data-id="pontos-Suficientes-Reserva">
+                                        <b>{labels.telaDeResgateDiariasPontosSuficientes}</b>
+                                    </h3>
+                                </td>
+                            </tr>
+                            <!-- tablet e desktop -->
+
+                        </tbody>
+                    </table>
+
+                    <!-- somente mobile -->
+                    <div class="slds-hide_medium slds slds-p-top_medium" style="width: 100%;">
+                        <h3 class="slds-text-align_center pontosTotais">
+                            <b>{labels.telaDeResgateDiariasMensagemPontosTotais}
+                                {pontosEquivalentesTotaisFormatado}</b></h3>
+                        <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small"
+                            if:false={pontosSuficientesReserva} data-id="pontos-Insuficientes-Reserva">
                             <b>{labels.telaDeResgateDiariasPontosInsuficientes}</b>
                         </h3>
-                        <h3 class="pontosSuficientes slds-text-align_center" if:true={pontosSuficientesReserva}
-                            data-id="pontos-Suficientes-Reserva">
+                        <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small"
+                            if:true={pontosSuficientesReserva} data-id="pontos-Suficientes-Reserva">
                             <b>{labels.telaDeResgateDiariasPontosSuficientes}</b>
                         </h3>
-                    </td>
-                </tr>
-                <!-- tablet e desktop -->
+                    </div>
+                    <!-- somente mobile -->
 
-            </tbody>
-        </table>
+                </div>
+                <br>
+                <div class="slds-form-element centralizacaoTextoBotao">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <input disabled type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
+                                id="checkbox-unique-id-80" value="checkbox-unique-id-80"
+                                onclick={verificarBotaoConfirmarReserva} />
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-80">
+                                <span class="slds-checkbox_faux"></span>
+                                <b>
+                                    {labels.telaDeResgateDiariasMensagemEstouDeAcordo}<span class="textoVermelho"
+                                        data-id="total-Diarias-Selecionadas "> {totalDiariasSelecionadas}
+                                        {labels.telaDeResgateDiariasPalavraDiarias}
+                                    </span><span>{labels.telaDeResgateDiariasMensagemMinhaAssinatura}</span>
+                                </b>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <br>
+                <div>
 
-        <!-- somente mobile -->
-        <div class="slds-hide_medium slds slds-p-top_medium" style="width: 100%;">
-            <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
-            <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small" if:false={pontosSuficientesReserva}
-                data-id="pontos-Insuficientes-Reserva">
-                <b>{labels.telaDeResgateDiariasPontosInsuficientes}</b>
-            </h3>
-            <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small" if:true={pontosSuficientesReserva}
-                data-id="pontos-Suficientes-Reserva">
-                <b>{labels.telaDeResgateDiariasPontosSuficientes}</b>
-            </h3>
-        </div>
-        <!-- somente mobile -->
+                    <lightning-layout multiple-rows horizontal-align="center">
 
-    </div>
-    <br>
-    <div class="slds-form-element centralizacaoTextoBotao">
-        <div class="slds-form-element__control">
-            <div class="slds-checkbox">
-                <input disabled type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
-                    id="checkbox-unique-id-80" value="checkbox-unique-id-80" onclick={verificarBotaoConfirmarReserva} />
-                <label class="slds-checkbox__label" for="checkbox-unique-id-80">
-                    <span class="slds-checkbox_faux"></span>
-                    <b>
-                        {labels.telaDeResgateDiariasMensagemEstouDeAcordo}<span class="textoVermelho" data-id="total-Diarias-Selecionadas "> {totalDiariasSelecionadas} {labels.telaDeResgateDiariasPalavraDiarias} </span><span>{labels.telaDeResgateDiariasMensagemMinhaAssinatura}</span>
-                    </b>
-                </label>
-            </div>
-        </div>
-    </div>
-    <br><br>
-    <div >
-        <!-- US 2392214 - Daniel Fehnle - 10/08/2022  -->
-        <lightning-layout multiple-rows horizontal-align="center">
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                            large-device-size="4" class="alinhar slds-p-around_xx-small">
+                            <c-botao-confirmar-reserva 
+                                nao-aceitou-acordo={naoAceitouAcordo} 
+                                id-do-caso={idDoCaso}
+                                hotel={hotel} 
+                                hospedes={hospedes} 
+                                checkin={checkin} 
+                                checkout={checkout}
+                                informacoesadicionaisdohotel={informacoesadicionaisdohotel}
+                                assinaturas-ativas={assinaturasAtivasDTO} 
+                                quantidade-diarias={totalDiariasSelecionadas}
+                                quantidade-assinaturas={totalAssinaturasSelecionadas}
+                                quartosescolhidos={quartosescolhidos} 
+                                hospedes-adultos={hospedesAdultos}
+                                hospedes-criancas={hospedesCriancas} 
+                                quantidade-quartos={quantidadeQuartos}
+                                pontostotaisquartosselecionados={pontostotaisquartosselecionados}>
+                            </c-botao-confirmar-reserva>
+                        </lightning-layout-item>
 
-        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-            class="alinhar slds-p-around_xx-small">
-            <c-botao-confirmar-reserva
-                nao-aceitou-acordo={naoAceitouAcordo} id-do-caso={idDoCaso} hotel={hotel} hospedes={hospedes} checkin={checkin}
-                checkout={checkout} informacoesadicionaisdohotel={informacoesadicionaisdohotel}
-                assinaturas-ativas={assinaturasAtivasDTO} quantidade-diarias={totalDiariasSelecionadas}
-                quantidade-assinaturas={totalAssinaturasSelecionadas} quartosescolhidos={quartosescolhidos}
-                hospedes-adultos={hospedesAdultos} hospedes-criancas={hospedesCriancas}
-                quantidade-quartos={quantidadeQuartos} pontostotaisquartosselecionados={pontostotaisquartosselecionados}>
-            </c-botao-confirmar-reserva>
-        </lightning-layout-item>
+                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                            large-device-size="4" class="slds-p-around_xx-small">
+                            <c-botao-adicionar-diaria record-id={idDoCaso}>
+                            </c-botao-adicionar-diaria>
+                        </lightning-layout-item>
 
-        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-            class="slds-p-around_xx-small">
-            <c-botao-adicionar-diaria
-                record-id={idDoCaso}>
-            </c-botao-adicionar-diaria>
-        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+                <br>
+                <br>
+                <br>
 
-    </lightning-layout>
-    </div>
-    <br>
-    <br>
-    <br>
+                <!-- Detalhes do Quarto-->
+                <lightning-layout-item>
+                    <ul>
+                        <template for:each={quartosescolhidos} for:item="quarto">
+                            <li key={quarto} class="divisao-quartos">
+                                <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="3"
+                                        large-device-size="3" class="slds-p-horizontal_small">
+                                        <span class="descriptiveText">{quarto.RoomName}</span>
+                                        <br>
+                                        <c-mosaico-imagens imagensquarto={quarto.imagens} modo={modo}></c-mosaico-imagens>
+                                        <br>
+                                        <span class="descriptionRoom">{quarto.Description}</span>
+                                        <br>
+                                        <br>
+                                        <template for:each={quarto.comodidadesInicial} for:item="comodidadeInicial">
+                                            <li key={comodidadeInicial}>
+                                                <span class="roomAmenities">● {comodidadeInicial}</span>
+                                            </li>
+                                        </template>
+                                        <template if:true={quarto.verMais} for:each={quarto.comodidadesVerMais} for:item="comodidadesVerMais">
+                                            <li key={comodidadesVerMais}>
+                                                <span class="roomAmenities">● {comodidadesVerMais}</span>
+                                            </li>
+                                        </template>
+                                        <lightning-button name="verTodos" title="Ver Todos" data-record-roomid={quarto.roomId}
+                                            onclick={verTodasComodidadesTelaResgate} variant="base" class="slds-button botaoVerTodos"
+                                            label={quarto.labelVerMais}>
+                                        </lightning-button>
+                                    </lightning-layout-item>
+                                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="9" large-device-size="9"
+                                        class="divListaColunaDireita">
+                                        <ul class="ultimo-elemento">
+                                            <template for:each={quarto.tarifas} for:item="tarifa" for:index="index">
+                                                <li key={tarifa}>
+                                                    <div class="slds-grid slds-wrap divTarifas list-first ">
+                                                        <div class="slds-col slds-size_12-of-12 classificacaoQuarto slds-p-horizontal_medium">
+                                                            <span><b>{tarifa.classificacao}</b></span>
+                                                        </div>
+                                                        <lightning-layout-item class="divHospedes" size="12" small-device-size="12"
+                                                            medium-device-size="4" large-device-size="4">
+                                                            <div if:false={tarifa.temCrianca} class="slds-grid slds-wrap">
+                                                                <div class="slds-col iconeHospedes">
+                                                                    <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                        <lightning-icon key={pessoa}
+                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                            icon-name="utility:user" size="x-small">
+                                                                        </lightning-icon>
+                                                                    </template>
+                                                                </div>
+                                                                <div class="slds-col slds-align-bottom"
+                                                                    style="padding-bottom: 4px; padding-left: 5px;">
+                                                                    <span>Acomoda {tarifa.Adultos} adulto(s)</span>
+                                                                </div>
+                                                            </div>
+                                                            <div if:true={tarifa.temCrianca} class="slds-grid slds-wrap">
+                                                                <div class="slds-col iconeHospedes">
+                                                                    <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                        <lightning-icon key={pessoa}
+                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                            icon-name="utility:user" size="x-small">
+                                                                        </lightning-icon>
+                                                                    </template>
+                                                                </div>
+                                                                <div class="slds-col slds-align-bottom iconeAdd">
+                                                                    <lightning-icon class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                        icon-name="utility:add" size="xx-small">
+                                                                    </lightning-icon>
+                                                                </div>
+                                                                <div class="slds-col slds-align-bottom iconeHospedesCrianca">
+                                                                    <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
+                                                                        <lightning-icon key={pessoa}
+                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                            icon-name="utility:user" size="x-small">
+                                                                        </lightning-icon>
+                                                                    </template>
+                                                                </div>
+                                                                <div class="slds-col slds-align-bottom"
+                                                                    style="padding-bottom: 4px; padding-left: 5px;">
+                                                                    <span>Acomoda {tarifa.Adultos} adulto(s) e
+                                                                        {tarifa.Childs} crianças(s)</span>
+                                                                </div>
+                                                            </div>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                                                            large-device-size="4" class="slds-p-horizontal_medium">
+                                                            <template for:each={tarifa.politicas} for:item="politica">
+                                                                <template if:true={politica.naoReembolsavel}>
+                                                                    <li key={politica} class="divisao-quartos mensagemNaoReembolsavel">
+                                                                        <span>● {politica.descricao}</span>
+                                                                    </li>
+                                                                </template>
+                                                                <template if:false={politica.naoReembolsavel}>
+                                                                    <li key={politica} class="divisao-quartos mensagemReembolsavel">
+                                                                        <span>● {politica.descricao}</span>
+                                                                    </li>
+                                                                </template>
+                                                            </template>
+                                                        <br>
+                                                        <span>● {tarifa.regimeAlimentacao}</span>
+                                                        </lightning-layout-item>
+                                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
+                                                            class="slds-p-horizontal_medium slds-float_right">
+                                                            <div class="slds-grid slds-gutters">
+                                                                <div class="slds-col alinhar-coluna">
+                                                                    <br>
+                                                                    <span class="alinharDireita">Quantidade de quartos: </span>
+                                                                </div>
+                                                                <div class="slds-col tamanhoColunaMobile">
+                                                                    <span>
+                                                                        <lightning-input style="text-align: end;" name="numeroDeQuartos"
+                                                                            value={tarifa.quantidade} data-record-index={index} data-record-roomid={quarto.roomId}
+                                                                            data-record-rateplanid={tarifa.RatePlanID} options={options}
+                                                                            data-record-pontuacao={tarifa.pontuacao} readonly>
+                                                                        </lightning-input>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </lightning-layout-item>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </lightning-layout-item>
+                                </lightning-layout>
+                            </li>
+                        </template>
+                    </ul>
+                </lightning-layout-item>
+                <!-- Detalhes do Quarto-->
+
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
 </template>

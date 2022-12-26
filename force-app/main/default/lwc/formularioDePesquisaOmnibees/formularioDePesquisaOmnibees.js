@@ -39,6 +39,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     // ação pode ser 'scroll', para buscar páginas seguintes na pesquisa de hotéis ou 'iniciar', para realizar uma nova busca a partir da primeira pagina
     amenidadesDosHoteis;
     amenidadesDosQuartos;
+    categoriasSelecionadas;
     amenidadesDosHoteisSelecionadas;
     amenidadesDosQuartosSelecionadas;
     regimesDeAlimentacaoSelecionados;
@@ -222,7 +223,6 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     }
 
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
-        console.log('Número da página >>>> ' + this.numeroDaPagina);
         this.carregandoHoteis = carregarSpinner;
 
         try {
@@ -289,6 +289,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 acao : this.acao,
                 amenidadesDosHoteis : this.amenidadesDosHoteis,
                 amenidadesDosQuartos : this.amenidadesDosQuartos,
+                categoriasSelecionadas : this.categoriasSelecionadas,
+                amenidadesHotelSelecionadas : this.amenidadesDosHoteisSelecionadas,
+                amenidadesQuartoSelecionadas : this.amenidadesDosQuartosSelecionadas,
+                regimesDeAlimentacaoSelecionados : this.regimesDeAlimentacaoSelecionados,
                 quartos : this.quartos,
                 destino : this.destino,
                 dataDeCheckIn : this.dataDeCheckIn,
@@ -337,6 +341,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     definirAmenidadesDosHoteisSelecionadas(amenidadesDosHoteisSelecionadas) {
         this.amenidadesDosHoteisSelecionadas = amenidadesDosHoteisSelecionadas;
+    }
+
+    definirCategoriasSelecionadas(categoriasSelecionadas){
+        this.categoriasSelecionadas = categoriasSelecionadas;
     }
 
     definirAmenidadesDosQuartosSelecionadas(amenidadesDosQuartosSelecionadas) {
@@ -406,6 +414,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.definirInformacoesDePaginacao(null);
         this.definirPaginaAtual(1);
         this.definirAcao(INICIAR);
+        this.definirCategoriasSelecionadas(message.categoriasSelecionadas);
         this.definirAmenidadesDosHoteisSelecionadas(message.amenidadesHotelSelecionadas);
         this.definirAmenidadesDosQuartosSelecionadas(message.amenidadesQuartoSelecionadas);
         this.definirRegimesDeAlimentacaoSelecionados(message.regimesDeAlimentacaoSelecionados);
