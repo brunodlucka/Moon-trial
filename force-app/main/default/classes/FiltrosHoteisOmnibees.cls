@@ -39,7 +39,7 @@ public class FiltrosHoteisOmnibees {
                 }
             }
 
-            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) { //Filtrar tarifas por quarto
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) {
                 List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux = new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>();
                 roomRateAux.addAll(mapaRoomRate.get(quarto.obterRoomID()));
                 if (roomRateAux.size()>1) {
@@ -61,8 +61,8 @@ public class FiltrosHoteisOmnibees {
         return estadiaDeQuartosFiltradas;
     }
 
-    private List<OmnibeesData.RoomRate> filtroTarifaRepetida(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux) {
-        List<OmnibeesData.RoomRate> tarifas = new List<OmnibeesData.RoomRate>();
+    private Set<OmnibeesData.RoomRate> filtroTarifaRepetida(List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux) {
+        Set<OmnibeesData.RoomRate> tarifas = new Set<OmnibeesData.RoomRate>();
 
         for (Integer i=0; i<roomRateAux.size(); i++) {
             Integer index = i;
@@ -80,12 +80,21 @@ public class FiltrosHoteisOmnibees {
                 tarifas.add((OmnibeesData.RoomRate)roomRateAux[i]);
                 continue;
             }
+            if(tarifasComRatePlanDiferente(roomRateAux, index)) {
+                tarifas.add((OmnibeesData.RoomRate)roomRateAux[i]);
+                tarifas.add((OmnibeesData.RoomRate)roomRateAux[i+1]);
+                continue;
+            }
         }
         return tarifas;
     }
 
     private boolean tarifasComMesmasCaracteristicas (List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux, integer i) {
-        return (roomRateAux[i].obterRoomId()==roomRateAux[i+1].obterRoomId() && roomRateAux[i].obterNumeroAdultos()==roomRateAux[i+1].obterNumeroAdultos() && roomRateAux[i].obterNumeroCriancas()==roomRateAux[i+1].obterNumeroCriancas() && roomRateAux[i].obterRoomStayCandidateRPH() == roomRateAux[i+1].obterRoomStayCandidateRPH());
+        return (roomRateAux[i].obterRoomId()==roomRateAux[i+1].obterRoomId() && roomRateAux[i].obterNumeroAdultos()==roomRateAux[i+1].obterNumeroAdultos() && roomRateAux[i].obterNumeroCriancas()==roomRateAux[i+1].obterNumeroCriancas() && roomRateAux[i].obterRoomStayCandidateRPH() == roomRateAux[i+1].obterRoomStayCandidateRPH() && roomRateAux[i].obterRatePlanId()==roomRateAux[i+1].obterRatePlanId());
+    }
+    
+    private boolean tarifasComRatePlanDiferente (List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux, integer i) {
+        return (roomRateAux[i].obterRoomId()==roomRateAux[i+1].obterRoomId() && roomRateAux[i].obterNumeroAdultos()==roomRateAux[i+1].obterNumeroAdultos() && roomRateAux[i].obterNumeroCriancas()==roomRateAux[i+1].obterNumeroCriancas() && roomRateAux[i].obterRoomStayCandidateRPH() == roomRateAux[i+1].obterRoomStayCandidateRPH() && roomRateAux[i].obterRatePlanId()!=roomRateAux[i+1].obterRatePlanId());
     }
 
     private boolean tarifasComTaxasDiferentes (List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux, integer i) {
