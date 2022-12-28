@@ -6,11 +6,17 @@
  */
 
 
-public class GanharOportunidadeRenovacaoScheduler implements Database.Batchable<SObject>{
+public class GanharOportunidadeRenovacaoScheduler implements Database.Batchable<SObject>, Schedulable{
     List<Opportunity> oportunidadesRenovacao = new List<Opportunity>();
     OpportunityRepository optRepo = new OpportunityRepository();
     ContractRepository contratosRepo = new ContractRepository();
     SObjectRepository sObjectRepo = new SObjectRepository();
+    Integer quantidadeRegistrosProcessadosNesseBatch = ConfiguracaoEmpresaUtils.obterBatchSizeCriacaoDeOppRenovacaoScheduler();
+
+
+    public void execute(SchedulableContext sc) {
+        Database.executeBatch(this,quantidadeRegistrosProcessadosNesseBatch);
+    }
 
     public List<Opportunity> start(Database.BatchableContext bc) {
         return optRepo.oportunidadesRenovacaoQueEncerraramOntem();

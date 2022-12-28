@@ -38,10 +38,15 @@ public class FiltrosHoteisOmnibees {
                     mapaRoomRate.put(roomRate.obterRoomId(), new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> {roomRate});
                 }
             }
-
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) {
+                if(mapaRoomRate.get(quarto.obterRoomID()) == null) {
+                    continue;
+                }
                 List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> roomRateAux = new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>();
                 roomRateAux.addAll(mapaRoomRate.get(quarto.obterRoomID()));
+                if (roomRateAux == null) {
+                    continue;
+                }
                 if (roomRateAux.size()>1) {
                     tarifas.addAll(filtroTarifaRepetida(roomRateAux));
                 }
