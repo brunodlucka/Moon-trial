@@ -378,6 +378,21 @@ public without sharing class TestUtils {
         return assunto;
     }
 
+    public static Administracao_de_Assuntos__c criarAssuntoRetaguarda(Boolean persistir, Entitlement direito) {
+        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
+        assunto.Ativo__c = true;
+        assunto.Fila__c = 'Retaguarda';
+        assunto.Name = 'Procon';
+        assunto.Segmentacao_URA__c = 'SAC';
+        assunto.Status_inicial__c = 'Novo';
+        assunto.Direito__c = direito.Id;
+        if(persistir)
+        {
+            insert assunto;
+        }
+        return assunto;
+    }    
+
     public static Protocolo__c criarProtocolo(Boolean persistir, Account conta) {
         Protocolo__c protocolo = new Protocolo__c();
         protocolo.Conta__c = conta.Id;
@@ -999,7 +1014,8 @@ public without sharing class TestUtils {
                 Desconto__c,
                 Desconto_aprovado__c,
                 RecordTypeId,
-                OwnerId
+                OwnerId,
+                Protocolo__c
                 FROM Case 
                 LIMIT 1];
     }

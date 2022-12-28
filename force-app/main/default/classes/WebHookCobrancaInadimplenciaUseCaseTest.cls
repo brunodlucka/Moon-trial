@@ -214,4 +214,35 @@ public class WebHookCobrancaInadimplenciaUseCaseTest {
         System.debug('Log de Exceção: ' + log);
         System.assert(log != null, 'Deveria ter gerado um log de exceção');
     }
+
+    @isTest
+    public static void casoAbertoDeCobrancaManualDeveVincularOMesmoProtocoloEProprietario() {
+        Account conta = [SELECT Id, Name FROM Account];
+        Contact contato = [SELECT Id, Name FROM Contact];
+        
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Direito__c, Id_externo__c FROM Administracao_de_Assuntos__c];
+        assunto.Id_externo__c = 'AS-0083';
+        update assunto;
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        String payload = '{"event":{"type":"charge_rejected","created_at":"2020-08-21T10:54:19.965-03:00","data":{"charge": {"updated_at": "2021-11-11T18:38:36.000Z","status": "pending","attempt_count": 5,"amount": "296.45","bill": {"id": 5990103,"code": null},"customer": {"name": "Test Account","id": "1260087","email": "email@test.com"},"payment_method": {"type": "PaymentMethod::CreditCard","public_name": "Cartão de crédito","name": "Cartão de crédito","id": 6182,"code": "credit_card"},"next_attempt": "2021-11-14T03:00:00.000Z","last_transaction": {"transaction_type": "charge","status": "rejected","installments": 1,"id": 5771561,"gateway_transaction_id": "6707435f-a5ac-4043-9f5f-5eb1857c4a3c","gateway_response_code": "51","gateway_message": "Saldo insuficiente","gateway_authorization": "","created_at": "2021-11-11T18:46:26.000Z","amount": "296.45"},"installments": 1,"id": 5849059,"due_at": "2021-10-16T02:59:59.000Z"}}}}';
+
+        RestRequest request = new RestRequest(); 
+        RestResponse response = new RestResponse();
+
+        request.requestUri = '/services/apexrest/montreal/pushwebhook';
+        request.httpMethod = 'POST';
+        request.addHeader('Content-Type', 'application/json');
+        request.requestBody  = Blob.valueOf(payload);
+        RestContext.request = request;
+        RestContext.response = response;
+        System.debug('RestContext.request >>> ' + RestContext.request);
+
+        WebHookController.handleNotification();
+
+        List<Case> casos = [SELECT Id, Assunto__c, Categoria__c, Id_Fatura_Vindi__c, AccountId, Protocolo__c FROM Case];
+        System.assert(casos.size() == 2);
+        System.assert(casos[0].Protocolo__c == casos[1].Protocolo__c);        
+    }
 }
