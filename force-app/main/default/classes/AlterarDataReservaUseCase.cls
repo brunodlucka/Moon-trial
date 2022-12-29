@@ -11,6 +11,7 @@ public without sharing class AlterarDataReservaUseCase
     private Resgate__c resgate;
     private Map<Id, Integer> mapPontuacaoProduto;
     private Integer fixDiferencaPontuacao;
+    private ItemdeResgateRepository itemResgateRepo;
 
     public AlterarDataReservaUseCase(Resgate__c resgate)
     {
@@ -25,6 +26,7 @@ public without sharing class AlterarDataReservaUseCase
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
         this.fixDiferencaPontuacao = 0;
+        this.itemResgateRepo = new ItemdeResgateRepository();
     }
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}
@@ -58,16 +60,37 @@ public without sharing class AlterarDataReservaUseCase
             atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.ativosDevolvidos, this.resgate.Id);
         }
 
-        this.resgate.Check_In__c = entrada.entradaUseCase.dataDeCheckIn;
+        this.resgate.Check_In__c = entrada.entradaUseCase.dataDeCheckIn; 
         this.resgate.Check_Out__c = entrada.entradaUseCase.dataDeCheckOut;
         this.resgate.Pontuacao_da_reserva__c = this.resgate.Pontuacao_da_reserva__c + entrada.diferencaPontuacao;
         this.resgate.Data_Cancelamento_Gratis__c = entradaNova.dataCancelamentoGratis;
         this.resgate.Valor__c = entradaNova.valorTotalReservaAposTaxas;
         this.resgateRepo.atualizar(this.resgate);
-                
+        this.itemResgateRepo.atualizar(atualizarItensDeResgate(this.resgate));
+
         salvarLogs();
-                
+        System.debug('data de cancelamento grátis na AlterarDataReservaUseCase >>>>>>> ' +this.resgate.Data_Cancelamento_Gratis__c);
+        System.debug('output executarAlteracao AlterarDataReservaUseCase >>>>>> ' +output);
+
         return output;
+    }
+
+    private List<Item_de_resgate__c> atualizarItensDeResgate(Resgate__c resgate){
+        List<Item_de_resgate__c> itens = itemResgateRepo.obterQuartosPor(resgate.Id);
+        for(Item_de_resgate__c item : itens){
+            item.Politica_de_cancelamento__c = obterMensagemDePoliticaDeCancelamentoGratis(resgate.Data_Cancelamento_Gratis__c);
+        }
+
+        return itens;
+    }
+
+    private String obterMensagemDePoliticaDeCancelamentoGratis(Date dataDeCancelamentoGratis){
+        String refundableDateFormated = dataDeCancelamentoGratis.format();
+        List<Object> parameter = new List<Object>{refundableDateFormated};
+
+        String refundableOffseUnitMultiplierLabel = System.Label.LABS_SF_Cancel_Penalties_Refundable_Offset_Unit_Multiplier;
+        return String.format(refundableOffseUnitMultiplierLabel,parameter);
+
     }
     
     private void criarRegistros() 
