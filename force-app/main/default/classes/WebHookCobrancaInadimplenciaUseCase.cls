@@ -72,6 +72,11 @@ public class WebHookCobrancaInadimplenciaUseCase implements IWebHookActionUseCas
     }
 
     private Case criarCaso(Account conta, Contact contato, WebHookCobrancaRejeitadaUseCase.Data data, Administracao_de_Assuntos__c assunto) {
+
+        // procura algum caso aberto de cobranca manual para fazer correlacao pelo mesmo protocolo
+        Case casoAberto = this.caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(conta.Id);
+        List<QueueSobject> filaCobranca = [SELECT QueueId, Queue.Name, SobjectType FROM QueueSobject WHERE Queue.Name = 'Fila Cobrança' AND SobjectType = 'Case'];
+
         Case c = new Case();
         c.Status = CasePickListsValues.NOVO;
         c.Origin = CasePickListsValues.AUTOMATICO;
@@ -88,10 +93,18 @@ public class WebHookCobrancaInadimplenciaUseCase implements IWebHookActionUseCas
         c.Vencimento_da_fatura__c = date.newinstance(dataVencimento.year(), dataVencimento.month(), dataVencimento.day());
         c.Forma_de_pagamento__c = data.charge.payment_method.public_name;
         c.Description = data.charge.last_transaction.gateway_message;
-        Protocolo__c p = new Protocolo__c();
-        p.Conta__c = conta.Id;
-        protocoloRepo.cadastrar(p);
-        c.Protocolo__c = p.Id;
+
+        if (casoAberto != null) {
+            c.OwnerId = casoAberto.OwnerId;
+            c.Protocolo__c = casoAberto.Protocolo__c;
+        } else {
+            Protocolo__c p = new Protocolo__c();
+            p.Conta__c = conta.Id;
+            protocoloRepo.cadastrar(p);
+            c.Protocolo__c = p.Id;
+            c.OwnerId = filaCobranca[0].QueueId;
+        }
+
         c.EntitlementId = assunto.Direito__c;
         c.Comments = JSON.serialize(data);
         c.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_RT;

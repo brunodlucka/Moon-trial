@@ -4,11 +4,15 @@
  *             de Renovação.
  * @Data: 29/03/2022
  */
-public class CriarSBQQQuoteRenovacaoScheduler implements Database.Batchable<SObject>{
+public class CriarSBQQQuoteRenovacaoScheduler implements Database.Batchable<SObject>, Schedulable{
     List<Contract> contratosFilhos = new List<Contract>();
     ContractRepository contratosRepo = new ContractRepository();
     SObjectRepository sObjectRepo = new SObjectRepository();
     Integer quantidadeRegistrosProcessadosEmGanharOportunidadeRenovacaoScheduler = ConfiguracaoEmpresaUtils.obterBatchSizeGanharOppRenovacaoScheduler();
+
+    public void execute(SchedulableContext sc) {
+        Database.executeBatch(this,quantidadeRegistrosProcessadosEmGanharOportunidadeRenovacaoScheduler);
+    }
 
     public List<Contract> start(Database.BatchableContext bc) {
         return contratosRepo.contratosEncerrandoHoje();

@@ -131,15 +131,22 @@ export default class TelaDeResgateDiarias extends LightningElement
         }
 
         if(isIncremento) {
+            this.habilitarIndividualmenteBotao(assinatura.idBotaoDiminuir, false);
+
             if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
                 let iconeBotaoSomar = event.target;
-                this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
+                this.desabilitarIndividualmenteBotao(iconeBotaoSomar);
             }
             else {
                 assinatura.diariasSelecionadas += 1;
             }
         } else {
             assinatura.diariasSelecionadas -= 1;
+            if(assinatura.diariasSelecionadas == 0) {
+                const idbotao = assinatura.idBotaoDiminuir;
+                const iconeBotao = this.template.querySelector(`[data-id="${idbotao}"]`).firstChild;
+                this.desabilitarIndividualmenteBotao(iconeBotao);
+            }
         }
 
         assinatura.pontosEquivalentesPorAssinatura = (assinatura.pontosEquivalentes * assinatura.diariasSelecionadas).toLocaleString('pt-BR');
@@ -148,7 +155,7 @@ export default class TelaDeResgateDiarias extends LightningElement
 
         if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
             let iconeBotaoSomar = event.target;
-            this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
+            this.desabilitarIndividualmenteBotao(iconeBotaoSomar);
         }
         this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
     }
@@ -213,7 +220,7 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarBotoesHabilitadosOuDesabilitados() {
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
-            this.habilitarIndividualmenteBotaoSomarDiarias(assinatura.idBotaoSomar);
+            this.habilitarIndividualmenteBotao(assinatura.idBotaoSomar, true);
             this.verificarQtdDiariasSelecionadasPorAssinatura(assinatura.diariasSelecionadas, assinatura.diariasDisponiveis, assinatura.idBotaoSomar);
          });
     }
@@ -228,19 +235,19 @@ export default class TelaDeResgateDiarias extends LightningElement
          });
     }
 
-    desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar) {
-        iconeBotaoSomar.disabled = true;
-        iconeBotaoSomar.variant = "";
-        const botaoSomar = iconeBotaoSomar.parentNode;
+    desabilitarIndividualmenteBotao(iconeBotao) {
+        iconeBotao.disabled = true;
+        iconeBotao.variant = "";
+        const botaoSomar = iconeBotao.parentNode;
         botaoSomar.disabled = true;
         return;
     }
 
-    habilitarIndividualmenteBotaoSomarDiarias(idBotaoSomar) {
-        const botao = this.template.querySelector(`[data-id="${idBotaoSomar}"]`);
+    habilitarIndividualmenteBotao(idBotao, increment) {
+        const botao = this.template.querySelector(`[data-id="${idBotao}"]`);
         botao.disabled = false;
         let iconeBotao = botao.firstChild;
-        iconeBotao.variant = "success";
+        iconeBotao.variant = increment ? "success" : "error";
     }
 
     verificarQtdDiariasSelecionadasPorAssinatura(diariasSelecionadas, diariasDisponiveis, idBotaoSomar) {

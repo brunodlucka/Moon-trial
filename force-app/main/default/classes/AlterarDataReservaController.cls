@@ -258,6 +258,7 @@ public without sharing class AlterarDataReservaController
                 assinaturaDTO.pontosEquivalentesPorAssinatura = 0;
                 assinaturaDTO.Id = assinatura.Id;
                 assinaturaDTO.idBotaoSomar = assinaturaDTO.Id+'idBotaoSomar';
+                assinaturaDTO.idBotaoDiminuir = assinaturaDTO.Id+'idBotaoDiminuir';
 
                 this.listaAssinaturas.add(assinaturaDTO);
             }
@@ -277,5 +278,6 @@ public without sharing class AlterarDataReservaController
         @AuraEnabled public Integer pontosEquivalentes {get; set;}
         @AuraEnabled public Integer pontosEquivalentesPorAssinatura {get; set;}
         @AuraEnabled public String idBotaoSomar {get; set;}
+        @AuraEnabled public String idBotaoDiminuir {get; set;}
     } 
 }
