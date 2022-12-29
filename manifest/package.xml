@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SBQQ__QuoteLine__c</members>
-		<name>CustomObject</name>
+		<members>SBQQ__QuoteLine__c.Quantidades_de_diarias_Adesao_Reativacao</members>
+		<members>SBQQ__QuoteLine__c.Quantidades_de_diarias_Geral</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>55.0</version>
 </Package>
