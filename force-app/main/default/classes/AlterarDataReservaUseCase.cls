@@ -69,8 +69,6 @@ public without sharing class AlterarDataReservaUseCase
         this.itemResgateRepo.atualizar(atualizarItensDeResgate(this.resgate));
 
         salvarLogs();
-        System.debug('data de cancelamento grátis na AlterarDataReservaUseCase >>>>>>> ' +this.resgate.Data_Cancelamento_Gratis__c);
-        System.debug('output executarAlteracao AlterarDataReservaUseCase >>>>>> ' +output);
 
         return output;
     }
