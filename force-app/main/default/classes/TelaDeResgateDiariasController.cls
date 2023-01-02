@@ -109,11 +109,13 @@ public without sharing class TelaDeResgateDiariasController {
             System.debug('>>>>>>>>> valorMinimoDiario >= produto.Valor_Minimo__c ' + (valorMinimoDiario >= produto.Valor_Minimo__c));
             System.debug('>>>>>>>>> valorMinimoDiario <= produto.Valor_Maximo__c ' + (valorMinimoDiario <= produto.Valor_Maximo__c));
 
-            if((valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) || 
-              (produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorMinimoDiario > produto.Valor_Maximo__c)) 
+            if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) 
             {
                 valorPontuacao = (valorMaximoProduto*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
                 break;        
+            }
+            if ((produto.productCode.equalsIgnoreCase('BLACKTRIPLO')||produto.productCode.equalsIgnoreCase('BLACKDUPLO')) && valorMinimoDiario > produto.Valor_Maximo__c) {
+                valorPontuacao = (tarifa.TotalAfterTax*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
             }
         }
         return Integer.valueOf(valorPontuacao);
