@@ -66,6 +66,14 @@ public class GerarPedidosSAPUseCaseTest {
         Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
 
         Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
+        
+        Resgate__c resgateRessarcido = TestUtils.criarResgate(false, conta, caso);
+        resgateRessarcido.RecordTypeId = ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT;
+        resgateRessarcido.Credito_convertido__c = 2000;
+        resgateRessarcido.Numero_da_nota_fiscal__c = '12345';
+        insert resgateRessarcido;
+        
+        Item_de_resgate__c itemResgateRessarcido = TestUtils.criarItemDeResgate(true, resgateRessarcido);
 
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Resgate_Trigger__c = true;
@@ -106,6 +114,46 @@ public class GerarPedidosSAPUseCaseTest {
         request.Content_Type__c = 'application/json';
         requests.add(request);
         insert requests;
+    }
+    
+    @isTest
+    public static void resgateRessarcidoConcluidoSucesso_Test() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiraRessarcimentoEncontrado();
+
+        List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
+        for(Asset asset : assets) {
+            asset.Status = AssetPickListsValues.DISPONIVEL;
+            asset.Resgate__c = resgate.Id;
+        }
+        update assets;
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
+        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
+
+        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
+        mockCompra.setStaticResource('PostPedidoCompraSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
+        update resgate;
+        Test.stopTest();
+
+        resgate = TestUtils.obterPrimeiraRessarcimentoEncontrado();
+        System.assertEquals(true, resgate.CriadoNoSAP__c);
+
+        List<Log__c> logs = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
+        System.assertEquals(4, logs.size(), 'Deveria ter 4 logs pois foram duas integrações para cada uma das duas Assinaturas da Conta');
     }
 
     @isTest
@@ -258,6 +306,7 @@ public class GerarPedidosSAPUseCaseTest {
             resgates.add(resgate);
         }
         insert resgates;
+        System.debug('resgates ANTES EDU ' + resgates);
 
         SBQQ__Subscription__c assBasico = [SELECT Id, Name, SBQQ__Product__c, SBQQ__Product__r.ProductCode, SBQQ__NetPrice__c
                                             FROM SBQQ__Subscription__c
@@ -327,10 +376,12 @@ public class GerarPedidosSAPUseCaseTest {
         for(Resgate__c resgate : resgates) {
             resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         }
+        
         update resgates;
         Test.stopTest();
         
-        resgates = [SELECT Id, Name, CriadoNoSAP__c FROM Resgate__c];
+        resgates = [SELECT Id, Name, CriadoNoSAP__c, RecordTypeId FROM Resgate__c WHERE RecordTypeId =: caso.RecordTypeId];
+        System.debug('resgates EDU ' + resgates);
         for(Resgate__c resgate : resgates) {
             System.assertEquals(true, resgate.CriadoNoSAP__c, 'Todos os resgates deveriam ter sido criados no SAP');
         }
