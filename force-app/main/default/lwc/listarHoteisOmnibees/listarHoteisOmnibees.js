@@ -17,8 +17,8 @@ export default class ListarHoteisOmnibees extends LightningElement {
     hoteisAExibir; //irá incrementar os hoteis que chegam do componente pai
 
     @api acao;
+    @api grupoDeFiltrosSelecionados;
     informacoesPagina;
-
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
     loadSpinner = false;
@@ -47,6 +47,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
+        if(this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
+            this.filtroCategoria = this.grupoDeFiltrosSelecionados.categoriasSelecionadas;
+            this.exibirQuantidadeTotalDeHoteis = false;
+        }
     }
 
     disconnectedCallback() {
@@ -56,11 +60,11 @@ export default class ListarHoteisOmnibees extends LightningElement {
     renderedCallback() {
         let quantidade;
         if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
-            quantidade = 0
+            // quantidade = 0
+            return;
         }
-        else {
-            quantidade = this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos
-        }
+        
+        quantidade = this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos
         this.redefinirQuantidadeDeHoteis(quantidade);
     }
 
@@ -73,7 +77,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.exibirQuantidadeTotalDeHoteis = true;
 
         let hoteisFiltrados = value;
-
         if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
             this.exibirQuantidadeTotalDeHoteis = false;
             hoteisFiltrados = this.filtrarHotelPorCategoria(value);
@@ -125,6 +128,16 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     definirHoteisAExibir(hoteis) {
         this.hoteisAExibir = hoteis;
+        this.lancarTotalHoteisParaContainer(hoteis);
+    }
+
+    lancarTotalHoteisParaContainer(hoteis) {
+        this.dispatchEvent(new CustomEvent('hoteisemexibicao', {
+            bubbles: true,
+            composed: true,
+            detail: hoteis
+            },
+        ));
     }
 
     definirAguardoDeResposta(aguardandoResposta) {
@@ -223,8 +236,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
 
     lancarEventoDeDetalhesDoHotel(hotel, informacoesAdicionaisDoHotel) {
         this.dispatchEvent(new CustomEvent('detalhesdohotel', {
-            bubbles: true,
-            composed: true,
             detail: {
                 hotel, 
                 informacoesAdicionaisDoHotel,
@@ -293,7 +304,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.inscricaoFiltrosHoteis = subscribe (
             this.messageContext,
             filtrosHoteisMC,
-            (message) => {
+            (message) => {  
                 this.selecinouFiltrosEvent(message)
             }
         );
