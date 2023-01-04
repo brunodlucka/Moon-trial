@@ -93,14 +93,14 @@ public class EfetuarDescontoManualAssUseCaseTest {
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
         List<Log__c> logs = [SELECT Id, Tipo__c, Excecao__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
 
-        System.assertEquals(8.93, assinatura.SBQQ__Discount__c);
+        System.assertEquals(35.71, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
 
         System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, resgate.RecordTypeId);
         System.assertEquals(ResgatePickListsValues.CONCLUIDO, resgate.Status__c);
         System.assertEquals(4, resgate.Quantidade_de_ciclos_descontados__c);
 
-        System.assertEquals(125.00, resgateDeCredito.Valor_resgatado__c);
+        System.assertEquals(500, resgateDeCredito.Valor_resgatado__c);
         System.assertEquals(resgate.Id, resgateDeCredito.Resgate__c);
 
         System.assertEquals(3, quantidadeDeCalloutEnviados);

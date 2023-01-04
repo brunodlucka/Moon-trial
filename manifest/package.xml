@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlterarDataReservaController</members>
-		<members>TelaDeResgateDiariasController</members>
-		<name>ApexClass</name>
+		<members>Case.Assunto_da_Solicitacao__c</members>
+		<members>Case.Assunto_do_Caso__c</members>
+		<members>Case.CasoComunidade__c</members>
+		<members>Case.ProtocoloComunidade__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>telaDeResgateDiarias</members>
-		<name>LightningComponentBundle</name>
+		<members>Caso_Criacao_de_Casos_Comunidade</members>
+		<members>Caso_Flow_Antes_Criar_e_Atualizar</members>
+		<members>Comunidade_Lista_de_assinaturas</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Case.Casos_Finalizados</members>
+		<members>Case.Casos_em_Andamento</members>
+		<members>Case.Todos_os_Casos</members>
+		<name>ListView</name>
 	</types>
 	<version>55.0</version>
 </Package>
