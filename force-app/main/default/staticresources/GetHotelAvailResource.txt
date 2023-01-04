@@ -593,8 +593,8 @@
                             "TotalDiscountValue": null,
                             "IsPreferredHotel": null,
                             "OccupationFor": {
-                                "Adults": 2,
-                                "Childs": 1
+                                "Adults": 3,
+                                "Childs": 0
                             }
                         },
                         "Availability": [
@@ -728,8 +728,8 @@
                             "TotalDiscountValue": null,
                             "IsPreferredHotel": null,
                             "OccupationFor": {
-                                "Adults": 3,
-                                "Childs": 0
+                                "Adults": 2,
+                                "Childs": 1
                             }
                         },
                         "Availability": [

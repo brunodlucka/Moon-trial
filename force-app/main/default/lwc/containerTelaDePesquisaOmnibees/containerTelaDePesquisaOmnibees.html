@@ -1,4 +1,15 @@
 <template>
+    <lightning-breadcrumbs class="slds-var-p-bottom_medium slds-var-p-left_small fonte-bread-crumb">
+        <template for:each={crumbNavigation} for:item="crumb">
+            <lightning-breadcrumb
+                key={crumb.index}
+                label={crumb.label}
+                name={crumb.name}
+                onclick={handleCrumbNavigationClicado}>
+            </lightning-breadcrumb>
+        </template>
+    </lightning-breadcrumbs>
+
     <template if:true={exibirTelaInicial}>
         <c-tela-inicial-omnibees onhoteisencontrados={hoteisForamEncontrados} record-id={recordId}>
         </c-tela-inicial-omnibees>
@@ -14,16 +25,38 @@
             acao={acao}
             amenidades-dos-hoteis={amenidadesDosHoteis}
             amenidades-dos-quartos={amenidadesDosQuartos}
-            onquartosencontrados={botaoVerQuartos} ondetalhesdohotel={botaoVerQuartosFoiClicado}
+            grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+            ondetalhesdohotel={botaoVerQuartosFoiClicado}
+            onhoteisemexibicao={hoteisemexibicaoListener}
             onhoteisencontrados={hoteisForamEncontrados}>
         </c-tela-de-listagem-de-hoteis-omnibees>
     </template>
 
     <template if:true={exibirTelaDeDetalhesDoHotel}>
-        <c-tela-de-detalhes-do-hotel-omnibees id-do-caso={recordId} checkin={datacheckin}
-            checkout={datacheckout} quartos={quartos} hospedes={hospedes} hotel={hotel}
+        <c-tela-de-detalhes-do-hotel-omnibees 
+            id-do-caso={recordId} 
+            checkin={datacheckin}
+            checkout={datacheckout} 
+            quartos={quartos} 
+            hospedes={hospedes} 
+            hotel={hotel}
             campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
-            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel} onhoteisencontrados={hoteisForamEncontrados}>
+            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel} 
+            onhoteisencontrados={hoteisForamEncontrados}
+            onexibirtelaresgatediarias={botaoConfirmarQuartosFoiClicado}>
         </c-tela-de-detalhes-do-hotel-omnibees>
+    </template>
+
+    <template if:true={exibirTelaDeResgateDiarias}>
+        <c-tela-de-resgate-diarias
+            id-do-caso={recordId}
+            hotel={hotel}
+            pontostotaisquartosselecionados={pontosTotaisQuartosSelecionados}
+            hospedes={hospedes}
+            checkin={datacheckin}
+            checkout={datacheckout}
+            quartosescolhidos={quartosEscolhidos}
+            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}>
+        </c-tela-de-resgate-diarias>
     </template>
 </template>
