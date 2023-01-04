@@ -29,5 +29,6 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Assinatura Upgrade/Downgrade', OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE);
         System.assertEquals('Cancelamento do contrato filho', OpportunityPickListsValues.CANCELAMENTO_CONTRATO_FILHO);
         System.assertEquals('Antecipação de renovação', OpportunityPickListsValues.ANTECIPACAO_RENOVACAO);
+        System.assertEquals('Central_de_Atendimento_Receptivo', OpportunityPickListsValues.CENTRAL_ATENDIMENTO_RECEPTIVO);
     }
 }
