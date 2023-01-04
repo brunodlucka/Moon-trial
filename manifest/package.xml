@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlterarDataReservaController</members>
-		<members>TelaDeResgateDiariasController</members>
-		<name>ApexClass</name>
+		<members>Resgate__c.Reserva_utilizada__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>telaDeResgateDiarias</members>
-		<name>LightningComponentBundle</name>
+		<members>Resgate_Flow_Atualizacao_de_diarias</members>
+		<members>Resgate_Flow_agendado_Atualizacao_de_reservas</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
