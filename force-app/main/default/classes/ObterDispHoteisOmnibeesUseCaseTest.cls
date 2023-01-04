@@ -597,7 +597,8 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Datetime getEffectiveDate() {return Datetime.newInstance(1960, 2, 17);}
         public Datetime getExpireDate() {return Datetime.newInstance(1960, 3, 17);}
         public Boolean getAmountIncludingMarkup() {return true;}
-        public Boolean getAmountIsPackage() {return true;}        
+        public Boolean getAmountIsPackage() {return true;}
+        public Integer obterRoomStayCandidateRPH() {return 1;}
     }
 
     private class RatePlansStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlan {
