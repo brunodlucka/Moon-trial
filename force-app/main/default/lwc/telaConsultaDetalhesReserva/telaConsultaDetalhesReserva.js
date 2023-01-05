@@ -1,4 +1,5 @@
 import { LightningElement, track, api, wire } from 'lwc';
+import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
 import telaDeResgateDiariasTitulo from'@salesforce/label/c.telaDeResgateDiariasTitulo';
 import telaDeResgateDiariasPalavraAdultos from'@salesforce/label/c.telaDeResgateDiariasPalavraAdultos';
 import telaDeResgateDiariasPalavraCriancas from'@salesforce/label/c.telaDeResgateDiariasPalavraCriancas';
@@ -30,6 +31,8 @@ import { CurrentPageReference } from 'lightning/navigation';
 import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
+import LEGADO from '@salesforce/schema/Resgate__c.Legado__c';
+const fields = [LEGADO];
 
 import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
 
@@ -67,10 +70,19 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @track cancelamentoComMulta = false;
     @track cancelamentoSemMulta = false;
     @track cancelamentoBloqueado = false;
+    @track usuarioComunidade;
     botaoVoltarVisivel;
     botaoCancelarAlterarVisivel;
     
     @api recordId;
+
+    @wire(getRecord, { recordId: '$recordId', fields })
+    reserva;
+
+    get legado() {
+        return getFieldValue(this.reserva.data, LEGADO);
+    }
+
     informacoesQuarto;
     modalAlterarReservaIsOpen = false;
     modalEditarHospedesIsOpen = false;
@@ -124,6 +136,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     connectedCallback() {
         console.log('connectedCallback: ' + this.isCommunity());
+        this.usuarioComunidade = this.isCommunity();
         if(this.isCommunity()) {
             this.botaoVoltarVisivel = true;
             this.txtVoucher = 'BAIXAR VOUCHER';
@@ -200,7 +213,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
-            console.log('result ', JSON.parse(JSON.stringify(result)))
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
