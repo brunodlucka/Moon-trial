@@ -5,7 +5,7 @@
     <description>10/02 - Fernando
 Campo para relacionar em qual Assinatura as informações estão sendo alteradas.</description>
     <externalId>false</externalId>
-    <label>Assinatura Alterada</label>
+    <label>Assinatura alterada</label>
     <referenceTo>SBQQ__Subscription__c</referenceTo>
     <relationshipLabel>Casos</relationshipLabel>
     <relationshipName>Casos</relationshipName>

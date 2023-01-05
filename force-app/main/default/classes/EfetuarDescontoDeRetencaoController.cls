@@ -1,0 +1,32 @@
+public class EfetuarDescontoDeRetencaoController {
+    @InvocableMethod
+    public static void efetuar(List<FlowInput> flowInputs) {
+        FlowInput flowInput = flowInputs.get(0);
+        EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametro = flowInput.converterPara();
+        new EfetuarProcessoDescontoRetencaoUseCase().executar(parametro);
+    }
+
+    public class FlowInput {
+        @InvocableVariable
+        public String IdAssinatura;
+        @InvocableVariable
+        public Decimal descontoAplicado;
+        @InvocableVariable
+        public Decimal ciclosdDescontados;
+        @InvocableVariable
+        public Integer cycles;
+        @InvocableVariable
+        public String idCaso;
+
+        public EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso converterPara(){
+            EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso parametro = new EfetuarProcessoDescontoRetencaoUseCase.ParametrosProcesso();
+            parametro.idAssinatura = this.IdAssinatura;
+            parametro.idCaso = this.idCaso;
+            parametro.ciclosDescontados = this.ciclosdDescontados;
+            parametro.descontoAplicado = this.descontoAplicado;
+            parametro.cycles = this.cycles;
+
+            return parametro;
+        }
+    }
+}

@@ -938,7 +938,7 @@ public without sharing class TestUtils {
                  SBQQ__Quote__c,
 				 SBQQ__Opportunity__c,
                  StartDate,
-               	 Data_do_ultimo_vencimento__c ,
+               	 Data_do_ultimo_vencimento__c,
                	 Meses_de_congelamento__c,
                	 Data_inicio_congelamento__c,
                	 ContractTerm,
@@ -980,6 +980,11 @@ public without sharing class TestUtils {
                 AccountId,
                 Contrato_filho_congelado__c,
                 Status,
+                Ciclos_descontados__c,
+                Ciclos__c,
+                Desconto__c,
+                Desconto_aprovado__c,
+                RecordTypeId,
                 OwnerId
                 FROM Case 
                 LIMIT 1];
@@ -1093,7 +1098,8 @@ public without sharing class TestUtils {
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
-                        Id_Multa_Vindi__c
+                        Id_Multa_Vindi__c,
+                        SBQQ__Discount__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     

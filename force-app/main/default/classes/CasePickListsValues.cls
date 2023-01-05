@@ -25,6 +25,7 @@ public class CasePickListsValues {
     public static final String NOVO = 'Novo';
     public static final String FINALIZADO = 'Finalizado';
     public static final String EM_ANDAMENTO = 'Em andamento';
+    public static final String AGUARDANDO_APROVACAO = 'Aguardando aprovação';
     // Status
 
     // Origem__c
