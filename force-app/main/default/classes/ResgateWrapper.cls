@@ -9,6 +9,10 @@ public without sharing class ResgateWrapper {
         return this.resgate.Id;
     }
 
+    public Boolean obterLegado() {
+        return this.resgate.Legado__c;
+    }
+
     public String obterNumeroDaReserva() {
         return this.resgate.Numero_da_reserva__c;
     }

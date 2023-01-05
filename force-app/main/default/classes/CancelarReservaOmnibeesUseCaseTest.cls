@@ -31,6 +31,23 @@ public class CancelarReservaOmnibeesUseCaseTest {
         List<Asset> ativos = criarAtivos(reserva, conta);
         insert ativos;
     }
+    
+    @isTest
+    public static void deveCancelarAReservaSomenteNoSalesforceTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        resgate.Legado__c = true;
+        update resgate;
+
+        CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new ObterReservaOmnibeesCalloutStub(), 
+            new CancelarReservaOmnibeesCalloutStub(), 
+            resgate, 
+            true).executar();
+
+        System.assertEquals(true, resposta.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
+        System.assertEquals(null, resposta.descricaoDoErro, 'A descrição do erro deveria ser nula');
+    }
 
     @isTest
     public static void deveCancelarAReservaComSucessoTest() {
