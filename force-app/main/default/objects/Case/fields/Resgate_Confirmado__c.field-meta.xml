@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resgate_Confirmado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>29/12/2022 Vitor
+Campo necessário para aplicar uma validação na alteração de status do caso &quot;Ressarcimento hotel não conveniado&quot;</description>
+    <externalId>false</externalId>
+    <label>Resgate Confirmado</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
