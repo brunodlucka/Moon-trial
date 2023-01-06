@@ -1,55 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-<<<<<<< HEAD
-		<members>Case.Assunto_da_Solicitacao__c</members>
-		<members>Case.Assunto_do_Caso__c</members>
-		<members>Case.CasoComunidade__c</members>
-		<members>Case.ProtocoloComunidade__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Caso_Criacao_de_Casos_Comunidade</members>
-		<members>Caso_Flow_Antes_Criar_e_Atualizar</members>
-		<members>Comunidade_Lista_de_assinaturas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Case.Casos_Finalizados</members>
-		<members>Case.Casos_em_Andamento</members>
-		<members>Case.Todos_os_Casos</members>
-		<name>ListView</name>
-=======
-		<members>ConfiguracaoEmpresaUtils</members>
-		<members>ConfiguracaoEmpresaUtilsTest</members>
-		<members>GerarPedidoReservaSAPUseCase</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>ItemDeResgateRepositoryTest</members>
-		<members>ItemdeResgateRepository</members>
-		<members>TestUtils</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.Resgate_Confirmado__c</members>
-		<members>Resgate__c.Itens_de_resgate_vinculados__c</members>
-		<members>Resgate__c.Valor_de_reembolso__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Caso_Subflow_Ressarcimento</members>
-		<members>Resgate_Subflow_Ressarcimento</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Acesso edição</members>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Acesso leitura</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Case.Validacao_status_caso_hotel_nao_convenia</members>
-		<members>Resgate__c.Validacao_Resgate_Ressarcimento_Qtd_iten</members>
+		<members>SBQQ__QuoteLine__c.Quantidades_de_diarias_Adesao_Reativacao</members>
+		<members>SBQQ__QuoteLine__c.Quantidades_de_diarias_Geral</members>
 		<name>ValidationRule</name>
->>>>>>> US2503821v2
 	</types>
 	<version>55.0</version>
 </Package>
