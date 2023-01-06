@@ -39,6 +39,7 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String Comments { get; set; }
         public String ControlAccount { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
+        public Tax TaxExtension  { get; set; }
 
         public Boolean criada() {return String.isNotBlank(DocEntry);}
     }
@@ -52,5 +53,10 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String Usage { get; set; }
         public String U_Category { get; set; }
         public String U_TypeId { get; set; }
+        public String CostingCode { get; set; }
     }
+
+    public class Tax {
+        public String MainUsage { get; set; }
+    }    
 }
