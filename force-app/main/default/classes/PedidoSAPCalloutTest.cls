@@ -161,6 +161,9 @@ public class PedidoSAPCalloutTest {
         item.FreeText = 'Conversão';
 
         pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>{item};
+        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+        taxExtension.MainUsage = '39';
+        pedido.TaxExtension = taxExtension;
 
         Test.startTest();
         pedido = new PedidoSAPCallout(new Log()).criarPedidoCompra(pedido);
