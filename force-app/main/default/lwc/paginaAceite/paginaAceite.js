@@ -323,7 +323,7 @@ export default class PaginaAceite extends LightningElement {
         }
 
         if (this.botaoFinalizarDesabilitado) {
-            window.open('https://www.viagensmontreal.com', '_self');
+            window.open('https://www.viagensmontreal.com/confirmacao-sales', '_self');
         }
     }
 

@@ -1,4 +1,4 @@
-public class ItemdeResgateRepository {
+public class ItemdeResgateRepository extends AbstractRepository{
 
     public List<Item_de_resgate__c> obterPor(String resgateId) {
         List<Item_de_resgate__c> itens = [SELECT 

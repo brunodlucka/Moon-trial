@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_Compacto_Linha_de_Cotacao_Padrao</fullName>
+    <fields>SBQQ__Quote__c</fields>
+    <fields>SBQQ__Product__c</fields>
+    <label>Layout Compacto Linha de Cotação - Padrão</label>
+</CompactLayout>
