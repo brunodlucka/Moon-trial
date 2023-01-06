@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantidades_de_diarias_Geral</fullName>
+    <active>true</active>
+    <description>Válida quantidades de diarias inseridas na nova cotação quando for “Adição de diárias”, “Upgrade de plano”, “Downgrade de plano”, “Renovação” e “Redução de diárias”</description>
+    <errorConditionFormula>AND(
+    OR (
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Adesão&quot;), 
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Reativação&quot;),
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Adição de Diárias&quot;),
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Upgrade de Plano&quot;),
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Downgrade&quot;),
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Renovação&quot;),
+        (TEXT(SBQQ__Quote__r.SBQQ__Type__c) = &quot;Redução&quot;)
+       ),
+
+    OR(
+       (SBQQ__Quantity__c &lt; 1),	 
+       (SBQQ__Quantity__c &gt; 30)
+       )
+
+   )</errorConditionFormula>
+    <errorMessage>Quantidade de diárias inváliadas! Por favor, para uma nova cotação utilize valores entre 1 e 30.</errorMessage>
+</ValidationRule>
