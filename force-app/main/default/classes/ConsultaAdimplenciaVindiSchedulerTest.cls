@@ -64,4 +64,30 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         List<Case> casosCriados = [SELECT Id FROM Case];
         System.assertEquals(0, casosCriados.size(), 'Não deveria ter criado casos');        
 	}   
+
+    @isTest
+    static void deveVincularOMesmoProtocoloDoCasoDeCobrancaManualAberto() {
+        Account acc = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        Entitlement direito = TestUtils.criarDireito(true, acc);
+        
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        assunto.Id_externo__c = 'AS-0083';
+        update assunto;
+
+        Case caso = TestUtils.criarCaso(true, acc, contato, assunto);
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+		
+		Test.startTest();        
+		ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();
+		Test.stopTest();
+        
+        List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];
+        System.assertEquals(casosCriados.size(), 2);
+        System.assertEquals(casosCriados[0].Protocolo__c, casosCriados[1].Protocolo__c);         
+    }
 }

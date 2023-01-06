@@ -49,7 +49,6 @@ public class GerarPedidoReservaSAPUseCase {
 
     private void gerarPedidosDo(Resgate__c resgate) {
         Boolean criouTodosOsPedidos = true;
-        Integer AgreementRowNumber = 1;
 
         Account conta = contaRepo.obterPorId(resgate.Conta__c);
         List<Asset> ativos = assetRepo.obterPorResgates(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
@@ -60,7 +59,7 @@ public class GerarPedidoReservaSAPUseCase {
         
         for(SBQQ__Subscription__c assinatura : assinaturas) {
             List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinaturaIdMap.get(assinatura.Id);
-            pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinatura, resgate, ativosPorAssinatura, AgreementRowNumber));
+            pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinatura, resgate, ativosPorAssinatura));
 
             this.log.setResgateId(resgate.Id);
 
@@ -68,7 +67,6 @@ public class GerarPedidoReservaSAPUseCase {
                 criouTodosOsPedidos = false;
                 break;
             }
-            AgreementRowNumber += 1;
         }
 
         if(!pedido.pedidoCriado()) {
@@ -100,7 +98,8 @@ public class GerarPedidoReservaSAPUseCase {
         return ids;
     }
 
-    private PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, SBQQ__Subscription__c assinatura, Resgate__c resgate, List<Asset> ativosPorAssinatura, Integer AgreementRowNumber) {
+    private PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, SBQQ__Subscription__c assinatura, Resgate__c resgate, List<Asset> ativosPorAssinatura) {
+        Integer AgreementRowNumber = 1;
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
         pedido.CardCode = conta.Id_SAP__c;
@@ -119,6 +118,7 @@ public class GerarPedidoReservaSAPUseCase {
             item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
             item.U_BookingId = resgate.Name.substringAfter('RGT-');
             item.U_TypeId = UM;
+            AgreementRowNumber += 1;
             itens.add(item);
         }
 

@@ -56,6 +56,8 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         for (IEstadiaEmQuarto estadiaEmQuarto : estadiaEmQuartos) {
             AdministracaoHotelariaWrapper hotelWrapper = hoteisPorCodigo.obterPor(estadiaEmQuarto);
+            System.debug('OBTER AMOUNT '+  estadiaEmQuarto.obterAmountAfterTax());
+            System.debug('OBTER Currency '+  estadiaEmQuarto.obterCurrencyCode());
             PlanoHotel plano = new PlanoHotel(requisicao.getTemPlanoDuplo(), mapProdutos, qntDias, 
                                               estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode());
             detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, plano));
@@ -227,6 +229,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Integer obterCurrencyCode();
         Integer obterNumeroAdultos();
         Integer obterNumeroCriancas();
+        Integer obterRoomStayCandidateRPH();
         Decimal getTotalAfterTax();
         Boolean aceitaPagamentoEmDolar();
         Boolean aceitaPagamentoEmEuro();
@@ -446,9 +449,11 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         private Map<String, List<Product2>> mapProdutos;
         private Boolean temPlanoDuplo;
         private Decimal fatorCambio;
+        private ProductRepository productRepo;
 
         public PlanoHotel (Boolean temPlanoDuplo, Map<String, List<Product2>> mapProdutos, Integer qntDias, List<Decimal> amountAfterTaxMin, List<Integer> currencyCode)
         {
+            this.productRepo = new ProductRepository();
             this.qntDias = qntDias;
             this.amountAfterTaxMin = amountAfterTaxMin;
             this.currencyCode = currencyCode;
@@ -464,21 +469,22 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         private List<String> calcularClassificacao() {
             List<String> classificacao = new List<String>();
-            List<Product2> lstProdutos = mapProdutos.get('DUPLO');
-            lstProdutos.addAll(mapProdutos.get('TRIPLO'));
+            //List<Product2> lstProdutos = mapProdutos.get('DUPLO');
+            List<Product2> lstProdutosAux = productRepo.obterTodosProdutosValidos();
+            //lstProdutos.addAll(mapProdutos.get('TRIPLO'));
 
             for(Decimal taxa : this.amountAfterTaxMin)
             {
                 Decimal valorMinimoDiario = (taxa / this.qntDias).setScale(2) * this.fatorCambio;
 
-                for(Product2 produto : lstProdutos) 
+                for(Product2 produto : lstProdutosAux) 
                 {
                     Decimal valorMaximoProduto = (produto.Valor_Maximo__c * this.qntDias).setScale(2) * this.fatorCambio;
 
                     if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c) 
                     {
                         classificacao.add(produto.Name);
-                        continue;        
+                        break;
                     }else if(produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorMinimoDiario > produto.Valor_Maximo__c) 
                     {
                         classificacao.add('FLEX');
@@ -498,7 +504,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
             for(integer i=0; i<this.amountAfterTaxMin.size(); i++){
                 valorDiario = (this.amountAfterTaxMin[i]/ this.qntDias).setScale(2)*fatorCambio[i];
-                valoresDiario.add(valorDiario);        
+                valoresDiario.add(valorDiario);
             }
 
             return valoresDiario;

@@ -4,7 +4,7 @@
         <name>EfetuarDescontoManualAssControllerAction</name>
         <label>EfetuarDescontoManualAssControllerAction</label>
         <locationX>270</locationX>
-        <locationY>1718</locationY>
+        <locationY>1598</locationY>
         <actionName>EfetuarDescontoManualAssController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -53,7 +53,7 @@
         <name>ObterAssinaturasDescontoManualControllerAction</name>
         <label>ObterAssinaturasDescontoManualControllerAction</label>
         <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationY>638</locationY>
         <actionName>ObterAssinaturasDescontoManualController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -84,7 +84,7 @@
         <name>Encontrou_Assinatura_Assigment</name>
         <label>Encontrou Assinatura Assigment</label>
         <locationX>270</locationX>
-        <locationY>1358</locationY>
+        <locationY>1238</locationY>
         <assignmentItems>
             <assignToReference>AssinaturaDTO</assignToReference>
             <operator>Assign</operator>
@@ -98,7 +98,7 @@
     </assignments>
     <choices>
         <name>DescontoAssinaturaChoice</name>
-        <choiceText>Desconto em assinatura</choiceText>
+        <choiceText>Desconto na assinatura</choiceText>
         <dataType>String</dataType>
     </choices>
     <choices>
@@ -107,35 +107,10 @@
         <dataType>String</dataType>
     </choices>
     <decisions>
-        <name>FormaDeUtilizacaoCartaCredito</name>
-        <label>FormaDeUtilizacaoCartaCredito</label>
-        <locationX>380</locationX>
-        <locationY>638</locationY>
-        <defaultConnector>
-            <targetReference>ReembolsoTextWarning</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Reembolso</defaultConnectorLabel>
-        <rules>
-            <name>Desconto</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>DescontoAssinaturaChoice</leftValueReference>
-                <operator>WasSelected</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>ObterAssinaturasDescontoManualControllerAction</targetReference>
-            </connector>
-            <label>Desconto</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>isAssinaturaProcurada</name>
         <label>isAssinaturaProcurada</label>
         <locationX>468</locationX>
-        <locationY>1238</locationY>
+        <locationY>1118</locationY>
         <defaultConnector>
             <targetReference>encontrarAssinaturaDTO</targetReference>
         </defaultConnector>
@@ -160,7 +135,7 @@
         <name>Status_do_Processo</name>
         <label>Status do Processo</label>
         <locationX>270</locationX>
-        <locationY>1838</locationY>
+        <locationY>1718</locationY>
         <defaultConnector>
             <targetReference>ErroAoExecutarAcao</targetReference>
         </defaultConnector>
@@ -185,7 +160,7 @@
         <name>Status_do_Processo_0</name>
         <label>Status do Processo</label>
         <locationX>182</locationX>
-        <locationY>878</locationY>
+        <locationY>758</locationY>
         <defaultConnector>
             <targetReference>ErroAoExecutarAcao_0</targetReference>
         </defaultConnector>
@@ -213,7 +188,8 @@
         <dataType>Boolean</dataType>
         <expression>AND( 
 {!ciclosDescontadosInput} &gt; 0,
-{!ciclosDescontadosInput} &lt;= ( {!AssinaturaDTO.cycles} - {!AssinaturaDTO.uses} )  
+{!ciclosDescontadosInput} &lt;= ( {!AssinaturaDTO.cycles} - {!AssinaturaDTO.uses} ),
+{!AssinaturaDTO.valorProximaMensalidade} &gt; 0 
 )</expression>
     </formulas>
     <interviewLabel>Caso - Flow - {!$Flow.CurrentDateTime}</interviewLabel>
@@ -222,7 +198,7 @@
         <name>encontrarAssinaturaDTO</name>
         <label>encontrarAssinaturaDTO</label>
         <locationX>50</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <collectionReference>AssinaturasDTOList</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -255,7 +231,7 @@
     <recordLookups>
         <name>CartasCreditoRelacionadas</name>
         <label>Obter Cartas de Crédito</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>278</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -290,7 +266,7 @@
     <recordLookups>
         <name>ObterCaso</name>
         <label>Obter Caso</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -313,14 +289,14 @@
     <screens>
         <name>ComoUsarCartaCredito</name>
         <label>Como deseja usar a Carta de Crédito</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>518</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>FormaDeUtilizacaoCartaCredito</targetReference>
+            <targetReference>ObterAssinaturasDescontoManualControllerAction</targetReference>
         </connector>
         <fields>
             <name>ComoUsarCartaCredito_Section1</name>
@@ -331,12 +307,11 @@
                 <fields>
                     <name>FormaUtilizacaoCartaCreditoSelecionada</name>
                     <choiceReferences>DescontoAssinaturaChoice</choiceReferences>
-                    <choiceReferences>ReembolsoChoice</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
                         <elementReference>FormaDeUtilizacaoSelecionada</elementReference>
                     </defaultValue>
-                    <fieldText>Como deseja utilizar a Carta de Crédito:</fieldText>
+                    <fieldText>Utilização da Carta de Crédito:</fieldText>
                     <fieldType>RadioButtons</fieldType>
                     <isRequired>true</isRequired>
                 </fields>
@@ -359,7 +334,7 @@
         <name>doubleCheckScreen</name>
         <label>doubleCheckScreen</label>
         <locationX>270</locationX>
-        <locationY>1598</locationY>
+        <locationY>1478</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -369,7 +344,7 @@
         </connector>
         <fields>
             <name>doubleCheckDisplay</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;﻿Para concluir o processo de utilização de carta de crédito como Desconto em Assinatura, clique em &quot;Avançar&quot;&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;﻿Para concluir o processo de utilização da carta de crédito, clique em &quot;Avançar&quot;&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -380,16 +355,16 @@
         <name>ErroAoExecutarAcao</name>
         <label>Erro ao executar ação</label>
         <locationX>402</locationX>
-        <locationY>1958</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>ErroText</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente!&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;Caso o problema persista, entre em contato com o Administrador.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Continuar</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Finalizar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -397,16 +372,16 @@
         <name>ErroAoExecutarAcao_0</name>
         <label>Erro ao executar ação</label>
         <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationY>878</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>ErroText_0</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Ocorreu um erro inesperado. Clique em continuar pra tentar novamente ou contacte o Administrad&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;or do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif;&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Ocorreu um erro no processo de aplicação de desconto. Por favor, tente novamente!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif;&quot;&gt;Caso o problema persista, entre em contato com o Administrador.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Continuar</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Finalizar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -414,7 +389,7 @@
         <name>Exibir_Informacoes_Assinatura_Screen</name>
         <label>Exibir Informações Assinatura Screen</label>
         <locationX>270</locationX>
-        <locationY>1478</locationY>
+        <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -501,7 +476,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ValorNaProximaMensalidadeText</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 12px;&quot;&gt;Valor da &lt;/strong&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Assinatura na próxima mensalidade&lt;/strong&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;: R$&lt;/span&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;{!AssinaturaDTO.valorProximaMensalidade}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;Valor da &lt;/strong&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Assinatura na próxima mensalidade&lt;/strong&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;: R$ &lt;/span&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;{!AssinaturaDTO.valorProximaMensalidade}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -594,7 +569,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>ciclosDescontadosDisplay</name>
-                    <fieldText>&lt;p&gt;Entre com a quantidade de ciclos:&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;Informe a quantidade de ciclos (parcelas) que será aplicado o desconto:&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <fields>
@@ -604,7 +579,7 @@
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;A valor deve ser maior que zero e menor que o total de meses restantes.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;A quantidade de ciclos informados deve ser maior que zero e menor que o total de meses restantes e/ou o valor da Assinatura na próxima mensalidade precisa ser maior que 0.&lt;/p&gt;</errorMessage>
                         <formulaExpression>{!ciclosDescontadosValidacaoFormula}</formulaExpression>
                     </validationRule>
                 </fields>
@@ -624,27 +599,10 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>ReembolsoTextWarning</name>
-        <label>Texto de aviso para opção Reembolso</label>
-        <locationX>578</locationX>
-        <locationY>758</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <fields>
-            <name>ReembolsoText</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(211, 28, 28);&quot;&gt;Você selecionou a opção {!ReembolsoChoice}. Esta opção ainda não está disponível. &lt;/strong&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>SelecionarAssinaturaScreen</name>
         <label>SelecionarAssinaturaScreen</label>
         <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationY>878</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -699,7 +657,7 @@
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-056a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Subscription #&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-2031&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Product Name&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Valor_Mensal_da_Assinatura__c&quot;,&quot;guid&quot;:&quot;column-3388&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;type&quot;:&quot;currency&quot;},{&quot;apiName&quot;:&quot;SBQQ__SubscriptionStartDate__c&quot;,&quot;guid&quot;:&quot;column-ab7e&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data início assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Subscription Start Date&quot;,&quot;type&quot;:&quot;date&quot;},{&quot;apiName&quot;:&quot;SBQQ__SubscriptionEndDate__c&quot;,&quot;guid&quot;:&quot;column-1cdf&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data fim assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Subscription End Date&quot;,&quot;type&quot;:&quot;date&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-056a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Subscription #&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-2031&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Product Name&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;Valor_Mensal_da_Assinatura__c&quot;,&quot;guid&quot;:&quot;column-3388&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Valor Mensal da Assinatura&quot;,&quot;type&quot;:&quot;currency&quot;},{&quot;apiName&quot;:&quot;SBQQ__StartDate__c&quot;,&quot;guid&quot;:&quot;column-ab7e&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data início assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Data inicial&quot;,&quot;type&quot;:&quot;date&quot;},{&quot;apiName&quot;:&quot;SBQQ__EndDate__c&quot;,&quot;guid&quot;:&quot;column-1cdf&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Data fim assinatura&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:4,&quot;label&quot;:&quot;Data final&quot;,&quot;type&quot;:&quot;date&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -713,7 +671,7 @@
     <screens>
         <name>SelecionarCartaCreditoScreen</name>
         <label>Selecionar Carta de Crédito</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>398</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -743,7 +701,7 @@
                     <inputParameters>
                         <name>label</name>
                         <value>
-                            <stringValue>Selecione uma carta decrédito</stringValue>
+                            <stringValue>Selecione uma carta de crédito</stringValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -799,27 +757,27 @@
         <name>SucessoStatusScreen</name>
         <label>SucessoStatusScreen</label>
         <locationX>138</locationX>
-        <locationY>1958</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>ConfirmacaoScreen</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Desconto aplicado com sucesso! O desconto aplicado será refletido nas próximas faturas do cliente.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Processo concluído com sucesso!  &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;O desconto será refletido na(s) próxima(s) fatura(s) do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Concluir</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>254</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterCaso</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>AssinaturaDTO</name>
         <apexClass>DescontoManualAssinaturaDTO</apexClass>

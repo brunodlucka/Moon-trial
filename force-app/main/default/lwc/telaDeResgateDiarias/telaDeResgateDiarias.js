@@ -2,29 +2,28 @@ import telaDeResgateDiariasTitulo from'@salesforce/label/c.telaDeResgateDiariasT
 import telaDeResgateDiariasPalavraAdultos from'@salesforce/label/c.telaDeResgateDiariasPalavraAdultos';
 import telaDeResgateDiariasPalavraCriancas from'@salesforce/label/c.telaDeResgateDiariasPalavraCriancas';
 import telaDeResgateDiariasPalavraQuartos from'@salesforce/label/c.telaDeResgateDiariasPalavraQuartos';
-import telaDeResgateDiariasPagamento from'@salesforce/label/c.telaDeResgateDiariasPagamento'; 
-import telaDeResgateDiariasMensagemSuaReserva from'@salesforce/label/c.telaDeResgateDiariasMensagemSuaReserva'; 
-import telaDeResgateDiariasPalavraPontos from'@salesforce/label/c.telaDeResgateDiariasPalavraPontos'; 
-import telaDeResgateDiariasTabelaColunaAssinatura from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaAssinatura'; 
-import telaDeResgateDiariasTabelaColunaPlano from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPlano'; 
-import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias'; 
-import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis'; 
-import telaDeResgateDiariasTabelaColunaDiariasSelecionadas from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasSelecionadas'; 
-import telaDeResgateDiariasTabelaColunaPontosEquivalentes from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPontosEquivalentes'; 
-import telaDeResgateDiariasMensagemEstouDeAcordo from'@salesforce/label/c.telaDeResgateDiariasMensagemEstouDeAcordo'; 
-import telaDeResgateDiariasPalavraDiarias from'@salesforce/label/c.telaDeResgateDiariasPalavraDiarias'; 
-import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.telaDeResgateDiariasMensagemMinhaAssinatura'; 
-import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais'; 
-import telaDeResgateDiariasPontosInsuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosInsuficientes'; 
-import telaDeResgateDiariasPontosSuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosSuficientes'; 
-
+import telaDeResgateDiariasPagamento from'@salesforce/label/c.telaDeResgateDiariasPagamento';
+import telaDeResgateDiariasMensagemSuaReserva from'@salesforce/label/c.telaDeResgateDiariasMensagemSuaReserva';
+import telaDeResgateDiariasPalavraPontos from'@salesforce/label/c.telaDeResgateDiariasPalavraPontos';
+import telaDeResgateDiariasTabelaColunaAssinatura from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaAssinatura';
+import telaDeResgateDiariasTabelaColunaPlano from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPlano';
+import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias';
+import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis';
+import telaDeResgateDiariasTabelaColunaDiariasSelecionadas from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasSelecionadas';
+import telaDeResgateDiariasTabelaColunaPontosEquivalentes from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPontosEquivalentes';
+import telaDeResgateDiariasMensagemEstouDeAcordo from'@salesforce/label/c.telaDeResgateDiariasMensagemEstouDeAcordo';
+import telaDeResgateDiariasPalavraDiarias from'@salesforce/label/c.telaDeResgateDiariasPalavraDiarias';
+import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.telaDeResgateDiariasMensagemMinhaAssinatura';
+import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
+import telaDeResgateDiariasPontosInsuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosInsuficientes';
+import telaDeResgateDiariasPontosSuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosSuficientes';
+import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
-import { toastErro, toastAviso } from 'c/showToast';
+import { toastErro } from 'c/showToast';
 
-export default class TelaDeResgateDiarias extends LightningElement 
+export default class TelaDeResgateDiarias extends LightningElement
 {
-    @api hoteis = [];
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
     @api selecaoquartos = {};
@@ -33,11 +32,11 @@ export default class TelaDeResgateDiarias extends LightningElement
     @api checkout;
     @api quartosescolhidos = [];
     @track assinaturasAtivasDTO  = [];
-    @api idDoCaso; 
-    @api pontostotaisquartosselecionados; 
+    @api idDoCaso;
+    @api pontostotaisquartosselecionados;
     @track loadSpinner = false;
     @api mostrarDetalhesDoHotelOmnibees
-    
+    modo = 2;
     naoAceitouAcordo = true;
 
     hospedesAdultos;
@@ -54,16 +53,16 @@ export default class TelaDeResgateDiarias extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
-    labels = 
+    labels =
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
-        telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento, 
-        telaDeResgateDiariasMensagemSuaReserva, telaDeResgateDiariasPalavraPontos, 
+        telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
+        telaDeResgateDiariasMensagemSuaReserva, telaDeResgateDiariasPalavraPontos,
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
-        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes  
+        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel
 
      };
 
@@ -71,12 +70,12 @@ export default class TelaDeResgateDiarias extends LightningElement
         try
         {
             this.obterAssinaturasAtivas();
+            this.converterPontuacaoParaPtBr();
             this.inserirDatasFormatadasEmPtBr();
             this.inserirHospedesEQuartos();
             this.posicionarComponenteNaTela();
-        } 
+        }
         catch(error) {
-            console.log('erro 79 ', error);
             toastErro('Erro inesperado', this, error);
         }
     }
@@ -85,16 +84,15 @@ export default class TelaDeResgateDiarias extends LightningElement
         const topo = this.template.querySelector('[data-id="dados-Reserva"]');
         window.scrollTo({top: topo, behavior: 'smooth'});
     }
- 
+
     obterAssinaturasAtivas() {
         this.loadSpinner = true;
         obterAssinaturasAtivas({idCaso : this.idDoCaso})
-        .then(result => 
+        .then(result =>
         {
             this.assinaturasAtivasDTO = result;
         })
         .catch(error => {
-            console.log('erro 95 ', error);
             toastErro('Erro inesperado', this, error);
         }).finally(() => {
             this.loadSpinner = false;
@@ -102,7 +100,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     handleDecrement(event) {
-      
+
         this.verificarBotoesHabilitadosOuDesabilitados();
 
         let assinaturaId = event.target.dataset.id;
@@ -133,16 +131,22 @@ export default class TelaDeResgateDiarias extends LightningElement
         }
 
         if(isIncremento) {
+            this.habilitarIndividualmenteBotao(assinatura.idBotaoDiminuir, false);
+
             if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
-                //toastAviso(MAXIMO_DIARIAS_MSG, this);
-                let iconeBotaoSomar = event.target; 
-                this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
+                let iconeBotaoSomar = event.target;
+                this.desabilitarIndividualmenteBotao(iconeBotaoSomar);
             }
             else {
                 assinatura.diariasSelecionadas += 1;
             }
         } else {
             assinatura.diariasSelecionadas -= 1;
+            if(assinatura.diariasSelecionadas == 0) {
+                const idbotao = assinatura.idBotaoDiminuir;
+                const iconeBotao = this.template.querySelector(`[data-id="${idbotao}"]`).firstChild;
+                this.desabilitarIndividualmenteBotao(iconeBotao);
+            }
         }
 
         assinatura.pontosEquivalentesPorAssinatura = (assinatura.pontosEquivalentes * assinatura.diariasSelecionadas).toLocaleString('pt-BR');
@@ -150,8 +154,8 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.calcularPontosEquivalentesTotal();
 
         if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
-            let iconeBotaoSomar = event.target; 
-            this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
+            let iconeBotaoSomar = event.target;
+            this.desabilitarIndividualmenteBotao(iconeBotaoSomar);
         }
         this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
     }
@@ -174,7 +178,7 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.desabilitarTodosBotoesSomarDiarias();
         }
         else{
-            this.pontosSuficientesReserva = false;  
+            this.pontosSuficientesReserva = false;
         }
         this.calcularDiariasSelecionadasTotal();
     }
@@ -187,7 +191,7 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.verificarCheckboxDeAcordoDiarias();
         this.calcularTotalAssinaturasSelecionadas();
     }
-    
+
     verificarCheckboxDeAcordoDiarias()
     {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
@@ -208,7 +212,7 @@ export default class TelaDeResgateDiarias extends LightningElement
            this.totalAssinaturasSelecionadas += 1;
         });
     }
- 
+
     verificarBotaoConfirmarReserva(){
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
         this.naoAceitouAcordo = !checkbox.checked;
@@ -216,7 +220,7 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarBotoesHabilitadosOuDesabilitados() {
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
-            this.habilitarIndividualmenteBotaoSomarDiarias(assinatura.idBotaoSomar);
+            this.habilitarIndividualmenteBotao(assinatura.idBotaoSomar, true);
             this.verificarQtdDiariasSelecionadasPorAssinatura(assinatura.diariasSelecionadas, assinatura.diariasDisponiveis, assinatura.idBotaoSomar);
          });
     }
@@ -231,19 +235,19 @@ export default class TelaDeResgateDiarias extends LightningElement
          });
     }
 
-    desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar) {
-        iconeBotaoSomar.disabled = true;
-        iconeBotaoSomar.variant = "";
-        const botaoSomar = iconeBotaoSomar.parentNode;
+    desabilitarIndividualmenteBotao(iconeBotao) {
+        iconeBotao.disabled = true;
+        iconeBotao.variant = "";
+        const botaoSomar = iconeBotao.parentNode;
         botaoSomar.disabled = true;
         return;
     }
 
-    habilitarIndividualmenteBotaoSomarDiarias(idBotaoSomar) {
-        const botao = this.template.querySelector(`[data-id="${idBotaoSomar}"]`);
+    habilitarIndividualmenteBotao(idBotao, increment) {
+        const botao = this.template.querySelector(`[data-id="${idBotao}"]`);
         botao.disabled = false;
         let iconeBotao = botao.firstChild;
-        iconeBotao.variant = "success";
+        iconeBotao.variant = increment ? "success" : "error";
     }
 
     verificarQtdDiariasSelecionadasPorAssinatura(diariasSelecionadas, diariasDisponiveis, idBotaoSomar) {
@@ -256,15 +260,13 @@ export default class TelaDeResgateDiarias extends LightningElement
         }
     }
 
+    converterPontuacaoParaPtBr() {
+        this.pontostotaisquartosselecionadosformatado = this.pontostotaisquartosselecionados.toLocaleString('pt-BR');
+    }
+
     inserirDatasFormatadasEmPtBr() {
-        try {
-            this.pontostotaisquartosselecionadosformatado = this.pontostotaisquartosselecionados.toLocaleString('pt-BR');
-            this.checkout = this.formatarData(this.checkout);
-            this.checkin = this.formatarData(this.checkin);
-        } catch (erro) {
-            console.log('erro 263 ', erro);
-            toastErro("Erro innesperado", this, erro);
-        }
+        this.checkout = this.formatarData(this.checkout);
+        this.checkin = this.formatarData(this.checkin);
     }
 
     estaAntesDoMeioDia(abreviacao) {return abreviacao.indexOf('AM') != -1;}
@@ -274,13 +276,13 @@ export default class TelaDeResgateDiarias extends LightningElement
             mes  = (data.getMonth()+1).toString().padStart(2, '0'),
             ano  = data.getFullYear();
         let convertTexto = dia+"/"+mes+"/"+ano;
-        
+
         return convertTexto;
     }
 
     inserirHospedesEQuartos() {
         const hospede =  {adulto:0, crianca:0 };
-        
+
         this.hospedes.forEach(hospedeQuarto => {
             hospede.adulto += parseInt(JSON.stringify(hospedeQuarto.adultos));
             hospede.crianca += parseInt(JSON.stringify(hospedeQuarto.criancas.length));
@@ -291,6 +293,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     get hotelLink() {
-        return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;        
+        return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
 }

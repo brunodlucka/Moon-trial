@@ -13,6 +13,7 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
     @api acao;
     @api amenidadesDosHoteis;
     @api amenidadesDosQuartos;
+    @api grupoDeFiltrosSelecionados;
 
     carregandoQuartos
     quartos = [];
@@ -38,18 +39,7 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         this._hoteis = value;
     }
 
-    // @api
-    // get camposParaPreenchimentoAutomaticoPesquisa() {
-    //     console.log('camposParaPreenchimentoAutomaticoPesquisa no telaDeListagem >>> ' + JSON.stringify(this._camposParaPreenchimentoAutomaticoPesquisa));
-    //     return this._camposParaPreenchimentoAutomaticoPesquisa;
-    // }
-
-    // set camposParaPreenchimentoAutomaticoPesquisa(value) {
-    //     this._camposParaPreenchimentoAutomaticoPesquisa = value;
-    // }
-
     get checkin() {
-        console.log('número do mês >>>> ' + this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente.getMonth() + 1)
         return converterParaFormatoBrasileiro(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
     }
 
@@ -78,12 +68,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         this.acao = event.detail.acao;
 
         this.template.querySelector('c-listar-hoteis-omnibees').redefinirAcao(this.acao);
-
-        this.lancareventosparacontainner(event.detail);
-
-        // if(this.isMobile) {
-        //     this.exibirListagem = true;
-        // }
     }
 
     eventoDeUltimaPaginaHandler(event) {
@@ -92,15 +76,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         if(ultimaPagina) {
             this.template.querySelector('c-listar-hoteis-omnibees').efetuarOperacoesDeUltimaPagina();
         }
-    }
-
-    lancareventosparacontainner(detail) {
-        this.dispatchEvent(new CustomEvent('hoteisencontrados', {
-            bubbles: true,
-            composed: true,
-            detail: detail
-            },
-        ));
     }
 
     verQuartosDoHotelHandler(event) {
@@ -114,8 +89,6 @@ export default class TelaDeListagemDeHoteisOmnibees extends LightningElement {
         const informacoesAdicionaisDoHotel = this.informacoesAdicionaisDoHotel;
 
         this.dispatchEvent(new CustomEvent('detalhesdohotel', {
-            bubbles: true,
-            composed: true,
             detail: {
                 hotel, 
                 informacoesAdicionaisDoHotel,

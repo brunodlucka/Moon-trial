@@ -25,6 +25,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String CRIAR_COTACAO_RENOVACAO_SCHEDULER_BATCH_SIZE = 'CriarQuoteRenovacaoSchedulerBatchSize';
     private static final String GANHAR_OPP_RENOVACAO_SCHEDULER_BATCH_SIZE = 'GanharOppRenovacaoSchedulerBatchSize';
     private static final String CODIGO_PARCEIRO = 'CodigoParceiroPedidoCompra';
+    private static final String CODIGO_HOTEL_NAO_CONVENIADO = 'CodigoHotelNaoConveniado';
     private static final String REMETENTE = 'Remetente';
     private static final String ASSUNTO_DO_EMAIL_DE_BOLETOS = 'AssuntoDoEmailDeBoletos';
     private static final String ASSUNTO_DO_EMAIL_EXTRATO_FINANCEIRO = 'AssuntoEmailExtratoFinanceiro';
@@ -63,6 +64,7 @@ public class ConfiguracaoEmpresaUtils {
     public static final String CONVERSAO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Conversao').getRecordTypeId();
     public static final String DESC_MENSALIDADE_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Desconto_em_Mensalidade').getRecordTypeId();
     public static final String RESERVA_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal').getRecordTypeId();
+    public static final String RESSARCIMENTO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Ressarcimento').getRecordTypeId();
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -177,6 +179,11 @@ public class ConfiguracaoEmpresaUtils {
     public static String obterCodigoParceiroPedidoCompra() {
         return Empresa__c.getInstance(CODIGO_PARCEIRO)?.Valor__c;
     }
+
+    public static String obterCodigoParaHotelNaoConveniado() {
+        return Empresa__c.getInstance(CODIGO_HOTEL_NAO_CONVENIADO)?.Valor__c;
+    }
+
 
     public static String obterRemetente () {
         return Empresa__c.getInstance(REMETENTE)?.Valor__c;
