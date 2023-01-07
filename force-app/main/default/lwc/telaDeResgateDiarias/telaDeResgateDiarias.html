@@ -73,13 +73,6 @@
                 </lightning-layout>
                 <br>
                 <br>
-                <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
-                    <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span
-                            class="textoVermelho">{pontostotaisquartosselecionadosformatado}
-                            {labels.telaDeResgateDiariasPalavraPontos}</span></b>
-                </h3>
-                <br>
-                <br>
                 <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
                     <!--<b>Como você gostaria de pagar?</b>-->
                     <b>{labels.telaDeResgateDiariasPagamento}</b>
@@ -149,14 +142,14 @@
                                         data-label={labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}>
                                         <div class="slds-form-element ">
                                             <div class="slds-form-element__control centralizacaoTextoBotao">
-                                                <button class=" slds-button slds-button_icon slds-button_icon-small "
+                                                <button data-id={assinaturaDTO.idBotaoDiminuir} class=" slds-button slds-button_icon slds-button_icon-small "
                                                     title="Decrementar contador" onclick={handleDecrement}
-                                                    name='decrementar' data-value={assinaturaDTO.pontosEquivalentes}>
+                                                    name='decrementar' data-value={assinaturaDTO.pontosEquivalentes} disabled>
                                                     <lightning-icon icon-name="utility:ban"
                                                         alternative-text="Decrementar contador"
-                                                        title="Decrementar contador" size="small" variant="error"
+                                                        title="Decrementar contador" size="small" variant=""
                                                         data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
-                                                        data-id={assinaturaDTO.id}></lightning-icon>
+                                                        data-id={assinaturaDTO.id} disabled></lightning-icon>
                                                     <span class="slds-assistive-text ">Decrementar contador</span>
                                                 </button>
                                                 <div>
