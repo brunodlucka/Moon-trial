@@ -195,7 +195,8 @@ public class AssetRepository extends AbstractRepository {
                                     SBQQ__SubscriptionEndDate__c,
                                     Assinatura_Renovada__c,
                                     Resgate__c,
-                                    Data_de_Utilizacao__c
+                                    Data_de_Utilizacao__c,
+                                    Valor_de_resgate__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
