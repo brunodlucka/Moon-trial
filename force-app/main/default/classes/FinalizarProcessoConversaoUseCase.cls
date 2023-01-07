@@ -33,6 +33,10 @@ public class FinalizarProcessoConversaoUseCase {
             Case caso = casosMap.get(resgate.Caso__c);
 
             if(atendeRequisitosParaFinalizarResgate(resgate, this.oldRecordMap)) {
+                if(!atendeRequisitoParaConverterDiarias(resgate, assets)) {
+                    resgate.addError('Atenção! Foram convertidas mais diárias que o necessário.');
+                }
+
                 resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
                 assetsAAtualizar = converterAssets(assets);
                 caso.Status = CasePickListsValues.FINALIZADO;
@@ -49,6 +53,18 @@ public class FinalizarProcessoConversaoUseCase {
             String.isBlank(resgate.IdVindiFatura__c) &&
             resgate.Diferenca__c <= Decimal.valueOf(ConfiguracaoEmpresaUtils.obterDiferencaValorConversao()) &&
             resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+    }
+
+    private Boolean atendeRequisitoParaConverterDiarias(Resgate__c resgate, List<Asset> assets) {
+        Decimal valorDiariaMaisBarata = 0;
+        for (Asset asset : assets) {
+            if (asset.Resgate__c == resgate.Id) {
+                if (valorDiariaMaisBarata == 0 || asset.Valor_de_resgate__c < valorDiariaMaisBarata) {
+                    valorDiariaMaisBarata = asset.Valor_de_resgate__c;
+                }
+            }
+        }
+        return (valorDiariaMaisBarata + resgate.Valor_do_pacote__c) > resgate.Credito_convertido__c;
     }
 
     public List<String> obterCasosIds() {
