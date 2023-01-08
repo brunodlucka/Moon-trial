@@ -2,29 +2,51 @@
     @testSetup static void setup(){
         User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE  Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
         User u;
+        List<User> lstUser;
         Account acc;
         System.runAs(UserWithRole){
             acc = TestUtils.criarConta(true);
             acc.Numero_do_Documento_1__c = '39137050826';
             update acc;
-            Contact c = TestUtils.criarContato(acc, true);
             
-            u = new User(
-                FirstName = 'TestFN2',
-                LastName = 'TestLN2',
-                Email = 'testsf2@invalid.com',
-                ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
-                Username = 'testsf2vjkf2@invalidtest.com',
-                Title = 'TestTitle',
-                Alias = 'TeA2',
-                TimeZoneSidKey = 'America/Sao_Paulo',
-                LanguageLocaleKey = 'pt_BR',
-                LocaleSidKey = 'pt_BR',
-                EmailEncodingKey = 'UTF-8',
-                ContactId = c.Id,
-                isActive = true
-            );
-            insert u;
+            Contact c = TestUtils.criarContato(acc, true);
+            lstUser = [SELECT Id FROM User WHERE ContactId =: c.Id];
+            
+            if (lstUser.isEmpty()) {
+                u = new User(
+                    FirstName = 'TestFN2',
+                    LastName = 'TestLN2',
+                    Email = 'testsf2@invalid.com',
+                    ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
+                    Username = 'testsf2vjkf2@invalidtest.com',
+                    Title = 'TestTitle',
+                    Alias = 'TeA2',
+                    TimeZoneSidKey = 'America/Sao_Paulo',
+                    LanguageLocaleKey = 'pt_BR',
+                    LocaleSidKey = 'pt_BR',
+                    EmailEncodingKey = 'UTF-8',
+                    ContactId = c.Id,
+                    isActive = true
+                );
+                insert u;                
+            } else {
+                u = lstUser[0];
+                u.FirstName = 'TestFN2';
+                u.LastName = 'TestLN2';
+                u.Email = 'testsf2@invalid.com';
+                u.ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id;
+                u.Username = 'testsf2vjkf2@invalidtest.com';
+                u.Title = 'TestTitle';
+                u.Alias = 'TeA2';
+                u.TimeZoneSidKey = 'America/Sao_Paulo';
+                u.LanguageLocaleKey = 'pt_BR';
+                u.LocaleSidKey = 'pt_BR';
+                u.EmailEncodingKey = 'UTF-8';
+                u.ContactId = c.Id;
+                u.isActive = true;  
+                
+                update u;
+            }
         }
         
         System.runAs(u){
@@ -100,6 +122,15 @@
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'SAP';
         requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ObterAbsIdPorCodigoIbge';
+        request.Endpoint__c = '/SQLQueries(\'sql02\')/List';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        requests.add(request);           
         
         insert requests;
     }
@@ -185,6 +216,10 @@
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
         
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
+
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         String s = 'callout:SAP/BusinessPartners(\''+acc.id_Sap__c+'\')';
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
@@ -237,6 +272,10 @@
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
         
         String s = 'callout:SAP/BusinessPartners(\''+acc.id_Sap__c+'\')';
         StaticResourceCalloutMock atualizarSAPMock = new StaticResourceCalloutMock();
@@ -280,6 +319,10 @@
         StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
         mockLoginSAP.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+        mockObterAbsId.setStaticResource('ObterAbsIdResource');
+        multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);  
         
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         acc.Cliente_Inserido_no_SAP__c = false;
