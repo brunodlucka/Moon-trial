@@ -18,6 +18,7 @@ public without sharing class TestUtils {
         acc.BillingState = 'SP';
         acc.Bairro__c = 'Centro';
         acc.Numero_Local__c = '666';
+        acc.Codigo_IBGE__c = '3505708';
         acc.Type = 'Prospect';
         acc.Id_Vindi__c = '1260087';
         acc.Id_Assinatura_Vindi__c = '566857';
@@ -692,6 +693,8 @@ public without sharing class TestUtils {
                 Caso__c,
                 Origem__c,
                 Data_de_emissao__c,
+                Valor_disponivel__c,
+                Status__c,
                 Conta__c,
                 Valor_inicial__c
                 FROM Carta_de_Credito__c
@@ -966,8 +969,19 @@ public without sharing class TestUtils {
                     Status__c,
                     Numero_da_reserva__c,
                     CriadoNoSAP__c,
+                    Quantidade_de_ciclos_descontados__c,
                     RecordTypeId
                 FROM Resgate__c
+                LIMIT 1];
+    }
+
+    public static Resgate_de_Credito__c obterPrimeiroResgateDeCreditoEncontrado() {
+        return [SELECT Id,
+                        Conta__c,
+                        Carta_de_credito__c,
+                        Resgate__c,
+                        Valor_resgatado__c
+                FROM Resgate_de_Credito__c
                 LIMIT 1];
     }
 
@@ -1034,7 +1048,8 @@ public without sharing class TestUtils {
                     Complemento__c,
                     Cliente_Inserido_no_SAP__c,
                     Type,
-                    Data_de_Ativacao__c
+                    Data_de_Ativacao__c,
+                    Codigo_IBGE__c
                 FROM Account LIMIT 1];
     }
 
