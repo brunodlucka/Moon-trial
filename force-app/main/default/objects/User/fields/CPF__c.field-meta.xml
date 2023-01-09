@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPF__c</fullName>
+    <description>12/12/2022 - Gabriel Oliveira
+Campo criado para a US2504334 - Login na Comunidade através do CPF. Irá armazenar o CPF do cliente na criação do usuário da comunidade para que seja possível realizar o Login.</description>
+    <externalId>false</externalId>
+    <label>CPF</label>
+    <length>50</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
