@@ -7,6 +7,10 @@
     white-space: nowrap;
 }
 
+.h-35 {
+    height: 35px;
+}
+
 .formatoMensagem{
     font-weight: bold;
     padding-left: 15px;    

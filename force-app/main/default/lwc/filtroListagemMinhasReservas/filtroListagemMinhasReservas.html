@@ -1,69 +1,88 @@
 <template>
+
     <template if:false={carregouDados}>
         <lightning-spinner></lightning-spinner>
-    </template> 
-    <lightning-layout multiple-rows class="slds-gutters_x-small slds-grid_align-center slds-grid_vertical-align-end" style="margin-bottom:5px;">
-        <lightning-layout-item size="11" small-device-size="3">
-            <lightning-input
-                data-name="inputNumeroDaReserva"
-                class="slds-col inputs"     
-                type="text"
-                value={numeroDaReservaFiltro}
-                placeholder={labels.placeholderInputNumeroReserva}
-                onchange={handleNumeroDaReservaChange}>
-            </lightning-input>
+    </template>
+
+    <lightning-layout multiple-rows  horizontal-align="spread" style="align-items: end;">
+
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3" class="margem-mobile">
+            <div class="slds-form-element__control">
+                <lightning-input
+                    data-name="inputNumeroDaReserva"
+                    class=" inputs h-37"
+                    type="text"
+                    value={numeroDaReservaFiltro}
+                    placeholder={labels.placeholderInputNumeroReserva}
+                    onchange={handleNumeroDaReservaChange}>
+                </lightning-input>
+            </div>
         </lightning-layout-item> 
-        <lightning-layout-item size="11" small-device-size="3">
+
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-combobox
                 data-name="checkboxStatus"
-                class="slds-col inputs"
+                class=" inputs h-37"
                 value={statusDaReservaFiltro}
                 options={searchOptions}
                 onchange={handleSearchOptionChange}
                 placeholder={labels.placeholderComboboxStatusReserva}>
             </lightning-combobox>
         </lightning-layout-item>
-        <lightning-layout-item size="11" small-device-size="2">
+
+        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-input
-                class="slds-col inputs"
+                class=" inputs input-data margem-direita-mobile"
                 type="date"
                 value={dataInicio}
                 date-style="short"
                 data-name="checkin"
-                name={labels.placeholderInputDataInicio}
+                name=input8
                 placeholder={labels.placeholderInputDataInicio}
+                label="Check-in"
+                variant={labelInputData}
                 onchange={handleCheckinChange}>
             </lightning-input>
         </lightning-layout-item>
-        <lightning-layout-item  size="11" small-device-size="2">
+
+        <lightning-layout-item size="6" small-device-size="6" medium-device-size="2" large-device-size="2" class="margem-mobile">
             <lightning-input
-                class="slds-col inputs input-date slds-input-has-icon dataFimInput"
+                class=" inputs input-data slds-input-has-icon margem-esquerda-mobile"
                 type="date"
                 date-style="short"
                 value={dataFim}
-                name={labels.placeholderInputDataFim}
+                name=input8
                 data-name="checkout"
                 placeholder={labels.placeholderInputDataFim}
+                label="Check-out"
+                variant={labelInputData}
                 onchange={handleCheckoutChange}
                 disabled={dataFimIsDisabled}>
             </lightning-input>
         </lightning-layout-item>
-        <lightning-layout-item  style="background-color: transparent;" size="10" small-device-size="2">
-            <button
-                class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoFiltro"
-                disabled={btnFiltroIsDisabled}
-                onclick={handleClickFiltrar}
-            >{labels.textoBotaoFiltrarMinhasReservas}
+
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2"
+            class="margem-botao-filtrar" style="background-color: transparent;" >
+            <button class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoFiltro h-37"
+                    disabled={btnFiltroIsDisabled}
+                    onclick={handleClickFiltrar}>
+                {labels.textoBotaoFiltrarMinhasReservas}
             </button>
         </lightning-layout-item>
+
     </lightning-layout>
-    <lightning-layout multiple-rows class="slds-grid_align-end slds-grid_vertical-align-end slds-gutters_small" style="margin-bottom: 10px;">
+
+    <lightning-layout multiple-rows class="slds-grid_vertical-align-end slds-gutters_small botaoLimparFiltros" 
+        style="margin-bottom: 10px;">
         <lightning-layout-item size="8" small-device-size="2" class="slds-grid slds-grid_align-center">
-            <button class="slds-button botaoLimpaFiltro btn-hidden" title="Limpar Filtros" data-id="divblock"
-                        onclick={handleClickLimparFiltro}>
+            <button class="slds-button botaoLimpaFiltro btn-hidden" 
+                    title="Limpar Filtros" 
+                    data-id="divblock"
+                    onclick={handleClickLimparFiltro}>
                 <lightning-icon class="buttonIconLimpaFiltro right" icon-name="utility:delete" size="x-small"></lightning-icon>
                 <p class="ytp-button-title right slds-p-left_xx-small">Limpar Filtros</p>
             </button>
         </lightning-layout-item>
     </lightning-layout>
+
 </template>

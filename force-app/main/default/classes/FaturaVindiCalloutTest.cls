@@ -211,6 +211,23 @@ public class FaturaVindiCalloutTest {
     }
 
     @isTest
+    public static void consultarFaturasPagasTest() {
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasPagas('698416', Date.newInstance(2022, 1, 1).format());
+        faturaVindiCallOut.salvarLogs();
+        Test.stopTest();
+
+        System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+    }
+
+    @isTest
     public static void erroServicoAoConsultarFaturasTest() {
         Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
 

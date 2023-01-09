@@ -12,6 +12,7 @@ input[name="input8"] {
     border: solid 1px;
     border-color: #BF0000;
     padding-left: 12px;
+    height: 35px;
     /*padding-right: 12px;*/
 }
 button[title="Selecione uma data para undefined"] {
@@ -27,4 +28,17 @@ input[name="numeroDeQuartos"] {
     input[name="numeroDeQuartos"] {
     	width: 90px;
 	}
+}
+
+@media (max-width: 764px) {
+    input[name="input8"] {
+        border-radius: 3px;
+        border: solid 1px;
+        border-color: #BF0000;
+        padding-left: 12px;
+        min-width:95.6%;
+        -webkit-appearance : none;
+        min-height: calc(var(--lwc-heightInput,1.875rem) + (1px * 2) + 3px) !important;
+        /*padding-right: 12px;*/
+    }
 }

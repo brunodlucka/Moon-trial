@@ -3,6 +3,10 @@
     --slds-c-button-text-destructive-color-border-hover: #9b0101;
 }
 
+.h-35 {
+    height: 35px;
+}
+
 @media (max-width: 764px) {
     .larguraMobile {
         width: 100%;

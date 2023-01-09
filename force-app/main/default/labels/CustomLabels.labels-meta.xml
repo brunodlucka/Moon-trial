@@ -264,4 +264,12 @@
         <shortDescription>Mensagem de spinner para aguardar o carregamento dos quartos</shortDescription>
         <value>Aguarde, carregando quartos...</value>
     </labels>
+    <labels>
+        <fullName>telaMinhasReservasTextoInformativo</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>telaMinhasReservasTextoInformativo</shortDescription>
+        <value>Pesquise aqui suas reservas realizadas.</value>
+    </labels>
 </CustomLabels>

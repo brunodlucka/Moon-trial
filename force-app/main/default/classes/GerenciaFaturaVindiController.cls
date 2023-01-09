@@ -30,9 +30,9 @@ public without sharing class GerenciaFaturaVindiController {
     }
 
     @AuraEnabled
-    public static void enviarEmailBoleto(String idContratoPai, String urlBoleto) {
+    public static void enviarEmailBoleto(String idContratoPai, String urlBoleto, String codigoDeBarras) {
         try {
-            new GerenciaFaturaVindiUseCase().enviarEmailBoleto(idContratoPai, urlBoleto);
+            new GerenciaFaturaVindiUseCase().enviarEmailBoleto(idContratoPai, urlBoleto, codigoDeBarras);
         } catch (Exception e) {
             new Log().excecao(e);
         }
