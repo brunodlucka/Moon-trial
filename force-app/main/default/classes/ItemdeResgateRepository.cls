@@ -1,4 +1,4 @@
-public class ItemdeResgateRepository {
+public class ItemdeResgateRepository extends AbstractRepository {
 
     public List<Item_de_resgate__c> obterPor(String resgateId) {
         List<Item_de_resgate__c> itens = [SELECT 
@@ -13,6 +13,24 @@ public class ItemdeResgateRepository {
                                     Descricao__c
                             FROM Item_de_resgate__c
                             WHERE Resgate__c =: resgateId];
+        return itens;
+    }
+
+    public List<Item_de_resgate__c> obterPorResgates(List<String> resgatesIds) {
+                List<Item_de_resgate__c> itens = [SELECT 
+                                    Id,
+                                    Name,
+                                    Resgate__c,
+                                    Valor__c, 
+                                    Tipo_da_Viagem__c,
+                                    Item__c,
+                                    Check_in__c,
+                                    Check_out__c,
+                                    Inicio_de_viagem__c,
+                                    Final_de_viagem__c,
+                                    Descricao__c
+                            FROM Item_de_resgate__c
+                            WHERE Resgate__c IN: resgatesIds];
         return itens;
     }
 

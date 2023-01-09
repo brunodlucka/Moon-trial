@@ -12,6 +12,7 @@ public class ConfiguracaoEmpresaUtilsTest {
             'MinutosValidadeToken' => '5' ,
             'DiferencaValorConversaoDiarias' => '5' ,
             'CodigoParceiroPedidoCompra' => 'C0001315',
+            'CodigoHotelNaoConveniado' => 'H0000121',
             'CriarOppRenovacaoSchedulerBatchSize' => '40',
             'CriarQuoteRenovacaoSchedulerBatchSize' => '40',
             'GanharOppRenovacaoSchedulerBatchSize' => '10',
@@ -63,6 +64,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(5, ConfiguracaoEmpresaUtils.obterMinutosValidadeToken());
         System.assertEquals('5', ConfiguracaoEmpresaUtils.obterDiferencaValorConversao());
         System.assertEquals('C0001315', ConfiguracaoEmpresaUtils.obterCodigoParceiroPedidoCompra());
+        System.assertEquals('H0000121', ConfiguracaoEmpresaUtils.obterCodigoParaHotelNaoConveniado());
         System.assertEquals(40, ConfiguracaoEmpresaUtils.obterBatchSizeCriacaoDeOppRenovacaoScheduler());
         System.assertEquals(40, ConfiguracaoEmpresaUtils.obterBatchSizeCriacaoSBQQQuoteRenovacaoScheduler());
         System.assertEquals(10, ConfiguracaoEmpresaUtils.obterBatchSizeGanharOppRenovacaoScheduler());
