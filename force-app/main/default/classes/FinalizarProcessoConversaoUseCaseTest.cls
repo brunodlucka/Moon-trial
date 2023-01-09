@@ -69,6 +69,7 @@ public class FinalizarProcessoConversaoUseCaseTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.IdVindiFatura__c = null;
+        resgate.Credito_convertido__c = 0;
         insert resgate;
 
         Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(false, resgate);
@@ -135,5 +136,27 @@ public class FinalizarProcessoConversaoUseCaseTest {
         System.assert(resgate.Status__c == ResgatePickListsValues.CONCLUIDO, 'Deveria ter alterado o resgate para concluído');
         System.assert(assets[0].Status == AssetPickListsValues.DISPONIVEL, 'Deveria ter mantido o asset como disponível');
         System.assert(caso.Status == CasePickListsValues.FINALIZADO, 'Deveria ter alterado o caso para finalizado');
+    }
+
+    @isTest
+    public static void naoDevePermitirConversaoDeDiarias() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+
+        List<Asset> assets = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c, SBQQ__CurrentSubscription__c, Price, SBQQ__SubscriptionStartDate__c, SBQQ__SubscriptionEndDate__c FROM Asset];
+        for(Asset asset : assets) {
+            asset.Status = AssetPickListsValues.EM_CONVERSAO;
+            asset.Resgate__c = resgate.Id;
+        }
+        update assets;        
+
+        try {
+            resgate.Status__c = ResgatePickListsValues.AGUARDANDO_PAGAMENTO;
+            resgate.Credito_convertido__c = 1000;
+            update resgate;
+        } catch (Exception ex) {
+            Boolean expectedExceptionThrown =  ex.getMessage().contains('Atenção! Foram convertidas mais diárias que o necessário.') ? true : false;
+            System.assertEquals(expectedExceptionThrown, true);            
+        }
     }
 }

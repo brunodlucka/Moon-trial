@@ -9,6 +9,7 @@ public class GerarParcelaSAPUseCase {
     private static final String SEQUENCECODE = '-2';
     private static final String ITEMCODE = '000000';
     private static final String USAGE = '22';
+    private static final String COSTING_CODE = '11212200';
 
     AssetRepository diariaRepo;
     ParcelaSAPCallout parcelaSAPCallout;
@@ -73,6 +74,10 @@ public class GerarParcelaSAPUseCase {
         parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
         parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
 
+        ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE;
+        parcela.TaxExtension = taxExtension;        
+
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
@@ -82,6 +87,7 @@ public class GerarParcelaSAPUseCase {
         item.AgreementRowNumber = UM;
         item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
         item.U_TypeId = UM;
+        item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 
         return parcela;
