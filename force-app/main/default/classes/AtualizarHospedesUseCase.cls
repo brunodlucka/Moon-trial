@@ -29,12 +29,14 @@ public without sharing class AtualizarHospedesUseCase {
     
     public String atualizar() {
         try{
-            List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
+            /*
+            **Integrações pausadas momentaneamente pela US2532010**
+
             AlterarReservaOmnibeesCallout.Entrada entradaParaEfetivacaoDaAlteracao = alterarReservaOmnibeesUseCase.iniciarAlteracao(obterEntradaParaAlteracao());
             Boolean confirmarAlteracao = true;
             alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
-
-            // Obtem lista de Hospedes envolvidos
+            */
+            
             List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
             
             if(this.entrada.isCommunity) {
@@ -47,7 +49,8 @@ public without sharing class AtualizarHospedesUseCase {
                 Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede(contaId, protocolo.Id, assunto.Id, CasoTipoDeRegistro.GERAL, contato.Id);
                 this.caseRepository.cadastrar(casoCriado);
             }
-
+            
+            List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
             for(Hospede__c hospede : hospedesParaAtualizar){
                 hospede.Name = entrada.nomesAlterados.get(hospede.Name);
                 hospedesAtualizados.add(hospede);
