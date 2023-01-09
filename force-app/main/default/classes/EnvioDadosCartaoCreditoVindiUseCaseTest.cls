@@ -163,7 +163,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(5);
     }
 
-    //@IsTest
+    @IsTest
     public static void falhaNaIntegracaoDeCriacaoDeClienteVindi_DeveAbortarFluxoERetornarMotivoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -192,7 +192,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(1);
     }
 
-    //@IsTest
+    @IsTest
     public static void falhaNaIntegracaoDeAtualizacaoDeClienteVindi_DeveAbortarFluxoERetornarMotivoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -222,7 +222,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(1);
     }
 
-    //@IsTest
+    @IsTest
     public static void falhaNaIntegracaoDeCriacaoDePerfilPagamentoVindi_DeveAbortarFluxoERetornarMotivoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -256,7 +256,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
-    //@IsTest
+    @IsTest
     public static void falhaNaIntegracaoDeValidacaoDeCartaoCreditoVindi_DeveAbortarFluxoERetornarMotivoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -294,7 +294,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
-    //@IsTest
+    @IsTest
     public static void cartaoDeCreditoInvalidoNaEntidadeEmissora_DeveAbortarFluxo_RetornarMotivo_E_ExcluirPerfilDePagamentoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -335,7 +335,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarQuantidadeEsperadaDeLogsGerado(4);
     }
 
-    //@IsTest
+    @IsTest
     public static void cartaoDeCreditoValidoNaEntidadeEmissoraDeveExecutarTodoOFluxo_E_RetornarMensagemSucessoTest() {
         SBQQ__Quote__c quote = obterCotacao();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
