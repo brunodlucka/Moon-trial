@@ -4,6 +4,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     Case caso;
     String pricebookEntryId;
 
+    ContractRepository contractRepo;
     AccountRepository accountRepo;
     SubscriptionRepository subscriptionRepo;
     CaseRepository caseRepo;
@@ -25,6 +26,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         this.quoteLineRepo = new QuoteLineRepository();
         this.pricebookRepo = new PricebookRepository();
         this.contactRepo = new ContactRepository();
+        this.contractRepo = new ContractRepository();
     }
 
     public void executar() {
@@ -50,10 +52,17 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     }
 
     private void atualizarRegistros() {
+        atualizarContratoFilho();
         atualizarAssinatura();
-        atualizarCaso();
+        atualizarCaso();        
     }
 
+    private void atualizarContratoFilho(){
+        Contract contrato = this.contractRepo.obterPor(this.assinatura.SBQQ__Contract__c);
+        contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
+        this.contractRepo.atualizar(contrato);
+    }
+    
     private Opportunity criarOportunidade(Account conta, Pricebook2 pricebook) {
         Opportunity oportunidade = new Opportunity();
 
@@ -117,6 +126,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
     private void atualizarAssinatura() {
         this.assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
         this.assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+        this.assinatura.SBQQ__RenewalQuantity__c = 0;
         this.assinatura.SBQQ__RenewedDate__c = Date.today();
 
         SBQQ.TriggerControl.disable(); //Desabilita as triggers padrao do CPQ que não temos acesso.
