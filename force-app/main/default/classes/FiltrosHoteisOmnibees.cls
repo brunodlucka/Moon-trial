@@ -19,7 +19,9 @@ public class FiltrosHoteisOmnibees {
         estadiaEmQuartos = filtrarTarifasPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos= filtrarQuartosPorMoedaLocal(estadiaEmQuartos);
         estadiaEmQuartos = filtrarQuartosSemTarifas(estadiaEmQuartos);
+        System.debug('estadiaEmQuartos Antes ' + JSON.serialize(estadiaEmQuartos));
         estadiaEmQuartos = filtrarTarifasPorQuarto(estadiaEmQuartos);
+        System.debug('estadiaEmQuartos Depois ' + JSON.serialize(estadiaEmQuartos));
 
         return estadiaEmQuartos;
     }
@@ -30,7 +32,6 @@ public class FiltrosHoteisOmnibees {
         for(ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto iHotel : estadiaEmQuartos) {
             List<OmnibeesData.RoomRate> tarifas = new List<OmnibeesData.RoomRate>();
             Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>> mapaRoomRate =  new Map<Integer,List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate>>();
-
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate roomRate : iHotel.obterRoomRates()) {
                 if(mapaRoomRate.containsKey(roomRate.obterRoomId())) {
                     mapaRoomRate.get(roomRate.obterRoomId()).add(roomRate);
@@ -38,6 +39,7 @@ public class FiltrosHoteisOmnibees {
                     mapaRoomRate.put(roomRate.obterRoomId(), new List<ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomRate> {roomRate});
                 }
             }
+            System.debug('mapaRoomRate ' + JSON.serialize(mapaRoomRate));
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.IRoomType quarto : iHotel.obterRoomTypes()) {
                 if(mapaRoomRate.get(quarto.obterRoomID()) == null) {
                     continue;
@@ -55,14 +57,12 @@ public class FiltrosHoteisOmnibees {
                     tarifas.add((OmnibeesData.RoomRate)roomRateAux[0]);
                 }
             }
-
             if(!tarifas.isEmpty()) {
                 ((OmnibeesData.RoomStay)iHotel).setRoomRates(tarifas);
                 estadiaDeQuartosFiltradas.add(iHotel);
             }
 
         }
-
         return estadiaDeQuartosFiltradas;
     }
 
@@ -83,6 +83,7 @@ public class FiltrosHoteisOmnibees {
                     continue;
                 }
                 tarifas.add((OmnibeesData.RoomRate)roomRateAux[i]);
+                tarifas.add((OmnibeesData.RoomRate)roomRateAux[i+1]);
                 continue;
             }
             if(tarifasComRatePlanDiferente(roomRateAux, index)) {
@@ -90,6 +91,8 @@ public class FiltrosHoteisOmnibees {
                 tarifas.add((OmnibeesData.RoomRate)roomRateAux[i+1]);
                 continue;
             }
+            tarifas.add((OmnibeesData.RoomRate)roomRateAux[i]);
+            tarifas.add((OmnibeesData.RoomRate)roomRateAux[i+1]);
         }
         return tarifas;
     }

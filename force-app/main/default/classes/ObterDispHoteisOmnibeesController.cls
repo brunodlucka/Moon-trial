@@ -227,6 +227,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     roomRate.Childs = roomRateInterface.obterNumeroCriancas();
                     roomRate.amountIncludingMarkup = roomRateInterface.getAmountIncludingMarkup();
                     roomRate.amountIsPackage = roomRateInterface.getAmountIsPackage();
+                    roomRate.RoomStayCandidateRPH = roomRateInterface.obterRoomStayCandidateRPH();
                     roomRates.add(roomRate);
                 }
                 hotelDTO.roomRates = roomRates;
@@ -307,6 +308,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                         taxaQuarto.temCrianca = false;
                     }
                     taxaQuarto.listaDeCriancas = criancaList;
+                    taxaQuarto.RoomStayCandidateRPH = roomRate.RoomStayCandidateRPH;
                     taxaQuarto.amountIncludingMarkup = roomRate.amountIncludingMarkup;
                     taxaQuarto.amountIsPackage = roomRate.amountIsPackage;
                     taxaQuarto.RoomID = roomRate.RoomID;
@@ -440,6 +442,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Boolean amountIncludingMarkup;
         @AuraEnabled public Boolean amountIsPackage;
         @AuraEnabled public Decimal pontuacao;
+        @AuraEnabled public Integer RoomStayCandidateRPH;
     }
 
     public class RatePlanDTO {
