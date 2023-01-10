@@ -163,4 +163,67 @@ public class CaseRepositoryTest {
         
         System.assertEquals(caso2.Id_Fatura_Vindi__c, caso.Id_Fatura_Vindi__c);
     }
+
+    @isTest
+    static void obterCasoNaoFinalizadoCobrancaManualPor() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Id_externo__c = 'AS-0083';
+        
+        update assunto; 
+		Case casoEncontrado = TestUtils.obterPrimeiroCasoEncontrado();
+        casoEncontrado.Assunto__c = assunto.Id;
+        casoEncontrado.Status = 'Novo';
+        update casoEncontrado;        
+
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoNaoFinalizadoCobrancaManualPor(conta.Id);
+        Test.stopTest();
+
+        System.assertEquals(casoEncontrado.CaseNumber, caso.CaseNumber);
+    }
+
+    @isTest 
+    static void obterCasosNaoFinalizadosCobrancaManualPor() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Set<Id> setAccountId = new Set<Id>();
+        setAccountId.add(conta.Id);
+
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Id_externo__c = 'AS-0083';
+        
+        update assunto; 
+		Case casoEncontrado = TestUtils.obterPrimeiroCasoEncontrado();
+        casoEncontrado.Assunto__c = assunto.Id;
+        casoEncontrado.Status = 'Novo';
+        update casoEncontrado;         
+
+        Test.startTest();
+        List<Case> casos = new CaseRepository().obterCasosNaoFinalizadosCobrancaManualPor(setAccountId);
+        Test.stopTest();
+
+        System.assert(!casos.isEmpty());
+    }
+
+    @isTest
+    static void obterCasosNaoFinalizadosCobrancaManualMesmoProtocolo() {
+        Administracao_de_Assuntos__c assunto = [SELECT Id, Name, Envio_de_email__c, Nivel_de_atendimento__c, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
+        assunto.Id_externo__c = 'AS-0083';
+
+        update assunto; 
+		Case casoEncontrado = TestUtils.obterPrimeiroCasoEncontrado();
+        casoEncontrado.Assunto__c = assunto.Id;
+        casoEncontrado.Status = 'Novo';
+        update casoEncontrado;  
+        
+        Case novoCaso = casoEncontrado.clone(false, false, false, false);
+        insert novoCaso;
+
+        Test.startTest();
+        List<Case> casosMesmoProtocolo = new CaseRepository().obterCasosNaoFinalizadosCobrancaManualMesmoProtocolo(casoEncontrado);
+        Test.stopTest();
+
+        System.assert(!casosMesmoProtocolo.isEmpty());
+    }
 }
