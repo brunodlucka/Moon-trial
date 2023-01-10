@@ -184,7 +184,7 @@ public class CancelamentoInvoluntarioSchedulerTest {
         PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), prod, 200);
         insert pbe;
         
-        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(quote, prod, pbe, 2);
+        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(quote, prod, pbe, 4);
 		quoteLine.IdVindiItemAssinatura__c = '844033';
         insert quoteLine;
         
