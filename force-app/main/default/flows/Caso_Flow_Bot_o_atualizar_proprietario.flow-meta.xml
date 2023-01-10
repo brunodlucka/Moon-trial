@@ -4,8 +4,8 @@
     <assignments>
         <name>AtribuicaoVariavelLoop</name>
         <label>AtribuicaoVariavelLoop</label>
-        <locationX>264</locationX>
-        <locationY>998</locationY>
+        <locationX>1178</locationX>
+        <locationY>387</locationY>
         <assignmentItems>
             <assignToReference>AtribuicaoCasos.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -20,8 +20,8 @@
     <assignments>
         <name>Atribuir_casos_com_novo_owner</name>
         <label>Atribuir casos com novo owner</label>
-        <locationX>264</locationX>
-        <locationY>1118</locationY>
+        <locationX>959</locationX>
+        <locationY>305</locationY>
         <assignmentItems>
             <assignToReference>casosComNovoOwner</assignToReference>
             <operator>Add</operator>
@@ -40,13 +40,16 @@
     <loops>
         <name>AtribuicaoCasos</name>
         <label>AtribuicaoCasos</label>
-        <locationX>176</locationX>
-        <locationY>878</locationY>
+        <locationX>1185</locationX>
+        <locationY>201</locationY>
         <collectionReference>CasosDisponiveisParaSelecao.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>AtribuicaoVariavelLoop</targetReference>
         </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>AtualizaProprietarioDosCasosDoLoop</targetReference>
+        </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -57,7 +60,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -71,8 +74,8 @@
         <description>Armazena os casos cujo proprietário é a Fila Gestão de Cobrança.</description>
         <name>CasosDaFilaGestaoDeCobranca</name>
         <label>Casos da Fila Gestão de Cobrança</label>
-        <locationX>176</locationX>
-        <locationY>278</locationY>
+        <locationX>918</locationX>
+        <locationY>64</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CasosQueSeraoSelecionados</targetReference>
@@ -92,8 +95,8 @@
     <recordLookups>
         <name>Encontrar_Fila</name>
         <label>Encontrar Fila</label>
-        <locationX>176</locationX>
-        <locationY>158</locationY>
+        <locationX>755</locationX>
+        <locationY>67</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CasosDaFilaGestaoDeCobranca</targetReference>
@@ -120,8 +123,8 @@
     <recordLookups>
         <name>EncontrarPapelFinanceiro</name>
         <label>EncontrarPapelFinanceiro</label>
-        <locationX>176</locationX>
-        <locationY>518</locationY>
+        <locationX>1216</locationX>
+        <locationY>63</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>FuturoProprietarioDosCasos</targetReference>
@@ -141,8 +144,8 @@
     <recordLookups>
         <name>FuturoProprietarioDosCasos</name>
         <label>Futuro proprietário dos casos escolhidos</label>
-        <locationX>176</locationX>
-        <locationY>638</locationY>
+        <locationX>1376</locationX>
+        <locationY>62</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>NovoProprietarioDoCaso</targetReference>
@@ -168,11 +171,21 @@
         <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>AtualizaProprietarioDosCasosDoLoop</name>
+        <label>Atualiza proprietário dos casos do loop</label>
+        <locationX>654</locationX>
+        <locationY>240</locationY>
+        <connector>
+            <targetReference>MensagemSucesso</targetReference>
+        </connector>
+        <inputReference>casosComNovoOwner</inputReference>
+    </recordUpdates>
     <screens>
         <name>CasosQueSeraoSelecionados</name>
         <label>Casos disponiveis para seleção</label>
-        <locationX>176</locationX>
-        <locationY>398</locationY>
+        <locationX>1062</locationX>
+        <locationY>64</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -233,10 +246,27 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>MensagemSucesso</name>
+        <label>Sucesso ao atualizar o proprietário do(s) caso(s)</label>
+        <locationX>454</locationX>
+        <locationY>239</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemDeSucesso</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O proprietário do(s) caso(s) foi atualizado com sucesso!&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Terminar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>NovoProprietarioDoCaso</name>
         <label>Seleção novo proprietário do(s) caso(s) escolhido(s)</label>
-        <locationX>176</locationX>
-        <locationY>758</locationY>
+        <locationX>1377</locationX>
+        <locationY>201</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -303,13 +333,13 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
-        <locationY>0</locationY>
+        <locationX>401</locationX>
+        <locationY>48</locationY>
         <connector>
             <targetReference>Encontrar_Fila</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>casosComNovoOwner</name>
         <dataType>SObject</dataType>
@@ -317,5 +347,12 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>IdUsuarioEscolhido</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
