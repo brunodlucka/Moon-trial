@@ -100,6 +100,7 @@ global class AssinaturaMontrealViaSiteUseCase {
         conta.Bairro__c = assinaturaRequest.dadosCliente.bairro;
         conta.Numero_Local__c = assinaturaRequest.dadosCliente.numero;
         conta.Complemento__c = assinaturaRequest.dadosCliente.complemento;
+        conta.Codigo_IBGE__c = assinaturaRequest.dadosCliente.Codigo_IBGE_c;
         accountRepo.cadastrar(conta);
         return conta;
     }
@@ -119,6 +120,7 @@ global class AssinaturaMontrealViaSiteUseCase {
         conta.Bairro__c = assinaturaRequest.dadosCliente.bairro;
         conta.Numero_Local__c = assinaturaRequest.dadosCliente.numero;
         conta.Complemento__c = assinaturaRequest.dadosCliente.complemento;
+        conta.Codigo_IBGE__c = assinaturaRequest.dadosCliente.Codigo_IBGE_c;
         accountRepo.atualizar(conta);
         return conta;
     }
@@ -232,6 +234,7 @@ global class AssinaturaMontrealViaSiteUseCase {
         public String estado;
         public String pais;
         public String complemento;
+        public String Codigo_IBGE_c;
     }
 
     global class DadosProduto {
