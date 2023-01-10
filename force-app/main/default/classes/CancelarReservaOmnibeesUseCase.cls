@@ -41,27 +41,36 @@ public class CancelarReservaOmnibeesUseCase {
         }
 
         ResgateWrapper resgateEncapsulado = new ResgateWrapper(this.resgate);
+        Resgate__c reserva = resgateRepo.obterPorNumeroDaReserva(resgateEncapsulado.obterNumeroDaReserva());
 
-        IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+        if(isLegado(reserva)) {
+            System.debug('Cancelamento Salesforce');
+            executarProcessosSalesforce();
+            return new Sucesso();
+        }
+        else {
+            System.debug('Cancelamento Geral');
+            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
 
-        if(obterReservaResponse.obterDetalhesDaReserva() == null) {
-            this.obterReservaOmnibeesCallout.salvarLog();
-            return new ReservaNaoEncontrada();
+            if(obterReservaResponse.obterDetalhesDaReserva() == null) {
+                this.obterReservaOmnibeesCallout.salvarLog();
+                return new ReservaNaoEncontrada();
+            }
+    
+            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento(obterReservaResponse.obterDetalhesDaReserva(), resgateEncapsulado.obterNumeroDaReserva());
+    
+            ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
+    
+            this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
+    
+            if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
+                return new ErroNoCancelamento();
+            }
+
+            executarProcessosSalesforce();
+            return new Sucesso();
         }
 
-        ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento(obterReservaResponse.obterDetalhesDaReserva(), resgateEncapsulado.obterNumeroDaReserva());
-
-        ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
-
-        this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
-
-        if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
-            return new ErroNoCancelamento();
-        }
-
-        executarProcessosSalesforce();
-
-        return new Sucesso();
     }
 
     // US 2392221 - Benedito Reis Junior - 01/09/2022 
@@ -114,6 +123,10 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}
+
+    private Boolean isLegado(Resgate__c reserva){
+        System.debug('LEGADO ' + reserva.Legado__c);
+        return reserva.Legado__c;}
 
     private Protocolo__c criarProtocolo(Account conta, Contact contato) {
 

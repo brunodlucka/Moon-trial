@@ -22,6 +22,8 @@ public class ResgateWrapperTest {
     @isTest
     public static void encapsularReserva() {
         Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        reserva.Legado__c = true;
+        update reserva;
 
         ResgateWrapper reservaEncapsulada = new ResgateWrapper(reserva);
 
@@ -42,5 +44,6 @@ public class ResgateWrapperTest {
         System.assertEquals('email@test.com', reservaEncapsulada.obterEmailDaConta(), 'O email da conta deveria ser email@test.com');
         System.assertEquals(Date.newInstance(2022, 08, 19), reservaEncapsulada.obterDataDeCancelamentoGratis(), 'A data de cancelamento grátis deveria ser 19/08/2022');
         System.assertEquals(1054, reservaEncapsulada.obterCodigoDoHotel(), 'O código do hotel deveria ser 1054');
+        System.assertEquals(true, reservaEncapsulada.obterLegado());
     }
 }
