@@ -32,7 +32,7 @@ public class EfetuarCancelamentoAssinaturaUseCaseTest {
 		quoteLine.IdVindiItemAssinatura__c = '844033';
         insert quoteLine;
         
-        SBQQ__QuoteLine__c quoteLine2 = TestUtils.criarLinhaDeCotacao(quote, prod2, pbe2, 2);
+        SBQQ__QuoteLine__c quoteLine2 = TestUtils.criarLinhaDeCotacao(quote, prod2, pbe2, 4);
 		quoteLine.IdVindiItemAssinatura__c = '844033';
         insert quoteLine2;
         

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Caso_Flow_Bot_o_atualizar_proprietario</members>
-		<name>Flow</name>
+		<members>CancelamentoInvoluntarioSchedulerTest</members>
+		<members>EfetuarCancelamentoAssControllerTest</members>
+		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
+		<members>EfetuarCancelamentoManualControllerTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
 </Package>
