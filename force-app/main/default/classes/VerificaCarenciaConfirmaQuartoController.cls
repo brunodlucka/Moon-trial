@@ -4,6 +4,7 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
     public static Carencia emCarencia(EntradaDTO entrada) 
     {
         try{
+            System.debug('ENTRADADTO ' + entrada);
             entrada.idDaConta = obterIdDaConta(entrada.idDoCaso);
             VerificaCarenciaConfirmaQuartoUseCase verificaCarenciaUseCase = new VerificaCarenciaConfirmaQuartoUseCase();
             Boolean emCarencia = verificaCarenciaUseCase.estaEmCarencia(entrada);
@@ -83,6 +84,7 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
     {
         @AuraEnabled public Integer Adultos {get; set;}
         @AuraEnabled public Integer Criancas {get; set;}
+        @AuraEnabled public Integer Rph {get; set;}
     }
 
     public class CriancaDTO 
