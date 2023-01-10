@@ -131,6 +131,7 @@
     --slds-c-input-color-border: #BF0000;
     --slds-c-input-color-border-focus: #BF0000;
     max-width: 100%;
+    top: 15px;;
 }
 .selecionar-numero-quartos option {
     text-align: center;

@@ -238,16 +238,10 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     }
     excluirPlanoDoQuarto(quartoEscolhido, indiceQuarto, idTarifa, rph) {
         const indexRate = quartoEscolhido.tarifas.findIndex(tarifa => {
-            console.log('tarifa.ratePlanId ' + tarifa.ratePlanId)
-            console.log('idTarifa ' + idTarifa)
-            console.log('tarifa.Rph ' + tarifa.Rph)
-            console.log('rph ' + rph)
             return tarifa.ratePlanId == idTarifa && tarifa.Rph == rph;
         });
-        console.log('indexRate ' + indexRate)
         quartoEscolhido.tarifas.splice(indexRate,1);
         this.quartosEscolhidos.splice(indiceQuarto, 1, quartoEscolhido);
-        console.log('excluirPlanoDoQuarto ' + JSON.stringify(this.quartosEscolhidos))
         if(quartoEscolhido.tarifas.length == 0) {
             this.excluirQuartosDaSelecao(indiceQuarto);
         }
@@ -405,16 +399,13 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             if(this.planoNaoAdicionadoNoQuarto(indicePlano)) {
                 this.adicionarPlanoNoQuarto(quartoEscolhido, indiceQuarto, idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                     amountIsPackage, childs, adults, rph);
-                    console.log('quartoSelecionadoHandler1 ' + JSON.stringify(this.quartosEscolhidos))
                 return;
             }
             this.alterarPlanoNoQuarto(quartoEscolhido,idTarifa, quantidadeQuartosEscolhidoNaTela, indicePlano, indiceQuarto);
-            console.log('quartoSelecionadoHandler2 ' + JSON.stringify(this.quartosEscolhidos))
             return;
         }
         this.adicionarQuartoComPlano(idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                                         amountIsPackage, childs, adults, rph);
-        console.log('quartoSelecionadoHandler3 ' + JSON.stringify(this.quartosEscolhidos))
     }
     buscarNaListaDeQuartosEscolhidos(idQuarto){
         let quartoEncontrado;
