@@ -23,7 +23,7 @@ public class EfetuarCancelamentoAssControllerTest {
         PricebookEntry pbe3 = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), prod3, 200);
         insert pbe3;
         
-        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(quote, prod, pbe, 2);
+        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(quote, prod, pbe, 4);
 		quoteLine.IdVindiItemAssinatura__c = '844033';
         insert quoteLine;
         
