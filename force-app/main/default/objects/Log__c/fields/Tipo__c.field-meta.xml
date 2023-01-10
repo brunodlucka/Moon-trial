@@ -100,6 +100,11 @@
                 <default>false</default>
                 <label>Erro ao Enviar E-mail</label>
             </value>
+            <value>
+                <fullName>Adicão diária comunidade</fullName>
+                <default>false</default>
+                <label>Adicão diária comunidade</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

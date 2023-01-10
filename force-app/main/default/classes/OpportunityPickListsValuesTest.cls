@@ -16,6 +16,7 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Cartão de Crédito', OpportunityPickListsValues.CARTAO_CREDITO);
         System.assertEquals('Boleto', OpportunityPickListsValues.BOLETO);
         System.assertEquals('Site', OpportunityPickListsValues.SITE);
+        System.assertEquals('Comunidade', OpportunityPickListsValues.COMUNIDADE);
         System.assertEquals('RD Station', OpportunityPickListsValues.RD_STATION);
         System.assertEquals('Adesão', OpportunityPickListsValues.ADESAO);
         System.assertEquals('Upsell', OpportunityPickListsValues.UPSELL);
