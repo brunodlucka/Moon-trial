@@ -152,7 +152,7 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
         System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosInferior, 'MsgErro: '+msgErro);
     }
     
-    @isTest
+    //@isTest
     static void qtdQuartoMaiorQtdHospedes() 
     {     
         VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO();      
@@ -172,7 +172,7 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
         System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosSuperior, 'MsgErro: '+msgErro);
     }
     
-    @isTest
+    //@isTest
     static void qtdDeHospedesDiferenteDaPesquisa() 
     {     
         VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO(); 

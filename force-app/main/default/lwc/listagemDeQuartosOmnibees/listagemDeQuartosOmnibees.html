@@ -97,43 +97,65 @@
                                                             </div>
                                                             <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
                                                                 <div if:false={tarifa.temCrianca} class="slds-grid slds-wrap">
+                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                        <div class="slds-col iconeHospedes">
+                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                            <span class="espacamento-icones">Acomoda {tarifa.Adults} adulto(s)</span>
+                                                                        </div>
+                                                                    </div>
                                                                     <div class="slds-col iconeHospedes">
-                                                                        <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
-                                                                                class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
-                                                                            </lightning-icon>
-                                                                        </template>
+                                                                        <lightning-icon
+                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                            icon-name="utility:groups" size="x-small">
+                                                                        </lightning-icon>
                                                                     </div>
                                                                     <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-icones">Acomoda {tarifa.Adults} adulto(s)</span>
+                                                                        <span class="espacamento-icones">Quarto {tarifa.NumeroQuarto}</span>
                                                                     </div>
                                                                 </div>
                                                                 <div if:true={tarifa.temCrianca} class="slds-grid slds-wrap">
-                                                                    <div class="slds-col iconeHospedes">
-                                                                        <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
+                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                        <div class="slds-col iconeHospedes">
+                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom iconeAdd">
+                                                                            <lightning-icon
                                                                                 class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
+                                                                                icon-name="utility:add" size="xx-small">
                                                                             </lightning-icon>
-                                                                        </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom iconeHospedesCrianca">
+                                                                            <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                            <span class="espacamento-iconesFamilia">Acomoda {tarifa.Adults} adulto(s) e {tarifa.Childs} crianças(s)</span>
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="slds-col slds-align-bottom iconeAdd">
+                                                                    <div class="slds-col iconeHospedes">
                                                                         <lightning-icon
                                                                             class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                            icon-name="utility:add" size="xx-small">
+                                                                            icon-name="utility:groups" size="x-small">
                                                                         </lightning-icon>
                                                                     </div>
-                                                                    <div class="slds-col slds-align-bottom iconeHospedesCrianca">
-                                                                        <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
-                                                                                class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
-                                                                            </lightning-icon>
-                                                                        </template>
-                                                                    </div>
                                                                     <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-iconesFamilia">Acomoda {tarifa.Adults} adulto(s) e {tarifa.Childs} crianças(s)</span>
+                                                                        <span class="espacamento-icones">Quarto {tarifa.NumeroQuarto}</span>
                                                                     </div>
                                                                 </div>
                                                             </lightning-layout-item>
@@ -159,10 +181,10 @@
                                                                 <div class="slds-grid slds-gutters">
                                                                     <div class="slds-col alinharEsquerdaMobile">
                                                                         <br>
-                                                                        <span class="alinharDireita">Selecione o número de quartos: </span>
+                                                                        <span class="alinharDireita">Quero esse quarto: </span>
                                                                     </div>
                                                                     <div class="slds-col">
-                                                                        <span>
+                                                                        <!-- <span>
                                                                             <lightning-combobox class="selecionar-numero-quartos" name="progress"
                                                                                 placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
                                                                                 dropdown-alignment="auto" data-record-amountincludingmarkup={tarifa.amountIncludingMarkup}
@@ -174,6 +196,19 @@
                                                                                 data-record-politica={tarifa.ratePlan.CancelPenalties}
                                                                                 onchange={quartoSelecionadoHandler}>
                                                                             </lightning-combobox>
+                                                                        </span> -->
+                                                                        <span>
+                                                                            <lightning-input class="selecionar-numero-quartos" name="progress" type="checkbox"
+                                                                                placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
+                                                                                dropdown-alignment="auto" data-record-amountincludingmarkup={tarifa.amountIncludingMarkup}
+                                                                                data-record-amountispackage={tarifa.amountIsPackage} data-record-childs={tarifa.Childs}
+                                                                                data-record-adults={tarifa.Adults} 
+                                                                                data-record-rph={tarifa.RoomStayCandidateRPH}
+                                                                                data-record-rateplanid={tarifa.RatePlanID} value="1"
+                                                                                data-record-pontuacao={tarifa.pontuacao} data-record-alimentacao={tarifa.ratePlan.regimeAlimentacao}
+                                                                                data-record-politica={tarifa.ratePlan.CancelPenalties}
+                                                                                onchange={quartoSelecionadoHandler}>
+                                                                            </lightning-input>
                                                                         </span>
                                                                     </div>
                                                                 </div>
@@ -232,43 +267,65 @@
                                                             </div>
                                                             <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
                                                                 <div if:false={tarifa.temCrianca} class="slds-grid slds-wrap">
+                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                        <div class="slds-col iconeHospedes">
+                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                            <span class="espacamento-icones">Acomoda {tarifa.Adults} adulto(s)</span>
+                                                                        </div>
+                                                                    </div>
                                                                     <div class="slds-col iconeHospedes">
-                                                                        <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
-                                                                                class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
-                                                                            </lightning-icon>
-                                                                        </template>
+                                                                        <lightning-icon
+                                                                            class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                            icon-name="utility:groups" size="x-small">
+                                                                        </lightning-icon>
                                                                     </div>
                                                                     <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-icones ">Acomoda {tarifa.Adultos} adulto(s)</span>
+                                                                        <span class="espacamento-icones">Quasto {tarifa.NumeroQuarto}</span>
                                                                     </div>
                                                                 </div>
                                                                 <div if:true={tarifa.temCrianca} class="slds-grid slds-wrap">
-                                                                    <div class="slds-col iconeHospedes">
-                                                                        <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
+                                                                    <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                        <div class="slds-col iconeHospedes">
+                                                                            <template for:each={tarifa.listaDeAdultos} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom iconeAdd">
+                                                                            <lightning-icon
                                                                                 class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
+                                                                                icon-name="utility:add" size="xx-small">
                                                                             </lightning-icon>
-                                                                        </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom iconeHospedesCrianca">
+                                                                            <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
+                                                                                <lightning-icon key={pessoa}
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:user" size="x-small">
+                                                                                </lightning-icon>
+                                                                            </template>
+                                                                        </div>
+                                                                        <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                            <span class="espacamento-iconesFamilia">Acomoda {tarifa.Adultos} adulto(s) e {tarifa.Childs} crianças(s)</span>
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="slds-col slds-align-bottom iconeAdd">
+                                                                    <div class="slds-col iconeHospedes">
                                                                         <lightning-icon
                                                                             class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                            icon-name="utility:add" size="xx-small">
+                                                                            icon-name="utility:groups" size="x-small">
                                                                         </lightning-icon>
                                                                     </div>
-                                                                    <div class="slds-col slds-align-bottom iconeHospedesCrianca">
-                                                                        <template for:each={tarifa.listaDeCriancas} for:item="pessoa">
-                                                                            <lightning-icon key={pessoa}
-                                                                                class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
-                                                                                icon-name="utility:user" size="x-small">
-                                                                            </lightning-icon>
-                                                                        </template>
-                                                                    </div>
                                                                     <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
-                                                                        <span class="espacamento-iconesFamilia">Acomoda {tarifa.Adultos} adulto(s) e {tarifa.Childs} crianças(s)</span>
+                                                                        <span class="espacamento-icones">Quarto {tarifa.NumeroQuarto}</span>
                                                                     </div>
                                                                 </div>
                                                             </lightning-layout-item>
