@@ -45,6 +45,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         System.assertEquals('SP', hotelEncapsulado.obterEstadoDoHotel(), 'O estado do hotel deveria ser SP');
         System.assertEquals('Brasil', hotelEncapsulado.obterPaisDoHotel(), 'O hotel encapsulado deveria ter esse país');
         System.assertEquals('Este é um hotel qualquer', hotelEncapsulado.obterDescricaoDoHotel(), 'O hotel encapsulado deveria ter essa descrição');
+        System.assertEquals(13, hotelEncapsulado.obterAmenidadesHotel().size());
     }
 
  	@isTest
@@ -306,6 +307,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         hotel.Descricao_do_hotel_Omnibees__c = 'Este é um hotel qualquer';
         hotel.Localizacao__c = idCidade;
         hotel.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.HOTEIS;
+        hotel.Amenidades__c = '{"RoomAmenities":[{"RoomAmenity":"Ar Condicionado","Code":"2"},{"RoomAmenity":"Cofre para Computadores","Code":"262"},{"RoomAmenity":"Cofre","Code":"92"},{"RoomAmenity":"Apartamento para não Fumantes","Code":"74"},{"RoomAmenity":"Internet Wireless","Code":"123"},{"RoomAmenity":"Frigobar","Code":"88"},{"RoomAmenity":"Artigos para Banheiro","Code":"11"},{"RoomAmenity":"Ducha","Code":"142"},{"RoomAmenity":"Secador de cabelo","Code":"50"},{"RoomAmenity":"Banheiro privado","Code":"85"},{"RoomAmenity":"Tv com controle Remoto","Code":"90"},{"RoomAmenity":"Serviço de Despertar","Code":"116"},{"RoomAmenity":"Área de Estar","Code":"99"},{"RoomAmenity":"Banheira","Code":"13"},{"RoomAmenity":"Telefone","Code":"107"}],"HotelAmenities":[{"HotelAmenity":"Quartos para Deficientes","Code":"258"},{"HotelAmenity":"Lavanderia/Limpeza a seco","Code":"58"},{"HotelAmenity":"Aceita os principais cartões de crédito","Code":"10009"},{"HotelAmenity":"Acessibilidade para Cadeira de Rodas","Code":"101"},{"HotelAmenity":"Serviço de limpeza diário","Code":"50"},{"HotelAmenity":"Fotocópias","Code":"267"},{"HotelAmenity":"Recepção 24 horas","Code":"1"},{"HotelAmenity":"Estacionamento Gratuito","Code":"42"},{"HotelAmenity":"Piscina Exterior","Code":"66"},{"HotelAmenity":"Salas de Reuniões","Code":"24"},{"HotelAmenity":"Elevador","Code":"33"},{"HotelAmenity":"Free Wifi","Code":"10007"},{"HotelAmenity":"Academia gratuita","Code":"10006"}]}}';
 
         return hotel;
     }
@@ -343,6 +345,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
                     Descricao_do_hotel_Omnibees__c,
                     Localizacao__r.Cidade_Omnibees__c,
                     Localizacao__r.Sigla_do_estado_Omnibees__c,
+                	Amenidades__c,
                     Localizacao__r.Pais_Omnibees__c
                 FROM Administracao_Hotelaria__c
                 WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS LIMIT 1];

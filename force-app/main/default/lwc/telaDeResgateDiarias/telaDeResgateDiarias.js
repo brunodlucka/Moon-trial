@@ -292,6 +292,18 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.quantidadeQuartos = this.hospedes.length;
     }
 
+    handleSectionToggle(event) {
+        const openSections = event.detail.openSections;
+        console.log('openSections ' + openSections);
+
+        if (openSections.length === 0) {
+            this.activeSectionsMessage = 'All sections are closed';
+        } else {
+            this.activeSectionsMessage =
+                'Open sections: ' + openSections.join(', ');
+        }
+    }
+
     get hotelLink() {
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
