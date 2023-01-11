@@ -392,7 +392,7 @@
         </fields>
         <fields>
             <name>Mensagem_inicial</name>
-            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Para adicionar mais diárias ao seu plano clique em &lt;strong&gt;avançar &lt;/strong&gt;e siga as orientações.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Para adicionar mais diárias ao seu plano clique em &lt;strong&gt;avançar &lt;/strong&gt;e siga as orientações.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -414,7 +414,7 @@
         </fields>
         <fields>
             <name>Adicao_de_diarias_concluida_label</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;! &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -435,7 +435,7 @@
         </fields>
         <fields>
             <name>ClienteInadimplenteLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a sua solicitação. Identificamos que constam débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Clique &lt;/span&gt;&lt;strong style=&quot;color: rgb(237, 4, 4);&quot;&gt;aqui &lt;/strong&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); background-color: rgb(255, 255, 255);&quot;&gt;Atenção&lt;/strong&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a sua solicitação. Identificamos que constam débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Clique &lt;/span&gt;&lt;a href=&quot;https://montrealviagens.my.site.com/comunidade/s/consultar-faturas&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;aqui &lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -459,7 +459,7 @@
         </fields>
         <fields>
             <name>confirmarAlteracaoLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Para confirmar sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&quot;Avançar&quot;.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Para confirmar sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&quot;Avançar&quot;.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -495,7 +495,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Dados_nova_contratacao_plano_label</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -609,7 +609,7 @@
         </fields>
         <fields>
             <name>FalhaApexLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); font-size: 12px;&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(255, 0, 0);&quot;&gt;Não foi possível concluir sua solicitação. Gentileza tentar novamente. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 12px; color: rgb(255, 0, 0);&quot;&gt;Caso o problema persista entre em contato com o suporte Montreal Viagens.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não foi possível concluir sua solicitação. Gentileza tentar novamente. Caso o problema persista entre em contato com o suporte Montreal Viagens.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -703,7 +703,7 @@
         </fields>
         <fields>
             <name>oportunidade_analise_label</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Identificamos que já existe uma solicitação anterior em análise. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Gentileza aguardar que em breve informaremos o resultado.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe uma solicitação anterior em análise. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Gentileza aguardar que em breve informaremos o resultado.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -720,6 +720,11 @@
         <connector>
             <targetReference>Obter_Price_Book</targetReference>
         </connector>
+        <fields>
+            <name>Titulo5</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>Quantidade_de_diarias_screen_Section1</name>
             <fieldType>RegionContainer</fieldType>
@@ -738,15 +743,60 @@
                 <name>Quantidade_de_diarias_screen_Section1_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Titulo5</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
                     <name>Informacoes_assinatura_label</name>
-                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Plano Selecionado: &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Quantidade de diárias não utilizadas: &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!assinaturas_table.firstSelectedRow.DiariasNaoUtilizadas__c}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Plano Selecionado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Quantidade de diárias não utilizadas: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.DiariasNaoUtilizadas__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>5</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section1_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>Quantidade_de_diarias_screen_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>1</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column2</name>
+                <fieldType>Region</fieldType>
                 <fields>
                     <name>Quantidade_de_diarias_que_serao_adicionadas_input</name>
                     <dataType>Number</dataType>
@@ -758,25 +808,36 @@
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;Digite a quantidade de diárias.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0</formulaExpression>
+                        <errorMessage>&lt;p&gt;Digite a quantidade de diárias desejada.   Deve ser no mínimo &lt;strong&gt;1 &lt;/strong&gt;e no máximo &lt;strong&gt;30&lt;/strong&gt;. &lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0  &amp;&amp; {!Quantidade_de_diarias_que_serao_adicionadas_input} &lt; 31</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>10</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Quantidade_de_diarias_screen_Section1_Column3</name>
+                <name>Quantidade_de_diarias_screen_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>1</stringValue>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -803,7 +864,7 @@
         </fields>
         <fields>
             <name>Solicitacao_de_analise_de_credito_label</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Sua solicitação de Adição de diárias foi registrada com s&lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;ucesso &lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;e enviada &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;para análise&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;﻿Informaremos em seu e-mail assim que processada. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Sua solicitação de Adição de diárias foi registrada com s&lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;ucesso &lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;e enviada &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;para análise&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;. Informaremos em seu e-mail assim que processada. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
