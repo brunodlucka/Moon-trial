@@ -4,7 +4,6 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
     public static Carencia emCarencia(EntradaDTO entrada) 
     {
         try{
-            System.debug('ENTRADADTO ' + entrada);
             entrada.idDaConta = obterIdDaConta(entrada.idDoCaso);
             VerificaCarenciaConfirmaQuartoUseCase verificaCarenciaUseCase = new VerificaCarenciaConfirmaQuartoUseCase();
             Boolean emCarencia = verificaCarenciaUseCase.estaEmCarencia(entrada);
