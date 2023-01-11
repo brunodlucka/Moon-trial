@@ -18,7 +18,6 @@ import modalConfirmacaoReservaDiarias from '@salesforce/label/c.modalConfirmacao
 import modalConfirmacaoReservaAssinatura from '@salesforce/label/c.modalConfirmacaoReservaAssinatura';
 import modalConfirmacaoReservaAssinaturas from '@salesforce/label/c.modalConfirmacaoReservaAssinaturas';
 import modalConfirmacaoReservaInformacoesHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformacoesHospedes';
-import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalConfirmacaoReservaPreencherDepois';
 import modalConfirmacaoReservaInformarHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformarHospedes';
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
 import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
@@ -56,7 +55,6 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaAssinatura,
         modalConfirmacaoReservaAssinaturas,
         modalConfirmacaoReservaInformacoesHospedes,
-        modalConfirmacaoReservaPreencherDepois,
         modalConfirmacaoReservaInformarHospedes,
         modalConfirmacaoReservaAdultos,
         modalConfirmacaoReservaCriancas,
@@ -81,7 +79,7 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         return this.quantidadeAssinaturas == 1;
     }
 
-    async botaoPreencherDepois() {
+    async navegarParaListaDeReservas() {
         if(this.isCommunity) {
             this.navegarParaConsultarReservas();
         }
@@ -107,15 +105,5 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
                 actionName: 'view'
             }
         }, true); // "true" substitui a página atual do browser pela página que está sendo redirecionada
-    }
-}
-
-class Hotel {
-    constructor(nomeDoHotel, enderecoDoHotel, cidadeDoHotel, estadoDoHotel, paisDoHotel) {
-        this.nomeDoHotel = nomeDoHotel;
-        this.enderecoDoHotel = enderecoDoHotel;
-        this.cidadeDoHotel = cidadeDoHotel;
-        this.estadoDoHotel = estadoDoHotel;
-        this.paisDoHotel = paisDoHotel;
     }
 }
