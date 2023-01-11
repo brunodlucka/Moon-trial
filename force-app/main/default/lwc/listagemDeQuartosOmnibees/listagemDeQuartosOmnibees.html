@@ -60,7 +60,7 @@
                                                 </lightning-layout-item>
 
                                                 <lightning-layout-item size="12" class="slds-p-bottom_x-small">
-                                                    <span class="descriptionRoom">{quarto.Description}</span>
+                                                    <p class="descriptionRoom">{quarto.Description}</p>
                                                 </lightning-layout-item>
 
                                                 <br>
@@ -90,7 +90,7 @@
                                             class="divListaColunaDireita">
                                             <ul class="ultimo-elemento">
                                                 <template for:each={quarto.roomRates} for:item="tarifa" for:index="index">
-                                                    <li key={tarifa}>
+                                                    <li key={tarifa} class="elemento">
                                                         <div class="slds-grid slds-wrap divTarifas list-first ">
                                                             <div class="slds-col slds-size_12-of-12 classificacaoQuarto slds-p-horizontal_medium">
                                                                 <span><b>{tarifa.classificacao}</b></span>
@@ -163,14 +163,14 @@
                                                                 class="slds-p-horizontal_medium">
                                                                 <template for:each={tarifa.ratePlan.CancelPenalties} for:item="politica">
                                                                     <template if:true={politica.naoReembolsavel}>
-                                                                        <li key={politica} class="divisao-quartos mensagemNaoReembolsavel">
+                                                                        <div key={politica} class="divisao-quartos mensagemNaoReembolsavel">
                                                                             <span>● {politica.descricao}</span>
-                                                                        </li>
+                                                                        </div>
                                                                     </template>
                                                                     <template if:false={politica.naoReembolsavel}>
-                                                                        <li key={politica} class="divisao-quartos mensagemReembolsavel">
+                                                                        <div key={politica} class="divisao-quartos mensagemReembolsavel">
                                                                             <span>● {politica.descricao}</span>
-                                                                        </li>
+                                                                        </div>
                                                                     </template>
                                                                 </template>
                                                                 <br>
@@ -320,14 +320,14 @@
                                                                 class="slds-p-horizontal_medium">
                                                                 <template for:each={tarifa.politicas} for:item="politica">
                                                                     <template if:true={politica.naoReembolsavel}>
-                                                                        <li key={politica} class="divisao-quartos mensagemNaoReembolsavel">
+                                                                        <div key={politica} class="divisao-quartos mensagemNaoReembolsavel">
                                                                             <span>● {politica.descricao}</span>
-                                                                        </li>
+                                                                        </div>
                                                                     </template>
                                                                     <template if:false={politica.naoReembolsavel}>
-                                                                        <li key={politica} class="divisao-quartos mensagemReembolsavel">
+                                                                        <div key={politica} class="divisao-quartos mensagemReembolsavel">
                                                                             <span>● {politica.descricao}</span>
-                                                                        </li>
+                                                                        </div>
                                                                     </template>
                                                                 </template>
                                                                 <br>

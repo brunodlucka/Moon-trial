@@ -35,7 +35,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         new DefinirMensagensDePoliticaDeCancelamento(estadiaQuartosFiltrada, requisicao.getDataDeCheckIn()).iniciar();
 
         resposta.detalhesDosHoteis = detalhesDosHoteis;
-
         return resposta;
     }
 
@@ -345,6 +344,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         public String obterNomeDoHotel() {
             return this.admHotelaria.obterNomeDoHotel();
+        }
+
+        public List<AdministracaoHotelariaWrapper.HotelAmenity> obterAmenidadesDoHotel() {
+            return this.admHotelaria.obterAmenidadesHotel();
         }
 
         public String obterCidadeDoHotel() {
