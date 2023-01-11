@@ -126,20 +126,11 @@
 
                         <lightning-layout-item size="12">
                             <lightning-layout multiple-rows horizontal-align="center" class="slds-p-top_x-small">
-                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
-                                    class="alinhar-direita">
+                                <lightning-layout-item> 
                                     <span class="slds-p-around_x-small">
-                                        <button onclick={botaoPreencherDepois}
-                                                class="slds-button slds-button_neutral botao-preencher">
-                                                {labels.modalConfirmacaoReservaPreencherDepois}
-                                        </button>
-                                    </span>
-                                </lightning-layout-item>
-                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
-                                    class="espacamento alinhar-esquerda"> 
-                                    <span class="slds-p-around_x-small">
-                                        <!-- Navegação a ser acrescentada posteriormente em outra US -->
-                                        <button class="slds-button slds-button_destructive botao-informar">
+                                        <button 
+                                            onclick={navegarParaListaDeReservas}
+                                            class="slds-button slds-button_destructive botao-informar">
                                             {labels.modalConfirmacaoReservaInformarHospedes}
                                         </button>
                                     </span>
