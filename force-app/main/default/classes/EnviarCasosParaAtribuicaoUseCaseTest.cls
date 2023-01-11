@@ -16,7 +16,7 @@ public class EnviarCasosParaAtribuicaoUseCaseTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
         Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssuntoRetaguarda(true, direito);
         Test.startTest();
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
         Test.stopTest();

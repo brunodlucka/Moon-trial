@@ -32,7 +32,7 @@ public class AssetRepositoryTest {
         assinatura.SBQQ__QuoteLine__c = linha.Id;
         insert assinatura;
     }
-
+    
      @isTest 
     public static void obterTotalDeAtivosProrrogadosTest() {
         List<String> listaIdTeste = new List<String>();

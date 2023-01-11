@@ -10,10 +10,13 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
         try {
             FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
             AdministracaodeAssuntosRepository assuntoRepo = new AdministracaodeAssuntosRepository();
+            CaseRepository caseRepo = new CaseRepository();
 
             FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarInadimplencia();
             if(resposta.bills.isEmpty())
                 return;
+
+            System.debug('Resposta Vindi: ' + resposta);
 
             List<String> clienteVindiIds = obterClienteIdsVindi(resposta.bills);
             List<String> faturaVindiIds = obterIdsFaturaVindi(resposta.bills);
@@ -21,9 +24,14 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
             Map<String, Account> contaPorCustomerIdVindiMap = obterContaPorCustomerIdVindi(contas);
             Administracao_de_Assuntos__c assunto = assuntoRepo.obterPorIdExterno('AS-0083');
             List<Case> casos = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :faturaVindiIds];
+            
+            // obtem os casos de cobranca manual abertos para utilizar o mesmo protocolo e proprietario
+            Set<Id> setAccountIds = obterAccountIds(contas);
+            List<Case> casosAbertos = caseRepo.obterCasosNaoFinalizadosCobrancaManualPor(setAccountIds);
+            Map<Id, List<Case>> casosAbertosPorContaMap = obterMapDeCasosPorConta(casosAbertos);
 
             Map<String, Case> casoPorFaturaVindiId = obterCasoPorFaturaId(casos);
-            criarCasos(resposta.bills, contaPorCustomerIdVindiMap, casoPorFaturaVindiId, assunto);
+            criarCasos(resposta.bills, contaPorCustomerIdVindiMap, casoPorFaturaVindiId, assunto, casosAbertosPorContaMap);
 
             faturaVindiCallout.salvarLogs();
         } catch (Exception ex) {
@@ -64,6 +72,27 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
         return CasoPorConta;
     }
 
+    private static Set<Id> obterAccountIds(List<Account> contas) {
+        Set<Id> setAccountIds = new Set<Id>();
+        for(Account conta : contas) { 
+            setAccountIds.add(conta.Id);
+        }
+        return setAccountIds;
+    }
+
+    private static Map<Id, List<Case>> obterMapDeCasosPorConta(List<Case> casos) {
+        Map<Id, List<Case>> mapCasosPorConta = new Map<Id, List<Case>>();
+        for(Case caso : casos) {
+            if(!mapCasosPorConta.containsKey(caso.AccountId)) {
+                mapCasosPorConta.put(caso.AccountId, new List<Case>());
+            }
+
+            mapCasosPorConta.get(caso.AccountId).add(caso);
+        }
+        System.debug('Map de casos abertos por conta: ' + mapCasosPorConta);
+        return mapCasosPorConta;
+    }
+
     private static void criarProtocolo(List<Protocolo__c> protocolos, Account conta) {
         Boolean contemProtocoloDaConta = false;
 
@@ -86,7 +115,7 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
     private static void preencherIdProtocoloNoCaso(List<Protocolo__c> protocolos, List<Case> casos) {
         for(Case caso : casos) {
             for(Protocolo__c protocolo : protocolos) {
-                if(caso.AccountId == protocolo.Conta__c) {
+                if(caso.AccountId == protocolo.Conta__c && caso.Protocolo__c == null) {
                     caso.Protocolo__c = protocolo.Id;
                     break;
                 }
@@ -94,9 +123,10 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
         }
     }
 
-    private static void criarCasos(List<FaturaVindiCallout.BillExtension> bills, Map<String, Account> contaPorCustomerIdVindiMap, Map<String, Case> casoPorFaturaVindiId, Administracao_de_Assuntos__c assunto) {
+    private static void criarCasos(List<FaturaVindiCallout.BillExtension> bills, Map<String, Account> contaPorCustomerIdVindiMap, Map<String, Case> casoPorFaturaVindiId, Administracao_de_Assuntos__c assunto, Map<Id, List<Case>> casosAbertosPorContaMap) {
         List<Case> casos = new List<Case>();
         List<Protocolo__c> protocolos = new List<Protocolo__c>();
+        List<QueueSobject> filaCobranca = [SELECT QueueId, Queue.Name, SobjectType FROM QueueSobject WHERE Queue.Name = 'Fila Cobrança' AND SobjectType = 'Case'];
 
         for(FaturaVindiCallout.BillExtension fatura : bills) {
             
@@ -108,14 +138,17 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
                 if(charge.isCobrancaBoleto()) {
                     Account conta = contaPorCustomerIdVindiMap.get(String.valueOf(fatura.customer.id));
                     if(conta != null){
-                        criarProtocolo(protocolos, conta);
+                        if (!casosAbertosPorContaMap.containsKey(conta.Id)) {
+                            criarProtocolo(protocolos, conta);
+                        }
+                        
                         Case caso = new Case();
                         caso.AccountId = conta.Id;
                         caso.ContactId = conta.Contacts.get(0).Id;
                         caso.Origin = CasePickListsValues.AUTOMATICO;
                         caso.Id_Fatura_Vindi__c = fatura.id;
                         caso.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_RT;
-                        caso.Assunto__c = assunto?.Id;
+                        caso.Assunto__c = assunto?.Id; 
                         caso.Vencimento_da_fatura__c = Date.newInstance(fatura.due_at.year(), fatura.due_at.month(), fatura.due_at.day());
                         caso.Forma_de_pagamento__c = OpportunityPickListsValues.BOLETO;
                         caso.Status = CasePickListsValues.NOVO;
@@ -123,6 +156,8 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
                         String valor = fatura.amount;
                         Decimal strToDec = decimal.valueOf(valor);
                         caso.Valor_da_Fatura__c = strToDec;
+                        caso.Protocolo__c = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].Protocolo__c : null;
+                        caso.OwnerId = casosAbertosPorContaMap.containsKey(conta.Id) ? casosAbertosPorContaMap.get(conta.Id)[0].OwnerId : filaCobranca[0].QueueId;
                         casos.add(caso);  
                     }
                 }

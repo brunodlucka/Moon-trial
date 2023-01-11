@@ -13,6 +13,7 @@ public class CaseRepository extends AbstractRepository {
                 AccountId,
                 Account.Id,
                 Account.Name,
+            	Account.Email__c,
                 Account.Id_SAP__c,
                 Account.Id_Vindi__c,
                 Account.Marcacao_De_Reserva_Em_Processamento__c,
@@ -21,6 +22,7 @@ public class CaseRepository extends AbstractRepository {
                 ContactId,
                 Credito__c,
                 Protocolo__c,
+            	Protocolo__r.Name,
                 Nivel_de_atendimento__c,
                 Tipo_de_atendimento__c,
                 Assunto__c,
@@ -169,4 +171,53 @@ public class CaseRepository extends AbstractRepository {
         }
         return null;
     }
+
+    public Case obterCasoNaoFinalizadoCobrancaManualPor(Id accountId) {
+        List<Case> casos = [SELECT Id,
+                        CaseNumber,
+                        AccountId,
+                        Assunto__r.Id_externo__c,
+                        OwnerId,
+                        Protocolo__c,
+                        Protocolo__r.Name
+                FROM Case 
+                WHERE AccountId =: accountId
+                AND Assunto__r.Id_externo__c = 'AS-0083'
+                AND Status != 'Finalizado' LIMIT 1];
+
+        if (casos.size() > 0) {
+            return casos[0];
+        }
+        
+        return null;                
+    }
+
+    public List<Case> obterCasosNaoFinalizadosCobrancaManualPor(Set<Id> accountIds) {
+        return [SELECT Id,
+                        CaseNumber,
+                        AccountId,
+                        Assunto__r.Id_externo__c,
+                        OwnerId,
+                        Protocolo__c,
+                        Protocolo__r.Name
+                FROM Case 
+                WHERE AccountId IN: accountIds
+                AND Assunto__r.Id_externo__c = 'AS-0083'
+                AND Status != 'Finalizado'];                
+    }    
+
+    public List<Case> obterCasosNaoFinalizadosCobrancaManualMesmoProtocolo(Case caso) {
+        return [SELECT Id,
+                        CaseNumber,
+                        AccountId,
+                        Assunto__r.Id_externo__c,
+                        OwnerId,
+                        Protocolo__c,
+                        Protocolo__r.Name
+                FROM Case 
+                WHERE Id !=: caso.Id
+                AND Protocolo__c =: caso.Protocolo__c
+                AND Assunto__r.Id_externo__c = 'AS-0083'
+                AND Status != 'Finalizado'];                
+    }       
 }
