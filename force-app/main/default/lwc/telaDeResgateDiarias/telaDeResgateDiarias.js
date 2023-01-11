@@ -38,6 +38,8 @@ export default class TelaDeResgateDiarias extends LightningElement
     @api mostrarDetalhesDoHotelOmnibees
     modo = 2;
     naoAceitouAcordo = true;
+    activeSections = ['A'];
+    activeSectionsMessage = '';
 
     hospedesAdultos;
     hospedesCriancas;
