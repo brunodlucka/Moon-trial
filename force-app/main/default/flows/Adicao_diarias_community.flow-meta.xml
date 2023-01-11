@@ -4,7 +4,7 @@
         <name>AdicaoDiariasCommunityControllerAction</name>
         <label>AdicaoDiariasCommunityControllerAction</label>
         <locationX>512</locationX>
-        <locationY>1718</locationY>
+        <locationY>1838</locationY>
         <actionName>AdicaoDiariasCommunityController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -50,7 +50,7 @@
         <name>Consultar_inadimplencia_action</name>
         <label>Consultar inadimplência action</label>
         <locationX>693</locationX>
-        <locationY>398</locationY>
+        <locationY>518</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -73,7 +73,7 @@
         <name>Cliente_esta_adimplente</name>
         <label>Cliente está adimplente?</label>
         <locationX>693</locationX>
-        <locationY>518</locationY>
+        <locationY>638</locationY>
         <defaultConnector>
             <targetReference>Cliente_inadimplente_screen</targetReference>
         </defaultConnector>
@@ -98,7 +98,7 @@
         <name>Limite_de_credito_atingido</name>
         <label>Limite de crédito atingido?</label>
         <locationX>710</locationX>
-        <locationY>1958</locationY>
+        <locationY>2078</locationY>
         <defaultConnector>
             <targetReference>Adicao_de_diarias_concluida_screen</targetReference>
         </defaultConnector>
@@ -123,7 +123,7 @@
         <name>Ocorreu_falha_apex</name>
         <label>Ocorreu falha apex?</label>
         <locationX>512</locationX>
-        <locationY>1838</locationY>
+        <locationY>1958</locationY>
         <defaultConnector>
             <targetReference>Limite_de_credito_atingido</targetReference>
         </defaultConnector>
@@ -148,7 +148,7 @@
         <name>Possui_oportunidade_em_Analise_de_Credito</name>
         <label>Possui oportunidade em Análise de Crédito?</label>
         <locationX>281</locationX>
-        <locationY>758</locationY>
+        <locationY>878</locationY>
         <defaultConnector>
             <targetReference>Obter_assinaturas_ativas</targetReference>
         </defaultConnector>
@@ -169,6 +169,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>Flow criado para realização de adição de diárias pelo cliente na comunidade.</description>
     <environments>Default</environments>
     <formulas>
         <name>ValorMensal</name>
@@ -183,7 +184,7 @@
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Flow - Adição Diárias - Community {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Adição de diárias</label>
+    <label>Adição de Diárias - Comunidade</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -207,7 +208,7 @@
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
         <locationX>512</locationX>
-        <locationY>878</locationY>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Lista_de_Assinaturas_Screen</targetReference>
@@ -242,7 +243,7 @@
         <name>Obter_conta</name>
         <label>Obter conta</label>
         <locationX>693</locationX>
-        <locationY>278</locationY>
+        <locationY>398</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Consultar_inadimplencia_action</targetReference>
@@ -267,7 +268,7 @@
         <name>Obter_oportunidade_em_Analise_de_Credito</name>
         <label>Obter oportunidade em Análise de Crédito</label>
         <locationX>281</locationX>
-        <locationY>638</locationY>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Possui_oportunidade_em_Analise_de_Credito</targetReference>
@@ -295,7 +296,7 @@
         <name>Obter_preco_do_produto</name>
         <label>Obter preço do produto</label>
         <locationX>512</locationX>
-        <locationY>1358</locationY>
+        <locationY>1478</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Dados_nova_contratacao_screen</targetReference>
@@ -332,7 +333,7 @@
         <name>Obter_Price_Book</name>
         <label>Obter Price Book</label>
         <locationX>512</locationX>
-        <locationY>1238</locationY>
+        <locationY>1358</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_preco_do_produto</targetReference>
@@ -353,7 +354,7 @@
         <name>Obter_usuario</name>
         <label>Obter usuário</label>
         <locationX>693</locationX>
-        <locationY>158</locationY>
+        <locationY>278</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_conta</targetReference>
@@ -374,42 +375,77 @@
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>Adicao_de_Diarias</name>
+        <label>Adição de Diárias</label>
+        <locationX>693</locationX>
+        <locationY>158</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Obter_usuario</targetReference>
+        </connector>
+        <fields>
+            <name>Titulo</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Mensagem_inicial</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Para adicionar mais diárias ao seu plano clique em &lt;strong&gt;avançar &lt;/strong&gt;e siga as orientações.&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Adicao_de_diarias_concluida_screen</name>
         <label>Adição de diárias concluída</label>
         <locationX>842</locationX>
-        <locationY>2078</locationY>
+        <locationY>2198</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
+            <name>Titulo8</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>Adicao_de_diarias_concluida_label</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Sua solicitação foi concluida com sucesso. Diárias disponíveis para serem usadas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Cliente_inadimplente_screen</name>
         <label>Cliente inadimplente screen</label>
         <locationX>1106</locationX>
-        <locationY>638</locationY>
+        <locationY>758</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
+            <name>Titulo2</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>ClienteInadimplenteLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); font-size: 16px;&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a adição de diárias, pois o&lt;/span&gt;&lt;span style=&quot;color: rgb(237, 4, 4); background-color: rgb(255, 255, 255);&quot;&gt; cliente está &lt;/span&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); background-color: rgb(255, 255, 255);&quot;&gt;inadimplente&lt;/strong&gt;&lt;span style=&quot;color: rgb(237, 4, 4); background-color: rgb(255, 255, 255);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); background-color: rgb(255, 255, 255);&quot;&gt;Atenção&lt;/strong&gt;&lt;strong style=&quot;font-size: 12px; color: rgb(237, 4, 4);&quot;&gt;!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a sua solicitação. Identificamos que constam débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Clique &lt;/span&gt;&lt;a href=&quot;https://montrealviagens.my.site.com/comunidade/s/consultar-faturas&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;aqui &lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Confimar_adicao_screen</name>
         <label>Confimar adição</label>
         <locationX>512</locationX>
-        <locationY>1598</locationY>
+        <locationY>1718</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -417,24 +453,40 @@
             <targetReference>AdicaoDiariasCommunityControllerAction</targetReference>
         </connector>
         <fields>
-            <name>confirmarAlteracaoLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>Titulo7</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <fields>
+            <name>confirmarAlteracaoLabel</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Para confirmar sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&quot;Avançar&quot;.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Dados_nova_contratacao_screen</name>
         <label>Dados nova contratação</label>
         <locationX>512</locationX>
-        <locationY>1478</locationY>
+        <locationY>1598</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Confimar_adicao_screen</targetReference>
         </connector>
+        <fields>
+            <name>Titulo6</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Conferencia</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Confira abaixo os dados e valores gerados para sua solicitação e clique em &lt;strong&gt;avançar&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>Dados_nova_contratacao_screen_Section1</name>
             <fieldType>RegionContainer</fieldType>
@@ -443,7 +495,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Dados_nova_contratacao_plano_label</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -538,36 +590,52 @@
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Falha_Apex_screen</name>
         <label>Falha Apex</label>
         <locationX>314</locationX>
-        <locationY>1958</locationY>
+        <locationY>2078</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
+            <name>Titulo10</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>FalhaApexLabel</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); font-size: 16px;&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Houve uma falha no processo!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Por favor, entre em contato com o suporte Montreal Viagens.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não foi possível concluir sua solicitação. Gentileza tentar novamente. Caso o problema persista entre em contato com o suporte Montreal Viagens.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Lista_de_Assinaturas_Screen</name>
         <label>Lista de Assinaturas</label>
         <locationX>512</locationX>
-        <locationY>998</locationY>
+        <locationY>1118</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Quantidade_de_diarias_screen</targetReference>
         </connector>
+        <fields>
+            <name>Titulo4</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Selecao_Plano</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Selecione na lista abaixo o plano que deseja adicionar diárias e clique em &lt;strong&gt;avançar&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>assinaturas_table</name>
             <dataTypeMappings>
@@ -616,36 +684,47 @@
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Oportunidade_em_Analide_de_Credito_screen</name>
         <label>Oportunidade em Análide de Crédito</label>
         <locationX>50</locationX>
-        <locationY>878</locationY>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
+            <name>Titulo3</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 16px;&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>oportunidade_analise_label</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); font-size: 16px;&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;Já existe uma solicitação em análise. Em breve informaremos o resultado&lt;/em&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe uma solicitação anterior em análise. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4);&quot;&gt;Gentileza aguardar que em breve informaremos o resultado.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Quantidade_de_diarias_screen</name>
         <label>Quantidade de diárias</label>
         <locationX>512</locationX>
-        <locationY>1118</locationY>
+        <locationY>1238</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Obter_Price_Book</targetReference>
         </connector>
+        <fields>
+            <name>Titulo5</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>Quantidade_de_diarias_screen_Section1</name>
             <fieldType>RegionContainer</fieldType>
@@ -665,28 +744,13 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Informacoes_assinatura_label</name>
-                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Tipo de plano: &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Quantidade de diárias não utilizadas: &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!assinaturas_table.firstSelectedRow.DiariasNaoUtilizadas__c}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Plano Selecionado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.SBQQ__Product__r.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Quantidade de diárias não utilizadas: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!assinaturas_table.firstSelectedRow.DiariasNaoUtilizadas__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
-                    <name>Quantidade_de_diarias_que_serao_adicionadas_input</name>
-                    <dataType>Number</dataType>
-                    <defaultValue>
-                        <numberValue>0.0</numberValue>
-                    </defaultValue>
-                    <fieldText>Quantidade de diárias que serão adicionadas</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>true</isRequired>
-                    <scale>0</scale>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;Digite a quantidade de diárias.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0</formulaExpression>
-                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>10</stringValue>
+                        <stringValue>5</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -697,7 +761,18 @@
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>1</stringValue>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section1_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -705,30 +780,101 @@
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+        <fields>
+            <name>Quantidade_de_diarias_screen_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>1</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Quantidade_de_diarias_que_serao_adicionadas_input</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <numberValue>0.0</numberValue>
+                    </defaultValue>
+                    <fieldText>Informe a quantidade de diárias que deseja adicionar em seu plano:</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;Digite a quantidade de diárias desejada.   Deve ser no mínimo &lt;strong&gt;1 &lt;/strong&gt;e no máximo &lt;strong&gt;30&lt;/strong&gt;. &lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0  &amp;&amp; {!Quantidade_de_diarias_que_serao_adicionadas_input} &lt; 31</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Quantidade_de_diarias_screen_Section2_Column4</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>3</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Solicitacao_de_analise_de_credito_screen</name>
         <label>Solicitação de análise de crédito</label>
         <locationX>578</locationX>
-        <locationY>2078</locationY>
-        <allowBack>true</allowBack>
+        <locationY>2198</locationY>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Titulo9</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Adição de Diárias&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <fields>
             <name>Solicitacao_de_analise_de_credito_label</name>
-            <fieldText>&lt;p&gt;&lt;em style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Sua solicitação encontra-se&amp;nbsp;em análise. Informaremos em seu e-mail assim que processada&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Sua solicitação de Adição de diárias foi registrada com s&lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;ucesso &lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;e enviada &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;para análise&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;. Informaremos em seu e-mail assim que processada. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <start>
         <locationX>567</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_usuario</targetReference>
+            <targetReference>Adicao_de_Diarias</targetReference>
         </connector>
     </start>
     <status>Active</status>
