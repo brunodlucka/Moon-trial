@@ -309,6 +309,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     }
                     taxaQuarto.listaDeCriancas = criancaList;
                     taxaQuarto.RoomStayCandidateRPH = roomRate.RoomStayCandidateRPH;
+                    taxaQuarto.NumeroQuarto = taxaQuarto.RoomStayCandidateRPH+1;
                     taxaQuarto.amountIncludingMarkup = roomRate.amountIncludingMarkup;
                     taxaQuarto.amountIsPackage = roomRate.amountIsPackage;
                     taxaQuarto.RoomID = roomRate.RoomID;
@@ -443,6 +444,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public Boolean amountIsPackage;
         @AuraEnabled public Decimal pontuacao;
         @AuraEnabled public Integer RoomStayCandidateRPH;
+        @AuraEnabled public Integer NumeroQuarto;
     }
 
     public class RatePlanDTO {

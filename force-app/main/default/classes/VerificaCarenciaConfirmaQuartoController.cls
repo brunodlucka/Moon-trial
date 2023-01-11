@@ -83,6 +83,7 @@ public without sharing class VerificaCarenciaConfirmaQuartoController
     {
         @AuraEnabled public Integer Adultos {get; set;}
         @AuraEnabled public Integer Criancas {get; set;}
+        @AuraEnabled public Integer Rph {get; set;}
     }
 
     public class CriancaDTO 

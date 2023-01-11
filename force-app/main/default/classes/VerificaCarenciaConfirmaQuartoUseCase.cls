@@ -11,42 +11,29 @@ public class VerificaCarenciaConfirmaQuartoUseCase
 
     public Boolean estaEmCarencia(VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada) 
     {
-        //Integer quantidadeDeQuartosEscolhidos = 0;
-        // for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quartos: entrada.quartosEscolhidos)
-        // {
-        //     quantidadeDeQuartosEscolhidos += quartos.quantidade;
-        // }
-        Integer quantidadeDeConfiguracaoDeHospedes = entrada.hospedesDosQuartos.size();
-
-        Boolean quartoComportaHospedes;
-
-        for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto : entrada.quartosSelecionados) {
-            quartoComportaHospedes = null;
-            for(VerificaCarenciaConfirmaQuartoController.HospedesDTO hospede : entrada.hospedesDosQuartos) {
-                if(quartoComportaHospedes != false){
-                    for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quarto.tarifas) {
-                        if(tarifa.Adultos == hospede.adultos && tarifa.Criancas == hospede.criancas.size()) {
-                            quartoComportaHospedes = true;
-                            break;
-                        }
-                        quartoComportaHospedes = false;
-                    }
-                }
-                else{
-                     throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
-                }
+        Map<Integer,List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>> mapaCandidato =  new Map<Integer,List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>>();
+        for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quartosSelecionado : entrada.quartosSelecionados) {
+            for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quartosSelecionado.tarifas) {
+                if(mapaCandidato.containsKey(tarifa.Rph)) {
+                    mapaCandidato.get(tarifa.Rph).add(tarifa);
+            	} else {
+            	    mapaCandidato.put(tarifa.Rph, new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO> {tarifa});
+            	}
+                
             }
         }
+        for(VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quartoSelecionado : entrada.quartosSelecionados) {
+            for(VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa : quartoSelecionado.tarifas) {
+                List<VerificaCarenciaConfirmaQuartoController.TarifasDTO> tarifaAux = new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>();
+                tarifaAux.addAll(mapaCandidato.get(tarifa.Rph));
+                if(tarifaAux.size()>1) {
+                    throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
+                }
+            }
 
-        if(!quartoComportaHospedes) {
-            throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeHospedesDiferenteDaPesquisada);
-        }
+        } 
 
-        if(entrada.quantidadeDeQuartos > quantidadeDeConfiguracaoDeHospedes) 
-        {
-            throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeQuartosSelecionadosSuperior);
-        }
-
+        Integer quantidadeDeConfiguracaoDeHospedes = entrada.hospedesDosQuartos.size();
         if(entrada.quantidadeDeQuartos < quantidadeDeConfiguracaoDeHospedes) 
         {
             throw new VerificaCarenciaConfirmaQuartoUseCaseException(Label.msgQuantidadeDeQuartosSelecionadosInferior);
