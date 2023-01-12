@@ -32,7 +32,6 @@ export default class ModalAlterarReserva extends LightningElement {
     }
 
     criadorEventosModal() {
-        console.log(this.modalIsOpen);
         const modalEvents = new CustomEvent('modalevt', {
             detail: this.modalIsOpen
         })

@@ -17,7 +17,7 @@ import telaDeDetalhesDaReservaQuantidadeDeQuartos from '@salesforce/label/c.tela
 import telaDeDetalhesDaReservaHospedes from '@salesforce/label/c.telaDeDetalhesDaReservaHospedes';
 import telaDeDetalhesDaReservaNome from '@salesforce/label/c.telaDeDetalhesDaReservaNome';
 import nomeArquivoVoucherReserva from'@salesforce/label/c.nomeArquivoVoucherReserva';
-import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais'; 
+import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
 import obterInformacoesResgate from '@salesforce/apex/DetalhesConsultaReservaController.obter';
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
 import verificarTipoDeCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.verificarTipoDeCancelamento';
@@ -27,24 +27,16 @@ import { loadScript } from 'lightning/platformResourceLoader';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import downloadjs from '@salesforce/resourceUrl/downloadjs';
-import { CurrentPageReference } from 'lightning/navigation';
-import SystemModstamp from '@salesforce/schema/Account.SystemModstamp';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import LEGADO from '@salesforce/schema/Resgate__c.Legado__c';
 const fields = [LEGADO];
 
-import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento'; 
-
-
-//import alteracaoDisponivel from '@salesforce/apex/AlterarReservaOmnibeesController.alteracaoDisponivel';
-//import iniciarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.iniciarAlteracao';
-//import confirmarOuCancelarAlteracao from '@salesforce/apex/AlterarReservaOmnibeesController.confirmarOuCancelarAlteracao';
+import msgAlteracaoDeReservaDataAtualMaiorDataCancelamento from'@salesforce/label/c.msgAlteracaoDeReservaDataAtualMaiorDataCancelamento';
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado.";
 const DATA_APPLICATION = "data:application/pdf;base64,";
 const TIPO_CONTEUDO = "application/pdf";
-
 
 export default class TelaConsultaDetalhesReserva extends LightningElement {
 
@@ -65,15 +57,15 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @api dtAtualMaiorCancelamento;
     @api hotel;
 
-    @track parametrosEntradaAlterarReservas; // Max
-    
+    @track parametrosEntradaAlterarReservas;
+
     @track cancelamentoComMulta = false;
     @track cancelamentoSemMulta = false;
     @track cancelamentoBloqueado = false;
     @track usuarioComunidade;
     botaoVoltarVisivel;
     botaoCancelarAlterarVisivel;
-    
+
     @api recordId;
 
     @wire(getRecord, { recordId: '$recordId', fields })
@@ -90,7 +82,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     editarCheckinCheckout = false;
     telaConsulta = true;
     modo=2;
-    
+
     quantidadeQuartos;
     quantidadeAdultos;
     quantidadeCriancas;
@@ -135,7 +127,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     };
 
     connectedCallback() {
-        console.log('connectedCallback: ' + this.isCommunity());
         this.usuarioComunidade = this.isCommunity();
         if(this.isCommunity()) {
             this.botaoVoltarVisivel = true;
@@ -153,7 +144,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     isCommunity() {return this.numeroDaReserva != undefined;}
 
-    // US 2375937 - Omnibees - Tela de detalhes da reserva - Voucher de reserva - Gabriel Oliveira - 01/09/2022
     visualizarVoucher() {
         if(this.isCommunity()) {
             this.realizarDownloadDoVoucher();
@@ -197,11 +187,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         .then(() => {})
         .catch(error => toastErro(ERRO_INESPERADO_MSG, this, error));
     }
-    // FIM US 2375937 - Omnibees - Tela de detalhes da reserva - Voucher de reserva - Gabriel Oliveira - 01/09/2022
 
     obterInformacoesResgate() {
         this.loadSpinner = true;
-        console.log('this.recordId ', this.recordId)
         obterInformacoesResgate({resgateId : this.recordId, numeroDaReserva : this.numeroDaReserva})
         .then(result => {
             this.resgate = result.resgate;
@@ -209,7 +197,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.checkIn = result.checkIn;
             this.checkOut = result.checkOut;
             this.hospedes = result.hospedes;
-            console.log('HOSPEDES ' + JSON.stringify(this.hospedes))
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
@@ -217,15 +204,12 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
             this.obterDescricaoDeHoteis();
-            //this.carregouDados = true;
-
             this.hotel = {
                 nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
                 enderecoDoHotel: this.resgate.Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c
             };
         }).catch(error => {
-            console.log('ERRO:' + JSON.stringify(error));
-
+            console.error('Erro:' + JSON.stringify(error));
         }).finally(() => {
             this.loadSpinner = false;
         });
@@ -274,7 +258,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.obterListaDivididaDeComodidades();
             this.carregouDados = true
         }).catch(error => {
-            console.log('ERRO:' + error);
+            console.error('Erro:' + error);
         }).finally(() => {
             this.loadSpinner = false;
         });
@@ -370,8 +354,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             idConta: this.resgate.Conta__c,
         }
 
-        if(this.dtAtualMaiorCancelamento)
-        {
+        if(this.dtAtualMaiorCancelamento){
             this.erroAlteracao = msgAlteracaoDeReservaDataAtualMaiorDataCancelamento;
         }
         this.modalAlterarReservaIsOpen = true;
@@ -387,13 +370,11 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     }
 
     verificarTipoCancelamento() {
-        // this.loadSpinner = true;
         verificarTipoDeCancelamento({resgateId : this.resgate.Id})
 
         .then(result => {
             if(result.cancelamentoBloqueado) {
                 this.cancelamentoBloqueado = true;
-                // this.loadSpinner = false;
                 return;
             }
 
@@ -407,15 +388,10 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
         .catch(error => {
             toastErro(ERRO_INESPERADO_MSG, this, error);
-        })
-
-        .finally(() => {
-            // this.loadSpinner = false;
         });
     }
-    
+
     fechaModais(event) {
-        console.log(event.detail);
         this.modalAlterarReservaIsOpen = event.detail.modalAlterarReservaIsOpen;
         this.modalEditarHospedesIsOpen = event.detail.modalEditarHospedesIsOpen;
         this.editarCheckinCheckout = event.detail.modalEditarData;
@@ -432,7 +408,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     verTodos(event) {
         const roomId = event.target.dataset.recordRoomid;
-
         for (const quarto of this.quartosSelecionados) {
             if (quarto.IdQuarto == roomId && quarto.verMais == true) {
                 quarto.verMais = false;
@@ -443,6 +418,5 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
                 quarto.labelVerMais = 'MOSTRAR MENOS';
             }
         }
-
     }
 }

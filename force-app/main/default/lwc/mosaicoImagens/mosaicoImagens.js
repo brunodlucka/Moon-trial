@@ -43,7 +43,6 @@ export default class MosaicoImagens extends LightningElement {
 
 
     renderedCallback(){
-        console.log('Imagens dos quartos >>>> ' + JSON.stringify(this.imagensquarto));
         if(this.modo===1){
             this.preencherFotosDoHotel();
         } else if(this.modo === 2){

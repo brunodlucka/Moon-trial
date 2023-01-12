@@ -67,7 +67,6 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
     }
 
     criadorEventosModal() {
-        console.log(this.modalIsOpen);
         const modalEvents = new CustomEvent('modalcancelarevt', {
             detail: {
                 showModalCancelarReserva : this.showModalCancelarReserva,

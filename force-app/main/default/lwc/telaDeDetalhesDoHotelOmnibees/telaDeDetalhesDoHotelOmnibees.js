@@ -87,8 +87,6 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;
-        console.log('openSections ' + openSections);
-
         if (openSections.length === 0) {
             this.activeSectionsMessage = 'All sections are closed';
         } else {

@@ -51,8 +51,8 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         requests.add(request);
         
         request = new Request_Parameters__c ();
-        request.Name = 'GanharOportunidade';
-        request.Endpoint__c = 'https://montrealviagens--dev1.my.salesforce.com/services/data/v51.0/sobjects/Opportunity/';
+        request.Name = 'AtualizarOportunidade';
+        request.Endpoint__c = '/services/data/v51.0/sobjects/Opportunity/';
         request.Method__c = 'PATCH';
         request.TimeOut__c = 20000;
         requests.add(request);
@@ -142,7 +142,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
         ganharOportunidade.setStaticResource('GanharOportunidadeResource');
         ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock('https://montrealviagens--dev1.my.salesforce.com/services/data/v51.0/sobjects/Opportunity/'+ opp2.Id, ganharOportunidade);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp2.Id, ganharOportunidade);
        
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -463,7 +463,10 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
     }
 
     private static void validarQuantidadeEsperadaDeLogsGerado(Integer quantidadeLogsGerado) {
-        List<Log__c> logs = [SELECT Id FROM Log__c];
+        List<Log__c> logs = [SELECT Id, Tipo__c FROM Log__c];
+        for(Log__c log : logs) {
+            system.debug('Tipo log:' + log.Tipo__c);
+        }
         System.assertEquals(quantidadeLogsGerado, logs.size());
     }
 }

@@ -6,11 +6,8 @@ export default class BotaoCarrouselDeImagens extends LightningElement {
         this.modalFechado = true;
     }
 
-
     abrirModal(){
-        console.log(this.modalFechado);
         this.modalFechado = false;
-        console.log(this.modalFechado);
     }
 
 }

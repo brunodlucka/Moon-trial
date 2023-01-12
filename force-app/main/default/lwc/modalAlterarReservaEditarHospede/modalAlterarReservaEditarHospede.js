@@ -61,7 +61,6 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         const modalEvents = new CustomEvent('edithospedemodal', {
             detail: this.modalIsOpen
         })
-        console.log(modalEvents.detail);
         this.dispatchEvent(modalEvents);
     }
 
@@ -175,7 +174,6 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         let  crianca = 0;
 
         this.hospedes.forEach(hospede => {
-            console.log('hospede.Tipo__c ' + hospede.Tipo__c)
             if( hospede.Tipo__c == 'Adulto'){
                 adulto = adulto + 1;
             }
