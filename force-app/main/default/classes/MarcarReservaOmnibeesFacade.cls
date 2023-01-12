@@ -1,4 +1,5 @@
 public class MarcarReservaOmnibeesFacade {
+
     private MarcarReservaOmnibeesCallout marcarReservaCallout;
     private DisponibilidadeHoteisOmnibeesCallout obterDisponibilidadeDeHoteisCallout;
     private ObterReservaOmnibeesCallout obterReservaCallOut;
@@ -38,6 +39,8 @@ public class MarcarReservaOmnibeesFacade {
             }
 
             List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
+            System.debug('GABRIEL >>>> roomStays >>>> ' + roomStays);
+            System.debug('GABRIEL >>>> MarcarReservaOmnibeesFacadeInput >>>> ' + entrada);
 
             RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
@@ -48,14 +51,20 @@ public class MarcarReservaOmnibeesFacade {
                 Integer idDaTarifa = quartoTarifado.obterIdDaTarifa();
                 Integer idDoQuarto = quartoTarifado.obterIdDoQuarto();
                 Integer quantidadeQuartos = quartoTarifado.obterQuantidadeDeQuartos();
+                Integer qtdAdultos = quartoTarifado.obterQuantidadeDeAdultos();
+                Integer qtdCriancas = quartoTarifado.obterQuantidadeDeCriancas();
+                Integer roomStayCandidateRPH = quartoTarifado.obterRoomStayCandidateRPH();
+                System.debug('GABRIEL >>>> qtdAdultos >>>> ' + qtdAdultos);
+                System.debug('GABRIEL >>>> qtdCriancas >>>> ' + qtdCriancas);
 
                 ItemDeResgateOutput itemResgate = new ItemDeResgateOutput();
                 Date menorDataCancelamento;
                 OmnibeesData.RoomType roomType = roomStaysWrapper.obterRoomType(idDoQuarto);
                 OmnibeesData.RatePlan ratePlan = roomStaysWrapper.obterRatePlan(idDaTarifa);
-                OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRate(
-                    idDoQuarto, idDaTarifa
+                OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRateComMenorTarifa(
+                    idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH
                 );
+
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
                     throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');
@@ -128,7 +137,9 @@ public class MarcarReservaOmnibeesFacade {
             marcarReservaCalloutEntrada.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
             marcarReservaCalloutEntrada.definirHospedesNomeadosDosQuartos(entrada.obterHospedesNomeadosDosQuartos());
 
+            // System.debug('GABRIEL >>>> marcarReservaCalloutEntrada >>>> ' + marcarReservaCalloutEntrada);
             MarcarReservaOmnibeesCallout.MarcarReserveOmnibeesResponse respostaDeMarcacaoDeReserva = marcarReservaCallout.marcar(marcarReservaCalloutEntrada);
+            System.debug('GABRIEL >>>> respostaDeMarcacaoDeReserva >>>> ' + respostaDeMarcacaoDeReserva);
 
             if(respostaDeMarcacaoDeReserva == null) {
                 throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de marcação de reserva');
@@ -228,14 +239,12 @@ public class MarcarReservaOmnibeesFacade {
     private class RoomStaysWrapper {
         Map<Integer, OmnibeesData.RoomType> mapaDeRoomType;
         Map<Integer, OmnibeesData.RatePlan> mapaDeRatePlan;
-        Map<String, OmnibeesData.RoomRate> mapaDeRoomRate;
-        // Decimal valorDaReserva = 0;
+        List<OmnibeesData.RoomRate> roomRates;
 
         private RoomStaysWrapper(List<OmnibeesData.RoomStay> roomStays) {
             this.mapaDeRoomType = this.criarMapaDeRoomTypes(roomStays);
             this.mapaDeRatePlan = this.criarMapaDeRatePlans(roomStays);
-            this.mapaDeRoomRate = this.criarMapaDeRoomRate(roomStays);
-            // this.valorDaReserva = this.definirValorDaReserva(roomStays);
+            this.roomRates = criarRoomRates(roomStays);
         }
 
         private Map<Integer, OmnibeesData.RoomType> criarMapaDeRoomTypes(
@@ -266,43 +275,12 @@ public class MarcarReservaOmnibeesFacade {
             return mapa;
         }
 
-        private Map<String, OmnibeesData.RoomRate> criarMapaDeRoomRate(List<OmnibeesData.RoomStay> roomStays)
-        {
-            Map<String, OmnibeesData.RoomRate> mapa = new Map<String, OmnibeesData.RoomRate>();
-
-            //DEFECT 2433700: Daniel Fehnle - 05/09/2022
-
-            // for(OmnibeesData.RoomStay roomStay : roomStays) {
-            //     for(OmnibeesData.RoomRate roomRate : roomStay.RoomRates) {
-            //         Integer idDoQuarto = roomRate.RoomID;
-            //         Integer idDaTarifa = roomRate.RatePlanID;
-            //         Integer qtdAdultos = roomRate.TPA_Extensions.OccupationFor.Adults;
-            //         Integer qtdCriancas = roomRate.TPA_Extensions.OccupationFor.Childs;
-            //         String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas);
-
-            //         mapa.put(chaveDeRoomRate, roomRate);
-            //     }
-            // }
-
+        private List<OmnibeesData.RoomRate> criarRoomRates(List<OmnibeesData.RoomStay> roomStays) {
+            List<OmnibeesData.RoomRate> roomRates = new List<OmnibeesData.RoomRate>();
             for(OmnibeesData.RoomStay roomStay : roomStays) {
-                for(OmnibeesData.RoomRate roomRate : roomStay.RoomRates) {
-                    Integer idDoQuarto = roomRate.RoomID;
-                    Integer idDaTarifa = roomRate.RatePlanID;
-                    String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
-
-                    if(mapa.containsKey(chaveDeRoomRate)){ 
-                        OmnibeesData.RoomRate roomRateMapeado = mapa.get(chaveDeRoomRate);
-                        if(roomRate.getTotalAfterTax() < roomRateMapeado.getTotalAfterTax()) {
-                            mapa.put(chaveDeRoomRate, roomRate);
-                        }
-                    }else{
-                        mapa.put(chaveDeRoomRate, roomRate);
-                    }
-                }
+                roomRates.addAll(roomStay.RoomRates);
             }
-            //Fim DEFECT 2433700: Daniel Fehnle - 05/09/2022
-
-            return mapa;
+            return roomRates;
         }
 
         private OmnibeesData.RoomType obterRoomType(Integer idDoQuarto) {
@@ -313,41 +291,37 @@ public class MarcarReservaOmnibeesFacade {
             return mapaDeRatePlan.get(idDaTarifa);
         }
 
-        private OmnibeesData.RoomRate obterRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
-            String chaveDeRoomRate = criarChaveDeRoomRate(idDoQuarto, idDaTarifa);
+        private OmnibeesData.RoomRate obterRoomRateComMenorTarifa(Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, Integer qtdCriancas, Integer roomStayCandidateRPH) {
+            OmnibeesData.RoomRate roomRateCorreto;
 
-            return mapaDeRoomRate.get(chaveDeRoomRate);
+            for(OmnibeesData.RoomRate roomRate : this.roomRates) {
+                if(atendeuRequisitos(roomRate, idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH)) {
+                    if(roomRateCorreto == null) {
+                        roomRateCorreto = roomRate;
+                    }
+                    else {
+                        if(roomRate.getTotalAfterTax() < roomRateCorreto.getTotalAfterTax()) {
+                            roomRateCorreto = roomRate;
+                        }
+                    }
+                }
+            }
+
+            return roomRateCorreto;
         }
 
-        private String criarChaveDeRoomRate(Integer idDoQuarto, Integer idDaTarifa) {
-            String idDoQuartoComoString = String.valueOf(idDoQuarto);
-            String idDaTarifaComoString = String.valueOf(idDaTarifa);
-
-            return idDoQuarto?.format() + '-' + idDaTarifa?.format();
+        private Boolean atendeuRequisitos(OmnibeesData.RoomRate roomRate, Integer idDoQuarto, Integer idDaTarifa, Integer qtdAdultos, Integer qtdCriancas, Integer roomStayCandidateRPH) {
+            return 
+            roomRate.obterRoomId() == idDoQuarto 
+            && 
+            roomRate.obterRatePlanId() == idDaTarifa 
+            && 
+            roomRate.obterNumeroAdultos() == qtdAdultos 
+            && 
+            roomRate.obterNumeroCriancas() == qtdCriancas
+            &&
+            roomRate.obterRoomStayCandidateRPH() == roomStayCandidateRPH;
         }
-        
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
-
-        // private Decimal definirValorDaReserva(List<OmnibeesData.RoomStay> roomStays){
-
-        //     for(OmnibeesData.RoomStay roomStay : roomStays) {
-        //         if(valorDaReserva == 0 || valorDaReserva > roomStay.getAmountAfterTax()){
-        //             valorDaReserva = roomStay.getAmountAfterTax();
-        //         }
-        //     }
-
-        //     return valorDaReserva;
-        // }
-
-        // private Decimal obterValorDaReserva() {
-        //     return valorDaReserva;
-        // }
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
     }
 
     public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao
@@ -574,11 +548,7 @@ public class MarcarReservaOmnibeesFacade {
 
         private void definirFatorCambio(Decimal fatorCambio) {
             this.fatorCambio = fatorCambio;
-        }        
-
-        // private void definirValorDaReserva(Decimal valorDaReserva) {
-        //     this.valorDaReserva = valorDaReserva;
-        // }
+        }
 
         public Date obterDataCancelamentoGratis() {
             return dataCancelamentoGratis;
@@ -591,10 +561,6 @@ public class MarcarReservaOmnibeesFacade {
         public Date obterDataDeCheckOut() {
             return dataDeCheckOut;
         }
-
-        // public Decimal obterValorDaReserva() {
-        //     return valorDaReserva;
-        // }
 
         public Decimal obterValor() {
             return valor;

@@ -7,6 +7,7 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 const MESSAGE_CARENCIA = 'Cliente em período de carência. Para liberar a marcação será necessário antecipar parcelas futuras';
 const MESSAGE_ERRO = 'Erro, entre em contato com o Administrador do Sistema.';
+
 export default class ListagemDeQuartosOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione um quarto.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro.';
@@ -238,16 +239,10 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     }
     excluirPlanoDoQuarto(quartoEscolhido, indiceQuarto, idTarifa, rph) {
         const indexRate = quartoEscolhido.tarifas.findIndex(tarifa => {
-            console.log('tarifa.ratePlanId ' + tarifa.ratePlanId)
-            console.log('idTarifa ' + idTarifa)
-            console.log('tarifa.Rph ' + tarifa.Rph)
-            console.log('rph ' + rph)
             return tarifa.ratePlanId == idTarifa && tarifa.Rph == rph;
         });
-        console.log('indexRate ' + indexRate)
         quartoEscolhido.tarifas.splice(indexRate,1);
         this.quartosEscolhidos.splice(indiceQuarto, 1, quartoEscolhido);
-        console.log('excluirPlanoDoQuarto ' + JSON.stringify(this.quartosEscolhidos))
         if(quartoEscolhido.tarifas.length == 0) {
             this.excluirQuartosDaSelecao(indiceQuarto);
         }
@@ -372,7 +367,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         const childs = event.target.dataset.recordChilds;
         const adults = event.target.dataset.recordAdults;
         const rph = event.target.dataset.recordRph;
-        const regimeAlimentacao = event.target.dataset.recordAlimentacao;
         const indiceQuarto = this.quartosEscolhidos.findIndex(quartoEscolhido => {
             return quartoEscolhido.roomId == idQuarto;
         });
@@ -405,16 +399,13 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             if(this.planoNaoAdicionadoNoQuarto(indicePlano)) {
                 this.adicionarPlanoNoQuarto(quartoEscolhido, indiceQuarto, idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                     amountIsPackage, childs, adults, rph);
-                    console.log('quartoSelecionadoHandler1 ' + JSON.stringify(this.quartosEscolhidos))
                 return;
             }
             this.alterarPlanoNoQuarto(quartoEscolhido,idTarifa, quantidadeQuartosEscolhidoNaTela, indicePlano, indiceQuarto);
-            console.log('quartoSelecionadoHandler2 ' + JSON.stringify(this.quartosEscolhidos))
             return;
         }
         this.adicionarQuartoComPlano(idQuarto, idTarifa, quantidadeQuartosEscolhidoNaTela, pontuacao, amountIncludingMarkup,
                                         amountIsPackage, childs, adults, rph);
-        console.log('quartoSelecionadoHandler3 ' + JSON.stringify(this.quartosEscolhidos))
     }
     buscarNaListaDeQuartosEscolhidos(idQuarto){
         let quartoEncontrado;

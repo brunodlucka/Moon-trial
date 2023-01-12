@@ -103,11 +103,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         this.ShowModalSucesso     = this.getShowModalSucesso();
         this.labelBotao           = this.getLabelBotao();
         this.getComunidade();
-
-        console.log('KAISER-botaoConfirmarReserva: '+ JSON.stringify(this.quartosescolhidos));
-        console.log('KAISER-quantidadeDiarias: '+ JSON.stringify(this.quantidadeDiarias));
-        console.log('quartosescolhidos 2' + JSON.stringify(this.quartosescolhidos));
-        console.log('info add' + JSON.stringify(this.informacoesadicionaisdohotel));
     }
 
     obterEstruturaQuartosTarifados() {
@@ -120,11 +115,13 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     quantidade: tarifa.quantidade,
                     politica  : tarifa.politicas[0].descricao,
                     regimeAlimentacao: tarifa.regimeAlimentacao,
+                    roomStayCandidateRPH: tarifa.Rph,
+                    qtdAdultos: tarifa.Adultos,
+                    qtdCriancas: tarifa.Criancas
                 };
                 quartosTarifados.push(quartoTarifado);
             })
         })
-        console.log('quartos tarifados:'+ JSON.stringify(quartosTarifados));
         return quartosTarifados;
     }
 
@@ -144,8 +141,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
             return;
         }
 
-        console.log('KAISER-validarReserva politica:'+JSON.stringify(this.quartosescolhidos));
-
         let paramEntrada = {
             pontuacao: this.pontostotaisquartosselecionados,
             idDoCaso: this.idDoCaso,
@@ -164,8 +159,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
             horarioDeCheckOut: this.informacoesadicionaisdohotel.horario.horarioDeCheckOut,
             quantidadeDiarias: this.quantidadeDiarias,
         };
-
-        console.log('KAISER-validarReserva paramEntrada:'+JSON.stringify(paramEntrada));
 
         // incluido abaixo a politica e regime alimentação
         this.Retorno = null;
@@ -220,10 +213,10 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                 if(this.comunidade){
                     this.navegarParaPesquisaHoteisComunidade();
                 }
-                else{                
+                else{
                     this.navegarParaPesquisaHoteis();
                 }
-                break;                
+                break;
             case CLIENTEINADIMPLENTE:
                 if(this.comunidade){
                     this.navegarParaConsultarFaturasComunidade();
