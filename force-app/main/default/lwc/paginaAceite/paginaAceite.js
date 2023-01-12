@@ -94,7 +94,6 @@ export default class PaginaAceite extends LightningElement {
     }
 
     renderedCallback() {
-        console.log(lightningCalendarCss);
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
@@ -134,7 +133,6 @@ export default class PaginaAceite extends LightningElement {
         obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
             .then(result => {
                 this.dadosPagina = result;
-                console.log(JSON.stringify(this.dadosPagina));
                 if (this.ocorreuExcecao(this.dadosPagina.status)) {
                     toastErro(this.dadosPagina.mensagem, this, null);
                     return;
@@ -261,7 +259,6 @@ export default class PaginaAceite extends LightningElement {
 
         this.spinner.mostrarSpinner = true;
         this.respostaDosProcessosSalesforce = await atualizarAntesDaIntegracao({ paginaAceite: this.dadosPagina });
-        console.log('resposta dos processos salesforce >>>>' +JSON.stringify(this.respostaDosProcessosSalesforce));
 
         if (this.ocorreuExcecao(this.respostaDosProcessosSalesforce.status)) {
             this.spinner.mostrarSpinner = false;
@@ -284,11 +281,9 @@ export default class PaginaAceite extends LightningElement {
     }
 
     enviarDados() {
-        console.log('se entrou aqui no enviarDados() >>>');
         this.spinner.mostrarSpinner = true;
         enviarDadosBancarios({ paginaAceite: this.dadosPagina })
             .then(response => {
-                console.log('response do enviarDados >>>>>' + JSON.stringify(response));
                 if (this.ocorreuExcecao(response.status)) {
                     toastErro(response.mensagem, this, null);
                     return;
@@ -323,7 +318,7 @@ export default class PaginaAceite extends LightningElement {
         }
 
         if (this.botaoFinalizarDesabilitado) {
-            window.open('https://www.viagensmontreal.com', '_self');
+            window.open('https://www.viagensmontreal.com/confirmacao-sales', '_self');
         }
     }
 

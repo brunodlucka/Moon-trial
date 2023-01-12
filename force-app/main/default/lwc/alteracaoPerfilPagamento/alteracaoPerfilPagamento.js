@@ -87,7 +87,6 @@ onlyNumericAllowed(event) {
             this.carregouDados = true;
             this.definirPerfisPagamentosPermitidos();
             if(this.dadosPagina.showModal == true){
-                console.log('EDUA'+this.dadosPagina.showModal);
                 this.isConfirmVisible = true;
             }
         })
@@ -99,7 +98,6 @@ onlyNumericAllowed(event) {
     }
 
     definirPerfisPagamentosPermitidos() {
-        //implementar regras para definição dos perfis
         if(this.dadosPagina.perfilPagamentoAtual != CARTAO_CREDITO){
             this.tiposPagamento.push({ label: CARTAO_CREDITO, value: CARTAO_CREDITO });
             this.tiposPagamento.push({ label: DEBITO_CONTA, value: DEBITO_CONTA });
@@ -142,11 +140,6 @@ onlyNumericAllowed(event) {
         this.dadosPagina.dadosPagamento.banco = banco;
         let digitos = this.quantidadeDigitosPorBancoMap.get(banco);
         this.definirLengthAgenciaEConta(digitos);
-
-        // let dataEscolhidaNula = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
-        // if(dataEscolhidaNula.toString() !== 'undefined') {
-        //     this.exibirMensagemDePrevisaoDeDebito();
-        // }
     }
 
     definirLengthAgenciaEConta(digitos) {
@@ -196,12 +189,10 @@ onlyNumericAllowed(event) {
         let bandeira = getCardFlag(value);
         if(bandeira) {
             this.dadosPagina.dadosPagamento.bandeiraCartao = bandeira;
-            console.log(getCardFlag(value));
         }
     }
 
     alteracaoDadosHandle(event) {
-        console.log('entrei no alteracao');
         let name = event.target.name;
         let value = event.target.value;
          if(name == "nomeTitularCartao") {
@@ -219,7 +210,6 @@ onlyNumericAllowed(event) {
         } else if(name == "agencia") {
             event.target.value = mascaraAgencia(value, this.dadosPagina.dadosPagamento.banco);
             this.dadosPagina.dadosPagamento.agencia = retirarMascara(event.target.value);
-            console.log(this.dadosPagina.dadosPagamento.agencia);
         } else if(name == "contaCorrente") {
             event.target.value = mascaraConta(value, this.dadosPagina.dadosPagamento.banco)
             this.dadosPagina.dadosPagamento.contaCorrente = event.target.value;
@@ -243,8 +233,6 @@ onlyNumericAllowed(event) {
     async iniciarProcessoDeEnvioDados() {
         this.setarPlanoPagamentoEscolhido();
         this.retirarMascaras();
-        console.log('--> dadosPagina' + JSON.stringify(this.dadosPagina));
-
         if(this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
             try{
                 let response = await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this);
@@ -276,7 +264,6 @@ onlyNumericAllowed(event) {
             }
         });
 
-        /*Validar o aceite dos termos.*/
         let checkAceites = this.template.querySelectorAll(".custom-check");
         checkAceites.forEach(element => {
             if(!element.checked) {
@@ -293,7 +280,6 @@ onlyNumericAllowed(event) {
         this.spinner.mostrarSpinner = true;
         enviarDadosAlterados({dadosAlterados : this.dadosPagina})
         .then(response => {
-          console.log('EDUARDO' + response.status);
             if(this.ocorreuExcecao(response.status)) {
                 toastErro(response.mensagem, this, null);
                 return;
@@ -311,7 +297,7 @@ onlyNumericAllowed(event) {
                       element.checked = false;
                     }else{
                       element.value = null;
-                    }      
+                    }
                   });
             }
         })
@@ -335,7 +321,7 @@ onlyNumericAllowed(event) {
               element.checked = false;
             }else{
               element.value = null;
-            }      
+            }
           });
     }
 

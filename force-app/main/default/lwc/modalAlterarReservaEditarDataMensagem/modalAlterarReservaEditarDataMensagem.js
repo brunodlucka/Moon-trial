@@ -35,11 +35,6 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
 
     connectedCallback()
     {
-        console.log('>>>>>>>>>>> this.totalDiariasSelecionadas: '+this.totalDiariasSelecionadas);
-        console.log('>>>>>>>>>>> this.msgAlteracao: '+this.msgAlteracao);
-        console.log('>>>>>>>>>>> this.diferencaPontuacao: '+this.diferencaPontuacao);
-        console.log('>>>>>>>>>>> this.ativosDevolvidos: '+JSON.stringify(this.ativosDevolvidos));
-        console.log('>>>>>>>>>>> this.informacoesDaReserva: '+JSON.stringify(this.informacoesDaReserva));
         this.getComunidade();
 
         if(this.assinaturasAtivas != null)
@@ -50,7 +45,6 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
                 diariasDisponiveis: assinatura.diariasDisponiveis,
                 diariasSelecionadas: assinatura.diariasSelecionadas,
             }));
-            console.log('>>>>>>>>>>> this.listaAssinaturas: '+JSON.stringify(this.listaAssinaturas));
         }
 
 
@@ -59,10 +53,10 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
             this.alterarReserva();
         }
     }
-
+    
     async getComunidade(){
         this.comunidade = await isCommunity();
-    }
+    } 
 
     modalIsOpen = {
         modalAlterarReservaDataMsgIsOpen : true,
@@ -141,7 +135,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
             this.preencherMensagemFinal();
         })
         .catch((error) => {
-            console.log(error);
+            console.error(error);
         }).finally(() => {
             this.showSpinner = false;
             this.iniciarAcaoAlterarReserva = false;

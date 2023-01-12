@@ -82,7 +82,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
                     this.diferencaPontuacao = result.diferencaPontuacao;
                     this.msgAlteracao = result.msgAlteracao;
                     this.ativosDevolvidos = result.ativosDevolvidos;
-
                     if(!this.msgAlteracao)
                     {
                         this.showCloseButton = true;
@@ -95,6 +94,7 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
                 }
             })
             .catch(error => {
+                console.error('erro:', error);
                 this.showCloseButton = true;
             })
             .finally(() => {
@@ -147,8 +147,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
  
 
     criadorEventosModal() {
-        console.log(this.editarCheckinCheckout);
-        console.log(this.modalEditarHospedesIsOpen);
         const modalEvents = new CustomEvent('botaoalteradataevent', {
             detail: {
                 editarCheckinCheckout : this.editarCheckinCheckout

@@ -8,8 +8,6 @@ export default class ListarMinhasReservasOmnibees extends LightningElement {
     
     handleClick(event) {
         this.numeroReserva = event.target.dataset.reserva;
-        console.log('minhasReservas ' + JSON.stringify(this.minhasReservas));
-        console.log('Chamar modal!');
         this.dispararEventoDeSelecaoDeReserva();
     }
 

@@ -75,9 +75,6 @@ const tokenizarCartaoDeCredito = async (dadosPagina, spinner, eventDispatcher) =
         spinner.mostrarSpinner = false;
         error.json()
         .then(body => { 
-            console.log("Falha ao tokenizar cartão de crédito:");
-            console.log(body);
-
             let mensagemErro = "";
             if(body && body.errors) {
                 body.errors.forEach(param => {
@@ -116,7 +113,6 @@ const obterDataAtual = () => {
     let currentMonth = new Date().getMonth();
     let currentDay = new Date().getDate();
     let today = new Date(currentYear, currentMonth, currentDay);
-    console.log('HOJE' + today);
     return today;
 }
 
