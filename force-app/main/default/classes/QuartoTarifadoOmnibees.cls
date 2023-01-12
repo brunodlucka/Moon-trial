@@ -1,17 +1,17 @@
 public class QuartoTarifadoOmnibees {
+
     private Integer idDaTarifa;
     private Integer idDoQuarto;
     private Integer quantidadeDeQuartos;
     private Datetime dataDeCheckIn;
     private Datetime dataDeCheckOut;
-    //DEFEITO 2431555 - Kaiser - 30/08/2022 - inicio 
     private String politica;
     private String regimeAlimentacao;
-    //DEFEITO 2431555 - Kaiser - 30/08/2022 - final
     private Integer quantidadeDeAdultos;
     private Integer quantidadeDeCriancas;
     private Boolean amountIncludingMarkup;
     private Boolean amountIsPackage;
+    private Integer roomStayCandidateRPH;
 
     public void definirIdDaTarifa (Integer idDaTarifa) {
         this.idDaTarifa = idDaTarifa;
@@ -63,6 +63,14 @@ public class QuartoTarifadoOmnibees {
         this.dataDeCheckOut = dataDeCheckOut;
     }
 
+    public void definirRoomStayCandidateRPH(Integer roomStayCandidateRPH) {
+        this.roomStayCandidateRPH = roomStayCandidateRPH;
+    }
+
+    public Integer obterRoomStayCandidateRPH() {
+        return this.RoomStayCandidateRPH;
+    }
+
     public Datetime obterDataDeCheckIn() {
         return this.dataDeCheckIn;
     }
@@ -71,7 +79,6 @@ public class QuartoTarifadoOmnibees {
         return this.dataDeCheckOut;
     }
 
-    //DEFEITO 2449699 - Daniel Fehnle - 20/10/2022
     public void definirQuantidadeDeAdultos(Integer quantidadeDeAdultos)
     {
         this.quantidadeDeAdultos = quantidadeDeAdultos;
@@ -111,5 +118,4 @@ public class QuartoTarifadoOmnibees {
     {
         return amountIsPackage;
     } 
-    //DEFEITO 2449699 - Daniel Fehnle - 20/10/2022 - Final
 }

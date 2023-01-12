@@ -7,6 +7,7 @@ import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnib
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 const MESSAGE_CARENCIA = 'Cliente em período de carência. Para liberar a marcação será necessário antecipar parcelas futuras';
 const MESSAGE_ERRO = 'Erro, entre em contato com o Administrador do Sistema.';
+
 export default class ListagemDeQuartosOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione um quarto.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro.';
@@ -366,7 +367,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         const childs = event.target.dataset.recordChilds;
         const adults = event.target.dataset.recordAdults;
         const rph = event.target.dataset.recordRph;
-        const regimeAlimentacao = event.target.dataset.recordAlimentacao;
         const indiceQuarto = this.quartosEscolhidos.findIndex(quartoEscolhido => {
             return quartoEscolhido.roomId == idQuarto;
         });
