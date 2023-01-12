@@ -38,6 +38,8 @@ export default class TelaDeResgateDiarias extends LightningElement
     @api mostrarDetalhesDoHotelOmnibees
     modo = 2;
     naoAceitouAcordo = true;
+    activeSections = ['A'];
+    activeSectionsMessage = '';
 
     hospedesAdultos;
     hospedesCriancas;
@@ -290,6 +292,18 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.hospedesAdultos = hospede.adulto;
         this.hospedesCriancas = hospede.crianca;
         this.quantidadeQuartos = this.hospedes.length;
+    }
+
+    handleSectionToggle(event) {
+        const openSections = event.detail.openSections;
+        console.log('openSections ' + openSections);
+
+        if (openSections.length === 0) {
+            this.activeSectionsMessage = 'All sections are closed';
+        } else {
+            this.activeSectionsMessage =
+                'Open sections: ' + openSections.join(', ');
+        }
     }
 
     get hotelLink() {
