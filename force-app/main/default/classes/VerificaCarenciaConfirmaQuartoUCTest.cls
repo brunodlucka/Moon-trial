@@ -151,50 +151,5 @@ public  class VerificaCarenciaConfirmaQuartoUCTest {
 
         System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosInferior, 'MsgErro: '+msgErro);
     }
-    
-    //@isTest
-    static void qtdQuartoMaiorQtdHospedes() 
-    {     
-        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO();      
-        entrada.quantidadeDeQuartos = 3;
-        String msgErro;
 
-        Test.startTest();
-        try
-        {
-            Boolean emCarencia = new VerificaCarenciaConfirmaQuartoUseCase().estaEmCarencia(entrada);
-        }catch(Exception ex)
-        {
-            msgErro = ex.getMessage();
-        }
-        Test.stopTest();
-
-        System.assertEquals(msgErro, Label.msgQuantidadeDeQuartosSelecionadosSuperior, 'MsgErro: '+msgErro);
-    }
-    
-    //@isTest
-    static void qtdDeHospedesDiferenteDaPesquisa() 
-    {     
-        VerificaCarenciaConfirmaQuartoController.EntradaDTO entrada = configurarEntradaDTO(); 
-        VerificaCarenciaConfirmaQuartoController.TarifasDTO tarifa = new VerificaCarenciaConfirmaQuartoController.TarifasDTO();
-        tarifa.Adultos = 1;
-        tarifa.Criancas = 0;
-
-        VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO quarto = new VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO();
-        quarto.tarifas = new List<VerificaCarenciaConfirmaQuartoController.TarifasDTO>{tarifa};
-        entrada.quartosSelecionados = new List<VerificaCarenciaConfirmaQuartoController.QuartosEscolhidosDTO>{quarto};
-        String msgErro;
-
-        Test.startTest();
-        try
-        {
-            Boolean emCarencia = new VerificaCarenciaConfirmaQuartoUseCase().estaEmCarencia(entrada);
-        }catch(Exception ex)
-        {
-            msgErro = ex.getMessage();
-        }
-        Test.stopTest();
-
-        System.assertEquals(msgErro, Label.msgQuantidadeDeHospedesDiferenteDaPesquisada, 'MsgErro: '+msgErro);
-    }
 }
