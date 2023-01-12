@@ -10,7 +10,7 @@ import obtemIdRecordType from '@salesforce/apex/ResgateMinhasReservasController.
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import { loadStyle } from 'lightning/platformResourceLoader';
- 
+
 export default class FiltroListagemMinhasReservas extends LightningElement {
   @track labels = label;
   @track numeroDaReservaFiltro = '';
@@ -24,7 +24,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   @track searchOptions;
   carregouLightningCalendarCss = false;
 
-  @wire(obtemIdRecordType)  
+  @wire(obtemIdRecordType)
   responseObtemIdRecordType({data}) {
       if (data) {
         this.idRecordType = data;
@@ -39,11 +39,11 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     if(data) {
       this.searchOptions = [ { label: '', value: '', selected: true }, ...data.values ];
     } else if(error){
-      console.log( error.body.message);
+      console.error( error.body.message);
     }
-    
-  }; 
-  
+
+  };
+
   connectedCallback() {
     this.buscaReservasBanco();
     this.verificarTipoDeTela();
@@ -62,7 +62,6 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     ])
     .then(() => {
       this.carregouLightningCalendarCss = true;
-      console.log('Carregou >>> ' + this.carregouLightningCalendarCss);
     })
     .catch((error) => {
         console.error('erro: ', error);
@@ -72,7 +71,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   handleNumeroDaReservaChange(event) {
     this.numeroDaReservaFiltro = event.detail.value;
     this.buttonIsDisabled();
-  } 
+  }
 
   handleSearchOptionChange(event) {
     this.statusDaReservaFiltro = event.detail.value;
@@ -120,7 +119,6 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
           this.eventoFiltroReservas(response.minhasReservas);
           toastErro(this.labels.MensagemSemReservas, this);
       } else {
-        console.log(response);
         this.eventoFiltroReservas(response.minhasReservas);
       }
     }).catch((error) => {
@@ -153,7 +151,7 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
     this.btnFiltroIsDisabled = true;
     this.dataFimIsDisabled = true;
   }
-  
+
   exibirBotaoLimparFiltro() {
     this.definirClasseCssBotaoLimparFiltro('slds-button btn-show');
   }
@@ -163,7 +161,6 @@ export default class FiltroListagemMinhasReservas extends LightningElement {
   }
 
   definirClasseCssBotaoLimparFiltro(classe) {
-    console.log(classe);
     this.template.querySelector('[data-id="divblock"]').className = classe;
   }
 

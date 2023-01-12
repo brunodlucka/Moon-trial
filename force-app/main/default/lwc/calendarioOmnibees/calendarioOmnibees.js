@@ -1,5 +1,5 @@
 import { api, LightningElement, track} from "lwc";
-import { toastAviso, toastErro } from 'c/showToast';
+import {toastErro } from 'c/showToast';
 import { obterDataAtual, converterParaFormatoAmericano, addDays} from 'c/utils';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
@@ -26,16 +26,11 @@ export default class CalendarioOmnibess extends LightningElement {
     connectedCallback(){
 
         try {
-            console.log('camposParaPreenchimentoAutomaticoPesquisa >>> ' + JSON.stringify(this.camposParaPreenchimentoAutomaticoPesquisa));
             if(this.camposParaPreenchimentoAutomaticoPesquisa) {
                 this.datasNaVertical = true;
                 this.dataEntrada = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
                 this.dataSaida = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente);
-                console.log('dataEntrada que deveria ser preenchida automaticamente >>> ' + this.dataEntrada);
-
                 this.verificarTipoDeTela();
-
-                //console.log('dataSaida que deveria ser preenchida automaticamente >>> ' +this.dataSaida);
             }
             else{
                 this.datasNaVertical = false;
@@ -79,17 +74,10 @@ export default class CalendarioOmnibess extends LightningElement {
     inputCheckInChange(event){
         let dataSelecionada = new Date(event.target.value);
         this.dataEntrada = event.target.value;
-        //console.log('this.dataEntrada: ' + this.dataEntrada);
-
         let dataMinimaCheckOut = this.definirDataMinimaDeCheckout(dataSelecionada);
         let dataMaximaCheckOut = this.definirDataMaximaDeCheckout(dataSelecionada);
-        
-        //console.log('minCheckOut: ' + dataMinimaCheckOut);
-        //console.log('maxCheckOut: ' + dataMaximaCheckOut);
-        
         this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
         this.maxcheckout = converterParaFormatoAmericano(dataMaximaCheckOut);
-        //console.log('this.maxcheckout: ' + this.maxcheckout);
 
         let detail = {
             inputEntrada : this.dataEntrada, 
@@ -113,7 +101,6 @@ export default class CalendarioOmnibess extends LightningElement {
     }
 
     renderedCallback() {
-        console.log('lightningCalendarCss');
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
@@ -129,7 +116,6 @@ export default class CalendarioOmnibess extends LightningElement {
         if(this.dataEntrada) {
             return false;
         }
-
         return true;
     }
 }

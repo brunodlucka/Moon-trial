@@ -41,14 +41,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
         modalEditarData : false,
     };
 
-    connectedCallback()
-    {
-        console.log('>>>>>>>> this.quantidadeQuartos: '+this.quantidadeQuartos);
-        console.log('>>>>>>>> this.quantidadeCriancas: '+this.quantidadeCriancas);
-        console.log('>>>>>>>> this.quantidadeAdultos: '+this.quantidadeAdultos);
-        console.log('>>>>>>>> this.hotel: '+JSON.stringify(this.hotel));
-    }
-
     closeModalOnclick() {
         this.modalIsOpen.modalAlterarReservaIsOpen = false;
         this.modalIsOpen.modalEditarHospedesIsOpen = false;
@@ -78,7 +70,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
             {
                 this.msgAlteracao = null;
                 this.msgErro = null;
-                console.log('>>>>>>>>>> result: '+ JSON.stringify(result));
                 if(result.msgErro)
                 {
                     this.msgErro = result.msgErro;
@@ -91,8 +82,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
                     this.diferencaPontuacao = result.diferencaPontuacao;
                     this.msgAlteracao = result.msgAlteracao;
                     this.ativosDevolvidos = result.ativosDevolvidos;
-                    console.log('>>>>>>>>>>> result.ativosDevolvidos: '+result.ativosDevolvidos);
-
                     if(!this.msgAlteracao)
                     {
                         this.showCloseButton = true;
@@ -105,7 +94,7 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
                 }
             })
             .catch(error => {
-                console.log('erro 95 ', error);
+                console.error('erro:', error);
                 this.showCloseButton = true;
             })
             .finally(() => {
@@ -158,8 +147,6 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
  
 
     criadorEventosModal() {
-        console.log(this.editarCheckinCheckout);
-        console.log(this.modalEditarHospedesIsOpen);
         const modalEvents = new CustomEvent('botaoalteradataevent', {
             detail: {
                 editarCheckinCheckout : this.editarCheckinCheckout

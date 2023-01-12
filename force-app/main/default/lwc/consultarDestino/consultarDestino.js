@@ -50,7 +50,6 @@ export default class ConsultarDestino extends LightningElement {
         } else if (this.nomePesquisado == ""){
             this.mudarDestinoSelecionado(false);
         }
-        console.log('isDestinoSelecionado ' + this.isDestinoSelecionado());
     }
     
     disconnectedCallback() {
@@ -95,8 +94,7 @@ export default class ConsultarDestino extends LightningElement {
                 this.exibirListaExibicao(result);
             })
             .catch(error => {
-                //tratarErroInesperado(error, this, error.body.message);
-                console.log('error',error);
+                console.error('error',error);
             }).finally(()=>{
                 this.exibirListBoxHotelCidade = true;
             })

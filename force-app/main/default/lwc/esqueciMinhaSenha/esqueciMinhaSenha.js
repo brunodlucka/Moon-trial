@@ -3,7 +3,6 @@ import { NavigationMixin } from 'lightning/navigation';
 import {  mascaraCpf } from 'c/mascaras';
 import esqueciMinhaSenha from '@salesforce/apex/EsqueciMinhaSenhaController.executar';
 
-
 export default class EsqueciMinhaSenha extends NavigationMixin(LightningElement) {
 
     @api inputColor;
@@ -92,7 +91,6 @@ export default class EsqueciMinhaSenha extends NavigationMixin(LightningElement)
         })
         .catch(error => {
             console.error('erro: ' + error);
-            console.log('erro >>>> ' + JSON.stringify(error));
         })
     }
 
@@ -114,5 +112,4 @@ export default class EsqueciMinhaSenha extends NavigationMixin(LightningElement)
             console.error('erro: ' + error);
         }
     }
-
 }

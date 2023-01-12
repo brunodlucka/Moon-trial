@@ -13,15 +13,13 @@ export default class ConsultaSerasa extends LightningElement {
     }
 
     obterInformacoesDoSerasa() {
-        console.log('RECORD: ' +this.recordId);
         this.loadSpinner = true;
         obterInformacoesDoSerasa({Id : this.recordId})
         .then(result => {
             this.dadosSerasa = result;
-            console.log('Eduardo: ' + JSON.stringify(this.dadosSerasa));
             this.carregouDados = true;
         }).catch(error => {
-            console.log('ERRO:' + error);
+            console.error('ERRO:' + error);
         }).finally(() => {
             this.loadSpinner = false;
         });

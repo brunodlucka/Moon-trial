@@ -193,19 +193,16 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
                 this.reservas[i].criancas.pop();
             }
         }
-        
         this.dispararEventoDeSelecaoDeQuarto();
     }
 
     handleIncrementChild(event) {
         const numeroDaCrianca = this.counterCrianca++;
-
         const reservaId = event.target.dataset.reservaId;
 
         for (let i = 0; i < this.reservas.length; i++) {
             if (reservaId == this.reservas[i].number) {
                 this.reservas[i].crianca++;
-
                 this.reservas[i].criancas.push({
                     numero: numeroDaCrianca
                 });
@@ -220,14 +217,11 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         this.counterAdulto++;
 
         let reserva = {};
-        //reserva.quarto = this.counterQuarto;
         reserva.adulto = 1;
         reserva.crianca = 0;
         reserva.criancas = [];
         this.reservas.push(reserva);
         this.gerarIndice();
-        console.log('Reservas: ' + JSON.stringify(this.reservas));
-        
         this.dispararEventoDeSelecaoDeQuarto();
     }
 
@@ -238,18 +232,14 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
             for (let i = 0; i < this.reservas.length; i++) {
                 if (reservaId == this.reservas[i].number) {
                     reserva = this.reservas.slice(i);
-                    this.counterAdulto = this.counterAdulto - reserva[0].adulto;//subtraindo quantidade de adultos selecionados
-                    this.counterCrianca = this.counterCrianca - reserva[0].crianca;//subtraindo quantidade de crianças selecionadas
+                    this.counterAdulto = this.counterAdulto - reserva[0].adulto;
+                    this.counterCrianca = this.counterCrianca - reserva[0].crianca;
                     this.reservas.splice(i, 1);
                     this.counterQuarto--;
                     this.gerarIndice();
-                    // this.reservas.forEach((reserva, index) =>{
-                    //     reserva.number = index + 1;
-                    // });
                 }
             }
         }
-        
         this.dispararEventoDeSelecaoDeQuarto();
     }
 
@@ -261,7 +251,6 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         let labelAdulto = parseInt(this.counterAdulto) > 1 ? ' adultos - ' : ' adulto - '; 
         let labelCrianca = parseInt(this.counterCrianca) > 1  ? ' crianças - ' : ' criança - ';
         let labelQuarto = parseInt(this.counterQuarto) > 1  ? ' quartos' : ' quarto';
-
         return this.counterAdulto + labelAdulto + this.counterCrianca + labelCrianca + this.counterQuarto + labelQuarto;
     }
 }

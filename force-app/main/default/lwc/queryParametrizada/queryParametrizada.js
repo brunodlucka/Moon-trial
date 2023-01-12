@@ -58,7 +58,7 @@ export default class QueryParametrizada extends LightningElement {
             })
             .catch(error => {
                 this.error = error;
-                console.log('erro => '+this.error.body.message);
+                console.error('erro => '+this.error.body.message);
                 this.valor = 'Ocorreu um erro, contate o administrador.'
                 this.mostrarSpinner = false;
             });
@@ -71,7 +71,7 @@ export default class QueryParametrizada extends LightningElement {
             })
             .catch(error => {
                 this.error = error;
-                console.log('erro => '+this.error.body.message);
+                console.error('erro => '+this.error.body.message);
                 this.valor = 'Ocorreu um erro, contate o administrador.'
                 this.mostrarSpinner = false;
             });
@@ -90,7 +90,7 @@ export default class QueryParametrizada extends LightningElement {
         .catch(error => {
             this.error = error;
             this.mostrarData = false;
-            console.log('erro => '+this.error.body.message);
+            console.error('erro => '+this.error.body.message);
             this.data = 'Ocorreu um erro, contate o administrador.'
             this.mostrarSpinner = false;
         });
