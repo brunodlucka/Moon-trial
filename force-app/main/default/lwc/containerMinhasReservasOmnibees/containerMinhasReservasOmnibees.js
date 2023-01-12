@@ -41,7 +41,6 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
     }
 
     connectedCallback() {
-        console.log('idDoCaso ' + this.recordId);
         this.definirTela(TELA_INICIAL);
         this.verificarTipoDeTela();
     }
@@ -77,7 +76,6 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
 
     handleMinhasReservas(event) {
         this.minhasReservas = event.detail;
-        console.log('this.minhasReservas ' + JSON.stringify(this.minhasReservas))
         this.obterInformacoesDaTela();
         this.carregouDados = true;
     }
@@ -88,7 +86,6 @@ export default class ContainerMinhasReservasOmnibees extends NavigationMixin(Lig
 
     reservaSelecionada(event) {
         this.numeroDaReserva = event.detail.numeroReserva;
-        console.log('this.numeroDaReserva ' + this.numeroDaReserva);
         this.definirTela(TELA_CONSULTA_RESERVAS);
     }
 

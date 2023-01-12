@@ -90,7 +90,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             this.idDoCaso = this.informacoesDaReserva.Caso__c;
         } 
         catch(error) {
-            console.log('erro 79 ', error);
+            console.error('erro 79 ', error);
             toastErro('Erro inesperado', this, error);
         }
     }
@@ -121,7 +121,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             this.assinaturasAtivasDTO = result;
         })
         .catch(error => {
-            console.log('erro 95 ', error);
+            console.error('erro 95 ', error);
             toastErro('Erro inesperado', this, error);
         }).finally(() => {
             this.loadSpinner = false;
@@ -129,7 +129,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     }
 
     handleDecrement(event) {
-      
         this.verificarBotoesHabilitadosOuDesabilitados();
 
         let assinaturaId = event.target.dataset.id;
@@ -161,7 +160,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
 
         if(isIncremento) {
             if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
-                //toastAviso(MAXIMO_DIARIAS_MSG, this);
                 let iconeBotaoSomar = event.target; 
                 this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
             }
@@ -215,8 +213,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         this.calcularTotalAssinaturasSelecionadas();
     }
     
-    verificarCheckboxDeAcordoDiarias()
-    {
+    verificarCheckboxDeAcordoDiarias() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
 
         if(this.pontosSuficientesReserva){
@@ -236,7 +233,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         });
     }
  
-    verificarBotaoConfirmarReserva(){
+    verificarBotaoConfirmarReserva() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
         this.naoAceitouAcordo = !checkbox.checked;
     }
@@ -291,7 +288,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             this.checkout = this.formatarData(this.checkout);
             this.checkin = this.formatarData(this.checkin);
         } catch (erro) {
-            console.log('erro 263 ', erro);
+            console.error('erro 263 ', erro);
             toastErro("Erro inesperado", this, erro);
         }
     }
@@ -303,7 +300,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             mes  = (data.getMonth()+1).toString().padStart(2, '0'),
             ano  = data.getFullYear();
         let convertTexto = dia+"/"+mes+"/"+ano;
-        
         return convertTexto;
     }
 }
