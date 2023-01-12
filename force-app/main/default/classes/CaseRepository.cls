@@ -19,6 +19,7 @@ public class CaseRepository extends AbstractRepository {
                 Account.Marcacao_De_Reserva_Em_Processamento__c,
                 Assinatura__c,
                 Assinatura_Gerada__c,
+                Ciclos_descontados__c,
                 ContactId,
                 Credito__c,
                 Protocolo__c,
