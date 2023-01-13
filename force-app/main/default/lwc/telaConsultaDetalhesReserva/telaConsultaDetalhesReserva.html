@@ -186,7 +186,7 @@
                                                 <template for:each={quarto.tarifas} for:item="tarifa" for:index="index">
                                                     <li key={tarifa}>
                                                     <lightning-layout class="divTarifas list-firt slds-grid slds-wrap">
-                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
                                                                     <div if:false={quarto.TemCrianca} class="slds-grid slds-wrap">
                                                                         <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
                                                                             <div class="slds-col iconeHospedes">
@@ -232,7 +232,7 @@
                                                                         </div>
                                                                     </div>
                                                             </lightning-layout-item>
-                                                            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
+                                                            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium">
                                                                 <template if:true={tarifa.reembolsavel}>
                                                                         <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
@@ -409,7 +409,7 @@
                                                 <template for:each={quarto.tarifas} for:item="tarifa" for:index="index">
                                                     <li key={tarifa}>
                                                     <lightning-layout class="divTarifas list-firt slds-grid slds-wrap">
-                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="6" large-device-size="6">
+                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
                                                                     <!-- <div class="slds-grid slds-wrap">
                                                                         <div class="slds-col iconeHospedes">
                                                                             <template for:each={quarto.ocupacaoMaxima} for:item="pessoa">
@@ -468,7 +468,7 @@
                                                                         </div>
                                                                     </div>
                                                             </lightning-layout-item>
-                                                            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="6" large-device-size="6"
+                                                            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium">
                                                                 <template if:true={tarifa.reembolsavel}>
                                                                         <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
