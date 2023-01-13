@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Caso_Flow_Atualiza_proprietario_caso_finalizado</members>
-		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Oportunidade_Flow_Nova_Oportunidade</members>
-		<members>Oportunidade_Subflow_Atualizar_data_do_parecer_analise</members>
-		<members>Resgate_Flow_Botao_Ressarcimento_de_Hotel</members>
+		<members>Preenchimento_do_Limite_de_Credito_na_Conta</members>
 		<name>Flow</name>
 	</types>
 	<version>55.0</version>
