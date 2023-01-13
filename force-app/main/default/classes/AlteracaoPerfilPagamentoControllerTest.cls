@@ -163,25 +163,18 @@
         
         Test.startTest();
         System.runAs(u){
-            Try{
-                dados = AlteracaoPerfilPagamentoController.obterInformacoesDoPerfilDePagamento();
-                System.assert(false);
-            }catch(Exception e){
-                System.assert(true);
-            }
+            dados = AlteracaoPerfilPagamentoController.obterInformacoesDoPerfilDePagamento();
+            System.assert(dados == null);
         }
         Test.stopTest();
     }
     
     @isTest static void falhaObterInformacoesUsuarioDeslogadoTest(){
-        
+        AlteracaoPerfilPagamentoController.DadosAlteracaoDTO dados;
+
         Test.startTest();
-        Try{
-            AlteracaoPerfilPagamentoController.obterInformacoesDoPerfilDePagamento();
-            System.assert(false);
-        }catch(Exception e){
-            System.assert(true);
-        }
+        dados = AlteracaoPerfilPagamentoController.obterInformacoesDoPerfilDePagamento();
+        System.assert(dados == null);
         Test.stopTest();
     }
     
