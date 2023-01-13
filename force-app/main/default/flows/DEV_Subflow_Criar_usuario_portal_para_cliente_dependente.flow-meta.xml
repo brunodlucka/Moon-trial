@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
+    <decisions>
+        <name>Dependente</name>
+        <label>Dependente</label>
+        <locationX>73</locationX>
+        <locationY>328</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Dependented</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dependente</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Perfil_de_Dependente_Comunidade</targetReference>
+            </connector>
+            <label>Dependente</label>
+        </rules>
+    </decisions>
     <description>05/09/2022 - Gabriel Oliveira
 Incluída busca do perfil Dependente Comunidade.</description>
     <environments>Default</environments>
@@ -182,7 +204,7 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <locationX>50</locationX>
         <locationY>50</locationY>
         <connector>
-            <targetReference>Obter_Perfil_de_Dependente_Comunidade</targetReference>
+            <targetReference>Dependente</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -196,5 +218,5 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <recordTriggerType>Create</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
 </Flow>
