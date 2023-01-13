@@ -2,29 +2,51 @@
     @testSetup static void setup(){
         User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE  Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
         User u;
+        List<User> lstUser;
         Account acc;
         System.runAs(UserWithRole){
             acc = TestUtils.criarConta(true);
             acc.Numero_do_Documento_1__c = '39137050826';
             update acc;
-            Contact c = TestUtils.criarContato(acc, true);
             
-            u = new User(
-                FirstName = 'TestFN2',
-                LastName = 'TestLN2',
-                Email = 'testsf2@invalid.com',
-                ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
-                Username = 'testsf2vjkf2@invalidtest.com',
-                Title = 'TestTitle',
-                Alias = 'TeA2',
-                TimeZoneSidKey = 'America/Sao_Paulo',
-                LanguageLocaleKey = 'pt_BR',
-                LocaleSidKey = 'pt_BR',
-                EmailEncodingKey = 'UTF-8',
-                ContactId = c.Id,
-                isActive = true
-            );
-            insert u;
+            Contact c = TestUtils.criarContato(acc, true);
+            lstUser = [SELECT Id FROM User WHERE ContactId =: c.Id];
+            
+            if (lstUser.isEmpty()) {
+                u = new User(
+                    FirstName = 'TestFN2',
+                    LastName = 'TestLN2',
+                    Email = 'testsf2@invalid.com',
+                    ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id,
+                    Username = 'testsf2vjkf2@invalidtest.com',
+                    Title = 'TestTitle',
+                    Alias = 'TeA2',
+                    TimeZoneSidKey = 'America/Sao_Paulo',
+                    LanguageLocaleKey = 'pt_BR',
+                    LocaleSidKey = 'pt_BR',
+                    EmailEncodingKey = 'UTF-8',
+                    ContactId = c.Id,
+                    isActive = true
+                );
+                insert u;                
+            } else {
+                u = lstUser[0];
+                u.FirstName = 'TestFN2';
+                u.LastName = 'TestLN2';
+                u.Email = 'testsf2@invalid.com';
+                u.ProfileId = [SELECT id FROM Profile WHERE UserLicense.Name LIKE '%Community%' LIMIT 1].Id;
+                u.Username = 'testsf2vjkf2@invalidtest.com';
+                u.Title = 'TestTitle';
+                u.Alias = 'TeA2';
+                u.TimeZoneSidKey = 'America/Sao_Paulo';
+                u.LanguageLocaleKey = 'pt_BR';
+                u.LocaleSidKey = 'pt_BR';
+                u.EmailEncodingKey = 'UTF-8';
+                u.ContactId = c.Id;
+                u.isActive = true;  
+                
+                update u;
+            }
         }
         
         System.runAs(u){
