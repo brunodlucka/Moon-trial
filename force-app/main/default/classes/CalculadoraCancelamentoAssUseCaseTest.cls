@@ -21,7 +21,6 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
-
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -93,6 +92,11 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
 
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;
     }
 
     @isTest
@@ -115,9 +119,9 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         System.assertEquals(0, resultado.cicloAtual);
         System.assertEquals(12, resultado.totalCiclos);
         System.assertEquals(6, resultado.ciclosPagos);
-        System.assertEquals(421.26, resultado.multaNaoCompensatoria.setScale(2));
+        System.assertEquals(631.89, resultado.multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, resultado.multaPermanenciaMinima);
-        System.assertEquals(136.14, resultado.saldoFinal.setScale(2));
+        System.assertEquals(-74.49, resultado.saldoFinal.setScale(2));
         System.assertEquals(1778.70, resultado.valorPago);
         System.assertEquals(1221.30, resultado.debitosPendentes);
     }
@@ -141,10 +145,10 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         System.assertEquals(0, resultado.cicloAtual);
         System.assertEquals(12, resultado.totalCiclos);
         System.assertEquals(6, resultado.ciclosPagos);
-        System.assertEquals(421.26, resultado.multaNaoCompensatoria.setScale(2));
+        System.assertEquals(631.89, resultado.multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, resultado.multaPermanenciaMinima);
         System.assertEquals(250, resultado.multaAdesao);
-        System.assertEquals(-113.86, resultado.saldoFinal.setScale(2));
+        System.assertEquals(-324.49, resultado.saldoFinal.setScale(2));
         System.assertEquals(1778.70, resultado.valorPago);
         System.assertEquals(1221.30, resultado.debitosPendentes);
     }
@@ -171,10 +175,10 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         System.assertEquals(0, resultado.cicloAtual);
         System.assertEquals(12, resultado.totalCiclos);
         System.assertEquals(6, resultado.ciclosPagos);
-        System.assertEquals(421.26, resultado.multaNaoCompensatoria.setScale(2));
+        System.assertEquals(631.89, resultado.multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, resultado.multaPermanenciaMinima);
         System.assertEquals(0, resultado.multaAdesao);
-        System.assertEquals(136.14, resultado.saldoFinal.setScale(2));
+        System.assertEquals(-74.49, resultado.saldoFinal.setScale(2));
         System.assertEquals(1778.70, resultado.valorPago);
         System.assertEquals(1221.30, resultado.debitosPendentes);
     }
