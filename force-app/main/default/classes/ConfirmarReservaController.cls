@@ -4,6 +4,7 @@
  *            (US 2392213 - Omnibees - Tela de resgate de diárias - Confirmar reserva)
  * @Data: 12/08/2022
  */
+
 public without sharing class ConfirmarReservaController 
 {
     @AuraEnabled
@@ -269,17 +270,13 @@ public without sharing class ConfirmarReservaController
 
             quartoTarifado.definirIdDaTarifa(quartoEscolhidoDTO.idDaTarifa);
             quartoTarifado.definirIdDoQuarto(quartoEscolhidoDTO.idDoQuarto);
-            
-    		//DEFEITO 2431555 - Kaiser - 30/08/2022 - inicio
             quartoTarifado.definirPolitica(quartoEscolhidoDTO.politica);
             quartoTarifado.definirRegimeAlimentacao(quartoEscolhidoDTO.regimeAlimentacao);
             quartoTarifado.definirQuantidadeDeQuartos(quartoEscolhidoDTO.quantidade);
-    		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final
-    		
-            quartoTarifado.definirQuantidadeDeAdultos(quartoEscolhidoDTO.adultos);
-            quartoTarifado.definirQuantidadeDeCriancas(quartoEscolhidoDTO.criancas);
-            quartoTarifado.definirAmountIncludingMarkup(quartoEscolhidoDTO.amountIncludingMarkup);
-            quartoTarifado.definirAmountIsPackage(quartoEscolhidoDTO.amountIsPackage);
+            quartoTarifado.definirRoomStayCandidateRPH(quartoEscolhidoDTO.roomStayCandidateRPH);
+            quartoTarifado.definirQuantidadeDeAdultos(quartoEscolhidoDTO.qtdAdultos);
+            quartoTarifado.definirQuantidadeDeCriancas(quartoEscolhidoDTO.qtdCriancas);
+	
             quartosTarifados.add(quartoTarifado);
         }
 
@@ -375,15 +372,14 @@ public without sharing class ConfirmarReservaController
 
     public class QuartosEscolhidosDTO
     {
-        @AuraEnabled public Integer idDoQuarto            {get; set;}
-        @AuraEnabled public Integer idDaTarifa            {get; set;}
-        @AuraEnabled public Integer quantidade            {get; set;}
-        @AuraEnabled public String  politica              {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
-        @AuraEnabled public String  regimeAlimentacao     {get; set;}	//DEFEITO 2431555 - Kaiser - 30/08/2022
-        @AuraEnabled public Integer adultos               {get; set;}
-        @AuraEnabled public Integer criancas              {get; set;}
-        @AuraEnabled public Boolean amountIncludingMarkup {get; set;}
-        @AuraEnabled public Boolean amountIsPackage       {get; set;}
+        @AuraEnabled public Integer idDoQuarto           {get; set;}
+        @AuraEnabled public Integer idDaTarifa           {get; set;}
+        @AuraEnabled public Integer quantidade           {get; set;}
+        @AuraEnabled public String  politica             {get; set;}
+        @AuraEnabled public String  regimeAlimentacao    {get; set;}
+        @AuraEnabled public Integer roomStayCandidateRPH {get; set;}
+        @AuraEnabled public Integer qtdAdultos           {get; set;}
+        @AuraEnabled public Integer qtdCriancas          {get; set;}
     }
 
     public class ConfirmarReservaControllerException extends Exception {}    

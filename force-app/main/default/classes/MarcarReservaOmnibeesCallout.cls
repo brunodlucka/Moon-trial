@@ -1,4 +1,5 @@
 public class MarcarReservaOmnibeesCallout {
+
     private Log log = new Log();
 
     public MarcarReserveOmnibeesResponse marcar (Input entrada) {
@@ -237,48 +238,6 @@ public class MarcarReservaOmnibeesCallout {
                 }
             }
 
-            // for (HospedesOmnibees hospedesDoQuarto : entrada.obterHospedesNomeadosDosQuartos()) {
-            //     for (Integer indiceDoAdulto = 0; indiceDoAdulto < hospedesDoQuarto.getAdultos(); indiceDoAdulto++) {
-            //         Integer currentResGuestRPH = resGuestRPH++;
-
-            //         OmnibeesData.ResGuest resGuest = new OmnibeesData.ResGuest();
-
-            //         resGuest.setPrimaryIndicator(false);
-            //         resGuest.setAgeQualifyingCode(OmnibeesData.AGE_QUALIFY_CODE_ADULT);
-                    
-            //         resGuest.setResGuestRPH(currentResGuestRPH);
-
-            //         resGuest.setProfiles(criarProfiles('Adulto ' + currentResGuestRPH));
-
-            //         resGuests.add(resGuest);
-            //     }
-
-            //     for (CriancaOmnibees crianca : hospedesDoQuarto.getCriancas()) {
-            //         Integer currentResGuestRPH = resGuestRPH++;
-
-            //         OmnibeesData.ResGuest resGuest = new OmnibeesData.ResGuest();
-
-            //         resGuest.setPrimaryIndicator(false);
-            //         resGuest.setAgeQualifyingCode(OmnibeesData.AGE_QUALIFY_CODE_CHILD);
-                    
-            //         resGuest.setAge(crianca.getIdade());
-            //         resGuest.setResGuestRPH(currentResGuestRPH);
-                    
-            //         resGuest.setProfiles(criarProfiles('Criança ' + currentResGuestRPH));
-
-            //         resGuests.add(resGuest);
-            //     }
-            // }
-
-            // String nomeDoHospedePrincipal = entrada.obterNomeDoHospedePrincipal();
-
-            // if (resGuests.size() > 0) {
-            //     OmnibeesData.ResGuest hospedePrincipal = resGuests[0];
-
-            //     hospedePrincipal.setPrimaryIndicator(true);
-            //     hospedePrincipal.setProfiles(criarProfiles(nomeDoHospedePrincipal));
-            // }
-
             return resGuests;
         }
 
@@ -395,6 +354,7 @@ public class MarcarReservaOmnibeesCallout {
                 HospedesNomeadosOmnibees hospedesNomeadosDoQuarto = hospedesNomeadosDosQuartos[indice];
 
                 OmnibeesData.RoomStay roomStay = criarRoomStay(quartoParaReserva, hospedesNomeadosDoQuarto);
+                roomStay.RPH = indice;
 
                 roomStays.add(roomStay);
             }
@@ -530,7 +490,7 @@ public class MarcarReservaOmnibeesCallout {
 
         public Decimal obterValor() {
             return HotelReservationsType.HotelReservations[0].ResGlobalInfo.Total.AmountAfterTax;
-        }   
+        }
 
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */

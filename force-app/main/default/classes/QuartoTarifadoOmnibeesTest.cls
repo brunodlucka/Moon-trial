@@ -14,6 +14,8 @@ public class QuartoTarifadoOmnibeesTest {
         qto.definirQuantidadeDeCriancas(1);
         qto.definirAmountIncludingMarkup(false);
         qto.definirAmountIsPackage(false);
+        qto.definirRoomStayCandidateRPH(0);
+        qto.definirQuantidadeDeQuartos(1);
             
         System.assertEquals(DateTime.newInstance(2022, 1, 31, 14, 0, 0), qto.obterDataDeCheckIn());
         System.assertEquals(DateTime.newInstance(2022, 2, 1, 14, 0, 0), qto.getDataDeCheckout());
@@ -25,5 +27,7 @@ public class QuartoTarifadoOmnibeesTest {
         System.assertEquals(false, qto.obterAmountIsPackage());
         System.assertEquals(2, qto.obterQuantidadeDeAdultos());
         System.assertEquals(1, qto.obterQuantidadeDeCriancas());
+        System.assertEquals(1, qto.obterQuantidadeDeQuartos());
+        System.assertEquals(0, qto.obterRoomStayCandidateRPH());
     }
 }

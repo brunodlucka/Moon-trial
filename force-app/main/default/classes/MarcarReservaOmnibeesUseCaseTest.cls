@@ -179,6 +179,9 @@ public class MarcarReservaOmnibeesUseCaseTest {
         quartoTarifado.definirQuantidadeDeCriancas(2);
         quartoTarifado.definirAmountIncludingMarkup(true);
         quartoTarifado.definirAmountIsPackage(false);
+        quartoTarifado.definirQuantidadeDeAdultos(2);
+        quartoTarifado.definirQuantidadeDeCriancas(2);
+		quartoTarifado.definirRoomStayCandidateRPH(0);
 
         return quartoTarifado;
     }
