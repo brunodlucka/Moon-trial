@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <description>14/12/21 - Léo Araujo
+Flow para que, quando o Limite de Crédito for preenchido na Oportunidade, esse Limite seja refletido no campo Limite de Crédito da Conta relacionada.</description>
+    <environments>Default</environments>
+    <interviewLabel>Preenchimento do Limite de Crédito na Conta {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Preenchimento do Limite de Crédito na Conta</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Preencher_Limite_de_Credito_na_Conta</name>
+        <label>Preencher Limite de Crédito na Conta</label>
+        <locationX>174</locationX>
+        <locationY>422</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Data_Ulitma_Analise_Credito__c</field>
+            <value>
+                <elementReference>$Record.Data_da_Analise__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Limite_de_Credito__c</field>
+            <value>
+                <elementReference>$Record.Limite_de_Credito__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Preencher_Limite_de_Credito_na_Conta</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Limite_de_Credito__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
