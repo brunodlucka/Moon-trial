@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <decisions>
+        <name>Criado_ou_Atualizado</name>
+        <label>Criado ou Atualizado</label>
+        <locationX>402</locationX>
+        <locationY>455</locationY>
+        <defaultConnector>
+            <targetReference>Parecer_do_analista_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>Criado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>VerificaUsuario</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Fase_igual_a_Fechado_Ganho</name>
+        <label>Fase igual a Fechado Ganho?</label>
+        <locationX>622</locationX>
+        <locationY>911</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>VERDADEIRO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fechado Ganho</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_Data_Inicial_da_Cotacao</targetReference>
+            </connector>
+            <label>VERDADEIRO</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Flow_Habilitado</name>
+        <label>Flow Habilitado?</label>
+        <locationX>710</locationX>
+        <locationY>335</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>SIM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.TriggerFlow__c.Oportunidade_Flow__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Criado_ou_Atualizado</targetReference>
+            </connector>
+            <label>SIM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Parecer_do_analista_alterado</name>
+        <label>Parecer do analista alterado</label>
+        <locationX>622</locationX>
+        <locationY>575</locationY>
+        <defaultConnector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_alterado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parecer_do_Analista__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Oportunidade_Subflow_Atualizar_data_do_parecer_analise</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>22/12/2022 - Vitor Nishida
+Verifica o perfil do usuário.</description>
+        <name>VerificaUsuario</name>
+        <label>VerificaUsuario</label>
+        <locationX>182</locationX>
+        <locationY>575</locationY>
+        <defaultConnector>
+            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não parceiro</defaultConnectorLabel>
+        <rules>
+            <name>Parceiro</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Owner.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiros de Negócios</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtualizaOportunidadeCriada</targetReference>
+            </connector>
+            <label>Parceiro</label>
+        </rules>
+    </decisions>
+    <description>27/09/21 - Gabriel Oliveira
+Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade
+
+
+26/12/2022 - Raquel Menezes
+Fluxo atualizado para inserir subfluxo de atualizar data do parecer do analista.
+
+13/01/2023 - Vitor Nishida 
+(Ajuste abaixo inserido na V5 mas se perdeu na V6, por isso a atualização do mesmo para a V7)
+Ajustado para que o campo origem seja atualizado quando o usuário parceiro de negocio crie uma oportunidade.</description>
+    <environments>Default</environments>
+    <interviewLabel>Oportunidade - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Oportunidade - Flow - Depois Criar e Atualizar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>AtualizaOportunidadeCriada</name>
+        <label>AtualizaOportunidadeCriada</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <connector>
+            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>584</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Flow_Habilitado</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Atualizar_Data_Inicial_da_Cotacao</name>
+        <label>Atualizar Data Inicial da Cotação</label>
+        <locationX>490</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Criar_Contrato_e_Assinatura</targetReference>
+        </connector>
+        <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
+        <inputAssignments>
+            <name>idCotacao</name>
+            <value>
+                <elementReference>$Record.SBQQ__PrimaryQuote__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>OportunidadedeEntrada</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Criar_Contrato_e_Assinatura</name>
+        <label>Criar Contrato e Assinatura</label>
+        <locationX>490</locationX>
+        <locationY>1151</locationY>
+        <flowName>Oportunidade_Subflow_Criar_Contrato_e_Assinatura</flowName>
+        <inputAssignments>
+            <name>idOportunidade</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Oportunidade_Subflow_Atualizar_data_do_parecer_analise</name>
+        <label>Oportunidade - Subflow - Atualizar data do parecer análise</label>
+        <locationX>490</locationX>
+        <locationY>695</locationY>
+        <connector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </connector>
+        <flowName>Oportunidade_Subflow_Atualizar_data_do_parecer_analise</flowName>
+        <inputAssignments>
+            <name>registroDeOportunidade</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</name>
+        <label>Oportunidade - Subflow - Remover Hífen da Oportunidade</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <flowName>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</flowName>
+        <inputAssignments>
+            <name>Id_da_oportunidade</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_da_oportunidade</name>
+            <value>
+                <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>
