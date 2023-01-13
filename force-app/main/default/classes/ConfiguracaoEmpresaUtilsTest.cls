@@ -30,7 +30,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'TargetOmnibees' => 'Test',
             'BatchInternationalStates' => '4',
             'BatchInternationalHotels' => '2',
-            'QtdMaximaDeHoteisPorPagina' => '50'
+            'QtdMaximaDeHoteisPorPagina' => '50',
+            'PercentualMultaNaoCompensatoria' => '0.3'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -83,5 +84,6 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalStates());
         System.assertEquals(2, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalHotels());
         System.assertEquals(50, ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina());
+        System.assertEquals(0.3, ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria());
     }
 }
