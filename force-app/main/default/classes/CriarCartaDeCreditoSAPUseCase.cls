@@ -88,13 +88,14 @@ public class CriarCartaDeCreditoSAPUseCase {
 
         public void execute (QueueableContext context) {
             try {
+
                 CartaDeCreditoFactory cartaDeCreditoFactory = new CartaDeCreditoFactory(this.cartaDeCredito);
 
                 CriarCartaDeCredito cartaDeCreditoPrincipal = cartaDeCreditoFactory.criarPrincipal();
                 CriarCartaDeCredito cartaDeCreditoSecundaria = cartaDeCreditoFactory.criarSecundaria();
-
+                
                 CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoPrincipal = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoPrincipal);
-                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria);
+                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria, 22);
 
                 Boolean integrouCartaDeCreditoPrincipalComSucesso = respostaDeCartaDeCreditoPrincipal != null;
                 Boolean integrouCartaDeCreditoSecundariaComSucesso = respostaDeCartaDeCreditoSecundaria != null;
@@ -107,6 +108,7 @@ public class CriarCartaDeCreditoSAPUseCase {
                     );
 
                     cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
+                    cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
                 }
 
                 if (integrouCartaDeCreditoSecundariaComSucesso) {
@@ -213,6 +215,10 @@ public class CriarCartaDeCreditoSAPUseCase {
         public void definirDocEntrySAP (Integer docEntrySAP) {
             cartaDeCredito.DocEntry_SAP__c = String.valueOf(docEntrySAP);
         }
+        
+        public void definirTransNumSAP (Integer transNum) {
+            cartaDeCredito.TransNum_SAP__c = String.valueOf(transNum);
+        }
 
         public String obterIdDoSAP () {
             return cartaDeCredito.Conta__r.Id_SAP__c;
@@ -282,8 +288,12 @@ public class CriarCartaDeCreditoSAPUseCase {
             return cartaDeCredito.Caso__c;
         }
 
+        public Id obterIdDaCarta () {
+            return cartaDeCredito.Id;
+        }
+
         public Decimal obterValorDaParcelaUnicaDaMulta () {
-            System.debug('MULTA CriarCarta:' + cartaDeCredito.Valor_total_multas__c);
+            
             return cartaDeCredito.Valor_total_multas__c;
         }
 
