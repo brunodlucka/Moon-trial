@@ -3,7 +3,7 @@
     <actionCalls>
         <name>actionBuscaCepService</name>
         <label>buscaCEP</label>
-        <locationX>1564</locationX>
+        <locationX>1676</locationX>
         <locationY>1376</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
@@ -49,7 +49,7 @@
     <actionCalls>
         <name>actionBuscaCepService_AlterarDados</name>
         <label>buscaCEP</label>
-        <locationX>2047</locationX>
+        <locationX>2159</locationX>
         <locationY>1000</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
@@ -95,7 +95,7 @@
     <actionCalls>
         <name>actionBuscaCepService_AlterarDados_0</name>
         <label>buscaCEP</label>
-        <locationX>1697</locationX>
+        <locationX>1809</locationX>
         <locationY>559</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
@@ -141,8 +141,8 @@
     <actionCalls>
         <name>Controle_Adimplencia</name>
         <label>Controle_Adimplencia</label>
-        <locationX>1191</locationX>
-        <locationY>227</locationY>
+        <locationX>1220</locationX>
+        <locationY>72</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -163,7 +163,7 @@
     <actionCalls>
         <name>ControleAdimplencia</name>
         <label>ControleAdimplencia</label>
-        <locationX>1522</locationX>
+        <locationX>1634</locationX>
         <locationY>1218</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -185,7 +185,7 @@
     <actionCalls>
         <name>irParaReg</name>
         <label>irParaReg</label>
-        <locationX>2221</locationX>
+        <locationX>2361</locationX>
         <locationY>1319</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
@@ -201,8 +201,8 @@
     <actionCalls>
         <name>irParaReg_0</name>
         <label>irParaReg</label>
-        <locationX>2331</locationX>
-        <locationY>1373</locationY>
+        <locationX>2853</locationX>
+        <locationY>1649</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -217,8 +217,8 @@
     <actionCalls>
         <name>irParaReg_0_0</name>
         <label>irParaReg</label>
-        <locationX>2216</locationX>
-        <locationY>1151</locationY>
+        <locationX>2693</locationX>
+        <locationY>1153</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -233,8 +233,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>937</locationX>
-        <locationY>420</locationY>
+        <locationX>1014</locationX>
+        <locationY>251</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -249,8 +249,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>1630</locationX>
-        <locationY>679</locationY>
+        <locationX>1880</locationX>
+        <locationY>691</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -265,8 +265,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>2256</locationX>
-        <locationY>533</locationY>
+        <locationX>2720</locationX>
+        <locationY>627</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -278,11 +278,91 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <actionCalls>
+        <name>irParaRegParceiro</name>
+        <label>irParaRegParceiro</label>
+        <locationX>2212</locationX>
+        <locationY>1295</locationY>
+        <actionName>c:FimFlowIrParaRegistro</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>criarOportunidade_Parceiro</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>irParaRegParceiro2</name>
+        <label>irParaRegParceiro</label>
+        <locationX>2639</locationX>
+        <locationY>1263</locationY>
+        <actionName>c:FimFlowIrParaRegistro</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>criarOportunidade_0_Parceiro</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>irParaRegParceiro3</name>
+        <label>irParaRegParceiro</label>
+        <locationX>2639</locationX>
+        <locationY>1609</locationY>
+        <actionName>c:FimFlowIrParaRegistro</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>criarOportunidade4</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>irParaRegParceiro4</name>
+        <label>irParaRegParceiro</label>
+        <locationX>2502</locationX>
+        <locationY>778</locationY>
+        <actionName>c:FimFlowIrParaRegistro</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>criarOportunidade_AlterarDados_Basica_Parceiro</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>irParaRegParceiro5</name>
+        <label>irParaRegParceiro</label>
+        <locationX>595</locationX>
+        <locationY>187</locationY>
+        <actionName>c:FimFlowIrParaRegistro</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>criarOportunidadeParceiro</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
         <name>Alterar_Cep</name>
         <label>Alterar Cep</label>
-        <locationX>1564</locationX>
+        <locationX>1676</locationX>
         <locationY>1551</locationY>
         <assignmentItems>
             <assignToReference>varCep</assignToReference>
@@ -298,7 +378,7 @@
     <assignments>
         <name>Alterar_Cep_0</name>
         <label>Alterar Cep</label>
-        <locationX>1901</locationX>
+        <locationX>2013</locationX>
         <locationY>880</locationY>
         <assignmentItems>
             <assignToReference>varCepAlterarDados</assignToReference>
@@ -314,7 +394,7 @@
     <assignments>
         <name>Alterar_Cep_0_0</name>
         <label>Alterar Cep</label>
-        <locationX>1527</locationX>
+        <locationX>1639</locationX>
         <locationY>395</locationY>
         <assignmentItems>
             <assignToReference>varCepBasico</assignToReference>
@@ -362,7 +442,7 @@
     <decisions>
         <name>Cliente_Adimplente_0_0</name>
         <label>Cliente Adimplente</label>
-        <locationX>1343</locationX>
+        <locationX>1455</locationX>
         <locationY>229</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -399,7 +479,7 @@
     <decisions>
         <name>Cliente_Adimplente_0_0_0</name>
         <label>Cliente Adimplente</label>
-        <locationX>1671</locationX>
+        <locationX>1783</locationX>
         <locationY>1218</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -436,7 +516,7 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>937</locationX>
+        <locationX>1049</locationX>
         <locationY>1334</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -473,7 +553,7 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1502</locationX>
+        <locationX>1614</locationX>
         <locationY>893</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -510,8 +590,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email_Basica</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1179</locationX>
-        <locationY>406</locationY>
+        <locationX>1296</locationX>
+        <locationY>407</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim_email_0</name>
@@ -539,7 +619,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Controle_Adimplencia</targetReference>
+                <targetReference>ClienteCadastradoNaVindi_0</targetReference>
             </connector>
             <label>Não</label>
         </rules>
@@ -547,7 +627,7 @@
     <decisions>
         <name>ClienteCadastradoNaVindi</name>
         <label>Cliente já tem cadastro na Vindi?</label>
-        <locationX>1645</locationX>
+        <locationX>1757</locationX>
         <locationY>900</locationY>
         <defaultConnector>
             <targetReference>Dados_estao_corretos</targetReference>
@@ -570,9 +650,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>ClienteCadastradoNaVindi_0</name>
+        <label>Cliente já tem cadastro na Vindi?</label>
+        <locationX>1188</locationX>
+        <locationY>249</locationY>
+        <defaultConnector>
+            <targetReference>Dados_estao_corretos_Basica</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>ClienteCadastradoNaVindi_Sim_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterContaExistente_Basica.Id_Vindi__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Controle_Adimplencia</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Dados_estao_corretos</name>
         <label>Dados estão corretos?</label>
-        <locationX>1901</locationX>
+        <locationX>2013</locationX>
         <locationY>1207</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -586,7 +691,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>criarOportunidade_0</targetReference>
+                <targetReference>VerificaUsuarioParceiro4</targetReference>
             </connector>
             <label>Dados Corretos Cpf</label>
         </rules>
@@ -616,7 +721,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>criarOportunidade_0</targetReference>
+                <targetReference>VerificaUsuarioParceiro4</targetReference>
             </connector>
             <label>Dados Corretos Email</label>
         </rules>
@@ -639,7 +744,7 @@
     <decisions>
         <name>Dados_estao_corretos_Basica</name>
         <label>Dados estão corretos?</label>
-        <locationX>1344</locationX>
+        <locationX>1456</locationX>
         <locationY>402</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -676,7 +781,7 @@
     <decisions>
         <name>decisaoClienteExiste</name>
         <label>Cliente Existe?</label>
-        <locationX>1133</locationX>
+        <locationX>1245</locationX>
         <locationY>1217</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -754,7 +859,7 @@
     <decisions>
         <name>decisaoClienteExiste_0</name>
         <label>Cliente Existe?</label>
-        <locationX>935</locationX>
+        <locationX>1047</locationX>
         <locationY>871</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -798,7 +903,7 @@
     <decisions>
         <name>decisaoRetornoApiCep</name>
         <label>Retorno da API</label>
-        <locationX>1688</locationX>
+        <locationX>1800</locationX>
         <locationY>1377</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -835,7 +940,7 @@
     <decisions>
         <name>decisaoRetornoApiCep_AlterarDados</name>
         <label>Retorno da API</label>
-        <locationX>2039</locationX>
+        <locationX>2151</locationX>
         <locationY>886</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -872,7 +977,7 @@
     <decisions>
         <name>decisaoRetornoApiCep_AlterarDados_0</name>
         <label>Retorno da API</label>
-        <locationX>1689</locationX>
+        <locationX>1801</locationX>
         <locationY>411</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -909,7 +1014,7 @@
     <decisions>
         <name>decisaoUsuario</name>
         <label>Decisão do Usuário</label>
-        <locationX>1680</locationX>
+        <locationX>1792</locationX>
         <locationY>1704</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -946,7 +1051,7 @@
     <decisions>
         <name>decisaoUsuario_AlterarDados</name>
         <label>Decisão do Usuário</label>
-        <locationX>1891</locationX>
+        <locationX>2003</locationX>
         <locationY>684</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -983,7 +1088,7 @@
     <decisions>
         <name>decisaoUsuario_AlterarDados_0</name>
         <label>Decisão do Usuário</label>
-        <locationX>1570</locationX>
+        <locationX>1682</locationX>
         <locationY>225</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -1017,8 +1122,8 @@
     <decisions>
         <name>Opp_Completa_ou_Basica</name>
         <label>Opp Completa ou Básica?</label>
-        <locationX>610</locationX>
-        <locationY>1097</locationY>
+        <locationX>754</locationX>
+        <locationY>1092</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Basica</name>
@@ -1051,6 +1156,161 @@
             <label>Completa</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>VerifcaUsuarioParceiro2</name>
+        <label>VerifcaUsuárioParceiro</label>
+        <locationX>2365</locationX>
+        <locationY>358</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade_AlterarDados_Basica</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Usuário Não é parceiro de negocio</defaultConnectorLabel>
+        <rules>
+            <name>Usuario_Parceiro_de_negocio3</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidade_AlterarDados_Basica_Parceiro</targetReference>
+            </connector>
+            <label>Usuário Parceiro de negócio</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VerificaUsuarioParceiro</name>
+        <label>VerificaUsuárioParceiro</label>
+        <locationX>803</locationX>
+        <locationY>548</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade_Basica</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não é Parceiro de negócio</defaultConnectorLabel>
+        <rules>
+            <name>Parceiro_de_negocio</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidadeParceiro</targetReference>
+            </connector>
+            <label>Parceiro de negócio</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VerificaUsuarioParceiro3</name>
+        <label>VerificaUsuárioParceiro</label>
+        <locationX>2848</locationX>
+        <locationY>1309</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade_AlterarDados</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não usuário parceiro</defaultConnectorLabel>
+        <rules>
+            <name>Usuario_Parceiro</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidade4</targetReference>
+            </connector>
+            <label>Usuário Parceiro</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VerificaUsuarioParceiro4</name>
+        <label>VerificaUsuarioParceiro</label>
+        <locationX>2210</locationX>
+        <locationY>1170</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Usuário não parceiro de negocis</defaultConnectorLabel>
+        <rules>
+            <name>Usuario_Parceiro_de_negocios</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidade_0_Parceiro</targetReference>
+            </connector>
+            <label>Usuário Parceiro de negocios</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VerificaUsuarioParceiro5</name>
+        <label>VerificaUsuarioParceiro</label>
+        <locationX>2343</locationX>
+        <locationY>1531</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Usuário não parceiro</defaultConnectorLabel>
+        <rules>
+            <name>Usuario_Parceiro_de_negocios4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidade_Parceiro</targetReference>
+            </connector>
+            <label>Usuário Parceiro de negocios</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VerificaUsuarioPareiro</name>
+        <label>VerificaUsuarioParceiro</label>
+        <locationX>1532</locationX>
+        <locationY>750</locationY>
+        <defaultConnector>
+            <targetReference>criarOportunidade_0_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não é usuário parceiro de negocio</defaultConnectorLabel>
+        <rules>
+            <name>Usuario_Parceiro_de_negocio</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_usuario.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarOportunidadeParceiro2</targetReference>
+            </connector>
+            <label>Usuário Parceiro de negócio</label>
+        </rules>
+    </decisions>
+    <description>28/12/22 - Alvaro Silva
+Atualizado para rodar em contexto de sistema sem regras de compartilhamento.
+
+11/01/2023 - Vitor Nishida
+Ajustado para que o campo origem da oportunidade receba o valor &quot;Parceiro&quot; quando o processo for realizado por um parceiro de negocio</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -1093,7 +1353,7 @@
     <recordCreates>
         <name>criarConta</name>
         <label>criarConta</label>
-        <locationX>2108</locationX>
+        <locationX>2220</locationX>
         <locationY>1637</locationY>
         <connector>
             <targetReference>criarContato</targetReference>
@@ -1188,7 +1448,7 @@
     <recordCreates>
         <name>criarConta_Basica</name>
         <label>criarConta</label>
-        <locationX>945</locationX>
+        <locationX>1057</locationX>
         <locationY>738</locationY>
         <connector>
             <targetReference>criarContato_Basico</targetReference>
@@ -1223,10 +1483,10 @@
     <recordCreates>
         <name>criarContato</name>
         <label>criarContato</label>
-        <locationX>2242</locationX>
-        <locationY>1636</locationY>
+        <locationX>2343</locationX>
+        <locationY>1768</locationY>
         <connector>
-            <targetReference>criarOportunidade</targetReference>
+            <targetReference>VerificaUsuarioParceiro5</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Tela_de_erro_na_criacao_de_contato</targetReference>
@@ -1273,10 +1533,10 @@
     <recordCreates>
         <name>criarContato_Basico</name>
         <label>criarContato</label>
-        <locationX>944</locationX>
+        <locationX>1056</locationX>
         <locationY>635</locationY>
         <connector>
-            <targetReference>criarOportunidade_Basica</targetReference>
+            <targetReference>VerificaUsuarioParceiro</targetReference>
         </connector>
         <inputAssignments>
             <field>AccountId</field>
@@ -1314,8 +1574,8 @@
     <recordCreates>
         <name>criarOportunidade</name>
         <label>criarOportunidade</label>
-        <locationX>2234</locationX>
-        <locationY>1458</locationY>
+        <locationX>2539</locationX>
+        <locationY>1415</locationY>
         <connector>
             <targetReference>irParaReg</targetReference>
         </connector>
@@ -1377,10 +1637,72 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>criarOportunidade4</name>
+        <label>criarOportunidade</label>
+        <locationX>2745</locationX>
+        <locationY>1423</locationY>
+        <connector>
+            <targetReference>irParaRegParceiro3</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>obterContaExistente.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>obterContaExistente.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>obterContato.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>obterContaExistente.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Produto_de_Interesse__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>criarOportunidade_0</name>
         <label>criarOportunidade</label>
-        <locationX>2114</locationX>
-        <locationY>1153</locationY>
+        <locationX>2536</locationX>
+        <locationY>1096</locationY>
         <connector>
             <targetReference>irParaReg_0_0</targetReference>
         </connector>
@@ -1441,8 +1763,8 @@
     <recordCreates>
         <name>criarOportunidade_0_0</name>
         <label>criarOportunidade</label>
-        <locationX>1481</locationX>
-        <locationY>681</locationY>
+        <locationX>1786</locationX>
+        <locationY>792</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0_0</targetReference>
         </connector>
@@ -1501,10 +1823,72 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>criarOportunidade_0_Parceiro</name>
+        <label>criarOportunidade</label>
+        <locationX>2504</locationX>
+        <locationY>1246</locationY>
+        <connector>
+            <targetReference>irParaRegParceiro2</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>obterContaExistente.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>obterContaExistente.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>obterContato.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>obterContaExistente.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Produto_de_Interesse__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>criarOportunidade_AlterarDados</name>
         <label>criarOportunidade</label>
-        <locationX>2329</locationX>
-        <locationY>1246</locationY>
+        <locationX>3019</locationX>
+        <locationY>1441</locationY>
         <connector>
             <targetReference>irParaReg_0</targetReference>
         </connector>
@@ -1565,8 +1949,8 @@
     <recordCreates>
         <name>criarOportunidade_AlterarDados_Basica</name>
         <label>criarOportunidade</label>
-        <locationX>2255</locationX>
-        <locationY>409</locationY>
+        <locationX>2722</locationX>
+        <locationY>354</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0_0_0</targetReference>
         </connector>
@@ -1625,10 +2009,72 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>criarOportunidade_AlterarDados_Basica_Parceiro</name>
+        <label>criarOportunidadeParceiro</label>
+        <locationX>2461</locationX>
+        <locationY>627</locationY>
+        <connector>
+            <targetReference>irParaRegParceiro4</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>obterContato_Basico_Inicio.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Produto_de_Interesse__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>criarOportunidade_Basica</name>
         <label>criarOportunidade</label>
-        <locationX>939</locationX>
-        <locationY>532</locationY>
+        <locationX>1020</locationX>
+        <locationY>440</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0</targetReference>
         </connector>
@@ -1677,14 +2123,194 @@
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordCreates>
+        <name>criarOportunidade_Parceiro</name>
+        <label>criarOportunidade Parceiro</label>
+        <locationX>2214</locationX>
+        <locationY>1402</locationY>
+        <connector>
+            <targetReference>irParaRegParceiro</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>criarConta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>txtCPF</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>criarContato</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>txtNome_Espelho</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Produto_de_Interesse__c</field>
+            <value>
+                <elementReference>opcoesProdutoInteresse_Espelho</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>criarOportunidadeParceiro</name>
+        <label>criarOportunidadeParceiro</label>
+        <locationX>571</locationX>
+        <locationY>388</locationY>
+        <connector>
+            <targetReference>irParaRegParceiro5</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>criarConta_Basica</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>criarContato_Basico</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>txtNomeBasico</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>criarOportunidadeParceiro2</name>
+        <label>criarOportunidadeParceiro</label>
+        <locationX>1756</locationX>
+        <locationY>678</locationY>
+        <connector>
+            <targetReference>irParaReg_0_0_0_0</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>obterContato_Basico.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>obterContaExistente_Basica.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Parceiros</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pricebook2Id</field>
+            <value>
+                <elementReference>Obter_catalogo_de_precos.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Produto_de_Interesse__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Oportunidade Nova</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
     <recordLookups>
         <name>Obter_catalogo_de_precos</name>
         <label>Obter catálogo de preços</label>
-        <locationX>515</locationX>
-        <locationY>1089</locationY>
+        <locationX>502</locationX>
+        <locationY>1075</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Opp_Completa_ou_Basica</targetReference>
+            <targetReference>Obter_usuario</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1699,9 +2325,32 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <description>11/01/2023 - Vitor Nishida
+Componente necessário para que o campo origem seja atualizado para &quot;Parceiro&quot; quando for necessário.</description>
+        <name>Obter_usuario</name>
+        <label>Obter usuario</label>
+        <locationX>622</locationX>
+        <locationY>1073</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Opp_Completa_ou_Basica</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obterContaExistente</name>
         <label>obterContaExistente</label>
-        <locationX>806</locationX>
+        <locationX>918</locationX>
         <locationY>1076</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1729,7 +2378,7 @@
     <recordLookups>
         <name>obterContaExistente_Basica</name>
         <label>obterContaExistente</label>
-        <locationX>618</locationX>
+        <locationX>730</locationX>
         <locationY>869</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1750,7 +2399,7 @@
     <recordLookups>
         <name>obterContato</name>
         <label>obterContato</label>
-        <locationX>801</locationX>
+        <locationX>913</locationX>
         <locationY>1203</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1771,11 +2420,11 @@
     <recordLookups>
         <name>obterContato_Basico</name>
         <label>obterContato</label>
-        <locationX>1352</locationX>
-        <locationY>681</locationY>
+        <locationX>1396</locationX>
+        <locationY>754</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>criarOportunidade_0_0</targetReference>
+            <targetReference>VerificaUsuarioPareiro</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1792,7 +2441,7 @@
     <recordLookups>
         <name>obterContato_Basico_Inicio</name>
         <label>obterContato</label>
-        <locationX>806</locationX>
+        <locationX>918</locationX>
         <locationY>869</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1813,7 +2462,7 @@
     <recordLookups>
         <name>obterOportunidade</name>
         <label>obterOportunidade</label>
-        <locationX>802</locationX>
+        <locationX>914</locationX>
         <locationY>1332</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1848,7 +2497,7 @@
     <recordLookups>
         <name>obterOportunidade_Email</name>
         <label>obterOportunidade</label>
-        <locationX>1362</locationX>
+        <locationX>1474</locationX>
         <locationY>960</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1890,7 +2539,7 @@
     <recordLookups>
         <name>obterOportunidade_Email_Basica</name>
         <label>obterOportunidade</label>
-        <locationX>1187</locationX>
+        <locationX>1299</locationX>
         <locationY>590</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1932,8 +2581,8 @@
     <recordUpdates>
         <name>atualizarConta</name>
         <label>atualizarConta</label>
-        <locationX>2326</locationX>
-        <locationY>1001</locationY>
+        <locationX>2852</locationX>
+        <locationY>996</locationY>
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -2022,7 +2671,7 @@
     <recordUpdates>
         <name>atualizarConta_Basica</name>
         <label>atualizarConta</label>
-        <locationX>1991</locationX>
+        <locationX>2103</locationX>
         <locationY>410</locationY>
         <connector>
             <targetReference>atualizarContato_0</targetReference>
@@ -2112,10 +2761,10 @@
     <recordUpdates>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
-        <locationX>2327</locationX>
-        <locationY>1119</locationY>
+        <locationX>2852</locationX>
+        <locationY>1140</locationY>
         <connector>
-            <targetReference>criarOportunidade_AlterarDados</targetReference>
+            <targetReference>VerificaUsuarioParceiro3</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -2148,10 +2797,10 @@
     <recordUpdates>
         <name>atualizarContato_0</name>
         <label>atualizarContato</label>
-        <locationX>2122</locationX>
+        <locationX>2234</locationX>
         <locationY>410</locationY>
         <connector>
-            <targetReference>criarOportunidade_AlterarDados_Basica</targetReference>
+            <targetReference>VerifcaUsuarioParceiro2</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -2181,10 +2830,11 @@
         </inputAssignments>
         <object>Contact</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>ClienteInadimplente_0_0</name>
         <label>ClienteInadimplente</label>
-        <locationX>1349</locationX>
+        <locationX>1461</locationX>
         <locationY>50</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -2201,7 +2851,7 @@
     <screens>
         <name>ClienteInadimplente_0_0_0</name>
         <label>ClienteInadimplente</label>
-        <locationX>1660</locationX>
+        <locationX>1772</locationX>
         <locationY>1099</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -2218,8 +2868,8 @@
     <screens>
         <name>Inicio</name>
         <label>Inicio</label>
-        <locationX>419</locationX>
-        <locationY>1077</locationY>
+        <locationX>394</locationX>
+        <locationY>1075</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2470,7 +3120,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>1687</locationX>
+        <locationX>1799</locationX>
         <locationY>1541</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -2554,7 +3204,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP_0</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>2047</locationX>
+        <locationX>2159</locationX>
         <locationY>742</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -2638,7 +3288,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP_0_0</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>1697</locationX>
+        <locationX>1809</locationX>
         <locationY>219</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -2722,8 +3372,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_erro_na_criacao_de_contato</name>
         <label>Tela de erro na criação de contato</label>
-        <locationX>2244</locationX>
-        <locationY>1814</locationY>
+        <locationX>2358</locationX>
+        <locationY>1959</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2738,7 +3388,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaAlterarDadosCliente</name>
         <label>telaAlterarDadosCliente</label>
-        <locationX>1911</locationX>
+        <locationX>2023</locationX>
         <locationY>1010</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -3088,7 +3738,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaAlterarDadosCliente_Basica</name>
         <label>telaAlterarDadosCliente</label>
-        <locationX>1457</locationX>
+        <locationX>1569</locationX>
         <locationY>559</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -3434,7 +4084,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteJaPossuiOpp</name>
         <label>telaClienteJaPossuiOpp</label>
-        <locationX>1034</locationX>
+        <locationX>1146</locationX>
         <locationY>1039</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -3450,7 +4100,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteJaPossuiOpp_0</name>
         <label>telaClienteJaPossuiOpp</label>
-        <locationX>1046</locationX>
+        <locationX>1158</locationX>
         <locationY>406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -3466,7 +4116,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste</name>
         <label>TelaClienteNovoJaExiste</label>
-        <locationX>1379</locationX>
+        <locationX>1491</locationX>
         <locationY>1231</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -3532,7 +4182,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1373</locationX>
+        <locationX>1485</locationX>
         <locationY>1105</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -3598,7 +4248,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email_Basico</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1170</locationX>
+        <locationX>1282</locationX>
         <locationY>841</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -3664,7 +4314,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste</name>
         <label>telaClienteNovoNExiste</label>
-        <locationX>1387</locationX>
+        <locationX>1499</locationX>
         <locationY>1364</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -4002,7 +4652,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho</name>
         <label>telaClienteNovoNExiste Espelho</label>
-        <locationX>1825</locationX>
+        <locationX>1937</locationX>
         <locationY>1546</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -4484,7 +5134,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho_AlterarDados</name>
         <label>telaClienteNovoNExiste Espelho AlterarDados</label>
-        <locationX>2193</locationX>
+        <locationX>2305</locationX>
         <locationY>1000</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -4969,7 +5619,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho_AlterarDados_0</name>
         <label>telaClienteNovoNExiste Espelho AlterarDados</label>
-        <locationX>1864</locationX>
+        <locationX>1976</locationX>
         <locationY>410</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -5450,7 +6100,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaConferencia</name>
         <label>Tela Conferencia</label>
-        <locationX>1969</locationX>
+        <locationX>2081</locationX>
         <locationY>1546</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -5478,13 +6128,13 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>38</locationX>
-        <locationY>1058</locationY>
+        <locationX>50</locationX>
+        <locationY>1057</locationY>
         <connector>
             <targetReference>Inicio</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>ClienteAdimplente</name>
         <dataType>Boolean</dataType>
