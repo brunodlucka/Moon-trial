@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarCongelamentoAssinaturaUseCase</members>
-		<members>EfetuarCongelamentoAssinaturaUseCaseTest</members>
-		<name>ApexClass</name>
+		<members>unfiled$public/Email_da_Pagina_de_Aceite_2</members>
+		<members>unfiled$public/Email_para_casos_de_ressarcimento_de_hotal_fora_da_rede_credenciada</members>
+		<name>EmailTemplate</name>
 	</types>
 	<version>55.0</version>
 </Package>
