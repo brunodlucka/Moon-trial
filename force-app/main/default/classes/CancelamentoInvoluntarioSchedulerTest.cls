@@ -121,35 +121,43 @@ public class CancelamentoInvoluntarioSchedulerTest {
         config.Name = 'LimiteDeVencimentoDaFaturaMaisAntiga';
         config.Valor__c = '105';
         configs.add(config);
+
+        config = new Empresa__c();
+        config.Name = 'PercentualMultaNaoCompensatoria';
+        config.Valor__c = '0.3';
+        configs.add(config);
 	
         insert configs;
+
+        
+        
     }
     
     
 	@isTest 
     static void trabalhoAgendadoSucessoTest() {
-        
+
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        
+
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        
+
         Contact contato = TestUtils.criarContato(conta, true);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
         contratoPai.Contador_de_casos_de_inadimplencia__c = 4;
         contratoPai.Conta__c = conta.Id;
         insert contratoPai;
-        
+
         Contract filho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
         filho.ID_Assinatura_SAP__c = '999999';
         filho.SBQQ__Quote__c = quote.id;
         insert filho;
-        
+
         Entitlement direito = TestUtils.criarDireito(true, conta);
 
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0083';
-        insert assunto;        
+        insert assunto;
  
         List<Case> casosInadimplentes = new List<Case>();
         Case caso1 = TestUtils.criarCaso(false, conta, contato, assunto);
@@ -183,32 +191,32 @@ public class CancelamentoInvoluntarioSchedulerTest {
         insert prod;
         PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), prod, 200);
         insert pbe;
-        
+
         SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(quote, prod, pbe, 4);
 		quoteLine.IdVindiItemAssinatura__c = '844033';
         insert quoteLine;
-        
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        
+
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetCobrancaInadimplentesResource');
         mock.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:Vindi/charges?query=customer_id='+ conta.Id_Vindi__c +'+AND+status!=paid', mock);
-        
+
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetAssinaturaResource');
 		mock2.setStatusCode(200); 
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock2);
-        
+
         StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
         mock3.setStaticResource('GetBillsResource');
 		mock3.setStatusCode(200); 
         multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+Date.today().format()+'+AND+subscription_id=566857', mock3);
-        
+
 		StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
         mock4.setStaticResource('PostBillsResource');
         multiStaticMock.addRequestMock('callout:Vindi/bills', mock4);
-               
+
         StaticResourceCalloutMock mock5 = new StaticResourceCalloutMock();
         mock5.setStaticResource('DeleteAssinaturaVindiResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/' + conta.Id_Assinatura_Vindi__c + '?cancel_bills=true', mock5);
@@ -232,7 +240,7 @@ public class CancelamentoInvoluntarioSchedulerTest {
                        
         Product2 produto = TestUtils.criarProdutoCompletoDuplo();
         insert produto;
-        
+
         produto = TestUtils.criarProdutoMulta();
         insert produto;
 
@@ -248,13 +256,13 @@ public class CancelamentoInvoluntarioSchedulerTest {
         assinatura.SBQQ__NetPrice__c = 200;
         assinatura.SBQQ__QuoteLine__c = quoteLine.Id;
         insert assinatura;
-                
+
 		Test.startTest();
 		SchedulableContext sc = null;
 		CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-		cancelamentoVoluntario.execute(sc);        
+		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
-        
+
         Account contaEncontrada = [SELECT Id, Type FROM Account];
         Contrato_Pai__c contratoEncontrado = [SELECT Id, Status__c, Contador_de_casos_de_inadimplencia__c FROM Contrato_Pai__c];
         SBQQ__Subscription__c assinaturaEncontrada = [SELECT Id, Status__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__Product__r.IdVindi__c FROM SBQQ__Subscription__c];
@@ -262,24 +270,24 @@ public class CancelamentoInvoluntarioSchedulerTest {
         System.assertEquals('Ex-Cliente', contaEncontrada.Type);
         System.assertEquals('Cancelado', contratoEncontrado.Status__c);
         System.assertEquals('Cancelamento involuntário débito', assinaturaEncontrada.Status__c);
-               
+
 	}
-    
+
     @isTest 
     static void deveFecharCasoDeCobrancaAbertoComFaturaPagaNaVindiTest() {
-        
+
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        
+
         Contact contato = TestUtils.criarContato(conta, true);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
         contratoPai.Contador_de_casos_de_inadimplencia__c = 4;
         contratoPai.Conta__c = conta.Id;
         insert contratoPai;
-        
+
         Contract filho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
         filho.ID_Assinatura_SAP__c = '999999';
         insert filho;
-        
+
         Entitlement direito = TestUtils.criarDireito(true, conta);
 
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
@@ -314,30 +322,30 @@ public class CancelamentoInvoluntarioSchedulerTest {
         caso4.Assunto__c = assunto.Id;
         insert caso4;
         casosInadimplentes.add(caso4);
-        
+
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        
+
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetCobrancaPagaResource');
         mock.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:Vindi/charges?query=customer_id='+ conta.Id_Vindi__c +'+AND+status!=paid', mock);
-        
+
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetAssinaturaResource');
 		mock2.setStatusCode(200); 
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock2);
-        
+
         StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
         mock3.setStaticResource('GetBillsResource');
 		mock3.setStatusCode(200); 
         multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+Date.today().format()+'+AND+subscription_id=566857', mock3);
-        
-               
+
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-                       
+
         Product2 produto = TestUtils.criarProdutoCompletoDuplo();
         insert produto;
-        
+
         produto = TestUtils.criarProdutoMulta();
         insert produto;
 
@@ -352,43 +360,43 @@ public class CancelamentoInvoluntarioSchedulerTest {
         assinatura.SBQQ__ListPrice__c = 200;
         assinatura.SBQQ__NetPrice__c = 200;
         insert assinatura;
-                
+
 		Test.startTest();
 		SchedulableContext sc = null;
 		CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-		cancelamentoVoluntario.execute(sc);        
+		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
-        
+
         List<Case> casosEncontrado = [SELECT Id, Status FROM Case];
 
         System.assertEquals('Finalizado' , casosEncontrado[0].Status);
         System.assertEquals('Finalizado' , casosEncontrado[1].Status);
         System.assertEquals('Finalizado' , casosEncontrado[2].Status);
-               
+
 	}
-    
+
     @isTest 
     static void naoAtingiuLimiteDeCasosDeCobrancaEmAbertoTest() {
-        
+
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        
+
         Contact contato = TestUtils.criarContato(conta, true);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
         contratoPai.Contador_de_casos_de_inadimplencia__c = 4;
         contratoPai.Conta__c = conta.Id;
         insert contratoPai;
-        
+
         Contract filho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
         filho.ID_Assinatura_SAP__c = '999999';
         insert filho;
-        
+
         Entitlement direito = TestUtils.criarDireito(true, conta);
 
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0083';
         insert assunto;
-        
- 
+
+
         List<Case> casosInadimplentes = new List<Case>();
         Case caso1 = TestUtils.criarCaso(false, conta, contato, assunto);
         caso1.Vencimento_da_fatura__c = Date.newInstance(2022, 5, 10);
@@ -409,41 +417,41 @@ public class CancelamentoInvoluntarioSchedulerTest {
         caso3.Status = 'Novo';
         caso3.Assunto__c = assunto.Id;
         insert caso3;
-        casosInadimplentes.add(caso3);      
-                
+        casosInadimplentes.add(caso3);
+
 		Test.startTest();
 		SchedulableContext sc = null;
 		CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-		cancelamentoVoluntario.execute(sc);        
+		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
-        
+
         List<Case> casosEncontrado = [SELECT Id FROM Case];
 
         System.assertEquals(3, casosEncontrado.size());
-               
+
 	}
-    
-    @isTest 
+
+    @isTest
     static void naoAtingiuLimiteVencimentoPrimeiraCobrancaTest() {
-        
+
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        
+
         Contact contato = TestUtils.criarContato(conta, true);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
         contratoPai.Contador_de_casos_de_inadimplencia__c = 4;
         contratoPai.Conta__c = conta.Id;
         insert contratoPai;
-        
+
         Contract filho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
         filho.ID_Assinatura_SAP__c = '999999';
         insert filho;
-        
+
         Entitlement direito = TestUtils.criarDireito(true, conta);
 
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0083';
         insert assunto;
- 
+
         List<Case> casosInadimplentes = new List<Case>();
         Case caso1 = TestUtils.criarCaso(false, conta, contato, assunto);
         caso1.Vencimento_da_fatura__c = Date.today();
@@ -472,29 +480,28 @@ public class CancelamentoInvoluntarioSchedulerTest {
         caso4.Assunto__c = assunto.Id;
         insert caso4;
         casosInadimplentes.add(caso4);
-                
+
 		Test.startTest();
 		SchedulableContext sc = null;
 		CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-		cancelamentoVoluntario.execute(sc);        
+		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
-        
+
         List<Case> casosEncontrado = [SELECT Id, Vencimento_da_fatura__c FROM Case ORDER BY Vencimento_da_fatura__c];
 
         System.assertEquals(4, casosEncontrado.size());
         System.assertEquals(1, casosEncontrado[0].Vencimento_da_fatura__c.daysBetween(Date.today()));
-               
+
 	}
-    
-    @isTest 
+
+    @isTest
     static void exceptionTest() {
-                       
+
 		Test.startTest();
 		SchedulableContext sc;
 		CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-		cancelamentoVoluntario.execute(sc);        
+		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
-                      
-	}
 
+	}
 }
