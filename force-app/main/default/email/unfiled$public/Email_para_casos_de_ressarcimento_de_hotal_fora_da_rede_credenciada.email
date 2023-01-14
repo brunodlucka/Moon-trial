@@ -1,0 +1,46 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<div style=""><div style=""><div style=""><p class="MsoNormal" style="margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif" style="color: rgb(0, 0, 0); font-size: medium;">Olá,&nbsp;<o:p></o:p></font><font face="Arial, sans-serif">{!Case.Account}!</font></p><p class="MsoNormal" style="margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif"><br></font></p>
+
+<p class="MsoNormal" style="margin-bottom: 8pt; line-height: 106%; text-align: justify;"><font face="Arial, sans-serif" style="">Para dar continuidade ao seu processo de ressarcimento de hotel fora da
+rede credenciada, registrado através do protocolo {!Case.Protocolo__c} em {!Case.CreatedDate}, responda esse email com as informações abaixo: <o:p></o:p></font></p><p class="MsoNormal" style="margin-bottom: 8pt; line-height: 106%; text-align: justify;"><font face="Arial, sans-serif" style=""><br></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">- Nos envie em anexo a Nota Fiscal da Hospedagem;<o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">- E informe no corpo do email em qual banco, agência, operação (se
+houver) e conta você deseja receber o pagamento. Você pode informar uma conta
+corrente, ou ainda uma conta poupança da Caixa.<o:p></o:p></font></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif"><br></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">Lembrando que é necessário que a conta informada seja no CPF do titular
+do plano, caso contrário, o pagamento será imediatamente estornado! Se o
+titular do plano não possuir nenhuma conta ativa no momento,<span style="font-size:12.0pt;line-height:106%"> será preciso enviar juntamente com a
+nota fiscal uma <b>carta de próprio punho</b> autorizando o crédito na conta de
+terceiros.</span><o:p></o:p></font></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif"><span style="font-size:12.0pt;line-height:106%"><br></span></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; text-align: justify;"><font face="Arial, sans-serif"><b><span style="font-size:12.0pt">Na
+carta deve conter:</span></b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-left: 36pt; text-align: justify;"><font face="Arial, sans-serif"><span style="font-size:12.0pt">-</span><span style="font-size: 7pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style="font-size:12.0pt">Os dados pessoais do titular;</span></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-left: 36pt; text-align: justify;"><font face="Arial, sans-serif"><span style="font-size:12.0pt">-</span><span style="font-size: 7pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style="font-size:12.0pt">Os dados pessoais do terceiro (nome
+completo, CPF)</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin: 0cm 0cm 12pt 36pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">-<span style="font-size: 7pt; line-height: 106%;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span><span style="font-size:12.0pt;line-height:106%">Os dados bancários
+(Banco, agência e nº da conta).</span><o:p></o:p></font></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin: 0cm 0cm 12pt 36pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif"><span style="font-size:12.0pt;line-height:106%"><br></span></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">Se estiver tudo certo, o pagamento será realizado em até 15 dias úteis
+após o envio da nota fiscal.<o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">Em breve retornaremos o contato. <o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">Obrigado, <o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium; margin-bottom: 8pt; text-align: justify; line-height: 106%;"><font face="Arial, sans-serif">&nbsp;<o:p></o:p></font></p>
+
+<p class="MsoNormal" style="color: rgb(0, 0, 0); font-size: medium;"><font face="Arial, sans-serif">Montreal Viagens</font><o:p></o:p></p></div></div></div><div style="color: rgb(0, 0, 0); font-size: 12pt; font-family: arial;"><font face="Arial, sans-serif" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="background-color: rgb(255, 255, 255);"></span></font></div>]]></td>
+</tr>
+</table>
