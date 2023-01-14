@@ -122,7 +122,23 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                 quartosTarifados.push(quartoTarifado);
             })
         })
-        return quartosTarifados;
+
+        return this.ordenarQuartosTarifados(quartosTarifados);
+    }
+
+    ordenarQuartosTarifados(quartosTarifados) {
+        let quartosOrdenados = quartosTarifados.sort(this.ordenarPorRph);
+        return quartosOrdenados;
+    }
+
+    ordenarPorRph(quarto1, quarto2) {
+        if(quarto1.roomStayCandidateRPH < quarto2.roomStayCandidateRPH) {
+            return -1;
+        }
+        if(quarto1.roomStayCandidateRPH > quarto2.roomStayCandidateRPH) {
+            return 1;
+        }
+        return 0;
     }
 
     async validarReserva(){
