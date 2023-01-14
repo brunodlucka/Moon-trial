@@ -203,6 +203,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
+            this.atribuirNumeroDosQuartos();
+            this.atribuirOcupacaDosQuartos();
+            this.atribuirListaIconeDeHospedesPorQuarto();
             this.obterDescricaoDeHoteis();
             this.hotel = {
                 nomeDoHotel: this.resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c,
@@ -213,6 +216,53 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         }).finally(() => {
             this.loadSpinner = false;
         });
+    }
+
+    atribuirNumeroDosQuartos() {
+        let n = 1;
+        this.quartosSelecionados.forEach(quartoSelecionado=>{
+            quartoSelecionado.Numero = n;
+            n = n+1;
+        })
+    }
+
+    atribuirOcupacaDosQuartos() {
+
+        this.quartosSelecionados.forEach(quartoSelecionado=>{
+            let adulto = 0;
+            let crianca = 0;
+            this.hospedes.forEach(hospede=>{
+                if(hospede.Quarto__c == quartoSelecionado.Numero) {
+                    if( hospede.Tipo__c == 'Adulto'){
+                        adulto = adulto + 1;
+                        quartoSelecionado.Adulto = adulto;
+                        quartoSelecionado.TemCrianca = false;
+                    }
+                    else if( hospede.Tipo__c == 'Criança') {
+                        crianca = crianca + 1;
+                        quartoSelecionado.Crianca = crianca;
+                        quartoSelecionado.TemCrianca = true;
+                    }
+                }
+            })
+        })
+    }
+
+    atribuirListaIconeDeHospedesPorQuarto() {
+        this.quartosSelecionados.forEach(quartoSelecionado=>{
+            let adultoList = [];
+            let criancaList = [];
+            for(let i = 0; i<quartoSelecionado.Adulto; i++) {
+                adultoList.push(i);
+            }
+            if(quartoSelecionado.TemCrianca){
+                for(let j = 0; j<quartoSelecionado.Crianca; j++) {
+                    criancaList.push(j);
+                }
+            }
+            quartoSelecionado.listaDeAdultos = adultoList;
+            quartoSelecionado.listaDeCriancas = criancaList;
+        })
     }
 
     verificarStatusDaReserva() {
