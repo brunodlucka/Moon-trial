@@ -290,13 +290,16 @@ public class MarcarReservaOmnibeesCallout {
             guestCounts.add(guestCountAdults);
 
             if (quantidadeDeCriancas > 0) {
-                OmnibeesData.GuestCount guestCountChilds = new OmnibeesData.GuestCount();
+                for(CriancaNomeadaOmnibees crianca : criancas) {
+                    OmnibeesData.GuestCount guestCountChilds = new OmnibeesData.GuestCount();
 
-                guestCountChilds.setCount(quantidadeDeCriancas);
-                guestCountChilds.setAgeQualifyCode(OmnibeesData.AGE_QUALIFY_CODE_CHILD);
+                    guestCountChilds.setCount(1);
+                    guestCountChilds.setAgeQualifyCode(OmnibeesData.AGE_QUALIFY_CODE_CHILD);
+                    guestCountChilds.setAge(crianca.obterIdade());
 
-                guestCounts.add(guestCountChilds);
-            }           
+                    guestCounts.add(guestCountChilds);
+                }
+            }
 
             return guestCounts;
         }

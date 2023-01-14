@@ -142,15 +142,19 @@ public class MarcarReservaOmnibeesCalloutTest {
 
         List<OmnibeesData.GuestCount> guestCounts = roomStays[0].GuestCountsType.GuestCounts;
 
-        System.assertEquals(2, guestCounts.size());
+        System.assertEquals(3, guestCounts.size());
 
         System.assertEquals(2, guestCounts[0].Count);
         System.assertEquals(OmnibeesData.AGE_QUALIFY_CODE_ADULT, guestCounts[0].AgeQualifyCode);
         System.assertEquals(new List<Integer> { 1, 2 }, guestCounts[0].ResGuestRPH);
 
-        System.assertEquals(2, guestCounts[1].Count);
+        System.assertEquals(1, guestCounts[1].Count);
         System.assertEquals(OmnibeesData.AGE_QUALIFY_CODE_CHILD, guestCounts[1].AgeQualifyCode);
-        System.assertEquals(new List<Integer> { 3, 4 }, guestCounts[1].ResGuestRPH);
+        System.assertEquals(new List<Integer> { 3 }, guestCounts[1].ResGuestRPH);
+
+        System.assertEquals(1, guestCounts[2].Count);
+        System.assertEquals(OmnibeesData.AGE_QUALIFY_CODE_CHILD, guestCounts[2].AgeQualifyCode);
+        System.assertEquals(new List<Integer> { 4 }, guestCounts[2].ResGuestRPH);
     }
 
     @IsTest
