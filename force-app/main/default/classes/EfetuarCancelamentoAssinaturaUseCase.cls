@@ -531,12 +531,12 @@ public class EfetuarCancelamentoAssinaturaUseCase {
         public String casoId;
         public Integer diariasUtilizadas;
         public Decimal multaNaoCompensatoria;
-        public Decimal multaPermanenciaMinima;
+        public Decimal multaPermanenciaMinima = 0;
         public Decimal valorPago;
         public String motivoCancelamento;
         public Decimal saldoFinal;
         public Integer numAssinaturasAtivas;
-        public Decimal multaAdesao;
+        public Decimal multaAdesao = 0;
         public Decimal debitosPendentes;
         public List<String> idsMultasEmAberto;
         public String cancelamentoTotalOuParcial;
