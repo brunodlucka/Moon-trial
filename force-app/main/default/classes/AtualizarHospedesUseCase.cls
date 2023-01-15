@@ -61,11 +61,32 @@ public without sharing class AtualizarHospedesUseCase {
             }
 
             this.logIntegracoes.salvar();
+    
+            enviarVoucher(this.entrada.idResgate);
+
             return MSG_SUCESSO;
+
         }catch(Exception ex) {
             this.logIntegracoes.salvar();
             new Log().excecao(ex);
             return MSG_FALHA;
+        }
+    }
+
+    @future(callout=true)
+    public static void enviarVoucher(Id resgateId) {
+        try {
+            ResgateRepository resgateRepo = new ResgateRepository();
+            Resgate__c resgate = resgateRepo.obterPorId(resgateId);
+            Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate)).enviar();
+            System.debug('enviado com sucesso > '+ enviadoComSucesso);
+            if(enviadoComSucesso) {
+                resgate.Data_de_envio_do_voucher__c = Datetime.now();
+                resgateRepo.atualizar(resgate);
+            }
+        }
+        catch (Exception ex) {
+            new Log().excecao(ex);
         }
     }
 
