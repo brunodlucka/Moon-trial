@@ -38,9 +38,9 @@ public without sharing class AlterarDataReservaUseCase
         AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase 
         (
             new DisponibilidadeHoteisOmnibeesCallout(log), 
-            new PesquisarHoteisCalloutOmnibees(log),
             new ObterReservaOmnibeesCallout(log), 
-            new AlterarReservaOmnibeesCallout(log)
+            new AlterarReservaOmnibeesCallout(log),
+            new PesquisarHoteisCalloutOmnibees(log)
         );
 
         AlterarReservaOmnibeesCallout.Entrada entradaNova = alterarReserva.iniciarAlteracao(entrada.entradaUseCase);
@@ -58,7 +58,10 @@ public without sharing class AlterarDataReservaUseCase
         }
 
         alterarReserva.confirmarOuCancelarAlteracao(entradaNova, true);
-        
+
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse horariosDeHoteisResponse = alterarReserva.obterHorariosDeCheckInEChekout(entrada.entradaUseCase.codigoDoHotel);
+        HorariosDeHoteisOmnibees.IHorariosOmnibees horarios = horariosDeHoteisResponse.obterHorariosOmnibees();
+
         criarRegistros();
         if(entrada.diferencaPontuacao != 0)
         {
@@ -66,8 +69,8 @@ public without sharing class AlterarDataReservaUseCase
         }
 
         // GABRIEL
-        this.resgate.Check_In__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckIn, this.output.horarioDeCheckIn);
-        this.resgate.Check_Out__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckOut, this.output.horarioDeCheckOut);
+        this.resgate.Check_In__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckIn, horarios.obterHoraDeCheckIn());
+        this.resgate.Check_Out__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckOut, horarios.obterHoraDeCheckOut());
         // GABRIEL
 
         this.resgate.Pontuacao_da_reserva__c = this.resgate.Pontuacao_da_reserva__c + entrada.diferencaPontuacao;
@@ -230,9 +233,9 @@ public without sharing class AlterarDataReservaUseCase
     {
         AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase (
             new DisponibilidadeHoteisOmnibeesCallout(log),
-            new PesquisarHoteisCalloutOmnibees(log),
             new ObterReservaOmnibeesCallout(log), 
-            new AlterarReservaOmnibeesCallout(log)
+            new AlterarReservaOmnibeesCallout(log),
+            new PesquisarHoteisCalloutOmnibees(log)
         );
 
         this.output.converterDa(alterarReserva.alteracaoDisponivel(entrada.entradaUseCase));
@@ -404,8 +407,6 @@ public without sharing class AlterarDataReservaUseCase
         public Map<String, OmnibeesData.RoomRate> roomRatesGetBooking {get; set;}
         public Map<String, OmnibeesData.RoomRate> roomRatesGetAvail   {get; set;}
         public List<OmnibeesData.RoomRate> quartosDisponiveis         {get; set;}
-        public String horarioDeCheckIn                                {get; set;}
-        public String horarioDeCheckOut                               {get; set;}
 
         public Output()
         {
@@ -420,8 +421,6 @@ public without sharing class AlterarDataReservaUseCase
                 this.roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomRates(), resposta.obterReservaResponse.obterGuestCountsType());
                 this.roomRatesGetAvail = mapearRoomRates(resposta.disponibilidadeResponse.obterEstadiaEmQuartos()[0].obterRoomRates(), null);
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
-                this.horarioDeCheckIn = resposta.horariosDeHoteisOmnibeesResponse.obterHorariosOmnibees().obterHoraDeCheckIn();
-                this.horarioDeCheckOut = resposta.horariosDeHoteisOmnibeesResponse.obterHorariosOmnibees().obterHoraDeCheckOut();
             }
         }
 

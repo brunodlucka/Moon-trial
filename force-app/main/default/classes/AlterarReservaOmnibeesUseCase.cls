@@ -7,20 +7,20 @@
 public class AlterarReservaOmnibeesUseCase
 {
     private IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut;
-    HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisOmnibeesCallOut;
     private IObterReservaOmnibeesCallout obterReservaCallOut;
     private IAlterarReservaOmnibeesCallout alterarReservaCallOut;
+    HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout;
 
-    public AlterarReservaOmnibeesUseCase (
+    public AlterarReservaOmnibeesUseCase ( 
         IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut,
-        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisOmnibeesCallOut,
         IObterReservaOmnibeesCallout obterReservaCallOut,
-        IAlterarReservaOmnibeesCallout alterarReservaCallOut
+        IAlterarReservaOmnibeesCallout alterarReservaCallOut,
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout
     ) {
         this.disponibilidadeCallOut = disponibilidadeCallOut;
-        this.horariosDeHoteisOmnibeesCallOut = horariosDeHoteisOmnibeesCallOut;
         this.obterReservaCallOut = obterReservaCallOut;
         this.alterarReservaCallOut = alterarReservaCallOut;
+        this.horariosDeHoteisCallout = horariosDeHoteisCallout;
     }
 
     public Output alteracaoDisponivel(Entrada entrada)
@@ -30,11 +30,8 @@ public class AlterarReservaOmnibeesUseCase
             //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
             output.obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
 
-            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida
+            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
             output.disponibilidadeResponse = obterDisponibilidade(entrada);
-
-             //3. Consultar a HotelSearch para buscar os horários atualizados de checkin e checkout do hotel
-             output.horariosDeHoteisOmnibeesResponse = this.horariosDeHoteisOmnibeesCallOut.pesquisarPorCodigoDoHotel(entrada.codigoDoHotel);
 
             if(!output.disponibilidadeResponse.podeAlterarReserva())
             {
@@ -90,6 +87,10 @@ public class AlterarReservaOmnibeesUseCase
         }
 
         return entradaAlterarReserva;
+    }
+
+    public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse obterHorariosDeCheckInEChekout(Integer codigoDoHotel) {
+        return this.horariosDeHoteisCallout.pesquisarPorCodigoDoHotel(codigoDoHotel);
     }
 
     private Date obterMenorDataCancelamento(Date dataDeCheckIn,  List<OmnibeesData.RatePlan> ratePlans) {
@@ -264,10 +265,9 @@ public class AlterarReservaOmnibeesUseCase
 
     public class Output
     {
-        public String msgErro                                                                              {get; set;}
-        public IObterReservaOmnibeesResponse obterReservaResponse                                          {get; set;}
-        public IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse                           {get; set;}
-        public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse horariosDeHoteisOmnibeesResponse {get; set;}
+        public String msgErro                                                       {get; set;}
+        public IObterReservaOmnibeesResponse obterReservaResponse                   {get; set;}
+        public IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse    {get; set;}
     }
 
     public class ObterDisponibilidadeHoteisEntrada implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRequisicao
