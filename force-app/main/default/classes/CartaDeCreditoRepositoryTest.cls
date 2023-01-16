@@ -68,4 +68,21 @@ public class CartaDeCreditoRepositoryTest {
             System.assert(idsDasCartasDeCredito.contains(cartaDeCreditoEncontrada.Id));
         }
     }
+
+    @isTest
+    public static void obterCartasSemVinculoSAPTest() {
+        Account conta = criarConta();
+
+        insert conta;
+
+        Carta_de_Credito__c cartaDeCredito = criarCartaDeCredito(conta.Id);
+
+        insert cartaDeCredito;
+
+        CartaDeCreditoRepository repositorioDeCartaDeCredito = new CartaDeCreditoRepository();
+        
+        List<Carta_de_Credito__c> cartasDeCreditoEncontradas = repositorioDeCartaDeCredito.obterCartasSemVinculoSAP();
+
+        System.assert(!cartasDeCreditoEncontradas.isEmpty());
+    }
 }
