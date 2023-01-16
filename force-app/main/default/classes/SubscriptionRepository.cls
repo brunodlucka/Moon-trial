@@ -68,7 +68,10 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
                 	SBQQ__OriginalQuoteLine__r.DocEntry__c,
                 	SBQQ__OriginalQuoteLine__r.TransNum__c,
-                    CreatedDate
+                    CreatedDate,
+                    SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
+                    SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
+                    SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c
                 FROM SBQQ__Subscription__c WHERE Id IN: subscriptionIds
                 ORDER BY SBQQ__Product__r.Valor_Maximo__c];
     }

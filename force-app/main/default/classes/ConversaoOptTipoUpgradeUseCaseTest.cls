@@ -141,6 +141,11 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         requests.add(request);
 
         insert requests;
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;         
     }
     @isTest
     static void funcionamentoRealizarUpgradeTeste(){
