@@ -46,21 +46,13 @@ public without sharing class AlterarDataReservaUseCase
         AlterarReservaOmnibeesCallout.Entrada entradaNova = alterarReserva.iniciarAlteracao(entrada.entradaUseCase);
         entradaNova.isCommit = true;
 
-        if(Test.isRunningTest())
-        {
-            MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-            StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
-            mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesCommit');
-            multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/SendHotelResModify', mockAlterarReserva);
-    
-            Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        }
+        configurarCenarioDeTeste();
 
         alterarReserva.confirmarOuCancelarAlteracao(entradaNova, true);
 
         HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse horariosDeHoteisResponse = alterarReserva.obterHorariosDeCheckInEChekout(entrada.entradaUseCase.codigoDoHotel);
         HorariosDeHoteisOmnibees.IHorariosOmnibees horarios = horariosDeHoteisResponse.obterHorariosOmnibees();
+        System.debug('GABRIEL >>>> horarios >>>> ' + horarios);
 
         criarRegistros();
         if(entrada.diferencaPontuacao != 0)
@@ -84,6 +76,23 @@ public without sharing class AlterarDataReservaUseCase
         enviarVoucher(this.resgate.Id);
 
         return output;
+    }
+
+    private void configurarCenarioDeTeste() {
+        if(Test.isRunningTest())
+        {
+            MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+            StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
+            mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesCommit');
+            multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/SendHotelResModify', mockAlterarReserva);
+
+            StaticResourceCalloutMock mockHorarios = new StaticResourceCalloutMock();
+            mockHorarios.setStaticResource('PesquisarHoteisOmnibeesSucesso');
+            multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/HotelSearch', mockHorarios);
+    
+            Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        }
     }
 
     private List<Item_de_resgate__c> atualizarItensDeResgate(Resgate__c resgate){

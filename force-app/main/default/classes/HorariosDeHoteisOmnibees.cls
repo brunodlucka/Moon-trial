@@ -1,4 +1,4 @@
-public  class HorariosDeHoteisOmnibees {
+public  class  HorariosDeHoteisOmnibees {
 
     public interface IHorariosDeHoteisOmnibeesCallOut {
         IHorariosDeHoteisOmnibeesResponse pesquisarPorCodigoDoHotel(Integer codigoDoHotel);

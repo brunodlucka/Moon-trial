@@ -24,7 +24,8 @@ public without sharing class AtualizarHospedesUseCase {
         this.logIntegracoes = new Log();
         this.alterarReservaOmnibeesUseCase = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(logIntegracoes), 
                                                                                   new ObterReservaOmnibeesCallout(logIntegracoes), 
-                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes));
+                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes),
+                                                                                  new PesquisarHoteisCalloutOmnibees(logIntegracoes));
     }
     
     public String atualizar() {
@@ -90,17 +91,17 @@ public without sharing class AtualizarHospedesUseCase {
         }
     }
 
-    private AlterarReservaOmnibeesUseCase.Entrada obterEntradaParaAlteracao() {
-        AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
-        entrada.codigoDoHotel = this.entrada.codigoDoHotel;
-        entrada.dataDeCheckIn = this.entrada.dataDeCheckIn;
-        entrada.dataDeCheckOut = this.entrada.dataDeCheckOut;
-        entrada.hospedesDosQuartos = this.entrada.hospedesDosQuartos;
-        entrada.hospedesNomeados = this.entrada.hospedesNomeados;
-        entrada.numeroDaReserva = this.entrada.numeroDaReserva;
-        entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
-        return entrada;
-    }
+    // private AlterarReservaOmnibeesUseCase.Entrada obterEntradaParaAlteracao() {
+    //     AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
+    //     entrada.codigoDoHotel = this.entrada.codigoDoHotel;
+    //     entrada.dataDeCheckIn = this.entrada.dataDeCheckIn;
+    //     entrada.dataDeCheckOut = this.entrada.dataDeCheckOut;
+    //     entrada.hospedesDosQuartos = this.entrada.hospedesDosQuartos;
+    //     entrada.hospedesNomeados = this.entrada.hospedesNomeados;
+    //     entrada.numeroDaReserva = this.entrada.numeroDaReserva;
+    //     entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
+    //     return entrada;
+    // }
 
     private static Protocolo__c geraProtocolo(Id contaId, Contact contato) {
         Protocolo__c prot = new Protocolo__c();
