@@ -1,5 +1,31 @@
 public class SinonimoRepository extends AbstractRepository {
 
+    public override object cadastrar(SObject Obj) {
+        Database.insert(Obj, getDMLOptions());
+        return obj;
+    }
+
+    public override object cadastrar(List<SObject> Objs) {
+        Database.insert(Objs, getDMLOptions());
+        return objs;
+    }
+
+    public override object atualizar(SObject Obj) {
+        Database.update(Obj, getDMLOptions());
+        return obj;
+    }
+
+    public override void atualizar(List<SObject> Objs) {
+        Database.update(Objs, getDMLOptions());
+        update objs;
+    }
+
+    private Database.DMLOptions getDMLOptions() {
+        Database.DMLOptions opt = new Database.DMLOptions();
+        opt.allowFieldTruncation = true;
+        return opt;
+    }
+
     public List<Sinonimo__c> obterPor(List<Id> administracaoHotelariaIds) {
         return [SELECT Id,
                         Name,

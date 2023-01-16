@@ -1,8 +1,8 @@
 @isTest
 public class SinonimoRepositoryTest {
-    
+
     @TestSetup
-    public static void criarDadosTest(){
+    static void makeData(){
         Administracao_Hotelaria__c admHotelaria = TestUtils.criarAdministracaoDeHotelaria(true);
         Sinonimo__c sinonimo = TestUtils.criarSinonimo(true, admHotelaria.Id);
     }
@@ -75,4 +75,37 @@ public class SinonimoRepositoryTest {
         System.assert(sinonimosPrincipais.size() == 1, 'Deveria haver apenas um sinônimo pois o que foi criado acima não é um sinonimo principal');
     }
 
+    @isTest 
+    public static void testarOperacoesDMLInsertUpdateObjetoTest() {
+        Administracao_Hotelaria__c admHotelaria = TestUtils.criarAdministracaoDeHotelaria(true);
+        Sinonimo__c sinonimo = TestUtils.criarSinonimo(false, admHotelaria.Id);
+        
+        SinonimoRepository repo = new SinonimoRepository();
+
+        sinonimo = (Sinonimo__c)repo.cadastrar(sinonimo);
+        sinonimo.Name = 'Testando limite de caracteres do campo name; Testando limite de caracteres do campo name;';
+        sinonimo = (Sinonimo__c)repo.atualizar(sinonimo);
+
+        sinonimo = repo.obterPor(new List<Id>{admHotelaria.Id}).get(0);
+
+        System.assertEquals(80, sinonimo.Name.length());
+    }
+
+    @isTest 
+    public static void testarOperacoesDMLInsertUpdateListTest() {
+        Administracao_Hotelaria__c admHotelaria = TestUtils.criarAdministracaoDeHotelaria(true);
+        Sinonimo__c sinonimo = TestUtils.criarSinonimo(false, admHotelaria.Id);
+        
+        SinonimoRepository repo = new SinonimoRepository();
+
+        List<Sinonimo__c> sinonimos = (List<Sinonimo__c>)repo.cadastrar(new List<Sinonimo__c>{sinonimo});
+        sinonimo = sinonimos.get(0);
+
+        sinonimo.Name = 'Testando limite de caracteres do campo name; Testando limite de caracteres do campo name;';
+        repo.atualizar(new List<Sinonimo__c>{sinonimo});
+
+        sinonimo = repo.obterPor(new List<Id>{admHotelaria.Id}).get(0);
+
+        System.assertEquals(80, sinonimo.Name.length());
+    }
 }
