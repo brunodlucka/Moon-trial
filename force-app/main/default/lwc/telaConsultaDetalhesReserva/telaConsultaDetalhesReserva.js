@@ -290,9 +290,19 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
                 else if(tarifa.politicaDeCancelamento.includes('não reembolsável')){
                     tarifa.naoReembolsavel = true;
                 }
+                if(this.isMenorIgualHoje(this.resgate.Data_Cancelamento_Gratis__c)) {
+                    tarifa.politicaDeCancelamento = 'Reserva não reembolsável. Em caso de cancelamento ou alteração, será cobrado o valor integral da sua reserva.';
+                    tarifa.naoReembolsavel = true;
+                    tarifa.reembolsavel = false;
+                }
             })
         })
     }
+
+    isMenorIgualHoje(date) {
+        const today = Date.now;
+        return date <= today;
+      }
 
     obterDescricaoDeHoteis() {
         obterDescricaoDeHoteis({
