@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <decisions>
+        <name>CotacaoAprovada</name>
+        <label>Cotacão Aprovada?</label>
+        <locationX>581</locationX>
+        <locationY>338</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>VERDADEIRO</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adesão</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reativação</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Enviar_Link_da_Pagina_de_Aceite</targetReference>
+            </connector>
+            <label>VERDADEIRO</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Criado_ou_Atualizado</name>
+        <label>Criado ou Atualizado</label>
+        <locationX>376</locationX>
+        <locationY>339</locationY>
+        <defaultConnector>
+            <targetReference>CotacaoAprovada</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>Criado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Subflow_Atualizar_dados_de_envio</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Flow_Habilitado</name>
+        <label>Flow Habilitado?</label>
+        <locationX>167</locationX>
+        <locationY>340</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>SIM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.TriggerFlow__c.Cotacao_Flow__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Criado_ou_Atualizado</targetReference>
+            </connector>
+            <label>SIM</label>
+        </rules>
+    </decisions>
+    <description>27/09/21 - Gabriel Oliveira
+Fluxo disparado na ação de criação ou atualização do Objeto Cotação (SBQQ__Quote__c)
+18/10/21 - Iago Silva
+Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__EmailTemplateId__c</description>
+    <environments>Default</environments>
+    <interviewLabel>Cotação - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cotação - Flow - Depois Criar e Atualizar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Flow_Habilitado</targetReference>
+        </connector>
+        <object>SBQQ__Quote__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</name>
+        <label>Atualizar Fase da Oportunidade Para Proposta Enviada</label>
+        <locationX>381</locationX>
+        <locationY>701</locationY>
+        <flowName>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</flowName>
+        <inputAssignments>
+            <name>idCotacao</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Enviar_Link_da_Pagina_de_Aceite</name>
+        <label>Enviar Link da Página de Aceite</label>
+        <locationX>793</locationX>
+        <locationY>334</locationY>
+        <flowName>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <description>Atualiza os campos responsávei pelo envio do email de cotação.</description>
+        <name>Subflow_Atualizar_dados_de_envio</name>
+        <label>Subflow - Atualizar dados de envio</label>
+        <locationX>384</locationX>
+        <locationY>540</locationY>
+        <connector>
+            <targetReference>Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</targetReference>
+        </connector>
+        <flowName>Cota_o_Subflow_Atualizar_dados_de_envio</flowName>
+        <inputAssignments>
+            <name>Cotacao</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>
