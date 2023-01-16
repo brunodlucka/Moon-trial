@@ -96,7 +96,9 @@ public class AlterarDataReservaControllerTest
         request3.TimeOut__c = 120000;
         request3.Named_Credential__c = 'Omnibees';
 
-        insert new List<Request_Parameters__c>{request, request2, request3};
+        Request_Parameters__c request4 = PesquisarHoteisCalloutOmnibeesFixtures.criarConfiguracaoPesquisarHoteisOmnibees();
+
+        insert new List<Request_Parameters__c>{request, request2, request3, request4};
         
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
@@ -215,6 +217,12 @@ public class AlterarDataReservaControllerTest
         StaticResourceCalloutMock mockDispHotel = new StaticResourceCalloutMock();
         mockDispHotel.setStaticResource('GetHotelAvailResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetHotelAvail', mockDispHotel);
+
+        // multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/HotelSearch', PesquisarHoteisCalloutOmnibeesFixtures.criarMockDeSucesso());
+
+        StaticResourceCalloutMock mockHorarios = new StaticResourceCalloutMock();
+        mockHorarios.setStaticResource('PesquisarHoteisOmnibeesSucesso');
+        multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/HotelSearch', mockHorarios);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

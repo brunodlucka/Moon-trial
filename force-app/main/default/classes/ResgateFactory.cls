@@ -347,7 +347,7 @@ public class ResgateFactory {
      * @Descrição: Método útil com propósito de converter para data/hora com hora a ser especificada
      * @Data: 18/08/2022
      */
-    private static Datetime convertDatetime(Date dtInput, String strTime)
+    public static Datetime convertDatetime(Date dtInput, String strTime)
     {
         List<String> splitTime = strTime.split(' ');
         List<String> splitTime2 = splitTime[0].split(':');

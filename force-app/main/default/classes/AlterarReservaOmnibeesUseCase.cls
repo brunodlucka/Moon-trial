@@ -9,14 +9,18 @@ public class AlterarReservaOmnibeesUseCase
     private IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut;
     private IObterReservaOmnibeesCallout obterReservaCallOut;
     private IAlterarReservaOmnibeesCallout alterarReservaCallOut;
+    HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout;
 
-    public AlterarReservaOmnibeesUseCase (IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut,
-                                          IObterReservaOmnibeesCallout obterReservaCallOut,
-                                          IAlterarReservaOmnibeesCallout alterarReservaCallOut)
-    {
+    public AlterarReservaOmnibeesUseCase ( 
+        IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut,
+        IObterReservaOmnibeesCallout obterReservaCallOut,
+        IAlterarReservaOmnibeesCallout alterarReservaCallOut,
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout
+    ) {
         this.disponibilidadeCallOut = disponibilidadeCallOut;
         this.obterReservaCallOut = obterReservaCallOut;
         this.alterarReservaCallOut = alterarReservaCallOut;
+        this.horariosDeHoteisCallout = horariosDeHoteisCallout;
     }
 
     public Output alteracaoDisponivel(Entrada entrada)
@@ -83,6 +87,10 @@ public class AlterarReservaOmnibeesUseCase
         }
 
         return entradaAlterarReserva;
+    }
+
+    public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse obterHorariosDeCheckInEChekout(Integer codigoDoHotel) {
+        return this.horariosDeHoteisCallout.pesquisarPorCodigoDoHotel(codigoDoHotel);
     }
 
     private Date obterMenorDataCancelamento(Date dataDeCheckIn,  List<OmnibeesData.RatePlan> ratePlans) {

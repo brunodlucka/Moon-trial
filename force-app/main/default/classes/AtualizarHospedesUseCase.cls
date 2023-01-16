@@ -24,7 +24,8 @@ public without sharing class AtualizarHospedesUseCase {
         this.logIntegracoes = new Log();
         this.alterarReservaOmnibeesUseCase = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(logIntegracoes), 
                                                                                   new ObterReservaOmnibeesCallout(logIntegracoes), 
-                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes));
+                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes),
+                                                                                  new PesquisarHoteisCalloutOmnibees(logIntegracoes));
     }
     
     public String atualizar() {
@@ -61,7 +62,11 @@ public without sharing class AtualizarHospedesUseCase {
             }
 
             this.logIntegracoes.salvar();
+    
+            enviarVoucher(this.entrada.idResgate);
+
             return MSG_SUCESSO;
+
         }catch(Exception ex) {
             this.logIntegracoes.salvar();
             new Log().excecao(ex);
@@ -69,17 +74,34 @@ public without sharing class AtualizarHospedesUseCase {
         }
     }
 
-    private AlterarReservaOmnibeesUseCase.Entrada obterEntradaParaAlteracao() {
-        AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
-        entrada.codigoDoHotel = this.entrada.codigoDoHotel;
-        entrada.dataDeCheckIn = this.entrada.dataDeCheckIn;
-        entrada.dataDeCheckOut = this.entrada.dataDeCheckOut;
-        entrada.hospedesDosQuartos = this.entrada.hospedesDosQuartos;
-        entrada.hospedesNomeados = this.entrada.hospedesNomeados;
-        entrada.numeroDaReserva = this.entrada.numeroDaReserva;
-        entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
-        return entrada;
+    @future(callout=true)
+    public static void enviarVoucher(Id resgateId) {
+        try {
+            ResgateRepository resgateRepo = new ResgateRepository();
+            Resgate__c resgate = resgateRepo.obterPorId(resgateId);
+            Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate)).enviar();
+            System.debug('enviado com sucesso > '+ enviadoComSucesso);
+            if(enviadoComSucesso) {
+                resgate.Data_de_envio_do_voucher__c = Datetime.now();
+                resgateRepo.atualizar(resgate);
+            }
+        }
+        catch (Exception ex) {
+            new Log().excecao(ex);
+        }
     }
+
+    // private AlterarReservaOmnibeesUseCase.Entrada obterEntradaParaAlteracao() {
+    //     AlterarReservaOmnibeesUseCase.Entrada entrada = new AlterarReservaOmnibeesUseCase.Entrada();
+    //     entrada.codigoDoHotel = this.entrada.codigoDoHotel;
+    //     entrada.dataDeCheckIn = this.entrada.dataDeCheckIn;
+    //     entrada.dataDeCheckOut = this.entrada.dataDeCheckOut;
+    //     entrada.hospedesDosQuartos = this.entrada.hospedesDosQuartos;
+    //     entrada.hospedesNomeados = this.entrada.hospedesNomeados;
+    //     entrada.numeroDaReserva = this.entrada.numeroDaReserva;
+    //     entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
+    //     return entrada;
+    // }
 
     private static Protocolo__c geraProtocolo(Id contaId, Contact contato) {
         Protocolo__c prot = new Protocolo__c();

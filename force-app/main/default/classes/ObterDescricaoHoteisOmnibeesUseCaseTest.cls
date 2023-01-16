@@ -100,23 +100,23 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
         public List<String> obterUrlImg() {return new List<String>{'https://imagem.com/Images/1/Property/12.jpg', 'https://imagem.com/Images/1/Property/13.jpg', 'https://imagem.com/Images/1/Property/14.jpg', 'https://imagem.com/Images/1/Property/15.jpg'};}
     }
 
-    public class HorariosDeHoteisOmnibeesCallOutStub implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesCallOut {
+    public class HorariosDeHoteisOmnibeesCallOutStub implements HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut {
 
-        public ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesResponse pesquisarPorCodigoDoHotel(Integer codigoDoHotel) {
+        public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse pesquisarPorCodigoDoHotel(Integer codigoDoHotel) {
             return new HorariosDeHoteisOmnibeesResponseStub();
         }
 
         public void salvarLog() {return;}
     }
 
-    public class HorariosDeHoteisOmnibeesResponseStub implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesResponse {
+    public class HorariosDeHoteisOmnibeesResponseStub implements HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse {
 
-        public ObterDescricaoHoteisOmnibeesUseCase.IHorariosOmnibees obterHorariosOmnibees() {
+        public HorariosDeHoteisOmnibees.IHorariosOmnibees obterHorariosOmnibees() {
             return new HorariosOmnibeesStub();
         }
     }
 
-    public class HorariosOmnibeesStub implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosOmnibees {
+    public class HorariosOmnibeesStub implements HorariosDeHoteisOmnibees.IHorariosOmnibees {
 
         public String obterHoraDeCheckIn() {return '02:00 PM';}
         public String obterHoraDeCheckOut() {return '12:00 PM';}
@@ -137,9 +137,9 @@ public class ObterDescricaoHoteisOmnibeesUseCaseTest {
         public List<String> obterUrlsDeImagensDoHotel() {return null;}
     }
 
-    public class ErroAoObterHorariosDeHoteisOmnibeesCallOutStub implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesCallOut {
+    public class ErroAoObterHorariosDeHoteisOmnibeesCallOutStub implements HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut {
 
-        public ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesResponse pesquisarPorCodigoDoHotel(Integer codigoDoHotel) {
+        public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse pesquisarPorCodigoDoHotel(Integer codigoDoHotel) {
             return null;
         }
 

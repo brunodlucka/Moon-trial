@@ -26,7 +26,9 @@ public class AlterarReservaOmnibeesUseCaseTest
         request3.TimeOut__c = 120000;
         request3.Named_Credential__c = 'Omnibees';
 
-        insert new List<Request_Parameters__c>{request, request2, request3};
+        Request_Parameters__c request4 = PesquisarHoteisCalloutOmnibeesFixtures.criarConfiguracaoPesquisarHoteisOmnibees();
+
+        insert new List<Request_Parameters__c>{request, request2, request3, request4};
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
     }
 
@@ -81,6 +83,8 @@ public class AlterarReservaOmnibeesUseCaseTest
         mockDispHotel.setStaticResource('GetHotelAvailResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetHotelAvail', mockDispHotel);
 
+        multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/HotelSearch', PesquisarHoteisCalloutOmnibeesFixtures.criarMockDeSucesso());
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         return multiStaticMock;
@@ -92,7 +96,8 @@ public class AlterarReservaOmnibeesUseCaseTest
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
                                                                                   new ObterReservaOmnibeesCallout(), 
-                                                                                  new AlterarReservaOmnibeesCallout());
+                                                                                  new AlterarReservaOmnibeesCallout(),
+                                                                                  new PesquisarHoteisCalloutOmnibees());
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
 
         Test.startTest();
@@ -110,7 +115,8 @@ public class AlterarReservaOmnibeesUseCaseTest
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
                                                                                   new ObterReservaOmnibeesCallout(), 
-                                                                                  new AlterarReservaOmnibeesCallout());
+                                                                                  new AlterarReservaOmnibeesCallout(),
+                                                                                  new PesquisarHoteisCalloutOmnibees());
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
 
         Test.startTest();
@@ -134,9 +140,10 @@ public class AlterarReservaOmnibeesUseCaseTest
     {
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         Log log = new Log();
-        AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(log), 
-                                                                                  new ObterReservaOmnibeesCallout(log), 
-                                                                                  new AlterarReservaOmnibeesCallout(log));
+         AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
+                                                                                  new ObterReservaOmnibeesCallout(), 
+                                                                                  new AlterarReservaOmnibeesCallout(),
+                                                                                  new PesquisarHoteisCalloutOmnibees());
 
         AlterarReservaOmnibeesUseCase.ObterDisponibilidadeHoteisEntrada obterdisp = new AlterarReservaOmnibeesUseCase.ObterDisponibilidadeHoteisEntrada();
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
@@ -166,7 +173,8 @@ public class AlterarReservaOmnibeesUseCaseTest
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
                                                                                   new ObterReservaOmnibeesCallout(), 
-                                                                                  new AlterarReservaOmnibeesCallout());
+                                                                                  new AlterarReservaOmnibeesCallout(),
+                                                                                  new PesquisarHoteisCalloutOmnibees());
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
         entrada.alterarDatas = true;   
 
@@ -195,7 +203,8 @@ public class AlterarReservaOmnibeesUseCaseTest
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarReservaOmnibeesUseCase alterar = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(), 
                                                                                   new ObterReservaOmnibeesCallout(), 
-                                                                                  new AlterarReservaOmnibeesCallout());
+                                                                                  new AlterarReservaOmnibeesCallout(),
+                                                                                  new PesquisarHoteisCalloutOmnibees());
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
         entrada.alterarDatas = true;   
 
