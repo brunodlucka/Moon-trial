@@ -6,6 +6,8 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         this.isentarMultaNaoCompensatoria = false;
         this.isentarMultaPermanenciaMinima = false;
         this.resultado = new Resultado(totalCiclos, cicloAtual);
+
+        atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
     }
 
     public override Resultado calcular() {

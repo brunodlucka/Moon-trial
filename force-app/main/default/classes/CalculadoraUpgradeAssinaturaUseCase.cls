@@ -11,6 +11,8 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
         this.fatura = new Fatura();
         this.subscriptionRepo = new SubscriptionRepository();
         this.faturaCallOut = new FaturaVindiCallout();
+
+        atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
     }
 
     public override Resultado calcular() {

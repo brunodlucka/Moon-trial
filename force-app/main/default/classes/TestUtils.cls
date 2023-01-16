@@ -951,7 +951,10 @@ public without sharing class TestUtils {
                 DocNum__c,
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
-                SBQQ__NetPrice__c
+                SBQQ__NetPrice__c,
+                Ciclos_totais_Legado__c,
+                Ciclos_passado_Legado__c,
+                Ciclos_criados_Vindi__c
                 FROM SBQQ__QuoteLine__c 
                 LIMIT 1];
     }
@@ -1166,7 +1169,11 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
-                        SBQQ__Discount__c
+                        SBQQ__Discount__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+                        SBQQ__Contract__r.Meses_de_congelamento__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     

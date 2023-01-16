@@ -28,6 +28,11 @@ public class CalculadoraUpgradeAssinaturaUseCaseTest {
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
         insert request;
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;            
     }
 
     @isTest
