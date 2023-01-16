@@ -32,7 +32,7 @@
         <inputParameters>
             <name>isentarMultaPermanenciaMinima</name>
             <value>
-                <elementReference>Isentar_multa_de_permanencia_minima</elementReference>
+                <booleanValue>false</booleanValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -200,6 +200,7 @@
             <label>Redução temporária</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <formulas>
         <name>diariasRestantesContratadasDoPlanoAtual</name>
         <dataType>Number</dataType>
@@ -331,6 +332,30 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>Credito__c</field>
+            <value>
+                <elementReference>credito</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Multa_nao_compensatoria__c</field>
+            <value>
+                <elementReference>multaNaoCompensatoria</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Multa_por_permanencia_minima__c</field>
+            <value>
+                <elementReference>multaPermanenciaMinima</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Saldo_Final__c</field>
+            <value>
+                <elementReference>novo_ValorTotal</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Finalizado</stringValue>
@@ -378,7 +403,6 @@
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section1</name>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section1_Column1</name>
@@ -460,6 +484,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
             <name>Alteracoes</name>
@@ -468,7 +493,6 @@
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section2</name>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
@@ -532,7 +556,7 @@
                 </fields>
                 <fields>
                     <name>ValorMultasAlterado</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Valor das multas:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;R$ {!totalMultas}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 12px;&quot;&gt;Valor da multa:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;R$ {!totalMultas}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <fields>
@@ -560,10 +584,10 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section3</name>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section3_Column1</name>
@@ -577,6 +601,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
