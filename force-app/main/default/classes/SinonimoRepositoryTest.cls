@@ -1,7 +1,6 @@
 @isTest
 public class SinonimoRepositoryTest {
 
-    @TestSetup
     static void makeData(){
         Administracao_Hotelaria__c admHotelaria = TestUtils.criarAdministracaoDeHotelaria(true);
         Sinonimo__c sinonimo = TestUtils.criarSinonimo(true, admHotelaria.Id);
@@ -9,6 +8,8 @@ public class SinonimoRepositoryTest {
 
     @isTest
     public static void obterPorAdministracaoHotelariaIdsTest() {
+        makeData();
+
         Administracao_Hotelaria__c admHotelaria = [SELECT Id, Name FROM Administracao_Hotelaria__c];
 
         Test.startTest();
@@ -20,6 +21,8 @@ public class SinonimoRepositoryTest {
 
     @isTest
     public static void retornoVazioTest() {
+        makeData();
+
         Administracao_Hotelaria__c admHotelaria = [SELECT Id, Name FROM Administracao_Hotelaria__c];
         Sinonimo__c sinonimo = [SELECT Id, Name, Administracao_Hotelaria__c FROM Sinonimo__c];
         delete sinonimo;
@@ -33,6 +36,8 @@ public class SinonimoRepositoryTest {
 
     @isTest
     public static void obterSinonimosPrincipaisPorAdministracaoHotelariaIdsTest() {
+        makeData();
+
         Administracao_Hotelaria__c admHotelaria = [SELECT Id, Name FROM Administracao_Hotelaria__c];
 
         Sinonimo__c sinonimo = TestUtils.criarSinonimo(false, admHotelaria.Id);
@@ -49,6 +54,8 @@ public class SinonimoRepositoryTest {
 
     @isTest
     public static void obterSinonimosPrincipaisPorAdministracaoHotelariaNameTest() {
+        makeData();
+
         Administracao_Hotelaria__c admHotelaria = [ SELECT 
         Id, 
         Name,
