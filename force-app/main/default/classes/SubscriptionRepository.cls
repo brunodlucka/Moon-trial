@@ -66,6 +66,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                     SBQQ__QuoteLine__r.SBQQ__Quote__c,
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+                    SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                    SBQQ__OriginalQuoteLine__r.TransNum__c,
                     CreatedDate
                 FROM SBQQ__Subscription__c WHERE Id IN: subscriptionIds
                 ORDER BY SBQQ__Product__r.Valor_Maximo__c];
@@ -96,7 +98,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     Status__c,
                     SBQQ__Product__c,
                     SBQQ__ProductId__c,
-                	SBQQ__ProductName__c,
+                    SBQQ__ProductName__c,
                     SBQQ__Product__r.IdVindi__c,
                     SBQQ__Product__r.Name,
                     SBQQ__Product__r.Control_Account__c,
@@ -251,7 +253,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     Status__c,
                     SBQQ__Product__r.IdVindi__c,
                     SBQQ__Product__r.Name,
-                	SBQQ__ProductName__c,
+                    SBQQ__ProductName__c,
                     SBQQ__Product__r.Control_Account__c,
                     SBQQ__Product__r.IdSAP__c,
                     SBQQ__Product__r.Valor_Maximo__c,
@@ -303,4 +305,20 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND SBQQ__Contract__r.Status =: ContratoFilhoPickListsValues.ATIVO 
                 AND SBQQ__Contract__r.EndDate >=: Date.Today()];
     }
+
+    public List<SBQQ__Subscription__c> obterPorProductItem(List<String> productItemIds){
+        return [SELECT 
+                    id,
+                    Name,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                    Valor_Mensal_da_Assinatura__c,
+                    SBQQ__EndDate__c,
+                    SBQQ__StartDate__c
+                FROM SBQQ__Subscription__c 
+                WHERE SBQQ__QuoteLine__r.IdVindiItemAssinatura__c IN: productItemIds
+                AND Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
+
 }

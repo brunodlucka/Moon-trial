@@ -1,6 +1,6 @@
 @isTest 
 public class GerarParcelaMultaSAPUseCaseTest {
-	public static final Decimal TOTAL_MULTAS = 200.00;
+    public static final Decimal TOTAL_MULTAS = 200.00;
 
     @TestSetup 
     static void setup(){
@@ -27,11 +27,11 @@ public class GerarParcelaMultaSAPUseCaseTest {
         insert entradasPadrao;
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
-        				   linhaBasico.SBQQ__Renewal__c = false;
-        				   linhaBasico.SBQQ__Existing__c = false;
+                           linhaBasico.SBQQ__Renewal__c = false;
+                           linhaBasico.SBQQ__Existing__c = false;
         SBQQ__QuoteLine__c linhaCompleto = TestUtils.criarLinhaDeCotacao(quote, multa, bookCompleto, 10);
-                		   linhaCompleto.SBQQ__Renewal__c = false;
-        				   linhaCompleto.SBQQ__Existing__c = false;
+                           linhaCompleto.SBQQ__Renewal__c = false;
+                           linhaCompleto.SBQQ__Existing__c = false;
         List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c>{linhaBasico, linhaCompleto};
         insert linhas;
 
@@ -84,7 +84,7 @@ public class GerarParcelaMultaSAPUseCaseTest {
         contrato.Data_do_ultimo_vencimento__c = Date.today();
         update contrato;
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-		assinatura.DiariasUtilizadas__c = 1;
+        assinatura.DiariasUtilizadas__c = 1;
         update assinatura;
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
@@ -101,7 +101,7 @@ public class GerarParcelaMultaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-		
+        
         GerarParcelaMultaSAPUseCase.ParametrosEntrada parametros = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
         parametros.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         parametros.categoriaSAP = '32156';
@@ -109,9 +109,9 @@ public class GerarParcelaMultaSAPUseCaseTest {
         parametros.contrato = TestUtils.obterPrimeiroContratoEncontrado();
         parametros.controlAccount = '65566';
         parametros.linha = [SELECT ID,
-                            	    SBQQ__ProductCode__c,
-                            		DocNum__c,
-                            		TransNum__c
+                                    SBQQ__ProductCode__c,
+                                    DocNum__c,
+                                    TransNum__c
                             FROM SBQQ__QuoteLine__c
                             WHERE SBQQ__ProductCode__c =: ConfiguracaoEmpresaUtils.PRODUTO_MULTA LIMIT 1];
         parametros.log = log;
@@ -123,8 +123,8 @@ public class GerarParcelaMultaSAPUseCaseTest {
         update linhas;
         Test.stopTest(); 
         
-		SBQQ__QuoteLine__c linhaMulta = [SELECT ID, DocEntry__c,SBQQ__ProductCode__c FROM SBQQ__QuoteLine__c WHERE SBQQ__ProductCode__c =: 'MULTA'];
-		System.debug(linhaMulta);    
+        SBQQ__QuoteLine__c linhaMulta = [SELECT ID, DocEntry__c,SBQQ__ProductCode__c FROM SBQQ__QuoteLine__c WHERE SBQQ__ProductCode__c =: 'MULTA'];
+        System.debug(linhaMulta);    
     }
     
     @isTest
@@ -142,7 +142,7 @@ public class GerarParcelaMultaSAPUseCaseTest {
         contrato.Data_do_ultimo_vencimento__c = Date.today();
         update contrato;
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-		assinatura.DiariasUtilizadas__c = 1;
+        assinatura.DiariasUtilizadas__c = 1;
         update assinatura;
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
@@ -159,7 +159,7 @@ public class GerarParcelaMultaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-		
+        
         GerarParcelaMultaSAPUseCase.ParametrosEntrada parametros = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
         parametros.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         parametros.log = log;

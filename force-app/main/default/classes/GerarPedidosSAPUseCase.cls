@@ -73,13 +73,10 @@ public class GerarPedidosSAPUseCase {
             Resgate__c resgateDaIteracao;
             try {
                 this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
-                System.debug('JJ:' + JSON.serialize(this.diariasUtilizadas));
                 this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
                 this.itensDeResgate = this.itemResgateRepo.obterPorResgates(getResgatesIds());
                 this.itensPorResgateMap = obterItensPorResgate();
-                System.debug('JJ2:' + JSON.serialize(this.diariasUtilizadasPorResgateMap));
                 this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
-				System.debug('RESGATES' + this.resgates.size());
                 for(Resgate__c resgate : this.resgates) {
                     resgateDaIteracao = resgate;
                     gerarPedidosDo(resgate);
@@ -107,7 +104,6 @@ public class GerarPedidosSAPUseCase {
 
                 if(isRessarcimento(resgate)) {
                     PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinatura, diariasUtilizadas, resgate));
-                    System.debug('pedido Ressarcido ' + pedido);
                     if(!pedido.pedidoCriado()) {
                         criouTodosOsPedidos = false;
                         break;
@@ -121,11 +117,6 @@ public class GerarPedidosSAPUseCase {
                 }
 
                 this.log.setResgateId(resgate.Id);
-
-                // if(!pedido.pedidoCriado()) {
-                //     criouTodosOsPedidos = false;
-                //     break;
-                // }
 
                 if(isRessarcimento(resgate)) {
                     PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompraRessarcimento(assinatura, resgate, diariasUtilizadas));
@@ -142,13 +133,7 @@ public class GerarPedidosSAPUseCase {
                         break;
                     }
                 }
-
                 this.log.setResgateId(resgate.Id);
-
-                // if(!pedido.pedidoCriado()) {
-                //     criouTodosOsPedidos = false;
-                //     break;
-                // }
             }
 
             if(criouTodosOsPedidos) {
@@ -160,8 +145,6 @@ public class GerarPedidosSAPUseCase {
 
         private PedidoSAPCallout.Pedido montarPedidoDeVenda(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate) {
             PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-            System.debug('assinatura.SBQQ__Account__r.Id_SAP__c ' + assinatura.SBQQ__Account__r.Id_SAP__c);
-            System.debug('assinatura.SBQQ__Contract__r.ContractNumber ' + assinatura.SBQQ__Contract__r.ContractNumber);
             pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
             pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
 

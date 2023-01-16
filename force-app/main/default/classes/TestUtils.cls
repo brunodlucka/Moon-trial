@@ -55,6 +55,42 @@ public without sharing class TestUtils {
         return contato;
     }
 
+    public static Resgate__c obterPrimeiraRessarcimentoEncontrado() {
+        return  [SELECT Id,
+                        Name,
+                        Numero_da_reserva__c,
+                        Caso__c,
+                        Detalhes__c,
+                        Diferenca__c,
+                        Credito_convertido__c,
+                        Valor_do_pacote__c,
+                        Fatura__c,
+                        IdVindiFatura__c,
+                        Status__c,
+                 		Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                        Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                 		Valor__c,
+                        Check_in__c,
+                        Check_out__c,
+                        Data_Cancelamento_Gratis__c,
+                        CancelamentoComMulta__c,
+                 		CriadoNoSAP__c,
+                        Conta__c,
+                        Conta__r.Name,
+                        Conta__r.Email__c,
+                        Pontuacao_da_reserva__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT
+                LIMIT 1];
+    }
+
     public static User criarUsuarioPortal(Account conta, Contact contato, Boolean doInsert) 
     {
         Profile perfil = [SELECT Id,name FROM Profile where Name = 'Titular' AND UserType = 'CspLitePortal' limit 1];
@@ -1120,6 +1156,7 @@ public without sharing class TestUtils {
                         SBQQ__SpecialPrice__c,
                         SBQQ__RegularPrice__c,
                         SBQQ__CustomerPrice__c,
+                        SBQQ__OriginalQuoteLine__c,
                 		SBQQ__SubscriptionType__c,
                         SBQQ__AdditionalDiscountAmount__c,
                         SBQQ__Product__r.IdVindi__c,

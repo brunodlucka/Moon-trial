@@ -17,7 +17,11 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 Conta__r.Celular__c,
                 Conta__r.Id_Vindi__c,
                 Conta__r.Numero_do_Documento_2__c,
-                Caso__r.Assinatura__r.UnitPrice_SAP__c
+                Caso__r.Assinatura__r.UnitPrice_SAP__c,
+            	DocEntry_SAP__c,
+            	TransNum_SAP__c,
+            	TransNum_para_diarias_utilzadas__c
+            	
             FROM Carta_de_Credito__c WHERE Id = :id
         ];
     }
