@@ -109,6 +109,7 @@ public class CriarCartaDeCreditoSAPUseCase {
 
                     cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
                     cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
+                    cartaDeCredito.definirCriadoNoSAP(true);
                 }
 
                 if (integrouCartaDeCreditoSecundariaComSucesso) {
@@ -220,6 +221,10 @@ public class CriarCartaDeCreditoSAPUseCase {
             cartaDeCredito.TransNum_SAP__c = String.valueOf(transNum);
         }
 
+        public void definirCriadoNoSAP (Boolean criadoNOSAP) {
+            cartaDeCredito.Criado_No_SAP__c = criadoNOSAP;
+        }
+
         public String obterIdDoSAP () {
             return cartaDeCredito.Conta__r.Id_SAP__c;
         }
@@ -293,7 +298,7 @@ public class CriarCartaDeCreditoSAPUseCase {
         }
 
         public Decimal obterValorDaParcelaUnicaDaMulta () {
-            System.debug('MULTA CriarCarta:' + cartaDeCredito.Valor_total_multas__c);
+            
             return cartaDeCredito.Valor_total_multas__c;
         }
 

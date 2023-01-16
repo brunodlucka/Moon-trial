@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Criado_No_SAP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>14/01/2023 - Eduardo Murakami
+Campo destinado para identificar as cartas que foram criadas no SAP.</description>
+    <externalId>false</externalId>
+    <label>Criado no SAP</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
