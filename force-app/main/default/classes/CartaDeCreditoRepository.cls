@@ -26,6 +26,34 @@ public class CartaDeCreditoRepository extends AbstractRepository {
         ];
     }
 
+    public  List<Carta_de_Credito__c>  obterCartasSemVinculoSAP () {
+        return [
+            SELECT Id, 
+                Valor_inicial__c,
+                Valor_resgatado__c,
+                Valor_disponivel__c,
+                Data_de_emissao__c,
+                Data_de_validade__c,
+                ReconcileAmount_SAP__c,
+                Conta__r.Name, 
+                Conta__r.Id_SAP__c,
+                Conta__r.BillingCity,
+                Conta__r.BillingStreet,
+                Conta__r.BillingState,
+                Conta__r.BillingPostalCode,
+                Conta__r.Celular__c,
+                Conta__r.Id_Vindi__c,
+                Conta__r.Numero_do_Documento_2__c,
+                Caso__r.Assinatura__r.UnitPrice_SAP__c,
+            	DocEntry_SAP__c,
+            	TransNum_SAP__c,
+            	TransNum_para_diarias_utilzadas__c,
+                Criado_No_SAP__c
+            	
+            FROM Carta_de_Credito__c WHERE Criado_No_SAP__c = false
+        ];
+    }
+
     public List<Carta_de_Credito__c> obterPorIds (List<Id> ids) {
         return [
             SELECT Id,
