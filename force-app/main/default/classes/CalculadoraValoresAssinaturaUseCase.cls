@@ -96,10 +96,11 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
             this.resultado.totalCiclos = cicloTotalLegado;
             this.resultado.cicloAtual = cicloPassadoLegado + cicloAtualVindi - cicloCriadoVindi - cicloCongelado;
         // se nao for uma assinatura migrada subtrai o ciclo congelado se houver
-        } else {
-            this.resultado.totalCiclos = this.resultado.totalCiclos - cicloCongelado;
-            this.resultado.cicloAtual = this.resultado.cicloAtual - cicloCongelado;
-        }
+        } 
+        // else {
+        //     this.resultado.totalCiclos = this.resultado.totalCiclos - cicloCongelado;
+        //     this.resultado.cicloAtual = this.resultado.cicloAtual - cicloCongelado;
+        // }
     }      
 
     public class Resultado {
