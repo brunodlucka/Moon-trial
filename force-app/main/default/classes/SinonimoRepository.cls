@@ -53,6 +53,7 @@ public class SinonimoRepository extends AbstractRepository {
                     Nome_padrao__c,
                     Administracao_Hotelaria__c,
                     Administracao_Hotelaria__r.Cidade_Omnibees__c,
+                    Administracao_Hotelaria__r.Ativo__c,
                     Administracao_Hotelaria__r.Estado_Omnibees__c,
                     Administracao_Hotelaria__r.Pais_Omnibees__c,
                     Administracao_Hotelaria__r.Hotel_Omnibees__c,
@@ -70,7 +71,7 @@ public class SinonimoRepository extends AbstractRepository {
                     Administracao_Hotelaria__r.RecordType.Name,
                     Administracao_Hotelaria__r.RecordTypeId
                     FROM Sinonimo__c
-                    WHERE Name like :sinonimo
+                    WHERE Name like :sinonimo AND Administracao_Hotelaria__r.Ativo__c = true
                     ORDER BY Administracao_Hotelaria__r.RecordType.Name];
     }
 }

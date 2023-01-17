@@ -176,6 +176,19 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         ];
     }
 
+    public List<Administracao_Hotelaria__c> obterPorCodigosDosHoteisAtivos(List<String> codigosDosHoteis) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c
+            FROM Administracao_Hotelaria__c
+            WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis
+            AND Ativo__c = true
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+
     public Map<String,Administracao_Hotelaria__c> obterPaisesEmMapa() {
         List<Administracao_Hotelaria__c> listaPaises = [SELECT Id, Pais_Omnibees__c, Codigo_da_moeda_corrente__c, Id_do_pais_Omnibees__c FROM Administracao_Hotelaria__c WHERE RecordType.DeveloperName = 'Paises'];
         Map<String, Administracao_Hotelaria__c> mapaPaises = new Map<String, Administracao_Hotelaria__c>();
