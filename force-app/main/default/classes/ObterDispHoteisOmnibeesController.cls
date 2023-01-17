@@ -179,19 +179,29 @@ public without sharing class ObterDispHoteisOmnibeesController {
     private class DisponibilidadeHoteisMapper {
 
         public DisponibilidadeDeHoteisDTO mapear (ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
+            AdministracaoHotelariaRepository hotelRepo = new AdministracaoHotelariaRepository();
+            List<String> idsHotel = new List<String>();
+            idsHotel = mapearIdsHoteis(resposta);
+            Map<String,Administracao_Hotelaria__c> hotelMap = preencherMapaDeHoteisPorId(idsHotel);
+
             DisponibilidadeDeHoteisDTO disponibilidadeDTO = new DisponibilidadeDeHoteisDTO();
-
+            
             disponibilidadeDTO.informacoesDePaginacao = mapearInformacoesDePaginacao(resposta.informacoesDePaginacao);
-
+            
             disponibilidadeDTO.amenidadesDosHoteis = mapearAmenidadesDoHotel(resposta.amenidadesDosHoteis);
             disponibilidadeDTO.amenidadesDosQuartos = mapearAmenidadesDosQuartos(resposta.amenidadesDosQuartos);
-
+            
             if(resposta.detalhesDosHoteis.isEmpty()) {
                 return disponibilidadeDTO;
             }
-
+            
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : resposta.detalhesDosHoteis) {
                 HotelDTO hotelDTO = new HotelDTO();
+
+                if(hotelMap.get(String.valueOf(detalhesDoHotel.obterHotelCode())) == null){
+                    disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos - 1;
+                    continue;
+                }
 
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
                 hotelDTO.nomeDoHotel = detalhesDoHotel.obterNomeDoHotel();
@@ -341,6 +351,28 @@ public without sharing class ObterDispHoteisOmnibeesController {
 
         private Boolean temCrianca(Integer crianca) {
             return crianca>0;
+        }
+
+        private List<String> mapearIdsHoteis(ObterDisponiblidadeHoteisOmnibeesUseCase.Resposta resposta) {
+            List<String> idsHotel = new List<String>();
+
+            for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel hotel : resposta.detalhesDosHoteis){
+                idsHotel.add(String.valueOf(hotel.obterHotelCode()));
+            }
+
+            return idsHotel;
+        }
+
+        private Map<String,Administracao_Hotelaria__c> preencherMapaDeHoteisPorId(List<String> idsHotel) {
+            AdministracaoHotelariaRepository hotelRepo = new AdministracaoHotelariaRepository();
+            List<Administracao_Hotelaria__c> admHotel = hotelRepo.obterPorCodigosDosHoteisAtivos(idsHotel);
+            Map<String,Administracao_Hotelaria__c> hotelMap = new Map<String,Administracao_Hotelaria__c>();
+
+            for(Administracao_Hotelaria__c at : admHotel) {
+                hotelMap.put(at.Id_do_hotel_Omnibees__c, at);
+            }
+
+            return hotelMap;
         }
 
         private InformacoesDePaginacao mapearInformacoesDePaginacao(ObterDisponiblidadeHoteisOmnibeesUseCase.InformacoesDePaginacao informacoesDePaginacaoUseCase) {

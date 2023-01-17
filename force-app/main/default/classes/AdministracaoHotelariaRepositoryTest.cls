@@ -101,6 +101,40 @@ public class AdministracaoHotelariaRepositoryTest {
         System.assertEquals('739193', hotelObtido.Id_do_Hotel_Omnibees__c);
     }
 
+    @IsTest
+    public static void deveObterPorCodigoDosHoteisAtivos () {
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        System.assert(pais != null);
+        System.assertEquals(pais.Ativo__c,true);
+        System.assertEquals(pais.Id_do_pais_Omnibees__c, '810416');
+        insert pais;
+        
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        System.assert(estado != null);
+        insert estado;                
+        
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Paraíso', estado.Id);
+		System.assert(cidade != null);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Ibis Budget', cidade.Id);
+
+        insert hotel;
+
+        AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+
+        List<Administracao_Hotelaria__c> hoteisObtidos = administracaoHotelariaRepository.obterPorCodigosDosHoteisAtivos(new List<String> {
+            '739193'
+        });
+
+        System.assertEquals(1, hoteisObtidos.size());
+
+        Administracao_Hotelaria__c hotelObtido = hoteisObtidos[0];
+
+        System.assertEquals('Ibis Budget', hotelObtido.Hotel_Omnibees__c);
+        System.assertEquals('739193', hotelObtido.Id_do_Hotel_Omnibees__c);
+    }
+
 	@IsTest
     public static void deveObterEstadosAtivos () {
         Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
