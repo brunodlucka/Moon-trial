@@ -27,7 +27,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-		System.debug('callout response -> '+response.getBody());
         return (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
     }
     
@@ -49,7 +48,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
        
-        System.debug('Response bills: -->>' + response.getBody());
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
         return billResponse;
     }
@@ -98,7 +96,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasPagas(String assinaturaId, String data) {
-
         String url = 'status=paid+AND+created_at%3E={0}+AND+subscription_id={1}';
 
         String parametro = String.format(url, new String[]{data, assinaturaId});
@@ -118,8 +115,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-        System.debug('faturas pagas: ' + billResponse);
-        System.debug('quantidade de faturas pagas: ' + billResponse.bills.size());
 
         return billResponse;
     }

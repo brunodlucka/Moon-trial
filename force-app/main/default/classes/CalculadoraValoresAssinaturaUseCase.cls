@@ -1,5 +1,5 @@
 public virtual class CalculadoraValoresAssinaturaUseCase {
-    private final Decimal percentualMultaNaoCompensatoria = 0.2; //valor correto - parametrizar
+    private final Decimal percentualMultaNaoCompensatoria = ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria();
     protected Decimal valorDescontoPermanenciaMinima;
     protected Fatura fatura;
     protected Boolean isentarMultaNaoCompensatoria {get; protected set;}
@@ -51,7 +51,6 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     }
 
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
-
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
                 if(produtoExistente(billItem, this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c)) {

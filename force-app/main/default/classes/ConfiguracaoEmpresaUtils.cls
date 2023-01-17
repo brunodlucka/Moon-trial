@@ -37,6 +37,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String BATCH_INTERNATIONAL_STATES_BATCH_SIZE = 'BatchInternationalStates';
     private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';
     private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
+    private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
 
     
     //Tipos de registro Casos
@@ -207,5 +208,9 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterQuantidadeMaximaDeHoteisPorPagina() {
         return Integer.valueOf(Empresa__c.getInstance(QTD_MAXIMA_DE_HOTEIS_POR_PAGINA)?.Valor__c);
+    }
+
+    public static Decimal obterPercentualMultaNaoCompensatoria(){
+        return Decimal.valueOf(Empresa__c.getInstance(PERCENTUAL_MULTA_NAO_COMPENSATORIA)?.Valor__c);
     }
 }

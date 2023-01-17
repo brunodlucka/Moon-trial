@@ -11,6 +11,11 @@ public class CalculadoraValoresAssinaturaUseCaseTest extends CalculadoraValoresA
         PricebookEntry pricebookEntry = TestUtils.criarPricebookEntry(bookPadraoId, produto, 200);
         insert pricebookEntry;
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho);
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;
     }
 
     @isTest
@@ -87,7 +92,7 @@ public class CalculadoraValoresAssinaturaUseCaseTest extends CalculadoraValoresA
         Test.startTest();
         handler.calcularMultaNaoCompensatoria();
         Test.stopTest();
-        System.assertEquals(40.00, handler.resultado.multaNaoCompensatoria);
+        System.assertEquals(60.00, handler.resultado.multaNaoCompensatoria);
     }
     @isTest
     static void calcularMultaDePermanenciaMinimaTest(){
