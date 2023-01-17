@@ -115,4 +115,5 @@ public class SinonimoRepositoryTest {
 
         System.assertEquals(80, sinonimo.Name.length());
     }
+
 }
