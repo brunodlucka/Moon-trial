@@ -91,7 +91,7 @@
         <inputParameters>
             <name>isentarMultaPermanenciaMinima</name>
             <value>
-                <elementReference>Isentar_multa_de_permanencia_minima</elementReference>
+                <elementReference>Isentar_multa_de_permanencia_minima_novo</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -516,6 +516,7 @@
             <label>Mensalidade menor ou igual a crédito</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <formulas>
         <name>Credito_por_mes</name>
         <dataType>Currency</dataType>
@@ -1068,6 +1069,7 @@
             <targetReference>Finalizar_Caso</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>RollBack</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -1106,7 +1108,6 @@
             <targetReference>Finalizar_Caso</targetReference>
         </connector>
         <faultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>RollBack</targetReference>
         </faultConnector>
         <inputAssignments>
@@ -1363,7 +1364,7 @@
     <recordRollbacks>
         <name>RollBack</name>
         <label>RollBack</label>
-        <locationX>1194</locationX>
+        <locationX>2250</locationX>
         <locationY>4346</locationY>
         <connector>
             <targetReference>TelaErroInesperado</targetReference>
@@ -1683,7 +1684,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Total</name>
-                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Multa não compensatória:&lt;/b&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!multaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Multa de permanência mínima:&lt;/b&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!multaPermanenciaMinima}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/b&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Valor total mensal: &lt;/b&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Valor total: &lt;/b&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Multa não compensatória:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!multaNaoCompensatoria}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Crédito:&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; R$ {!credito}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total mensal: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novaMensalidadeTotal}&lt;/span&gt;&lt;/p&gt;&lt;p class=&quot;ql-indent-1&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;R$ &lt;/span&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!novoValorTotal}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -1800,19 +1801,9 @@
                     <name>Isentar_multa_nao_compensatoria</name>
                     <dataType>Boolean</dataType>
                     <defaultValue>
-                        <booleanValue>true</booleanValue>
+                        <booleanValue>false</booleanValue>
                     </defaultValue>
                     <fieldText>Isentar multa não compensatória</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>true</isRequired>
-                </fields>
-                <fields>
-                    <name>Isentar_multa_de_permanencia_minima</name>
-                    <dataType>Boolean</dataType>
-                    <defaultValue>
-                        <booleanValue>true</booleanValue>
-                    </defaultValue>
-                    <fieldText>Isentar multa de permanência mínima</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                 </fields>
@@ -1834,7 +1825,7 @@
     <screens>
         <name>TelaErroInesperado</name>
         <label>Tela Erro Inesperado</label>
-        <locationX>1194</locationX>
+        <locationX>2250</locationX>
         <locationY>4466</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1968,6 +1959,17 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>No fluxo de downgrade de plano, a multa de permanência mínima sempre será isenta. Portanto, o valor dessa variável sempre será true,</description>
+        <name>Isentar_multa_de_permanencia_minima_novo</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>true</booleanValue>
+        </value>
     </variables>
     <variables>
         <name>listAssetToUpdate</name>

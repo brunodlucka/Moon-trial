@@ -115,6 +115,7 @@
             <label>Redução de uma quantidade maior que a disponível</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <interviewLabel>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias v3</label>
     <processMetadataValues>
@@ -365,20 +366,10 @@
                     </validationRule>
                 </fields>
                 <fields>
-                    <name>Isentar_multa_de_permanencia_minima</name>
-                    <dataType>Boolean</dataType>
-                    <defaultValue>
-                        <booleanValue>true</booleanValue>
-                    </defaultValue>
-                    <fieldText>Isentar multa de permanência mínima</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>true</isRequired>
-                </fields>
-                <fields>
                     <name>Isentar_multa_nao_compensatoria</name>
                     <dataType>Boolean</dataType>
                     <defaultValue>
-                        <booleanValue>true</booleanValue>
+                        <booleanValue>false</booleanValue>
                     </defaultValue>
                     <fieldText>Isentar multa não compensatória</fieldText>
                     <fieldType>InputField</fieldType>
@@ -489,7 +480,7 @@
         <inputAssignments>
             <name>Isentar_multa_de_permanencia_minima</name>
             <value>
-                <elementReference>Isentar_multa_de_permanencia_minima</elementReference>
+                <elementReference>Isentar_multa_de_permanencia_minima_novo</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -547,5 +538,16 @@
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>No fluxo de redução de diárias, a multa de permanência mínima sempre será isenta. Portanto, o valor dessa variável sempre será true,</description>
+        <name>Isentar_multa_de_permanencia_minima_novo</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>true</booleanValue>
+        </value>
     </variables>
 </Flow>
