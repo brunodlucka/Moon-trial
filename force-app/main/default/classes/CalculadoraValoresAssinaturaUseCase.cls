@@ -45,7 +45,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         this.resultado.novoValorTotal = this.resultado.novaMensalidade * (this.resultado.totalCiclos - this.resultado.cicloAtual);
     }
 
-    protected FaturaVindiCallout.BillResponse consultarFaturas() {
+    protected virtual FaturaVindiCallout.BillResponse consultarFaturas() {
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, this.assinatura.CreatedDate.format().substringBefore(' '));
     }
