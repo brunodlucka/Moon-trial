@@ -2,7 +2,7 @@
   @description       : 
   @author            : ChangeMeIn@UserSettingsUnder.SFDoc
   @group             : 
-  @last modified on  : 01-16-2023
+  @last modified on  : 01-18-2023
   @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
 <template>
@@ -78,13 +78,19 @@
                     </lightning-layout-item>
                     <br>
                 </lightning-layout>
+
+                <div if:true={permiteVisualizacaoPontos}>
+
+                    <br>
+                    <br>
+                    <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
+                        <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
+                    </h3>
+                    
+                </div>
                 <br>
                 <br>
-                <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
-                    <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
-                </h3>
-                <br>
-                <br>            
+
                 <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
                     <!--<b>Como você gostaria de pagar?</b>-->
                     <b>{labels.telaDeResgateDiariasPagamento}</b>
