@@ -94,6 +94,14 @@ public class CalculadoraCancelamentoAssinaturaUseCase extends CalculadoraValores
         }
     }
 
+    protected override FaturaVindiCallout.BillResponse consultarFaturas() {
+        String DATA_DIA_ANTERIOR_CARGA_LEGADO = '14/01/2023';
+        String dataEmissao = cancelamentoDeLegado() ? DATA_DIA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
+        String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+        return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, dataEmissao);
+    }
+
+    private Boolean cancelamentoDeLegado() { return this.assinatura.SBQQ__OriginalQuoteLine__r?.Ciclos_totais_Legado__c != null;}
     private Decimal ciclosRestantes() {return this.resultado.totalCiclos - this.fatura.ciclosPagos;}
     private Decimal diariasNaoUtilizadas() {return this.assinatura.DiariasNaoUtilizadas__c;}
     private Decimal diariasUtilizadas() {return this.assinatura.DiariasUtilizadas__c;}
