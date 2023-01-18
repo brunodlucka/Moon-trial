@@ -31,6 +31,11 @@ public class CalculadoraDowngradeAssUseCaseTest {
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
         insert request;
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;        
     }
 
     @isTest
@@ -50,13 +55,13 @@ public class CalculadoraDowngradeAssUseCaseTest {
 
         System.assertEquals(3, resultado.cicloAtual);
         System.assertEquals(12, resultado.totalCiclos);
-        System.assertEquals(200.00, resultado.multaNaoCompensatoria.setScale(2));
+        System.assertEquals(300.00, resultado.multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, resultado.multaPermanenciaMinima);
         System.assertEquals(250.00, resultado.credito.setScale(2));
         System.assertEquals(166.67, resultado.mensalidadePlanoDowngrade.setScale(2));
         System.assertEquals(33.33, resultado.novaMensalidadePlanoAtual.setScale(2));
-        System.assertEquals(194.44, resultado.novaMensalidade.setScale(2));
-        System.assertEquals(1750.00, resultado.novoValorTotal.setScale(2));
+        System.assertEquals(205.56, resultado.novaMensalidade.setScale(2));
+        System.assertEquals(1850.00, resultado.novoValorTotal.setScale(2));
         System.assertEquals(-378.70, resultado.saldoDevedor.setScale(2));   
     }
 }

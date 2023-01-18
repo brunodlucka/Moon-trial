@@ -80,9 +80,28 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         return billItem.product_item.id == idItemQuoteLine;
     }
 
-    protected Decimal valorDiaria() {return this.assinatura.SBQQ__ListPrice__c;}
+    protected Decimal valorDiaria() {return this.assinatura.SBQQ__NetPrice__c;}
     protected Decimal valorDiariaMensal() {return valorDiaria() / 12;}
     protected Decimal diariasContratadas() {return this.assinatura.SBQQ__Quantity__c;}
+
+    protected void atualizaCicloAtualETotalMigracao(SBQQ__Subscription__c assinatura, Integer cicloAtualVindi) {
+        Integer cicloCongelado = assinatura.SBQQ__Contract__r?.Meses_de_congelamento__c == null ? 0 : Integer.valueOf(assinatura.SBQQ__Contract__r.Meses_de_congelamento__c);
+
+        // verifica se é uma assinatura migrada, se for atualiza o ciclo atual e total de ciclos
+        if (assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c != null) {
+            Integer cicloCriadoVindi = assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c == null ? 0 : Integer.valueOf(assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c);
+            Integer cicloPassadoLegado = assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c == null ? 0 : Integer.valueOf(assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c);
+            Integer cicloTotalLegado = Integer.valueOf(assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c);
+            
+            this.resultado.totalCiclos = cicloTotalLegado;
+            this.resultado.cicloAtual = cicloPassadoLegado + cicloAtualVindi - cicloCriadoVindi - cicloCongelado;
+        // se nao for uma assinatura migrada subtrai o ciclo congelado se houver
+        } 
+        // else {
+        //     this.resultado.totalCiclos = this.resultado.totalCiclos - cicloCongelado;
+        //     this.resultado.cicloAtual = this.resultado.cicloAtual - cicloCongelado;
+        // }
+    }      
 
     public class Resultado {
 

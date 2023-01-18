@@ -68,6 +68,11 @@ public class CalculoValoresAssinaturaControllerTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
 
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'PercentualMultaNaoCompensatoria';
+        empresa.Valor__c = '0.3';
+        insert empresa;        
     }
 
     @isTest

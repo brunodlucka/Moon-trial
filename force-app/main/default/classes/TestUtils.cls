@@ -29,32 +29,6 @@ public without sharing class TestUtils {
         return acc;
     }
 
-    // public static User criarUsuario(Account acc, Boolean persistir){
-    //     User usuario = new User();
-    //     usuario.AccountId = acc.Id;
-    //     usuario.CompanyName = 'Test Company';
-    //     usuario.Username = 'Test Username';
-    //     if(persistir)
-    //         insert usuario;
-    //     return usuario;
-    // }
-
-    public static Contact criarContato(Account acc, Boolean persistir) {
-        Contact contato = new Contact();
-        contato.AccountId = acc.Id;
-        contato.LastName = 'Test Contact';
-        contato.Email = 'email@test.com';
-        contato.MobilePhone = '11990029002';
-        contato.Principal__c = true;
-        contato.CPF__c = acc.Numero_do_Documento_1__c;
-        contato.ContextoTeste__c = true;
-        if(persistir)
-        {
-            insert contato;
-        } 
-        return contato;
-    }
-
     public static Resgate__c obterPrimeiraRessarcimentoEncontrado() {
         return  [SELECT Id,
                         Name,
@@ -89,6 +63,32 @@ public without sharing class TestUtils {
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT
                 LIMIT 1];
+    }
+
+    // public static User criarUsuario(Account acc, Boolean persistir){
+    //     User usuario = new User();
+    //     usuario.AccountId = acc.Id;
+    //     usuario.CompanyName = 'Test Company';
+    //     usuario.Username = 'Test Username';
+    //     if(persistir)
+    //         insert usuario;
+    //     return usuario;
+    // }
+
+    public static Contact criarContato(Account acc, Boolean persistir) {
+        Contact contato = new Contact();
+        contato.AccountId = acc.Id;
+        contato.LastName = 'Test Contact';
+        contato.Email = 'email@test.com';
+        contato.MobilePhone = '11990029002';
+        contato.Principal__c = true;
+        contato.CPF__c = acc.Numero_do_Documento_1__c;
+        contato.ContextoTeste__c = true;
+        if(persistir)
+        {
+            insert contato;
+        } 
+        return contato;
     }
 
     public static User criarUsuarioPortal(Account conta, Contact contato, Boolean doInsert) 
@@ -951,7 +951,10 @@ public without sharing class TestUtils {
                 DocNum__c,
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
-                SBQQ__NetPrice__c
+                SBQQ__NetPrice__c,
+                Ciclos_totais_Legado__c,
+                Ciclos_passado_Legado__c,
+                Ciclos_criados_Vindi__c
                 FROM SBQQ__QuoteLine__c 
                 LIMIT 1];
     }
@@ -1156,7 +1159,6 @@ public without sharing class TestUtils {
                         SBQQ__SpecialPrice__c,
                         SBQQ__RegularPrice__c,
                         SBQQ__CustomerPrice__c,
-                        SBQQ__OriginalQuoteLine__c,
                 		SBQQ__SubscriptionType__c,
                         SBQQ__AdditionalDiscountAmount__c,
                         SBQQ__Product__r.IdVindi__c,
@@ -1167,7 +1169,11 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
-                        SBQQ__Discount__c
+                        SBQQ__Discount__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+                        SBQQ__Contract__r.Meses_de_congelamento__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     
