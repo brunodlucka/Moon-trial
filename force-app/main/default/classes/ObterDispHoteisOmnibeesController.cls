@@ -197,11 +197,14 @@ public without sharing class ObterDispHoteisOmnibeesController {
             
             for(ObterDisponiblidadeHoteisOmnibeesUseCase.DetalhesDoHotel detalhesDoHotel : resposta.detalhesDosHoteis) {
                 HotelDTO hotelDTO = new HotelDTO();
+                Integer numeroHoteis = disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos;
 
                 if(hotelMap.get(String.valueOf(detalhesDoHotel.obterHotelCode())) == null){
-                    disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = resposta.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos - 1;
+                    numeroHoteis = numeroHoteis-1;
+                    disponibilidadeDTO.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos = numeroHoteis;
                     continue;
                 }
+
 
                 hotelDTO.urlDaImagemDoHotel = detalhesDoHotel.obterUrlDaImagemDoHotel();
                 hotelDTO.nomeDoHotel = detalhesDoHotel.obterNomeDoHotel();
