@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ciclos_criados_Vindi__c</fullName>
+    <description>11/01/2023 - Léo Araujo
+Indica a quantidade de ciclos criados na Vindi para clientes migrados. Tem o objetivo de controlar os valores pagos e inadimplentes.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica a quantidade de ciclos criados na Vindi para clientes migrados.</inlineHelpText>
+    <label>Ciclos criados - Vindi</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
