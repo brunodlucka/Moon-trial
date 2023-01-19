@@ -6,6 +6,7 @@ import { toastErro } from 'c/showToast';
 import AccountName from '@salesforce/schema/Case.Account.Name';
 import ObterInformacoesDaTela from '@salesforce/apex/InformacoesTelaInicialController.obter';
 import limiteMaximoCheckIn from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckIn';
+import limiteMaximoCheckOut from '@salesforce/apex/ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
 export default class TelaInicialOmnibees extends LightningElement {
@@ -17,6 +18,7 @@ export default class TelaInicialOmnibees extends LightningElement {
     quantidadeDeResgatesConfirmados;
     classeEstruturaTela;
     limiteCheckIn;
+    limiteCheckOut;
 
     @api
     recordId;
@@ -63,6 +65,14 @@ export default class TelaInicialOmnibees extends LightningElement {
         limiteMaximoCheckIn()
         .then((result) => {
             this.limiteCheckIn = result;
+            this.obterLimiteMaximoCheckOut();
+        })
+    }
+
+    obterLimiteMaximoCheckOut() {
+        limiteMaximoCheckOut()
+        .then((result) => {
+            this.limiteCheckOut = result;
             this.obterDataLimiteDisponivel();
         })
     }
@@ -92,7 +102,7 @@ export default class TelaInicialOmnibees extends LightningElement {
 
     obterDataLimiteDisponivel() {
         this.dataLimiteDisponivel = new Date();
-        this.dataLimiteDisponivel.setDate(this.dataLimiteDisponivel.getDate() + this.limiteCheckIn);
+        this.dataLimiteDisponivel.setDate(this.dataLimiteDisponivel.getDate() + this.limiteCheckIn + this.limiteCheckOut - 1);
         this.dataLimiteDisponivel = this.formatarData(this.dataLimiteDisponivel);
     }
 
