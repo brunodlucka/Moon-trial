@@ -7,8 +7,6 @@
 		<members>CalculadoraUpgradeAssinaturaUseCaseTest</members>
 		<members>CalculadoraValoresAssinaturaUseCase</members>
 		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
-		<members>CalcularDiariasAssinaturaControllerTest</members>
-		<members>CalcularDiariasAssinaturaUseCaseTest</members>
 		<members>CalculoValoresAssinaturaControllerTest</members>
 		<name>ApexClass</name>
 	</types>
