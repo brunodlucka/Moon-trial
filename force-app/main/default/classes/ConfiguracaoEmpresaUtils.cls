@@ -12,6 +12,8 @@ public class ConfiguracaoEmpresaUtils {
     private static final String MINUTOS_VALIDADE_TOKEN = 'MinutosValidadeToken';
     private static final String LIMITE_CASOS_DE_COBRANCA_ABERTO = 'LimiteDeCasosDeCobrancaAberto';
     private static final String LIMITE_VENCIMENTO_DA_FATURA_MAIS_ANTIGA = 'LimiteDeVencimentoDaFaturaMaisAntiga';
+    private static final String LIMITE_MAXIMO_DE_CHECK_IN = 'LimiteMáximoDeCheckIn';
+    private static final String LIMITE_MAXIMO_DE_CHECK_OUT = 'LimiteMáximoDeCheckOut';
     private static final String DIAS_BUSCAR_CASOS_FINALIZADOS = 'QtdDiasParaBuscarCasosFinalizados';
     private static final String DIAS_BUSCAR_OPORTUNIDADES_FECHADAS = 'QtdDiasParaBuscarOportunidadesFechadas';
     private static final String PLAN_ID_VINDI = 'PlanId';
@@ -212,5 +214,15 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Decimal obterPercentualMultaNaoCompensatoria(){
         return Decimal.valueOf(Empresa__c.getInstance(PERCENTUAL_MULTA_NAO_COMPENSATORIA)?.Valor__c);
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Integer obterLimiteMaximoCheckIn(){
+        return Integer.valueOf(Empresa__c.getInstance(LIMITE_MAXIMO_DE_CHECK_IN)?.Valor__c);
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static Integer obterLimiteMaximoCheckOut(){
+        return Integer.valueOf(Empresa__c.getInstance(LIMITE_MAXIMO_DE_CHECK_OUT)?.Valor__c);
     }
 }

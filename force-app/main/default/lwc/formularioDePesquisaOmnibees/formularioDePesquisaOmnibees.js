@@ -14,6 +14,8 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDestinoObrigatorio = 'Por favor, selecione o destino.';
     mensagemDeDataDeCheckInObrigatoria = 'Por favor, selecione a data de check-in.';
     mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.';
+    mensagemDeDataDeCheckInValidoObrigatoria = 'Por favor, selecione valor de check-in válido.';
+    mensagemDeDataDeCheckOutValidoObrigatoria = 'Por favor, selecione valor de check-out válido.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro ao carregar os hotéis.';
     mensagemDeErroDeIdadeDaCriancaObrigatoria = 'Por favor, indique a idade das crianças.';
     @api estruturaVertical = false;
@@ -22,6 +24,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     dataDeCheckIn;
     dataDeCheckOut;
+    minDataDeCheckIn;
+    maxDataDeCheckIn;
+    minDataDeCheckOut;
+    maxDataDeCheckOut;
     destino;
     quartos;
 
@@ -91,6 +97,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     calendarioEvent(event) {
         this.dataDeCheckIn = this.converterParaData(event.detail.inputEntrada);
         this.dataDeCheckOut = this.converterParaData(event.detail.inputSaida);
+        this.minDataDeCheckIn = this.converterParaData(event.detail.minchekin);
+        this.maxDataDeCheckIn = this.converterParaData(event.detail.maxcheckin);
+        this.minDataDeCheckOut = this.converterParaData(event.detail.mincheckout);
+        this.maxDataDeCheckOut = this.converterParaData(event.detail.maxcheckout);
     }
 
     quartosEvent(event) {
@@ -115,6 +125,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.exibirMensagemDeDataDeCheckOutObrigatoria();
             return false;
         }
+        if (this.dataMenorQue(this.dataDeCheckIn, this.minDataDeCheckIn) || this.dataMaiorQue(this.dataDeCheckIn, this.maxDataDeCheckIn)){
+            this.exibirMensagemDeDataDeCheckInValidoObrigatoria();
+            return false;
+        }
+        if (this.dataMenorQue(this.dataDeCheckOut, this.minDataDeCheckOut) || this.dataMaiorQue(this.dataDeCheckOut, this.maxDataDeCheckOut)){
+            this.exibirMensagemDeDataDeCheckOutValidoObrigatoria();
+            return false;
+        }
         for(let hospede of this.quartos){
             for(let crianca of hospede.criancas) {
                 if(!crianca.idade) {
@@ -124,6 +142,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             }
         }
         return true;
+    }
+
+    dataMaiorQue(data1, data2) {
+        return data1 > data2;
+    }
+
+    dataMenorQue(data1, data2) {
+        return data1 < data2;
     }
 
     exibirMensagemDeDestinoObrigatorio() {
@@ -136,6 +162,14 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     exibirMensagemDeDataDeCheckOutObrigatoria() {
         toastAviso(this.mensagemDeDataDeCheckOutObrigatoria, this);
+    }
+
+    exibirMensagemDeDataDeCheckInValidoObrigatoria() {
+        toastAviso(this.mensagemDeDataDeCheckInValidoObrigatoria, this);
+    }
+
+    exibirMensagemDeDataDeCheckOutValidoObrigatoria() {
+        toastAviso(this.mensagemDeDataDeCheckOutValidoObrigatoria, this);
     }
 
     exibirMensagemDeErroAoCarregarHoteis() {

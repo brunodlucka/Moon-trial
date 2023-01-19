@@ -31,7 +31,11 @@ public class ConfiguracaoEmpresaUtilsTest {
             'BatchInternationalStates' => '4',
             'BatchInternationalHotels' => '2',
             'QtdMaximaDeHoteisPorPagina' => '50',
-            'PercentualMultaNaoCompensatoria' => '0.3'
+            'PercentualMultaNaoCompensatoria' => '0.3',
+            'LimiteMáximoDeCheckIn' => '90',
+            'LimiteMáximoDeCheckOut' => '30',
+            'DiasParaConsultarCheckOutReserva' => '1',
+            'ISOCountry' => 'BRA'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -85,5 +89,9 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(2, ConfiguracaoEmpresaUtils.obterBatchSizeInternationalHotels());
         System.assertEquals(50, ConfiguracaoEmpresaUtils.obterQuantidadeMaximaDeHoteisPorPagina());
         System.assertEquals(0.3, ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria());
+        System.assertEquals(90, ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckIn());
+        System.assertEquals(30, ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut());
+        System.assertEquals(1, ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas());
+        System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
     }
 }
