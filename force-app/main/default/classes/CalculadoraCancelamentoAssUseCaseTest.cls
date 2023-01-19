@@ -107,9 +107,7 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         
         Contrato_Pai__c contratoPai = [SELECT ID, Data_Inicio__c FROM Contrato_Pai__c limit 1];
 
-        SBQQ__Subscription__c assBasico = [SELECT Id, Valor_Total_Liquido_da_Assinatura__c, Name, SBQQ__Account__c, Valor_do_desconto_por_diaria__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, CreatedDate, SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c, DiariasUtilizadas__c, DiariasNaoUtilizadas__c, SBQQ__Contract__c, SBQQ__Product__c, SBQQ__Product__r.ProductCode, SBQQ__Product__r.Name, SBQQ__StartDate__c, SBQQ__EndDate__c, SBQQ__Quantity__c, Status__c, SBQQ__ListPrice__c, SBQQ__NetPrice__c
-                                            FROM SBQQ__Subscription__c 
-                                            WHERE SBQQ__Product__r.ProductCode = 'BASICODUPLO'];
+        SBQQ__Subscription__c assBasico = obterAssinaturaProdutobasico();
 
         Test.startTest();
         CalculadoraCancelamentoAssinaturaUseCase calculadoraCancelamentoUseCase = new CalculadoraCancelamentoAssinaturaUseCase(assBasico, 7, 12, 2, contratoPai.Data_Inicio__c);
@@ -133,9 +131,7 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         Test.setMock(HttpCalloutMock.class, mock);
 		Contrato_Pai__c contratoPai = [SELECT ID, Data_Inicio__c FROM Contrato_Pai__c limit 1];
         
-        SBQQ__Subscription__c assBasico = [SELECT Id, Name, SBQQ__Account__c, UnitPrice_SAP__c,Valor_Total_Liquido_da_Assinatura__c, Valor_do_desconto_por_diaria__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, CreatedDate, SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c, DiariasUtilizadas__c, DiariasNaoUtilizadas__c, SBQQ__Contract__c, SBQQ__Product__c, SBQQ__Product__r.ProductCode, SBQQ__Product__r.Name, SBQQ__StartDate__c, SBQQ__EndDate__c, SBQQ__Quantity__c, Status__c, SBQQ__ListPrice__c, SBQQ__NetPrice__c
-                                            FROM SBQQ__Subscription__c 
-                                            WHERE SBQQ__Product__r.ProductCode = 'BASICODUPLO'];
+        SBQQ__Subscription__c assBasico = obterAssinaturaProdutobasico();
 
         Test.startTest();
         CalculadoraCancelamentoAssinaturaUseCase calculadoraCancelamentoUseCase = new CalculadoraCancelamentoAssinaturaUseCase(assBasico, 7, 12, 1, contratoPai.Data_Inicio__c.addMonths(6));
@@ -159,9 +155,7 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         mock.setStaticResource('GetBillsResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
-        SBQQ__Subscription__c assBasico = [SELECT Id, Name, Valor_Total_Liquido_da_Assinatura__c,  SBQQ__Account__c, Valor_do_desconto_por_diaria__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, CreatedDate, SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c, DiariasUtilizadas__c, DiariasNaoUtilizadas__c, SBQQ__Contract__c, SBQQ__Product__c, SBQQ__Product__r.ProductCode, SBQQ__Product__r.Name, SBQQ__StartDate__c, SBQQ__EndDate__c, SBQQ__Quantity__c, Status__c, SBQQ__ListPrice__c, SBQQ__NetPrice__c
-                                            FROM SBQQ__Subscription__c 
-                                            WHERE SBQQ__Product__r.ProductCode = 'BASICODUPLO'];
+        SBQQ__Subscription__c assBasico = obterAssinaturaProdutobasico();
 
         Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         contratoPai.Isento_Taxa_Adesao__c = false;
@@ -231,5 +225,34 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         System.assertEquals(-44.40, flowOutputs[0].saldoFinal.setScale(2));
         System.assertEquals(1778.70, flowOutputs[0].valorPago.setScale(2));
         System.assertEquals(1221.30, flowOutputs[0].debitosPendentes.setScale(2));
+    }
+
+    private static SBQQ__Subscription__c obterAssinaturaProdutobasico() {
+        return [SELECT Id,
+                        Name,
+                        Valor_Total_Liquido_da_Assinatura__c,
+                        SBQQ__Account__c,
+                        Valor_do_desconto_por_diaria__c,
+                        SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                        SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                        CreatedDate,
+                        SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                        DiariasUtilizadas__c,
+                        DiariasNaoUtilizadas__c,
+                        SBQQ__Contract__c,
+                        SBQQ__Product__c,
+                        SBQQ__Product__r.ProductCode,
+                        SBQQ__Product__r.Name,
+                        SBQQ__StartDate__c,
+                        SBQQ__EndDate__c,
+                        SBQQ__Quantity__c,
+                        Status__c,
+                        SBQQ__ListPrice__c,
+                        SBQQ__NetPrice__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
+                        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c
+                FROM SBQQ__Subscription__c
+                WHERE SBQQ__Product__r.ProductCode = 'BASICODUPLO'];
     }
 }
