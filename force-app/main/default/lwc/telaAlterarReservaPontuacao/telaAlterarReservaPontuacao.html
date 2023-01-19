@@ -36,14 +36,13 @@
             <br>
         </lightning-layout>
     </lightning-layout-item>
-    <div if:true={permiteVisualizacaoPontos}>
 
+    <div if:true={permiteVisualizacaoPontos}>
         <br>
         <br>
         <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
-            <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
+            <b>{labels.telaAlterarReservaMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
         </h3>
-
     </div>
     <br>
     <br>
@@ -123,7 +122,7 @@
                                     <button data-id={assinaturaDTO.idBotaoSomar}
                                         class="slds-button slds-button_icon slds-button_icon-small"
                                         title="Incrementar contador" onclick={handleIncrement} name='incrementar'
-                                        data-value={assinaturaDTO.pontosEquivalentes}> 
+                                        data-value={assinaturaDTO.pontosEquivalentes}>
                                         <lightning-icon  icon-name="utility:new"
                                             alternative-text="Incrementar contador" title="Incrementar contador"
                                             size="small" variant="success"
@@ -198,24 +197,24 @@
     <br><br><br>
     <template if:false={isMobile}>
         <div class="centralizacaoTextoBotao">
-            <lightning-button disabled={naoAceitouAcordo} variant="destructive" label={labels.botaoAlterarReservaDatas} 
+            <lightning-button disabled={naoAceitouAcordo} variant="destructive" label={labels.botaoAlterarReservaDatas}
             slot="actions" onclick={alterarReservaAction}></lightning-button> &nbsp;&nbsp;
-            <c-botao-adicionar-diaria record-id={idDoCaso}></c-botao-adicionar-diaria> 
+            <c-botao-adicionar-diaria record-id={idDoCaso}></c-botao-adicionar-diaria>
         </div>
     </template>
 
     <template if:true={isMobile}>
         <lightning-layout multiple-rows class="slds-m-around_large marginTela">
             <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile" 
-                title="ALTERAR RESERVA" 
+                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoAlterarReservaMobile"
+                title="ALTERAR RESERVA"
                 disabled={naoAceitouAcordo}
                 onclick={alterarReservaAction}>
                 <b>{labels.botaoAlterarReservaDatas}</b>
                 </button>
             </lightning-layout-item>
             <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                <c-botao-adicionar-diaria record-id={idDoCaso}></c-botao-adicionar-diaria> 
+                <c-botao-adicionar-diaria record-id={idDoCaso}></c-botao-adicionar-diaria>
             </lightning-layout-item>
         </lightning-layout>
     </template>
@@ -226,5 +225,5 @@
         total-diarias-selecionadas={totalDiariasSelecionadas} iniciar-acao-alterar-reserva={iniciarAcaoAlterarReserva}
         assinaturas-ativas={assinaturasAtivasDTO}>
         </c-modal-alterar-reserva-editar-data-mensagem>
-    </template>    
+    </template>
 </template>
