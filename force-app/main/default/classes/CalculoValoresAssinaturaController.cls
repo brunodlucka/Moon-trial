@@ -22,9 +22,11 @@ global without sharing class CalculoValoresAssinaturaController {
             SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
             String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
             String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
+            String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
 
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            //AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
 
             CalculadoraValoresAssinaturaUseCase calculadora;
            
