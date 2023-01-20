@@ -21,6 +21,10 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     informacoesAdicionaisDoHotel = {};
     datacheckin;
     datacheckout;
+    minDataDeCheckIn;
+    maxDataDeCheckIn;
+    minDataDeCheckOut;
+    maxDataDeCheckOut;
     destino;
     pontosTotaisQuartosSelecionados;
     quartosEscolhidos;
@@ -150,6 +154,10 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
             this.definirCheckin(detalhesDoEvento.dataDeCheckIn);
             this.definirCheckout(detalhesDoEvento.dataDeCheckOut);
+            this.definirLimiteMinCheckin(detalhesDoEvento.minDataDeCheckIn);
+            this.definirLimiteMaxCheckin(detalhesDoEvento.maxDataDeCheckIn);
+            this.definirLimiteMinCheckout(detalhesDoEvento.minDataDeCheckOut);
+            this.definirLimiteMaxCheckout(detalhesDoEvento.maxDataDeCheckOut);
             this.definirDestino(detalhesDoEvento.destino);
 
             this.definirHospedes(detalhesDoEvento.quartos);
@@ -198,6 +206,26 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     definirCheckin(data) {
         this.datacheckin = data;
         this.camposParaPreenchimentoAutomaticoPesquisa.dataDeEntrada = data;
+    }
+
+    definirLimiteMinCheckin(data) {
+        this.minDataDeCheckIn = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMinAutomaticamente = data;
+    }
+
+    definirLimiteMaxCheckin(data) {
+        this.maxDataDeCheckIn = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMaxAutomaticamente = data;
+    }
+
+    definirLimiteMinCheckout(data) {
+        this.minDataDeCheckOut = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente = data;
+    }
+
+    definirLimiteMaxCheckout(data) {
+        this.maxDataDeCheckOut = data;
+        this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente = data;
     }
 
     definirCheckout(data) {
@@ -278,11 +306,16 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 }
 
 class CamposParaPreenchimentoAutomaticoPesquisa {
-    constructor(hotelPreenchidoAutomaticamente, dataDeCheckInAutomaticamente, dataDeCheckOutAutomaticamente, hospedesAutomaticamente){
+    constructor(hotelPreenchidoAutomaticamente, dataDeCheckInAutomaticamente, dataDeCheckOutAutomaticamente, hospedesAutomaticamente,
+        limiteDeCheckInMinAutomaticamente, limiteDeCheckInMaxAutomaticamente, limiteDeCheckOutMinAutomaticamente, limiteDeCheckOutMaxAutomaticamente){
         this.hotelPreenchidoAutomaticamente = hotelPreenchidoAutomaticamente;
         this.dataDeCheckInAutomaticamente = dataDeCheckInAutomaticamente;
         this.dataDeCheckOutAutomaticamente = dataDeCheckOutAutomaticamente;
         this.hospedesAutomaticamente = hospedesAutomaticamente;
+        this.limiteDeCheckInMinAutomaticamente = limiteDeCheckInMinAutomaticamente;
+        this.limiteDeCheckInMaxAutomaticamente = limiteDeCheckInMaxAutomaticamente;
+        this.limiteDeCheckOutMinAutomaticamente = limiteDeCheckOutMinAutomaticamente;
+        this.limiteDeCheckOutMaxAutomaticamente= limiteDeCheckOutMaxAutomaticamente;
     }
 
     set destino(destino) {
@@ -291,6 +324,22 @@ class CamposParaPreenchimentoAutomaticoPesquisa {
 
     set dataDeEntrada(dataDeEntrada) {
         this.dataDeCheckInAutomaticamente = dataDeEntrada;
+    }
+
+    set limiteMinCheckin(data) {
+        this.limiteDeCheckInMinAutomaticamente = data;
+    }
+
+    set limiteMaxCheckin(data) {
+        this.limiteDeCheckInMaxAutomaticamente = data;
+    }
+
+    set limiteMinCheckout(data) {
+        this.limiteDeCheckOutMinAutomaticamente = data;
+    }
+
+    set limiteMaxCheckout(data) {
+        this.limiteDeCheckOutMaxAutomaticamente = data;
     }
 
     set dataDeSaida(dataDeSaida) {

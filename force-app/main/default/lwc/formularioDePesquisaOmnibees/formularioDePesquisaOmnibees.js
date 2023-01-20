@@ -242,6 +242,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             this.destino = this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente;
             this.dataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente;
             this.dataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente;
+            this.minDataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMinAutomaticamente;
+            this.maxDataDeCheckIn = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMaxAutomaticamente;
+            this.minDataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente;
+            this.maxDataDeCheckOut = this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente;
             this.quartos = this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente;
         }
     }
@@ -330,7 +334,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 quartos : this.quartos,
                 destino : this.destino,
                 dataDeCheckIn : this.dataDeCheckIn,
-                dataDeCheckOut : this.dataDeCheckOut
+                dataDeCheckOut : this.dataDeCheckOut,
+                minDataDeCheckIn : this.minDataDeCheckIn,
+                maxDataDeCheckIn : this.maxDataDeCheckIn,
+                minDataDeCheckOut : this.minDataDeCheckOut,
+                maxDataDeCheckOut : this.maxDataDeCheckOut
             },
         }));
     }
