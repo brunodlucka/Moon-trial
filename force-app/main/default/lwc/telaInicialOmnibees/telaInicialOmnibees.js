@@ -102,7 +102,7 @@ export default class TelaInicialOmnibees extends LightningElement {
 
     obterDataLimiteDisponivel() {
         this.dataLimiteDisponivel = new Date();
-        this.dataLimiteDisponivel.setDate(this.dataLimiteDisponivel.getDate() + this.limiteCheckIn + this.limiteCheckOut - 1);
+        this.dataLimiteDisponivel.setDate(this.dataLimiteDisponivel.getDate() + this.limiteCheckIn);
         this.dataLimiteDisponivel = this.formatarData(this.dataLimiteDisponivel);
     }
 

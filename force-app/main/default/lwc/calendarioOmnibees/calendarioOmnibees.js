@@ -31,7 +31,7 @@ export default class CalendarioOmnibess extends LightningElement {
         limiteMaximoCheckIn()
         .then((result) => {
             this.limiteCheckIn = result;
-            let dataLimiteChekin = this.obterLimiteMaximoDeCheckIn(hoje);
+            let dataLimiteChekin = this.definirLimiteMaximoDeCheckIn(hoje);
             this.preencherDataMaximaDeCheckin(dataLimiteChekin);
         })
     }
@@ -47,19 +47,22 @@ export default class CalendarioOmnibess extends LightningElement {
 
     connectedCallback(){
         try {
+            let hoje = obterDataAtual();
+            this.preencherDataMinimaDeCheckin(hoje);
+            this.obterLimiteMaximoCheckIn(hoje);
             if(this.camposParaPreenchimentoAutomaticoPesquisa) {
                 this.datasNaVertical = true;
                 this.dataEntrada = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
                 this.dataSaida = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente);
-                this.verificarTipoDeTela();
+                this.minchekin = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMinAutomaticamente);
+                this.maxcheckin = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckInMaxAutomaticamente);
+                this.mincheckout = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMinAutomaticamente);
+                this.maxcheckout = converterParaFormatoAmericano(this.camposParaPreenchimentoAutomaticoPesquisa.limiteDeCheckOutMaxAutomaticamente);
             }
             else{
                 this.datasNaVertical = false;
-                let hoje = obterDataAtual();
-                this.preencherDataMinimaDeCheckin(hoje);
-                this.obterLimiteMaximoCheckIn(hoje);
-                this.verificarTipoDeTela();
             }
+            this.verificarTipoDeTela();
         }catch (erro) {
             toastErro("Erro innesperado no componente calendarioOmnibees",this, erro);
         }
@@ -133,7 +136,7 @@ export default class CalendarioOmnibess extends LightningElement {
         ])
     }
 
-    obterLimiteMaximoDeCheckIn(targetDate){
+    definirLimiteMaximoDeCheckIn(targetDate){
         let dataLimite =  new Date(targetDate);
         dataLimite.setDate(dataLimite.getDate() + this.limiteCheckIn);
         return dataLimite;
