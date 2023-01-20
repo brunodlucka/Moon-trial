@@ -4,7 +4,7 @@
         <name>Oportunidade_Adesao_Cartao_de_Credito</name>
         <label>Oportunidade Adesão - Cartão de Crédito</label>
         <locationX>1222</locationX>
-        <locationY>365</locationY>
+        <locationY>437</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -35,7 +35,7 @@
         <name>Oportunidade_Adesao_Debito_em_Conta</name>
         <label>Oportunidade Adesão - Débito em Conta</label>
         <locationX>1218</locationX>
-        <locationY>539</locationY>
+        <locationY>611</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -65,7 +65,7 @@
     <actionCalls>
         <name>Oportunidade_Adicao_Cartao_de_Credito</name>
         <label>Oportunidade Adição - Cartão de Crédito</label>
-        <locationX>1222</locationX>
+        <locationX>1246</locationX>
         <locationY>50</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
@@ -97,7 +97,7 @@
         <name>Oportunidade_Adicao_Debito_em_Conta</name>
         <label>Oportunidade Adição - Débito em Conta</label>
         <locationX>1221</locationX>
-        <locationY>226</locationY>
+        <locationY>298</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -125,10 +125,41 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <actionCalls>
+        <name>Oportunidade_Adicao_Debito_em_Conta_Boleto</name>
+        <label>Oportunidade Adição - Boleto</label>
+        <locationX>1346</locationX>
+        <locationY>173</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <connector>
+            <targetReference>Atualizar_Oportunidade</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>submitterId</name>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>processDefinitionNameOrId</name>
+            <value>
+                <stringValue>Oportunidade_Adicao_Boleto</stringValue>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
         <name>Oportunidade_Reativacao_Cartao_de_Credito</name>
         <label>Oportunidade Reativação - Cartão de Crédito</label>
         <locationX>1222</locationX>
-        <locationY>697</locationY>
+        <locationY>769</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -159,7 +190,7 @@
         <name>Oportunidade_Reativacao_Debito_em_Conta</name>
         <label>Oportunidade Reativação - Débito em Conta</label>
         <locationX>1222</locationX>
-        <locationY>871</locationY>
+        <locationY>943</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -190,7 +221,7 @@
         <name>Oportunidade_Upgrade_Cartao_de_Credito</name>
         <label>Oportunidade Upgrade - Cartão de Crédito</label>
         <locationX>1220</locationX>
-        <locationY>1014</locationY>
+        <locationY>1086</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -221,7 +252,7 @@
         <name>Oportunidade_Upgrade_Debito_em_Conta</name>
         <label>Oportunidade Upgrade - Débito em Conta</label>
         <locationX>1220</locationX>
-        <locationY>1188</locationY>
+        <locationY>1260</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -253,7 +284,7 @@
         <name>Adesao_Forma_Pagamento</name>
         <label>Adesão - Forma Pagamento</label>
         <locationX>998</locationX>
-        <locationY>459</locationY>
+        <locationY>531</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cartao_de_Credito</name>
@@ -289,8 +320,8 @@
     <decisions>
         <name>Adicao_Forma_Pagamento</name>
         <label>Adição - Forma Pagamento</label>
-        <locationX>997</locationX>
-        <locationY>151</locationY>
+        <locationX>999</locationX>
+        <locationY>222</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cartao_de_Credito_0</name>
@@ -322,12 +353,27 @@
             </connector>
             <label>Débito em Conta</label>
         </rules>
+        <rules>
+            <name>Boleto</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Contrato_Pai.Forma_Pagamento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Boleto</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Oportunidade_Adicao_Debito_em_Conta_Boleto</targetReference>
+            </connector>
+            <label>Boleto</label>
+        </rules>
     </decisions>
     <decisions>
         <name>Reativacao_Forma_Pagamento</name>
         <label>Reativação - Forma Pagamento</label>
         <locationX>1002</locationX>
-        <locationY>778</locationY>
+        <locationY>850</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cartao_de_Credito_0_0</name>
@@ -364,7 +410,7 @@
         <name>Tipo_da_Oportunidade</name>
         <label>Tipo da Oportunidade</label>
         <locationX>654</locationX>
-        <locationY>665</locationY>
+        <locationY>737</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Adesao</name>
@@ -431,7 +477,7 @@
         <name>Upgrade_Forma_Pagamento</name>
         <label>Upgrade - Forma Pagamento</label>
         <locationX>995</locationX>
-        <locationY>1089</locationY>
+        <locationY>1161</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cartao_de_Credito_0_0_0</name>
@@ -466,7 +512,11 @@
     </decisions>
     <description>14/12/2022 - Vitor Nishida
 A versão 7 não tinha o processo de Upgrade, por algum motivo, na alteração da V6 para a V7 esse processo foi eliminado.
-Apenas foi adicionado o processo de Upgrade.</description>
+Apenas foi adicionado o processo de Upgrade.
+
+19/01/2023
+Álvaro Silva
+Atualizada a versão para incluir opção de pagamento &quot;Boleto&quot; para o legado.</description>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - Sub Flow - Processos de Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Sub Flow - Processos de Aprovação</label>
@@ -493,7 +543,7 @@ Apenas foi adicionado o processo de Upgrade.</description>
         <name>Obter_Contrato_Pai</name>
         <label>Obter Contrato Pai</label>
         <locationX>852</locationX>
-        <locationY>150</locationY>
+        <locationY>222</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Adicao_Forma_Pagamento</targetReference>
@@ -521,7 +571,7 @@ Apenas foi adicionado o processo de Upgrade.</description>
         <name>Atualizar_Oportunidade</name>
         <label>Atualizar Oportunidade</label>
         <locationX>1848</locationX>
-        <locationY>662</locationY>
+        <locationY>734</locationY>
         <inputAssignments>
             <field>Em_Analise_de_Credito__c</field>
             <value>
@@ -532,7 +582,7 @@ Apenas foi adicionado o processo de Upgrade.</description>
     </recordUpdates>
     <start>
         <locationX>241</locationX>
-        <locationY>571</locationY>
+        <locationY>643</locationY>
         <connector>
             <targetReference>Tipo_da_Oportunidade</targetReference>
         </connector>
