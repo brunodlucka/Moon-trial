@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.Forma_de_Pagamento__c</members>
-		<members>SBQQ__Quote__c.Forma_de_Pagamento__c</members>
+		<members>Administracao_Hotelaria__c.Rede_Hoteleira__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
-		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
