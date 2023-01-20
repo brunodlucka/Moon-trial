@@ -5,5 +5,6 @@
 // You can also execute the entire file by running the command:
 //     SFDX: Execute Anonymous Apex with Editor Contents
 
- List<Log__c> logs = [Select CreatedById From Log__c order by CreatedDate asc limit 5000];
- Database.delete(logs, false);
+string tempvar = 'Enter_your_name_here';
+System.debug('Hello World!');
+System.debug('My name is ' + tempvar);
