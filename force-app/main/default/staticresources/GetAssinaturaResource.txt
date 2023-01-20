@@ -66,7 +66,7 @@
         "updated_at": "2021-12-22T09:20:05.000-03:00",
         "product": {
           "id": 169377,
-          "name": "Taxa de Ades�o",
+          "name": "Taxa de Adesão",
           "code": null
         },
         "pricing_schema": {
@@ -150,8 +150,8 @@
     ],
     "payment_method": {
       "id": 6182,
-      "public_name": "Cart�o de cr�dito",
-      "name": "Cart�o de cr�dito",
+      "public_name": "Cartão de crédito",
+      "name": "Cartão de crédito",
       "code": "credit_card",
       "type": "PaymentMethod::CreditCard"
     },
