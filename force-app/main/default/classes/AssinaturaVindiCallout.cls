@@ -236,6 +236,17 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       }
       return null;
     }
+
+    public ProductItem obterProductItem(String productItemId) {
+        if(product_items == null) { return null;}
+
+        for(ProductItem pi : product_items) {
+            if(pi.id == Integer.valueOf(productItemId)) {
+                return pi;
+            }
+        }
+        return null;    
+    }      
   }
 
   public class Discount {
