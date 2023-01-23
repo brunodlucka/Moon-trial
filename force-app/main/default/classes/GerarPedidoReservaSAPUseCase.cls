@@ -104,7 +104,10 @@ public class GerarPedidoReservaSAPUseCase {
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
         pedido.CardCode = conta.Id_SAP__c;
-        pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
+
+        String numeroDoContrato = assinatura.SBQQ__Contract__r.ContractNumber;
+        String sequenceSerial = numeroDoContrato.contains('CF') ? numeroDoContrato.substringAfter('CF') : numeroDoContrato;
+        pedido.SequenceSerial = sequenceSerial;
 
         for(Asset ativo : ativosPorAssinatura) {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
