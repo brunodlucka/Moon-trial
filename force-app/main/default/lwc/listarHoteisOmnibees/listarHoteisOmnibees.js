@@ -21,6 +21,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
     informacoesPagina;
     quartos = [];
     mensagemDeErroQuartos = 'Desculpe, ocorreu um erro ao carregar os quartos.';
+    mensagemDeErroSemHorario = 'Não foi possível seguir com o processo de marcação pois o hotel não possui horário de check-in.';
     loadSpinner = false;
     aguardandoResposta = false;
     msgSpinner;
@@ -223,6 +224,9 @@ export default class ListarHoteisOmnibees extends LightningElement {
                     codigoDoHotel: hotelCode,
                 }
             });
+            if(this.hotelSemHorarioCheckInOut(informacoesAdicionaisDoHotel)) {
+                toastErro(this.mensagemDeErroSemHorario, this);
+            }
 
             this.quartos = informacoesAdicionaisDoHotel.quartos;
             this.lancarEventoDeDetalhesDoHotel(hotel, informacoesAdicionaisDoHotel);
@@ -232,6 +236,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
             console.error(error);
             this.exibirMensagemDeErroAoCarregarQuartos();
         }
+    }
+
+    hotelSemHorarioCheckInOut(informacoesAdicionaisDoHotel) {
+        return Object.keys(informacoesAdicionaisDoHotel.horario).length != 2;
     }
 
     lancarEventoDeDetalhesDoHotel(hotel, informacoesAdicionaisDoHotel) {
