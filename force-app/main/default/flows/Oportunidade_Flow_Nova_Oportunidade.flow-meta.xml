@@ -22,10 +22,6 @@
             <name>bairro</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>varComplemento</assignToReference>
-            <name>complemento</name>
-        </outputParameters>
-        <outputParameters>
             <assignToReference>varIbge</assignToReference>
             <name>ibge</name>
         </outputParameters>
@@ -66,10 +62,6 @@
         <outputParameters>
             <assignToReference>varBairro</assignToReference>
             <name>bairro</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>varComplemento</assignToReference>
-            <name>complemento</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>varIbge</assignToReference>
@@ -114,10 +106,6 @@
             <name>bairro</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>varComplemento</assignToReference>
-            <name>complemento</name>
-        </outputParameters>
-        <outputParameters>
             <assignToReference>varIbge</assignToReference>
             <name>ibge</name>
         </outputParameters>
@@ -141,8 +129,8 @@
     <actionCalls>
         <name>Controle_Adimplencia</name>
         <label>Controle_Adimplencia</label>
-        <locationX>1191</locationX>
-        <locationY>227</locationY>
+        <locationX>1108</locationX>
+        <locationY>72</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -473,8 +461,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1512</locationX>
-        <locationY>913</locationY>
+        <locationX>1502</locationX>
+        <locationY>893</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim_email</name>
@@ -502,7 +490,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>ControleAdimplencia</targetReference>
+                <targetReference>ClienteCadastradoNaVindi</targetReference>
             </connector>
             <label>Não</label>
         </rules>
@@ -510,8 +498,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email_Basica</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1179</locationX>
-        <locationY>406</locationY>
+        <locationX>1184</locationX>
+        <locationY>407</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim_email_0</name>
@@ -539,9 +527,59 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Controle_Adimplencia</targetReference>
+                <targetReference>ClienteCadastradoNaVindi_0</targetReference>
             </connector>
             <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ClienteCadastradoNaVindi</name>
+        <label>Cliente já tem cadastro na Vindi?</label>
+        <locationX>1645</locationX>
+        <locationY>900</locationY>
+        <defaultConnector>
+            <targetReference>Dados_estao_corretos</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>ClienteCadastradoNaVindi_Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterContaExistente.Id_Assinatura_Vindi__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ControleAdimplencia</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ClienteCadastradoNaVindi_0</name>
+        <label>Cliente já tem cadastro na Vindi?</label>
+        <locationX>1076</locationX>
+        <locationY>249</locationY>
+        <defaultConnector>
+            <targetReference>Dados_estao_corretos_Basica</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>ClienteCadastradoNaVindi_Sim_0</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterContaExistente_Basica.Id_Vindi__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Controle_Adimplencia</targetReference>
+            </connector>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
@@ -1026,6 +1064,8 @@
             <label>Completa</label>
         </rules>
     </decisions>
+    <description>23/01/2023 - Léo Araujo
+Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma vez que a geração dos boletos na Vindi falha caso o &quot;Complemento&quot; seja preenchido.</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -1116,12 +1156,6 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Complemento__c</field>
-            <value>
-                <elementReference>txtComplemento</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>Data_de_Nascimento__c</field>
             <value>
                 <elementReference>dtDataNascimento_Espelho</elementReference>
@@ -1203,6 +1237,9 @@
         <connector>
             <targetReference>criarOportunidade</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Tela_de_erro_na_criacao_de_contato</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
@@ -1848,6 +1885,13 @@
                 <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterContaExistente.Id</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1953,12 +1997,6 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Complemento__c</field>
-            <value>
-                <elementReference>txtComplemento_AlterarDados</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>Data_de_Nascimento__c</field>
             <value>
                 <elementReference>dtDataNascimento_Espelho_AlterarDados</elementReference>
@@ -2040,12 +2078,6 @@
             <field>Codigo_IBGE__c</field>
             <value>
                 <elementReference>varIbge</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Complemento__c</field>
-            <value>
-                <elementReference>txtComplemento_AlterarDados_Basica</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -2685,6 +2717,22 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Tela_de_erro_na_criacao_de_contato</name>
+        <label>Tela de erro na criação de contato</label>
+        <locationX>2244</locationX>
+        <locationY>1814</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Mensagem_de_erro</name>
+            <fieldText>&lt;p&gt;Ocorreu um erro ao criar um contato:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>telaAlterarDadosCliente</name>
         <label>telaAlterarDadosCliente</label>
         <locationX>1911</locationX>
@@ -2797,8 +2845,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 18 anos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_AlterarDados}) &gt;= 18</formulaExpression>
+                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_AlterarDados}) &gt;= 16</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -3146,10 +3194,6 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 18 anos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_AlterarDados_Basica}) &gt;= 18</formulaExpression>
-                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -3387,14 +3431,14 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteJaPossuiOpp</name>
         <label>telaClienteJaPossuiOpp</label>
-        <locationX>956</locationX>
-        <locationY>1042</locationY>
+        <locationX>1034</locationX>
+        <locationY>1039</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <fields>
             <name>txtAtencaoOppJaExiste</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Já existe uma oportunidade em aberto para o CPF informado.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://montrealviagens.lightning.force.com/lightning/r/Account/{!obterContaExistente}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Clique aqui&lt;/a&gt; para acessar a lista de Oportunidades relacionadas ao cliente.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Já existe uma oportunidade em aberto para o CPF informado.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://montrealviagens--hm.lightning.force.com/lightning/r/Account/{!obterContaExistente.Id}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Clique aqui&lt;/a&gt; para acessar a lista de Oportunidades relacionadas ao cliente.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -3410,7 +3454,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
         <allowPause>true</allowPause>
         <fields>
             <name>txtAtencaoOppJaExiste_0</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(237, 4, 4); font-size: 16px;&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Já existe uma oportunidade em aberto para o CPF informado.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://montrealviagens.lightning.force.com/lightning/r/Account/{!obterContaExistente_Basica}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Clique aqui&lt;/a&gt; para acessar a lista de Oportunidades relacionadas ao cliente.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(237, 4, 4);&quot;&gt;Atenção&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Já existe uma oportunidade em aberto para o CPF informado.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://montrealviagens--hm.lightning.force.com/lightning/r/Account/{!obterContaExistente_Basica.Id}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Clique aqui&lt;/a&gt; para acessar a lista de Oportunidades relacionadas ao cliente.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -3445,7 +3489,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtInfoEncontradaCpf</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); font-size: 14px;&quot;&gt;Informações de Conta e Contato:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nome Completo: &lt;/b&gt;{!obterContaExistente.Name}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Data de Nascimento: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Data_de_Nascimento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Email: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Email__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Celular: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Celular__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Informações de Endereço:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Logradouro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Número: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Complemento: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Complemento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bairro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cidade: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Estado: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(4, 84, 205);&quot;&gt;Informações de Conta e Contato:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Nome Completo: &lt;/strong&gt;{!obterContaExistente.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data de Nascimento: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Data_de_Nascimento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Email: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Email__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Celular: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Celular__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(4, 84, 205);&quot;&gt;Informações de Endereço:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logradouro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Bairro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Estado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -3511,7 +3555,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtInfoEncontradaCpf_Email</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); font-size: 14px;&quot;&gt;Informações de Conta e Contato:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nome Completo: &lt;/b&gt;{!obterContaExistente.Name}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Data de Nascimento: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Data_de_Nascimento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Email: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Email__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Celular: &lt;/b&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Celular__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Informações de Endereço:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Logradouro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Número: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Complemento: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Complemento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bairro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cidade: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Estado: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(4, 84, 205);&quot;&gt;Informações de Conta e Contato:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Nome Completo: &lt;/strong&gt;{!obterContaExistente.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data de Nascimento: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Data_de_Nascimento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Email: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Email__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Celular: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.Celular__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(4, 84, 205);&quot;&gt;Informações de Endereço:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logradouro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Bairro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Estado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -3551,8 +3595,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email_Basico</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1187</locationX>
-        <locationY>869</locationY>
+        <locationX>1170</locationX>
+        <locationY>841</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3577,7 +3621,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtInfoEncontradaCpf_Email_Basico</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); font-size: 14px;&quot;&gt;Informações de Conta e Contato:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nome Completo: &lt;/b&gt;{!obterContaExistente_Basica.Name}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Data de Nascimento: &lt;/b&gt;﻿{!obterContaExistente_Basica.Data_de_Nascimento__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Email: &lt;/b&gt;{!obterContaExistente_Basica.Email__c}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Celular: &lt;/b&gt;{!obterContaExistente_Basica.Celular__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;color: rgb(4, 84, 205); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Informações de Endereço:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/b&gt;{!obterContaExistente_Basica.BillingPostalCode}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Logradouro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Número: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Complemento: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.Complemento__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bairro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cidade: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Estado: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(4, 84, 205);&quot;&gt;Informações de Conta e Contato:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!obterContaExistente_Basica.Numero_do_Documento_1__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Nome Completo: &lt;/strong&gt;{!obterContaExistente_Basica.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data de Nascimento: &lt;/strong&gt;﻿{!obterContaExistente_Basica.Data_de_Nascimento__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Email: &lt;/strong&gt;{!obterContaExistente_Basica.Email__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Celular: &lt;/strong&gt;{!obterContaExistente_Basica.Celular__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(4, 84, 205);&quot;&gt;Informações de Endereço:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/strong&gt;{!obterContaExistente_Basica.BillingPostalCode}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logradouro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente_Basica.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente_Basica.Numero_Local__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Bairro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente_Basica.Bairro__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente_Basica.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Estado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!obterContaExistente_Basica.BillingState}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -3617,8 +3661,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste</name>
         <label>telaClienteNovoNExiste</label>
-        <locationX>1382</locationX>
-        <locationY>1376</locationY>
+        <locationX>1387</locationX>
+        <locationY>1364</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3721,8 +3765,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 18 anos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento}) &gt;= 18</formulaExpression>
+                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento}) &gt;= 16</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -4368,27 +4412,6 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <name>telaClienteNovoNExiste_Espelho_Section7_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>txtComplemento</name>
-                    <dataType>String</dataType>
-                    <defaultValue>
-                        <elementReference>varComplemento</elementReference>
-                    </defaultValue>
-                    <fieldText>Complemento</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>false</isRequired>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>telaClienteNovoNExiste_Espelho_Section7_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
                     <name>txtCidade</name>
                     <dataType>String</dataType>
                     <defaultValue>
@@ -4401,13 +4424,13 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaClienteNovoNExiste_Espelho_Section7_Column3</name>
+                <name>telaClienteNovoNExiste_Espelho_Section7_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtEstado</name>
@@ -4422,7 +4445,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -4547,8 +4570,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 18 anos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_Espelho_AlterarDados}) &gt;= 18</formulaExpression>
+                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_Espelho_AlterarDados}) &gt;= 16</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -4853,27 +4876,6 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <name>telaClienteNovoNExiste_Espelho_AlterarDados_Section7_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>txtComplemento_AlterarDados</name>
-                    <dataType>String</dataType>
-                    <defaultValue>
-                        <elementReference>varComplemento</elementReference>
-                    </defaultValue>
-                    <fieldText>Complemento</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>false</isRequired>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>telaClienteNovoNExiste_Espelho_AlterarDados_Section7_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
                     <name>txtCidade_AlterarDados</name>
                     <dataType>String</dataType>
                     <defaultValue>
@@ -4886,13 +4888,13 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaClienteNovoNExiste_Espelho_AlterarDados_Section7_Column3</name>
+                <name>telaClienteNovoNExiste_Espelho_AlterarDados_Section7_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtEstado_AlterarDados</name>
@@ -4907,7 +4909,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -5031,10 +5033,6 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 18 anos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>YEAR(TODAY()) - YEAR({!dtDataNascimento_Espelho_AlterarDados_Basica}) &gt;= 18</formulaExpression>
-                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5338,27 +5336,6 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <name>telaClienteNovoNExiste_Espelho_AlterarDados_0_Section7_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>txtComplemento_AlterarDados_Basica</name>
-                    <dataType>String</dataType>
-                    <defaultValue>
-                        <elementReference>varComplemento</elementReference>
-                    </defaultValue>
-                    <fieldText>Complemento</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>false</isRequired>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>telaClienteNovoNExiste_Espelho_AlterarDados_0_Section7_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
                     <name>txtCidade_AlterarDados_Basica</name>
                     <dataType>String</dataType>
                     <defaultValue>
@@ -5371,13 +5348,13 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>telaClienteNovoNExiste_Espelho_AlterarDados_0_Section7_Column3</name>
+                <name>telaClienteNovoNExiste_Espelho_AlterarDados_0_Section7_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txtEstado_AlterarDados_Basica</name>
@@ -5392,7 +5369,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>4</stringValue>
+                        <stringValue>6</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -5417,7 +5394,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
         </connector>
         <fields>
             <name>txtResumo</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;Tela de Conferência&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;b style=&quot;color: rgb(250, 0, 0);&quot;&gt;Confirme as informações contidas nesta tela antes de prosseguir.&lt;/b&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;font-size: 14px; color: rgb(4, 84, 205);&quot;&gt;Informações de Conta e Contato:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;CPF: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtCPF}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Nome Completo: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtNome_Espelho}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Data de Nascimento: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!dtDataNascimento_Espelho}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Email: &lt;/b&gt;{!txtEmail_Espelho.value}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Celular: &lt;/b&gt;{!txtCelular_Espelho}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(4, 84, 205);&quot;&gt;Informações de Endereço:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!txtCep}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Logradouro: &lt;/b&gt;{!txtLogradouro}&lt;/p&gt;&lt;p&gt;&lt;b&gt;Número: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtNumero}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Complemento: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtComplemento}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Bairro: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtBairro}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Cidade: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtCidade}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Estado: &lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!txtEstado}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Tela de Conferência&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(250, 0, 0);&quot;&gt;Confirme as informações contidas nesta tela antes de prosseguir.&lt;/strong&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(4, 84, 205); font-size: 14px;&quot;&gt;Informações de Conta e Contato:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;CPF: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtCPF}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Nome Completo: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtNome_Espelho}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data de Nascimento: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!dtDataNascimento_Espelho}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Email: &lt;/strong&gt;{!txtEmail_Espelho.value}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Celular: &lt;/strong&gt;{!txtCelular_Espelho}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(4, 84, 205); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Informações de Endereço:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;CEP: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!txtCep}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Logradouro: &lt;/strong&gt;{!txtLogradouro}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Número: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtNumero}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Bairro: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtBairro}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Cidade: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtCidade}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Estado: &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;{!txtEstado}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
