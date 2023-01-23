@@ -130,6 +130,7 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <interviewLabel>Caso - Manutenção de Assinatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Manutenção de Assinatura v3</label>
     <loops>
@@ -194,6 +195,13 @@
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DiariasNaoUtilizadas__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <numberValue>0.0</numberValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -279,7 +287,7 @@
             <inputParameters>
                 <name>strFields</name>
                 <value>
-                    <stringValue>Name, SBQQ__ProductName__c, SBQQ__Quantity__c, DiariasNaoUtilizadas__c</stringValue>
+                    <stringValue>Name, SBQQ__ProductName__c, SBQQ__Quantity__c, DiariasNaoUtilizadas__c, SBQQ__StartDate__c, SBQQ__EndDate__c</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
