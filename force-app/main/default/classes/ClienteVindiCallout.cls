@@ -143,7 +143,7 @@ public class ClienteVindiCallout extends BaseCallOut {
             Address endereco = new Address();
             endereco.street = conta.BillingStreet;
             endereco.number_z = conta.Numero_Local__c;
-            endereco.additional_details = '';
+            endereco.additional_details = conta.Complemento__c;
             endereco.zipcode = String.valueOf(conta.BillingPostalCode);
             endereco.neighborhood = conta.Bairro__c;
             endereco.city = conta.BillingCity;
