@@ -37,7 +37,8 @@ public class AtualizarDadosClienteUseCase {
                 sofreuAlteracaoNoCampo(conta.BillingState, oldRecordMap.get(conta.Id).BillingState) ||
                 sofreuAlteracaoNoCampo(conta.Phone, oldRecordMap.get(conta.Id).Phone)||
                 sofreuAlteracaoNoCampo(conta.Extensao__c, oldRecordMap.get(conta.Id).Extensao__c)||
-                sofreuAlteracaoNoCampo(conta.Celular__c, oldRecordMap.get(conta.Id).Celular__c))
+                sofreuAlteracaoNoCampo(conta.Celular__c, oldRecordMap.get(conta.Id).Celular__c)||
+                sofreuAlteracaoNoCampo(conta.Complemento__c, oldRecordMap.get(conta.Id).Complemento__c))
             {
                 contasQueSeraoAtualizadasNaVindi.add(conta.Id);
             }
