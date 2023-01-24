@@ -1,6 +1,4 @@
 public class CobrancaVindiCallout extends BaseCallOut {
-    public static final String BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO = 'bank_slip';
-
     private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+status!=paid';
 
     private Log log;
@@ -73,18 +71,10 @@ public class CobrancaVindiCallout extends BaseCallOut {
     }
 
     public static String montarQueryDeCobrancasAbertas (String idDoCliente) {
-        String modeloParametroQuery = 'customer_id={0} AND (status=pending OR (status=processing AND due_at < {1}))';
-        
-        Integer quantidadeDeDiasParaExtensao = ConfiguracaoEmpresaUtils.obterDiaParaConsultarAdimplencia();
-
-        Datetime dataDeHojeEstendida = Datetime.now()
-            .addDays(-quantidadeDeDiasParaExtensao);
-        
-        String dataDeHojeEstendidaFormatada = dataDeHojeEstendida.format('dd/MM/yyyy');
+        String modeloParametroQuery = 'customer_id={0} AND status=pending';
 
         String parametroQuery = String.format(modeloParametroQuery, new List<String> {
-            idDoCliente,
-            dataDeHojeEstendidaFormatada
+            idDoCliente
         });
 
         return escaparParametroDaRequisicao(parametroQuery);
@@ -149,7 +139,18 @@ public class CobrancaVindiCallout extends BaseCallOut {
         public LastTransaction last_transaction { get; set; }
 
         public Boolean isBoleto () {
-            return payment_method.code == BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO;
+            return 
+            VindiUtils.PaymentTypeBankSlip.equalsIgnoreCase(payment_method.type) 
+            || 
+            VindiUtils.PaymentTypeOnlineBankSlip.equalsIgnoreCase(payment_method.type);
+        }
+
+        public Boolean isCartaoDeCredito() {
+            return VindiUtils.PaymentTypeCreditCard.equalsIgnoreCase(payment_method.type);
+        }
+
+        public Boolean isDebitoEmConta() {
+            return VindiUtils.PaymentTypeBankDebit.equalsIgnoreCase(payment_method.type);
         }
     }
 
@@ -168,6 +169,7 @@ public class CobrancaVindiCallout extends BaseCallOut {
         public String public_name { get; set; }
         public String name { get; set; }
         public String code { get; set; }
+        public String type { get; set; }
     }
 
     public class LastTransaction {
