@@ -1,0 +1,33 @@
+
+{
+  "charges": [
+    {
+      "updated_at": "2023-01-24T16:00:53.000-03:00",
+      "status": "pending",
+      "payment_method_code": null,
+      "payment_method": {
+        "id": 6556,
+        "public_name": "D�bito em conta",
+        "name": "D�bito em Conta (Todos os Bancos)",
+        "code": "bank_debit",
+        "type": "PaymentMethod::BankDebit"
+      },
+      "paid_at": null,
+      "installments": 1,
+      "id": "8950138",
+      "due_at": "2023-01-01T02:59:59.000Z",
+      "customer": {
+        "name": "Review Sprint 1 - Teste 1",
+        "id": 1640431,
+        "email": "teste15@test.com.br"
+      },
+      "created_at": "2023-01-24T16:00:53.000-03:00",
+      "bill": {
+        "id": 9226921
+      },
+      "attempt_count": 0,
+      "amount": "996.5"
+    }
+  ]
+}
+  

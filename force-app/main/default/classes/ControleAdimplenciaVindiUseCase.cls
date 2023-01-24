@@ -2,6 +2,9 @@ public class ControleAdimplenciaVindiUseCase {
     public AccountRepository repositiorioDeConta;
     public CobrancaVindiCallout cobrancaVindiCallout;
 
+    private static final Boolean ADIMPLENTE = true;
+    private static final Boolean INADIMPLENTE = false;
+
     public ControleAdimplenciaVindiUseCase () {
         repositiorioDeConta = new AccountRepository();
         cobrancaVindiCallout = new CobrancaVindiCallout();
@@ -23,8 +26,31 @@ public class ControleAdimplenciaVindiUseCase {
 
     public Boolean consultar(String idVindi) {
         CobrancaVindiCallout.ChargeResponse resposta = cobrancaVindiCallout.consultarCobrancasAbertasPeloIdDoCliente(idVindi);
-        
-        return resposta.naoTemCobrancas();
+
+        if (resposta.naoTemCobrancas()) {return ADIMPLENTE;}
+
+        for(CobrancaVindiCallout.Charge cobranca : resposta.charges) {
+            if(atendeuRequisitosParaSerConsideradoInadimplente(cobranca)) {
+                return INADIMPLENTE;
+            }
+        }
+        return ADIMPLENTE;
+    }
+
+    private Boolean atendeuRequisitosParaSerConsideradoInadimplente(CobrancaVindiCallout.Charge cobranca) {
+        return 
+        cobranca.isCartaoDeCredito()
+        ||
+        cobranca.isBoleto()
+        ||
+        (cobranca.isDebitoEmConta() && cobranca.due_at < obterDataDeVencimentoParametrizada());
+    }
+
+    private Datetime obterDataDeVencimentoParametrizada() {
+        Datetime dataHoraAtual = Datetime.now(); 
+        Datetime dataHoraAtualLocal = Datetime.newInstanceGMT(dataHoraAtual.date(), dataHoraAtual.time()); 
+
+        return dataHoraAtualLocal.addDays(-ConfiguracaoEmpresaUtils.obterDiaParaConsultarAdimplencia());
     }
 
     public class ContaSemIdVindiException extends Exception {}
