@@ -12,10 +12,10 @@ global without sharing class ObterAssinaturaVindiController {
 
             SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
             String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-            String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
+            String produtoVindiId = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
 
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
 
             flowOutput.numeroDaAssinatura = assinatura.Name;
             flowOutput.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();

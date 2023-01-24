@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Administracao_Hotelaria__c.Rede_Hoteleira__c</members>
-		<name>CustomField</name>
+		<members>AssinaturaVindiCallout</members>
+		<members>AssinaturaVindiCalloutTest</members>
+		<members>ObterAssinaturaVindiController</members>
+		<members>ObterAssinaturaVindiControllerTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
 </Package>
