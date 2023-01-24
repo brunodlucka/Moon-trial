@@ -236,6 +236,17 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       }
       return null;
     }
+
+    public ProductItem obterProductItem(String productItemId) {
+        if(product_items == null) { return null;}
+
+        for(ProductItem pi : product_items) {
+            if(pi.id == Integer.valueOf(productItemId)) {
+                return pi;
+            }
+        }
+        return null;    
+    }      
   }
 
   public class Discount {
@@ -261,6 +272,14 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
     public Integer id { get; set; }
     public String status { get; set; }
     public Product product {get; set; }
+      
+    public Decimal obterValorTotalDesconto() {
+        Decimal descontoTotal = 0;
+        for(Discount desconto : discounts) {
+            descontoTotal += desconto.amount;
+        }
+        return descontoTotal;
+     }
   }
 
   public class Product {

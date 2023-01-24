@@ -35,7 +35,7 @@ public class ObterAssinaturaVindiControllerTest {
         insert pb;
         
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, produto, pb , DIARIAS);
-        linhaCotacao.IdVindiItemAssinatura__c = '872082';
+        linhaCotacao.IdVindiItemAssinatura__c = '799523';
         insert linhaCotacao;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);

@@ -210,11 +210,20 @@ global class AssinaturaVindiCalloutTest {
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
+        Log log = new Log();
+
         Test.startTest();
-        AssinaturaVindiCallout.SubscriptionResponse response = new AssinaturaVindiCallout().obterAssinatura('566857');
+        AssinaturaVindiCallout.SubscriptionResponse response = new AssinaturaVindiCallout(log).obterAssinatura('566857');
+        log.salvar();
 		Test.stopTest();
 
+        AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(response.subscription.product_items.get(0).product.id);
+        Decimal valorDesconto = productItem.obterValorTotalDesconto();
+        System.debug('valorDesconto >>> '+valorDesconto);
+
         System.assert(response != null);
+        System.assert(productItem != null);
+        System.assert(valorDesconto == 0);
     }
     
     @isTest
