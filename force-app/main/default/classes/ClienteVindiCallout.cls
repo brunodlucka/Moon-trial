@@ -138,7 +138,9 @@ public class ClienteVindiCallout extends BaseCallOut {
             //this.created_at = String.valueOf(conta.CreatedDate);
             //this.updated_at = String.valueOf(conta.LastModifiedDate);
 
-            this.metadata = new Metadata();
+            if (conta.Id_Vindi__c == null) {
+                this.metadata = new Metadata();
+            }
 
             Address endereco = new Address();
             endereco.street = conta.BillingStreet;
