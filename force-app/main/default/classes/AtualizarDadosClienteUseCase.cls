@@ -93,6 +93,7 @@ public class AtualizarDadosClienteUseCase {
         private void atualizarClienteVindi(Account account) {
             ClienteVindiCallout.Customer cliente = new ClienteVindiCallout.Customer(); 
             cliente.converterDa(account);
+            cliente.metadata = null;
             ClienteVindiCallout.CustomerResponse response = clienteVindiCallout.atualizar(cliente);
             response?.customer?.preencherIdsDeTelefoneNa(account);
         }
