@@ -93,7 +93,7 @@ public class AlteracaoPerfilPagamentoUseCase {
 
         public Resposta respostaSAP() {
             this.status = STATUS_VALIDACAO;
-            this.mensagem = 'Cliente não pode ser atualizado no SAP';
+            this.mensagem = 'Cliente não pode ser atualizado no momento.';
             return this;
         }
 

@@ -39,8 +39,8 @@ public class ClienteSAPCallout extends BaseCallOut {
 
     public void atualizar(Account conta, String formaPagamento, String banco) {
         Customer cliente = new Customer();
-        cliente.converterDa(conta, formaPagamento, banco);
-        populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
+        cliente.converterAtualizarDa(conta, formaPagamento, banco);
+        //populaCountyRequest(cliente.BPAddresses, conta.Codigo_IBGE__c);
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
         HttpRestBuilder builder = new HttpRestBuilder();
@@ -276,6 +276,25 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoShipping.RowNum = 1;
             enderecos.add(enderecoShipping);
             this.BPAddresses = enderecos;
+            List<BPFiscalTaxIDCollection> dadosFiscais = new List<BPFiscalTaxIDCollection>();
+            BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
+            dadoFiscal.TaxId1 = TAXA_FISCAL;
+            dadoFiscal.BPCode = (String)conta.Id_SAP__c;
+            dadoFiscal.TaxId4 = conta.Numero_do_Documento_2__c;
+            dadosFiscais.add(dadoFiscal);
+            this.BPFiscalTaxIDCollection = dadosFiscais;
+        }
+
+        public void converterAtualizarDa (Account conta, String formaPagamento, String banco) {
+            this.CardCode = conta.Id_SAP__c;
+            this.CardName = conta.Name;
+            this.CardType = CARD_TYPE;
+            this.GroupCode = 113;
+            this.EmailAddress = conta.Email__c;
+            this.Cellular = conta.Celular__c;
+            this.Phone1 = conta.Phone;
+            this.U_SBZ_CodCart = ContratoPaiPickListsValues.getCodigoOperacao(formaPagamento, banco);
+
             List<BPFiscalTaxIDCollection> dadosFiscais = new List<BPFiscalTaxIDCollection>();
             BPFiscalTaxIDCollection dadoFiscal = new BPFiscalTaxIDCollection();
             dadoFiscal.TaxId1 = TAXA_FISCAL;
