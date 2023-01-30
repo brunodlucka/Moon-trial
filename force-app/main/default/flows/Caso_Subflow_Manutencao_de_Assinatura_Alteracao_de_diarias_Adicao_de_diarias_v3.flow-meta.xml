@@ -5,7 +5,7 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>182</locationX>
-        <locationY>1958</locationY>
+        <locationY>2078</locationY>
         <defaultConnector>
             <targetReference>Tela_Adicao_concluida_com_sucesso</targetReference>
         </defaultConnector>
@@ -26,6 +26,7 @@
             <label>Não</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <formulas>
         <name>Data_de_fechamento_da_oportunidade</name>
         <dataType>Date</dataType>
@@ -73,7 +74,7 @@
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
         <locationX>182</locationX>
-        <locationY>1358</locationY>
+        <locationY>1478</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_linha_de_cotacao_relacionada</targetReference>
@@ -117,7 +118,7 @@
         <name>Criar_linha_de_cotacao_relacionada</name>
         <label>Criar linha de cotação relacionada</label>
         <locationX>182</locationX>
-        <locationY>1478</locationY>
+        <locationY>1598</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Atualizar_status_da_cotacao</targetReference>
@@ -149,7 +150,7 @@
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
         <locationX>182</locationX>
-        <locationY>1238</locationY>
+        <locationY>1358</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_cotacao</targetReference>
@@ -196,7 +197,7 @@
         <inputAssignments>
             <field>Forma_de_Pagamento__c</field>
             <value>
-                <elementReference>Obter_oportunidade_de_adesao.Forma_de_Pagamento__c</elementReference>
+                <elementReference>Obter_contrato_pai.Forma_Pagamento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -229,7 +230,7 @@
         <name>Excluir_cotacao</name>
         <label>Excluir cotação</label>
         <locationX>578</locationX>
-        <locationY>1718</locationY>
+        <locationY>1838</locationY>
         <connector>
             <targetReference>Excluir_oportunidade</targetReference>
         </connector>
@@ -247,7 +248,7 @@
         <name>Excluir_oportunidade</name>
         <label>Excluir oportunidade</label>
         <locationX>578</locationX>
-        <locationY>1838</locationY>
+        <locationY>1958</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -262,7 +263,7 @@
         <name>Excluir_Oportunidade_0</name>
         <label>Excluir Oportunidade</label>
         <locationX>842</locationX>
-        <locationY>1598</locationY>
+        <locationY>1718</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -322,7 +323,7 @@
         <locationY>398</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_oportunidade_de_adesao</targetReference>
+            <targetReference>Obter_contrato_pai</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -344,10 +345,38 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_contrato_pai</name>
+        <label>Obter contrato pai</label>
+        <locationX>182</locationX>
+        <locationY>518</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_oportunidade_de_adesao</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Obter_oportunidade_criada_no_flow</name>
         <label>Obter oportunidade criada no flow</label>
         <locationX>182</locationX>
-        <locationY>1718</locationY>
+        <locationY>1838</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
@@ -368,7 +397,7 @@
         <name>Obter_oportunidade_de_adesao</name>
         <label>Obter oportunidade de adesão</label>
         <locationX>182</locationX>
-        <locationY>518</locationY>
+        <locationY>638</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook</targetReference>
@@ -396,7 +425,7 @@
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
         <locationX>182</locationX>
-        <locationY>638</locationY>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_produto</targetReference>
@@ -422,7 +451,7 @@
         <name>Obter_produto</name>
         <label>Obter produto</label>
         <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationY>878</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_valor_do_produto</targetReference>
@@ -443,7 +472,7 @@
         <name>Obter_valor_do_produto</name>
         <label>Obter valor do produto</label>
         <locationX>182</locationX>
-        <locationY>878</locationY>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
@@ -466,7 +495,7 @@
         <name>Atualizar_status_da_cotacao</name>
         <label>Atualizar status da cotação</label>
         <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationY>1718</locationY>
         <connector>
             <targetReference>Obter_oportunidade_criada_no_flow</targetReference>
         </connector>
@@ -502,7 +531,7 @@
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
         <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationY>1958</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </connector>
@@ -526,7 +555,7 @@
         <name>Tela_Adicao_concluida_com_sucesso</name>
         <label>Adição concluída com sucesso</label>
         <locationX>314</locationX>
-        <locationY>2078</locationY>
+        <locationY>2198</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -543,7 +572,7 @@
         <name>Tela_Confirmar_adicao</name>
         <label>Confirmar adição</label>
         <locationX>182</locationX>
-        <locationY>1118</locationY>
+        <locationY>1238</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -564,7 +593,7 @@
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
         <locationX>182</locationX>
-        <locationY>998</locationY>
+        <locationY>1118</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -574,7 +603,6 @@
         </connector>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section1</name>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section1_Column1</name>
@@ -625,10 +653,10 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
             <name>Tela_Dados_da_nova_contratacao_Section2</name>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
             <fieldType>RegionContainer</fieldType>
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
@@ -674,6 +702,7 @@
                 <isRequired>false</isRequired>
             </fields>
             <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -683,7 +712,7 @@
         <name>Tela_Erro_ao_adicionar_produtos</name>
         <label>Erro ao adicionar produtos</label>
         <locationX>578</locationX>
-        <locationY>1598</locationY>
+        <locationY>1718</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -703,7 +732,7 @@
         <name>Tela_Erro_ao_criar_cotacao</name>
         <label>Erro ao criar cotação</label>
         <locationX>842</locationX>
-        <locationY>1478</locationY>
+        <locationY>1598</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -723,7 +752,7 @@
         <name>Tela_Erro_ao_criar_oportunidade</name>
         <label>Erro ao criar oportunidade</label>
         <locationX>1106</locationX>
-        <locationY>1358</locationY>
+        <locationY>1478</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -740,7 +769,7 @@
         <name>Tela_Erro_ao_procurar_catalogo_de_precos</name>
         <label>Erro ao procurar catálogo de preços</label>
         <locationX>1370</locationX>
-        <locationY>758</locationY>
+        <locationY>878</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -757,7 +786,7 @@
         <name>Tela_Solicitacao_de_adicao_criada_com_sucesso</name>
         <label>Solicitação de adição criada com sucesso</label>
         <locationX>50</locationX>
-        <locationY>2078</locationY>
+        <locationY>2198</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
