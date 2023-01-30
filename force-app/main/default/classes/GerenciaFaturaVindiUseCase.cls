@@ -44,11 +44,11 @@ public class GerenciaFaturaVindiUseCase {
     }
 
     public DetalhesFaturaDTO consultarFaturas (Contrato_Pai__c contratoPai, Boolean salvarLog) {
-        if (contratoPai.Id_Assinatura_Vindi__c == null) {
+        if (contratoPai.Conta__r.Id_Vindi__c == null) {
             return new DetalhesFaturaDTO();
         }
 
-        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarPor(contratoPai.Id_Assinatura_Vindi__c);
+        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarPorCliente(contratoPai.Conta__r.Id_Vindi__c);
 
         DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
 
@@ -161,7 +161,7 @@ public class GerenciaFaturaVindiUseCase {
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
-                fatura.parcela = bill?.period?.cycle;
+                fatura.parcela = bill?.period?.cycle == null ? 'Fatura Avulsa' : bill?.period?.cycle;
                 fatura.id = bill?.id;
                 if(bill?.status == CANCELADO) {
                     fatura.faturaCancelada = true;

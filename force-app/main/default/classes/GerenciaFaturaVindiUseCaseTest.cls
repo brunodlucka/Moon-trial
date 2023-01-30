@@ -78,8 +78,9 @@ public class GerenciaFaturaVindiUseCaseTest {
 
     @isTest
     public static void consultarPorIdAssinaturaVindiNuloTest() {
-        Account conta = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Account];
+        Account conta = [SELECT Id, Name, Id_Assinatura_Vindi__c, Id_Vindi__c FROM Account];
         conta.Id_Assinatura_Vindi__c = null;
+        conta.Id_Vindi__c = null;
         update conta;
         Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
         
