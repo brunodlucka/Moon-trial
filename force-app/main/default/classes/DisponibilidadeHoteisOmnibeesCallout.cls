@@ -353,7 +353,6 @@ public class DisponibilidadeHoteisOmnibeesCallout extends BaseCallOut implements
         public RoomStaysType RoomStaysType { get; set; }
 
         // Melhoria: GetHotelAvailCustom ---- Gabriel Oliveira - 11/10/22 
-        // OBS: Será implementado na US de paginação/scroll infinito
 
         private Integer PageNumberCount; 
         //Quantidade total de páginas disponíveis para o MaxResponses informado.

@@ -29,6 +29,7 @@ public class ResgateFactoryTest
         Account conta = [SELECT Id FROM Account LIMIT 1];
         Case caso = [SELECT Id FROM Case LIMIT 1];
         Resgate__c resgateAnterior = [SELECT Id FROM Resgate__c LIMIT 1];
+        Id idDoTipoDeRegistro = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal') .getRecordTypeId();
         
         entradaCriarResgate.definirStatusComoConfirmado();
         entradaCriarResgate.definirTipoDeRegistroComoResgate();
@@ -38,6 +39,14 @@ public class ResgateFactoryTest
         entradaCriarResgate.definirNumeroDaReserva('RES769394-1305');
         entradaCriarResgate.definirValorDaReserva(123);
         entradaCriarResgate.definirPontuacaoDaReserva(123);
+        entradaCriarResgate.definirUniqueID('1234');
+        entradaCriarResgate.definirCodigoHotel(1698);
+        entradaCriarResgate.definirQuantidadeCiclosDescontados(2);
+        entradaCriarResgate.definirTipoDeRegistro(idDoTipoDeRegistro);
+        entradaCriarResgate.definirDataCancelamentoGratis(Date.newInstance(2023, 01, 27));
+        entradaCriarResgate.definirDataDeCheckIn(Date.newInstance(2023, 01, 27), '14:00 PM');
+        entradaCriarResgate.definirDataDeCheckOut(Date.newInstance(2023, 01, 30), '12:00 PM');
+        entradaCriarResgate.definirValor(1000);
        
         ResgateFactory resgateFactory = new ResgateFactory();
 
@@ -49,8 +58,6 @@ public class ResgateFactoryTest
         System.assertEquals('Confirmado', resgate.Status__c, 'Status diferente de confirmado');
         System.assertEquals(caso.Id, resgate.Caso__c, 'Id diferente do objeto resgate');
         System.assertEquals(conta.Id, resgate.Conta__c, 'Id diferente do objeto resgate');
-
-        Id idDoTipoDeRegistro = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal') .getRecordTypeId();
 
         System.assertEquals(idDoTipoDeRegistro, resgate.RecordTypeId, 'Id diferente do tipo de registro Reserva_Clube_Montreal');
     }
@@ -83,5 +90,20 @@ public class ResgateFactoryTest
         Id idDoTipoDeRegistro = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel_Reserva_Clube_Montreal').getRecordTypeId();
 
         System.assertEquals(idDoTipoDeRegistro, itemDeResgate[0].RecordTypeId, 'Id diferente do tipo de registro Reserva_Clube_Montreal');
+    }
+
+    @isTest
+    public static void convertDatetimeTest() {
+        Datetime dt = ResgateFactory.convertDatetime(Date.newInstance(2023, 01, 27), '12:00 PM');
+        System.assertEquals(Datetime.newInstance(2023, 01, 27, 12, 0, 0), dt);
+
+        Datetime dt2 = ResgateFactory.convertDatetime(Date.newInstance(2023, 01, 27), '12:00 AM');
+        System.assertEquals(Datetime.newInstance(2023, 01, 27, 0, 0, 0), dt2);
+
+        Datetime dt3 = ResgateFactory.convertDatetime(Date.newInstance(2023, 01, 27), '05:00 AM');
+        System.assertEquals(Datetime.newInstance(2023, 01, 27, 5, 0, 0), dt3);
+
+        Datetime dt4 = ResgateFactory.convertDatetime(Date.newInstance(2023, 01, 27), '05:00 PM');
+        System.assertEquals(Datetime.newInstance(2023, 01, 27, 17, 0, 0), dt4);
     }
 }

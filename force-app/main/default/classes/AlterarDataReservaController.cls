@@ -120,7 +120,7 @@ public without sharing class AlterarDataReservaController
                 HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
                 
             for(Hospede__c hospede : hospedes) {
-                system.debug('hospede: '+hospede);
+                // system.debug('hospede: '+hospede);
                 if(hospede.Quarto__c == index)
                 {
                     if(hospede.Tipo__c == 'Adulto') 

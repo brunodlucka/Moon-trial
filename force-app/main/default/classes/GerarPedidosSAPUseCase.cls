@@ -163,7 +163,9 @@ public class GerarPedidosSAPUseCase {
             System.debug('assinatura.SBQQ__Account__r.Id_SAP__c ' + assinatura.SBQQ__Account__r.Id_SAP__c);
             System.debug('assinatura.SBQQ__Contract__r.ContractNumber ' + assinatura.SBQQ__Contract__r.ContractNumber);
             pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
-            pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
+            String numeroDoContrato = assinatura.SBQQ__Contract__r.ContractNumber;
+            String sequenceSerial = numeroDoContrato.contains('CF') ? numeroDoContrato.substringAfter('CF') : numeroDoContrato;
+            pedido.SequenceSerial = sequenceSerial;
 
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
             item.Usage = USAGE_VENDA;

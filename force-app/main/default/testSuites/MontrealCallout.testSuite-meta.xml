@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>AdicaoDiariasCommunityCallOutTest</testClassName>
+    <testClassName>AlterarReservaOmnibeesCalloutTest</testClassName>
     <testClassName>AssinaturaSAPCalloutTest</testClassName>
     <testClassName>AssinaturaVindiCalloutTest</testClassName>
     <testClassName>CancelarReservaOmnibeesCalloutTest</testClassName>
@@ -18,6 +20,7 @@
     <testClassName>ObterEstadosCalloutOmnibeesTest</testClassName>
     <testClassName>ObterReservaOmnibeesCalloutTest</testClassName>
     <testClassName>OpportunityCallOutTest</testClassName>
+    <testClassName>PagamentosRecebidosSAPCalloutTest</testClassName>
     <testClassName>ParcelaSAPCalloutTest</testClassName>
     <testClassName>PedidoSAPCalloutTest</testClassName>
     <testClassName>PesquisarHoteisCalloutOmnibeesTest</testClassName>

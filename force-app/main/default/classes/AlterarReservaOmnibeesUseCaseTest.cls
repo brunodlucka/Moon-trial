@@ -67,6 +67,18 @@ public class AlterarReservaOmnibeesUseCaseTest
         return entrada;
     }
 
+    static List<OmnibeesData.RoomRate> montarNovosRoomRates(AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse) {
+        List<OmnibeesData.RoomRate> novosRoomRates = new List<OmnibeesData.RoomRate>();
+
+        for(OmnibeesData.RoomRate roomRate : obterReservaResponse.obterRoomStays().get(0).obterRoomRates()) {
+            roomRate.EffectiveDate = Datetime.now().addDays(7);
+            roomRate.ExpireDate = Datetime.now().addDays(12);
+            novosRoomRates.add(roomRate);
+        }
+
+        return novosRoomRates;
+    }
+
     static MultiHttpCalloutMock multiStaticMockResource()
     {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -120,8 +132,12 @@ public class AlterarReservaOmnibeesUseCaseTest
         AlterarReservaOmnibeesUseCase.Entrada entrada = configurarEntrada();
 
         Test.startTest();
+
+        AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = alterar.obterReserva(entrada);
+        System.debug('obterReservaResponse na classe de teste >>> ' + obterReservaResponse);
+        List<OmnibeesData.RoomRate> novosRoomRates = montarNovosRoomRates(obterReservaResponse);
  
-        AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada);
+        AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada, obterReservaResponse, novosRoomRates);
 
         StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
         mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesIgnore');
@@ -150,8 +166,12 @@ public class AlterarReservaOmnibeesUseCaseTest
         entrada.alterarDatas = true;   
 
         Test.startTest();
+
+        AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = alterar.obterReserva(entrada);
+        System.debug('obterReservaResponse na classe de teste >>> ' + obterReservaResponse);
+        List<OmnibeesData.RoomRate> novosRoomRates = montarNovosRoomRates(obterReservaResponse);
  
-        AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada);
+        AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada, obterReservaResponse, novosRoomRates);
 
         StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
         mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesCommit');
@@ -187,7 +207,11 @@ public class AlterarReservaOmnibeesUseCaseTest
         Test.startTest();
         try
         {
-            AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada);
+            AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = alterar.obterReserva(entrada);
+            System.debug('obterReservaResponse na classe de teste >>> ' + obterReservaResponse);
+            List<OmnibeesData.RoomRate> novosRoomRates = montarNovosRoomRates(obterReservaResponse);
+     
+            AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada, obterReservaResponse, novosRoomRates);
         }
         catch(Exception ex)
         {
@@ -212,7 +236,11 @@ public class AlterarReservaOmnibeesUseCaseTest
         Test.startTest();
         try
         {
-            AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada);
+            AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = alterar.obterReserva(entrada);
+            System.debug('obterReservaResponse na classe de teste >>> ' + obterReservaResponse);
+            List<OmnibeesData.RoomRate> novosRoomRates = montarNovosRoomRates(obterReservaResponse);
+     
+            AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada, obterReservaResponse, novosRoomRates);
 
             StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
             mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesFail');

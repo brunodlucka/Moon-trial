@@ -34,6 +34,11 @@ public class ObterReservaOmnibeesCalloutTest {
         System.assertEquals(Datetime.newInstanceGmt(2022, 10, 15, 0, 0, 0), response.obterDetalhesDaReserva().obterDataDeCheckIn());
         System.assertEquals(Datetime.newInstanceGmt(2022, 10, 20, 0, 0, 0), response.obterDetalhesDaReserva().obterDataDeCheckOut());
         System.assertEquals(539.96, response.obterValorAposTaxas());
+        System.assert(!response.obterRoomRates().isEmpty());
+        System.assert(!response.obterHospedesNomeados().isEmpty());
+        System.assert(!response.obterRoomStays().isEmpty());
+        System.assert(!response.obterGuestCountsType().GuestCounts.isEmpty());
+        System.assertEquals('c75a07ff-f76d-4e97-889d-33bc1ea5e325', response.obterTransactionIdentifier());
     }
 
     @isTest
