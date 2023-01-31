@@ -71,7 +71,7 @@ public without sharing class BatchInternationalStates implements Database.Batcha
     }
 
     public void preparaMapEstadosDedup(){
-        List<Administracao_Hotelaria__c> lstEstadosAtivos = new administracaoHotelariaRepository().obterEstadosAtivos();
+        List<Administracao_Hotelaria__c> lstEstadosAtivos = new administracaoHotelariaRepository().obterEstados();
         for(Administracao_Hotelaria__c estado : lstEstadosAtivos) {
             this.mapTrataEstadosDuplicados.put(Integer.valueOf(estado.Id_do_Estado_Omnibees__c), estado);
         }
