@@ -100,6 +100,16 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         ];
     }
 
+    public List<Administracao_Hotelaria__c> obterEstados () {
+        return [
+            SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c
+              FROM Administracao_Hotelaria__c
+             WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.ESTADOS
+             AND Localizacao__r.Ativo__c = true
+
+        ];
+    }
+
     public List<Administracao_Hotelaria__c> obterCidadesAtivasPorEstado () {
         return [
             SELECT Id, Id_do_Pais_Omnibees__c, Pais_Omnibees__c, Id_do_Estado_Omnibees__c, Estado_Omnibees__c, Id_da_cidade_Omnibees__c ,Cidade_Omnibees__c
