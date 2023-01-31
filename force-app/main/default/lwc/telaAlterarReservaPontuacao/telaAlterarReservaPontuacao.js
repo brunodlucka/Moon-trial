@@ -65,7 +65,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
-    permiteVisualizacaoPontos = false;
     labels = 
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento, 
@@ -86,7 +85,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     connectedCallback() {
         try
         {
-            this.isPaginaComunidade();
             this.obterAssinaturasAtivas();
             this.inserirDatasFormatadasEmPtBr();
             this.idDoCaso = this.informacoesDaReserva.Caso__c;
@@ -305,9 +303,4 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         return convertTexto;
     }
 
-    isPaginaComunidade(){
-        if (window.location.href.indexOf('comunidade') == -1) {
-            this.permiteVisualizacaoPontos = true;
-        }
-    }
 }
