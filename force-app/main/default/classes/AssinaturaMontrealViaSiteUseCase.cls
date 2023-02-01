@@ -177,6 +177,7 @@ global class AssinaturaMontrealViaSiteUseCase {
         oportunidade.CloseDate = Date.today() + 10;
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
+        oportunidade.Pricebook2Id = assinaturaRequest.dadosProduto.idPriceBook;
         opportunityRepo.cadastrar(oportunidade);
         return oportunidade;
     }
