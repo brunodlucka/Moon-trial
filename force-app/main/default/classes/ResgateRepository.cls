@@ -134,6 +134,7 @@ public class ResgateRepository extends AbstractRepository {
                 AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
                 AND Administracao_Hotelaria__r.Name!=null
                 AND Check_out__c <=: dataMinimaDeValidacao
+                AND Legado__c = false
                 AND (Status__c = 'Utilizado' OR(Status__c = 'Cancelado' AND CancelamentoComMulta__c=true))];
 
     }
