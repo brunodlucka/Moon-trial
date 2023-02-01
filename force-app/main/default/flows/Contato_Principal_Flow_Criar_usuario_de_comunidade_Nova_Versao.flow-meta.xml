@@ -91,7 +91,11 @@
     </decisions>
     <description>Feito por Leonardo
 Alteração: 29/04/2022 - Gabriel Oliveira
-Incluídas verificação se o flow está habilitado, execução em modo assíncrono, verificação se o dono da conta possui papel, busca por contagem de licenças disponíveis e verificação se já existe usuário de portal para o contato principal da conta.</description>
+Incluídas verificação se o flow está habilitado, execução em modo assíncrono, verificação se o dono da conta possui papel, busca por contagem de licenças disponíveis e verificação se já existe usuário de portal para o contato principal da conta.
+
+Alteração: 25/01/2023 - Álvaro Silva
+Retirada a váriavel varnickname para preenchimento do campo apelido na criação do usuário. Alterado para o campo CommunityNickname ser preenchido com o CPF do contato. 
+Alinhado com Leonardo Araujo em 24/01/23</description>
     <environments>Default</environments>
     <formulas>
         <name>numLicensasDisponiveis</name>
@@ -134,7 +138,7 @@ Incluídas verificação se o flow está habilitado, execução em modo assíncr
         <name>Criar_usuario_do_Portal</name>
         <label>Criar usuário do Portal</label>
         <locationX>1681</locationX>
-        <locationY>821</locationY>
+        <locationY>820</locationY>
         <inputAssignments>
             <field>Alias</field>
             <value>
@@ -150,7 +154,7 @@ Incluídas verificação se o flow está habilitado, execução em modo assíncr
         <inputAssignments>
             <field>CommunityNickname</field>
             <value>
-                <elementReference>varNickname</elementReference>
+                <elementReference>Obter_Contato.CPF__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
