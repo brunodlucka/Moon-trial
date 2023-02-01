@@ -35,6 +35,5 @@ Valida se o número de CPF informado é válido.</description>
     ) != VALUE(RIGHT(CPF__c, 1)), true, false
   )
 )</errorConditionFormula>
-    <errorDisplayField>CPF__c</errorDisplayField>
-    <errorMessage>O número de CPF informado é inválido. Por favor, digite apenas números sem espaços entre eles.</errorMessage>
+    <errorMessage>CPF inválido. Por favor verifique novamente e digite apenas números sem espaços entre eles.</errorMessage>
 </ValidationRule>
