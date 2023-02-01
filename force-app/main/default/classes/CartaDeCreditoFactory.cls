@@ -28,12 +28,14 @@ public class CartaDeCreditoFactory {
         cartaDeCredito.Valor_total_multas__c = parametros.totalMultas.setScale(2);
         cartaDeCredito.Valor_diarias_utilizadas__c = parametros.valorDiariasUtilizadas;
         cartaDeCredito.Data_de_emissao__c = System.today();
+        cartaDeCredito.Criado_No_SAP__c = false;
         return cartaDeCredito;
     }
 
     public Carta_de_Credito__c criarCartaDeCreditoParaCancelamentoCredito(ParametrosCartaDeCredito parametros) {
         criarCartaDeCreditoParaCancelamento(parametros);
         cartaDeCredito.Valor_inicial__c = parametros.saldo;
+        cartaDeCredito.Criado_No_SAP__c = false;
         return cartaDeCredito;
     }
 
@@ -41,6 +43,7 @@ public class CartaDeCreditoFactory {
         criarCartaDeCreditoParaCancelamento(parametros);
         cartaDeCredito.Valor_inicial__c = 0;
         cartaDeCredito.Cancelamento_debito__c = true;
+        cartaDeCredito.Criado_No_SAP__c = false;
         return cartaDeCredito;
     }
 
@@ -51,6 +54,7 @@ public class CartaDeCreditoFactory {
         cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
         cartaDeCredito.Valor_inicial__c = parametros.credito;
         cartaDeCredito.Data_de_emissao__c = System.today();
+        cartaDeCredito.Criado_No_SAP__c = false;
 
         return cartaDeCredito;
     }
@@ -58,6 +62,7 @@ public class CartaDeCreditoFactory {
     public Carta_de_Credito__c criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
         Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaReducao(parametros);
         cartaDeCredito.ReconcileAmount_SAP__c = new ResgateDeCreditoFactory().calcularValorParaReducao(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.credito, parametros.ciclosRestantes);
+        cartaDeCredito.Criado_No_SAP__c = false;
 
         return cartaDeCredito;
     }
@@ -69,6 +74,7 @@ public class CartaDeCreditoFactory {
         cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
         cartaDeCredito.Valor_inicial__c = parametros.credito;
         cartaDeCredito.Data_de_emissao__c = Date.today();
+        cartaDeCredito.Criado_No_SAP__c = false;
         
         return cartaDeCredito;
     }
@@ -76,7 +82,8 @@ public class CartaDeCreditoFactory {
     public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
         Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaUpgrade(parametros);
         cartaDeCredito.ReconcileAmount_SAP__c = new ResgateDeCreditoFactory().calcularValorParaUpgradeDowngrade(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.credito, parametros.ciclosRestantes);
-
+        cartaDeCredito.Criado_No_SAP__c = false;
+        
         return cartaDeCredito;
     }
 

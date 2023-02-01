@@ -20,10 +20,10 @@ public class CancelamentoInvoluntarioUseCase {
     }
     
     public void iniciar() {
-         List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
-         
-         montarMapas(contratosInadimplentes);
-         enfileirarCancelamento(contratosInadimplentes);
+        List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
+        System.debug('contratosInadimplentes: ' + contratosInadimplentes.size());
+        montarMapas(contratosInadimplentes);
+        enfileirarCancelamento(contratosInadimplentes);
     }
     
     private void enfileirarCancelamento(List<Contrato_Pai__c> contratosInadimplentes) {
@@ -244,10 +244,14 @@ public class CancelamentoInvoluntarioUseCase {
         private CalculadoraValoresAssinaturaUseCase.Resultado calcularMultas(SBQQ__Subscription__c assinatura, Integer diasAlterados, Integer numAssinaturasAtivas, Date dataAtivacaoContratoPai){
 
             String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+            System.debug('assinaturaVindiId : ' + assinaturaVindiId);
             String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
+            System.debug('produtoVindiId : ' + produtoVindiId);
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
+            System.debug('response : ' + JSON.serialize(response));
             AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            System.debug('productItem : ' + JSON.serialize(productItem));
             System.debug('productItem.cycles : ' + productItem.cycles);
             System.debug('assinatura : ' + assinatura);
             System.debug('diasAlterados : ' + diasAlterados);

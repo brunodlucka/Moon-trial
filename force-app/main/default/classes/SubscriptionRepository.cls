@@ -136,6 +136,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.SBQQ__Quote__c,
                     SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+                    SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
                     CreatedDate
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c IN: accountIds
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];

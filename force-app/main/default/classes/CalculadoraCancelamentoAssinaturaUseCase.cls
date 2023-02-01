@@ -17,8 +17,8 @@ public class CalculadoraCancelamentoAssinaturaUseCase extends CalculadoraValores
         this.assinatura = assinatura;
         this.diariasAlteradas = diariasNaoUtilizadas; // no cenário de Cancelamento, diariasNaoUtilizadas serão utilizadas no lugar de diariasAlteradas para o cálculo de multa não compensatória
         this.isentarMultaNaoCompensatoria = false;
-        this.isentarMultaPermanenciaMinima = false;
-        this.isentarMultaAdesao = false;
+        this.isentarMultaPermanenciaMinima = true;
+        this.isentarMultaAdesao = true;
         this.numAssinaturasAtivas = numAssinaturasAtivas;
         this.dataInicioContratoPai = dataInicioContratoPai;
         this.resultado = new Resultado(totalCiclos, 0);
