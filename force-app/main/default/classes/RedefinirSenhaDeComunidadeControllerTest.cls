@@ -28,7 +28,7 @@ public class RedefinirSenhaDeComunidadeControllerTest {
         contato.LastName = 'da Silva';
         contato.MobilePhone = '11988776655';
         contato.Principal__c = true;
-
+        contato.CPF__c = '91239015437';
         contato.AccountId = idDaConta;
 
         return contato;
