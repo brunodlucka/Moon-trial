@@ -73,23 +73,23 @@ public class GerarPedidosSAPUseCase {
             Resgate__c resgateDaIteracao;
             try {
                 this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
-                System.debug('JJ:' + JSON.serialize(this.diariasUtilizadas));
                 this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
                 this.itensDeResgate = this.itemResgateRepo.obterPorResgates(getResgatesIds());
                 this.itensPorResgateMap = obterItensPorResgate();
-                System.debug('JJ2:' + JSON.serialize(this.diariasUtilizadasPorResgateMap));
                 this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
-				System.debug('RESGATES' + this.resgates.size());
+
                 for(Resgate__c resgate : this.resgates) {
                     resgateDaIteracao = resgate;
                     gerarPedidosDo(resgate);
                 }
+
                 this.log.salvar();
+
                 if(!this.resgatesAAtualizar.isEmpty()) {
                     this.resgateRepo.atualizar(this.resgatesAAtualizar);
                 }
-
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 new Log().excecao(ex, resgateDaIteracao);
             }
         }
@@ -104,9 +104,10 @@ public class GerarPedidosSAPUseCase {
 
                 SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
                 Integer totalDiarias = diariasUtilizadasPorAssinaturaMap.get(assinaturaId).size();
+                List<Asset> diariasUtilizadasDaAssinatura = diariasUtilizadasPorAssinaturaMap.get(assinaturaId);
 
                 if(isRessarcimento(resgate)) {
-                    PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinatura, diariasUtilizadas, resgate));
+                    PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVendaRessarcimento(assinatura, diariasUtilizadasDaAssinatura, resgate));
                     System.debug('pedido Ressarcido ' + pedido);
                     if(!pedido.pedidoCriado()) {
                         criouTodosOsPedidos = false;
@@ -122,19 +123,7 @@ public class GerarPedidosSAPUseCase {
 
                 this.log.setResgateId(resgate.Id);
 
-                // if(!pedido.pedidoCriado()) {
-                //     criouTodosOsPedidos = false;
-                //     break;
-                // }
-
-                if(isRessarcimento(resgate)) {
-                    PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompraRessarcimento(assinatura, resgate, diariasUtilizadas));
-
-                    if(!pedido.pedidoCriado()) {
-                        criouTodosOsPedidos = false;
-                        break;
-                    }
-                } else {
+                if(!isRessarcimento(resgate)) {
                     PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompra(assinatura, totalDiarias, resgate));
 
                     if(!pedido.pedidoCriado()) {
@@ -144,11 +133,14 @@ public class GerarPedidosSAPUseCase {
                 }
 
                 this.log.setResgateId(resgate.Id);
+            }
 
-                // if(!pedido.pedidoCriado()) {
-                //     criouTodosOsPedidos = false;
-                //     break;
-                // }
+            if(isRessarcimento(resgate)) {
+                PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompraRessarcimento(resgate, diariasUtilizadas));
+                if(!pedido.pedidoCriado()) {
+                    criouTodosOsPedidos = false;
+                }
+                this.log.setResgateId(resgate.Id);
             }
 
             if(criouTodosOsPedidos) {
@@ -160,10 +152,10 @@ public class GerarPedidosSAPUseCase {
 
         private PedidoSAPCallout.Pedido montarPedidoDeVenda(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate) {
             PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-            System.debug('assinatura.SBQQ__Account__r.Id_SAP__c ' + assinatura.SBQQ__Account__r.Id_SAP__c);
-            System.debug('assinatura.SBQQ__Contract__r.ContractNumber ' + assinatura.SBQQ__Contract__r.ContractNumber);
             pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
-            pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
+            String numeroDoContrato = assinatura.SBQQ__Contract__r.ContractNumber;
+            String sequenceSerial = numeroDoContrato.contains('CF') ? numeroDoContrato.substringAfter('CF') : numeroDoContrato;
+            pedido.SequenceSerial = sequenceSerial;
 
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
             item.Usage = USAGE_VENDA;
@@ -210,12 +202,13 @@ public class GerarPedidosSAPUseCase {
         }
 
         private PedidoSAPCallout.Pedido montarPedidoDeVendaRessarcimento(SBQQ__Subscription__c assinatura, List<Asset> diariasUtilizadas, Resgate__c resgate) {
-            Integer AgreementRowNumber = 1;
+            Integer agreementRowNumber = 1;
             PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
             List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
             pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
             pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
-    
+            pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+
             for(Asset ativo : diariasUtilizadas) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
@@ -230,55 +223,55 @@ public class GerarPedidosSAPUseCase {
                 item.U_TypeId = UM;
                 item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
                 itens.add(item);
-                AgreementRowNumber = 1;
+
+                agreementRowNumber += 1;
             }
 
-            return montarPedidoRessarcimento(assinatura, resgate, pedido, itens);
+            return montarPedidoRessarcimento(resgate, pedido, itens);
         }
 
-        private PedidoSAPCallout.Pedido montarPedidoRessarcimento(SBQQ__Subscription__c assinatura, Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens) {
+        private PedidoSAPCallout.Pedido montarPedidoRessarcimento(Resgate__c resgate, PedidoSAPCallout.Pedido pedido, List<PedidoSAPCallout.ItemPedido> itens) {
             List<Item_de_resgate__c> itesDoResgate = itensPorResgateMap.get(resgate.id);
             pedido.DocDueDate = String.valueOf(itesDoResgate[0].Check_out__c); 
             pedido.DocDate = String.valueOf(itesDoResgate[0].Check_in__c); 
             pedido.NumAtCard = NUM_AT_CARD_RESSARCIMENTO + resgate.Name.substringAfter('RGT-');
             pedido.BPL_IDAssignedToInvoice = UM;
             pedido.DocType = DOC_TYPE;
-            pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
-    
+
             pedido.DocumentLines = itens;
             return pedido;
         }
 
-        private PedidoSAPCallout.Pedido montarPedidoCompraRessarcimento(SBQQ__Subscription__c assinatura, Resgate__c resgate,  List<Asset> diariasUtilizadas) {
-
-            Integer AgreementRowNumber = 1;
+        private PedidoSAPCallout.Pedido montarPedidoCompraRessarcimento(Resgate__c resgate, List<Asset> diariasUtilizadas) {
+            // Integer agreementRowNumber = 1;
 
             PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
             List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
             pedido.CardCode = ConfiguracaoEmpresaUtils.obterCodigoParaHotelNaoConveniado(); 
+            pedido.ControlAccount = String.valueOf(diariasUtilizadas.get(0).Product2.Control_Account__c);
 
             for (Asset ativo : diariasUtilizadas) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-                item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
+                item.ItemCode = ativo.Product2.IdSAP__c;
                 item.Quantity = 1;
                 item.FreeText = RESSARCIMENTO;
                 item.Usage = USAGE_COMPRA_RESERVA;
-                //tem.AgreementRowNumber = String.valueOf(AgreementRowNumber);
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
-                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+                item.U_Category = ativo.Product2.Categoria_SAP__c;
                 item.UnitPrice = valorUnitarioDiariaReembolso(resgate, diariasUtilizadas.size());
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.U_TypeId = UM;
+                // item.AgreementRowNumber = String.valueOf(agreementRowNumber); //comentado pois retorna 400 no pedido de compra
                 itens.add(item);
-                AgreementRowNumber += 1;
+
+                // agreementRowNumber += 1;
             }
 
-            return montarPedidoRessarcimento(assinatura, resgate, pedido, itens);
+            return montarPedidoRessarcimento(resgate, pedido, itens);
         }
 
-        private Decimal valorUnitarioDiariaReembolso(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor_de_reembolso__c * totalDiarias;}
-
+        private Decimal valorUnitarioDiariaReembolso(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor_de_reembolso__c / totalDiarias;}
 
         private Decimal valorUnitarioDiaria(SBQQ__Subscription__c assinatura, Integer totalDiarias) {return assinatura.SBQQ__Product__r.Valor_Maximo__c * totalDiarias;}
 
