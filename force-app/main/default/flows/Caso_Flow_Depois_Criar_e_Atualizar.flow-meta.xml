@@ -4,8 +4,8 @@
     <decisions>
         <name>Alterou_Status_para_finalizado</name>
         <label>Alterou Status para finalizado?</label>
-        <locationX>241</locationX>
-        <locationY>390</locationY>
+        <locationX>622</locationX>
+        <locationY>575</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Alterou</name>
@@ -17,17 +17,14 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes_0</targetReference>
-            </connector>
             <label>Alterou</label>
         </rules>
     </decisions>
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>445</locationX>
-        <locationY>390</locationY>
+        <locationX>402</locationX>
+        <locationY>455</locationY>
         <defaultConnector>
             <targetReference>Alterou_Status_para_finalizado</targetReference>
         </defaultConnector>
@@ -51,8 +48,8 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>631</locationX>
-        <locationY>383</locationY>
+        <locationX>710</locationX>
+        <locationY>335</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim</name>
@@ -75,11 +72,8 @@
 Regra necessária para atender a US 2532015 - Ajuste de roteamento de caso -  Caso de cobrança manual</description>
         <name>Verificar_Fila_Gerente_de_cobranca</name>
         <label>Verificar Fila Gerente de cobrança</label>
-        <locationX>447</locationX>
-        <locationY>658</locationY>
-        <defaultConnector>
-            <targetReference>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes</targetReference>
-        </defaultConnector>
+        <locationX>182</locationX>
+        <locationY>575</locationY>
         <defaultConnectorLabel>Não é dila Gestor de cobrança</defaultConnectorLabel>
         <rules>
             <name>Fila_Gestor_de_cobranca</name>
@@ -101,7 +95,10 @@ Regra necessária para atender a US 2532015 - Ajuste de roteamento de caso -  Ca
 
 07/01/2023 - Vitor Nishida
 Ajustado para que os casos de cobrança manual sejam alterado o proprietário para a Fila Gestor de cobrança.
-US 2532015</description>
+US 2532015
+
+14/01/2022 - Desativado a ação de chamar o subflow:  Caso - Subflow - Contador Casos Cobrança Inadimplentes 
+devido a este processo já rodar através de uma classe: ContadorDeCasosCobrancaUseCase</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Flow - Depois Criar Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Depois Criar e Atualizar</label>
@@ -114,7 +111,7 @@ US 2532015</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -127,8 +124,8 @@ US 2532015</description>
     <recordLookups>
         <name>EncontrarFila</name>
         <label>EncontrarFila</label>
-        <locationX>738</locationX>
-        <locationY>683</locationY>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualiza_proprietario_do_caso</targetReference>
@@ -156,11 +153,8 @@ US 2532015</description>
         <description>07/01/2023 - Vitor Nishida</description>
         <name>Atualiza_proprietario_do_caso</name>
         <label>Atualiza proprietário do caso</label>
-        <locationX>737</locationX>
-        <locationY>970</locationY>
-        <connector>
-            <targetReference>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes</targetReference>
-        </connector>
+        <locationX>50</locationX>
+        <locationY>815</locationY>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -170,8 +164,8 @@ US 2532015</description>
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>505</locationX>
-        <locationY>48</locationY>
+        <locationX>584</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
         </connector>
@@ -180,30 +174,4 @@ US 2532015</description>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
-    <subflows>
-        <name>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes</name>
-        <label>Caso - Subflow - Contador Casos Cobrança Inadimplentes</label>
-        <locationX>456</locationX>
-        <locationY>1043</locationY>
-        <flowName>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes</flowName>
-        <inputAssignments>
-            <name>Caso</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes_0</name>
-        <label>Caso - Subflow - Contador Casos Cobrança Inadimplentes</label>
-        <locationX>50</locationX>
-        <locationY>388</locationY>
-        <flowName>Caso_Subflow_Contador_Casos_Cobranca_Inadimplentes</flowName>
-        <inputAssignments>
-            <name>Caso</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
 </Flow>

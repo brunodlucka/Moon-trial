@@ -2178,6 +2178,7 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
         </inputAssignments>
         <object>Contact</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>ClienteInadimplente_0_0</name>
         <label>ClienteInadimplente</label>

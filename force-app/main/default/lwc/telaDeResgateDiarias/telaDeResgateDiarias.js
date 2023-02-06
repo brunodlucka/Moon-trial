@@ -55,7 +55,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
-    permiteVisualizacaoPontos = false;
     labels =
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
@@ -72,7 +71,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     connectedCallback() {
         try
         {
-            this.isPaginaComunidade();
             this.obterAssinaturasAtivas();
             this.converterPontuacaoParaPtBr();
             this.inserirDatasFormatadasEmPtBr();
@@ -310,13 +308,6 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     get hotelLink() {
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
-    }
-
-
-    isPaginaComunidade(){
-        if (window.location.href.indexOf('comunidade') == -1) {
-            this.permiteVisualizacaoPontos = true;
-        }
     }
 
 }

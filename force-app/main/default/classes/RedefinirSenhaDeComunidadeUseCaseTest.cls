@@ -23,7 +23,7 @@ public class RedefinirSenhaDeComunidadeUseCaseTest {
                 Assunto__c,
                 Categoria__c,
                 Protocolo__c,
-                Tipo_de_atendimento__c                
+                Tipo_de_atendimento__c
             FROM Case
         ];
     }
@@ -44,7 +44,7 @@ public class RedefinirSenhaDeComunidadeUseCaseTest {
         contato.LastName = 'da Silva';
         contato.MobilePhone = '11988776655';
         contato.Principal__c = true;
-
+        contato.CPF__c = '91239015437';
         contato.AccountId = idDaConta;
 
         return contato;

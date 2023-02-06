@@ -21,10 +21,16 @@ public without sharing class CartaDeCancelamentoInvoluntarioScheduler implements
                 );
         
                 criarCartaDeCreditoSAPUseCase.executar(cartasDeCredito);
-        
-                // CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(mapaDeCartasDeCredito);
-        
-                // cartaCreditoPdfUseCase.executar();
+
+                Map<Id, Carta_de_Credito__c> mapaDeCartasDeCredito = new Map<Id, Carta_de_Credito__c>();
+
+                for(Carta_de_Credito__c c : cartasDeCredito) {
+                    mapaDeCartasDeCredito.put(c.Id, c);
+                }
+
+                CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(mapaDeCartasDeCredito);
+
+                cartaCreditoPdfUseCase.executar();
             }
 
         } catch (Exception ex) {

@@ -2,7 +2,7 @@
   @description       : 
   @author            : ChangeMeIn@UserSettingsUnder.SFDoc
   @group             : 
-  @last modified on  : 01-18-2023
+  @last modified on  : 02-02-2023
   @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
 <template>
@@ -79,15 +79,11 @@
                     <br>
                 </lightning-layout>
 
-                <div if:true={permiteVisualizacaoPontos}>
-
-                    <br>
-                    <br>
-                    <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
-                        <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
-                    </h3>
-                    
-                </div>
+                <br>
+                <br>
+                <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
+                    <b>{labels.telaDeResgateDiariasMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
+                </h3>
                 <br>
                 <br>
 
@@ -127,12 +123,17 @@
                                     <div class="slds-truncate slds-text-align_center tabelaHead"
                                         title="Diárias Selecionadas">
                                         <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                                           <lightning-helptext content="Selecione as diárias para pagamento da sua reserva."></lightning-helptext>
                                     </div>
                                 </th>
                                 <th scope="col" class="larguraUltimaColuna">
                                     <div class="slds-truncate slds-text-align_center tabelaHead"
-                                        title="Pontos equivalentes">
+                                         title="Pontos equivalentes">
                                         <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
+                                          <lightning-helptext
+                                            content="Os pontos abaixo são ilustrativos e usados internamente pelo sistema para facilitar a conversão do saldo em diárias no hotel desejado.">
+                                          </lightning-helptext>
+
                                     </div>
                                 </th>
                             </tr>
