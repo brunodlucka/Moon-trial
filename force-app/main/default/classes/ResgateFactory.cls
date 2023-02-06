@@ -172,8 +172,7 @@ public class ResgateFactory {
             this.dataCancelamentoGratis = dataCancelamentoGratis;
         }
 
-        public void definirDataDeCheckIn(Date dataDeCheckIn, String horarioDeCheckIn) 
-        {
+        public void definirDataDeCheckIn(Date dataDeCheckIn, String horarioDeCheckIn) {
             this.dataDeCheckIn = convertDatetime(dataDeCheckIn, horarioDeCheckIn);
         }
 
@@ -346,25 +345,50 @@ public class ResgateFactory {
      * @Author: Daniel Fehnle
      * @Descrição: Método útil com propósito de converter para data/hora com hora a ser especificada
      * @Data: 18/08/2022
+     *
+     * @Author: Gabriel Oliveira 
+     * @Alteração: Ajuste para preencher corretamente horários de meio dia e meia noite.
+     * @Data: 06/02/2023
      */
-    public static Datetime convertDatetime(Date dtInput, String strTime)
-    {
+    public static Datetime convertDatetime(Date dtInput, String strTime) {
         List<String> splitTime = strTime.split(' ');
         List<String> splitTime2 = splitTime[0].split(':');
-        Integer horaAtualizada = Integer.valueOf(splitTime2[0]) + 0;
+        String abreviacao = splitTime[1];
 
-        if(splitTime[1].indexOf('PM') != -1)
-        {
-            horaAtualizada += 12;
-        }
+        String horaSemMinutos = splitTime2[0];
+        Integer intHoraSemMinutos = Integer.valueOf(horaSemMinutos);
+        String minutos = splitTime2[1];
 
-        Time timeChange = Time.newInstance(horaAtualizada,Integer.valueOf(splitTime2[1]),0,0);
+        Integer horaFormatada = obterHoraFormatada(intHoraSemMinutos, abreviacao);
+
+        Time timeChange = Time.newInstance(horaFormatada, Integer.valueOf(minutos), 0, 0);
         system.debug('timeChange==> ' + timeChange);
 
         Datetime dtToReturn = Datetime.newInstance(dtInput, timeChange);
         system.debug('dtToReturn==> ' + dtToReturn);
 
         return dtToReturn;
+    }
+
+    private static Integer obterHoraFormatada(Integer intHoraSemMinutos, String abreviacao) {
+        Integer horaFormatada = 0;
+
+        if(estaAntesDoMeioDia(abreviacao)) {
+            if(intHoraSemMinutos == 12) {
+                return horaFormatada;
+            }
+            return intHoraSemMinutos;
+        }
+
+        if(intHoraSemMinutos == 12) {
+            return intHoraSemMinutos;
+        }
+        horaFormatada = intHoraSemMinutos + 12;
+        return horaFormatada;
+    }
+
+    private static Boolean estaAntesDoMeioDia(String abreviacao) {
+        return abreviacao.indexOf('AM') != -1;
     }
 
 }
