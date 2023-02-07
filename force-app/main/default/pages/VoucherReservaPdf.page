@@ -205,6 +205,15 @@
                 </tr>
 
                 <tr>
+                    <td></td>
+                    <td>
+                        <i class="fs-10 fonte-tipo justificar">
+                            {!$Label.txtDisclaimerHorariosCheckInCheckOutReserva}
+                        </i>
+                    </td>
+                </tr>                
+
+                <tr>
                     <td class="negrito fs-16 pb-8">{!$Label.txtQuartosReservadosVoucherReserva}</td>
                 </tr>
 
