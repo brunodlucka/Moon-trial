@@ -95,8 +95,11 @@ public class CalculadoraCancelamentoAssinaturaUseCase extends CalculadoraValores
     }
 
     protected override FaturaVindiCallout.BillResponse consultarFaturas() {
-        String DATA_DIA_ANTERIOR_CARGA_LEGADO = '14/01/2023';
-        String dataEmissao = cancelamentoDeLegado() ? DATA_DIA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
+        String DATA_ANTERIOR_CARGA_LEGADO = '01/01/2023'; 
+        /* alterado para o primeiro dia do ano para manter uma margem de segurança,
+        já que a migração durou alguns dias e poderiam existir clientes com a data de criação 
+        antes da data que estava definida anteriormente na constante (14/01/2023) */
+        String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, dataEmissao);
     }

@@ -143,8 +143,8 @@ public class CalculadoraCancelamentoAssUseCaseTest {
         System.assertEquals(6, resultado.ciclosPagos);
         System.assertEquals(631.89, resultado.multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, resultado.multaPermanenciaMinima);
-        System.assertEquals(250, resultado.multaAdesao);
-        System.assertEquals(-324.49, resultado.saldoFinal.setScale(2));
+        System.assertEquals(0, resultado.multaAdesao); //não existe mais multa de permanencia minima e multa de adesão em cancelamento
+        System.assertEquals(-74.49, resultado.saldoFinal.setScale(2));
         System.assertEquals(1778.70, resultado.valorPago);
         System.assertEquals(1221.30, resultado.debitosPendentes);
     }
