@@ -96,7 +96,6 @@ public with sharing class AlterarReservaOmnibeesCalloutTest {
         entrada.codigoDoHotel = 1053;
         entrada.numeroDaReserva = 'RES051263-1053';
         entrada.transactionIdentifier = obterReservaResponse.obterTransactionIdentifier();
-        entrada.guestCountsType = obterReservaResponse.obterGuestCountsType();
         entrada.resGuests = obterReservaResponse.obterHospedesNomeados();
 
         return entrada;

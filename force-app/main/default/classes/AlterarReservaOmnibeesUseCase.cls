@@ -175,11 +175,7 @@ public class AlterarReservaOmnibeesUseCase
         entradaCallout.codigoDoHotel = entrada.codigoDoHotel;
         entradaCallout.numeroDaReserva = entrada.numeroDaReserva;
         entradaCallout.transactionIdentifier = obterReservaResponse.obterTransactionIdentifier();
-        // entradaCallout.numeroDoQuarto = entrada.numeroDoQuarto;
-        // entradaCallout.hospedesNomeados = entrada.hospedesNomeados;
-        System.debug('ResGuests do IObterReservaOmnibeesResponse' + JSON.serialize(obterReservaResponse.obterHospedesNomeados()));
         entradaCallout.resGuests = obterReservaResponse.obterHospedesNomeados();
-        // entradaCallout.guestCountsType = obterReservaResponse.obterGuestCountsType(); //verificar se não é lixo
         entradaCallout.roomStays = montarRoomStaysComNovasDatas(obterReservaResponse, novosRoomRates);
 
         return entradaCallout;
@@ -269,7 +265,6 @@ public class AlterarReservaOmnibeesUseCase
         List<OmnibeesData.ResGuest> obterHospedesNomeados();
         List<OmnibeesData.RoomRate> obterRoomRates();
         List<OmnibeesData.RoomStay> obterRoomStays(); 
-        // OmnibeesData.GuestCountsType obterGuestCountsType();
         String obterTransactionIdentifier();
         Decimal obterValorAposTaxas();
     }
