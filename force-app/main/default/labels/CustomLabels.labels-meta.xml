@@ -1815,4 +1815,12 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Titulo observações importantes carta de crédito</shortDescription>
         <value>OBSERVAÇÕES IMPORTANTES:</value>
     </labels>
+    <labels>
+        <fullName>txtDisclaimerHorariosCheckInCheckOutReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto para disclaimer sobre os horários de check-in e check-out da reserva</shortDescription>
+        <value>Antes da sua hospedagem, confirme diretamente com o hotel o horário de check-in e check-out, pois os mesmos podem ser alterados conforme regras do hotel.</value>
+    </labels>    
 </CustomLabels>
