@@ -64,43 +64,23 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     }
 
     closeModalOnclick() {
-        this.modalIsOpen.modalAlterarReservaDataMsgIsOpen = false;
-        this.modalIsOpen.modalEditarData = false;
-        this.criadorEventosModal();
-    }
-
-    refreshPageOnClick()
-    {                       
-        this.showSpinner = true;
-        if(this.comunidade)
-        {
-            this.navegarParaMinhaReservasComunidade();
+        try {
+            this.modalIsOpen.modalAlterarReservaDataMsgIsOpen = false;
+            this.modalIsOpen.modalEditarData = false;
+            this.criadorEventosModal();
+        } 
+        catch (error) {
+            console.error(error);
         }
-        else{                
-            this.navegarParaTelaDaReserva();
-        }        
-
     }
-    
-    navegarParaMinhaReservasComunidade(){
-        this[NavigationMixin.Navigate]({
-            type: 'comm__namedPage',
-            attributes: {
-                name: 'Home'
-            }
-        });
-    }   
 
-    navegarParaTelaDaReserva(){
-        this[NavigationMixin.Navigate]({
-			type: 'standard__recordPage',
-			attributes: {
-				recordId: this.informacoesDaReserva._recordId,
-                objectApiName: 'Resgate__c',
-				actionName: 'view',
-                nooverride: 1
-			}
-		});
+    refreshPageOnClick() { 
+        try {
+            document.location.reload();
+        } 
+        catch (error) {
+            console.error(error);
+        }
     }
 
     criadorEventosModal() {

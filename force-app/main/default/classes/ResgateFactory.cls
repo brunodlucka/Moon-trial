@@ -348,9 +348,9 @@ public class ResgateFactory {
      *
      * @Author: Gabriel Oliveira 
      * @Alteração: Ajuste para preencher corretamente horários de meio dia e meia noite.
-     * @Data: 18/08/2022
+     * @Data: 06/02/2023
      */
-    public static Datetime convertDatetime(Date dtInput, String strTime) { //11:00 PM
+    public static Datetime convertDatetime(Date dtInput, String strTime) {
         List<String> splitTime = strTime.split(' ');
         List<String> splitTime2 = splitTime[0].split(':');
         String abreviacao = splitTime[1];

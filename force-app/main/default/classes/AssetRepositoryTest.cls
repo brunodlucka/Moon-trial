@@ -240,5 +240,33 @@ public class AssetRepositoryTest {
         Test.stopTest();
 
         System.assert(assets.size() == 0, String.valueOf(assets.size()));
-    }    
+    }
+
+    @isTest
+    public static void obterAtivosReservadosOrdenadosPorOrdemDeClassificacaoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
+
+        List<Asset> ativos = [SELECT Id, Name, Resgate__c FROM Asset];
+        for(Asset ativo : ativos) {
+            ativo.Resgate__c = resgate.Id;
+            ativo.Status = AssetPickListsValues.RESERVADO;
+        }
+        update ativos;
+
+        Test.startTest();
+        List<Asset> listaAssets = new AssetRepository().obterAtivosReservadosOrdenadosPorOrdemDeClassificacao (
+            new Set<String>{resgate.Id}, 
+            new Set<String>{AssetPickListsValues.RESERVADO}
+        );
+        Test.stopTest();
+
+        System.assert(listaAssets.size() == 7);
+    }
 }

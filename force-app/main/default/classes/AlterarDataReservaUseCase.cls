@@ -8,7 +8,6 @@ public without sharing class AlterarDataReservaUseCase {
     private ProtocoloRepository protoRepo;
     private ResgateRepository resgateRepo;
     private Resgate__c resgate;
-    private Map<Id, Integer> mapPontuacaoProduto;
     private Integer fixDiferencaPontuacao;
     private ItemdeResgateRepository itemResgateRepo;
     Output output;
@@ -16,7 +15,6 @@ public without sharing class AlterarDataReservaUseCase {
     public AlterarDataReservaUseCase(Resgate__c resgate) {
         this.log = new Log();
         this.resgate = resgate;
-        this.mapPontuacaoProduto = new Map<Id, Integer>();
         this.resgateRepo = new ResgateRepository();
         this.caseRepo = new CaseRepository();
         this.assetRepo = new AssetRepository();
@@ -31,8 +29,7 @@ public without sharing class AlterarDataReservaUseCase {
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}
 
-    public Output executarAlteracao(Entrada entrada)
-    {
+    public Output executarAlteracao(Entrada entrada) {
         AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase (
             new DisponibilidadeHoteisOmnibeesCallout(log), 
             new ObterReservaOmnibeesCallout(log), 
@@ -212,8 +209,7 @@ public without sharing class AlterarDataReservaUseCase {
         return this.protoRepo.obterUltimoProtocoloCriadoDa(conta);
     }
 
-    private void criarCaso(Account conta, Contact contato, Protocolo__c protocolo) 
-    {
+    private void criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ALTERAR_PERIODO_DA_RESERVA);
 
         Case casoAlteracaoData = new Case();
@@ -232,7 +228,6 @@ public without sharing class AlterarDataReservaUseCase {
         this.log.salvar();
     }
 
-
     public Output verificarDisponilidade(Entrada entrada) {
         AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase (
             new DisponibilidadeHoteisOmnibeesCallout(log),
@@ -249,19 +244,14 @@ public without sharing class AlterarDataReservaUseCase {
             }
             else {
                 Integer qtdDias = obterQuantidadeDeDias(entrada.entradaUseCase.dataDeCheckIn, entrada.entradaUseCase.dataDeCheckOut);
-                System.debug('qtdDias >>>> ' + qtdDias);
                 Map<String, List<Product2>> mapProdutos = mapearProdutos();
                 String tipoProduto = this.assetRepo.obterTipoDeProdutoPorAssinatura(resgate.Id);
-                System.debug('tipoProduto >>>> ' + JSON.serialize(tipoProduto));
-                preencherMapaPontuacaoPorProduto(output.quartosDisponiveis, mapProdutos.get(tipoProduto));
-                output.pontuacao = calcularPontuacao(output.quartosDisponiveis, qtdDias, mapProdutos.get(tipoProduto));
-
+                this.output.pontuacao = calcularPontuacao(output.quartosDisponiveis, qtdDias, mapProdutos.get(tipoProduto));
                 Decimal diferencaPontuacao = (output.pontuacao - resgate.Pontuacao_da_reserva__c);
                 Boolean isGreaterThanOrEqualZero = (diferencaPontuacao >= 0);
                 this.output.diferencaPontuacao = Integer.valueOf(diferencaPontuacao.setScale(1).setScale(0));
                 this.output.ativosDevolvidos = diariasASeremDevolvidas(output.diferencaPontuacao, isGreaterThanOrEqualZero);
                 this.output.diferencaPontuacao += this.fixDiferencaPontuacao;
-                System.debug('diferencaPontuacao >>>> ' + diferencaPontuacao);
                 this.output.msgAlteracao = validarPontuacao(output.diferencaPontuacao, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
             }
         }
@@ -288,18 +278,28 @@ public without sharing class AlterarDataReservaUseCase {
         }
 
         Set<String> setIds = new Set<String>{this.resgate.Id};
-        Set<String> setAtivos = new Set<String>{AssetPickListsValues.RESERVADO};
+        Set<String> setStatus = new Set<String>{AssetPickListsValues.RESERVADO};
 
         Integer pontuacaoAtivos = 0;
-        for(Asset ativo : this.assetRepo.obterPorResgatesProdutoValorMinino(setIds, setAtivos)) {
-            if(Math.abs(diferencaPontuacao) > pontuacaoAtivos) {
-                pontuacaoAtivos += this.mapPontuacaoProduto.get(ativo.Product2Id);
-                ativos.add(ativo);
+        List<Asset> ativosReservados = this.assetRepo.obterAtivosReservadosOrdenadosPorOrdemDeClassificacao(setIds, setStatus);
+
+        Integer diferencaPontuacaoAbsoluto = Math.abs(diferencaPontuacao);
+
+        for(Asset ativo : ativosReservados) {
+            if(diferencaPontuacaoAbsoluto > pontuacaoAtivos) {
+                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Valor_Maximo__c * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal());
+                if(pontuacaoAtivos > diferencaPontuacaoAbsoluto) {
+                    pontuacaoAtivos = diferencaPontuacaoAbsoluto;
+                }
+                else {
+                    ativos.add(ativo);
+                }
                 continue;
             }
             break;
         }
-        this.fixDiferencaPontuacao = Math.abs(diferencaPontuacao) - pontuacaoAtivos;
+
+        this.fixDiferencaPontuacao = diferencaPontuacaoAbsoluto - pontuacaoAtivos;
 
         return ativos;
     }
@@ -317,56 +317,31 @@ public without sharing class AlterarDataReservaUseCase {
         return msgRetorno;
     }
 
-    private void preencherMapaPontuacaoPorProduto(List<OmnibeesData.RoomRate> roomRates, List<Product2> lstProduto) {
-        for(OmnibeesData.RoomRate tarifa: roomRates) {
-            Decimal fatorCambio = 1;
-            if(tarifa.Total.CurrencyCode != null) {
-                fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
-            }
-            Decimal fatorTotal = fatorCambio * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
-            for(Product2 produto : lstProduto) {
-                this.mapPontuacaoProduto.put(produto.Id, Integer.valueOf((produto.Valor_Maximo__c*fatorTotal).setScale(0)));
-            }
-        }
-        System.debug('mapPontuacaoProduto >>>> ' + JSON.serialize(this.mapPontuacaoProduto));
-    }
-
     private Decimal calcularPontuacao(List<OmnibeesData.RoomRate> roomRates, Integer qtdDias, List<Product2> lstProduto) {
         Decimal valorPontuacao = 0;
-        Decimal amountAfterTaxTotalDaReserva = calcularAmountAfterTaxTotalDaReserva(roomRates);
 
-        Decimal valorDaReservaPorDiaria = (amountAfterTaxTotalDaReserva / qtdDias).setScale(2); 
-
-        Decimal valorTotalDaReservaAjustado = 0;
-
-        for(Product2 produto : lstProduto) {
-            Decimal valorMaximoProduto = produto.Valor_Maximo__c;
-            if((valorDaReservaPorDiaria >= produto.Valor_Minimo__c && valorDaReservaPorDiaria <= valorMaximoProduto) 
-            || 
-            (produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorDaReservaPorDiaria > valorMaximoProduto)) { //verificar
-                valorTotalDaReservaAjustado = valorMaximoProduto * qtdDias;
-                break;
-            }
-        }
-
-        valorPontuacao = valorTotalDaReservaAjustado * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
-        System.debug('valorPontuacao >>> ' + valorPontuacao);
-
-        return valorPontuacao;
-    }
-
-    private Decimal calcularAmountAfterTaxTotalDaReserva(List<OmnibeesData.RoomRate> roomRates) {
-        Decimal amountAfterTaxTotalDaReserva = 0;
         for(OmnibeesData.RoomRate tarifa: roomRates) {
-            Decimal fatorCambio = 1;
-            if(tarifa.Total.CurrencyCode != null) {
-                fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
-            }
-            amountAfterTaxTotalDaReserva += (tarifa.Total.AmountAfterTax * fatorCambio);
-        }
-        System.debug('amountAfterTaxTotalDaReserva >>>> ' + amountAfterTaxTotalDaReserva);
+            Decimal fatorDeConversao = 1;
 
-        return amountAfterTaxTotalDaReserva;
+            if(tarifa.Total.CurrencyCode != null) {
+                fatorDeConversao = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
+            }
+
+            Decimal valorDoQuartoPorDiaria = (tarifa.Total.AmountAfterTax / qtdDias).setScale(2);
+
+            for(Product2 produto : lstProduto) {
+                Decimal valorMaximoProduto = produto.Valor_Maximo__c;
+
+                if((valorDoQuartoPorDiaria >= produto.Valor_Minimo__c && valorDoQuartoPorDiaria <= valorMaximoProduto) 
+                || 
+                (produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorDoQuartoPorDiaria > valorMaximoProduto)) //verificar
+                {
+                    valorPontuacao += valorMaximoProduto * qtdDias * fatorDeConversao * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
+                    break;
+                }
+            }
+        }
+        return valorPontuacao;
     }
 
     private static Map<String,List<Product2>> mapearProdutos() {
@@ -415,7 +390,6 @@ public without sharing class AlterarDataReservaUseCase {
                 this.roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomStays());
                 this.roomRatesGetAvail = mapearRoomRates(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
-                System.debug('novos RoomRates >>>> ' + JSON.serialize(this.quartosDisponiveis));
             }
         }
         
@@ -426,7 +400,6 @@ public without sharing class AlterarDataReservaUseCase {
             this.roomRatesGetBooking = mapearRoomRates(obterReservaResponse.obterRoomStays());
             this.roomRatesGetAvail = mapearRoomRates(disponibilidadeResponse.obterEstadiaEmQuartos());
             this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
-            System.debug('novos RoomRates >>>> ' + JSON.serialize(this.quartosDisponiveis));
         }
 
         private Map<String, OmnibeesData.RoomRate> mapearRoomRates(List<OmnibeesData.RoomStay> roomStays) {
@@ -440,16 +413,6 @@ public without sharing class AlterarDataReservaUseCase {
 
             return mapRoomRate;
         }
-
-        // private Map<String, OmnibeesData.RoomRate> mapearRoomRates(List<OmnibeesData.RoomRate> roomRates, OmnibeesData.GuestCountsType guestCountsType)
-        // {
-        //     Map<String, OmnibeesData.RoomRate> mapRoomRate = new Map<String, OmnibeesData.RoomRate>();
-        //     for(OmnibeesData.RoomRate tarifa: roomRates)
-        //     {
-        //         mapRoomRate.put(getKeyMap(tarifa, guestCountsType), tarifa);
-        //     }
-        //     return mapRoomRate;
-        // }
 
         private List<OmnibeesData.RoomRate> verificarQuartosDisponiveis (
             Map<String, OmnibeesData.RoomRate> roomRatesGetBooking, 
