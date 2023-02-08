@@ -51,6 +51,28 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
         return billResponse;
     }
+
+    public BillResponse consultarPorCliente(String customerId) {
+        
+        Map<String, String> paramsUrl = new Map<String, String>();
+        paramsUrl.put('query', 'customer_id:' + customerId);
+        paramsUrl.put('sort_by', 'created_at');
+        paramsUrl.put('sort_order', 'desc');
+        
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('ConsultaFaturaVindi')
+        .setParams(paramsUrl)
+        .send();
+        
+        if (erroServico())
+        	throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+        
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+       
+        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+        return billResponse;
+    }    
     
     public BillResponse consultarInadimplencia() {
         

@@ -20,7 +20,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Data_Encerramento__c,
                                                 Isento_Taxa_Adesao__c,
                                                 Em_Carencia_Contratual__c,
-                                                Previsao_Liberacao_Carencia__c
+                                                Previsao_Liberacao_Carencia__c,
+                                                Conta__r.Id_Vindi__c
                                             FROM Contrato_Pai__c
                                             WHERE Conta__c =: accountId
                                             AND Status__c =: ContratoPaiPickListsValues.ATIVO];
@@ -44,7 +45,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                         Data_Inicio__c,
                         Data_Encerramento__c,
                         Isento_Taxa_Adesao__c,
-                        Contador_de_casos_de_inadimplencia__c
+                        Contador_de_casos_de_inadimplencia__c,
+                        Conta__r.Id_Vindi__c
                     FROM Contrato_Pai__c
                     WHERE Conta__c IN: accountId
                     AND Status__c =: ContratoPaiPickListsValues.ATIVO];
@@ -64,6 +66,7 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Id_Assinatura_Vindi__c,
                                                 Dia_Vencimento__c,
                                                 Conta__r.Email__c,
+                                                Conta__r.Id_Vindi__c,
                                                 Carencia__c,
                                                 Em_Carencia_Contratual__c,
                                                 Isento_Taxa_Adesao__c
