@@ -317,6 +317,7 @@ public without sharing class AlterarDataReservaUseCase {
         return msgRetorno;
     }
 
+    // TO-DO - Verificar possibilidade de unificar este cálculo com o realizado no processo de marcação de reserva
     private Decimal calcularPontuacao(List<OmnibeesData.RoomRate> roomRates, Integer qtdDias, List<Product2> lstProduto) {
         Decimal valorPontuacao = 0;
 
