@@ -63,18 +63,6 @@ public class GerarPedidosSAPUseCaseTest {
 
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
 
-        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
-
-        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
-        
-        Resgate__c resgateRessarcido = TestUtils.criarResgate(false, conta, caso);
-        resgateRessarcido.RecordTypeId = ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT;
-        resgateRessarcido.Credito_convertido__c = 2000;
-        resgateRessarcido.Numero_da_nota_fiscal__c = '12345';
-        insert resgateRessarcido;
-        
-        Item_de_resgate__c itemResgateRessarcido = TestUtils.criarItemDeResgate(true, resgateRessarcido);
-
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Resgate_Trigger__c = true;
         insert checkBoxTrigger;
@@ -115,11 +103,21 @@ public class GerarPedidosSAPUseCaseTest {
         requests.add(request);
         insert requests;
     }
+
+    private static Resgate__c criarResgateDeRessarcimento(Account conta, Case caso) {
+        Resgate__c resgateRessarcido = TestUtils.criarResgate(false, conta, caso);
+        resgateRessarcido.RecordTypeId = ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT;
+        resgateRessarcido.Credito_convertido__c = 2000;
+        resgateRessarcido.Numero_da_nota_fiscal__c = '12345';
+        return resgateRessarcido;
+    }
     
     @isTest
-    public static void resgateRessarcidoConcluidoSucesso_Test() {
+    public static void resgateDeRessarcimentoConcluidoSucesso_Test() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiraRessarcimentoEncontrado();
+        Resgate__c resgate = criarResgateDeRessarcimento(conta, TestUtils.obterPrimeiroCasoEncontrado());
+        insert resgate;
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
@@ -153,13 +151,14 @@ public class GerarPedidosSAPUseCaseTest {
         System.assertEquals(true, resgate.CriadoNoSAP__c);
 
         List<Log__c> logs = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
-        System.assertEquals(4, logs.size(), 'Deveria ter 4 logs pois foram duas integrações para cada uma das duas Assinaturas da Conta');
+        System.assertEquals(3, logs.size(), 'Deveria ter 3 logs pois foram 2 pedidos de venda (um pra cada assinatura utilizada) e um pedido de compra para o resgate');
     }
 
     @isTest
     public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaNoSap_Test() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, TestUtils.obterPrimeiroCasoEncontrado());
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
@@ -199,7 +198,8 @@ public class GerarPedidosSAPUseCaseTest {
     @isTest
     public static void pedidoDeVendaFailTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, TestUtils.obterPrimeiroCasoEncontrado());
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
@@ -239,7 +239,8 @@ public class GerarPedidosSAPUseCaseTest {
     @isTest
     public static void pedidoDeCompraFailTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, TestUtils.obterPrimeiroCasoEncontrado());
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
@@ -293,9 +294,6 @@ public class GerarPedidosSAPUseCaseTest {
 
     @isTest 
     public static void massTest() {
-        Resgate__c resgateSetup = TestUtils.obterPrimeiroResgateEncontrado();
-        delete resgateSetup;
-
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
@@ -376,10 +374,10 @@ public class GerarPedidosSAPUseCaseTest {
         for(Resgate__c resgate : resgates) {
             resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
         }
-        
+
         update resgates;
         Test.stopTest();
-        
+
         resgates = [SELECT Id, Name, CriadoNoSAP__c, RecordTypeId FROM Resgate__c WHERE RecordTypeId =: caso.RecordTypeId];
         System.debug('resgates EDU ' + resgates);
         for(Resgate__c resgate : resgates) {
@@ -393,7 +391,8 @@ public class GerarPedidosSAPUseCaseTest {
     @isTest
     public static void cenarioExcecaoTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, TestUtils.obterPrimeiroCasoEncontrado());
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
 
         Product2 produto = [SELECT Id, Name, ProductCode, IdSAP__c FROM Product2 WHERE ProductCode =: 'BASICODUPLO'];
         delete produto;

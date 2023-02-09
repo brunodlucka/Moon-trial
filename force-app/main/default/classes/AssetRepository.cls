@@ -196,7 +196,11 @@ public class AssetRepository extends AbstractRepository {
                                     Assinatura_Renovada__c,
                                     Resgate__c,
                                     Data_de_Utilizacao__c,
-                                    Valor_de_resgate__c
+                                    Valor_de_resgate__c,
+                                    Product2Id,
+                                    Product2.IdSAP__c,
+                                    Product2.Categoria_SAP__c,
+                                    Product2.Control_Account__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
