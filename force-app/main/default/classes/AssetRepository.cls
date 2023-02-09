@@ -321,7 +321,7 @@ public class AssetRepository extends AbstractRepository {
      * @param resgateId Id do resgate relacionado com os Ativos
      * @return String com o tipo de produto (DUPLO ou TRIPLO)
      */
-    public List<Asset> obterPorResgatesProdutoValorMinino(Set<String> setResgateIds, Set<String> status) 
+    public List<Asset> obterAtivosReservadosOrdenadosPorOrdemDeClassificacao(Set<String> setResgateIds, Set<String> status) 
     {
         List<Asset> Assets = [SELECT 
                                     Id,
@@ -340,11 +340,12 @@ public class AssetRepository extends AbstractRepository {
                                     SBQQ__SubscriptionEndDate__c,
                                     Assinatura_Renovada__c,
                                     Resgate__c,
-                                    Data_de_Utilizacao__c
+                                    Data_de_Utilizacao__c,
+                                    Product2.Valor_Maximo__c
                             FROM Asset
                             WHERE Resgate__c IN: setResgateIds
                             AND Status IN: status
-                            ORDER BY Product2Id ASC];
+                            ORDER BY Product2.SBQQ__SortOrder__c ASC];
         return Assets;
     }
     

@@ -39,8 +39,6 @@ public class MarcarReservaOmnibeesFacade {
             }
 
             List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
-            System.debug('GABRIEL >>>> roomStays >>>> ' + roomStays);
-            System.debug('GABRIEL >>>> MarcarReservaOmnibeesFacadeInput >>>> ' + entrada);
 
             RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
@@ -54,8 +52,6 @@ public class MarcarReservaOmnibeesFacade {
                 Integer qtdAdultos = quartoTarifado.obterQuantidadeDeAdultos();
                 Integer qtdCriancas = quartoTarifado.obterQuantidadeDeCriancas();
                 Integer roomStayCandidateRPH = quartoTarifado.obterRoomStayCandidateRPH();
-                System.debug('GABRIEL >>>> qtdAdultos >>>> ' + qtdAdultos);
-                System.debug('GABRIEL >>>> qtdCriancas >>>> ' + qtdCriancas);
 
                 ItemDeResgateOutput itemResgate = new ItemDeResgateOutput();
                 Date menorDataCancelamento;
@@ -137,9 +133,7 @@ public class MarcarReservaOmnibeesFacade {
             marcarReservaCalloutEntrada.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
             marcarReservaCalloutEntrada.definirHospedesNomeadosDosQuartos(entrada.obterHospedesNomeadosDosQuartos());
 
-            // System.debug('GABRIEL >>>> marcarReservaCalloutEntrada >>>> ' + marcarReservaCalloutEntrada);
             MarcarReservaOmnibeesCallout.MarcarReserveOmnibeesResponse respostaDeMarcacaoDeReserva = marcarReservaCallout.marcar(marcarReservaCalloutEntrada);
-            System.debug('GABRIEL >>>> respostaDeMarcacaoDeReserva >>>> ' + respostaDeMarcacaoDeReserva);
 
             if(respostaDeMarcacaoDeReserva == null) {
                 throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de marcação de reserva');

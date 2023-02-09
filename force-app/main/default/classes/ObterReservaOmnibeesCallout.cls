@@ -22,6 +22,8 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
             .setHeader(requisicao.obterCabecalhos())
             .send();
 
+        System.debug('GetBookingsResponse >>> ' + response.getBody());
+
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
         return (GetBookingsResponse) JSON.deserialize(response.getBody(), GetBookingsResponse.class);
     }
@@ -83,6 +85,7 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
             {
                 return this.RoomStayCandidate?.obterGuestCountsType();
             }
+            
             return this.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays[0].GuestCountsType;
         }
 
@@ -91,16 +94,28 @@ public class ObterReservaOmnibeesCallout extends BaseCallOut implements Cancelar
             {
                 return this.RoomStay?.obterRoomRates();
             }
-            return this.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays[0].RoomRates;
+
+            List<OmnibeesData.RoomRate> roomRates = new List<OmnibeesData.RoomRate>();
+            for(OmnibeesData.RoomStay roomStay : this.HotelReservationsType.HotelReservations[0].RoomStaysType.RoomStays) {
+                for (OmnibeesData.RoomRate roomRate : roomStay.RoomRates) {
+                    roomRates.add(roomRate);
+                }
+            }
+            return roomRates;
         }
 
-        public String obterNomeDoHospede() {
-            return this.ResGuest?.obterNomeDoHospede();
-        }
+        // public String obterNomeDoHospede() {
+        //     return this.ResGuest?.obterNomeDoHospede();
+        // }
 
         public String obterTransactionIdentifier() {
             return this.TransactionIdentifier;
-        }        
+        }
+
+        // Teste Gabriel
+        public List<OmnibeesData.RoomStay> obterRoomStays() {
+            return obterRoomStaysType().obterRoomStays();
+        }
     }
 
     public class ObterReservaOmnibeesCalloutException extends Exception {}

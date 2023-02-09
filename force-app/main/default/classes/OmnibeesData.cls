@@ -97,6 +97,11 @@ public class OmnibeesData {
         public Decimal obterValorAposTaxas() {
             return this.RoomStays[0].obterValorAposTaxas();
         }
+
+        // Teste Gabriel
+        public List<OmnibeesData.RoomStay> obterRoomStays() {
+            return this.RoomStays;
+        }
     }
 
     public class RoomStay implements ObterDisponiblidadeHoteisOmnibeesUseCase.IEstadiaEmQuarto, CancelarReservaOmnibeesUseCase.IDetalhesDaReserva {

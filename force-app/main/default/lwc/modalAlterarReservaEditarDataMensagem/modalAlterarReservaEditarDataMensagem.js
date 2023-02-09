@@ -64,43 +64,23 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     }
 
     closeModalOnclick() {
-        this.modalIsOpen.modalAlterarReservaDataMsgIsOpen = false;
-        this.modalIsOpen.modalEditarData = false;
-        this.criadorEventosModal();
-    }
-
-    refreshPageOnClick()
-    {                       
-        this.showSpinner = true;
-        if(this.comunidade)
-        {
-            this.navegarParaMinhaReservasComunidade();
+        try {
+            this.modalIsOpen.modalAlterarReservaDataMsgIsOpen = false;
+            this.modalIsOpen.modalEditarData = false;
+            this.criadorEventosModal();
+        } 
+        catch (error) {
+            console.error(error);
         }
-        else{                
-            this.navegarParaTelaDaReserva();
-        }        
-
     }
-    
-    navegarParaMinhaReservasComunidade(){
-        this[NavigationMixin.Navigate]({
-            type: 'comm__namedPage',
-            attributes: {
-                name: 'Home'
-            }
-        });
-    }   
 
-    navegarParaTelaDaReserva(){
-        this[NavigationMixin.Navigate]({
-			type: 'standard__recordPage',
-			attributes: {
-				recordId: this.informacoesDaReserva._recordId,
-                objectApiName: 'Resgate__c',
-				actionName: 'view',
-                nooverride: 1
-			}
-		});
+    refreshPageOnClick() { 
+        try {
+            document.location.reload();
+        } 
+        catch (error) {
+            console.error(error);
+        }
     }
 
     criadorEventosModal() {
@@ -132,7 +112,7 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
 
         executarAlteracao({entrada: paramEntrada})
         .then((result) => {
-            this.preencherMensagemFinal();
+            this.preencherMensagemFinal(result);
         })
         .catch((error) => {
             console.error(error);
@@ -142,19 +122,24 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         })
     }
 
-    preencherMensagemFinal() 
+    preencherMensagemFinal(result) 
     {
         this.msgAlteracao = null;
-        this.msgFinal = msgAlterarReservaPontuacaoIgualSucesso;
-        this.tituloFinal = this.formatLabel(msgAlterarReservaTituloSucesso, this.informacoesDaReserva.numeroDaReservaNoResgate); 
+        if(result.msgErro) {
+            this.erro = result.msgErro;
+        }
+        else {
+            this.msgFinal = msgAlterarReservaPontuacaoIgualSucesso;
+            this.tituloFinal = this.formatLabel(msgAlterarReservaTituloSucesso, this.informacoesDaReserva.numeroDaReservaNoResgate); 
 
-        if(this.diferencaPontuacao < 0)
-        {
-            this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMenorSucesso, this.ativosDevolvidos.length);
+            if(this.diferencaPontuacao < 0)
+            {
+                this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMenorSucesso, this.ativosDevolvidos.length);
 
-        }else if(this.diferencaPontuacao > 0)
-        {
-            this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMaiorSucesso, this.totalDiariasSelecionadas);
+            }else if(this.diferencaPontuacao > 0)
+            {
+                this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMaiorSucesso, this.totalDiariasSelecionadas);
+            }
         }
     }
 
