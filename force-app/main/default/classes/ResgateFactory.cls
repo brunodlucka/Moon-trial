@@ -20,15 +20,11 @@ public class ResgateFactory {
 
         resgate.Caso__c = entrada.obterIdDoCaso();
         resgate.Conta__c = entrada.obterIdDaConta();
+        resgate.Assinatura__c = entrada.obterIdDaAssinatura();
         resgate.Numero_da_reserva__c = entrada.obterNumeroDaReserva();
         resgate.Status__c = entrada.obterStatus();
         resgate.RecordTypeId = entrada.obterIdDoTipoDeRegistro();
 		resgate.Id_Omnibees__c = entrada.obterUniqueID();
-        
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
-
         resgate.Data_Cancelamento_Gratis__c = entrada.obterDataCancelamentoGratis();
         resgate.Check_in__c = entrada.obterDataDeCheckIn();
         resgate.Check_out__c = entrada.obterDataDeCheckOut();
@@ -36,11 +32,7 @@ public class ResgateFactory {
         resgate.Pontuacao_da_reserva__c = entrada.obterPontuacaoDaReserva();
         resgate.Valor__c = entrada.obterValor();
         resgate.Valor_da_reserva__c = entrada.obterValorDaReserva();
-
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
+		resgate.Quantidade_de_ciclos_descontados__c = entrada.obterQuantidadeCiclosDescontados();
         return resgate;
     }
 
@@ -78,14 +70,10 @@ public class ResgateFactory {
         private Id idDoTipoDeRegistro;
         private Id idDoCaso;
         private Id idDaConta;
+        private Id idDaAssinatura;
         private String numeroDaReserva;
         private String status;
         private String uniqueID;
-
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
-
         private Date dataCancelamentoGratis;
         private Datetime dataDeCheckIn;
         private Datetime dataDeCheckOut;
@@ -94,17 +82,18 @@ public class ResgateFactory {
         private Decimal valor;
         private Decimal valorDaReserva;
         private Integer codigoHotel;
-
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
+		private Integer quantidadeCiclosDescontados;
+        
         public void definirUniqueID (String uniqueID) {
             this.uniqueID = uniqueID;
         }
 
         public void definirCodigoHotel (Integer codigoHotel) {
             this.codigoHotel = codigoHotel;
+        }
+        
+        public void definirQuantidadeCiclosDescontados (Integer quantidadeCiclosDescontados) {
+           this.quantidadeCiclosDescontados = quantidadeCiclosDescontados;
         }
 
         private Integer obterCodigoHotel() {
@@ -118,9 +107,17 @@ public class ResgateFactory {
         public void definirTipoDeRegistroComoResgate() {
             this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
         }
+        
+        public void definirTipoDeRegistro(Id tipoRegistro) {
+            this.idDoTipoDeRegistro = tipoRegistro;
+        }
 
         public void definirIdDoCaso(Id idDoCaso) {
             this.idDoCaso = idDoCaso;
+        }
+        
+        public void definirIdDaAssinatura(Id idDaAssinatura) {
+            this.idDaAssinatura = idDaAssinatura;
         }
 
         public void definirIdDaConta(id idDaConta) {
@@ -130,9 +127,17 @@ public class ResgateFactory {
         public void definirStatusComoConfirmado() {
             this.status = ResgatePickListsValues.CONFIRMADO;
         }
+        
+         public void definirStatus(String status) {
+            this.status = status;
+        }
 
         public void definirNumeroDaReserva(String numeroDaReserva) {
             this.numeroDaReserva = numeroDaReserva;
+        }
+        
+        public Integer obterQuantidadeCiclosDescontados () {
+           return this.quantidadeCiclosDescontados;
         }
 
         private Id obterIdDoCaso() {
@@ -145,6 +150,10 @@ public class ResgateFactory {
 
         private Id obterIdDoTipoDeRegistro() {
             return idDoTipoDeRegistro;
+        }
+        
+         private Id obterIdDaAssinatura() {
+            return idDaAssinatura;
         }
 
         private String obterNumeroDaReserva() {
@@ -163,8 +172,7 @@ public class ResgateFactory {
             this.dataCancelamentoGratis = dataCancelamentoGratis;
         }
 
-        public void definirDataDeCheckIn(Date dataDeCheckIn, String horarioDeCheckIn) 
-        {
+        public void definirDataDeCheckIn(Date dataDeCheckIn, String horarioDeCheckIn) {
             this.dataDeCheckIn = convertDatetime(dataDeCheckIn, horarioDeCheckIn);
         }
 
@@ -337,25 +345,50 @@ public class ResgateFactory {
      * @Author: Daniel Fehnle
      * @Descrição: Método útil com propósito de converter para data/hora com hora a ser especificada
      * @Data: 18/08/2022
+     *
+     * @Author: Gabriel Oliveira 
+     * @Alteração: Ajuste para preencher corretamente horários de meio dia e meia noite.
+     * @Data: 06/02/2023
      */
-    private static Datetime convertDatetime(Date dtInput, String strTime)
-    {
+    public static Datetime convertDatetime(Date dtInput, String strTime) {
         List<String> splitTime = strTime.split(' ');
         List<String> splitTime2 = splitTime[0].split(':');
-        Integer horaAtualizada = Integer.valueOf(splitTime2[0]) + 0;
+        String abreviacao = splitTime[1];
 
-        if(splitTime[1].indexOf('PM') != -1)
-        {
-            horaAtualizada += 12;
-        }
+        String horaSemMinutos = splitTime2[0];
+        Integer intHoraSemMinutos = Integer.valueOf(horaSemMinutos);
+        String minutos = splitTime2[1];
 
-        Time timeChange = Time.newInstance(horaAtualizada,Integer.valueOf(splitTime2[1]),0,0);
+        Integer horaFormatada = obterHoraFormatada(intHoraSemMinutos, abreviacao);
+
+        Time timeChange = Time.newInstance(horaFormatada, Integer.valueOf(minutos), 0, 0);
         system.debug('timeChange==> ' + timeChange);
 
         Datetime dtToReturn = Datetime.newInstance(dtInput, timeChange);
         system.debug('dtToReturn==> ' + dtToReturn);
 
         return dtToReturn;
+    }
+
+    private static Integer obterHoraFormatada(Integer intHoraSemMinutos, String abreviacao) {
+        Integer horaFormatada = 0;
+
+        if(estaAntesDoMeioDia(abreviacao)) {
+            if(intHoraSemMinutos == 12) {
+                return horaFormatada;
+            }
+            return intHoraSemMinutos;
+        }
+
+        if(intHoraSemMinutos == 12) {
+            return intHoraSemMinutos;
+        }
+        horaFormatada = intHoraSemMinutos + 12;
+        return horaFormatada;
+    }
+
+    private static Boolean estaAntesDoMeioDia(String abreviacao) {
+        return abreviacao.indexOf('AM') != -1;
     }
 
 }
