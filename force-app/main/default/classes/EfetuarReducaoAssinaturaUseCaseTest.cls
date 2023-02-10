@@ -127,6 +127,15 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         request.Named_Credential__c = 'SAP';
         request.Content_Type__c = 'application/json';
         requests.add(request);
+        
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
 
         insert requests;
 
@@ -138,9 +147,9 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
 
     @isTest 
     static void reducaoDeAssinaturaRenovavelComMultaTest(){
-        criarMocks();
-
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        criarMocks(sub);
+        
 		sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__RenewalQuantity__c = 10.0;
@@ -184,7 +193,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
 
         EfetuarReducaoAssinaturaController.iniciar(reducaoInputsList);
         Test.stopTest();
-     
+
         SBQQ__Subscription__c subAtualizada = TestUtils.obterPrimeiraAssinaturaEncontrada();
         SBQQ__QuoteLine__c quoteLine = new QuoteLineRepository().obterPorId(subAtualizada.SBQQ__QuoteLine__c);
         Decimal preco = new PricebookEntryRepository().obterPor(subAtualizada.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
@@ -231,9 +240,9 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
     
     @isTest
     static void reducaoDeAssinaturaNaoRenovavelSemMultaTest(){
-        criarMocks();
-
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        criarMocks(sub);
+
         sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__RenewalQuantity__c = 10.0;
@@ -264,6 +273,8 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         subNaoRenovavel.SBQQ__RenewalQuantity__c = 10.0;
         subNaoRenovavel.SBQQ__QuoteLine__c = linhaCotacao.id;
         insert subNaoRenovavel;
+
+        subNaoRenovavel = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         CalculoValoresAssinaturaController.FlowInputs calculoInputs = new CalculoValoresAssinaturaController.FlowInputs();
         calculoInputs.assinaturaId = subNaoRenovavel.id;
@@ -332,9 +343,9 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
     
     @isTest
     static void reducaoAssinaturaRenovavelSemMultaTest(){
-        criarMocks();
-        
         SBQQ__Subscription__c sub = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        criarMocks(sub);
+        
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 		sub.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
         sub.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
@@ -436,7 +447,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         System.assert(logs.size() != 0);
     }
 
-    private static void criarMocks() {
+    private static void criarMocks(SBQQ__Subscription__c sub) {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 		
         StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
@@ -466,6 +477,12 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         StaticResourceCalloutMock mock7 = new StaticResourceCalloutMock();
         mock7.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mock7);
+        
+        StaticResourceCalloutMock mock8 = new StaticResourceCalloutMock();
+        mock8.setStaticResource('GetBillsReducaoDiariasResource');
+        
+        String data = sub.CreatedDate.format().substringBefore(' ');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+sub.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock8);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

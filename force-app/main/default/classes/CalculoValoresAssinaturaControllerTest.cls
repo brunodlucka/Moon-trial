@@ -112,10 +112,10 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(401.20, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(250, flowOutputs[0].mensalidadePlanoDowngrade.setScale(2));
-        System.assertEquals(2200.60, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(823.10, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
@@ -156,20 +156,34 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(401.20, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(400, flowOutputs[0].mensalidadePlanoUpgrade.setScale(2));
-        System.assertEquals(3400.60, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(2023.10, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
     public static void chamarCalculoReducaoTest() {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        Test.setMock(HttpCalloutMock.class, mock);
-
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+        
+        StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
+        mock1.setStaticResource('GetAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock1);
+        
+        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
+        mock2.setStaticResource('GetBillsReducaoDiariasResource');
+        
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        String data = assinatura.CreatedDate.format().substringBefore(' ');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock2);
+        
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
+        /*SBQQ__QuoteLine__c linha = TestUtils.obterPrimeiraQuoteLineEncontrada();
+        linha.IdVindiItemAssinatura__c = '813381';
+        update linha;*/
+
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();        
         Product2 produto = [SELECT Id, Name, IdVindi__c FROM Product2 LIMIT 1];
 
         List<CalculoValoresAssinaturaController.FlowInputs> listFlowInputs = new List<CalculoValoresAssinaturaController.FlowInputs>();
@@ -189,8 +203,8 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(401.20, flowOutputs[0].credito.setScale(2));
-        System.assertEquals(25.08, flowOutputs[0].novaMensalidade.setScale(2));
+        System.assertEquals(50, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(68.98, flowOutputs[0].novaMensalidade.setScale(2));
         System.assertEquals(null, flowOutputs[0].mensalidadePlanoUpgrade);
     }
 
@@ -233,7 +247,7 @@ public class CalculoValoresAssinaturaControllerTest {
         CalculadoraCancelamentoAssinaturaUseCase calculadoraCancelamentoUseCase = new CalculadoraCancelamentoAssinaturaUseCase(assBasico, 5, 12, 1, contratoPai.Data_Inicio__c);
         List<CalculoValoresAssinaturaController.FlowOutputs> flowOutputs = CalculoValoresAssinaturaController.calcular(listFlowInputs);
         Test.stopTest();
-
+        
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(6, flowOutputs[0].ciclosPagos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));

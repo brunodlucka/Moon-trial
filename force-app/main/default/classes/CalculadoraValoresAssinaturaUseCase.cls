@@ -35,7 +35,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         this.resultado.multaPermanenciaMinima =  (this.valorDescontoPermanenciaMinima * this.diariasAlteradas / this.resultado.totalCiclos)*(this.resultado.totalCiclos - this.resultado.cicloAtual);
     }
 
-    protected void calcularCredito() {
+    protected virtual void calcularCredito() {
         this.resultado.credito = valorDiaria() * this.diariasAlteradas * this.resultado.cicloAtual / this.resultado.totalCiclos;
     }
 

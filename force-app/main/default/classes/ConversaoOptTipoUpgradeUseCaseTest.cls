@@ -46,7 +46,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
         insert pbeAntigo;
         SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacaoAntiga, produtoAtual, pbeAntigo, DIARIAS);
-        quoteLineAntigo.IdVindiItemAssinatura__c = '172758';
+        quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
         insert quoteLineAntigo;
 
         Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
@@ -175,7 +175,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', getAssinaturaSAPMock);
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', LoginSAPMock);
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/1234', getAssinaturaMock);
-        multiStaticMock.addRequestMock('callout:Vindi/product_items/172758', putProductItemsMock);
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/799523', putProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items', postProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/discounts', postDiscountMock);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
@@ -186,11 +186,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         update oportunidadeUpgrade;
         Test.stopTest();
 
-        List<Asset> assetCanceladoDeTeste = [SELECT Id, 
-                                                  Name,
-                                                  Status
-                                           FROM Asset
-                                           WHERE Status =: AssetPickListsValues.CANCELADO_POR_UPGRADE];
+        List<Asset> assetCanceladoDeTeste = [SELECT Id, Name, Status FROM Asset WHERE Status =: AssetPickListsValues.CANCELADO_POR_UPGRADE];
 
         List<Log__c> log = [SELECT Excecao__c From Log__c];
         List<Carta_de_Credito__c> cartasDeCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c ];
