@@ -5,7 +5,7 @@ public class AtualizarHospedesUseCaseTest {
        criarUserCommunity();
 
        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
-            
+
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';
         request.Endpoint__c = '/api/Pull/GetBookings';
@@ -24,15 +24,15 @@ public class AtualizarHospedesUseCaseTest {
         request3.Named_Credential__c = 'Omnibees';
 
         insert new List<Request_Parameters__c>{request, request2, request3};
-        
-		Account conta = TestUtils.criarConta(true);
+
+        Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         Entitlement direito = TestUtils.criarDireito(true, conta);
-        
+
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_Externo__c = IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES;
         insert assunto;
-        
+
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
 
         Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
@@ -41,78 +41,106 @@ public class AtualizarHospedesUseCaseTest {
 
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
+        reserva.Numero_da_reserva__c = 'RES037987-1749';
+        reserva.Check_In__c = Date.newInstance(2023, 04, 04);
+        reserva.Check_out__c = Date.newInstance(2023, 04, 06);
+        reserva.Data_Cancelamento_Gratis__c = Date.newInstance(2023, 04, 03);
+
+        insert reserva;
 
         List<Item_de_resgate__c> listaItemResgate = new List<Item_de_resgate__c>();
         Item_de_resgate__c quarto = TestUtils.criarQuartoDaReserva(false, reserva);
-        quarto.RoomId__c = 2892;
+        quarto.RoomId__c = 5631;
         listaItemResgate.add(quarto);
 
+        Item_de_resgate__c quarto2 = TestUtils.criarQuartoDaReserva(false, reserva);
+        quarto2.RoomId__c = 5629;
+        listaItemResgate.add(quarto2);
+
         insert listaItemResgate;
-        
+
         List<Hospede__c> hospedes = new List<Hospede__c>();
-        Hospede__c hospede = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede1', HospedePickListsValues.ADULTO, null);
+        Hospede__c hospede = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Joãozinho Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede);
-        Hospede__c hospede2 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede2', HospedePickListsValues.ADULTO, null);
+        Hospede__c hospede2 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Mariazinha Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede2);
-        Hospede__c hospede3 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede3', HospedePickListsValues.CRIANCA, 3);
+        Hospede__c hospede3 = TestUtils.criarHospedeDaReserva(false, reserva, quarto2, 'Pedrinho Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede3);
+        Hospede__c hospede4 = TestUtils.criarHospedeDaReserva(false, reserva, quarto2, 'Vasquinho Souza', HospedePickListsValues.CRIANCA, 4);
+        hospedes.add(hospede4);
         insert hospedes;
     }
 
     static AtualizarHospedesUseCase.Entrada configurarEntrada() {
         AtualizarHospedesUseCase.Entrada entrada = new AtualizarHospedesUseCase.Entrada();
 
-        HospedesOmnibees hospede = new HospedesOmnibees();
-        hospede.definirAdultos(2);
-        hospede.definirCriancas(new List<CriancaOmnibees>());
+        HospedesOmnibees quarto = new HospedesOmnibees();
+        quarto.definirAdultos(2);
+        quarto.definirCriancas(new List<CriancaOmnibees>());
+
+        CriancaOmnibees crianca = new CriancaOmnibees();
+        crianca.definirIdade(4);
+
+        HospedesOmnibees quarto2 = new HospedesOmnibees();
+        quarto.definirAdultos(1);
+        quarto.definirCriancas(new List<CriancaOmnibees>{crianca});
 
         AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
         adulto.definirPrincipal(true);
-        adulto.definirNome('Adulto1');
+        adulto.definirNome('Joãozinho Souza');
 
         AdultoNomeadoOmnibees adulto2 = new AdultoNomeadoOmnibees();
         adulto2.definirPrincipal(false);
-        adulto2.definirNome('Adulto2');
+        adulto2.definirNome('Mariazinha Souza');
 
-        CriancaNomeadaOmnibees crianca = new CriancaNomeadaOmnibees();
-        crianca.definirIdade(3);
-        crianca.definirNome('Crianca1');   
+        AdultoNomeadoOmnibees adulto3 = new AdultoNomeadoOmnibees();
+        adulto3.definirPrincipal(false);
+        adulto3.definirNome('Pedrinho Souza');
+
+        CriancaNomeadaOmnibees criancaNomeada = new CriancaNomeadaOmnibees();
+        criancaNomeada.definirIdade(4);
+        criancaNomeada.definirNome('Vasquinho Souza');
 
         HospedesNomeadosOmnibees hospedeNomeado = new HospedesNomeadosOmnibees();
-        hospedeNomeado.definirAdultos(new List<AdultoNomeadoOmnibees>{adulto, adulto2});
-        hospedeNomeado.definirCriancas(new List<CriancaNomeadaOmnibees>{crianca});
+        hospedeNomeado.definirAdultos(new List<AdultoNomeadoOmnibees>{adulto, adulto2, adulto3});
+        hospedeNomeado.definirCriancas(new List<CriancaNomeadaOmnibees>{criancaNomeada});
 
-        entrada.codigoDoHotel = 1053;
-        entrada.dataDeCheckIn = Date.today().addDays(7);
-        entrada.dataDeCheckOut = Date.today().addDays(12);
-        entrada.numeroDaReserva = 'RES051263-1053';
-        entrada.numeroDoQuarto = '1';
+        entrada.codigoDoHotel = 1749;
+        entrada.dataDeCheckIn = Date.newInstance(2023, 04, 04);
+        entrada.dataDeCheckOut = Date.newInstance(2023, 04, 06);
+        entrada.numeroDaReserva = 'RES037987-1749';
+        entrada.numeroDoQuarto = '2';
         entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedeNomeado};
-        entrada.hospedesDosQuartos = new List<HospedesOmnibees>{hospede};
-		entrada.nomesAlterados = new Map<String, String>{'Hospede1'=>'Adulto1', 'Hospede2'=>'Adulto2', 'Hospede3'=>'Crianca1'};
+        entrada.hospedesDosQuartos = new List<HospedesOmnibees>{quarto, quarto2};
+        entrada.nomesAlterados = new Map<String, String> {
+            'Joãozinho Souza' => 'Joãozinho Souza alterado',
+            'Mariazinha Souza' => 'Mariazinha Souza alterado',
+            'Pedrinho Souza' => 'Pedrinho Souza alterado',
+            'Vasquinho Souza' => 'Vasquinho Souza alterado'
+        };
         return entrada;
     }
 
     static MultiHttpCalloutMock multiStaticMockResource() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-		multiStaticMock.validarOrdemChamada();
+        multiStaticMock.validarOrdemChamada();
         Integer ordem = 1;
-        
+
         StaticResourceCalloutMock mockObterReserva = new StaticResourceCalloutMock();
-        mockObterReserva.setStaticResource('PostObterReservaOmnibeesResource');
+        mockObterReserva.setStaticResource('PostObterReservaParaAlteracaoDeHospedeOmnibeesResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetBookings{'+ordem+'}', mockObterReserva);
-        
+
         ordem = 2;
         StaticResourceCalloutMock mockDispHotel = new StaticResourceCalloutMock();
-        mockDispHotel.setStaticResource('GetHotelAvailResource');
+        mockDispHotel.setStaticResource('ObterDisponibilidadeDeHoteisParaAlteracaoResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetHotelAvail{'+ordem+'}', mockDispHotel);
 
         ordem = 3;
         StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
-        mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesResource');
+        mockAlterarReserva.setStaticResource('PostAlterarHospedesOmnibeesResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/SendHotelResModify{'+ordem+'}', mockAlterarReserva);
-        
+
         ordem = 4;
         StaticResourceCalloutMock mockAlterarReservaCommit = new StaticResourceCalloutMock();
         mockAlterarReservaCommit.setStaticResource('PostAlterarReservaOmnibeesCommit');
@@ -122,7 +150,7 @@ public class AtualizarHospedesUseCaseTest {
 
         return multiStaticMock;
     }
-    
+
     @isTest
     static void deveAlterarNomeDosHospedesTest() {
         multiStaticMockResource();
@@ -133,17 +161,22 @@ public class AtualizarHospedesUseCaseTest {
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
         Test.startTest();
         System.runAs(u){
-        	new AtualizarHospedesUseCase(entrada).atualizar();
+            new AtualizarHospedesUseCase(entrada).atualizar();
         }
         Test.stopTest();
-        List<String> nomes = new List<String>{'Adulto1','Adulto2','Crianca1'};
+        List<String> nomes = new List<String> {
+            'Joãozinho Souza alterado',
+            'Mariazinha Souza alterado',
+            'Pedrinho Souza alterado',
+            'Vasquinho Souza alterado'
+        };
         List<Hospede__c> hospedes = [SELECT Id FROM Hospede__c WHERE Name Like :nomes AND Resgate__c =: resgate.Id];
-        System.assertEquals(3, hospedes.size());
+        System.assertEquals(4, hospedes.size());
         List<Case> casos = [SELECT Id FROM Case];
         System.assertEquals(2, casos.size());
     }
 
-	private static void criarUserCommunity() {
+    private static void criarUserCommunity() {
         User UserWithRole = [SELECT id, Name, UserRole.Name FROM User WHERE UserRole.PortalType = 'None' AND Profile.Name = 'Administrador do Sistema' AND isActive = true LIMIT 1];
         User u;
         Account acc;
@@ -155,7 +188,7 @@ public class AtualizarHospedesUseCaseTest {
             Contact c = TestUtils.criarContato(acc, false);
             c.Email = 'contatotesteatualizarhospedes@gmail.com';
             insert c;
-            
+
             u = new User(
                 FirstName = 'TestFN2',
                 LastName = 'TestLN2',
@@ -173,5 +206,5 @@ public class AtualizarHospedesUseCaseTest {
             );
             insert u;
         }
-	} 
+    }
 }

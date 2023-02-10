@@ -1,0 +1,776 @@
+{
+  "EchoToken": "3936fc96-c1e1-c905-8cbb-c36847dc9731",
+  "TimeStamp": "2023-02-10T17:42:24.2925772Z",
+  "Target": 1,
+  "Version": 4.0,
+  "PrimaryLangID": 8,
+  "Success": {
+    
+  },
+  "WarningsType": null,
+  "ErrorsType": null,
+  "POS": null,
+  "HotelResModifiesType": {
+    "HotelResModifies": [
+      {
+        "TPA_Extensions": {
+          "SupplierCode": null,
+          "ExternalTpiId": null,
+          "ExternalName": ""
+        },
+        "CreateDateTime": "2023-02-09T22:27:53.017Z",
+        "LastModifyDateTime": "2023-02-10T17:01:29.4Z",
+        "ResStatus": {
+          "TransactionActionType": null,
+          "PMS_ResStatusType": 5
+        },
+        "POS": {
+          "Sources": [
+            {
+              "ISOCountry": "BRA"
+            }
+          ]
+        },
+        "UniqueID": {
+          "ID": "RES037987-1749",
+          "Type": 14,
+          "Reason": null
+        },
+        "RoomStaysType": {
+          "RoomStays": [
+            {
+              "RPH": 0,
+              "RoomTypes": [
+                {
+                  "RoomID": 5631,
+                  "RoomName": "Deluxe King Bed",
+                  "RoomDescription": {
+                    "Language": null,
+                    "Description": "Para aqueles que prezam pelo máximo conforto, espaço e exclusividade, os apartamentos da categoria Luxo contam com 76 metros quadrados, carpete e cama king size. Com design diferenciado, dispõe de amplo closet, Smart TV, telefone, criado mudo e uma confortável área de trabalho. Além disso, essa categoria conta com cafeteira Nespresso, com 3 capsulas de cortesia, espelho de aumento iluminado, roupões, chinelos e enxoval Trousseau 400 fios. A varanda privativa, de 20 metros quadrados e exclusiva dessa categoria, conta com uma vista deslumbrante para o Lago Paranoá."
+                  },
+                  "AmenitiesType": null,
+                  "Occupancies": null,
+                  "NumberOfUnits": 0,
+                  "MaxOccupancy": null
+                }
+              ],
+              "RatePlans": [
+                {
+                  "EffectiveDate": null,
+                  "ExpireDate": null,
+                  "RatePlanName": "Bar net",
+                  "Guarantees": [
+                    {
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "GuaranteeDescription": {
+                        "Name": "Política de Garantia : Política de Garantia\r \rTodas as reservas devem ser garantidas com cartão de crédito com código de segurança.\rPagamento faturado apenas para as operadoras que possuem cadastro aprovado no hotel.\r \rGuarantee Policy\r \rAll reservations required credit card with CVV code for guarantee.\rBilled payment only to tour operators with hotel-approved registration.",
+                        "Language": null,
+                        "Description": null
+                      },
+                      "GuaranteesAcceptedType": null,
+                      "DeadLine": null,
+                      "AmountPercent": null,
+                      "GuaranteeCode": 8184
+                    }
+                  ],
+                  "CancelPenalties": [
+                    {
+                      "NonRefundable": false,
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "DeadLine": {
+                        "AbsoluteDeadline": null,
+                        "OffsetUnitMultiplier": 1,
+                        "TimeUnitType": 0,
+                        "OffsetDropTime": 0
+                      },
+                      "AmountPercent": {
+                        "NmbrOfNights": 1,
+                        "Amount": 0.0,
+                        "Percent": 0.0,
+                        "CurrencyCode": 16
+                      },
+                      "PenaltyDescription": {
+                        "Name": "Política de cancelamento",
+                        "Language": null,
+                        "Description": "Política de cancelamento"
+                      },
+                      "AmountRules": null
+                    }
+                  ],
+                  "RatePlanInclusions": null,
+                  "MealsIncluded": {
+                    "Breakfast": true,
+                    "Lunch": false,
+                    "Dinner": false,
+                    "MealPlanIndicator": true,
+                    "MealPlanCode": 3,
+                    "ID": 2232,
+                    "Name": "Cafe da manha",
+                    "Description": "Cafe da manha incluso na diaria",
+                    "Price": {
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "AmountBeforeTax": 0.0,
+                      "AmountAfterTax": 0.0,
+                      "CurrencyCode": null
+                    },
+                    "ServicePricingType": 18
+                  },
+                  "RatePlanID": 75158,
+                  "TaxPolicies": null,
+                  "RatePlanDescription": {
+                    "Language": null,
+                    "Description": null
+                  },
+                  "AdditionalDetailsType": {
+                    "AdditionalDetails": [
+                      {
+                        "DetailDescription": {
+                          "Name": null,
+                          "Language": null,
+                          "Description": "Politicas gerais : - Check-in: 14h\n- Check-out: 12h\n- Early / Late Check-in ou Check-out: Mediante disponibilidade. Taxas podem ser aplicadas\n- Crianças: Uma criança de até 07 anos cortesia\n- Grupos: Por favor entre em contato com o nosso departamento de grupos para realizar realizar reservas para mais de 09 apartamentos.\n\n\n \nGeneral Policies\n \n- Check-in: 02pm\n- Check-out: 12pm\n- Early / Late Check-in ou Check-out: Available upon request. Fees up to full stay may apply\n- Children: Children 7 and younger stay free\n- Groups: More than 09 rooms are considered group - please contact by telephone the Group reservations department"
+                        }
+                      }
+                    ]
+                  },
+                  "Offers": null,
+                  "PaymentPolicies": {
+                    "AcceptedPayments": [
+                      
+                    ]
+                  },
+                  "Commission": null,
+                  "CurrencyCode": 16,
+                  "RatePlanTypeCode": 0,
+                  "SortOrder": null,
+                  "PriceViewableInd": false,
+                  "TPA_Extensions": null
+                }
+              ],
+              "RoomRates": [
+                {
+                  "RoomStayCandidateRPH": 0,
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "ExpireDate": "2023-04-06T00:00:00",
+                  "RatePlanID": 75158,
+                  "RoomID": 5631,
+                  "RatesType": {
+                    "Rates": [
+                      {
+                        "EffectiveDate": "2023-04-04T00:00:00",
+                        "MinLOS": null,
+                        "MaxLOS": null,
+                        "Total": {
+                          "AmountBeforeTax": 636.75,
+                          "AmountAfterTax": 0.0,
+                          "CurrencyCode": 16,
+                          "AmountIncludingMarkup": false,
+                          "AmountIsPackage": false,
+                          "ChargeType": 19,
+                          "TPA_Extensions": null,
+                          "Taxes": null
+                        },
+                        "AgeQualifyingCode": null,
+                        "MinAge": null,
+                        "MaxAge": null,
+                        "MinGuestApplicable": null,
+                        "MaxGuestApplicable": null,
+                        "Status": null,
+                        "NumberOfUnits": 0,
+                        "MinAdvancedBookingOffset": null,
+                        "StayThrough": null,
+                        "Duration": null,
+                        "FPLOS": null
+                      },
+                      {
+                        "EffectiveDate": "2023-04-05T00:00:00",
+                        "MinLOS": null,
+                        "MaxLOS": null,
+                        "Total": {
+                          "AmountBeforeTax": 636.75,
+                          "AmountAfterTax": 0.0,
+                          "CurrencyCode": 16,
+                          "AmountIncludingMarkup": false,
+                          "AmountIsPackage": false,
+                          "ChargeType": 19,
+                          "TPA_Extensions": null,
+                          "Taxes": null
+                        },
+                        "AgeQualifyingCode": null,
+                        "MinAge": null,
+                        "MaxAge": null,
+                        "MinGuestApplicable": null,
+                        "MaxGuestApplicable": null,
+                        "Status": null,
+                        "NumberOfUnits": 0,
+                        "MinAdvancedBookingOffset": null,
+                        "StayThrough": null,
+                        "Duration": null,
+                        "FPLOS": null
+                      }
+                    ]
+                  },
+                  "Total": {
+                    "AmountBeforeTax": 1273.5,
+                    "AmountAfterTax": 1439.05,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 18,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AdvanceBookingRestriction": null,
+                  "ServiceRPHs": [
+                    
+                  ],
+                  "Discount": null,
+                  "PromotionCode": null,
+                  "GroupCode": null,
+                  "TPA_Extensions": null,
+                  "Availability": [
+                    {
+                      "AvailabilityStatus": "AvailableForSale",
+                      "WarningRPH": null
+                    }
+                  ]
+                }
+              ],
+              "Total": {
+                "AmountBeforeTax": 1273.5,
+                "AmountAfterTax": 1439.05,
+                "CurrencyCode": 16,
+                "AmountIncludingMarkup": false,
+                "AmountIsPackage": false,
+                "ChargeType": 12,
+                "TPA_Extensions": null,
+                "Taxes": null
+              },
+              "GuestCountsType": {
+                "GuestCounts": [
+                  {
+                    "Age": null,
+                    "AgeQualifyCode": 10,
+                    "Count": 2,
+                    "ResGuestRPH": [
+                      0,
+                      1
+                    ]
+                  }
+                ]
+              },
+              "BasicPropertyInfo": {
+                "CurrencyCode": null,
+                "Position": null,
+                "Address": null,
+                "ContactNumbersType": null,
+                "Award": null,
+                "HotelAmenities": null,
+                "Policy": null,
+                "HotelRef": {
+                  "HotelCode": 1749,
+                  "ChainCode": null,
+                  "HotelName": null,
+                  "BrandName": null,
+                  "ChainName": null
+                },
+                "VendorMessagesType": null,
+                "ImageURL": null
+              },
+              "Reference": null,
+              "CommentsType": null,
+              "SpecialRequestsType": null,
+              "IndexNumber": "RES037987-1749/1",
+              "RoomStayStatus": {
+                "TransactionActionType": null,
+                "PMS_ResStatusType": 6
+              },
+              "TPA_Extensions": {
+                "ApprovalInvoiced": null,
+                "Services": null,
+                "GuestsTotalRate": null,
+                "Rates": null,
+                "TotalDiscountValue": null,
+                "IsPreferredHotel": null,
+                "SupplierCode": "C1159_16372"
+              },
+              "Guarantees": null,
+              "RoomStayCandidateRPH": null,
+              "AvailabilityStatus": null,
+              "WarningRPH": null,
+              "RoomStayLanguage": null
+            },
+            {
+              "RPH": 1,
+              "RoomTypes": [
+                {
+                  "RoomID": 5629,
+                  "RoomName": "Standard Twin Beds",
+                  "RoomDescription": {
+                    "Language": null,
+                    "Description": "A categoria Standard conta com apartamentos de 36 metros quadrados com piso vinílico, 2 camas de solteiro. Design diferenciado, mesa de trabalho, Smart TV, telefone e criado mudo. Além disso, essa categoria conta com espelho de aumento iluminado e enxoval Trousseau 300 fios. Varanda com vista para os jardins internos do hotel com paisagismo de Burle Marx."
+                  },
+                  "AmenitiesType": null,
+                  "Occupancies": null,
+                  "NumberOfUnits": 0,
+                  "MaxOccupancy": null
+                }
+              ],
+              "RatePlans": [
+                {
+                  "EffectiveDate": null,
+                  "ExpireDate": null,
+                  "RatePlanName": "Bar net",
+                  "Guarantees": [
+                    {
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "GuaranteeDescription": {
+                        "Name": "Política de Garantia : Política de Garantia\r \rTodas as reservas devem ser garantidas com cartão de crédito com código de segurança.\rPagamento faturado apenas para as operadoras que possuem cadastro aprovado no hotel.\r \rGuarantee Policy\r \rAll reservations required credit card with CVV code for guarantee.\rBilled payment only to tour operators with hotel-approved registration.",
+                        "Language": null,
+                        "Description": null
+                      },
+                      "GuaranteesAcceptedType": null,
+                      "DeadLine": null,
+                      "AmountPercent": null,
+                      "GuaranteeCode": 8184
+                    }
+                  ],
+                  "CancelPenalties": [
+                    {
+                      "NonRefundable": false,
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "DeadLine": {
+                        "AbsoluteDeadline": null,
+                        "OffsetUnitMultiplier": 1,
+                        "TimeUnitType": 0,
+                        "OffsetDropTime": 0
+                      },
+                      "AmountPercent": {
+                        "NmbrOfNights": 1,
+                        "Amount": 0.0,
+                        "Percent": 0.0,
+                        "CurrencyCode": 16
+                      },
+                      "PenaltyDescription": {
+                        "Name": "Política de cancelamento",
+                        "Language": null,
+                        "Description": "Política de cancelamento"
+                      },
+                      "AmountRules": null
+                    }
+                  ],
+                  "RatePlanInclusions": null,
+                  "MealsIncluded": {
+                    "Breakfast": true,
+                    "Lunch": false,
+                    "Dinner": false,
+                    "MealPlanIndicator": true,
+                    "MealPlanCode": 3,
+                    "ID": 2232,
+                    "Name": "Cafe da manha",
+                    "Description": "Cafe da manha incluso na diaria",
+                    "Price": {
+                      "Start": null,
+                      "Duration": null,
+                      "End": null,
+                      "AmountBeforeTax": 0.0,
+                      "AmountAfterTax": 0.0,
+                      "CurrencyCode": null
+                    },
+                    "ServicePricingType": 18
+                  },
+                  "RatePlanID": 75158,
+                  "TaxPolicies": null,
+                  "RatePlanDescription": {
+                    "Language": null,
+                    "Description": null
+                  },
+                  "AdditionalDetailsType": {
+                    "AdditionalDetails": [
+                      {
+                        "DetailDescription": {
+                          "Name": null,
+                          "Language": null,
+                          "Description": "Politicas gerais : - Check-in: 14h\n- Check-out: 12h\n- Early / Late Check-in ou Check-out: Mediante disponibilidade. Taxas podem ser aplicadas\n- Crianças: Uma criança de até 07 anos cortesia\n- Grupos: Por favor entre em contato com o nosso departamento de grupos para realizar realizar reservas para mais de 09 apartamentos.\n\n\n \nGeneral Policies\n \n- Check-in: 02pm\n- Check-out: 12pm\n- Early / Late Check-in ou Check-out: Available upon request. Fees up to full stay may apply\n- Children: Children 7 and younger stay free\n- Groups: More than 09 rooms are considered group - please contact by telephone the Group reservations department"
+                        }
+                      }
+                    ]
+                  },
+                  "Offers": null,
+                  "PaymentPolicies": {
+                    "AcceptedPayments": [
+                      
+                    ]
+                  },
+                  "Commission": null,
+                  "CurrencyCode": 16,
+                  "RatePlanTypeCode": 0,
+                  "SortOrder": null,
+                  "PriceViewableInd": false,
+                  "TPA_Extensions": null
+                }
+              ],
+              "RoomRates": [
+                {
+                  "RoomStayCandidateRPH": 0,
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "ExpireDate": "2023-04-06T00:00:00",
+                  "RatePlanID": 75158,
+                  "RoomID": 5629,
+                  "RatesType": {
+                    "Rates": [
+                      {
+                        "EffectiveDate": "2023-04-04T00:00:00",
+                        "MinLOS": null,
+                        "MaxLOS": null,
+                        "Total": {
+                          "AmountBeforeTax": 389.25,
+                          "AmountAfterTax": 0.0,
+                          "CurrencyCode": 16,
+                          "AmountIncludingMarkup": false,
+                          "AmountIsPackage": false,
+                          "ChargeType": 19,
+                          "TPA_Extensions": null,
+                          "Taxes": null
+                        },
+                        "AgeQualifyingCode": null,
+                        "MinAge": null,
+                        "MaxAge": null,
+                        "MinGuestApplicable": null,
+                        "MaxGuestApplicable": null,
+                        "Status": null,
+                        "NumberOfUnits": 0,
+                        "MinAdvancedBookingOffset": null,
+                        "StayThrough": null,
+                        "Duration": null,
+                        "FPLOS": null
+                      },
+                      {
+                        "EffectiveDate": "2023-04-05T00:00:00",
+                        "MinLOS": null,
+                        "MaxLOS": null,
+                        "Total": {
+                          "AmountBeforeTax": 389.25,
+                          "AmountAfterTax": 0.0,
+                          "CurrencyCode": 16,
+                          "AmountIncludingMarkup": false,
+                          "AmountIsPackage": false,
+                          "ChargeType": 19,
+                          "TPA_Extensions": null,
+                          "Taxes": null
+                        },
+                        "AgeQualifyingCode": null,
+                        "MinAge": null,
+                        "MaxAge": null,
+                        "MinGuestApplicable": null,
+                        "MaxGuestApplicable": null,
+                        "Status": null,
+                        "NumberOfUnits": 0,
+                        "MinAdvancedBookingOffset": null,
+                        "StayThrough": null,
+                        "Duration": null,
+                        "FPLOS": null
+                      }
+                    ]
+                  },
+                  "Total": {
+                    "AmountBeforeTax": 778.5,
+                    "AmountAfterTax": 879.71,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 18,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AdvanceBookingRestriction": null,
+                  "ServiceRPHs": [
+                    
+                  ],
+                  "Discount": null,
+                  "PromotionCode": null,
+                  "GroupCode": null,
+                  "TPA_Extensions": null,
+                  "Availability": [
+                    {
+                      "AvailabilityStatus": "AvailableForSale",
+                      "WarningRPH": null
+                    }
+                  ]
+                }
+              ],
+              "Total": {
+                "AmountBeforeTax": 778.5,
+                "AmountAfterTax": 879.71,
+                "CurrencyCode": 16,
+                "AmountIncludingMarkup": false,
+                "AmountIsPackage": false,
+                "ChargeType": 12,
+                "TPA_Extensions": null,
+                "Taxes": null
+              },
+              "GuestCountsType": {
+                "GuestCounts": [
+                  {
+                    "Age": null,
+                    "AgeQualifyCode": 10,
+                    "Count": 1,
+                    "ResGuestRPH": [
+                      2
+                    ]
+                  },
+                  {
+                    "Age": null,
+                    "AgeQualifyCode": 8,
+                    "Count": 1,
+                    "ResGuestRPH": [
+                      3
+                    ]
+                  }
+                ]
+              },
+              "BasicPropertyInfo": {
+                "CurrencyCode": null,
+                "Position": null,
+                "Address": null,
+                "ContactNumbersType": null,
+                "Award": null,
+                "HotelAmenities": null,
+                "Policy": null,
+                "HotelRef": {
+                  "HotelCode": 1749,
+                  "ChainCode": null,
+                  "HotelName": null,
+                  "BrandName": null,
+                  "ChainName": null
+                },
+                "VendorMessagesType": null,
+                "ImageURL": null
+              },
+              "Reference": null,
+              "CommentsType": null,
+              "SpecialRequestsType": null,
+              "IndexNumber": "RES037987-1749/2",
+              "RoomStayStatus": {
+                "TransactionActionType": null,
+                "PMS_ResStatusType": 6
+              },
+              "TPA_Extensions": {
+                "ApprovalInvoiced": null,
+                "Services": null,
+                "GuestsTotalRate": null,
+                "Rates": null,
+                "TotalDiscountValue": null,
+                "IsPreferredHotel": null,
+                "SupplierCode": "C1159_16372"
+              },
+              "Guarantees": null,
+              "RoomStayCandidateRPH": null,
+              "AvailabilityStatus": null,
+              "WarningRPH": null,
+              "RoomStayLanguage": null
+            }
+          ],
+          "MoreIndicator": false
+        },
+        "ResGuestsType": {
+          "ResGuests": [
+            {
+              "ResGuestRPH": 0,
+              "AgeQualifyingCode": 10,
+              "Age": 0,
+              "Profiles": {
+                "ProfileInfos": [
+                  {
+                    "UniqueID": null,
+                    "Profile": {
+                      "Customer": {
+                        "Gender": 0,
+                        "BirthDate": null,
+                        "Email": "",
+                        "Telephones": null,
+                        "PersonName": {
+                          "NamePrefix": 0,
+                          "GivenName": "Joãozinho Souza alterado",
+                          "MiddleName": null,
+                          "Surname": "             "
+                        },
+                        "Address": {
+                          "CountryCode": null,
+                          "StateProvCode": null,
+                          "CityCode": null,
+                          "AddressLine": null,
+                          "CityName": null,
+                          "PostalCode": null,
+                          "StateProv": null,
+                          "CountryName": null,
+                          "ZoneCode": null,
+                          "ZoneName": null
+                        },
+                        "Document": null
+                      }
+                    }
+                  }
+                ]
+              },
+              "PrimaryIndicator": true,
+              "SpecialRequests": null
+            },
+            {
+              "ResGuestRPH": 1,
+              "AgeQualifyingCode": 10,
+              "Age": 0,
+              "Profiles": {
+                "ProfileInfos": [
+                  {
+                    "UniqueID": null,
+                    "Profile": {
+                      "Customer": {
+                        "Gender": 0,
+                        "BirthDate": null,
+                        "Email": null,
+                        "Telephones": null,
+                        "PersonName": {
+                          "NamePrefix": 0,
+                          "GivenName": "Mariazinha Souza alterado",
+                          "MiddleName": null,
+                          "Surname": null
+                        },
+                        "Address": null,
+                        "Document": null
+                      }
+                    }
+                  }
+                ]
+              },
+              "PrimaryIndicator": false,
+              "SpecialRequests": null
+            },
+            {
+              "ResGuestRPH": 2,
+              "AgeQualifyingCode": 10,
+              "Age": 0,
+              "Profiles": {
+                "ProfileInfos": [
+                  {
+                    "UniqueID": null,
+                    "Profile": {
+                      "Customer": {
+                        "Gender": 0,
+                        "BirthDate": null,
+                        "Email": null,
+                        "Telephones": null,
+                        "PersonName": {
+                          "NamePrefix": 0,
+                          "GivenName": "Pedrinho Souza alterado",
+                          "MiddleName": null,
+                          "Surname": null
+                        },
+                        "Address": null,
+                        "Document": null
+                      }
+                    }
+                  }
+                ]
+              },
+              "PrimaryIndicator": false,
+              "SpecialRequests": null
+            },
+            {
+              "ResGuestRPH": 3,
+              "AgeQualifyingCode": 8,
+              "Age": 4,
+              "Profiles": {
+                "ProfileInfos": [
+                  {
+                    "UniqueID": null,
+                    "Profile": {
+                      "Customer": {
+                        "Gender": 0,
+                        "BirthDate": null,
+                        "Email": null,
+                        "Telephones": null,
+                        "PersonName": {
+                          "NamePrefix": 0,
+                          "GivenName": "Vasquinho Souza alterado",
+                          "MiddleName": null,
+                          "Surname": null
+                        },
+                        "Address": null,
+                        "Document": null
+                      }
+                    }
+                  }
+                ]
+              },
+              "PrimaryIndicator": false,
+              "SpecialRequests": null
+            }
+          ]
+        },
+        "ResGlobalInfo": {
+          "TimeSpan": null,
+          "Total": {
+            "AmountBeforeTax": 2052.0,
+            "AmountAfterTax": 2318.76,
+            "CurrencyCode": 16,
+            "AmountIncludingMarkup": false,
+            "AmountIsPackage": false,
+            "ChargeType": null,
+            "TPA_Extensions": null,
+            "Taxes": null
+          },
+          "HotelReservationsIDsType": {
+            "HotelReservationIDs": [
+              {
+                "ResID_Type": 25,
+                "ResID_Value": "348130"
+              }
+            ]
+          },
+          "Guarantee": {
+            "Start": null,
+            "Duration": null,
+            "End": null,
+            "GuaranteeDescription": null,
+            "GuaranteesAcceptedType": {
+              "GuaranteesAccepted": [
+                {
+                  "RPH": 0,
+                  "GuaranteeTypeCode": 3,
+                  "PaymentCard": null,
+                  "GuaranteeID": null
+                }
+              ]
+            },
+            "DeadLine": null,
+            "AmountPercent": null,
+            "GuaranteeCode": null
+          },
+          "CommentsType": {
+            "Comments": [
+              {
+                "Name": null,
+                "Language": null,
+                "Description": "Comentários da reserva\r\n\t348130\nTransações Bee2pay:\nIntegração com sucesso - 09-02-2023\nIntegração com sucesso - 09-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023\nIntegração com sucesso - 10-02-2023"
+              }
+            ]
+          }
+        },
+        "Services": null
+      }
+    ]
+  },
+  "ResResponseType": "Pending",
+  "RetransmissionIndicator": null,
+  "TransactionIdentifier": "6178dddf-5928-473d-bc91-d7c51f759527"
+}

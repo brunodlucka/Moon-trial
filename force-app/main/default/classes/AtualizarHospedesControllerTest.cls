@@ -2,9 +2,9 @@
 public class AtualizarHospedesControllerTest {
     @TestSetup
     public static void criarDados() {
-       criarUserCommunity();
+        criarUserCommunity();
 
-       insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
+        insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
 
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ObterReservasDeHoteisOmnibees';
@@ -41,22 +41,34 @@ public class AtualizarHospedesControllerTest {
 
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
+        reserva.Numero_da_reserva__c = 'RES037987-1749';
+        reserva.Check_In__c = Date.newInstance(2023, 04, 04);
+        reserva.Check_out__c = Date.newInstance(2023, 04, 06);
+        reserva.Data_Cancelamento_Gratis__c = Date.newInstance(2023, 04, 03);
+
+        insert reserva;
 
         List<Item_de_resgate__c> listaItemResgate = new List<Item_de_resgate__c>();
         Item_de_resgate__c quarto = TestUtils.criarQuartoDaReserva(false, reserva);
-        quarto.RoomId__c = 2892;
+        quarto.RoomId__c = 5631;
         listaItemResgate.add(quarto);
+
+        Item_de_resgate__c quarto2 = TestUtils.criarQuartoDaReserva(false, reserva);
+        quarto2.RoomId__c = 5629;
+        listaItemResgate.add(quarto2);
 
         insert listaItemResgate;
 
         List<Hospede__c> hospedes = new List<Hospede__c>();
-        Hospede__c hospede = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede1', HospedePickListsValues.ADULTO, null);
+        Hospede__c hospede = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Joãozinho Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede);
-        Hospede__c hospede2 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede2', HospedePickListsValues.ADULTO, null);
+        Hospede__c hospede2 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Mariazinha Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede2);
-        Hospede__c hospede3 = TestUtils.criarHospedeDaReserva(false, reserva, quarto, 'Hospede3', HospedePickListsValues.CRIANCA, 3);
+        Hospede__c hospede3 = TestUtils.criarHospedeDaReserva(false, reserva, quarto2, 'Pedrinho Souza', HospedePickListsValues.ADULTO, null);
         hospedes.add(hospede3);
+        Hospede__c hospede4 = TestUtils.criarHospedeDaReserva(false, reserva, quarto2, 'Vasquinho Souza', HospedePickListsValues.CRIANCA, 4);
+        hospedes.add(hospede4);
         insert hospedes;
     }
 
@@ -66,17 +78,17 @@ public class AtualizarHospedesControllerTest {
         Integer ordem = 1;
 
         StaticResourceCalloutMock mockObterReserva = new StaticResourceCalloutMock();
-        mockObterReserva.setStaticResource('PostObterReservaOmnibeesResource');
+        mockObterReserva.setStaticResource('PostObterReservaParaAlteracaoDeHospedeOmnibeesResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetBookings{'+ordem+'}', mockObterReserva);
 
         ordem = 2;
         StaticResourceCalloutMock mockDispHotel = new StaticResourceCalloutMock();
-        mockDispHotel.setStaticResource('GetHotelAvailResource');
+        mockDispHotel.setStaticResource('ObterDisponibilidadeDeHoteisParaAlteracaoResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/GetHotelAvail{'+ordem+'}', mockDispHotel);
 
         ordem = 3;
         StaticResourceCalloutMock mockAlterarReserva = new StaticResourceCalloutMock();
-        mockAlterarReserva.setStaticResource('PostAlterarReservaOmnibeesResource');
+        mockAlterarReserva.setStaticResource('PostAlterarHospedesOmnibeesResource');
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/SendHotelResModify{'+ordem+'}', mockAlterarReserva);
 
         ordem = 4;
@@ -93,16 +105,16 @@ public class AtualizarHospedesControllerTest {
     static void deveAlterarNomeDosHospedesTest() {
         multiStaticMockResource();
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
-       Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
-       AtualizarHospedesController.Entrada entrada = new AtualizarHospedesController.Entrada();
+        AtualizarHospedesController.Entrada entrada = new AtualizarHospedesController.Entrada();
         entrada.isCommunity = true;
-        entrada.nomesAlterados = '[{"Hospede1":"Adulto1"},{"Hospede2":"Adulto2"},{"Hospede3":"Crianca1"}]';
-        entrada.codigoDoHotel = '1053';
-        entrada.dataDeCheckIn = '20/08/2022';
-        entrada.dataDeCheckOut = '23/08/2022';
-        entrada.numeroDaReserva = 'RES051103-1059';
-        entrada.numeroDeQuartos = '1';
+        entrada.nomesAlterados = '[{"Joãozinho Souza":"Joãozinho Souza alterado"},{"Mariazinha Souza":"Mariazinha Souza alterado"},{"Pedrinho Souza":"Pedrinho Souza alterado"},{"Vasquinho Souza":"Vasquinho Souza alterado"}]';
+        entrada.codigoDoHotel = '1749';
+        entrada.dataDeCheckIn = '04/04/2023';
+        entrada.dataDeCheckOut = '06/04/2023';
+        entrada.numeroDaReserva = 'RES037987-1749';
+        entrada.numeroDeQuartos = '2';
         //entrada controller
 
         Test.startTest();
@@ -111,9 +123,15 @@ public class AtualizarHospedesControllerTest {
         }
 
         Test.stopTest();
-        List<String> nomes = new List<String>{'Adulto1','Adulto2','Crianca1'};
-        List<Hospede__c> hospedes = [SELECT Id FROM Hospede__c WHERE Name Like :nomes AND Resgate__c =: resgate.Id];
-        System.assertEquals(3, hospedes.size());
+        List<String> nomes = new List<String> {
+            'Joãozinho Souza alterado',
+            'Mariazinha Souza alterado',
+            'Pedrinho Souza alterado',
+            'Vasquinho Souza alterado'
+        };
+        List<Hospede__c> hospedes = [SELECT Id, Name FROM Hospede__c WHERE Name Like :nomes AND Resgate__c =: resgate.Id];
+
+        System.assertEquals(4, hospedes.size());
         List<Case> casos = [SELECT Id FROM Case];
         System.assertEquals(2, casos.size());
         System.assertEquals('Hóspede(s) atualizado(s) com Sucesso', AtualizarHospedesUseCase.MSG_SUCESSO);
