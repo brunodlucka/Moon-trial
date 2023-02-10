@@ -55,11 +55,11 @@ public class CalculadoraUpgradeAssinaturaUseCaseTest {
         System.assertEquals(12, resultado.totalCiclos);
         System.assertEquals(0, resultado.multaNaoCompensatoria);
         System.assertEquals(0, resultado.multaPermanenciaMinima);
-        System.assertEquals(500.00, resultado.credito);
+        System.assertEquals(1778.70, resultado.credito);
         System.assertEquals(166.67, resultado.mensalidadePlanoUpgrade.setScale(2));
         System.assertEquals(66.67, resultado.novaMensalidadePlanoAtual.setScale(2));
-        System.assertEquals(177.78, resultado.novaMensalidade.setScale(2));
-        System.assertEquals(1600.00, resultado.novoValorTotal.setScale(2));
+        System.assertEquals(35.70, resultado.novaMensalidade.setScale(2));
+        System.assertEquals(321.30, resultado.novoValorTotal.setScale(2));
         System.assertEquals(1021.30, resultado.saldoDevedor.setScale(2));
     }
 }

@@ -6,11 +6,13 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         this.isentarMultaNaoCompensatoria = false;
         this.isentarMultaPermanenciaMinima = false;
         this.resultado = new Resultado(totalCiclos, cicloAtual);
-
+        this.faturaCallOut = new FaturaVindiCallout();
+        this.fatura = new Fatura();
         atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
     }
 
     public override Resultado calcular() {
+        calcularSaldoDevedor();
         calcularMultaNaoCompensatoria();
         calcularMultaDePermanenciaMinima(this.assinatura.Valor_do_desconto_por_diaria__c);
 
@@ -26,6 +28,10 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         calcularNovaMensalidadeTotal();
         calcularNovoValorTotal();
         return this.resultado;
+    }
+
+    protected override void calcularCredito() {
+        this.resultado.credito = this.fatura.valorPago;
     }
 
     protected override void calcularNovaMensalidadeTotal() {

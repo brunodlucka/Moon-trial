@@ -24,8 +24,8 @@ public without sharing class AlteracaoPerfilPagamentoController {
 
             return dados;
         } catch (Exception e) {
-            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
-            throw new AuraHandledException(e.getMessage());
+            new Log().excecao(e);
+            return null;
         }
     }
 
