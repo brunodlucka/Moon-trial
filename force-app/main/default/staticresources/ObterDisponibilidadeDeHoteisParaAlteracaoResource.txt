@@ -1,0 +1,2627 @@
+{
+  "MaxResponses": 10,
+  "PageNumber": 1,
+  "EchoToken": "e6cb4ab4-67b0-8d2f-06e7-489d5cf32621",
+  "TimeStamp": "2023-02-10T17:07:36.1478004Z",
+  "Target": 1,
+  "Version": 4.0,
+  "PrimaryLangID": 8,
+  "POS": null,
+  "WarningsType": null,
+  "Success": {
+    
+  },
+  "ErrorsType": null,
+  "HotelStaysType": null,
+  "Criteria": {
+    "AvailableOnlyIndicator": true,
+    "Criterion": {
+      "Position": null,
+      "Address": null,
+      "HotelRefs": [
+        {
+          "HotelCode": 1749,
+          "ChainCode": null,
+          "HotelName": null,
+          "BrandName": null,
+          "ChainName": null
+        }
+      ],
+      "Radius": null,
+      "HotelAmenity": null,
+      "RoomAmenity": null,
+      "Award": null,
+      "ProfilesType": {
+        "ProfileInfos": [
+          {
+            "UniqueID": {
+              "ID": "RES037987-1749",
+              "Type": 14,
+              "Reason": null
+            },
+            "Profile": null
+          }
+        ]
+      },
+      "RateRanges": null,
+      "StayDateRange": {
+        "Start": "2023-04-04T00:00:00",
+        "Duration": null,
+        "End": "2023-04-06T00:00:00"
+      },
+      "RoomStayCandidatesType": {
+        "RoomStayCandidates": [
+          {
+            "GuestCountsType": {
+              "GuestCounts": [
+                {
+                  "Age": null,
+                  "AgeQualifyCode": 10,
+                  "Count": 2,
+                  "ResGuestRPH": null
+                }
+              ]
+            },
+            "RoomID": null,
+            "Quantity": 1,
+            "RPH": 0,
+            "BookingCode": "RES037987-1749/1"
+          },
+          {
+            "GuestCountsType": {
+              "GuestCounts": [
+                {
+                  "Age": null,
+                  "AgeQualifyCode": 10,
+                  "Count": 1,
+                  "ResGuestRPH": null
+                },
+                {
+                  "Age": 4,
+                  "AgeQualifyCode": 8,
+                  "Count": 1,
+                  "ResGuestRPH": null
+                }
+              ]
+            },
+            "RoomID": null,
+            "Quantity": 1,
+            "RPH": 1,
+            "BookingCode": "RES037987-1749/2"
+          }
+        ]
+      },
+      "RatePlanCandidatesType": null,
+      "Location": null,
+      "GetPricesPerGuest": false,
+      "TPA_Extensions": null,
+      "InfoSource": null
+    }
+  },
+  "RoomStaysType": {
+    "RoomStays": [
+      {
+        "RPH": 0,
+        "RoomTypes": [
+          {
+            "RoomID": 5629,
+            "RoomName": "Standard 2 Camas Solteiro",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "A categoria Standard conta com apartamentos de 36 metros quadrados com piso vinílico, 2 camas de solteiro. Design diferenciado, mesa de trabalho, Smart TV, telefone e criado mudo. Além disso, essa categoria conta com espelho de aumento iluminado e enxoval Trousseau 300 fios. Varanda com vista para os jardins internos do hotel com paisagismo de Burle Marx."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 18,
+            "MaxOccupancy": 3
+          },
+          {
+            "RoomID": 5631,
+            "RoomName": "Luxo Cama King",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "Para aqueles que prezam pelo máximo conforto, espaço e exclusividade, os apartamentos da categoria Luxo contam com 76 metros quadrados, carpete e cama king size. Com design diferenciado, dispõe de amplo closet, Smart TV, telefone, criado mudo e uma confortável área de trabalho. Além disso, essa categoria conta com cafeteira Nespresso, com 3 capsulas de cortesia, espelho de aumento iluminado, roupões, chinelos e enxoval Trousseau 400 fios. A varanda privativa, de 20 metros quadrados e exclusiva dessa categoria, conta com uma vista deslumbrante para o Lago Paranoá."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 3,
+            "MaxOccupancy": 3
+          },
+          {
+            "RoomID": 5632,
+            "RoomName": "Suite Cama King",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "Uma das categorias mais procuradas do Royal Tulip Brasília Alvorada, a Suíte conta com quartos de 76 metros quadrados, piso vinílico na ante sala e carpete no quarto e 1 cama king size. Com design ímpar, decorado com cores claras, 2 ambientes, sofá, poltrona, Smart TV, telefone e um lavabo. Oferece ainda cafeteira Nespresso com 3 capsulas de cortesia, espelho de aumento iluminado, roupões, chinelos e enxoval Trousseau 400 fios. Possui 2 varandas, com vista para a piscina, design de Burle Marx, e para o Lago Paranoá."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 6,
+            "MaxOccupancy": 3
+          },
+          {
+            "RoomID": 32299,
+            "RoomName": "Superior Cama King",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "Upgrade da categoria Classic, a categoria Superior conta com apartamentos de 37 metros quadrados com piso vinílico e 1 cama king size. Acomodação com design diferenciado, mesa de trabalho, Smart TV, telefone e criado mudo. Além disso, essa categoria conta com cafeteira Nespresso, espelho de aumento iluminado e enxoval Trousseau 300 fios. Varanda externa com vista para a piscina, com design de Burle Marx e Lago Paranoá."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 16,
+            "MaxOccupancy": 3
+          },
+          {
+            "RoomID": 32257,
+            "RoomName": "Standard Cama King",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "A categoria Standard conta com apartamentos de 36 metros quadrados com piso vinílico, 1 cama king size. Design diferenciado, mesa de trabalho, Smart TV, telefone e criado mudo. Além disso, essa categoria conta com espelho de aumento iluminado e enxoval Trousseau 300 fios. Varanda com vista para os jardins internos do hotel com paisagismo de Burle Marx."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 21,
+            "MaxOccupancy": 3
+          },
+          {
+            "RoomID": 56428,
+            "RoomName": "Premium Cama King",
+            "RoomDescription": {
+              "Language": 8,
+              "Description": "Muito mais espaçosas, os apartamentos da categoria Premium contam com 56 metros quadrados, com carpete e 1 cama king size. Os quartos dessa categoria oferecem closet, TV à cabo e cafeteira Nespresso com 3 cápsulas de cortesia, além de roupões, chinelos. Localização privilegiada e sacada com vista exclusiva para o Lago Paranoá."
+            },
+            "AmenitiesType": null,
+            "Occupancies": [
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 2,
+                "AgeQualifyingCode": 10,
+                "MinAge": null,
+                "MaxAge": null
+              },
+              {
+                "MinOccupancy": 1,
+                "MaxOccupancy": 1,
+                "AgeQualifyingCode": 8,
+                "MinAge": null,
+                "MaxAge": null
+              }
+            ],
+            "NumberOfUnits": 6,
+            "MaxOccupancy": 3
+          }
+        ],
+        "RatePlans": [
+          {
+            "EffectiveDate": null,
+            "ExpireDate": null,
+            "RatePlanName": "BAR NET",
+            "Guarantees": [
+              {
+                "Start": null,
+                "Duration": null,
+                "End": null,
+                "GuaranteeDescription": {
+                  "Name": "Política de Garantia",
+                  "Language": 8,
+                  "Description": "Política de Garantia\r \rTodas as reservas devem ser garantidas com cartão de crédito com código de segurança.\rPagamento faturado apenas para as operadoras que possuem cadastro aprovado no hotel.\r \rGuarantee Policy\r \rAll reservations required credit card with CVV code for guarantee.\rBilled payment only to tour operators with hotel-approved registration."
+                },
+                "GuaranteesAcceptedType": null,
+                "DeadLine": null,
+                "AmountPercent": null,
+                "GuaranteeCode": 8184
+              }
+            ],
+            "CancelPenalties": [
+              {
+                "NonRefundable": false,
+                "Start": null,
+                "Duration": null,
+                "End": null,
+                "DeadLine": {
+                  "AbsoluteDeadline": null,
+                  "OffsetUnitMultiplier": 1,
+                  "TimeUnitType": 0,
+                  "OffsetDropTime": 0
+                },
+                "AmountPercent": {
+                  "NmbrOfNights": 1,
+                  "Amount": 0.0,
+                  "Percent": 0.0,
+                  "CurrencyCode": 16
+                },
+                "PenaltyDescription": {
+                  "Name": "Política de cancelamento",
+                  "Language": 8,
+                  "Description": "Política de Cancelamento\r \rSe você cancelar ou alterar até 24 horas de antecedencia do horário de check in: nenhuma taxa será cobrada.\rSe você cancelar ou alterar tardiamente ou em caso de não comparecimento, será cobrada uma porcentagem de 100 % da primeira diária.\r \rCancellation Policy\r \r1 night room plus tax penalty for cancellation within 24 hours prior to arrival"
+                },
+                "AmountRules": null
+              }
+            ],
+            "RatePlanInclusions": [
+              {
+                "RatePlanInclusionDesciption": {
+                  "Name": "Internet - Wifi gratis",
+                  "Language": 8,
+                  "Description": "Internet - Wifi gratis"
+                },
+                "Start": null,
+                "Duration": null,
+                "End": null,
+                "ID": 5695
+              }
+            ],
+            "MealsIncluded": {
+              "Breakfast": true,
+              "Lunch": false,
+              "Dinner": false,
+              "MealPlanIndicator": true,
+              "MealPlanCode": 3,
+              "ID": 2232,
+              "Name": "Cafe da manha",
+              "Description": "Cafe da manha incluso na diaria",
+              "Price": {
+                "Start": null,
+                "Duration": null,
+                "End": null,
+                "AmountBeforeTax": 0.00,
+                "AmountAfterTax": 0.00,
+                "CurrencyCode": 16
+              },
+              "ServicePricingType": 21
+            },
+            "RatePlanID": 75158,
+            "TaxPolicies": [
+              {
+                "Name": "ISS ",
+                "Description": "ISS ",
+                "IsPerNight": false,
+                "IsPerStay": true,
+                "IsPerPerson": false,
+                "IsPerRoom": true,
+                "Value": 3.00,
+                "IsValuePercentage": true,
+                "CurrencyCode": 16,
+                "ID": 536
+              },
+              {
+                "Name": "Taxa de serviço",
+                "Description": "Taxa de serviço",
+                "IsPerNight": false,
+                "IsPerStay": true,
+                "IsPerPerson": false,
+                "IsPerRoom": true,
+                "Value": 10.00,
+                "IsValuePercentage": true,
+                "CurrencyCode": 16,
+                "ID": 2165
+              }
+            ],
+            "RatePlanDescription": {
+              "Language": 8,
+              "Description": null
+            },
+            "AdditionalDetailsType": {
+              "AdditionalDetails": [
+                {
+                  "DetailDescription": {
+                    "Name": "Politicas gerais",
+                    "Language": 8,
+                    "Description": "- Check-in: 14h\n- Check-out: 12h\n- Early / Late Check-in ou Check-out: Mediante disponibilidade. Taxas podem ser aplicadas\n- Crianças: Uma criança de até 07 anos cortesia\n- Grupos: Por favor entre em contato com o nosso departamento de grupos para realizar realizar reservas para mais de 09 apartamentos.\n\n\n \nGeneral Policies\n \n- Check-in: 02pm\n- Check-out: 12pm\n- Early / Late Check-in ou Check-out: Available upon request. Fees up to full stay may apply\n- Children: Children 7 and younger stay free\n- Groups: More than 09 rooms are considered group - please contact by telephone the Group reservations department"
+                  }
+                }
+              ]
+            },
+            "Offers": null,
+            "PaymentPolicies": {
+              "AcceptedPayments": [
+                {
+                  "RPH": 3,
+                  "GuaranteeTypeCode": 3,
+                  "PaymentCard": null,
+                  "GuaranteeID": null
+                }
+              ]
+            },
+            "Commission": null,
+            "CurrencyCode": 16,
+            "RatePlanTypeCode": 13,
+            "SortOrder": null,
+            "PriceViewableInd": false,
+            "TPA_Extensions": {
+              "POS": {
+                "Sources": [
+                  {
+                    "ISOCountry": "AFG"
+                  },
+                  {
+                    "ISOCountry": "ALB"
+                  },
+                  {
+                    "ISOCountry": "DZA"
+                  },
+                  {
+                    "ISOCountry": "AND"
+                  },
+                  {
+                    "ISOCountry": "AGO"
+                  },
+                  {
+                    "ISOCountry": "ATG"
+                  },
+                  {
+                    "ISOCountry": "ARG"
+                  },
+                  {
+                    "ISOCountry": "ARM"
+                  },
+                  {
+                    "ISOCountry": "AUS"
+                  },
+                  {
+                    "ISOCountry": "AUT"
+                  },
+                  {
+                    "ISOCountry": "AZE"
+                  },
+                  {
+                    "ISOCountry": "BHS"
+                  },
+                  {
+                    "ISOCountry": "BHR"
+                  },
+                  {
+                    "ISOCountry": "BGD"
+                  },
+                  {
+                    "ISOCountry": "BRB"
+                  },
+                  {
+                    "ISOCountry": "BLR"
+                  },
+                  {
+                    "ISOCountry": "BEL"
+                  },
+                  {
+                    "ISOCountry": "BLZ"
+                  },
+                  {
+                    "ISOCountry": "BEN"
+                  },
+                  {
+                    "ISOCountry": "BTN"
+                  },
+                  {
+                    "ISOCountry": "BOL"
+                  },
+                  {
+                    "ISOCountry": "BIH"
+                  },
+                  {
+                    "ISOCountry": "BWA"
+                  },
+                  {
+                    "ISOCountry": "BRA"
+                  },
+                  {
+                    "ISOCountry": "BRN"
+                  },
+                  {
+                    "ISOCountry": "BGR"
+                  },
+                  {
+                    "ISOCountry": "BFA"
+                  },
+                  {
+                    "ISOCountry": "BDI"
+                  },
+                  {
+                    "ISOCountry": "KHM"
+                  },
+                  {
+                    "ISOCountry": "CMR"
+                  },
+                  {
+                    "ISOCountry": "CAN"
+                  },
+                  {
+                    "ISOCountry": "CPV"
+                  },
+                  {
+                    "ISOCountry": "CAF"
+                  },
+                  {
+                    "ISOCountry": "TCD"
+                  },
+                  {
+                    "ISOCountry": "CHL"
+                  },
+                  {
+                    "ISOCountry": "CHN"
+                  },
+                  {
+                    "ISOCountry": "COL"
+                  },
+                  {
+                    "ISOCountry": "COM"
+                  },
+                  {
+                    "ISOCountry": "COG"
+                  },
+                  {
+                    "ISOCountry": "COD"
+                  },
+                  {
+                    "ISOCountry": "CRI"
+                  },
+                  {
+                    "ISOCountry": "HRV"
+                  },
+                  {
+                    "ISOCountry": "CUB"
+                  },
+                  {
+                    "ISOCountry": "CYP"
+                  },
+                  {
+                    "ISOCountry": "CZE"
+                  },
+                  {
+                    "ISOCountry": "DNK"
+                  },
+                  {
+                    "ISOCountry": "DJI"
+                  },
+                  {
+                    "ISOCountry": "DMA"
+                  },
+                  {
+                    "ISOCountry": "DOM"
+                  },
+                  {
+                    "ISOCountry": "TLS"
+                  },
+                  {
+                    "ISOCountry": "ECU"
+                  },
+                  {
+                    "ISOCountry": "EGY"
+                  },
+                  {
+                    "ISOCountry": "SLV"
+                  },
+                  {
+                    "ISOCountry": "GNQ"
+                  },
+                  {
+                    "ISOCountry": "ERI"
+                  },
+                  {
+                    "ISOCountry": "EST"
+                  },
+                  {
+                    "ISOCountry": "ETH"
+                  },
+                  {
+                    "ISOCountry": "FJI"
+                  },
+                  {
+                    "ISOCountry": "FIN"
+                  },
+                  {
+                    "ISOCountry": "FRA"
+                  },
+                  {
+                    "ISOCountry": "GAB"
+                  },
+                  {
+                    "ISOCountry": "GMB"
+                  },
+                  {
+                    "ISOCountry": "GEO"
+                  },
+                  {
+                    "ISOCountry": "DEU"
+                  },
+                  {
+                    "ISOCountry": "GHA"
+                  },
+                  {
+                    "ISOCountry": "GRC"
+                  },
+                  {
+                    "ISOCountry": "GRD"
+                  },
+                  {
+                    "ISOCountry": "GTM"
+                  },
+                  {
+                    "ISOCountry": "GIN"
+                  },
+                  {
+                    "ISOCountry": "GNB"
+                  },
+                  {
+                    "ISOCountry": "GUY"
+                  },
+                  {
+                    "ISOCountry": "HTI"
+                  },
+                  {
+                    "ISOCountry": "HND"
+                  },
+                  {
+                    "ISOCountry": "HUN"
+                  },
+                  {
+                    "ISOCountry": "ISL"
+                  },
+                  {
+                    "ISOCountry": "IND"
+                  },
+                  {
+                    "ISOCountry": "IDN"
+                  },
+                  {
+                    "ISOCountry": "IRN"
+                  },
+                  {
+                    "ISOCountry": "IRQ"
+                  },
+                  {
+                    "ISOCountry": "IRL"
+                  },
+                  {
+                    "ISOCountry": "ISR"
+                  },
+                  {
+                    "ISOCountry": "ITA"
+                  },
+                  {
+                    "ISOCountry": "CIV"
+                  },
+                  {
+                    "ISOCountry": "JAM"
+                  },
+                  {
+                    "ISOCountry": "JPN"
+                  },
+                  {
+                    "ISOCountry": "JOR"
+                  },
+                  {
+                    "ISOCountry": "KAZ"
+                  },
+                  {
+                    "ISOCountry": "KEN"
+                  },
+                  {
+                    "ISOCountry": "KIR"
+                  },
+                  {
+                    "ISOCountry": "PRK"
+                  },
+                  {
+                    "ISOCountry": "KOR"
+                  },
+                  {
+                    "ISOCountry": "XKX"
+                  },
+                  {
+                    "ISOCountry": "KWT"
+                  },
+                  {
+                    "ISOCountry": "KGZ"
+                  },
+                  {
+                    "ISOCountry": "LVA"
+                  },
+                  {
+                    "ISOCountry": "LBN"
+                  },
+                  {
+                    "ISOCountry": "LSO"
+                  },
+                  {
+                    "ISOCountry": "LBR"
+                  },
+                  {
+                    "ISOCountry": "LBY"
+                  },
+                  {
+                    "ISOCountry": "LIE"
+                  },
+                  {
+                    "ISOCountry": "LTU"
+                  },
+                  {
+                    "ISOCountry": "LUX"
+                  },
+                  {
+                    "ISOCountry": "MKD"
+                  },
+                  {
+                    "ISOCountry": "MDG"
+                  },
+                  {
+                    "ISOCountry": "MWI"
+                  },
+                  {
+                    "ISOCountry": "MYS"
+                  },
+                  {
+                    "ISOCountry": "MDV"
+                  },
+                  {
+                    "ISOCountry": "MLI"
+                  },
+                  {
+                    "ISOCountry": "MLT"
+                  },
+                  {
+                    "ISOCountry": "MRT"
+                  },
+                  {
+                    "ISOCountry": "MUS"
+                  },
+                  {
+                    "ISOCountry": "MEX"
+                  },
+                  {
+                    "ISOCountry": "MDA"
+                  },
+                  {
+                    "ISOCountry": "MCO"
+                  },
+                  {
+                    "ISOCountry": "MNG"
+                  },
+                  {
+                    "ISOCountry": "MNE"
+                  },
+                  {
+                    "ISOCountry": "MAR"
+                  },
+                  {
+                    "ISOCountry": "MOZ"
+                  },
+                  {
+                    "ISOCountry": "MMR"
+                  },
+                  {
+                    "ISOCountry": "NAM"
+                  },
+                  {
+                    "ISOCountry": "NRU"
+                  },
+                  {
+                    "ISOCountry": "NPL"
+                  },
+                  {
+                    "ISOCountry": "NLD"
+                  },
+                  {
+                    "ISOCountry": "NZL"
+                  },
+                  {
+                    "ISOCountry": "NIC"
+                  },
+                  {
+                    "ISOCountry": "NER"
+                  },
+                  {
+                    "ISOCountry": "NGA"
+                  },
+                  {
+                    "ISOCountry": "NOR"
+                  },
+                  {
+                    "ISOCountry": "OMN"
+                  },
+                  {
+                    "ISOCountry": "PAK"
+                  },
+                  {
+                    "ISOCountry": "PAN"
+                  },
+                  {
+                    "ISOCountry": "PNG"
+                  },
+                  {
+                    "ISOCountry": "PRY"
+                  },
+                  {
+                    "ISOCountry": "PER"
+                  },
+                  {
+                    "ISOCountry": "PHL"
+                  },
+                  {
+                    "ISOCountry": "POL"
+                  },
+                  {
+                    "ISOCountry": "PRT"
+                  },
+                  {
+                    "ISOCountry": "QAT"
+                  },
+                  {
+                    "ISOCountry": "ROU"
+                  },
+                  {
+                    "ISOCountry": "RUS"
+                  },
+                  {
+                    "ISOCountry": "RWA"
+                  },
+                  {
+                    "ISOCountry": "KNA"
+                  },
+                  {
+                    "ISOCountry": "LCA"
+                  },
+                  {
+                    "ISOCountry": "VCT"
+                  },
+                  {
+                    "ISOCountry": "WSM"
+                  },
+                  {
+                    "ISOCountry": "SMR"
+                  },
+                  {
+                    "ISOCountry": "STP"
+                  },
+                  {
+                    "ISOCountry": "SAU"
+                  },
+                  {
+                    "ISOCountry": "SEN"
+                  },
+                  {
+                    "ISOCountry": "SRB"
+                  },
+                  {
+                    "ISOCountry": "SYC"
+                  },
+                  {
+                    "ISOCountry": "SLE"
+                  },
+                  {
+                    "ISOCountry": "SGP"
+                  },
+                  {
+                    "ISOCountry": "SVK"
+                  },
+                  {
+                    "ISOCountry": "SVN"
+                  },
+                  {
+                    "ISOCountry": "SLB"
+                  },
+                  {
+                    "ISOCountry": "SOM"
+                  },
+                  {
+                    "ISOCountry": "ZAF"
+                  },
+                  {
+                    "ISOCountry": "ESP"
+                  },
+                  {
+                    "ISOCountry": "LKA"
+                  },
+                  {
+                    "ISOCountry": "SDN"
+                  },
+                  {
+                    "ISOCountry": "SUR"
+                  },
+                  {
+                    "ISOCountry": "SWZ"
+                  },
+                  {
+                    "ISOCountry": "SWE"
+                  },
+                  {
+                    "ISOCountry": "CHE"
+                  },
+                  {
+                    "ISOCountry": "SYR"
+                  },
+                  {
+                    "ISOCountry": "TWN"
+                  },
+                  {
+                    "ISOCountry": "TJK"
+                  },
+                  {
+                    "ISOCountry": "TZA"
+                  },
+                  {
+                    "ISOCountry": "THA"
+                  },
+                  {
+                    "ISOCountry": "TGO"
+                  },
+                  {
+                    "ISOCountry": "TON"
+                  },
+                  {
+                    "ISOCountry": "TTO"
+                  },
+                  {
+                    "ISOCountry": "TUN"
+                  },
+                  {
+                    "ISOCountry": "TUR"
+                  },
+                  {
+                    "ISOCountry": "TKM"
+                  },
+                  {
+                    "ISOCountry": "TUV"
+                  },
+                  {
+                    "ISOCountry": "UGA"
+                  },
+                  {
+                    "ISOCountry": "UKR"
+                  },
+                  {
+                    "ISOCountry": "ARE"
+                  },
+                  {
+                    "ISOCountry": "GBR"
+                  },
+                  {
+                    "ISOCountry": "USA"
+                  },
+                  {
+                    "ISOCountry": "URY"
+                  },
+                  {
+                    "ISOCountry": "UZB"
+                  },
+                  {
+                    "ISOCountry": "VUT"
+                  },
+                  {
+                    "ISOCountry": "VAT"
+                  },
+                  {
+                    "ISOCountry": "VEN"
+                  },
+                  {
+                    "ISOCountry": "VNM"
+                  },
+                  {
+                    "ISOCountry": "YEM"
+                  },
+                  {
+                    "ISOCountry": "ZMB"
+                  },
+                  {
+                    "ISOCountry": "ZWE"
+                  },
+                  {
+                    "ISOCountry": "HKG"
+                  },
+                  {
+                    "ISOCountry": "CUW"
+                  },
+                  {
+                    "ISOCountry": "BES"
+                  },
+                  {
+                    "ISOCountry": "MAF"
+                  },
+                  {
+                    "ISOCountry": "PRI"
+                  },
+                  {
+                    "ISOCountry": "VGB"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "RoomRates": [
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5629,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 20,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 18,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 883.50,
+              "AmountAfterTax": 998.35,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 26.50,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 88.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 32257,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 21,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 21,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 883.50,
+              "AmountAfterTax": 998.35,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 26.50,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 88.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 32299,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 494.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 16,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 494.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 16,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 988.50,
+              "AmountAfterTax": 1117.01,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 29.66,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 98.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 56428,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 569.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 569.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1138.50,
+              "AmountAfterTax": 1286.51,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 34.16,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 113.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5631,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 636.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 3,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 636.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 3,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1273.50,
+              "AmountAfterTax": 1439.05,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 38.20,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 127.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 0,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5632,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 681.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 681.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1363.50,
+              "AmountAfterTax": 1540.75,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 40.90,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 136.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 2,
+                "Childs": 0
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5629,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 389.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 20,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 389.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 18,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 778.50,
+              "AmountAfterTax": 879.71,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 23.36,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 77.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 32257,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 389.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 21,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 389.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 21,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 778.50,
+              "AmountAfterTax": 879.71,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 23.36,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 77.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 32299,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 16,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 441.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 16,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 883.50,
+              "AmountAfterTax": 998.35,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 26.50,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 88.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 56428,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 516.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 516.75,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1033.50,
+              "AmountAfterTax": 1167.85,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 31.00,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 103.35,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5631,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 584.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 3,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 584.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 3,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1168.50,
+              "AmountAfterTax": 1320.41,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 35.06,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 116.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          },
+          {
+            "RoomStayCandidateRPH": 1,
+            "EffectiveDate": "2023-04-04T00:00:00",
+            "ExpireDate": "2023-04-06T00:00:00",
+            "RatePlanID": 75158,
+            "RoomID": 5632,
+            "RatesType": {
+              "Rates": [
+                {
+                  "EffectiveDate": "2023-04-04T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 629.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                },
+                {
+                  "EffectiveDate": "2023-04-05T00:00:00",
+                  "MinLOS": null,
+                  "MaxLOS": null,
+                  "Total": {
+                    "AmountBeforeTax": 629.25,
+                    "AmountAfterTax": 0.0,
+                    "CurrencyCode": 16,
+                    "AmountIncludingMarkup": false,
+                    "AmountIsPackage": false,
+                    "ChargeType": 19,
+                    "TPA_Extensions": null,
+                    "Taxes": null
+                  },
+                  "AgeQualifyingCode": null,
+                  "MinAge": null,
+                  "MaxAge": null,
+                  "MinGuestApplicable": null,
+                  "MaxGuestApplicable": null,
+                  "Status": null,
+                  "NumberOfUnits": 6,
+                  "MinAdvancedBookingOffset": null,
+                  "StayThrough": null,
+                  "Duration": null,
+                  "FPLOS": null
+                }
+              ]
+            },
+            "Total": {
+              "AmountBeforeTax": 1258.50,
+              "AmountAfterTax": 1422.11,
+              "CurrencyCode": 16,
+              "AmountIncludingMarkup": false,
+              "AmountIsPackage": false,
+              "ChargeType": 18,
+              "TPA_Extensions": null,
+              "Taxes": [
+                {
+                  "Name": "ISS ",
+                  "Description": "ISS ",
+                  "Amount": 37.76,
+                  "CurrencyCode": 16,
+                  "ID": 536
+                },
+                {
+                  "Name": "Taxa de serviço",
+                  "Description": "Taxa de serviço",
+                  "Amount": 125.85,
+                  "CurrencyCode": 16,
+                  "ID": 2165
+                }
+              ]
+            },
+            "AdvanceBookingRestriction": null,
+            "ServiceRPHs": [
+              
+            ],
+            "Discount": null,
+            "PromotionCode": null,
+            "GroupCode": null,
+            "TPA_Extensions": {
+              "ApprovalInvoiced": null,
+              "Services": null,
+              "GuestsTotalRate": null,
+              "Rates": null,
+              "TotalDiscountValue": null,
+              "IsPreferredHotel": null,
+              "OccupationFor": {
+                "Adults": 1,
+                "Childs": 1
+              }
+            },
+            "Availability": [
+              {
+                "AvailabilityStatus": "AvailableForSale",
+                "WarningRPH": null
+              }
+            ]
+          }
+        ],
+        "Total": {
+          "AmountBeforeTax": 883.50,
+          "AmountAfterTax": 998.35,
+          "CurrencyCode": 16,
+          "AmountIncludingMarkup": false,
+          "AmountIsPackage": false,
+          "ChargeType": 12,
+          "TPA_Extensions": null,
+          "Taxes": null
+        },
+        "GuestCountsType": null,
+        "BasicPropertyInfo": {
+          "CurrencyCode": 16,
+          "Position": {
+            "Latitude": "-15.788075",
+            "Longitude": "-47.831647"
+          },
+          "Address": {
+            "CountryCode": 40,
+            "StateProvCode": 6557263,
+            "CityCode": 7262086,
+            "AddressLine": "10 - SHTN Trecho 1 - Brasília, DF, 70800-200, Brasil\r\nAlvorada",
+            "CityName": null,
+            "PostalCode": null,
+            "StateProv": null,
+            "CountryName": null,
+            "ZoneCode": 70800200,
+            "ZoneName": null
+          },
+          "ContactNumbersType": null,
+          "Award": {
+            "Rating": 5,
+            "Name": null
+          },
+          "HotelAmenities": null,
+          "Policy": null,
+          "HotelRef": {
+            "HotelCode": 1749,
+            "ChainCode": 1070,
+            "HotelName": "Royal Tulip Brasília Alvorada",
+            "BrandName": null,
+            "ChainName": "Louvre Hotels"
+          },
+          "VendorMessagesType": null,
+          "ImageURL": "https://media.omnibees.com/Images/1749/Property/621263.JPG"
+        },
+        "Reference": null,
+        "CommentsType": null,
+        "SpecialRequestsType": null,
+        "IndexNumber": null,
+        "RoomStayStatus": null,
+        "TPA_Extensions": {
+          "ApprovalInvoiced": 1,
+          "Services": null,
+          "GuestsTotalRate": null,
+          "Rates": null,
+          "TotalDiscountValue": null,
+          "IsPreferredHotel": false,
+          "SupplierCode": "C1159_16372"
+        },
+        "Guarantees": null,
+        "RoomStayCandidateRPH": null,
+        "AvailabilityStatus": null,
+        "WarningRPH": null,
+        "RoomStayLanguage": 8
+      }
+    ],
+    "MoreIndicator": false
+  },
+  "Services": null,
+  "TPA_Extensions": null,
+  "RoomAmenities": [
+    {
+      "Code": "54",
+      "RoomAmenity": "Acesso a internet"
+    },
+    {
+      "Code": "74",
+      "RoomAmenity": "Apartamento para não Fumantes"
+    },
+    {
+      "Code": "2",
+      "RoomAmenity": "Ar Condicionado"
+    },
+    {
+      "Code": "99",
+      "RoomAmenity": "Área de Estar"
+    },
+    {
+      "Code": "11",
+      "RoomAmenity": "Artigos para Banheiro"
+    },
+    {
+      "Code": "13",
+      "RoomAmenity": "Banheira"
+    },
+    {
+      "Code": "85",
+      "RoomAmenity": "Banheiro privado"
+    },
+    {
+      "Code": "19",
+      "RoomAmenity": "Chaleira Eléctrica"
+    },
+    {
+      "Code": "228",
+      "RoomAmenity": "Chinelos de quarto"
+    },
+    {
+      "Code": "92",
+      "RoomAmenity": "Cofre"
+    },
+    {
+      "Code": "183",
+      "RoomAmenity": "Copos"
+    },
+    {
+      "Code": "142",
+      "RoomAmenity": "Ducha"
+    },
+    {
+      "Code": "88",
+      "RoomAmenity": "Frigobar"
+    },
+    {
+      "Code": "123",
+      "RoomAmenity": "Internet Wireless"
+    },
+    {
+      "Code": "69",
+      "RoomAmenity": "Mini-Bar"
+    },
+    {
+      "Code": "10",
+      "RoomAmenity": "Roupão de Banho"
+    },
+    {
+      "Code": "50",
+      "RoomAmenity": "Secador de cabelo"
+    },
+    {
+      "Code": "116",
+      "RoomAmenity": "Serviço de Despertar"
+    },
+    {
+      "Code": "107",
+      "RoomAmenity": "Telefone"
+    },
+    {
+      "Code": "12",
+      "RoomAmenity": "Telefone WC"
+    },
+    {
+      "Code": "18",
+      "RoomAmenity": "TV a Cabo"
+    },
+    {
+      "Code": "90",
+      "RoomAmenity": "Tv com controle Remoto"
+    },
+    {
+      "Code": "246",
+      "RoomAmenity": "Tv de tela Plano / Plasma / LCD"
+    },
+    {
+      "Code": "7",
+      "RoomAmenity": "Varanda"
+    }
+  ],
+  "HotelAmenities": [
+    {
+      "Code": "10006",
+      "HotelAmenity": "Academia gratuita"
+    },
+    {
+      "Code": "4",
+      "HotelAmenity": "Auditório"
+    },
+    {
+      "Code": "62",
+      "HotelAmenity": "Bar"
+    },
+    {
+      "Code": "72",
+      "HotelAmenity": "Bar de Piscina"
+    },
+    {
+      "Code": "228",
+      "HotelAmenity": "Business Center"
+    },
+    {
+      "Code": "17",
+      "HotelAmenity": "Centro de Conferências"
+    },
+    {
+      "Code": "33",
+      "HotelAmenity": "Elevador"
+    },
+    {
+      "Code": "68",
+      "HotelAmenity": "Estacionamento"
+    },
+    {
+      "Code": "10007",
+      "HotelAmenity": "Free Wifi"
+    },
+    {
+      "Code": "55",
+      "HotelAmenity": "Jacuzzi"
+    },
+    {
+      "Code": "125",
+      "HotelAmenity": "Kids Club"
+    },
+    {
+      "Code": "10010",
+      "HotelAmenity": "Massagens a Pedido"
+    },
+    {
+      "Code": "71",
+      "HotelAmenity": "Piscina"
+    },
+    {
+      "Code": "258",
+      "HotelAmenity": "Quartos para Deficientes"
+    },
+    {
+      "Code": "1",
+      "HotelAmenity": "Recepção 24 horas"
+    },
+    {
+      "Code": "76",
+      "HotelAmenity": "Restaurante"
+    },
+    {
+      "Code": "10022",
+      "HotelAmenity": "Sala de Reuniões"
+    },
+    {
+      "Code": "79",
+      "HotelAmenity": "Sauna"
+    },
+    {
+      "Code": "50",
+      "HotelAmenity": "Serviço de limpeza diário"
+    },
+    {
+      "Code": "2",
+      "HotelAmenity": "Serviço de Quarto 24 horas"
+    },
+    {
+      "Code": "201",
+      "HotelAmenity": "Serviços/Sala de Bagagem"
+    },
+    {
+      "Code": "84",
+      "HotelAmenity": "SPA"
+    }
+  ],
+  "PageNumberCount": 1,
+  "GlobalRoomStaysCount": 1,
+  "PageRoomStaysCount": 1,
+  "HotelAvailId": "25effbd3-385b-4431-93b3-f352fafa9c95",
+  "CacheResponse": false
+}

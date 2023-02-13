@@ -63,6 +63,7 @@ public class AlterarReservaOmnibeesUseCaseTest
         entrada.numeroDoQuarto = '1';
         entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedeNomeado};
         entrada.hospedesDosQuartos = new List<HospedesOmnibees>{hospede};
+        entrada.alterarDatas = true;
 
         return entrada;
     }
@@ -168,7 +169,6 @@ public class AlterarReservaOmnibeesUseCaseTest
         Test.startTest();
 
         AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = alterar.obterReserva(entrada);
-        System.debug('obterReservaResponse na classe de teste >>> ' + obterReservaResponse);
         List<OmnibeesData.RoomRate> novosRoomRates = montarNovosRoomRates(obterReservaResponse);
  
         AlterarReservaOmnibeesCallout.Entrada entradaNova = alterar.iniciarAlteracao(entrada, obterReservaResponse, novosRoomRates);
@@ -256,5 +256,5 @@ public class AlterarReservaOmnibeesUseCaseTest
         Test.stopTest();
 
         System.assertEquals(msgRetorno, Label.msgFalhaFimAlteracaoDeReserva, 'Mensagem de Retorno diferente: '+msgRetorno);
-    }    
+    }
 }
