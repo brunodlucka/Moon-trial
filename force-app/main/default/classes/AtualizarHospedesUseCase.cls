@@ -32,8 +32,6 @@ public without sharing class AtualizarHospedesUseCase {
 
     public String atualizar() {
         try{
-            // Integrações pausadas momentaneamente pela US2532010**
-
             AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
 
             AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = this.alterarReservaOmnibeesUseCase.obterReserva(entradaDaUseCase);
