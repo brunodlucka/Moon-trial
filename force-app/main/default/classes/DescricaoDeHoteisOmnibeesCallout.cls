@@ -87,10 +87,15 @@ public class DescricaoDeHoteisOmnibeesCallout extends BaseCallOut implements Obt
         }
         public List<String> obterUrlsDeImagensDoHotel() {
             List<String> urlsDeImagens = new List<String>();
+            Integer limiteImgs = 150;
             for(MultimediaDescriptions multimediaDescription : this.HotelDescriptiveContentsType.obterMultimediaDescriptions()) {
                 if(multimediaDescription.ImageItemsType != null) {
-                    for(ImageItem imageItem : multimediaDescription.obterImageItems()) {
+                    List<ImageItem> listaDeImagens = multimediaDescription.obterImageItems();
+                    for(ImageItem imageItem : listaDeImagens) {
                         urlsDeImagens.add(imageItem.URL.Address);
+                        
+                        if (urlsDeImagens.size() == limiteImgs)
+                            break;
                     }
                 }
             }
