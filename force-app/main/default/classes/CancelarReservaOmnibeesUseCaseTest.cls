@@ -88,6 +88,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         }
 
         System.assert(casoCancelamento != null, 'Deveria ter criado um caso com assunto "Cancelamento de reserva"');
+        System.assertEquals(casoCancelamento.Resgate__c, resgate.Id, 'Deveria ter vinculado o resgate ao caso de cancelamento');
         System.assertEquals(protocolo.Id, casoCancelamento.Protocolo__c, 'Deveria ter vinculado o caso ao protocolo');
         System.assertEquals(CasePickListsValues.AUTOMATICO, casoCancelamento.Categoria__c, 'Deveria ter criado o caso com categoria automatico');
         System.assertEquals(CasePickListsValues.FINALIZADO, casoCancelamento.Status, 'Deveria ter criado o caso com status automatico');
@@ -101,6 +102,27 @@ public class CancelarReservaOmnibeesUseCaseTest {
         System.assertEquals(true, resgate.CancelamentoComMulta__c, 'Deveria ter consumido a reserva');
 
         System.assertEquals(conta.Id, protocolo.Conta__c, 'Deveria ter vinculado o protocolo à conta');
+    }
+
+    @isTest
+    public static void deveMontarParametrosDeEntradaParaOCancelamentoComSucessoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+
+        String numeroDaReserva = resgate.Numero_da_reserva__c;
+
+        CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = new ObterReservaOmnibeesCalloutStub().obter(numeroDaReserva);
+
+        CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros = new CancelarReservaOmnibeesUseCase.ParametrosCancelamento (
+            obterReservaResponse.obterDetalhesDaReserva(), 
+            numeroDaReserva
+        );
+
+        System.assertEquals(numeroDaReserva, parametros.obterNumeroDaReserva());
+        System.assertEquals(1234, parametros.obterCodigoDoHotel());
+        System.assertEquals(Datetime.now().addDays(5), parametros.obterDataDeCheckIn());
+        System.assertEquals(Datetime.now().addDays(10), parametros.obterDataDeCheckOut());
     }
 
     @isTest
@@ -129,6 +151,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         }
 
         System.assert(casoCancelamento != null, 'Deveria ter criado um caso com assunto "Cancelamento de reserva"');
+        System.assertEquals(casoCancelamento.Resgate__c, resgate.Id, 'Deveria ter vinculado o resgate ao caso de cancelamento');
         System.assertEquals(protocolo.Id, casoCancelamento.Protocolo__c, 'Deveria ter vinculado o caso ao protocolo');
         System.assertEquals(CasePickListsValues.AUTOMATICO, casoCancelamento.Categoria__c, 'Deveria ter criado o caso com categoria automatico');
         System.assertEquals(CasePickListsValues.FINALIZADO, casoCancelamento.Status, 'Deveria ter criado o caso com status automatico');
@@ -223,7 +246,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
     }
 
     public static Case obterCasoDeCancelamento() {
-        return [SELECT Id, Status, Assunto__c, Protocolo__c, Categoria__c, AccountId, ContactId, Tipo_de_atendimento__c, Priority 
+        return [SELECT Id, Status, Assunto__c, Protocolo__c, Categoria__c, AccountId, ContactId, Tipo_de_atendimento__c, Priority, Resgate__c 
                 FROM Case
                 WHERE Assunto__r.Id_externo__c =: IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA];
     }

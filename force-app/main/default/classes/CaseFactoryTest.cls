@@ -1,14 +1,5 @@
 @IsTest
 public class CaseFactoryTest {
-    private static Account criarConta () {
-        Account conta = new Account();
-        
-        conta.Name = 'João da Silva';
-        conta.Celular__c = '11999887766';
-        
-        return conta;
-    }
-
     private static Protocolo__c criarProtocolo (Id idDaConta) {
         Protocolo__c protocolo = new Protocolo__c();
 
@@ -35,7 +26,7 @@ public class CaseFactoryTest {
     public static void deveObterCasoDeAtendimento () {
         String nomeDoAssunto = 'Renovação da assinatura';
 
-        Account conta = criarConta();
+        Account conta = TestUtils.criarConta(true);
         Protocolo__c protocolo = criarProtocolo(conta.Id);
         Administracao_de_Assuntos__c assunto = criarAssunto(nomeDoAssunto);
 
@@ -58,25 +49,41 @@ public class CaseFactoryTest {
     public static void deveObterCasoDeAlteracaoHospede () {
         String nomeDoAssunto = 'Alteracao de Hospedes';
 
-        Account conta = criarConta();
-        Contact con = new Contact(
-        FirstName='Joe',
-        LastName='Smith',
-        Phone='11123456789',
-        MobilePhone = '11999887766',
-        AccountId=conta.Id);
-        insert con;
+        Account conta = TestUtils.criarConta(true);
+
+        Contact contato = TestUtils.criarContato(conta, true);
 
         Protocolo__c protocolo = criarProtocolo(conta.Id);
+
         Administracao_de_Assuntos__c assunto = criarAssunto(nomeDoAssunto);
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+
+        Case casoMarcacao = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
+        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
+        insert admHotelariaCidade;
+
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+
+        Resgate__c reserva = TestUtils.criarReserva(false, conta, casoMarcacao, admHotelariaHotel);
 
         CaseFactory fabrica = new CaseFactory();
 
-        Case caso = fabrica.criarCasoDeAlteracaoHospede(conta.Id, protocolo.id, assunto.Id, CasoTipoDeRegistro.GERAL, con.Id);
+        Case caso = fabrica.criarCasoDeAlteracaoHospede (
+            conta.Id, 
+            protocolo.id, 
+            assunto.Id, 
+            CasoTipoDeRegistro.GERAL, 
+            contato.Id,
+            reserva.Id
+        );
         System.assertEquals(caso.Status, 'Finalizado');
 
         System.assertEquals(caso.AccountId, conta.Id);
         System.assertEquals(caso.Protocolo__c, protocolo.Id);
         System.assertEquals(caso.Assunto__c, assunto.Id);
+        System.assertEquals(caso.Resgate__c, reserva.Id);
     }
 }

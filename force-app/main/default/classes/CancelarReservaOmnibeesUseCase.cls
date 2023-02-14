@@ -154,6 +154,7 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.ContactId = contato.Id;
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        casoCancelamentoReserva.Resgate__c = this.resgate.Id;
         this.caseRepo.cadastrar(casoCancelamentoReserva);
     }
 
