@@ -221,6 +221,7 @@ public without sharing class AlterarDataReservaUseCase {
         casoAlteracaoData.ContactId = contato.Id;
         casoAlteracaoData.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoAlteracaoData.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        casoAlteracaoData.Resgate__c = this.resgate.Id;
         this.caseRepo.cadastrar(casoAlteracaoData);
     }
 

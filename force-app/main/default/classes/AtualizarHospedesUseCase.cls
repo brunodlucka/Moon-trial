@@ -62,7 +62,14 @@ public without sharing class AtualizarHospedesUseCase {
                 this.protocoloRepository.cadastrar(protocolo);
                 Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES);
 
-                Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede(contaId, protocolo.Id, assunto.Id, CasoTipoDeRegistro.GERAL, contato.Id);
+                Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede (
+                    contaId, 
+                    protocolo.Id, 
+                    assunto.Id, 
+                    CasoTipoDeRegistro.GERAL, 
+                    contato.Id,
+                    this.entrada.idResgate
+                );
                 this.caseRepository.cadastrar(casoCriado);
             }
 
