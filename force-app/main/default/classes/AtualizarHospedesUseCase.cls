@@ -1,7 +1,10 @@
 public without sharing class AtualizarHospedesUseCase {
+
     public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
     public static final string MSG_FALHA = 'Erro ao atualizar Hóspede(s)';
-	private HospedeRepository hospedeRepository;
+
+    private ResgateRepository resgateRepo;
+    private HospedeRepository hospedeRepository;
     private AdministracaodeAssuntosRepository administracaodeAssuntosRepository;
     private UserRepository userRepository;
     private ContactRepository contactRepository;
@@ -10,10 +13,11 @@ public without sharing class AtualizarHospedesUseCase {
     private CaseFactory caseFactory;
     private AlterarReservaOmnibeesUseCase alterarReservaOmnibeesUseCase;
     private Log logIntegracoes;
-    AtualizarHospedesUseCase.Entrada entrada;
+    Entrada entrada;
 
-    public AtualizarHospedesUseCase(AtualizarHospedesUseCase.Entrada entrada) {
+    public AtualizarHospedesUseCase(Entrada entrada) {
         this.entrada = entrada;
+        this.resgateRepo = new ResgateRepository();
         this.hospedeRepository = new HospedeRepository();
         this.administracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
         this.userRepository = new UserRepository();
@@ -55,23 +59,27 @@ public without sharing class AtualizarHospedesUseCase {
 
             List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
 
+            Id contaId;
             if(this.entrada.isCommunity) {
-                Id contaId = userRepository.obterUsuarioLogado().AccountId;
-                Contact contato = contactRepository.obterContatoPrincipalDa(contaId);
-                Protocolo__c protocolo = geraProtocolo(contaId, contato);
-                this.protocoloRepository.cadastrar(protocolo);
-                Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES);
-
-                Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede (
-                    contaId, 
-                    protocolo.Id, 
-                    assunto.Id, 
-                    CasoTipoDeRegistro.GERAL, 
-                    contato.Id,
-                    this.entrada.idResgate
-                );
-                this.caseRepository.cadastrar(casoCriado);
+                contaId = this.userRepository.obterUsuarioLogado().AccountId;
             }
+            else {
+                contaId = this.resgateRepo.obterPorId(this.entrada.idResgate).Conta__c;
+            }
+            Contact contato = contactRepository.obterContatoPrincipalDa(contaId);
+            Protocolo__c protocolo = geraProtocolo(contaId, contato);
+            this.protocoloRepository.cadastrar(protocolo);
+            Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES);
+
+            Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede (
+                contaId, 
+                protocolo.Id, 
+                assunto.Id, 
+                CasoTipoDeRegistro.GERAL, 
+                contato.Id,
+                this.entrada.idResgate
+            );
+            this.caseRepository.cadastrar(casoCriado);
 
             List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
             for(Hospede__c hospede : hospedesParaAtualizar){
@@ -88,8 +96,8 @@ public without sharing class AtualizarHospedesUseCase {
             enviarVoucher(this.entrada.idResgate);
 
             return MSG_SUCESSO;
-
-        }catch(Exception ex) {
+        }
+        catch(Exception ex) {
             this.logIntegracoes.salvar();
             new Log().excecao(ex);
             return MSG_FALHA;
