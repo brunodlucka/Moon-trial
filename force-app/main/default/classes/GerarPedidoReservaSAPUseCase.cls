@@ -57,7 +57,7 @@ public class GerarPedidoReservaSAPUseCase {
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        
+
         for(SBQQ__Subscription__c assinatura : assinaturas) {
             List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinaturaIdMap.get(assinatura.Id);
             pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinatura, resgate, ativosPorAssinatura, AgreementRowNumber));
@@ -113,7 +113,7 @@ public class GerarPedidoReservaSAPUseCase {
             PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
             item.Usage = USAGE_MARCACAO_RESERVA;
             item.Quantity = 1;
-            item.UnitPrice = assinatura.SBQQ__NetPrice__c;
+            item.UnitPrice = assinatura.SBQQ__ListPrice__c;
             item.LineTotal = item.UnitPrice;
             item.CostingCode = COSTING_CODE_VENDA;
             item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
@@ -144,36 +144,7 @@ public class GerarPedidoReservaSAPUseCase {
         return pedido;
     }
 
-    private PedidoSAPCallout.Pedido montarPedidoDeCompra(SBQQ__Subscription__c assinatura, Integer totalDiarias, Resgate__c resgate, List<Asset> ativosPorAssinatura) {
-        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
-        List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();
-        pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
-        pedido.Comments = 'Reserva Omnibees de ' + totalDiarias + ' diárias';
-
-        for(Asset ativo : ativosPorAssinatura) {
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Quantity = 1;
-            item.FreeText = CONVERSAO;
-            item.Usage = USAGE_COMPRA;
-            item.UnitPrice = valorUnitarioDiaria(resgate, totalDiarias);
-            item.LineTotal = item.UnitPrice;
-            item.CostingCode = COSTING_CODE_COMPRA;
-            item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
-            item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
-            item.U_BookingId = resgate.Name.substringAfter('RGT-');
-            item.U_TypeId = UM;
-            itens.add(item);
-        }
-
-        PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE_COMPRA;
-        pedido.TaxExtension = taxExtension;
-
-        return montarPedido(assinatura, resgate, pedido, itens);
-    }
-
     private PedidoSAPCallout.Pedido montarPedidoCompra(List<SBQQ__Subscription__c> lstAssinaturas, Resgate__c resgate, Map<Id, List<Asset>> diariasUtilizadasPorAssinatura) {
-
         // total de ativos (diarias) por assinatura
         Integer totalDiarias = 0;
         for (Id key : diariasUtilizadasPorAssinatura.keySet()) {
@@ -192,7 +163,7 @@ public class GerarPedidoReservaSAPUseCase {
         pedido.Comments = 'Reserva Omnibees de ' + totalDiariasOmnibees + ' diárias';
         pedido.DocDueDate = String.valueOf(resgate.Check_out__c); 
         pedido.DocDate = String.valueOf(Datetime.now()); 
-        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c+'. Resgate número = ' + resgate.Name;
+        pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c + '. Resgate número = ' + resgate.Name;
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
@@ -212,7 +183,7 @@ public class GerarPedidoReservaSAPUseCase {
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_TypeId = UM;
-                itens.add(item);                
+                itens.add(item);
             }
         }
 
