@@ -37,6 +37,10 @@ public class CalculadoraDowngradeAssinaturaUseCase extends CalculadoraValoresAss
         return this.resultado;
     }
 
+    protected override void calcularCredito() {
+        this.resultado.credito = this.fatura.valorPago;
+    }
+
     private void calcularNovaMensalidadeDoPlanoAtual() {
        this.resultado.novaMensalidadePlanoAtual = ((diariasContratadas() - this.diariasAlteradas) * valorDiariaMensal());
     }
