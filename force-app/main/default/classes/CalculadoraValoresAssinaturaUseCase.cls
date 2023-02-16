@@ -45,9 +45,14 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         this.resultado.novoValorTotal = this.resultado.novaMensalidade * (this.resultado.totalCiclos - this.resultado.cicloAtual);
     }
 
-    protected virtual FaturaVindiCallout.BillResponse consultarFaturas() {
+    protected FaturaVindiCallout.BillResponse consultarFaturas() {
+        String DATA_ANTERIOR_CARGA_LEGADO = '01/01/2023'; 
+        /* alterado para o primeiro dia do ano para manter uma margem de segurança,
+        já que a migração durou alguns dias e poderiam existir clientes com a data de criação 
+        antes da data que estava definida anteriormente na constante (14/01/2023) */
+        String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-        return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, this.assinatura.CreatedDate.format().substringBefore(' '));
+        return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, dataEmissao);
     }
 
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
@@ -80,6 +85,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         return billItem.product_item.id == idItemQuoteLine;
     }
 
+    private Boolean cancelamentoDeLegado() { return this.assinatura.SBQQ__OriginalQuoteLine__r?.Ciclos_totais_Legado__c != null;}
     protected Decimal valorDiaria() {return this.assinatura.SBQQ__NetPrice__c;}
     protected Decimal valorDiariaMensal() {return valorDiaria() / 12;}
     protected Decimal diariasContratadas() {return this.assinatura.SBQQ__Quantity__c;}
