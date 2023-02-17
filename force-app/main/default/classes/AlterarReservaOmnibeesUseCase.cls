@@ -9,14 +9,18 @@ public class AlterarReservaOmnibeesUseCase
     private IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut;
     private IObterReservaOmnibeesCallout obterReservaCallOut;
     private IAlterarReservaOmnibeesCallout alterarReservaCallOut;
+    HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout;
 
-    public AlterarReservaOmnibeesUseCase (IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut,
-                                          IObterReservaOmnibeesCallout obterReservaCallOut,
-                                          IAlterarReservaOmnibeesCallout alterarReservaCallOut)
-    {
+    public AlterarReservaOmnibeesUseCase ( 
+        IDisponibilidadeAlteracaoOmnibeesCallOut disponibilidadeCallOut,
+        IObterReservaOmnibeesCallout obterReservaCallOut,
+        IAlterarReservaOmnibeesCallout alterarReservaCallOut,
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut horariosDeHoteisCallout
+    ) {
         this.disponibilidadeCallOut = disponibilidadeCallOut;
         this.obterReservaCallOut = obterReservaCallOut;
         this.alterarReservaCallOut = alterarReservaCallOut;
+        this.horariosDeHoteisCallout = horariosDeHoteisCallout;
     }
 
     public Output alteracaoDisponivel(Entrada entrada)
@@ -43,23 +47,20 @@ public class AlterarReservaOmnibeesUseCase
         return output;
     }
 
-    public AlterarReservaOmnibeesCallout.Entrada iniciarAlteracao(Entrada entrada)
-    {
+    public IObterReservaOmnibeesResponse obterReserva(Entrada entrada) {
+        // Consultar GetBookings para recuperar os roomStays
+        return this.obterReservaCallOut.obter(entrada.numeroDaReserva);
+    }
+
+    public AlterarReservaOmnibeesCallout.Entrada iniciarAlteracao (
+        Entrada entrada,
+        AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse,
+        List<OmnibeesData.RoomRate> novosRoomRates
+    ) {
         AlterarReservaOmnibeesCallout.Entrada entradaAlterarReserva = new AlterarReservaOmnibeesCallout.Entrada();
         try{
-            //1. Consultar GetBookings para recuperar o valor do elemento TransactionIdentifier
-            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaCallOut.obter(entrada.numeroDaReserva);
-
-            //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
-            IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = obterDisponibilidade(entrada);
-
-            if(!disponibilidadeResponse.podeAlterarReserva())
-            {
-                throw new AlterarReservaOmnibeesUseCaseException(Label.msgSemDispDeAlterarReserva);
-            }
-
             //3. SendHotelResModify para iniciar o processo de alteração de reserva
-            entradaAlterarReserva = requestToInitiate(entrada, obterReservaResponse);
+            entradaAlterarReserva = requestToInitiate(entrada, obterReservaResponse, novosRoomRates);
             IAlterarReservaOmnibeesResponse iniciarAlteracao = this.alterarReservaCallOut.executar(entradaAlterarReserva, 'Initiate');
             entradaAlterarReserva.valorTotalReservaAposTaxas = iniciarAlteracao.obterValorTotalReservaAposTaxas();
             //Se “Success”: {}, “WarningsType”: null, “ErrorsType”: null e “ResResponseType”: “Pending”, a chamada foi bem sucedida.
@@ -83,6 +84,10 @@ public class AlterarReservaOmnibeesUseCase
         }
 
         return entradaAlterarReserva;
+    }
+
+    public HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse obterHorariosDeCheckInEChekout(Integer codigoDoHotel) {
+        return this.horariosDeHoteisCallout.pesquisarPorCodigoDoHotel(codigoDoHotel);
     }
 
     private Date obterMenorDataCancelamento(Date dataDeCheckIn,  List<OmnibeesData.RatePlan> ratePlans) {
@@ -139,7 +144,7 @@ public class AlterarReservaOmnibeesUseCase
         }
     }
 
-    private IDisponibilidadeAlteracaoOmnibeesResponse obterDisponibilidade(Entrada entrada)
+    public IDisponibilidadeAlteracaoOmnibeesResponse obterDisponibilidade(Entrada entrada)
     {
         //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
         ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
@@ -151,52 +156,92 @@ public class AlterarReservaOmnibeesUseCase
         dispEntrada.definirNumeroDaReserva(entrada.numeroDaReserva);
         dispEntrada.definirNumeroDoQuarto(entrada.numeroDoQuarto);
         dispEntrada.definirHospedesNomeadosDosQuartos(entrada.hospedesNomeados);
+
         IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = this.disponibilidadeCallOut.obter(dispEntrada);
+
+        if(!disponibilidadeResponse.podeAlterarReserva()) {
+            throw new AlterarReservaOmnibeesUseCaseException(Label.msgSemDispDeAlterarReserva);
+        }
+
         return disponibilidadeResponse;
     }
 
-    private AlterarReservaOmnibeesCallout.Entrada requestToInitiate(Entrada entrada, IObterReservaOmnibeesResponse obterReservaResponse)
-    {
+    private AlterarReservaOmnibeesCallout.Entrada requestToInitiate (
+        Entrada entrada, 
+        IObterReservaOmnibeesResponse obterReservaResponse,
+        List<OmnibeesData.RoomRate> novosRoomRates
+        ) {
         AlterarReservaOmnibeesCallout.Entrada entradaCallout = new AlterarReservaOmnibeesCallout.Entrada();
         entradaCallout.codigoDoHotel = entrada.codigoDoHotel;
         entradaCallout.numeroDaReserva = entrada.numeroDaReserva;
         entradaCallout.transactionIdentifier = obterReservaResponse.obterTransactionIdentifier();
-        entradaCallout.numeroDoQuarto = entrada.numeroDoQuarto;
-        entradaCallout.hospedesNomeados = entrada.hospedesNomeados;
-        entradaCallout.guestCountsType = obterReservaResponse.obterGuestCountsType();
-        entradaCallout.quartosTarifados = alterarDataCheckInCheckOut(entrada, obterReservaResponse.obterRoomRates(), entrada.alterarDatas);
+        entradaCallout.resGuests = obterReservaResponse.obterHospedesNomeados();
+        entradaCallout.roomStays = montarRoomStaysComNovasDatas(obterReservaResponse, novosRoomRates);
+
         return entradaCallout;
     }
 
-    private List<OmnibeesData.RoomRate> alterarDataCheckInCheckOut(Entrada entrada, List<OmnibeesData.RoomRate> roomRates, Boolean alterarDatas)
-    {
-        List<OmnibeesData.RoomRate> roomRatesToReturn = new List<OmnibeesData.RoomRate>();
+    private List<OmnibeesData.RoomStay> montarRoomStaysComNovasDatas (
+        IObterReservaOmnibeesResponse obterReservaResponse,
+        List<OmnibeesData.RoomRate> novosRoomRates
+    ) {
+        List<OmnibeesData.RoomStay> roomStaysReturn = new List<OmnibeesData.RoomStay>();
 
-        for(OmnibeesData.RoomRate roomRate: roomRates)
-        {
-            OmnibeesData.RoomRate roomToReturn = new OmnibeesData.RoomRate();
-            roomToReturn.EffectiveDate = roomRate.EffectiveDate;
-            roomToReturn.ExpireDate = roomRate.ExpireDate;
-            roomToReturn.RatePlanID = roomRate.RatePlanID;
-            roomToReturn.RoomID = roomRate.RoomID;
-            roomToReturn.RoomStayCandidateRPH = roomRate.RoomStayCandidateRPH;
+        for(OmnibeesData.RoomStay roomStay : obterReservaResponse.obterRoomStays()) {
+            OmnibeesData.RoomRate roomRate  = roomStay.obterRoomRates().get(0);
+            roomStay.RoomRates = new List<OmnibeesData.RoomRate>{obterNovoRoomRate(roomRate, novosRoomRates)};
 
-            if(alterarDatas)
-            {
-                if(entrada.dataDeCheckIn != null && entrada.dataDeCheckIn != roomRate.EffectiveDate)
-                {
-                    roomToReturn.EffectiveDate = entrada.dataDeCheckIn;
-                }
-
-                if(entrada.dataDeCheckOut != null && entrada.dataDeCheckIn != roomRate.ExpireDate)
-                {
-                    roomToReturn.ExpireDate = entrada.dataDeCheckOut;
-                }
-            }
-            roomRatesToReturn.add(roomToReturn);
+            roomStaysReturn.add(roomStay);
         }
 
-        return roomRatesToReturn;
+        return preencherIdadeDasCriancas(roomStaysReturn, obterReservaResponse.obterHospedesNomeados());
+    }
+
+    private OmnibeesData.RoomRate obterNovoRoomRate(OmnibeesData.RoomRate roomRateAntigo, List<OmnibeesData.RoomRate> novosRoomRates) {
+        for(OmnibeesData.RoomRate novoRoomRate : novosRoomRates) {
+            if(atendeuRequisitos(roomRateAntigo, novoRoomRate)) {
+                return novoRoomRate;
+            }
+        }
+        return null;
+    }
+
+    private Boolean atendeuRequisitos(OmnibeesData.RoomRate roomRateAntigo, OmnibeesData.RoomRate novoRoomRate) {
+        return 
+        roomRateAntigo.obterRoomId() == novoRoomRate.obterRoomId()
+        && 
+        roomRateAntigo.obterRatePlanId() == novoRoomRate.obterRatePlanId();
+    }
+
+    private List<OmnibeesData.RoomStay> preencherIdadeDasCriancas(List<OmnibeesData.RoomStay> roomStays, List<OmnibeesData.ResGuest> resGuests) {
+        // A idade das crianças pode chegar nula na estrutura de GuestCounts da API GetBookings,
+        // então, busco na lista de ResGuests a criança correspondente e preencho a idade
+        for(OmnibeesData.RoomStay roomStay : roomStays) {
+            for(OmnibeesData.GuestCount guestCount : roomStay.GuestCountsType.GuestCounts) {
+                encontrarHospedeCorrespondente(resGuests, guestCount);
+            }
+        }
+        return roomStays;
+    }
+
+    private void encontrarHospedeCorrespondente(List<OmnibeesData.ResGuest> resGuests, OmnibeesData.GuestCount guestCount) {
+        for(OmnibeesData.ResGuest resGuest : resGuests) {
+            if(idadeDaCriancaNula(guestCount, resGuest)) {
+                guestCount.Age = resGuest.Age;
+                break;
+            }
+        }
+    }
+
+    private Boolean idadeDaCriancaNula(OmnibeesData.GuestCount guestCount, OmnibeesData.ResGuest resGuest) {
+        return 
+        guestCount.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_CHILD 
+        && 
+        guestCount.Age == null
+        &&
+        resGuest.AgeQualifyingCode == OmnibeesData.AGE_QUALIFY_CODE_CHILD
+        && 
+        guestCount.ResGuestRPH[0] == resGuest.ResGuestRPH;
     }
 
     public interface IDisponibilidadeAlteracaoOmnibeesCallOut
@@ -219,7 +264,7 @@ public class AlterarReservaOmnibeesUseCase
     {
         List<OmnibeesData.ResGuest> obterHospedesNomeados();
         List<OmnibeesData.RoomRate> obterRoomRates();
-        OmnibeesData.GuestCountsType obterGuestCountsType();
+        List<OmnibeesData.RoomStay> obterRoomStays(); 
         String obterTransactionIdentifier();
         Decimal obterValorAposTaxas();
     }

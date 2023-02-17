@@ -16,7 +16,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
     {
         SendHotelResModifyRequest requisicaoDeAlteracao = new SendHotelResModifyRequestConverter().converterDa(entrada);
         requisicaoDeAlteracao.ResStatus = resStatus;
-        System.debug('AlterarReservaOmnibeesCallout.executar '+resStatus+' >>> ' + JSON.serialize(requisicaoDeAlteracao));
+        System.debug('AlterarReservaOmnibeesCallout.Request '+resStatus+' >>> ' + JSON.serialize(requisicaoDeAlteracao));
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -25,7 +25,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             .setHeader(requisicaoDeAlteracao.obterCabecalhos())
             .send();
 
-        System.debug('response na AlterarReservaOmnibeesCallout.executar '+resStatus+' >>> ' + response.getBody());
+        System.debug('AlterarReservaOmnibeesCallout.Response '+resStatus+' >>> ' + response.getBody());
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_OMNIBEES);
 
@@ -42,12 +42,14 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
         public Integer codigoDoHotel                            {get; set;}
         public String numeroDaReserva                           {get; set;}
         public String transactionIdentifier                     {get; set;}
-        public String numeroDoQuarto                            {get; set;}
+        // public String numeroDoQuarto                            {get; set;}
         public Date dataCancelamentoGratis                      {get; set;}
         public Boolean isCommit                                 {get; set;}
+        public List<OmnibeesData.RoomStay> roomStays            {get; set;}
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
-        public List<OmnibeesData.RoomRate> quartosTarifados     {get; set;}
-        public OmnibeesData.GuestCountsType guestCountsType     {get; set;}
+        public List<OmnibeesData.ResGuest> resGuests            {get; set;}
+        // public List<OmnibeesData.RoomRate> quartosTarifados     {get; set;}
+        // public OmnibeesData.GuestCountsType guestCountsType     {get; set;}
         public Decimal valorTotalReservaAposTaxas               {get; set;}
 
         public Entrada()
@@ -74,26 +76,19 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             {
                 //Hospedes - ResGuests
                 OmnibeesData.ResGuestsType resGuestsType = new OmnibeesData.ResGuestsType();
-                resGuestsType.setResGuests(criarResGuests(entrada.hospedesNomeados));
+                // resGuestsType.setResGuests(criarResGuests(entrada.hospedesNomeados));
+                resGuestsType.setResGuests(entrada.resGuests);
 
-                //Quartos - roomStay
                 OmnibeesData.RoomStaysType roomStaysType = new OmnibeesData.RoomStaysType();
-                roomStaysType.MoreIndicator = false;
-                OmnibeesData.RoomStay roomStay = new OmnibeesData.RoomStay();
-                roomStay.setIndexNumber(entrada.numeroDaReserva + '/' + entrada.numeroDoQuarto);
-                roomStay.setGuestCountsType(criarGuestCountsType(entrada.hospedesNomeados));
-                roomStay.setRoomRates(entrada.quartosTarifados);
-                roomStay.RPH = 0;
-                roomStay.setBasicPropertyInfo(criarBasicPropertyInfo(entrada.codigoDoHotel));
 
-                roomStaysType.setRoomStays(new List<OmnibeesData.RoomStay>{roomStay});
+                roomStaysType.setRoomStays(entrada.roomStays);
 
                 hotelResModify.setRoomStaysType(roomStaysType);
                 hotelResModify.setResGuestsType(resGuestsType);
             }
 
             hotelResModifiesType.setHotelResModifiesType(new List<OmnibeesData.HotelResModify> {hotelResModify});
-            
+
             modifyRequest.TransactionIdentifier = entrada.transactionIdentifier;
             modifyRequest.RetransmissionIndicator = false;
 
@@ -101,7 +96,13 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             return modifyRequest;
         }
 
-        private OmnibeesData.ProfileInfo criarProfileInfo(String givenName)
+         /* 
+        Comentado temporariamente pois não é necessário criar esta estrutura novamente no processo de alteração de checkin/out,
+        visto que podemos buscar ela de outra API e apenas reenviar.
+        Porém, provavelmente precisará ser utilizada para alteração de hóspedes.
+         */
+
+       /*  private OmnibeesData.ProfileInfo criarProfileInfo(String givenName)
         {
             OmnibeesData.ProfileInfo profileInfo = new OmnibeesData.ProfileInfo();
     
@@ -121,67 +122,67 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             profileInfo.setProfile(profile);
     
             return profileInfo;
-        }    
-    
-        private OmnibeesData.Profiles criarProfiles(String profileGivenName)
+        }    */ 
+
+        /* private OmnibeesData.Profiles criarProfiles(String profileGivenName)
         {
             OmnibeesData.Profiles profiles = new OmnibeesData.Profiles();
-    
+
             profiles.setProfileInfos(new List<OmnibeesData.ProfileInfo> {
                 criarProfileInfo(profileGivenName)
             });
-    
+
             return profiles;
-        }
-    
-        private List<OmnibeesData.ResGuest> criarResGuests(List<HospedesNomeadosOmnibees> hospedesNomeados)
+        } */
+
+        /* private List<OmnibeesData.ResGuest> criarResGuests(List<HospedesNomeadosOmnibees> hospedesNomeados)
         {
             List<OmnibeesData.ResGuest> resGuests = new List<OmnibeesData.ResGuest>();
-    
+
             Integer resGuestRPH = 1;
-    
+
             for (HospedesNomeadosOmnibees hospedesNomeadosDoQuarto : hospedesNomeados) 
             {
                 for (AdultoNomeadoOmnibees adultoNomeado : hospedesNomeadosDoQuarto.obterAdultos()) 
                 {
                     OmnibeesData.ResGuest resGuest = new OmnibeesData.ResGuest();
-    
+
                     resGuest.setResGuestRPH(resGuestRPH++);
                     resGuest.setAgeQualifyingCode(OmnibeesData.AGE_QUALIFY_CODE_ADULT);
-    
+
                     resGuest.setPrimaryIndicator(adultoNomeado.obterPrincipal());
                     resGuest.setProfiles(criarProfiles(adultoNomeado.obterNome()));
                     
                     resGuests.add(resGuest);
                 }
-    
+
                 for (CriancaNomeadaOmnibees criancaNomeada : hospedesNomeadosDoQuarto.obterCriancas()) 
                 {
                     OmnibeesData.ResGuest resGuest = new OmnibeesData.ResGuest();
-    
+
                     resGuest.setPrimaryIndicator(false);
                     resGuest.setResGuestRPH(resGuestRPH++);
                     resGuest.setAgeQualifyingCode(OmnibeesData.AGE_QUALIFY_CODE_CHILD);
                     
                     resGuest.setAge(criancaNomeada.obterIdade());
                     resGuest.setProfiles(criarProfiles(criancaNomeada.obterNome()));
-    
+
                     resGuests.add(resGuest);
                 }
             }
-    
+
             return resGuests;
-        }
-        private OmnibeesData.GuestCountsType criarGuestCountsType(List<HospedesNomeadosOmnibees> hospedesNomeados)
+        } */
+        /* private OmnibeesData.GuestCountsType criarGuestCountsType(List<HospedesNomeadosOmnibees> hospedesNomeados)
         {
             OmnibeesData.GuestCountsType guestCountsType = new OmnibeesData.GuestCountsType();
     
             guestCountsType.setGuestCounts(criarGuestCounts(hospedesNomeados));
     
             return guestCountsType;
-        }    
+        }  */   
     
-        private List<OmnibeesData.GuestCount> criarGuestCounts(List<HospedesNomeadosOmnibees> hospedesNomeados)
+        /* private List<OmnibeesData.GuestCount> criarGuestCounts(List<HospedesNomeadosOmnibees> hospedesNomeados)
         {
             Integer resGuestRPH = 1;
     
@@ -229,8 +230,8 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             }
    
             return mapGuestCount.values();
-        }
-        private OmnibeesData.BasicPropertyInfo criarBasicPropertyInfo(Integer codigoDoHotel)
+        } */
+        /* private OmnibeesData.BasicPropertyInfo criarBasicPropertyInfo(Integer codigoDoHotel)
         {
             OmnibeesData.BasicPropertyInfo basicPropertyInfo = new OmnibeesData.BasicPropertyInfo();
             OmnibeesData.HotelRef hotelRef = new OmnibeesData.HotelRef();
@@ -239,7 +240,7 @@ public class AlterarReservaOmnibeesCallout extends BaseCallOut implements Altera
             basicPropertyInfo.setHotelRef(hotelRef);
 
             return basicPropertyInfo;
-        }              
+        }     */          
     }    
 
     public class SendHotelResModifyRequest extends RequisicaoOmnibees
