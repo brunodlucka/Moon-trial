@@ -28,7 +28,7 @@ public class ObterAssDescontoManualControllerTest {
         insert bookBasico;
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
-        linhaBasico.IdVindiItemAssinatura__c = '813381';
+        linhaBasico.IdVindiItemAssinatura__c = '799523';
         insert linhaBasico;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -60,7 +60,7 @@ public class ObterAssDescontoManualControllerTest {
         Test.startTest();
         List<ObterAssinaturasDescontoManualController.OutPut> outputs = ObterAssinaturasDescontoManualController.obterAssinaturasParaDescontoManual(new List<String>{conta.Id});
         Test.stopTest();
-
+	
         System.assert(!outputs.get(0).assinaturasDTO.isEmpty(), 'A lista não deveria ser vazia');
         System.assert(!outputs.get(0).assinaturas.isEmpty(), 'A lista não deveria ser vazia');
 

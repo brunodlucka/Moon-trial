@@ -168,11 +168,11 @@ public class GerenciaFaturaVindiUseCase {
                 }
 
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
-                    fatura.dataVencimento = charge?.due_at?.format().substringBefore(' ');
+                    DateTime dataVencimento = charge?.due_at;
+                    fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
-                    }
-                    else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
+                    } else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
                         /* a Vindi não recomenda Reissue para cobranças em status processing, porém foi validado pelo PO */
                         fatura.idCobrancaAberta = charge?.id;
                         fatura.urlBoleto = charge?.print_url;
@@ -185,6 +185,14 @@ public class GerenciaFaturaVindiUseCase {
                         }
                         else {
                             fatura.pagamentoEmBoleto = false;
+                        }
+                        
+                        if(!fatura.pagamentoEmBoleto && !fatura.faturaCancelada) {
+                            fatura.permiteGerarBoletoPeloAtendente = true;
+                        }
+                        
+                        if(dataVencimento != null && dataVencimento.date() <= Date.today()) {
+                            fatura.permiteGerarBoletoPeloCliente = true;
                         }
                     }
                 }
@@ -220,6 +228,8 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String formaPagamento {get; set;}
         @AuraEnabled public Boolean pagamentoEmBoleto {get; set;}
         @AuraEnabled public Boolean faturaCancelada {get; set;}
+        @AuraEnabled public Boolean permiteGerarBoletoPeloAtendente {get; set;}
+        @AuraEnabled public Boolean permiteGerarBoletoPeloCliente {get; set;}
         Map<String, String> statusMap = new Map<String,String>
         {
             'paid' => 'Paga',
@@ -237,6 +247,10 @@ public class GerenciaFaturaVindiUseCase {
         };
 
         public FaturaDTO() {
+            pagamentoEmBoleto = false;
+            faturaCancelada = false;
+            permiteGerarBoletoPeloAtendente = false;
+            permiteGerarBoletoPeloCliente = false;
             produtos = new List<ProdutoDTO>();
         }
 
