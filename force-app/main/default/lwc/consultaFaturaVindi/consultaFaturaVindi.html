@@ -61,12 +61,21 @@
                                         </lightning-button>
                                 </div>
                             </td>
-                            <td class="primeira-linha" data-id={fatura.id} if:false={fatura.pagamentoEmBoleto}>
-                                <div  if:false={fatura.dataPagamento} class="slds-align_absolute-center">
-                                        <lightning-button if:false={fatura.faturaCancelada} data-id="idBoleto" label="Gerar Boleto" title="Gerar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
-                                        </lightning-button>
+                            <!-- exibe o botão de acordo com a regra de exibição para cliente/atendente-->
+                            <td class="primeira-linha" data-id={fatura.id} if:false={isCommunity}>
+                                <div  if:true={fatura.permiteGerarBoletoPeloAtendente} class="slds-align_absolute-center">
+                                    <lightning-button data-id="idBoleto" label="Gerar Boleto" title="Gerar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
+                                    </lightning-button>
                                 </div>
                             </td>
+                            <td class="primeira-linha" data-id={fatura.id} if:true={isCommunity}>
+                                <div  if:true={fatura.permiteGerarBoletoPeloCliente} class="slds-align_absolute-center">
+                                    <lightning-button data-id="idBoleto" label="Gerar Boleto" title="Gerar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
+                                    </lightning-button>
+                                </div>
+                            </td>
+                            <!-- /-->
+
                             <td class="primeira-linha" data-id={fatura.id}>
                                 <div class="slds-align_absolute-center"> Exibir Detalhes
                                     <lightning-icon data-id={fatura.id} data-collapse="false" icon-name="utility:chevrondown" size="x-small" style="cursor:pointer;" class="margin-sm-left" onclick={exibirDetalhesClick}></lightning-icon>
