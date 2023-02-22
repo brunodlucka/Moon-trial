@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>ObterAssDescontoManualControllerTest</members>
-		<members>ObterAssinaturasDescontoManualController</members>
+		<members>AssinaturaMontrealControllerTest</members>
+		<members>AssinaturaMontrealViaSiteUseCaseTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Captura_de_Dados_Pessoais_Oportunidade</members>
+		<members>Conta_Alteracao_Endereco_Conta</members>
+		<members>Oportunidade_Flow_Nova_Oportunidade</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>paginaAceite</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Account.Validacao_Endereco_CEP_Vindi</members>
+		<members>Account.Validacao_Endereco_Cidade_Vindi</members>
+		<members>Account.Validacao_Endereco_Estado_Vindi</members>
+		<members>Account.Validacao_Endereco_Pais_Vindi</members>
+		<members>Account.Validacao_Endereco_Rua_Vindi</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>55.0</version>
 </Package>

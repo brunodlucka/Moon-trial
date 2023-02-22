@@ -12,7 +12,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
     @isTest
     public static void envioDeDadosValidosPelaMontrealDeveGerarContaContatoOportunidadeECotacaoTest() {
         Product2 produtoBasico = [SELECT Id FROM Product2];
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","nomeCompleto":"Gabriel Teste 32 AssinaturaMontrealViaSiteUseCase","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
@@ -43,7 +43,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         System.debug('Conta no momento que foi criada: ' + conta);
         Contact contato = TestUtils.criarContato(conta, true);
         Product2 produtoBasico = [SELECT Id FROM Product2];
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"666","nomeCompleto":"Test Account 2","estado":"SP","endereco":"Avenida paulista","email":"email@test.com","dataNascimento":"1990-01-01","cpf":"47275101033","complemento":"casa","cidade":"São Paulo","cep":"28055240","celular":"11990029002","bairro":"Centro"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"666","nomeCompleto":"Test Account 2","estado":"SP","endereco":"Avenida paulista","email":"email@test.com","dataNascimento":"1990-01-01","cpf":"47275101033","complemento":"casa","cidade":"São Paulo","cep":"28055240","celular":"11990029002","bairro":"Centro"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
@@ -79,7 +79,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         System.assertEquals(1, oportunidades.size(), 'Deveria ter somente uma oportunidade');
         Product2 produtoBasico = [SELECT Id FROM Product2];
 
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"666","nomeCompleto":"Test Account","estado":"SP","endereco":"Avenida paulista","email":"email@test.com","dataNascimento":"1990-01-01","cpf":"47275101033","complemento":"casa","cidade":"São Paulo","cep":"28055240","celular":"11990029002","bairro":"Centro"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"666","nomeCompleto":"Test Account","estado":"SP","endereco":"Avenida paulista","email":"email@test.com","dataNascimento":"1990-01-01","cpf":"47275101033","complemento":"casa","cidade":"São Paulo","cep":"28055240","celular":"11990029002","bairro":"Centro"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
         
@@ -107,7 +107,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         System.assertEquals(1, oportunidades.size(), 'Deveria ter somente uma oportunidade');
         Product2 produtoBasico = [SELECT Id FROM Product2];
 
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"123","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua São Bento","email":"emailatualizado@test.com","dataNascimento":"1990-01-02","cpf":"47275101033","complemento":"casa","cidade":"Rio de Janeiro","cep":"20090010","celular":"11990029001","bairro":"Centro"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"123","nomeCompleto":"Test Account 2","estado":"RJ","endereco":"Rua São Bento","email":"emailatualizado@test.com","dataNascimento":"1990-01-02","cpf":"47275101033","complemento":"casa","cidade":"Rio de Janeiro","cep":"20090010","celular":"11990029001","bairro":"Centro"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
@@ -126,7 +126,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         System.assert(contaAtualizada.BillingStreet == 'Rua São Bento', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.BillingCity == 'Rio de Janeiro', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.BillingState == 'RJ', 'Devia ter atualizado a conta');
-        System.assert(contaAtualizada.BillingCountry == 'Brasil', 'Devia ter atualizado a conta');
+        System.assert(contaAtualizada.BillingCountry == 'BR', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.Bairro__c == 'Centro', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.Numero_Local__c == '123', 'Devia ter atualizado a conta');
         System.assert(contaAtualizada.Complemento__c == 'casa', 'Devia ter atualizado a conta');
@@ -150,7 +150,7 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
     @isTest
     public static void envioDeDadosInvalidosPelaMontrealNaoDeveGerarContaContatoOportunidadeECotacaoTest() {
         Product2 produtoBasico = [SELECT Id FROM Product2];
-        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"Brasil","numero":"125","":"","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
+        String payload = '{"dadosProduto":{"quantidadeDiarias":18,"idProduto":"01t050000018VYcAAM","idPriceBook":"01s4x000007IXQ1AAO","idCupom":null,"fidelizacaoCliente":true},"dadosCliente":{"pais":"BR","numero":"125","":"","estado":"RJ","endereco":"Rua Eudóxio de Brito Falcão","email":"gabrieltesteint32@teste.com","dataNascimento":"1995-05-19","cpf":"98623302109","complemento":"casa","cidade":"Campos dos Goytacazes","cep":"28055240","celular":"22999999972","bairro":"Nova Brasília"}}';
         payload = payload.replace('01s4x000007IXQ1AAO', Test.getStandardPricebookId());
         payload = payload.replace('01t050000018VYcAAM', produtoBasico.Id);
 
