@@ -217,13 +217,14 @@ global class AssinaturaVindiCalloutTest {
         log.salvar();
 		Test.stopTest();
 
-        AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(response.subscription.product_items.get(0).product.id);
-        Decimal valorDesconto = productItem.valorTotalDesconto();
-        System.debug('valorDesconto >>> '+valorDesconto);
-
-        System.assert(response != null);
-        System.assert(productItem != null);
-        System.assert(valorDesconto == 0);
+        AssinaturaVindiCallout.ProductItem productItem1 = response.subscription.obterProduto(response.subscription.product_items.get(1).product.id);
+        Decimal valorDesconto1 = productItem1.valorTotalDesconto();
+        
+        AssinaturaVindiCallout.ProductItem productItem2 = response.subscription.obterProduto(response.subscription.product_items.get(2).product.id);
+        Decimal valorDesconto2 = productItem2.valorTotalDesconto();
+        
+        System.assertEquals(60, valorDesconto1);
+        System.assertEquals(430.56, valorDesconto2);
     }
     
     @isTest
