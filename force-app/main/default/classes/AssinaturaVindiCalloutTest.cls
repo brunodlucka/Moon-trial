@@ -218,7 +218,7 @@ global class AssinaturaVindiCalloutTest {
 		Test.stopTest();
 
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(response.subscription.product_items.get(0).product.id);
-        Decimal valorDesconto = productItem.obterValorTotalDesconto();
+        Decimal valorDesconto = productItem.valorTotalDesconto();
         System.debug('valorDesconto >>> '+valorDesconto);
 
         System.assert(response != null);

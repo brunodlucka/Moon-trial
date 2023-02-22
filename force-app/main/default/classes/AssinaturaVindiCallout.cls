@@ -252,8 +252,21 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   public class Discount {
     public String discount_type { get; set; }
     public Decimal amount { get; set; }
+    public Decimal percentage { get; set; }
     public Integer cycles { get; set; }
     public String id {get; set; }
+
+    public Boolean porValor() {
+      return amount != null && amount > 0;
+    }
+
+    public Boolean porPercentual() {
+      return percentage != null && percentage > 0;
+    }
+
+    public Decimal calcularValorDoPercentual(Decimal valorPlano) {
+      return valorPlano * (percentage/100);
+    } 
   }
 
   public class PricingSchema {
@@ -273,13 +286,29 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
     public String status { get; set; }
     public Product product {get; set; }
       
-    public Decimal obterValorTotalDesconto() {
+    public Decimal valorTotalDesconto() {
         Decimal descontoTotal = 0;
+
         for(Discount desconto : discounts) {
-            descontoTotal += desconto.amount;
+          Decimal valor = 0;
+
+          if(desconto.porValor()) {
+            valor = desconto.amount;
+          }else if(desconto.porPercentual()) {
+            valor = desconto.calcularValorDoPercentual(valorPlano());
+          }
+
+          descontoTotal += valor;
         }
+
         return descontoTotal;
      }
+
+    public Decimal valorPlano() {
+      return pricing_schema.price * quantity;
+    }
+
+    public Decimal valorLiquido() {return (valorPlano() - valorTotalDesconto()).setScale(2);}
   }
 
   public class Product {

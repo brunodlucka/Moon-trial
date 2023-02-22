@@ -13,7 +13,7 @@ public class ObterAssinaturasDescontoManualController {
             
             AssinaturaVindiCallout.SubscriptionResponse assinatura = new AssinaturaVindiCallout().obterAssinatura(conta.Id_Assinatura_Vindi__c);
             
-            List<AssinaturaVindiCallout.ProductItem> produtosVigentesContratados = obterProdutosVigentesContratados(assinatura);            
+            List<AssinaturaVindiCallout.ProductItem> produtosVigentesContratados = obterProdutosVigentesContratados(assinatura);
         
             List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorProductItem(obterProductItemsIds(produtosVigentesContratados));
 			List<DescontoManualAssinaturaDTO> assinaturasCorrespondentes = obterAssinaturasCorrespondentesAosProdutosVigentes(assinaturas, produtosVigentesContratados);
@@ -53,9 +53,9 @@ public class ObterAssinaturasDescontoManualController {
             assinaturaDTO.id = assinatura.Id;
             AssinaturaVindiCallout.ProductItem productItem = obterProductItem(assinatura, productItems);
             
-            assinaturaDTO.valorProximaMensalidade = (productItem.quantity * productItem.pricing_schema.price) - productItem.obterValorTotalDesconto();
-            assinaturaDTO.cycles = productItem?.cycles;
-            assinaturaDTO.uses = productItem?.uses;
+            assinaturaDTO.valorProximaMensalidade = productItem.valorLiquido();
+            assinaturaDTO.cycles = productItem.cycles;
+            assinaturaDTO.uses = productItem.uses;
 
             assinaturasDTO.add(assinaturaDTO);
         }
