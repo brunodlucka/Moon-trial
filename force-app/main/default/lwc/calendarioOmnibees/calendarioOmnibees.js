@@ -100,6 +100,10 @@ export default class CalendarioOmnibess extends LightningElement {
         this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
         this.obterLimiteMaximoCheckOut(dataSelecionada);
 
+        if (!this.dataSaida || this.dataSaida <= this.dataEntrada) {
+            this.dataSaida = this.mincheckout;
+        }
+
         let detail = {
             inputEntrada : this.dataEntrada, 
             inputSaida : this.dataSaida,
