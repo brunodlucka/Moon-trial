@@ -81,7 +81,14 @@
           "created_at": "2021-12-22T09:20:05.000-03:00"
         },
         "discounts": [
-          
+          {
+            "id": 73538,
+            "discount_type": "percentage",
+            "percentage": 10,
+            "amount": "0",
+            "quantity": 1,
+            "cycles": 9
+          }
         ]
       },
       {
