@@ -16,6 +16,7 @@ public without sharing class TestUtils {
         acc.BillingPostalCode = '12345678';
         acc.BillingCity ='São Paulo';
         acc.BillingState = 'SP';
+       // acc.BillingCountry = 'BR';
         acc.Bairro__c = 'Centro';
         acc.Numero_Local__c = '666';
         acc.Codigo_IBGE__c = '3505708';
