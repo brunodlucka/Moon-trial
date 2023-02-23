@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Endereco_CEP_Vindi</fullName>
+    <active>true</active>
+    <description>08/02/2023 - Rafaela Silva
+Validação de max de caracteres para geração de boletos na Vindi.</description>
+    <errorConditionFormula>LEN(BillingPostalCode ) &lt;&gt; 8</errorConditionFormula>
+    <errorMessage>O CEP digitado deve ter 8 caracteres no máximo.</errorMessage>
+</ValidationRule>
