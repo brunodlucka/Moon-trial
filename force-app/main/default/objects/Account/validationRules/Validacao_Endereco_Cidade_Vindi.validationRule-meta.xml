@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Endereco_Cidade_Vindi</fullName>
+    <active>true</active>
+    <description>08/02/2023 - Rafaela Silva
+Validação de max de caracteres para geração de boletos na Vindi.</description>
+    <errorConditionFormula>LEN(BillingCity) &gt; 35</errorConditionFormula>
+    <errorMessage>A cidade digitada deve ter 25 caracteres no máximo.</errorMessage>
+</ValidationRule>
