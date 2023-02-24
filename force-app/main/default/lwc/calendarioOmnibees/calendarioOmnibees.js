@@ -9,6 +9,8 @@ import limiteMaximoCheckOut from '@salesforce/apex/ConfiguracaoEmpresaUtils.obte
 
 export default class CalendarioOmnibess extends LightningElement {
 
+    mensagemFormatoDataCheckInCheckOut = 'Sua entrada não corresponde ao formato permitido DD/MM/AAAA';
+
     @api camposParaPreenchimentoAutomaticoPesquisa;
     @track minchekin;
     @track maxcheckin;
@@ -36,8 +38,8 @@ export default class CalendarioOmnibess extends LightningElement {
         })
     }
 
-    obterLimiteMaximoCheckOut(dataSelecionada) {
-        limiteMaximoCheckOut()
+    async obterLimiteMaximoCheckOut(dataSelecionada) {
+        await limiteMaximoCheckOut()
         .then((result) => {
             this.limiteCheckOut = result;
             let dataMaximaCheckOut = this.definirDataMaximaDeCheckout(dataSelecionada);
@@ -93,12 +95,12 @@ export default class CalendarioOmnibess extends LightningElement {
         return addDays(dataSelecionada, this.limiteCheckOut);
     }
 
-    inputCheckInChange(event){
+    async inputCheckInChange(event){
         let dataSelecionada = new Date(event.target.value);
         this.dataEntrada = event.target.value;
         let dataMinimaCheckOut = this.definirDataMinimaDeCheckout(dataSelecionada);
         this.mincheckout = converterParaFormatoAmericano(dataMinimaCheckOut);
-        this.obterLimiteMaximoCheckOut(dataSelecionada);
+        await this.obterLimiteMaximoCheckOut(dataSelecionada);
 
         if (!this.dataSaida || this.dataSaida <= this.dataEntrada) {
             this.dataSaida = this.mincheckout;
