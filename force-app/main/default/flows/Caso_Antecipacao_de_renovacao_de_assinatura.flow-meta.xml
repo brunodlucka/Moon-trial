@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
-        <locationX>1535</locationX>
+        <locationX>858</locationX>
         <locationY>278</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -22,11 +22,45 @@
         </inputParameters>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
+    <actionCalls>
+        <name>Efetuar_Antecipacao_de_Renovacao</name>
+        <label>Efetuar Antecipação de Renovação</label>
+        <locationX>182</locationX>
+        <locationY>1478</locationY>
+        <actionName>AnteciparRenovacaoAssinaturaController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Efetuou_antecipacao_com_sucesso</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>assinatura</name>
+            <value>
+                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>caso</name>
+            <value>
+                <elementReference>Obter_caso</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>pricebookEntryId</name>
+            <value>
+                <elementReference>Obter_pricebook_entry.Id</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>antecipacaoRealizadaComSucesso</assignToReference>
+            <name>output</name>
+        </outputParameters>
+    </actionCalls>
     <apiVersion>56.0</apiVersion>
     <decisions>
         <name>Cliente_adimplente</name>
         <label>Cliente adimplente?</label>
-        <locationX>1535</locationX>
+        <locationX>858</locationX>
         <locationY>398</locationY>
         <defaultConnector>
             <targetReference>Obter_contrato_pai</targetReference>
@@ -49,9 +83,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Efetuou_antecipacao_com_sucesso</name>
+        <label>Efetuou antecipação com sucesso?</label>
+        <locationX>182</locationX>
+        <locationY>1598</locationY>
+        <defaultConnector>
+            <targetReference>Antecipacao_nao_concluida</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NÃO</defaultConnectorLabel>
+        <rules>
+            <name>Efetuou_antecipacao_com_sucesso_SIM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>antecipacaoRealizadaComSucesso</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_de_antecipacao_concluida</targetReference>
+            </connector>
+            <label>SIM</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
-        <locationX>1172</locationX>
+        <locationX>611</locationX>
         <locationY>638</locationY>
         <defaultConnector>
             <targetReference>Tela_nao_ha_assinaturas_elegiveis</targetReference>
@@ -76,7 +135,7 @@
     <decisions>
         <name>Ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas?</label>
-        <locationX>710</locationX>
+        <locationX>380</locationX>
         <locationY>878</locationY>
         <defaultConnector>
             <targetReference>Tela_ha_oportunidades_abertas</targetReference>
@@ -99,7 +158,9 @@
         </rules>
     </decisions>
     <description>18/11/2022 - Léo Araujo
-Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente.</description>
+Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente.
+Ajuste - 23/11/2022 - Gabriel Oliveira
+Criação e atualização de registros ao fim do processo foram transferidas do fluxo para uma classe apex, possibilitando assim que as triggers do CPQ sejam desativadas antes de atualizar a assinatura e o processo seja efetuado corretamente para todos os perfis.</description>
     <environments>Default</environments>
     <formulas>
         <name>Janela_para_antecipacao_de_renovacao</name>
@@ -139,220 +200,10 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
-    <recordCreates>
-        <name>Criar_cotacao</name>
-        <label>Criar cotação</label>
-        <locationX>50</locationX>
-        <locationY>1958</locationY>
-        <connector>
-            <targetReference>Criar_linha_de_cotacao</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Reverter_3</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>SBQQ__Account__c</field>
-            <value>
-                <elementReference>Obter_caso.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Opportunity2__c</field>
-            <value>
-                <elementReference>Criar_oportunidade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookId__c</field>
-            <value>
-                <elementReference>Obter_pricebook_de_renovacao.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PrimaryContact__c</field>
-            <value>
-                <elementReference>Obter_contato_principal.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Primary__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__StartDate__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Status__c</field>
-            <value>
-                <stringValue>Draft</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionTerm__c</field>
-            <value>
-                <numberValue>12.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Type__c</field>
-            <value>
-                <stringValue>Antecipação de renovação</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Quote__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_linha_de_cotacao</name>
-        <label>Criar linha de cotação</label>
-        <locationX>50</locationX>
-        <locationY>2078</locationY>
-        <connector>
-            <targetReference>Aprovar_cotacao</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Reverter_4</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>SBQQ__DefaultSubscriptionTerm__c</field>
-            <value>
-                <numberValue>12.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookEntryId__c</field>
-            <value>
-                <elementReference>Obter_pricebook_entry.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricingMethod__c</field>
-            <value>
-                <stringValue>List</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Product__c</field>
-            <value>
-                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow.SBQQ__Product__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow.SBQQ__RenewalQuantity__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quote__c</field>
-            <value>
-                <elementReference>Criar_cotacao</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__RenewedSubscription__c</field>
-            <value>
-                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionBase__c</field>
-            <value>
-                <stringValue>List</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionPricing__c</field>
-            <value>
-                <stringValue>Fixed Price</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionScope__c</field>
-            <value>
-                <stringValue>Quote</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__QuoteLine__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_oportunidade</name>
-        <label>Criar oportunidade</label>
-        <locationX>50</locationX>
-        <locationY>1718</locationY>
-        <connector>
-            <targetReference>Obter_contato_principal</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Reverter_2</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>AccountId</field>
-            <value>
-                <elementReference>Obter_caso.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>CPF__c</field>
-            <value>
-                <elementReference>Obter_caso.Account.Numero_do_Documento_1__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>CloseDate</field>
-            <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Name</field>
-            <value>
-                <elementReference>Obter_caso.Account.Name</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Origem_da_Oportunidade__c</field>
-            <value>
-                <stringValue>Central_de_Atendimento_Receptivo</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Pricebook2Id</field>
-            <value>
-                <elementReference>Obter_pricebook_de_renovacao.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>RecordTypeId</field>
-            <value>
-                <elementReference>Obter_tipo_de_registro_padrao.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>StageName</field>
-            <value>
-                <stringValue>Cotação Criada</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Tipo_da_Oportunidade__c</field>
-            <value>
-                <stringValue>Antecipação de renovação</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
     <recordLookups>
         <name>Obter_assinaturas_renovaveis</name>
         <label>Obter assinaturas renováveis</label>
-        <locationX>1172</locationX>
+        <locationX>611</locationX>
         <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -396,7 +247,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>1535</locationX>
+        <locationX>858</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -415,37 +266,9 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Obter_contato_principal</name>
-        <label>Obter contato principal</label>
-        <locationX>50</locationX>
-        <locationY>1838</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Criar_cotacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Obter_caso.AccountId</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Principal__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
-        <locationX>1898</locationX>
+        <locationX>1106</locationX>
         <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -473,7 +296,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <recordLookups>
         <name>Obter_oportunidades_abertas</name>
         <label>Obter oportunidades abertas</label>
-        <locationX>710</locationX>
+        <locationX>380</locationX>
         <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -515,7 +338,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <recordLookups>
         <name>Obter_pricebook_de_renovacao</name>
         <label>Obter pricebook de renovação</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1118</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -543,7 +366,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <recordLookups>
         <name>Obter_pricebook_entry</name>
         <label>Obter pricebook entry</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1238</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -568,175 +391,35 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         <object>PricebookEntry</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Obter_tipo_de_registro_padrao</name>
-        <label>Obter tipo de registro padrão</label>
-        <locationX>50</locationX>
-        <locationY>1598</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Criar_oportunidade</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Padrao</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>SobjectType</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Opportunity</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>RecordType</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordRollbacks>
-        <name>Reverter_1</name>
-        <label>Reverter</label>
-        <locationX>1106</locationX>
-        <locationY>1598</locationY>
-        <connector>
-            <targetReference>Tela_de_erro_na_atualizacao_da_assinatura_atual</targetReference>
-        </connector>
-    </recordRollbacks>
-    <recordRollbacks>
-        <name>Reverter_2</name>
-        <label>Reverter</label>
-        <locationX>842</locationX>
-        <locationY>1838</locationY>
-        <connector>
-            <targetReference>Tela_de_erro_ao_criar_oportunidade</targetReference>
-        </connector>
-    </recordRollbacks>
-    <recordRollbacks>
-        <name>Reverter_3</name>
-        <label>Reverter</label>
-        <locationX>578</locationX>
-        <locationY>2078</locationY>
-        <connector>
-            <targetReference>Tela_de_erro_ao_criar_cotacao</targetReference>
-        </connector>
-    </recordRollbacks>
-    <recordRollbacks>
-        <name>Reverter_4</name>
-        <label>Reverter</label>
-        <locationX>314</locationX>
-        <locationY>2198</locationY>
-        <connector>
-            <targetReference>Tela_de_erro_ao_criar_linha_de_cotacao</targetReference>
-        </connector>
-    </recordRollbacks>
-    <recordUpdates>
-        <name>Aprovar_cotacao</name>
-        <label>Aprovar cotação</label>
-        <locationX>50</locationX>
-        <locationY>2198</locationY>
-        <connector>
-            <targetReference>Finalizar_caso</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Criar_cotacao</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>SBQQ__Status__c</field>
-            <value>
-                <stringValue>Approved</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Quote__c</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_assinatura_atual</name>
-        <label>Atualizar assinatura atual</label>
-        <locationX>50</locationX>
-        <locationY>1478</locationY>
-        <connector>
-            <targetReference>Obter_tipo_de_registro_padrao</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Reverter_1</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>SBQQ__ProductSubscriptionType__c</field>
-            <value>
-                <stringValue>One-time</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__RenewedDate__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionType__c</field>
-            <value>
-                <stringValue>One-time</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Subscription__c</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Finalizar_caso</name>
-        <label>Finalizar caso</label>
-        <locationX>50</locationX>
-        <locationY>2318</locationY>
-        <connector>
-            <targetReference>Tela_de_antecipacao_concluida</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Obter_caso.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Assinatura__c</field>
-            <value>
-                <elementReference>Tabela_de_assinaturas_renovaveis.firstSelectedRow.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Antecipacao_nao_concluida</name>
+        <label>Antecipação não concluída</label>
+        <locationX>314</locationX>
+        <locationY>1718</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Erro_concluir_antecipacao</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(237, 4, 4);&quot;&gt;Infelizmente, ocorreu um erro ao efetuar processo de antecipação de renovação. Por favor, tente novamente ou entre em contato com um administrador do sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>Tela_cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
-        <locationX>1898</locationX>
+        <locationX>1106</locationX>
         <locationY>638</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_cliente_inadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois existem faturas em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--dev.sandbox.lightning.force.com/lightning/r/Contrato_Pai__c/{!Obter_contrato_pai.Id}/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar o extrato de faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois existem faturas em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--hm.sandbox.lightning.force.com/lightning/r/Contrato_Pai__c/{!Obter_contrato_pai.Id}/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar o extrato de faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -747,7 +430,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         <name>Tela_de_antecipacao_concluida</name>
         <label>Antecipação concluída</label>
         <locationX>50</locationX>
-        <locationY>2438</locationY>
+        <locationY>1718</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -763,14 +446,14 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <screens>
         <name>Tela_de_Double_check</name>
         <label>Double-check</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Atualizar_assinatura_atual</targetReference>
+            <targetReference>Efetuar_Antecipacao_de_Renovacao</targetReference>
         </connector>
         <fields>
             <name>Texto_double_check</name>
@@ -782,77 +465,9 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>Tela_de_erro_ao_criar_cotacao</name>
-        <label>Erro ao criar cotação</label>
-        <locationX>578</locationX>
-        <locationY>2198</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Texto_de_erro_ao_criar_cotacao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Infelizmente, ocorreu um erro ao criar a cotação de antecipação de renovação. Por favor, tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_de_erro_ao_criar_linha_de_cotacao</name>
-        <label>Erro ao criar linha de cotação</label>
-        <locationX>314</locationX>
-        <locationY>2318</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Texto_de_erro_ao_criar_linha_de_cotacao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Infelizmente, ocorreu um erro ao criar a linha de cotação da antecipação de renovação. Por favor, tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_de_erro_ao_criar_oportunidade</name>
-        <label>Erro ao criar oportunidade</label>
-        <locationX>842</locationX>
-        <locationY>1958</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Texto_de_erro_ao_criar_oportunidade</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Infelizmente, ocorreu um erro ao criar a oportunidade de antecipação de renovação. Por favor, tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_de_erro_na_atualizacao_da_assinatura_atual</name>
-        <label>Erro na atualização da assinatura atual</label>
-        <locationX>1106</locationX>
-        <locationY>1718</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Texto_de_erro_na_atualizacao_da_assinatura_atual</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Infelizmente, ocorreu um erro ao atualizar a assinatura atual do cliente. Por favor, tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
         <name>Tela_de_erro_na_consulta_de_adimplencia</name>
         <label>Erro na consulta de adimplência</label>
-        <locationX>2162</locationX>
+        <locationX>1370</locationX>
         <locationY>398</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -869,7 +484,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <screens>
         <name>Tela_de_escolha_de_assinatura_para_renovacao</name>
         <label>Escolha de assinatura para renovação</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -937,14 +552,14 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <screens>
         <name>Tela_ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas</label>
-        <locationX>1370</locationX>
+        <locationX>578</locationX>
         <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_ha_oportunidades_abertas</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--dev.sandbox.lightning.force.com/lightning/r/Account/{!Obter_caso.AccountId}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--hm.sandbox.lightning.force.com/lightning/r/Account/{!Obter_caso.AccountId}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -954,7 +569,7 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
     <screens>
         <name>Tela_nao_ha_assinaturas_elegiveis</name>
         <label>Não há assinaturas elegíveis</label>
-        <locationX>1634</locationX>
+        <locationX>842</locationX>
         <locationY>758</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -969,13 +584,20 @@ Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>1409</locationX>
+        <locationX>732</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>antecipacaoRealizadaComSucesso</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
