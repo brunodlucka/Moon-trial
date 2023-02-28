@@ -1,12 +1,7 @@
 @IsTest
 public class CriarCartaDeCreditoSAPUseCaseFixtures {
     public static Account criarConta () {
-        Account conta = new Account();
-    
-        conta.Name = 'João da Silva';
-        conta.Celular__c = '11988776655';
-
-        return conta;
+        return TestUtils.criarConta(false);
     }
 
     public static Case criarCaso (Id idDaConta, Id idDaAssinatura) {
