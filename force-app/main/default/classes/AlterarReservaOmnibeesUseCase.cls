@@ -175,10 +175,38 @@ public class AlterarReservaOmnibeesUseCase
         entradaCallout.codigoDoHotel = entrada.codigoDoHotel;
         entradaCallout.numeroDaReserva = entrada.numeroDaReserva;
         entradaCallout.transactionIdentifier = obterReservaResponse.obterTransactionIdentifier();
-        entradaCallout.resGuests = obterReservaResponse.obterHospedesNomeados();
-        entradaCallout.roomStays = montarRoomStaysComNovasDatas(obterReservaResponse, novosRoomRates);
+
+        if(entrada.alterarDatas) {
+            entradaCallout.resGuests = obterReservaResponse.obterHospedesNomeados();
+            entradaCallout.roomStays = montarRoomStaysComNovasDatas(obterReservaResponse, novosRoomRates);
+        }
+        else {
+            entradaCallout.resGuests = montarResGuestsComNovosNomes (
+                obterReservaResponse.obterHospedesNomeados(),
+                entrada.nomesAlterados
+            );
+            List<OmnibeesData.RoomStay> roomStays = preencherIdadeDasCriancas(obterReservaResponse.obterRoomStays(), entradaCallout.resGuests);
+            entradaCallout.roomStays = roomStays;
+        }
 
         return entradaCallout;
+    }
+
+    private List<OmnibeesData.ResGuest> montarResGuestsComNovosNomes (
+        List<OmnibeesData.ResGuest> resGuests,
+        Map<String,String> nomesAlterados
+    ) {
+        List<OmnibeesData.ResGuest> novosResGuests = new List<OmnibeesData.ResGuest>();
+
+        for(OmnibeesData.ResGuest resGuest : resGuests) {
+            String nomeDoHospedeNaReserva = resGuest.obterNomeDoHospede().trim();
+
+            if(nomesAlterados.containsKey(nomeDoHospedeNaReserva)) {
+                resGuest.Profiles.ProfileInfos.get(0).Profile.Customer.PersonName.setGivenName(nomesAlterados.get(nomeDoHospedeNaReserva));
+            }
+            novosResGuests.add(resGuest);
+        }
+        return novosResGuests;
     }
 
     private List<OmnibeesData.RoomStay> montarRoomStaysComNovasDatas (
@@ -293,6 +321,7 @@ public class AlterarReservaOmnibeesUseCase
         public String numeroDoQuarto                            {get; set;}
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
+        public Map<String,String> nomesAlterados                {get; set;}
 
         public Entrada()
         {

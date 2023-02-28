@@ -13,7 +13,6 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
     @track carregouDados = false;
     @track foraComunidade = false;
 
-
     @track checkIn;
     @track checkOut;
     @api informacoesDaReserva;
@@ -116,7 +115,7 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         const hospedeAEntrarDaReserva = [];
 
         for (const [chave, valor] of Object.entries(this.hospedeASairDaReservaObject)) {
-            hospedeAEntrarDaReserva.push({[chave]: valor}); // Cria um Map<String><String>
+            hospedeAEntrarDaReserva.push({[chave.trim()]: valor}); // Cria um Map<String><String>
         }
 
         if(hospedeAEntrarDaReserva.length == 0) {

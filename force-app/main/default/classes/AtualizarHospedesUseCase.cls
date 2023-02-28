@@ -22,34 +22,50 @@ public without sharing class AtualizarHospedesUseCase {
         this.contactRepository = new ContactRepository();
         this.caseFactory = new CaseFactory();
         this.logIntegracoes = new Log();
-        this.alterarReservaOmnibeesUseCase = new AlterarReservaOmnibeesUseCase(new DisponibilidadeHoteisOmnibeesCallout(logIntegracoes), 
-                                                                                  new ObterReservaOmnibeesCallout(logIntegracoes), 
-                                                                                  new AlterarReservaOmnibeesCallout(logIntegracoes));
+        this.alterarReservaOmnibeesUseCase = new AlterarReservaOmnibeesUseCase (
+            new DisponibilidadeHoteisOmnibeesCallout(logIntegracoes), 
+            new ObterReservaOmnibeesCallout(logIntegracoes), 
+            new AlterarReservaOmnibeesCallout(logIntegracoes),
+            new PesquisarHoteisCalloutOmnibees(logIntegracoes)
+        );
     }
-    
+
     public String atualizar() {
         try{
-            /*
-            **Integrações pausadas momentaneamente pela US2532010**
+            AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
 
-            AlterarReservaOmnibeesCallout.Entrada entradaParaEfetivacaoDaAlteracao = alterarReservaOmnibeesUseCase.iniciarAlteracao(obterEntradaParaAlteracao());
+            AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = this.alterarReservaOmnibeesUseCase.obterReserva(entradaDaUseCase);
+
+            AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = alterarReservaOmnibeesUseCase.obterDisponibilidade(entradaDaUseCase);
+
+            if(tarifasForamAlteradas(obterReservaResponse, disponibilidadeResponse)) {
+                throw new AlterarReservaOmnibeesUseCase.AlterarReservaOmnibeesUseCaseException (
+                    'Não foi possível prosseguir com a alteração pois as tarifas foram alteradas'
+                );
+            }
+
+            AlterarReservaOmnibeesCallout.Entrada entradaParaEfetivacaoDaAlteracao = alterarReservaOmnibeesUseCase.iniciarAlteracao (
+                entradaDaUseCase,
+                obterReservaResponse,
+                null //não é necessário montar novos RoomRates em alteração de hóspedes
+            );
+
             Boolean confirmarAlteracao = true;
             alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
-            */
-            
+
             List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
-            
+
             if(this.entrada.isCommunity) {
                 Id contaId = userRepository.obterUsuarioLogado().AccountId;
                 Contact contato = contactRepository.obterContatoPrincipalDa(contaId);
                 Protocolo__c protocolo = geraProtocolo(contaId, contato);
                 this.protocoloRepository.cadastrar(protocolo);
                 Administracao_de_Assuntos__c assunto = administracaodeAssuntosRepository.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.ADICIONAR_OU_ALTERAR_HOSPEDES);
-                
+
                 Case casoCriado = caseFactory.criarCasoDeAlteracaoHospede(contaId, protocolo.Id, assunto.Id, CasoTipoDeRegistro.GERAL, contato.Id);
                 this.caseRepository.cadastrar(casoCriado);
             }
-            
+
             List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
             for(Hospede__c hospede : hospedesParaAtualizar){
                 hospede.Name = entrada.nomesAlterados.get(hospede.Name);
@@ -61,11 +77,65 @@ public without sharing class AtualizarHospedesUseCase {
             }
 
             this.logIntegracoes.salvar();
+
+            enviarVoucher(this.entrada.idResgate);
+
             return MSG_SUCESSO;
+
         }catch(Exception ex) {
             this.logIntegracoes.salvar();
             new Log().excecao(ex);
             return MSG_FALHA;
+        }
+    }
+
+    private Boolean tarifasForamAlteradas (
+        AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse,
+        AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse 
+    ) {
+        Map<String, OmnibeesData.RoomRate> roomRatesGetBookingsMap = mapearRoomRates(obterReservaResponse.obterRoomStays());
+        Map<String, OmnibeesData.RoomRate> roomRatesHotelAvailMap = mapearRoomRates(disponibilidadeResponse.obterEstadiaEmQuartos());
+
+        List<OmnibeesData.RoomRate> tarifasCorrespondentes = new List<OmnibeesData.RoomRate>();
+        for(OmnibeesData.RoomRate tarifa: roomRatesHotelAvailMap.values()) {
+            if(roomRatesGetBookingsMap.containsKey(montarChaveDoMapaDeRoomRates(tarifa))) {
+                tarifasCorrespondentes.add(tarifa);
+            }
+        }
+
+        return tarifasCorrespondentes.size() != roomRatesGetBookingsMap.values().size();
+    }
+
+    private Map<String, OmnibeesData.RoomRate> mapearRoomRates(List<OmnibeesData.RoomStay> roomStays) {
+        Map<String, OmnibeesData.RoomRate> mapRoomRate = new Map<String, OmnibeesData.RoomRate>();
+
+        for(OmnibeesData.RoomStay quarto : roomStays) {
+            for(OmnibeesData.RoomRate tarifa : quarto.RoomRates) {
+                mapRoomRate.put(montarChaveDoMapaDeRoomRates(tarifa), tarifa);
+            }
+        }
+
+        return mapRoomRate;
+    }
+
+    private static String montarChaveDoMapaDeRoomRates(OmnibeesData.RoomRate tarifa) {
+        return String.valueOf(tarifa.RoomID + '_' + tarifa.RatePlanID + '_' + tarifa.Total.AmountAfterTax);
+    }
+
+    @future(callout=true)
+    public static void enviarVoucher(Id resgateId) {
+        try {
+            ResgateRepository resgateRepo = new ResgateRepository();
+            Resgate__c resgate = resgateRepo.obterPorId(resgateId);
+            Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate)).enviar();
+            System.debug('enviado com sucesso > '+ enviadoComSucesso);
+            if(enviadoComSucesso) {
+                resgate.Data_de_envio_do_voucher__c = Datetime.now();
+                resgateRepo.atualizar(resgate);
+            }
+        }
+        catch (Exception ex) {
+            new Log().excecao(ex);
         }
     }
 
@@ -78,6 +148,7 @@ public without sharing class AtualizarHospedesUseCase {
         entrada.hospedesNomeados = this.entrada.hospedesNomeados;
         entrada.numeroDaReserva = this.entrada.numeroDaReserva;
         entrada.numeroDoQuarto = this.entrada.numeroDoQuarto;
+        entrada.nomesAlterados = this.entrada.nomesAlterados;
         return entrada;
     }
 
