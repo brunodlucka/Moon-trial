@@ -2,7 +2,7 @@
   @description       : 
   @author            : ChangeMeIn@UserSettingsUnder.SFDoc
   @group             : 
-  @last modified on  : 02-22-2023
+  @last modified on  : 02-24-2023
   @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
 -->
 <template>
@@ -123,14 +123,13 @@
                                 <div class="slds-truncate slds-text-align_center tabelaHead"
                                      title="Diárias Selecionadas">
                                     <div class="myFontAwesome">
-                                        <div class="slds-p-around_medium lgc-bg">
-                                            &nbsp;
-                                            <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
-                                            &nbsp;
-
+                                        <div class="slds-p-around_medium lgc-bg" style="display: flex">
+                                            <span style="padding-top: 3px;  padding-right: 3px">
+                                                <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                                            </span>
                                             <lightning-helptext arrowposition="top-right"
-                                                                content="Selecione as diárias para pagamento da sua reserva."></lightning-helptext>
-                                           
+                                                                content="Selecione as diárias para pagamento da sua reserva.">
+                                            </lightning-helptext>
                                         </div>
                                     </div>
                                 </div>
@@ -139,12 +138,13 @@
                                 <div class="slds-truncate slds-text-align_center tabelaHead"
                                      title="Pontos equivalentes">
                                     <div class="myFontAwesome">
-                                         <div class="slds-p-around_medium lgc-bg">
-                                            <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
-                                            &nbsp;
-                                                 <lightning-helptext arrowposition="top-right"
-                                                                     content="Pontos ilustrativos usados para conversão do saldo.">
-                                                 </lightning-helptext>
+                                        <div class="slds-p-around_medium lgc-bg" style="display: flex">
+                                            <span style="padding-top: 3px; padding-right: 3px">
+                                                <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
+                                            </span>
+                                             <lightning-helptext  arrowposition="top-right"
+                                                                 content="Pontos ilustrativos usados para conversão do saldo.">
+                                             </lightning-helptext>
                                         </div>
                                     </div>
                                 </div>
