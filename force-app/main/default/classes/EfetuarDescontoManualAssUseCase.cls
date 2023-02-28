@@ -2,7 +2,7 @@ public class EfetuarDescontoManualAssUseCase {
     static final String ASSUNTO = Label.assuntoEmailDescontoManual;
     static final String MODELO_EMAIL = 'ModeloDeEmailDescontoManual';
 
-    private Decimal amount;
+    private Decimal valorResgatado;
     Parametros parametros;
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallout;
     ReconciliacaoSAPCallOut reconciliacaoSAPCallOut;
@@ -81,13 +81,13 @@ public class EfetuarDescontoManualAssUseCase {
         return String.format(modelo.Body.toString(), new List<String> {
             this.caso.Account.Name,
                 this.caso.Protocolo__r.Name,
-                obterAmount().format(),
+                obterValorResgatado().format(),
                 this.parametros.ciclosDescontados.format()
                 });
     }
 
     private void persistirDescontoNaAssinatura() {
-        this.assinatura.SBQQ__Discount__c = ((obterAmount() / this.assinatura.Valor_Total_Liquido_da_Assinatura__c * 100)).setScale(2);
+        this.assinatura.SBQQ__Discount__c = ((obterValorResgatado() / this.assinatura.Valor_Total_Liquido_da_Assinatura__c * 100)).setScale(2);
         this.subRepo.atualizar(this.assinatura);
     }
 
@@ -98,7 +98,7 @@ public class EfetuarDescontoManualAssUseCase {
     private ComandoReconciliacao montarComando() {
         ComandoReconciliacao comando = new ComandoReconciliacao();
         comando.shortName = this.caso.Account.Id_SAP__c;
-        comando.reconcileAmount = obterAmount();
+        comando.reconcileAmount = obterValorResgatado();
 
         /*Parcela Única*/        
         String srcObjAbsParcelaUnica = this.assinatura.SBQQ__OriginalQuoteLine__r?.DocEntry__c;        
@@ -145,7 +145,7 @@ public class EfetuarDescontoManualAssUseCase {
         ResgateDeCreditoFactory.ParametrosResgateCredito param = new ResgateDeCreditoFactory.ParametrosResgateCredito();
         param.cartaCredito = this.cartaCredito;
         param.resgate = resgate;
-        param.valorResgatado = obterAmount();
+        param.valorResgatado = obterValorResgatado();
         Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCreditoParaDescontoManual(param);
         this.resgateCreditoRepo.cadastrar(resgateCredito);
     }
@@ -161,19 +161,24 @@ public class EfetuarDescontoManualAssUseCase {
         return discount;
     }
 
+    @testVisible
     private Decimal obterAmount() {
-        if(amount != null && amount > 0)
-            return amount;
+        return obterValorResgatado() / this.parametros.ciclosDescontados;
+    }
+
+    private Decimal obterValorResgatado() {
+        if(valorResgatado != null && valorResgatado > 0)
+            return valorResgatado;
 
         Decimal descontoRateadoPorCiclo = (this.parametros.valorCartaCredito / this.parametros.ciclosDescontados).setScale(2);
         
         if(descontoRateadoPorCiclo <= this.parametros.valorProximaMensalidade){
-            amount = this.parametros.valorCartaCredito;
+            valorResgatado = this.parametros.valorCartaCredito;
         }
-        else if (this.parametros.valorProximaMensalidade > 0 && descontoRateadoPorCiclo > this.parametros.valorProximaMensalidade){
-            amount = this.parametros.valorProximaMensalidade * this.parametros.ciclosDescontados;
+        else if (descontoRateadoPorCiclo > this.parametros.valorProximaMensalidade){
+            valorResgatado = this.parametros.valorProximaMensalidade * this.parametros.ciclosDescontados;
         }
-        return amount;
+        return valorResgatado;
     }
 
     private void efetuarDescontoNaVindi(DescontoAssinaturaVindiCallout.Discount discount) {

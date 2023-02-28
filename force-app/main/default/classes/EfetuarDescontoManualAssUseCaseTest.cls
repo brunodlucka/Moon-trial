@@ -83,7 +83,8 @@ public class EfetuarDescontoManualAssUseCaseTest {
         parametros.ciclosDescontados = 4;
 
         Test.startTest();
-        new EfetuarDescontoManualAssUseCase(parametros).iniciar();
+        EfetuarDescontoManualAssUseCase useCase = new EfetuarDescontoManualAssUseCase(parametros);
+        useCase.iniciar();
         Integer quantidadeDeCalloutEnviados = Limits.getCallouts();
         Test.stopTest();
 
@@ -91,15 +92,15 @@ public class EfetuarDescontoManualAssUseCaseTest {
         caso = TestUtils.obterPrimeiroCasoEncontrado();
         Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
         Resgate_de_Credito__c resgateDeCredito = TestUtils.obterPrimeiroResgateDeCreditoEncontrado();
-        List<Log__c> logs = [SELECT Id, Tipo__c, Excecao__c, Dados_Requisicao__c, Dados_Resposta__c FROM Log__c];
 
+        
         System.assertEquals(35.71, assinatura.SBQQ__Discount__c);
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status);
 
         System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, resgate.RecordTypeId);
         System.assertEquals(ResgatePickListsValues.CONCLUIDO, resgate.Status__c);
         System.assertEquals(4, resgate.Quantidade_de_ciclos_descontados__c);
-
+		System.assertEquals(125.00, useCase.obterAmount(),'O desconto rateado entre os ciclos descontados enviado a Vindi deveria ser de R$125,00');
         System.assertEquals(500, resgateDeCredito.Valor_resgatado__c);
         System.assertEquals(resgate.Id, resgateDeCredito.Resgate__c);
 
