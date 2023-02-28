@@ -7,13 +7,10 @@ public class ConsultarDestinosUseCase {
     }
 
     public DetalhesSinonimosDTO consultarSinonimos (String nomeSinonimo) {
-        System.Debug('nomeSinonimo>>>'+nomeSinonimo);
         List<Sinonimo__c> sinonimos = sinonimoRepo.obterSinonimosPrincipaisPor(nomeSinonimo);
-        System.Debug('sinonimos>>>'+sinonimos);
         DetalhesSinonimosDTO detalhesSinonimos = new DetalhesSinonimosDTO();
         detalhesSinonimos.converterDa(sinonimos);
 
-        System.Debug('detalhesSinonimos>>'+detalhesSinonimos);
         return detalhesSinonimos;
     }
 
@@ -52,8 +49,6 @@ public class ConsultarDestinosUseCase {
                     sinonimoDTO.nomeEstado = sinonimo.Administracao_Hotelaria__r.Estado_Omnibees__c;
                     sinonimoDTO.nomePais = sinonimo.Administracao_Hotelaria__r.Pais_Omnibees__c;
                 }
-                
-                
 
                 this.destinos.add(sinonimoDTO);
             }

@@ -1,3 +1,5 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
 <template>
     <div class="left">
         <div class="slds-form-element__control">
@@ -5,11 +7,34 @@
                         <div data-id="listboxOptions"
                             class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aria-expanded="true"
                             aria-haspopup="listbox" role="combobox">
-                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
                                 role="none">
-                                 <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left inputDestino">
+                                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right inputDestino">
                                     <lightning-icon size="x-small" class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default iconeDestino" icon-name="utility:checkin"></lightning-icon>
-                                    <input type="text" class="slds-input margin inputDestino iconeDestino h-35" data-id="destino" id="date-input-id-1"  aria-controls="listboxOptions"  value={nomePesquisado} onkeyup={handleChangeDestino} placeholder="Hotel ou Cidade" />
+                                    <input type="text" 
+                                            class="slds-input margin inputDestino iconeDestino h-35" 
+                                            data-id="destino" id="date-input-id-1"  
+                                            aria-controls="listboxOptions"  
+                                            value={nomePesquisado} 
+                                            onkeyup={handleChangeDestino} 
+                                            onblur={handleOnBlur}
+                                            placeholder="Hotel ou Cidade" 
+                                    />
+                                    <div class="slds-input__icon-group slds-input__icon-group_right mr-3">
+                                        <div role="status" class=" loader slds-spinner slds-spinner_brand slds-spinner_x-small slds-input__spinner">
+                                            <span class="slds-assistive-text">Carregando</span>
+                                            <div class="slds-spinner__dot-a"></div>
+                                            <div class="slds-spinner__dot-b"></div>
+                                        </div>
+                                        <div>
+                                            <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right" 
+                                                    title="Limpar" onclick={limparPesquisa}>
+                                                <lightning-icon size="x-small" 
+                                                                icon-name="utility:clear">
+                                                </lightning-icon>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <template if:true={destinosVisiveis}>
