@@ -25,7 +25,7 @@ export default class ConsultarDestino extends LightningElement {
         Promise.all([
             loadStyle(this, lightningIconCSS)
         ]);
-        this.verificaDestinoSelecionado();
+        // this.verificaDestinoSelecionado();
     }
 
     connectedCallback() {
@@ -42,7 +42,7 @@ export default class ConsultarDestino extends LightningElement {
             this.mudarDestinoSelecionado(true);
         }
     }
-    
+
     close() {
         this.destinosVisiveis = false;
         if(!this.isDestinoSelecionado() && this.nomePesquisado == null) {
@@ -51,7 +51,7 @@ export default class ConsultarDestino extends LightningElement {
             this.mudarDestinoSelecionado(false);
         }
     }
-    
+
     disconnectedCallback() {
         this.removerEventoDeFechamentoDoMenu();
     }
@@ -70,7 +70,7 @@ export default class ConsultarDestino extends LightningElement {
         this.listDestinos = result.destinos;
         if(this.exibirListBoxHotelCidade){
             this.destinosVisiveis = true;
-            this.template.querySelector("[data-id=listboxOptions]").classList.add("slds-is-open");
+            this.exibirListBoxOptions();
         }
 
         let listDestinosAux = [];
@@ -97,7 +97,20 @@ export default class ConsultarDestino extends LightningElement {
                 console.error('error',error);
             }).finally(()=>{
                 this.exibirListBoxHotelCidade = true;
+                this.removerLoader();
             })
+    }
+
+    obterLoader() {
+        return this.template.querySelector('.loader');
+    }
+
+    exibirLoader() {
+        this.obterLoader().classList.add('show');
+    }
+
+    removerLoader() {
+        this.obterLoader().classList.remove('show');
     }
 
     isInputValidoParaPesquisa(element) {
@@ -105,9 +118,11 @@ export default class ConsultarDestino extends LightningElement {
     }
 
     executarBusca(element){
+        this.exibirLoader();
+        console.log('Mostrar spinner? ' + this.mostrarSpinner);
         clearTimeout(this.timeoutId);
         this.nomePesquisado = element.target.value;
-        this.timeoutId = setTimeout(this.buscarDestinos.bind(this), 1000, element.target.value); // Adjust as necessary
+        this.timeoutId = setTimeout(this.buscarDestinos.bind(this), 200, element.target.value); // Adjust as necessary
     }
 
     elementoFilhoFoiClicado(event) {
@@ -119,7 +134,16 @@ export default class ConsultarDestino extends LightningElement {
         this.nomePesquisado = element.target.value;
         this.listDestinos = [];
         this.listDestinosExibicao = this.listDestinos;
-        this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
+        this.esconderListBoxOptions();
+        this.removerLoader();
+    }
+
+    limparPesquisa() {
+        this.nomePesquisado = "";
+        this.listDestinos = [];
+        this.listDestinosExibicao = [];
+        this.esconderListBoxOptions();
+        this.removerLoader();
     }
 
     mudarDestinoSelecionado(status){
@@ -130,9 +154,23 @@ export default class ConsultarDestino extends LightningElement {
         return this.destinoSelecionado === true;
     }
 
+    async handleOnBlur() {
+        if(!this.listDestinosExibicao) {return;}
+        if(this.isDestinoSelecionado()) {return;}
+
+        this.nomePesquisado = this.listDestinos[0].nomePadrao;
+
+        this.inputDestino = await Promise.resolve(this.montarRetornoDestino(this.listDestinos[0]));
+
+        this.esconderListBoxOptions();
+
+        this.enviarInputDestino();
+        this.mudarDestinoSelecionado(true);
+    }
+
     async handleChangeDestino(element)
     {
-        if(this.isDestinoSelecionado() && this.nomePesquisado == ""){
+        if(this.isDestinoSelecionado()){
             this.mudarDestinoSelecionado(false);
         }
         if(this.isInputValidoParaPesquisa(element))
@@ -144,36 +182,57 @@ export default class ConsultarDestino extends LightningElement {
         }
     }
 
+    obterListBoxOptions() {
+        return this.template.querySelector("[data-id=listboxOptions]");
+    }
+
+    esconderListBoxOptions() {
+        this.obterListBoxOptions().classList.remove("slds-is-open");
+    }
+
+    exibirListBoxOptions() {
+        this.obterListBoxOptions().classList.add("slds-is-open");
+    }
+
     async verificarExistencia(event){
         let retorno;
-        this.template.querySelector("[data-id=listboxOptions]").classList.remove("slds-is-open");
+        this.esconderListBoxOptions();
         this.nomePesquisado = event.currentTarget.dataset.control;
         this.listDestinos.forEach((destino) => {
             if(event.currentTarget.dataset.id  === destino.id) {
-                if(destino.tipoRegistro === 'Cidades') {
-                    retorno = new Cidade(destino.cidadeId, destino.estadoId, destino.paisId, destino.nomeApiTipoRegistro, destino.nome);
-                } else if(destino.tipoRegistro === 'Hotéis') {
-                    retorno = new Hotel(destino.cidadeId, destino.estadoId, destino.paisId, destino.hotelId, destino.nomeApiTipoRegistro, destino.nome);
-                }
-
+                retorno = this.montarRetornoDestino(destino);
             }
         })
 
         return await Promise.resolve(retorno);
     }
 
-    enviarInputDestino(inputDestino){
+    montarRetornoDestino(destino) {
+        let retorno;
+
+        if(destino.tipoRegistro === 'Cidades') {
+            retorno = new Cidade(destino.cidadeId, destino.estadoId, destino.paisId, destino.nomeApiTipoRegistro, destino.nome);
+        } else if(destino.tipoRegistro === 'Hotéis') {
+            retorno = new Hotel(destino.cidadeId, destino.estadoId, destino.paisId, destino.hotelId, destino.nomeApiTipoRegistro, destino.nome);
+        }
+
+        return retorno;
+    }
+
+    enviarInputDestino(){
         const newEvent = new CustomEvent('inputdestino',{
             detail: {
-                inputDestino : inputDestino
+                inputDestino : this.inputDestino
             }
         });
         this.dispatchEvent(newEvent);
     }
 
+    inputDestino;
+
     async handleSelectedDestino(event) {
-        let retorno = await this.verificarExistencia(event);
-        this.enviarInputDestino(retorno);
+        this.inputDestino = await this.verificarExistencia(event);
+        this.enviarInputDestino();
         this.mudarDestinoSelecionado(true);
     }
 }

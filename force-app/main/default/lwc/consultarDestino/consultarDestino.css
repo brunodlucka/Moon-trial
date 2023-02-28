@@ -17,3 +17,15 @@
 .h-35 {
     height: 35px;
 }
+
+.mr-3 {
+    margin-right: 3px;
+}
+
+.loader{
+    opacity: 0;
+}
+
+.loader.show {
+    opacity: 1;
+}
