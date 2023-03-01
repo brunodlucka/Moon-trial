@@ -170,9 +170,11 @@ public class GerenciaFaturaVindiUseCase {
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
                     DateTime dataVencimento = charge?.due_at;
                     fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
+
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
-                    } else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
+                    } 
+                    else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
                         /* a Vindi não recomenda Reissue para cobranças em status processing, porém foi validado pelo PO */
                         fatura.idCobrancaAberta = charge?.id;
                         fatura.urlBoleto = charge?.print_url;
@@ -193,6 +195,13 @@ public class GerenciaFaturaVindiUseCase {
                         
                         if(dataVencimento != null && dataVencimento.date() <= Date.today()) {
                             fatura.permiteGerarBoletoPeloCliente = true;
+                        }
+
+                        // se o cliente é debito e a data de emissão de boleto é inferior ou igual a data de vencimento daquela cobrança,
+                        // então a cobrança está em processamento bancário e deve-se exibir a mensagem de alerta para o atendente
+
+                        if(charge.isDebitoEmConta() && dataVencimento != null && dataVencimento.date() >= Date.today()) {
+                            fatura.cobrancaEmProcessamentoBancario = true;
                         }
                     }
                 }
@@ -230,6 +239,7 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public Boolean faturaCancelada {get; set;}
         @AuraEnabled public Boolean permiteGerarBoletoPeloAtendente {get; set;}
         @AuraEnabled public Boolean permiteGerarBoletoPeloCliente {get; set;}
+        @AuraEnabled public Boolean cobrancaEmProcessamentoBancario {get; set;}
         Map<String, String> statusMap = new Map<String,String>
         {
             'paid' => 'Paga',
@@ -251,6 +261,7 @@ public class GerenciaFaturaVindiUseCase {
             faturaCancelada = false;
             permiteGerarBoletoPeloAtendente = false;
             permiteGerarBoletoPeloCliente = false;
+            cobrancaEmProcessamentoBancario = false;
             produtos = new List<ProdutoDTO>();
         }
 

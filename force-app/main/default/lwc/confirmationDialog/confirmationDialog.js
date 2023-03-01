@@ -9,6 +9,19 @@ export default class ConfirmationDialog extends LightningElement {
     @api cancelLabel; //cancel button label
     @api showCancelButton; //cancel button label
     @api originalMessage; //any event/message/detail to be published back to the parent component
+    @api textAlign;
+
+    renderedCallback() {
+        this.preencherAlinhamento();
+    }
+
+    preencherAlinhamento() {
+        if(!this.textAlign) {return;}
+
+        const documento = this.template.querySelector(".alinhamento");
+        if(!documento) {return;}
+        documento.style = `text-align: ${this.textAlign};`;
+    }
 
     //handles button clicks
     handleClick(event){
