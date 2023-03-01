@@ -11,9 +11,15 @@ import templateMobile from './consultaFaturaVindiMobile.html';
 import { copyTextToClipboard } from 'c/utils';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import successAnimation from '@salesforce/resourceUrl/successAnimation';
+import msgConfirmarGeracaoBoleto from '@salesforce/label/c.msgConfirmarGeracaoBoleto';
+import msgAlertaCobrancaDuplicada from '@salesforce/label/c.msgAlertaCobrancaDuplicada';
 
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado";
+// const CONFIRMAR_GERACAO_BOLETO_MSG = "Confirmar geração de boleto para pagamento desta fatura?";
+// const CONFIRMAR_GERACAO_BOLETO_MSG = msgConfirmarGeracaoBoleto;
+// const ALERTA_COBRANCA_DUPLICADA_MSG = "Essa parcela já está em processamento bancário. Emitir um novo boleto pode gerar uma cobrança duplicada.";
+// const ALERTA_COBRANCA_DUPLICADA_MSG = msgAlertaCobrancaDuplicada;
 const OPEN_CONFIRMATION = 'openConfirmation';
 const BOLETO = 'bank_slip';
 const CONFIRM_MODAL = 'confirmModal';
@@ -49,6 +55,11 @@ export default class ConsultaFaturaVindi extends LightningElement {
     @track displayMessage;
     @track showCancelButton = true;
     isCommunity;
+    @track msgGeracaoBoleto;
+
+    labels = {
+        msgConfirmarGeracaoBoleto, msgAlertaCobrancaDuplicada
+    };
 
     // Somente mobile
     @track exibirListagemDeFaturas = true;
@@ -136,30 +147,47 @@ export default class ConsultaFaturaVindi extends LightningElement {
     }
 
     handleClick(event){
-        if(event.target.name === OPEN_CONFIRMATION) {
-            this.idCobrancaSelecionado = event.target.dataset.cobranca;
-            if(event.target.dataset.formapagamento == BOLETO) {
-                this.exibirDetalhesDaFatura = false;
-                this.exibirListagemDeFaturas = false;
-                this.mostrarAcao = true;
-                this.preencherInformacoesDaCobranca(event);
-            }
-            else {
-                this.isDialogConfirmacaoVisible = true;
-            }
-        }
-        else if(event.target.name === CONFIRM_MODAL) {
-            if(event.detail !== 1) {
-                if(event.detail.status === CONFIRMAR) {
-                    this.isDialogConfirmacaoVisible = false;
-                    this.reemitirCobranca();
+        try {
+            if(event.target.name === OPEN_CONFIRMATION) {
+                this.preencherMensagemDeGeracaoDeBoleto(event.target.dataset.faturaid);
+
+                this.idCobrancaSelecionado = event.target.dataset.cobranca;
+                if(event.target.dataset.formapagamento == BOLETO) {
+                    this.exibirDetalhesDaFatura = false;
+                    this.exibirListagemDeFaturas = false;
+                    this.mostrarAcao = true;
+                    this.preencherInformacoesDaCobranca(event);
                 }
-                else if(event.detail.status === CANCELAR){
-                    this.idCobrancaSelecionado = '';
+                else {
+                    this.isDialogConfirmacaoVisible = true;
                 }
             }
-            this.isDialogConfirmacaoVisible = false;
+            else if(event.target.name === CONFIRM_MODAL) {
+                if(event.detail !== 1) {
+                    if(event.detail.status === CONFIRMAR) {
+                        this.isDialogConfirmacaoVisible = false;
+                        this.reemitirCobranca();
+                    }
+                    else if(event.detail.status === CANCELAR){
+                        this.idCobrancaSelecionado = '';
+                    }
+                }
+                this.isDialogConfirmacaoVisible = false;
+            }
+        } catch (error) {
+            console.error(error);
         }
+    }
+
+    preencherMensagemDeGeracaoDeBoleto(faturaId) {
+        let fatura = this.detalhesFatura.faturas.find(fatura => fatura.id == faturaId);
+
+        if(fatura.cobrancaEmProcessamentoBancario && !this.isCommunity) {
+            this.msgGeracaoBoleto = this.labels.msgAlertaCobrancaDuplicada + ' ' + this.labels.msgConfirmarGeracaoBoleto;
+            return;
+        }
+
+        this.msgGeracaoBoleto = this.labels.msgConfirmarGeracaoBoleto;
     }
 
     preencherInformacoesDaCobranca(event) {
