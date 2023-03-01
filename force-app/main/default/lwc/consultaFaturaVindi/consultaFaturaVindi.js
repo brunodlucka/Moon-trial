@@ -16,10 +16,6 @@ import msgAlertaCobrancaDuplicada from '@salesforce/label/c.msgAlertaCobrancaDup
 
 
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado";
-// const CONFIRMAR_GERACAO_BOLETO_MSG = "Confirmar geração de boleto para pagamento desta fatura?";
-// const CONFIRMAR_GERACAO_BOLETO_MSG = msgConfirmarGeracaoBoleto;
-// const ALERTA_COBRANCA_DUPLICADA_MSG = "Essa parcela já está em processamento bancário. Emitir um novo boleto pode gerar uma cobrança duplicada.";
-// const ALERTA_COBRANCA_DUPLICADA_MSG = msgAlertaCobrancaDuplicada;
 const OPEN_CONFIRMATION = 'openConfirmation';
 const BOLETO = 'bank_slip';
 const CONFIRM_MODAL = 'confirmModal';
