@@ -48,6 +48,7 @@ export default class ConsultaFaturaVindi extends LightningElement {
     @track originalMessage;
     @track displayMessage;
     @track showCancelButton = true;
+    isCommunity;
 
     // Somente mobile
     @track exibirListagemDeFaturas = true;
@@ -66,11 +67,16 @@ export default class ConsultaFaturaVindi extends LightningElement {
     }
 
     async connectedCallback() {
-        if(this.accountId){
-            this.recordId = await obterContratoPaiDaConta({'idConta' : this.accountId});
+        try{
+            this.isCommunity = this.recordId == null;
+            if(this.accountId){
+                this.recordId = await obterContratoPaiDaConta({'idConta' : this.accountId});
+            }
+            this.consultarFaturas();
+            this.exibirListagemDeFaturas = true;
+        }catch(ex){
+            console.error(ex);
         }
-        this.consultarFaturas();
-        this.exibirListagemDeFaturas = true;
     }
 
     renderedCallback() {
