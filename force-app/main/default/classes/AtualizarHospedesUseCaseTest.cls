@@ -152,18 +152,47 @@ public class AtualizarHospedesUseCaseTest {
     }
 
     @isTest
-    static void deveAlterarNomeDosHospedesTest() {
+    static void deveAlterarNomeDosHospedesPelaComunidadeTest() {
         multiStaticMockResource();
         AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         entrada.idResgate = resgate.Id;
         entrada.isCommunity = true;
+        entrada.alterarDatas = false;
+
         User u = [SELECT id, AccountId FROM User WHERE Username = 'testsf2vjkf2@invalidtest.com'];
+
         Test.startTest();
         System.runAs(u){
             new AtualizarHospedesUseCase(entrada).atualizar();
         }
         Test.stopTest();
+
+        List<String> nomes = new List<String> {
+            'Joãozinho Souza alterado',
+            'Mariazinha Souza alterado',
+            'Pedrinho Souza alterado',
+            'Vasquinho Souza alterado'
+        };
+        List<Hospede__c> hospedes = [SELECT Id FROM Hospede__c WHERE Name Like :nomes AND Resgate__c =: resgate.Id];
+        System.assertEquals(4, hospedes.size());
+        List<Case> casos = [SELECT Id FROM Case];
+        System.assertEquals(2, casos.size());
+    }
+
+    @isTest
+    static void deveAlterarNomeDosHospedesPeloConsoleDeAtendimentoTest() {
+        multiStaticMockResource();
+        AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        entrada.idResgate = resgate.Id;
+        entrada.isCommunity = false;
+        entrada.alterarDatas = false;
+
+        Test.startTest();
+        new AtualizarHospedesUseCase(entrada).atualizar();
+        Test.stopTest();
+
         List<String> nomes = new List<String> {
             'Joãozinho Souza alterado',
             'Mariazinha Souza alterado',
