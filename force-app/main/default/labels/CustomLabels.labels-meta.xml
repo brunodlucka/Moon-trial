@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtDisclaimerHorariosCheckInCheckOutReserva</fullName>
-        <categories>Voucher de Reserva</categories>
+        <fullName>txtRegulamentoMesConsumidor</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto para disclaimer sobre os horários de check-in e check-out da reserva</shortDescription>
-        <value>Antes da sua hospedagem, confirme diretamente com o hotel o horário de check-in e check-out, pois os mesmos podem ser alterados conforme regras do hotel.</value>
+        <shortDescription>Texto do link do regulamento do mês do consumidor</shortDescription>
+        <value>Li e concordo com o &lt;a href=&quot;https://www.viagensmontreal.com/design/Regulamento_Promo/regulamento_mes_do_consumidor23.pdf&quot; target=&quot;_blank&quot;&gt;Regulamento do Mês do Consumidor 2023&lt;/a&gt;</value>
     </labels>
 </CustomLabels>
