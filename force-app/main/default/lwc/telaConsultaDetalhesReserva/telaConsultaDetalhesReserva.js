@@ -300,9 +300,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     }
 
     isMenorIgualHoje(date) {
-        const today = Date.now;
+        const today = new Date();
         return date <= today;
-      }
+    }
 
     obterDescricaoDeHoteis() {
         obterDescricaoDeHoteis({
