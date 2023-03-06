@@ -84,6 +84,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
             SELECT  Id,
                     Id_do_hotel_Omnibees__c,
                     Email_hotel_Omnibees__c,
+                    Rede_do_hotel_Omnibees__c,
                     Amenidades__c
                 FROM Administracao_Hotelaria__c
                 WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
