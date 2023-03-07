@@ -16,6 +16,7 @@ public without sharing class TestUtils {
         acc.BillingPostalCode = '12345678';
         acc.BillingCity ='São Paulo';
         acc.BillingState = 'SP';
+       // acc.BillingCountry = 'BR';
         acc.Bairro__c = 'Centro';
         acc.Numero_Local__c = '666';
         acc.Codigo_IBGE__c = '3505708';
@@ -343,6 +344,7 @@ public without sharing class TestUtils {
         assinatura.SBQQ__Account__c = conta.Id;
         assinatura.SBQQ__Contract__c = contrato.Id;
         assinatura.SBQQ__QuoteLine__c = linhaCotacao.Id;
+        assinatura.SBQQ__OriginalQuoteLine__c = linhaCotacao.Id;
         assinatura.SBQQ__Product__c = produto.Id;
         assinatura.SBQQ__Quantity__c = linhaCotacao.SBQQ__Quantity__c;
         assinatura.Status__c = 'Ativo';
