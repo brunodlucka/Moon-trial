@@ -58,7 +58,7 @@ public class PedidoSAPCallout extends BaseCallOut {
     public class PedidoResponse {
         public List<Pedido> Value { get; set; }
 
-        public Boolean clienteTemPedidoAberto() {return !value.isEmpty() && Value != null;}
+        public Boolean clienteTemPedidoAberto() {return Value != null && !Value.isEmpty();}
     }
 
     public class Pedido {
