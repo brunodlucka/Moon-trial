@@ -34,10 +34,11 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
     }
 
     public void execute(Database.BatchableContext bc, List<Contract> contratos) {
+        Contract contrato;
         try {
             if(contratos.isEmpty()) {return;}
 
-            Contract contrato = contratos.get(0);
+            contrato = contratos.get(0);
             Account conta = this.accountRepo.obterPorId(contrato.AccountId);
 
             String cotacaoId = contrato.SBQQ__Quote__c;
@@ -79,7 +80,10 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
             this.quoteLineRepo.atualizar(linhasCotacao);
 
         } catch (Exception ex) {
-            new Log().excecao(ex);
+            Log logExcecao = new Log();
+            logExcecao.excecaoSemSalvar(ex);
+            logExcecao.setContaId(contrato?.AccountId);
+            logExcecao.salvar();
         }
     }
 
