@@ -3,7 +3,6 @@ public class CalcAntecipacaoParcelasUseCaseTest {
     @IsTest
     public static void deveAnteciparParcelas () {
         Account conta = CalcAntecipacaoParcelasUseCaseFixtures.criarConta();
-
         insert conta;
 
         CalculadoraAntecipacaoDeParcelasUseCase calculadoraAntecipacaoDeParcelasUseCase = new CalculadoraAntecipacaoDeParcelasUseCase(
