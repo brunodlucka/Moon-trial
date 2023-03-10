@@ -31,7 +31,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularCredito() {
-        this.resultado.credito = this.fatura.valorPago;
+        this.resultado.credito = this.assinatura.SBQQ__NetPrice__c * this.diariasAlteradas * this.resultado.cicloAtual / this.resultado.totalCiclos;
     }
 
     protected override void calcularNovaMensalidadeTotal() {

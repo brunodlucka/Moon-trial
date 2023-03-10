@@ -10,10 +10,10 @@ public class MarcarReservaOmnibeesUseCaseTest {
     }
     
     public static Account criarConta () {
-        return new Account(
-            Name = 'John Doe',
-            Celular__c = '11981943816'
-        );
+        Account conta = TestUtils.criarConta(false);
+        conta.Name = 'John Doe';
+        conta.Celular__c = '11981943816';
+        return conta;
     }
 
     public static Case criarCaso (Id idDaConta) {
