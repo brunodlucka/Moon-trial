@@ -56,9 +56,9 @@ public class ContractRepositoryTest {
 
         Test.startTest();
         List<Contract> contratos = new ContractRepository().obterContratosAtivosDa(conta);
+        Test.stopTest();
 
         System.assertEquals(1, contratos.size());
-        Test.stopTest();
     }
     
     @isTest
@@ -72,17 +72,33 @@ public class ContractRepositoryTest {
 
        System.assert(contratos.size() != 0);
     }
-    
-    // @isTest
-    // public static void obterCasosParaCongelamentoPorTest() {
-    //   	Contract contrato = [SELECT ID, Congelamento_realizado__c FROM Contract];
-    //     		 contrato.Congelamento_realizado__c = false;
-    //     update contrato;
-        
-    //     Test.startTest();
-    //     List<Contract> contratosResultado = new ContractRepository().obterCasosParaCongelamentoPor(new List<String>{contrato.Id});
-    //     Test.stopTest();
-        
-    //     System.assertEquals(1, contratosResultado.size());
-    // }
+
+    @isTest
+    public static void obterCasosParaCongelamentoPorIdDaContaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        Contract contrato = [SELECT ID, Data_inicio_congelamento__c FROM Contract];
+        contrato.Data_inicio_congelamento__c = null;
+
+        update contrato;
+
+        Test.startTest();
+        List<Contract> contratosResultado = new ContractRepository().obterCasosParaCongelamentoPor(conta.Id);
+        Test.stopTest();
+
+        System.assertEquals(1, contratosResultado.size());
+    }
+
+    @isTest
+    public static void obterContratosAtivosSemIdAssinaturaSapTest() {
+        Contract contrato = [SELECT Id, SBQQ__Quote__c, Id_Assinatura_SAP__c FROM Contract LIMIT 1];
+        contrato.Id_Assinatura_SAP__c = null;
+        update contrato;
+
+        Test.startTest();
+        List<Contract> contratos = new ContractRepository().obterContratosAtivosSemIdAssinaturaSap();
+        Test.stopTest();
+
+        System.assertEquals(1, contratos.size());
+    }
 }

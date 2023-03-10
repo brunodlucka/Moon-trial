@@ -83,13 +83,18 @@ public class SubscriptionRepositoryTest {
 
     @isTest
     static void obterPorProductItemTest(){
-
         SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
-        SubscriptionRepository repo = new SubscriptionRepository();
 
-        List<SBQQ__Subscription__c> assinaturasResposta = repo.obterPorProductItem(new List<String> {quoteLine.IdVindiItemAssinatura__c});
-        // List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterDoContratoFilho(contratoFilho.Id);
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterPorProductItem(new List<String>{quoteLine.IdVindiItemAssinatura__c});
 
+        System.assert(!assinaturasResposta.isEmpty());
+    }
+
+    @isTest
+    static void obterPorLinhasDeCotacaoTest(){
+        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
+
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterPorLinhasDeCotacao(new Set<Id>{quoteLine.Id});
 
         System.assert(!assinaturasResposta.isEmpty());
     }
