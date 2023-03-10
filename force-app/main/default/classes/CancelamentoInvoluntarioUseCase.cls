@@ -20,10 +20,10 @@ public class CancelamentoInvoluntarioUseCase {
     }
     
     public void iniciar() {
-         List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
-         
-         montarMapas(contratosInadimplentes);
-         enfileirarCancelamento(contratosInadimplentes);
+        List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
+        System.debug('contratosInadimplentes: ' + contratosInadimplentes.size());
+        montarMapas(contratosInadimplentes);
+        enfileirarCancelamento(contratosInadimplentes);
     }
     
     private void enfileirarCancelamento(List<Contrato_Pai__c> contratosInadimplentes) {
@@ -70,24 +70,38 @@ public class CancelamentoInvoluntarioUseCase {
         }
 
         public void execute(QueueableContext context) {
-            CobrancaVindiCallout.ChargeResponse resposta = cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c);
-            
-            if(!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)){
-                List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
-                fecharCasos(casosComFaturaPaga);
-                caseRepo.excluir(casoCancelamento);
-                return;
+            try {
+                CobrancaVindiCallout.ChargeResponse resposta = cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c);
+                
+                if(!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)){
+                    List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
+                    fecharCasos(casosComFaturaPaga);
+                    caseRepo.excluir(casoCancelamento);
+                    return;
+                }
+                
+                cancelar(conta, contratoPai, casoCancelamento);
+            } 
+            catch (Exception ex) {
+                new Log().excecao(ex);
             }
             
-            cancelar(conta, contratoPai, casoCancelamento);
         }
         
         private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
             List<SBQQ__Subscription__c> assinaturasPorConta = assinaturasPorContaMap.get(conta.Id);
             List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta, contratoPai, casoCancelamento);
-            new EfetuarCancelamentoAssinaturaUseCase(parametrosDeCancelamento).iniciar();
-
-            finalizarOperacaoesCancelamento(conta, parametrosDeCancelamento, casoCancelamento);
+            
+            SBQQ.TriggerControl.disable();  //Desabilita as triggers padrao do CPQ que não temos acesso.
+            try {
+                new EfetuarCancelamentoAssinaturaUseCase(parametrosDeCancelamento).iniciar();
+                finalizarOperacaoesCancelamento(conta, parametrosDeCancelamento, casoCancelamento);
+            } 
+            catch (Exception ex) {
+                SBQQ.TriggerControl.enable();
+                throw ex;
+            }
+            SBQQ.TriggerControl.enable();
         }
 
         private void finalizarOperacaoesCancelamento(Account conta, List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametrosDeCancelamento, Case casoCancelamento){
@@ -230,13 +244,22 @@ public class CancelamentoInvoluntarioUseCase {
         private CalculadoraValoresAssinaturaUseCase.Resultado calcularMultas(SBQQ__Subscription__c assinatura, Integer diasAlterados, Integer numAssinaturasAtivas, Date dataAtivacaoContratoPai){
 
             String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+            System.debug('assinaturaVindiId : ' + assinaturaVindiId);
             String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
+            System.debug('produtoVindiId : ' + produtoVindiId);
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
+            System.debug('response : ' + JSON.serialize(response));
             AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
-            System.debug('productItem : ' + productItem);
+            System.debug('productItem : ' + JSON.serialize(productItem));
+            System.debug('productItem.cycles : ' + productItem.cycles);
+            System.debug('assinatura : ' + assinatura);
+            System.debug('diasAlterados : ' + diasAlterados);
+            System.debug('numAssinaturasAtivas : ' + numAssinaturasAtivas);
+            System.debug('dataAtivacaoContratoPai : ' + dataAtivacaoContratoPai);
             CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, diasAlterados, productItem.cycles, numAssinaturasAtivas, dataAtivacaoContratoPai);
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
+            System.debug('resultado : ' + resultado);
             return resultado;
         }        
         
@@ -272,18 +295,25 @@ public class CancelamentoInvoluntarioUseCase {
     }
     
     private void montarMapas(List<Contrato_Pai__c> contratosInadimplentes) {
+        System.debug('Contratos inadimplentes >>>> ' + contratosInadimplentes);
         
         List<Id> contasId = obterAccountIds(contratosInadimplentes);
+        System.debug('contasId >>>> ' + contasId);
+
         this.contaPorIdMap = new Map<Id, Account>(accRepo.obterPorIds(contasId));
+        System.debug('contaPorIdMap >>>> ' + this.contaPorIdMap);
 
         List<Case> casosInadimplentes = caseRepo.obterCasosInadimplentesAbertoPor(contasId);
-
         System.debug('casosInadimplentes: ' + casosInadimplentes.size());
+
         this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
-        
+        System.debug('casosPorContaMap >>>> ' + casosPorContaMap);
+
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPor(contasId);
         system.debug('Todas assinaturas:' + json.serialize(assinaturas));
+
         this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
+        System.debug('casosPorContaMap >>>> ' + this.assinaturasPorContaMap);
     }
     
     private static Map<Id, List<SBQQ__Subscription__c>> obterAssinaturasPorConta(List<SBQQ__Subscription__c> assinaturas) {
