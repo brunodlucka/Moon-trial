@@ -1,3 +1,10 @@
+/**
+     * @author Gabriel Oliveira @ Deloitte
+     * @date 09/03/2023
+     * @description Batch para retentativa de realizar a criação de assinatura (contrato guarda-chuva) no SAP
+     *               para os cenários que falharam no momento da criação do Contrato no Salesforce.
+     */
+
 public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
 
     public void execute(SchedulableContext ctx) {
@@ -10,6 +17,7 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
     ContractRepository contractRepo;
     QuoteRepository quoteRepo;
     QuoteLineRepository quoteLineRepo;
+    SubscriptionRepository subscriptionRepo;
 
     public CriarAssinaturaSAPScheduler() {
         this.log = new Log();
@@ -18,6 +26,7 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
         this.contractRepo = new ContractRepository();
         this.quoteRepo = new QuoteRepository();
         this.quoteLineRepo = new QuoteLineRepository();
+        this.subscriptionRepo = new SubscriptionRepository();
     }
 
     public List<Contract> start(Database.BatchableContext bc) {
@@ -28,45 +37,41 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
         try {
             if(contratos.isEmpty()) {return;}
 
-            // List<Contract> contratosAAtualizar = new  List<Contract>();
-            // List<SBQQ__QuoteLine__c> linhasDeCotacaoAAtualizar = new List<SBQQ__QuoteLine__c>();
-
-            // List<Account> contas = this.accountRepo.obterPorIds(obterContasIds(contratos));
-            // Map<Id,Account> contaPorIdMap = preencherMapaDeContaPorId(contas);
-            // Set<Id> cotacoesIds = obterCotacoesIds(contratos);
-            // List<SBQQ__Quote__c> cotacoes = this.quoteRepo.obterPorIds(cotacoesIds);
-            // Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = preencherMapaDeCotacaoPorId(cotacoes);
-            // List<SBQQ__QuoteLine__c> linhasDasCotacoes = this.quoteLineRepo.obterPorCotacao(converterCotacoesIdsEmListaDeString(cotacoesIds));
-            // System.debug('Todas as linhas do lote >>>> ' + JSON.serialize(linhasDasCotacoes));
-            // Map<SBQQ__Quote__c, List<SBQQ__QuoteLine__c>> linhasPorCotacaoMap = preencherMapaDeLinhasPorCotacao(cotacoes, linhasDasCotacoes);
-
             Contract contrato = contratos.get(0);
-            Account conta = new AccountRepository().obterPorId(contrato.AccountId);
-            SBQQ__Quote__c cotacao = new QuoteRepository().obterPorId(contrato.SBQQ__Quote__c);
-            System.debug('cotacao >>>>>> ' + cotacao);
-            List<SBQQ__QuoteLine__c> linhasCotacao = quoteLineRepo.obterPorCotacao(new List<String>{cotacao.Id});
+            Account conta = this.accountRepo.obterPorId(contrato.AccountId);
 
-            if(!clienteCriadoNoSAP(conta)) {return;}
+            String cotacaoId = contrato.SBQQ__Quote__c;
+
+            if(String.isBlank(cotacaoId)) {
+                throw new GenericException('O contrato ' + contrato.Id + ' não possui o campo SBQQ__Quote__c preenchido.');
+            }
+
+            SBQQ__Quote__c cotacao = this.quoteRepo.obterPorId(cotacaoId);
+            List<SBQQ__QuoteLine__c> linhasCotacao = this.quoteLineRepo.obterPorCotacao(new List<String>{cotacao.Id});
+
+            // Verifica se o id da conta na sub é igual ao id da conta na cotação, pode haver divergencia devido a algum erro de carga
+            List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorLinhasDeCotacao(obterLinhasDeCotacaoIds(linhasCotacao));
+            for(SBQQ__Subscription__c assinatura : assinaturas) {
+                if (idsDeContaDivergentes(contrato, assinatura)) {
+                    throw new GenericException (
+                        'Foi encontrada uma divergência entre o id da conta preenchido no contrato ' 
+                        + contrato.Id + ' e na cotação ' + assinatura.SBQQ__QuoteLine__r.SBQQ__Quote__c + '.'
+                    );
+                }
+            }
+
+            if(!clienteCriadoNoSAP(conta)) {
+                throw new GenericException('A conta ' + conta.Id + ' não consta como inserida no SAP.');
+            }
 
             new CriarAssinaturaSAPUseCase(this.log, this.token, contrato, conta, cotacao, linhasCotacao).iniciar();
 
-            // ItensAssinaturaSAPCallout.ProductItemsResponse productItemsResponse = this.itensAssinaturaSAPCallout.consultarTodosProductItemsDoSAP();
-            // if(productItemsResponse.value != null) {
-            //     AssinaturaSAPCallout.Subscription subscription = new AssinaturaSAPCallout.Subscription().converterItensRecebidosPeloGetDa(linhasCotacao, conta, productItemsResponse, contrato);
-            //     AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = assinaturaSapCallout.cadastrar(subscription);
-            //     contrato.Id_Assinatura_SAP__c = String.valueOf(subscriptionResponse.AgreementNo);
-            // }
-
             if(assinaturaCriadaNoSAP(contrato)) {
-                System.debug('Assinatura criada no SAP');
                 new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, this.log, this.token).iniciar();
             }
 
             this.log.setCotacao(contrato.SBQQ__Quote__c);
             this.log.setContaId(conta.Id);
-
-            // contratosAAtualizar.add(contrato);
-            // linhasDeCotacaoAAtualizar.addAll(linhasCotacao);
 
             this.log.salvar();
 
@@ -82,77 +87,23 @@ public class CriarAssinaturaSAPScheduler implements Schedulable, Database.Batcha
         System.debug('Finalizou batch de criar assinatura no SAP.');
     }
 
-    /* private List<Id> obterContasIds(List<Contract> contratos) {
-        Set<Id> contasIds = new Set<Id>();
-        for(Contract contrato : contratos) {
-            contasIds.add(contrato.AccountId);
-        }
-        return new List<Id>(contasIds);
-    }
-
-    private Map<Id,Account> preencherMapaDeContaPorId(List<Account> contas) {
-        Map<Id,Account> contaPorIdMap = new Map<Id,Account>();
-        for(Account conta : contas) {
-            contaPorIdMap.put(conta.Id, conta);
-        }
-        return contaPorIdMap;
-    }
-
-    private Set<Id> obterCotacoesIds(List<Contract> contratos) {
-        Set<Id> cotacoesIds = new Set<Id>();
-        for(Contract contrato : contratos) {
-            cotacoesIds.add(contrato.SBQQ__Quote__c);
-        }
-        return cotacoesIds;
-    }
-
-    private Map<Id, SBQQ__Quote__c> preencherMapaDeCotacaoPorId(List<SBQQ__Quote__c> cotacoes) {
-        Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = new Map<Id, SBQQ__Quote__c>();
-        for(SBQQ__Quote__c cotacao : cotacoes) {
-            cotacaoPorIdMap.put(cotacao.Id, cotacao);
-        }
-        return cotacaoPorIdMap;
-    }
-
-    private Map<SBQQ__Quote__c, List<SBQQ__QuoteLine__c>> preencherMapaDeLinhasPorCotacao(List<SBQQ__Quote__c> cotacoes, List<SBQQ__QuoteLine__c> linhasCotacao) {
-        Map<SBQQ__Quote__c, List<SBQQ__QuoteLine__c>> linhasPorCotacaoMap = new Map<SBQQ__Quote__c, List<SBQQ__QuoteLine__c>>();
-        for(SBQQ__QuoteLine__c linha : linhasCotacao) {
-            SBQQ__Quote__c cotacao = obterCotacaoDaLinha(cotacoes, linha);
-            if(linhasPorCotacaoMap.containsKey(cotacao)) {
-                linhasPorCotacaoMap.get(cotacao).add(linha);
-            }
-            else {
-                linhasPorCotacaoMap.put(cotacao, new List<SBQQ__QuoteLine__c>{linha});
-            }
-        }
-        return linhasPorCotacaoMap;
-    }
-
-    private SBQQ__Quote__c obterCotacaoDaLinha(List<SBQQ__Quote__c> cotacoes, SBQQ__QuoteLine__c linha) {
-        SBQQ__Quote__c quoteReturn;
-        for(SBQQ__Quote__c cotacao : cotacoes) {
-            if(cotacao.Id == linha.SBQQ__Quote__c) {
-                quoteReturn = cotacao;
-                break;
-            }
-        }
-        return quoteReturn;
-    }
-
-    private List<String> converterCotacoesIdsEmListaDeString(Set<Id> cotacoesIds) {
-        List<String> cotacoesIdsEmString = new List<String>();
-        for(Id cotacaoId : cotacoesIds) {
-            cotacoesIdsEmString.add(cotacaoId);
-        }
-        return cotacoesIdsEmString;
-    } */
-
     private Boolean clienteCriadoNoSAP(Account conta) {
         return conta.Cliente_Inserido_no_SAP__c;
     }
 
     private Boolean assinaturaCriadaNoSAP(Contract contrato) {
-        System.debug('contrato.Id_Assinatura_SAP__c >>>> ' + contrato.Id_Assinatura_SAP__c);
         return contrato.Id_Assinatura_SAP__c != null;
+    }
+
+    private Set<Id> obterLinhasDeCotacaoIds(List<SBQQ__QuoteLine__c> linhasCotacao) {
+        Set<Id> linhasIds = new Set<Id>();
+        for (SBQQ__QuoteLine__c linha : linhasCotacao) {
+            linhasIds.add(linha.Id);
+        }
+        return linhasIds;
+    }
+
+    private Boolean idsDeContaDivergentes(Contract contrato, SBQQ__Subscription__c assinatura) {
+        return contrato.AccountId != assinatura.SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c;
     }
 }

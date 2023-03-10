@@ -146,7 +146,7 @@ public class CriarAssinaturaSAPSchedulerTest {
     }
 
     @isTest
-    public static void cenarioExcecaoTest() {
+    public static void deveLancarExcecaoParaContratoSemCotacaoTest() {
         Contract contrato = obterContrato();
         contrato.SBQQ__Quote__c = null;
         update contrato;
@@ -155,9 +155,48 @@ public class CriarAssinaturaSAPSchedulerTest {
         new CriarAssinaturaSAPScheduler().execute(null);
         Test.stopTest();
 
-        Log__c log = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
 
         Assert.isNotNull(log);
+        Assert.isTrue(log.Excecao__c.contains('Message:O contrato ' + contrato.Id + ' não possui o campo SBQQ__Quote__c preenchido.'));
+    }
+
+    @isTest
+    public static void deveLancarExcecaoQuandoOClienteNaoEstiverInseridoNoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Cliente_Inserido_no_SAP__c = false;
+        update conta;
+
+        Test.startTest();
+        new CriarAssinaturaSAPScheduler().execute(null);
+        Test.stopTest();
+
+        Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+
+        Assert.isNotNull(log);
+        Assert.isTrue(log.Excecao__c.contains('Message:A conta ' + conta.Id + ' não consta como inserida no SAP.'));
+    }
+
+    @isTest
+    public static void deveLancarExcecaoQuandoHouverDivergenciaEntreOsIdsDeContaTest() {
+        SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
+        cotacao.SBQQ__Account__c = '0018B00000KsTMqQAN';
+        update cotacao;
+
+        Contract contrato = obterContrato();
+
+        Test.startTest();
+        new CriarAssinaturaSAPScheduler().execute(null);
+        Test.stopTest();
+
+        Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+
+        Assert.isNotNull(log);
+        Assert.isTrue (
+            log.Excecao__c.contains (
+                'Foi encontrada uma divergencia entre o id da conta preenchido no contrato ' + contrato.Id + ' e na cotação ' + cotacao.Id + '.'
+            )
+        );
     }
 
     private static Contract obterContrato() {

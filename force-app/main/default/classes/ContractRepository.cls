@@ -6,7 +6,6 @@
 
 public class ContractRepository extends AbstractRepository {
 
-   
     public Contract obterPor(String contractId) {
         List<Contract> contratos = [SELECT Id,
                                     AccountId,
