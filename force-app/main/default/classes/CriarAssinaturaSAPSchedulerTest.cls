@@ -190,11 +190,12 @@ public class CriarAssinaturaSAPSchedulerTest {
         Test.stopTest();
 
         Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.debug('log de excecao >>>> ' + log);
 
         Assert.isNotNull(log);
         Assert.isTrue (
             log.Excecao__c.contains (
-                'Foi encontrada uma divergencia entre o id da conta preenchido no contrato ' + contrato.Id + ' e na cotação ' + cotacao.Id + '.'
+                'Message:Foi encontrada uma divergência entre o id da conta preenchido no contrato ' + contrato.Id + ' e na cotação ' + cotacao.Id + '.'
             )
         );
     }
