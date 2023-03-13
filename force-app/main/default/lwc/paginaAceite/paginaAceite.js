@@ -18,7 +18,6 @@ import utilizacaoAssinatura from '@salesforce/label/c.txtTermosAceitesUtilizacao
 import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeAssinatura';
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
-import txtRegulamentoMesConsumidor from '@salesforce/label/c.txtRegulamentoMesConsumidor';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 
 const CARTAO_CREDITO = "Cartão de Crédito";
@@ -70,7 +69,6 @@ export default class PaginaAceite extends LightningElement {
     @track _validadecaoAssinatura = validadecaoAssinatura;
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
-    @track _txtRegulamentoMesConsumidor = txtRegulamentoMesConsumidor;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -270,9 +268,12 @@ export default class PaginaAceite extends LightningElement {
 
         if (this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
             try {
+                console.log('Iniciando tokenização:');
                 let response = await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this);
                 this.dadosPagina.paymentProfileToken = response.payment_profile.gateway_token;
+                console.log('finalizou tokenização fora do catch');
             } catch (error) {
+                console.log('finalizou tokenização dentro do catch');
                 this.inserirMascaras();
                 this.spinner.mostrarSpinner = false;
                 return;

@@ -200,8 +200,8 @@
             <label>Campos Preenchidos</label>
         </rules>
     </decisions>
-    <description>23/01/2023 - Léo Araujo
-Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma vez que a geração dos boletos na Vindi falha caso o &quot;Complemento&quot; seja preenchido.</description>
+    <description>17/02/2023 - Rafaela Silva
+Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
     <environments>Default</environments>
     <interviewLabel>Conta - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Conta - Alteração de Endereço na Conta</label>
@@ -460,6 +460,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputCEP}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -577,6 +581,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputNumero_0}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -651,7 +659,7 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
         <name>Tela_Busca_CEP_Sucesso_0</name>
         <label>Tela Busca CEP Sucesso</label>
         <locationX>1179</locationX>
-        <locationY>165</locationY>
+        <locationY>166</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -723,6 +731,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputLogradouro1}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -741,6 +753,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputNumero_0_0}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -762,6 +778,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputBairro1}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -865,6 +885,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputNovoCep_AlterarDados}) = 8</formulaExpression>
+                    </validationRule>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -934,6 +958,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputCep_Espelho}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -983,6 +1011,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputLogradouro}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1001,6 +1033,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputNumero}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1022,6 +1058,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputBairro}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1049,6 +1089,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputCidade}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1070,6 +1114,10 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!inputEstado}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
