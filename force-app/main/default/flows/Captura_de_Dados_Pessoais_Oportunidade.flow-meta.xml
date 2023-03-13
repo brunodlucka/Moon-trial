@@ -373,10 +373,8 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>23/01/2023 - Léo Araujo
-Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma vez que a geração dos boletos na Vindi falha caso o &quot;Complemento&quot; seja preenchido.
-
-Fluxo para capturar dados pessoais do possível cliente no momento da negociação.</description>
+    <description>17/02/2023 - Rafaela Silva
+Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -879,6 +877,10 @@ Fluxo para capturar dados pessoais do possível cliente no momento da negociaç�
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNovoCep}) = 8</formulaExpression>
+                    </validationRule>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -970,7 +972,7 @@ Fluxo para capturar dados pessoais do possível cliente no momento da negociaç�
         <name>Tela_Obter_Dados_Pessoais</name>
         <label>Tela Obter Dados Pessoais</label>
         <locationX>1190</locationX>
-        <locationY>699</locationY>
+        <locationY>698</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1743,6 +1745,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!CEP_Espelho}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1792,6 +1798,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Logradouro_Espelho}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1811,8 +1821,8 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(237, 4, 4);&quot;&gt;O número deve ter, no máximo 5, algarismos.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                        <formulaExpression>LEN({!Numero_Espelho_0})&lt;=5</formulaExpression>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Numero_Espelho}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -1835,6 +1845,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Bairro_Espelho}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1862,6 +1876,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Cidade_Espelho}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1883,6 +1901,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Estado_Espelho}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2068,6 +2090,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!CEP_Espelho_0}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2117,6 +2143,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Logradouro_Espelho_0}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2136,8 +2166,8 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(237, 4, 4);&quot;&gt;O número deve ter, no máximo 5, algarismos.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                        <formulaExpression>LEN({!Numero_Espelho_0})&lt;=5</formulaExpression>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Numero_Espelho_0}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
@@ -2160,6 +2190,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Bairro_Espelho_0}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2187,6 +2221,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Cidade_Espelho_0}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2208,6 +2246,10 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!Estado_Espelho_0}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
