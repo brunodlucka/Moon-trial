@@ -20,7 +20,7 @@ public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancari
              return this.resposta.falhaNaChamada(paymentResponse.errors);
         }
 
-        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c, this.parametrosProcesso.banco);
         if(assinaturaResponse.falhaNaChamada()) {
             atualizarObjetosObrigatorios();
             return this.resposta.falhaNaChamada(assinaturaResponse.errors);
