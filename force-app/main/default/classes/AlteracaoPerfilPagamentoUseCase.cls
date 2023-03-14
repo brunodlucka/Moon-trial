@@ -44,6 +44,11 @@ public class AlteracaoPerfilPagamentoUseCase {
 
         salvarLogs();
         atualizarInformacoesDoContratoPai(isTipoCartaoCredito);
+
+        if (this.parametrosProcesso.incrementaCodigoOptanteBradesco) {
+            updateCodigoOptanteBradesco();
+        }
+
         return resposta.sucesso();
     }
 
@@ -59,6 +64,15 @@ public class AlteracaoPerfilPagamentoUseCase {
         }
         contratoPaiRepo.atualizar(contratoPai);
      }
+
+    private void updateCodigoOptanteBradesco() {
+        List<Empresa__c> configsEmpresa = [SELECT Id, Valor__c FROM Empresa__c WHERE Name = 'CodigoOptanteBradesco' LIMIT 1];
+        if (!configsEmpresa.isEmpty()) {
+            Integer novoCodigoOptante = Integer.valueOf(configsEmpresa[0].Valor__c) + 1;
+            configsEmpresa[0].Valor__c = String.valueOf(novoCodigoOptante);
+            update configsEmpresa;
+        }
+    }
 
     private EnvioDadosBancarioVindiUseCase.Resposta alterarFormaPagamentoVindi() {
         EnvioDadosBancarioVindiUseCase.Resposta resposta;
