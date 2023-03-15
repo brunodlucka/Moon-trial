@@ -156,24 +156,13 @@ public virtual class EnvioDadosBancarioVindiUseCase {
                 cliente.metadata.operacaoBradesco = customerVindi.metadata.operacaoBradesco;
                 this.parametrosProcesso.incrementaCodigoOptanteBradesco = false;
             } else {
-                cliente.metadata.operacaoBradesco = obterCodigoOptanteBradesco().leftPad(7, '0');
+                cliente.metadata.operacaoBradesco = this.parametrosProcesso.codigoOptanteBradescoUseCase.obterCodigoOptanteBradesco().leftPad(7, '0');
                 this.parametrosProcesso.incrementaCodigoOptanteBradesco = true;
             }
         }
 
         return cliente;
     }    
-
-    private String obterCodigoOptanteBradesco() {
-        List<Empresa__c> configsEmpresa = [SELECT Id, Valor__c FROM Empresa__c WHERE Name = 'CodigoOptanteBradesco' LIMIT 1];
-        if (!configsEmpresa.isEmpty()) {
-            Integer novoCodigoOptante = Integer.valueOf(configsEmpresa[0].Valor__c) + 1;
-            configsEmpresa[0].Valor__c = String.valueOf(novoCodigoOptante);
-            return configsEmpresa[0].Valor__c;
-        }
-
-        return null;
-    }
 
     protected virtual void obterObjetosDoProcesso() {
         this.quote = this.quoteRepo.obterPorId(parametrosProcesso.quoteId);
@@ -202,6 +191,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         public String dataVencimentoDebitoConta {get; set;}
         public String codigoOperacao { get; set; }
         public Boolean incrementaCodigoOptanteBradesco { get; set; }
+        public CodigoOptanteBradescoUseCase codigoOptanteBradescoUseCase { get; set; }
         /*Débito Conta */
 
         public String quoteId {get; set;}
