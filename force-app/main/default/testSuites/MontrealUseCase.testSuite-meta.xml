@@ -22,6 +22,7 @@
     <testClassName>CalcularDiariasAssinaturaUseCaseTest</testClassName>
     <testClassName>CancelarReservaOmnibeesUseCaseTest</testClassName>
     <testClassName>CartaCreditoPdfUseCaseTest</testClassName>
+    <testClassName>CodigoOptanteBradescoUseCaseTest</testClassName>
     <testClassName>ConsultaAssinaturasBotUseCaseTest</testClassName>
     <testClassName>ConsultaCasosBotUseCaseTest</testClassName>
     <testClassName>ConsultaClienteBotUseCaseTest</testClassName>
