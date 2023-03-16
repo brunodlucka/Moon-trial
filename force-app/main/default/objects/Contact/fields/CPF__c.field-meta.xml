@@ -3,7 +3,7 @@
     <fullName>CPF__c</fullName>
     <externalId>false</externalId>
     <label>CPF</label>
-    <length>50</length>
+    <length>11</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
