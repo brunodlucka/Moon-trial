@@ -179,8 +179,12 @@ public class CriarAssinaturaSAPSchedulerTest {
 
     @isTest
     public static void deveLancarExcecaoQuandoHouverDivergenciaEntreOsIdsDeContaTest() {
+        Account conta = TestUtils.criarConta(false);
+        conta.Email__c = 'emaildiferente@emaildiferente.com';
+        conta.Numero_do_Documento_1__c = '26549910080';
+        insert conta;
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-        cotacao.SBQQ__Account__c = '0018B00000KsTMqQAN';
+        cotacao.SBQQ__Account__c = conta.Id;
         update cotacao;
 
         Contract contrato = obterContrato();
