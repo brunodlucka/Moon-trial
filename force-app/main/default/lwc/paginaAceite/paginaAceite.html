@@ -34,24 +34,20 @@
                         value={dadosPagina.dadosCadastrais.cep} label="CEP" minlength="9" maxlength="9"
                         onchange={alteracaoDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="cidade"
-                        value={dadosPagina.dadosCadastrais.cidade} label="Cidade" onchange={alteracaoDadosHandle}
-                        disabled required></lightning-input>
+                        value={dadosPagina.dadosCadastrais.cidade} label="Cidade" max-length="25" 
+                        onchange={alteracaoDadosHandle} disabled required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="estado"
                         value={dadosPagina.dadosCadastrais.estado} label="Estado" maxlength="2" disabled
                         onchange={alteracaoDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-large" type="text" name="logradouro"
-                        value={dadosPagina.dadosCadastrais.logradouro} label="Logradouro"
+                        value={dadosPagina.dadosCadastrais.logradouro} label="Logradouro" max-length="35"
                         onchange={alteracaoDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="numero"
-                        value={dadosPagina.dadosCadastrais.numero} label="Número" onchange={alteracaoDadosHandle}
-                        required></lightning-input>
+                        value={dadosPagina.dadosCadastrais.numero} label="Número" max-length="8" 
+                        onchange={alteracaoDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="bairro"
-                        value={dadosPagina.dadosCadastrais.bairro} label="Bairro" onchange={alteracaoDadosHandle}
-                        required></lightning-input>
-                    <lightning-input class="dados-endereco-iten-large" type="text" name="complemento"
-                        value={dadosPagina.dadosCadastrais.complemento} label="Complemento"
-                        onchange={alteracaoDadosHandle}></lightning-input>
-
+                        value={dadosPagina.dadosCadastrais.bairro} label="Bairro" max-length="35" 
+                        onchange={alteracaoDadosHandle} required></lightning-input>
                 </div>
             </lightning-accordion-section>
 
