@@ -44,6 +44,11 @@ public class AlteracaoPerfilPagamentoUseCase {
 
         salvarLogs();
         atualizarInformacoesDoContratoPai(isTipoCartaoCredito);
+
+        if (this.parametrosProcesso.incrementaCodigoOptanteBradesco) {
+            this.parametrosProcesso.codigoOptanteBradescoUseCase.atualizarCodigoOptanteBradesco();
+        }
+
         return resposta.sucesso();
     }
 

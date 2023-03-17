@@ -35,7 +35,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'LimiteMáximoDeCheckIn' => '90',
             'LimiteMáximoDeCheckOut' => '30',
             'DiasParaConsultarCheckOutReserva' => '1',
-            'ISOCountry' => 'BRA'
+            'ISOCountry' => 'BRA',
+            'CodigoOptanteBradesco' => '271187'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -93,5 +94,6 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(30, ConfiguracaoEmpresaUtils.obterLimiteMaximoCheckOut());
         System.assertEquals(1, ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas());
         System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
+        System.assertNotEquals(null, ConfiguracaoEmpresaUtils.obterConfigEmpresaCodigoOptanteBradesco());
     }
 }

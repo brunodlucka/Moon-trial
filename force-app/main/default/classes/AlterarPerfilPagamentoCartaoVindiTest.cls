@@ -296,6 +296,7 @@
         requisicao.sobreNome = 'Zidane';
         requisicao.cpf = '40048847054';
         requisicao.clienteVindiId = '9686898';
+        requisicao.incrementaCodigoOptanteBradesco = false;
         
         return requisicao;
     }

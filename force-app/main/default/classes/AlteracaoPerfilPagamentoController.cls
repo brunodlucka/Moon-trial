@@ -85,6 +85,8 @@ public without sharing class AlteracaoPerfilPagamentoController {
             parametrosProcesso.dataVencimentoDebitoConta = this.dadosPagamento.dataVencimentoDebitoConta;
             parametrosProcesso.formaPagamento = this.dadosPagamento.tipoPagamento;
             parametrosProcesso.codigoOperacao = this.dadosPagamento.codigoOperacao;
+            parametrosProcesso.incrementaCodigoOptanteBradesco = false;
+            parametrosProcesso.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
 
             parametrosProcesso.clienteVindiId = this.dadosCadastrais.clienteVindiId;
             parametrosProcesso.cpf = this.dadosCadastrais.cpf;

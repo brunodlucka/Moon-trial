@@ -64,6 +64,26 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  public SubscriptionResponse atualizar(PaymentProfile IdPerfilPagamento, String assinaturaId, String banco) {
+
+    PaymentProfile payment = new PaymentProfile();
+    payment.id = IdPerfilPagamento.id;
+    Subscription assinatura = new Subscription();
+    assinatura.payment_profile = payment;
+    assinatura.payment_method_code = banco != null ? VindiUtils.obterPaymentMethodsCodeDo(banco) : null;
+
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('AtualizaAssinaturaVindi')
+      .addPath(assinaturaId)
+      .setBody((JSON.serialize(assinatura)))
+      .send();
+
+      SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      return subscriptionResponse;
+  }  
+
   public SubscriptionResponse obterAssinatura(String assinaturaId) {
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
