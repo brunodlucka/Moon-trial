@@ -57,28 +57,65 @@
                             </td>
                             <td class="primeira-linha divisao-colunas" data-id={fatura.id} if:true={fatura.pagamentoEmBoleto}>
                                 <div if:false={fatura.dataPagamento} class="slds-align_absolute-center">
-                                        <lightning-button if:false={fatura.faturaCancelada} data-id="idBoleto" label="Visualizar Boleto" title="Visualizar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
+                                        <lightning-button if:false={fatura.faturaCancelada} 
+                                                        label="Visualizar Boleto" 
+                                                        title="Visualizar Boleto" 
+                                                        onclick={handleClick} 
+                                                        data-formapagamento={fatura.formaPagamento}
+                                                        data-cobranca={fatura.idCobrancaAberta} 
+                                                        data-urlboleto={fatura.urlBoleto}
+                                                        data-faturaid={fatura.id}
+                                                        name="openConfirmation" 
+                                                        class="slds-align_absolute-center altura-botao">
                                         </lightning-button>
                                 </div>
                             </td>
                             <!-- exibe o botão de acordo com a regra de exibição para cliente/atendente-->
-                            <td class="primeira-linha" data-id={fatura.id} if:false={isCommunity}>
-                                <div  if:true={fatura.permiteGerarBoletoPeloAtendente} class="slds-align_absolute-center">
-                                    <lightning-button data-id="idBoleto" label="Gerar Boleto" title="Gerar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
-                                    </lightning-button>
-                                </div>
-                            </td>
-                            <td class="primeira-linha" data-id={fatura.id} if:true={isCommunity}>
-                                <div  if:true={fatura.permiteGerarBoletoPeloCliente} class="slds-align_absolute-center">
-                                    <lightning-button data-id="idBoleto" label="Gerar Boleto" title="Gerar Boleto" onclick={handleClick} data-formapagamento={fatura.formaPagamento} data-cobranca={fatura.idCobrancaAberta} data-urlboleto={fatura.urlBoleto} name="openConfirmation" class="slds-align_absolute-center altura-botao">
-                                    </lightning-button>
-                                </div>
-                            </td>
+                            <template if:false={isCommunity}>
+                                <td class="primeira-linha" data-id={fatura.id} if:false={fatura.pagamentoEmBoleto}>
+                                    <div  if:true={fatura.permiteGerarBoletoPeloAtendente} class="slds-align_absolute-center">
+                                        <lightning-button label="Gerar Boleto" 
+                                                        title="Gerar Boleto" 
+                                                        onclick={handleClick} 
+                                                        data-formapagamento={fatura.formaPagamento} 
+                                                        data-cobranca={fatura.idCobrancaAberta} 
+                                                        data-urlboleto={fatura.urlBoleto}
+                                                        data-faturaid={fatura.id}
+                                                        name="openConfirmation" 
+                                                        class="slds-align_absolute-center altura-botao">
+                                        </lightning-button>
+                                    </div>
+                                </td>
+                            </template>
+
+                            <template if:true={isCommunity}>
+                                <td class="primeira-linha" data-id={fatura.id} if:false={fatura.pagamentoEmBoleto}>
+                                    <div  if:true={fatura.permiteGerarBoletoPeloCliente} class="slds-align_absolute-center">
+                                        <lightning-button data-id="idBoleto" 
+                                                        label="Gerar Boleto" 
+                                                        title="Gerar Boleto" 
+                                                        onclick={handleClick} 
+                                                        data-formapagamento={fatura.formaPagamento} 
+                                                        data-cobranca={fatura.idCobrancaAberta} 
+                                                        data-urlboleto={fatura.urlBoleto} 
+                                                        name="openConfirmation" 
+                                                        class="slds-align_absolute-center altura-botao">
+                                        </lightning-button>
+                                    </div>
+                                </td>
+                            </template>
                             <!-- /-->
 
                             <td class="primeira-linha" data-id={fatura.id}>
                                 <div class="slds-align_absolute-center"> Exibir Detalhes
-                                    <lightning-icon data-id={fatura.id} data-collapse="false" icon-name="utility:chevrondown" size="x-small" style="cursor:pointer;" class="margin-sm-left" onclick={exibirDetalhesClick}></lightning-icon>
+                                    <lightning-icon data-id={fatura.id} 
+                                                    data-collapse="false" 
+                                                    icon-name="utility:chevrondown" 
+                                                    size="x-small" 
+                                                    style="cursor:pointer;" 
+                                                    class="margin-sm-left"
+                                                    onclick={exibirDetalhesClick}>
+                                    </lightning-icon>
                                 </div>
                             </td>
                         </tr>
@@ -143,13 +180,14 @@
         </div>
     </div>
     <c-confirmation-dialog title='Montreal Viagens'
-                           message='Confirmar geração de boleto para pagamento desta fatura?'
+                           message={msgGeracaoBoleto}
                            confirm-label='Confirmar'
                            cancel-label='Cancelar'
                            visible={isDialogConfirmacaoVisible}
                            show-cancel-button={showCancelButton}
-                           original-message={originalMessage}
+                           original-message={msgGeracaoBoleto}
                            name="confirmModal"
+                           text-align="center"
                            onclick={handleClick}>
     </c-confirmation-dialog>
     <div>
@@ -160,7 +198,7 @@
                         <header class="slds-modal__header">
                             <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
                         </header>
-                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-modal__content slds-p-around_medium centralizar" id="modal-content-id-1">
                             <p>Qual ação deseja realizar?</p>
                         </div>
                          <footer class="slds-modal__footer">
@@ -200,7 +238,7 @@
                         <header class="slds-modal__header">
                             <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
                         </header>
-                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <div class="slds-modal__content slds-p-around_medium centralizar" id="modal-content-id-2">
                             <p>Boleto enviado com sucesso!</p>
                         </div>
                          <footer class="slds-modal__footer">

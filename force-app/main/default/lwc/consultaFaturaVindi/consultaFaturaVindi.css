@@ -67,6 +67,10 @@ margin-left: 5px;
     padding-right: 24px;
 }
 
+.centralizar {
+    text-align: center;
+}
+
 .preenchimento-direito-maior {
     padding-right: 32px;
 }

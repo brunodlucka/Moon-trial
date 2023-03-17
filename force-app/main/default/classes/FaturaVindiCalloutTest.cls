@@ -24,7 +24,7 @@ public class FaturaVindiCalloutTest {
         consultaAdimplencia.Name = 'DiasParaCompensacaoBoleto';
         consultaAdimplencia.Valor__c = '5';
         insert consultaAdimplencia;
-        
+
         Empresa__c metodoPagamentoId = new Empresa__c();
         metodoPagamentoId.Name = 'IdMetodoPagamento';
         metodoPagamentoId.Valor__c = '6236';
@@ -70,12 +70,12 @@ public class FaturaVindiCalloutTest {
         bill.code = identificador;
         bill.payment_method_code = 'bank_debit';
         bill.billing_at = String.valueOf(Date.today());
-        
+
         FaturaVindiCallout.BillItem item = new FaturaVindiCallout.BillItem();
         item.product_id = entradaProdutoVerificacao.Product2.IdVindi__c;
         item.quantity = '1';
         item.amount = entradaProdutoVerificacao.UnitPrice.toPlainString();
-        
+
         FaturaVindiCallout.PricingSchema priceSchema = new FaturaVindiCallout.PricingSchema();
         priceSchema.price = entradaProdutoVerificacao.UnitPrice.toPlainString();
         priceSchema.schema_type = 'per_unit';
@@ -120,12 +120,16 @@ public class FaturaVindiCalloutTest {
         System.assert(billResponse.bills[0].charges[0].id != null);
         System.assert(billResponse.bills[0].charges[0].print_url == null);
         System.assert(billResponse.bills[0].charges[0].payment_method_code != null);
-        System.assert(billResponse.bills[0].charges[0].payment_method.code != null);
+        System.assert(billResponse.bills[0].charges[0].payment_method.name != null);
+        System.assert(billResponse.bills[0].charges[0].payment_method.id != null);
+        System.assert(billResponse.bills[0].charges[0].payment_method.public_name != null);
         System.assert(billResponse.bills[0].installments != null);
         System.assert(billResponse.bills[0].bill_items[0].id != null);
         System.assert(billResponse.bills[0].bill_items[0].product_item.id != null);
         System.assert(billResponse.bills[0].bill_items[0].product_item.product.id != null);
         System.assert(billResponse.bills[0].bill_items[0].product_item.product.code == null);
+        System.assert(billResponse.bills[0].charges[0].isDebitoEmConta());
+        System.assert(!billResponse.bills[0].charges[0].isCobrancaBoleto());
         System.assert(billResponse.bills[1].bill_items[2].discount.id != null);
         System.assert(billResponse.bills[1].bill_items[2].discount.discount_type != null);
         System.assert(billResponse.bills[1].bill_items[2].discount.amount != null);
@@ -225,6 +229,25 @@ public class FaturaVindiCalloutTest {
         Test.stopTest();
 
         System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+    }
+
+    @isTest
+    public static void consultarPeloIdDoClienteTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarPorCliente('1319106');
+        faturaVindiCallOut.salvarLogs();
+        Test.stopTest();
+
+        System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+        System.assertEquals('Teste Cotacao 6', billResponse.bills[0].customer.name, 'O nome do cliente deveria ser esse');
+        System.assertEquals('teste@cotacao6.com', billResponse.bills[0].customer.email, 'O email do cliente deveria ser esse');
+
     }
 
     @isTest

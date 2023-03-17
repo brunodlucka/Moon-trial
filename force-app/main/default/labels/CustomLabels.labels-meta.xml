@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtRegulamentoMesConsumidor</fullName>
-        <categories>Página de Aceite</categories>
+        <fullName>msgAlertaCobrancaDuplicada</fullName>
+        <categories>Vindi</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto do link do regulamento do mês do consumidor</shortDescription>
-        <value>Li e concordo com o &lt;a href=&quot;https://www.viagensmontreal.com/design/Regulamento_Promo/regulamento_mes_do_consumidor23.pdf&quot; target=&quot;_blank&quot;&gt;Regulamento do Mês do Consumidor 2023&lt;/a&gt;</value>
+        <shortDescription>Mensagem de alerta para cobrança em processamento</shortDescription>
+        <value>Essa parcela já está em processamento bancário. Emitir um novo boleto pode gerar uma cobrança duplicada.</value>
+    </labels>
+    <labels>
+        <fullName>msgConfirmarGeracaoBoleto</fullName>
+        <categories>Vindi</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem para confirmar geração de boleto na tela de consulta de faturas</shortDescription>
+        <value>Confirmar geração de boleto para pagamento desta fatura?</value>
     </labels>
 </CustomLabels>
