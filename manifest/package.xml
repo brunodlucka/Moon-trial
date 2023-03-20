@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>listarHoteisOmnibees</members>
+		<members>AlterarDataReservaController</members>
+		<members>AlterarDataReservaControllerTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TelaDeResgateDiariasController</members>
+		<members>TelaDeResgateDiariasControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>telaAlterarReservaPontuacao</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>
