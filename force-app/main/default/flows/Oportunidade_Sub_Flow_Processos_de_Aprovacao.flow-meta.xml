@@ -585,7 +585,11 @@ Atualizada a versão para incluir opção de pagamento &quot;Boleto&quot; para o
 
 24/02/2023
 Atualização - Gabriel Oliveira
-Inclusão do processo de aprovação para antecipação de renovação de assinatura.</description>
+Inclusão do processo de aprovação para antecipação de renovação de assinatura.
+
+17/03/2023
+Atualização - Gabriel Oliveira
+O disparo do processo de aprovação para antecipação de renovação de assinatura precisou ser alterado para executar de modo assíncrono, para que funciona corretamente para o perfil do atendente.</description>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - Sub Flow - Processos de Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Sub Flow - Processos de Aprovação</label>

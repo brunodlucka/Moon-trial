@@ -41,7 +41,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
             criarLinhaDeCotacao(cotacao);
             aprovarCotacao(cotacao, oportunidade.Id);
 
-            atualizarRegistros();
+            atualizarCaso();
 
             return montarSaida(conta, oportunidade);
         }
@@ -51,25 +51,21 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         }
     }
 
-
-    private void atualizarRegistros() {
-        atualizarContratoFilho();
-        atualizarAssinatura();
-        atualizarCaso();        
-    }
-
     private Saida montarSaida(Account conta, Opportunity oportunidade) {
         Saida saida = new Saida();
-        saida.limiteCreditoSuficiente = this.assinatura.SBQQ__NetPrice__c > conta.Limite_Credito_Disponivel__c;
+        System.debug('Valor líquido da assinatura >>> ' + this.assinatura.SBQQ__NetPrice__c);
+        System.debug('Limite de crédito disponível na conta >>> ' + conta.Limite_Credito_Disponivel__c);
+        saida.limiteCreditoSuficiente = conta.Limite_Credito_Disponivel__c >= this.assinatura.SBQQ__NetPrice__c;
+        System.debug('Limite de crédito suficiente? ' + saida.limiteCreditoSuficiente);
         saida.oportunidadeId = oportunidade.Id;
         return saida;
     }
 
-    private void atualizarContratoFilho(){
+    /* private void atualizarContratoFilho(){
         Contract contrato = this.contractRepo.obterPor(this.assinatura.SBQQ__Contract__c);
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         this.contractRepo.atualizar(contrato);
-    }
+    } */
     
     private Opportunity criarOportunidade(Account conta, Contact contato, Pricebook2 pricebook) {
         Opportunity oportunidade = new Opportunity();
@@ -87,6 +83,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         oportunidade.Bypass_Validacao__c = true;
         oportunidade.Data_de_Vencimento__c = String.valueOf(Date.today().addYears(1));
         oportunidade.Forma_de_Pagamento__c = OpportunityPickListsValues.CARTAO_CREDITO;
+        oportunidade.Assinatura_para_Antecipacao_de_Renovacao__c = this.assinatura.Id;
 
         this.opportunityRepo.cadastrar(oportunidade);
 
@@ -141,7 +138,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         System.debug('Cotação depois de atualizar >>> ' + cotacao.SBQQ__Status__c);
     }
 
-    private void atualizarAssinatura() {
+   /*  private void atualizarAssinatura() {
         this.assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
         this.assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
         this.assinatura.SBQQ__RenewalQuantity__c = 0;
@@ -156,7 +153,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
             throw ex;
         }
         SBQQ.TriggerControl.enable();
-    }
+    } */
 
     private void atualizarCaso() {
         this.caso.Assinatura__c = this.assinatura.Id;

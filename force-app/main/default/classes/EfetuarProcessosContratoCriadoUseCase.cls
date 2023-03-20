@@ -115,10 +115,12 @@ public class EfetuarProcessosContratoCriadoUseCase {
         private QuoteRepository quoteRepo;
         private AccountRepository accountRepo;
         private QuoteLineRepository quoteLineRepo;
+        private SubscriptionRepository subscriptionRepo;
         private ProdutoAssinaturaVindiCallout produtoAssinaturaCallout;
         private CarenciaContratualUseCase carenciaContratualUseCase;
-        DescontoAssinaturaVindiCallout descontoCallout;
+        private DescontoAssinaturaVindiCallout descontoCallout;
         private ContractRepository contractRepository;
+        private List<Contract> contratosAAtualizar;
         private TokenSAP token;
 
         public EfetuarProcessosAlteracaoAssinatura(Contract contrato) {
@@ -128,10 +130,12 @@ public class EfetuarProcessosContratoCriadoUseCase {
             this.quoteRepo = new QuoteRepository();
             this.accountRepo = new AccountRepository();
             this.quoteLineRepo = new QuoteLineRepository();
+            this.subscriptionRepo = new SubscriptionRepository();
             this.produtoAssinaturaCallout = new ProdutoAssinaturaVindiCallout(log);
             this.carenciaContratualUseCase = new CarenciaContratualUseCase();
             this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
             this.contractRepository = new ContractRepository();
+            this.contratosAAtualizar = new List<Contract>();
         }
 
         public void iniciar() {
@@ -152,13 +156,55 @@ public class EfetuarProcessosContratoCriadoUseCase {
                     validarPossibilidadeDeLiberacaoDeDiarias(contrato);
                 }
 
+                this.contratosAAtualizar.add(contrato);
+
+                if(antecipacaoDeRenovacao()) {
+                    efetuarProcessosDeAntecipacaoDeRenovacao();
+                }
+
                 quoteLineRepo.atualizar(quoteLines);
-                this.contractRepository.atualizar(contrato);
+                this.contractRepository.atualizar(this.contratosAAtualizar);
                 this.log.setCotacao(cotacao.Id);
                 this.log.salvar();
             }catch(Exception e){
                 new Log().excecao(e);
             }
+        }
+
+        private Boolean antecipacaoDeRenovacao() {
+            return 
+            this.contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO
+            &&
+            this.contrato.SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c != null;
+        }
+
+        private void efetuarProcessosDeAntecipacaoDeRenovacao() {
+            SBQQ__Subscription__c assinaturaAntecipada = this.subscriptionRepo.obterPorId(this.contrato.SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c);
+            Contract contratoAntigo = this.contractRepository.obterPor(assinaturaAntecipada.SBQQ__Contract__c);
+            atualizarContratoFilhoAntigo(contratoAntigo);
+            atualizarAssinaturaAntecipada(assinaturaAntecipada);
+        }
+
+        private void atualizarContratoFilhoAntigo(Contract contratoAntigo) {
+            contratoAntigo.SBQQ__PreserveBundleStructureUponRenewals__c = false;
+            this.contratosAAtualizar.add(contratoAntigo);
+        }
+
+        private void atualizarAssinaturaAntecipada(SBQQ__Subscription__c assinatura) {
+            assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinatura.SBQQ__RenewalQuantity__c = 0;
+            assinatura.SBQQ__RenewedDate__c = Date.today();
+
+            SBQQ.TriggerControl.disable(); //Desabilita as triggers padrao do CPQ que não temos acesso.
+            try {
+                this.subscriptionRepo.atualizar(assinatura);
+            }
+            catch(Exception ex) {
+                SBQQ.TriggerControl.enable();
+                throw ex;
+            }
+            SBQQ.TriggerControl.enable();
         }
 
         private Boolean adicaoDiariasPelaComunidade(Contract contrato) {
