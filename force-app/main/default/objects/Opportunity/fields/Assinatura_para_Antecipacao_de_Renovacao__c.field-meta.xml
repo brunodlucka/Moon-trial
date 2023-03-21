@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assinatura_para_Antecipacao_de_Renovacao__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>20/03/2023 - Gabriel Oliveira
+Campo utilizado quando um Caso gera uma Oportunidade do Tipo Antecipação de Renovação. A Assinatura escolhida pelo cliente para Antecipação é vinculada a esta Oportunidade para que seja atualizada de forma adequada quando esta Oportunidade for ganha.</description>
+    <externalId>false</externalId>
+    <label>Assinatura para Antecipação de Renovação</label>
+    <referenceTo>SBQQ__Subscription__c</referenceTo>
+    <relationshipLabel>Oportunidades (Assinatura para Antecipação de Renovação)</relationshipLabel>
+    <relationshipName>Oportunidades_de_Antecipacao</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

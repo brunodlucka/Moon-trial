@@ -19,6 +19,7 @@ public class ContractRepository extends AbstractRepository {
                                     ContractNumber,
                                     SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
                                     SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+                                    SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
                                     SBQQ__Quote__c,
                                     SBQQ__PreserveBundleStructureUponRenewals__c,
                                     StartDate,

@@ -71,7 +71,7 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         PricebookEntry entradaRenovacao = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1];
 
         Test.startTest();
-        new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id).executar();
+        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id).executar();
         Test.stopTest();
 
         assinaturaAdesao = obterAssinaturaDeAdesao(assinaturaAdesao.Id);
@@ -82,15 +82,56 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
 
         SBQQ__QuoteLine__c linhaDeRenovacao = obterLinhaDeCotacaoDaAntecipacaoRenovacao(cotacaoDeRenovacao.Id);
 
-        System.assertEquals(SubscriptionPickListsValues.ONETIME, assinaturaAdesao.SBQQ__SubscriptionType__c, 'O tipo deveria ser One-time');
-        System.assertEquals(SubscriptionPickListsValues.ONETIME, assinaturaAdesao.SBQQ__ProductSubscriptionType__c, 'O tipo deveria ser One-time');
-        System.assertEquals(Date.today(), assinaturaAdesao.SBQQ__RenewedDate__c, 'A data de renovação deveria ser hoje');
+        Assert.isTrue(saida.limiteCreditoSuficiente, 'Deveria ter limite de crédito suficiente');
+        Assert.isNotNull(saida.oportunidadeId, 'O id da oportunidade não deveria ser nulo');
+
+        // System.assertEquals(SubscriptionPickListsValues.ONETIME, assinaturaAdesao.SBQQ__SubscriptionType__c, 'O tipo deveria ser One-time');
+        // System.assertEquals(SubscriptionPickListsValues.ONETIME, assinaturaAdesao.SBQQ__ProductSubscriptionType__c, 'O tipo deveria ser One-time');
+        // System.assertEquals(Date.today(), assinaturaAdesao.SBQQ__RenewedDate__c, 'A data de renovação deveria ser hoje');
 
         System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status, 'O status do caso deveria ser finalizado');
         System.assertEquals(assinaturaAdesao.Id, caso.Assinatura__c, 'Deveria ter vinculado a assinatura ao caso');
 
         System.assertEquals('(Antecipação de renovação) Test Account', oportunidadeDeRenovacao.Name, 'O nome da opp deveria ser esse');
         System.assertEquals(OpportunityPickListsValues.FECHADOGANHO, oportunidadeDeRenovacao.StageName, 'A fase da opp deveria ser Fechado Ganho');
+
+        System.assert(cotacaoDeRenovacao != null, 'Deveria ter criado a cotação');
+        System.assertEquals(QuotePickListsValues.APROVADA, cotacaoDeRenovacao.SBQQ__Status__c, 'O status da cotação deveria ser aprovado');
+
+        System.assert(linhaDeRenovacao != null, 'Deveria ter criado a linha de cotação');
+    }
+
+    @isTest
+    public static void contaSemLimiteDeCreditoSuficienteDeveGerarOppEmAnaliseDeCreditoTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Limite_de_Credito__c = 1;
+        update conta;
+
+        SBQQ__Subscription__c assinaturaAdesao = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+
+        PricebookEntry entradaRenovacao = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1];
+
+        Test.startTest();
+        AnteciparRenovacaoAssinaturaUseCase.Saida saida =  new AnteciparRenovacaoAssinaturaUseCase(assinaturaAdesao, caso, entradaRenovacao.Id).executar();
+        Test.stopTest();
+
+        assinaturaAdesao = obterAssinaturaDeAdesao(assinaturaAdesao.Id);
+        caso = obterCaso();
+        List<Opportunity> oportunidadesDeRenovacao = obterOportunidadeDaAntecipacaoRenovacao();
+        Opportunity oportunidadeDeRenovacao = oportunidadesDeRenovacao.get(0);
+        SBQQ__Quote__c cotacaoDeRenovacao = obterCotacaoDaAntecipacaoRenovacao(oportunidadeDeRenovacao.Id);
+
+        SBQQ__QuoteLine__c linhaDeRenovacao = obterLinhaDeCotacaoDaAntecipacaoRenovacao(cotacaoDeRenovacao.Id);
+
+        Assert.isFalse(saida.limiteCreditoSuficiente, 'Não deveria ter limite de crédito suficiente');
+        Assert.isNotNull(saida.oportunidadeId, 'O id da oportunidade não deveria ser nulo');
+
+        System.assertEquals(CasePickListsValues.FINALIZADO, caso.Status, 'O status do caso deveria ser finalizado');
+        System.assertEquals(assinaturaAdesao.Id, caso.Assinatura__c, 'Deveria ter vinculado a assinatura ao caso');
+
+        System.assertEquals('(Antecipação de renovação) Test Account', oportunidadeDeRenovacao.Name, 'O nome da opp deveria ser esse');
+        System.assertEquals(OpportunityPickListsValues.ANALISE_CREDITO, oportunidadeDeRenovacao.StageName, 'A fase da opp deveria ser Análise de Crédito');
 
         System.assert(cotacaoDeRenovacao != null, 'Deveria ter criado a cotação');
         System.assertEquals(QuotePickListsValues.APROVADA, cotacaoDeRenovacao.SBQQ__Status__c, 'O status da cotação deveria ser aprovado');
