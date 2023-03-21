@@ -37,7 +37,6 @@ public class GerenciaFaturaVindiUseCaseTest {
         empresa3.Valor__c = '[Montreal Viagens] Extrato financeiro';
 
         insert new List<Empresa__c>{empresa, empresa2, empresa3};
-
     }
 
     @isTest
@@ -271,9 +270,6 @@ public class GerenciaFaturaVindiUseCaseTest {
         GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
         GerenciaFaturaVindiUseCase.DetalhesFaturaDTO detalhesFatura = faturaVindiUseCase.consultarFaturas(contratoPai.Id);
         Test.stopTest();
-
-        System.debug('Terceira fatura do recurso estático: ' + detalhesFatura.faturas[2]);
-        System.debug('Quarta fatura do recurso estático: ' + detalhesFatura.faturas[3]);
 
         Boolean isFaturaEmAberto = false;
         if(detalhesFatura.faturas[3].isFaturaEmAberto()) {

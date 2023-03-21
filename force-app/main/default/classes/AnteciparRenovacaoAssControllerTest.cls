@@ -64,30 +64,41 @@ public class AnteciparRenovacaoAssControllerTest {
     }
 
     @isTest
-    public static void sucessoNaAntecipacaoDeveRetornarVerdadeiroTest() {
+    public static void sucessoNaAntecipacaoDeRenovacaoTest() {
         AnteciparRenovacaoAssinaturaController.FlowInput entrada = new AnteciparRenovacaoAssinaturaController.FlowInput();
         entrada.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         entrada.caso = TestUtils.obterPrimeiroCasoEncontrado();
         entrada.pricebookEntryId = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1].Id;
 
         Test.startTest();
-        List<Boolean> sucesso = AnteciparRenovacaoAssinaturaController.executar(new List<AnteciparRenovacaoAssinaturaController.FlowInput>{entrada});
+        List<AnteciparRenovacaoAssinaturaController.FlowOutput> outputs = AnteciparRenovacaoAssinaturaController.executar (
+            new List<AnteciparRenovacaoAssinaturaController.FlowInput>{entrada}
+        );
         Test.stopTest();
 
-        System.assert(sucesso.get(0), 'Deveria ser retornado verdadeiro');
+        AnteciparRenovacaoAssinaturaController.FlowOutput output = outputs.get(0);
+
+        Assert.isTrue(output.limiteCreditoSuficiente, 'Deveria ser retornado verdadeiro');
+        Assert.isNotNull(output.oportunidadeId, 'O id da oportunidade criada não deveria ser nulo');
+        Assert.isNull(output.ocorreuExcecao, 'A variável deveria ser nula');
     }
 
     @isTest
-    public static void cenarioDeExcecaoDeveRetornarFalsoTest() {
+    public static void cenarioDeExcecaoTest() {
         AnteciparRenovacaoAssinaturaController.FlowInput entrada = new AnteciparRenovacaoAssinaturaController.FlowInput();
         entrada.assinatura = null;
         entrada.caso = TestUtils.obterPrimeiroCasoEncontrado();
         entrada.pricebookEntryId = [SELECT Id FROM PricebookEntry WHERE UnitPrice = 310.90 LIMIT 1].Id;
 
         Test.startTest();
-        List<Boolean> sucesso = AnteciparRenovacaoAssinaturaController.executar(new List<AnteciparRenovacaoAssinaturaController.FlowInput>{entrada});
+        List<AnteciparRenovacaoAssinaturaController.FlowOutput> outputs = AnteciparRenovacaoAssinaturaController.executar (
+            new List<AnteciparRenovacaoAssinaturaController.FlowInput>{entrada}
+        );
         Test.stopTest();
 
-        System.assert(!sucesso.get(0), 'Deveria ser retornado falso');
+        Assert.isNotNull(outputs.get(0).ocorreuExcecao, 'Deveria ter ocorrido uma exceção');
+
+        Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
+        Assert.isNotNull(log, 'Deveria ter gerado um log de exceção');
     }
 }

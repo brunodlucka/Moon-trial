@@ -1085,6 +1085,8 @@ public without sharing class TestUtils {
                     Numero_do_Documento_2__c,
                     Tipo_do_Documento__c,
                     Limite_Credito_Disponivel__c,
+                    Limite_de_Credito__c, 
+                    Limite_de_Credito_Utilizado__c,
                     Description,
                     BillingStreet,
                     BillingPostalCode,

@@ -38,7 +38,7 @@ global class ClienteVindiCalloutTest {
         request4.Named_Credential__c = 'Vindi';
         insert request4;
 
-        Account conta = new Account();
+        Account conta = TestUtils.criarConta(false);
         conta.Name = 'Teste';
         conta.email__c = 'bruno@teste.com';
         conta.Phone = '1154430348';

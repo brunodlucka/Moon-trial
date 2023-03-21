@@ -235,7 +235,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     RoomRateDTO roomRate = new RoomRateDTO();
                     roomRate.RoomID = roomRateInterface.obterRoomId();
                     roomRate.RatePlanID = roomRateInterface.obterRatePlanId();
-                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax();
+                    roomRate.TotalAfterTax = roomRateInterface.getTotalAfterTax()  * detalhesDoHotel.obterFatorCambio();
                     roomRate.Adults = roomRateInterface.obterNumeroAdultos();
                     roomRate.Childs = roomRateInterface.obterNumeroCriancas();
                     roomRate.amountIncludingMarkup = roomRateInterface.getAmountIncludingMarkup();

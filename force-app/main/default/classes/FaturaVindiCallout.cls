@@ -53,29 +53,27 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarPorCliente(String customerId) {
-        
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', 'customer_id:' + customerId);
         paramsUrl.put('sort_by', 'created_at');
         paramsUrl.put('sort_order', 'desc');
-        
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
         .setCustomSettings('ConsultaFaturaVindi')
         .setParams(paramsUrl)
         .send();
-        
+
         if (erroServico())
-        	throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
-        
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-       
+
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
         return billResponse;
-    }    
-    
+    }
+
     public BillResponse consultarInadimplencia() {
-        
         String URL_API_CONSULTA_ADIMPLENCIA_VINDI = 'due_at={0}+AND+payment_method_id={1}+AND+status=pending';
         Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto();
         Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
@@ -99,7 +97,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public FaturaAvulsaResponse consultarFatura(String faturaId) {
-
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('ConsultaFaturaVindi')
@@ -108,7 +105,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
             .send();
 
         if (erroServico())
-                throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
@@ -132,7 +129,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         .send();
 
         if (erroServico())
-                throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
@@ -243,9 +240,13 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public PaymentMethod payment_method { get; set; }
         public String payment_method_code { get; set; }
         public LastTransaction last_transaction { get; set; }
-        
+
         public Boolean isCobrancaBoleto() {
             return this.payment_method.code == 'bank_slip';
+        }
+
+        public Boolean isDebitoEmConta() {
+            return VindiUtils.PaymentTypeBankDebit.equalsIgnoreCase(payment_method.type);
         }
     }
 
@@ -260,6 +261,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public String public_name { get; set; }
         public String name { get; set; }
         public String code { get; set; }
+        public String type { get; set; }
     }
 
     public class Discount {

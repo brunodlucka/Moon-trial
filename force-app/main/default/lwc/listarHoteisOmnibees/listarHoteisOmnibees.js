@@ -202,7 +202,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.quantidadeDeHoteisEncontrados = totalHoteisEncontrados + ' hotel encontrado.';
         }
         else{
-            this.quantidadeDeHoteisEncontrados = 'Nenhum hotel foi encontrado.';
+            this.quantidadeDeHoteisEncontrados = 'Ops... por enquanto não temos nenhum hotel nestas datas. Que tal tentar uma nova busca para uma data diferente?';
         }
     }
 

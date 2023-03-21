@@ -30,14 +30,14 @@ public class ClienteVindiCallout extends BaseCallOut {
         if(erroServico())
             throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
 
-           return (CustomerResponse) JSON.deserialize(response.getBody().replace('number', 'number_z'), CustomerResponse.class);
+        return (CustomerResponse) JSON.deserialize(response.getBody().replace('number', 'number_z').replace('bank_debit.caixa.operation', 'operacaoCaixa').replace('bank_debit.banco_do_brasil.reference', 'operacaoBB').replace('bank_debit.caixa_economica.reference', 'operacaoCaixaReference').replace('bank_debit.bradesco.operation', 'operacaoBradesco'), CustomerResponse.class);
     }
 
     public CustomerResponse cadastrar(Customer cliente) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriaClienteVindi')
-            .setBody((JSON.serialize(cliente).replace('number_z', 'number').replace('operacaoCaixa', 'bank_debit.caixa.operation').replace('operacaoBB', 'bank_debit.banco_do_brasil.reference')))
+            .setBody((JSON.serialize(cliente).replace('number_z', 'number').replace('operacaoCaixaReference', 'bank_debit.caixa_economica.reference').replace('operacaoCaixa', 'bank_debit.caixa.operation').replace('operacaoBB', 'bank_debit.banco_do_brasil.reference').replace('operacaoBradesco', 'bank_debit.bradesco.operation')))
             .send();
 
         if(erroServico())
@@ -55,7 +55,7 @@ public class ClienteVindiCallout extends BaseCallOut {
         response = builder
             .setCustomSettings('AtualizaClienteVindi')
             .addPath('/'+ String.valueOf(cliente.id))
-            .setBody((JSON.serialize(cliente).replace('number_z', 'number').replace('operacaoCaixa', 'bank_debit.caixa.operation').replace('operacaoBB', 'bank_debit.banco_do_brasil.reference')))
+            .setBody((JSON.serialize(cliente).replace('number_z', 'number').replace('operacaoCaixaReference', 'bank_debit.caixa_economica.reference').replace('operacaoCaixa', 'bank_debit.caixa.operation').replace('operacaoBB', 'bank_debit.banco_do_brasil.reference').replace('operacaoBradesco', 'bank_debit.bradesco.operation')))
             .send();
 
         if(erroServico())
@@ -189,6 +189,8 @@ public class ClienteVindiCallout extends BaseCallOut {
     public Class Metadata {
         public String operacaoCaixa { get; set; }
         public String operacaoBB { get; set; }
+        public String operacaoCaixaReference { get; set; }
+        public String operacaoBradesco { get; set; }
     }
 
     public class Address {
