@@ -8,7 +8,6 @@ public without sharing class AlterarDataReservaUseCase {
     private ProtocoloRepository protoRepo;
     private ResgateRepository resgateRepo;
     private Resgate__c resgate;
-    private Integer fixDiferencaPontuacao;
     private ItemdeResgateRepository itemResgateRepo;
     Output output;
 
@@ -22,7 +21,6 @@ public without sharing class AlterarDataReservaUseCase {
         this.assuntoRepo = new AdministracaodeAssuntosRepository();
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
-        this.fixDiferencaPontuacao = 0;
         this.itemResgateRepo = new ItemdeResgateRepository();
         this.output = new Output();
     }
@@ -221,6 +219,7 @@ public without sharing class AlterarDataReservaUseCase {
         casoAlteracaoData.ContactId = contato.Id;
         casoAlteracaoData.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoAlteracaoData.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        casoAlteracaoData.Resgate__c = this.resgate.Id;
         this.caseRepo.cadastrar(casoAlteracaoData);
     }
 
@@ -251,8 +250,7 @@ public without sharing class AlterarDataReservaUseCase {
                 Boolean isGreaterThanOrEqualZero = (diferencaPontuacao >= 0);
                 this.output.diferencaPontuacao = Integer.valueOf(diferencaPontuacao.setScale(1).setScale(0));
                 this.output.ativosDevolvidos = diariasASeremDevolvidas(output.diferencaPontuacao, isGreaterThanOrEqualZero);
-                this.output.diferencaPontuacao += this.fixDiferencaPontuacao;
-                this.output.msgAlteracao = validarPontuacao(output.diferencaPontuacao, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
+                this.output.msgAlteracao = validarPontuacao(this.output.diferencaPontuacao, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
             }
         }
 
@@ -287,19 +285,12 @@ public without sharing class AlterarDataReservaUseCase {
 
         for(Asset ativo : ativosReservados) {
             if(diferencaPontuacaoAbsoluto > pontuacaoAtivos) {
-                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Valor_Maximo__c * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal());
-                if(pontuacaoAtivos > diferencaPontuacaoAbsoluto) {
-                    pontuacaoAtivos = diferencaPontuacaoAbsoluto;
-                }
-                else {
-                    ativos.add(ativo);
-                }
+                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Pontos_Omnibees__c);
+                ativos.add(ativo);
                 continue;
             }
             break;
         }
-
-        this.fixDiferencaPontuacao = diferencaPontuacaoAbsoluto - pontuacaoAtivos;
 
         return ativos;
     }
