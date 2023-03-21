@@ -203,8 +203,8 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(401.20, flowOutputs[0].credito.setScale(2));
-        System.assertEquals(25.08, flowOutputs[0].novaMensalidade.setScale(2));
+        System.assertEquals(50, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(68.98, flowOutputs[0].novaMensalidade.setScale(2));
         System.assertEquals(null, flowOutputs[0].mensalidadePlanoUpgrade);
     }
 

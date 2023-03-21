@@ -55,8 +55,6 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         for (IEstadiaEmQuarto estadiaEmQuarto : estadiaEmQuartos) {
             AdministracaoHotelariaWrapper hotelWrapper = hoteisPorCodigo.obterPor(estadiaEmQuarto);
-            System.debug('OBTER AMOUNT '+  estadiaEmQuarto.obterAmountAfterTax());
-            System.debug('OBTER Currency '+  estadiaEmQuarto.obterCurrencyCode());
             PlanoHotel plano = new PlanoHotel(requisicao.getTemPlanoDuplo(), mapProdutos, qntDias, 
                                               estadiaEmQuarto.obterAmountAfterTax(), estadiaEmQuarto.obterCurrencyCode());
             detalhesDosHoteis.add(new DetalhesDoHotel(hotelWrapper, estadiaEmQuarto, plano));
@@ -390,6 +388,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             return this.plano.calcularTaxaDiaria();
         }
 
+        public Decimal obterFatorCambio() {
+            return this.plano.obterFatorCambio();
+        }
+
         public List<Integer> obterRatePlanId() {
             return this.estadiaEmQuarto.obterRatePlanId();
         }
@@ -468,6 +470,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             if(this.currencyCode[0] != null) {
                 this.fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(this.currencyCode[0])).Cambio__c;
             }
+        }
+
+        public Decimal obterFatorCambio() {
+            return this.fatorCambio;
         }
 
         private List<String> calcularClassificacao() {
