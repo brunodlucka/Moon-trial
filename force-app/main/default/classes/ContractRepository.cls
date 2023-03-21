@@ -147,6 +147,7 @@ public class ContractRepository extends AbstractRepository {
                         Data_de_cancelamento__c
                         FROM Contract
                         WHERE AccountId =: accountId
+                        AND SBQQ__OPPORTUNITY__R.TIPO_DA_OPORTUNIDADE__C != 'Renovação' 
                         AND Data_inicio_congelamento__c = null];
     }    
 }

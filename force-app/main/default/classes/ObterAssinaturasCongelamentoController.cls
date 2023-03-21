@@ -22,7 +22,7 @@ public class ObterAssinaturasCongelamentoController {
             }
             //FIM DEFEITO 2464279 - Daniel Fehnle - 19/10/2022
 
-            List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasPorId(idsAssinaturas);
+            List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idsAssinaturas);
             System.debug('assinaturas ' +assinaturas);
             List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
             

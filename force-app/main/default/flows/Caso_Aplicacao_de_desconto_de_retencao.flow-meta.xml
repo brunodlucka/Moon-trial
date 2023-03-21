@@ -294,6 +294,7 @@
             <label>Não</label>
         </rules>
     </decisions>
+    <description>Rafaela Silva - Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção</description>
     <environments>Default</environments>
     <formulas>
         <name>Alterar_toggle</name>
@@ -412,7 +413,7 @@
         <connector>
             <targetReference>Cliente_possui_assinaturas_elegiveis</targetReference>
         </connector>
-        <filterLogic>(1) AND (2) AND (3 OR 4)</filterLogic>
+        <filterLogic>(1) AND (2) AND (5) AND (3 OR 4)</filterLogic>
         <filters>
             <field>SBQQ__Account__c</field>
             <operator>EqualTo</operator>
@@ -439,6 +440,13 @@
             <operator>EqualTo</operator>
             <value>
                 <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewedDate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
