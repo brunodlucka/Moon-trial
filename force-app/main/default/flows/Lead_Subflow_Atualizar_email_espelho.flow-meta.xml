@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <description>Léo Araujo
+Este subflow popula o campo &quot;Email espelho&quot; no Lead com o valor do campo &quot;Email&quot; do Lead.</description>
+    <environments>Default</environments>
+    <interviewLabel>Lead - Subflow - Atualizar email espelho {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Subflow - Atualizar email espelho</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Atualizar_o_email_espelho</name>
+        <label>Atualizar o email espelho</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Registro_de_lead.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Email_Espelho__c</field>
+            <value>
+                <elementReference>Registro_de_lead.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Atualizar_o_email_espelho</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Registro_de_lead</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead</objectType>
+    </variables>
+</Flow>
