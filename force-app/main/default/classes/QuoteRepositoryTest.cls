@@ -12,13 +12,24 @@ public with sharing class QuoteRepositoryTest {
 
     @isTest
     static void obterPorIdQuote() {
-        SBQQ__Quote__c quoteID = TestUtils.obterPrimeiraCotacaoEncontrada();
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
 
         Test.startTest();
-        SBQQ__Quote__c quote = new QuoteRepository().obterPorId(quoteId.Id);
-        test.stopTest();
+        SBQQ__Quote__c quoteEncontrada = new QuoteRepository().obterPorId(quote.Id);
+        Test.stopTest();
 
-        System.assert(quote != null);
+        System.assert(quoteEncontrada != null);
+    }
+
+    @isTest
+    static void obterPorIdsQuote() {
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+
+        Test.startTest();
+        List<SBQQ__Quote__c> quotes = new QuoteRepository().obterPorIds(new Set<Id>{quote.Id});
+        Test.stopTest();
+
+        System.assert(!quotes.isEmpty());
     }
 
     @isTest

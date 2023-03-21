@@ -14,13 +14,14 @@ public without sharing class AnteciparRenovacaoAssinaturaController {
 
             output.converterDa(saida);
             outputs.add(output);
-            return outputs;
 
         } catch (Exception ex) {
+            new Log().excecao(ex);
             output.ocorreuExcecao();
             outputs.add(output);
-            return outputs;
         }
+
+        return outputs;
     }
 
     public class FlowInput {

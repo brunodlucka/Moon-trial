@@ -101,4 +101,19 @@ public class ContractRepositoryTest {
 
         System.assertEquals(1, contratos.size());
     }
+
+    @isTest
+    public static void obterContratosEncerrandoHojeTest() {
+        Contract contrato = [SELECT Id, StartDate, EndDate, SBQQ__RenewalForecast__c, SBQQ__RenewalQuoted__c FROM Contract LIMIT 1];
+        contrato.StartDate = Date.Today().addYears(-1).addDays(1);
+        contrato.SBQQ__RenewalForecast__c = true;
+        contrato.SBQQ__RenewalQuoted__c = false;
+        update contrato;
+
+        Test.startTest();
+        List<Contract> contratos = new ContractRepository().contratosEncerrandoHoje();
+        Test.stopTest();
+
+        System.assertEquals(1, contratos.size());
+    }
 }

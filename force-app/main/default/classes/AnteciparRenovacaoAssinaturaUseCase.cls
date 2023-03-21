@@ -61,12 +61,6 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         return saida;
     }
 
-    /* private void atualizarContratoFilho(){
-        Contract contrato = this.contractRepo.obterPor(this.assinatura.SBQQ__Contract__c);
-        contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
-        this.contractRepo.atualizar(contrato);
-    } */
-    
     private Opportunity criarOportunidade(Account conta, Contact contato, Pricebook2 pricebook) {
         Opportunity oportunidade = new Opportunity();
 
@@ -137,23 +131,6 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         cotacao = this.quoteRepo.obterPorId(cotacao.Id);
         System.debug('Cotação depois de atualizar >>> ' + cotacao.SBQQ__Status__c);
     }
-
-   /*  private void atualizarAssinatura() {
-        this.assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
-        this.assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
-        this.assinatura.SBQQ__RenewalQuantity__c = 0;
-        this.assinatura.SBQQ__RenewedDate__c = Date.today();
-
-        SBQQ.TriggerControl.disable(); //Desabilita as triggers padrao do CPQ que não temos acesso.
-        try {
-            this.subscriptionRepo.atualizar(this.assinatura);
-        }
-        catch(Exception ex) {
-            SBQQ.TriggerControl.enable();
-            throw ex;
-        }
-        SBQQ.TriggerControl.enable();
-    } */
 
     private void atualizarCaso() {
         this.caso.Assinatura__c = this.assinatura.Id;
