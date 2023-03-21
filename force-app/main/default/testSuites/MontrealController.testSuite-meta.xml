@@ -4,6 +4,7 @@
     <testClassName>AdimplenciaControllerTest</testClassName>
     <testClassName>AlteracaoPerfilPagamentoControllerTest</testClassName>
     <testClassName>AlterarDataReservaControllerTest</testClassName>
+    <testClassName>AlterarSenhaControllerTest</testClassName>
     <testClassName>AnteciparParcelasControllerTest</testClassName>
     <testClassName>AssinaturaMontrealControllerTest</testClassName>
     <testClassName>AssinaturaParaRenovacaoControllerTest</testClassName>
