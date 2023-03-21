@@ -1,13 +1,7 @@
 @IsTest
 public class CalcAntecipacaoParcelasControllerTest {
     public static Account criarConta () {
-        Account conta = new Account();
-
-        conta.Name = 'João da Silva';
-        conta.Celular__c = '11999887766';
-        conta.Id_Assinatura_Vindi__c = '123456';
-
-        return conta;
+       return TestUtils.criarConta(false);
     }
 
     public static Request_Parameters__c criarParametroConsultaItensAssinaturaVindi () {        

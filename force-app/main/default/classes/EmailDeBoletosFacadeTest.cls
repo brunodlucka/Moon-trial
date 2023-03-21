@@ -1,11 +1,7 @@
 @isTest
 public class EmailDeBoletosFacadeTest {
     private static Account criarConta () {
-        return new Account(
-            Name = 'John Doe',
-            Email__c = 'johndoe@acme.com',
-            Celular__c = '11988776655'
-        );
+        return TestUtils.criarConta(false);
     }
 
     private static List<EmailDeBoletos.Boleto> criarBoletos () {

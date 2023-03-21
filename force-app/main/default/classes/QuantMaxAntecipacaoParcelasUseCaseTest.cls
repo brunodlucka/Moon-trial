@@ -3,7 +3,6 @@ public class QuantMaxAntecipacaoParcelasUseCaseTest {
     @IsTest
     public static void deveObterQuantidadeMaximaQuandoHouverItensDeProduto () {
         Account conta = QuantMaxAntecipParcelasUseCaseFixtures.criarConta();
-
         insert conta;
 
         QuantMaxAntecipacaoParcelasUseCase quantMaxAntecipacaoParcelasUseCase = new QuantMaxAntecipacaoParcelasUseCase(
