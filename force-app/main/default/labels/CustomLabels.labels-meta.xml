@@ -1847,4 +1847,52 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Mensagem para confirmar geração de boleto na tela de consulta de faturas</shortDescription>
         <value>Confirmar geração de boleto para pagamento desta fatura?</value>
     </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
+        <value>Confirmar nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Nova Senha</shortDescription>
+        <value>Nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Senha Atual</shortDescription>
+        <value>Senha atual</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerLetra</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer uma letra na nova senha</shortDescription>
+        <value>Uma letra</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerNumero</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer um número na nova senha</shortDescription>
+        <value>Um número</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
+        <value>Mínimo de 8 caracteres</value>
+    </labels>    
 </CustomLabels>
