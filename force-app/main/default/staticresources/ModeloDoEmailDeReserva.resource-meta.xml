@@ -3,5 +3,7 @@
     <cacheControl>Private</cacheControl>
     <contentType>text/html</contentType>
     <description>16/08/2022 - Gabriel Oliveira
-Modelo de email para envio de voucher de reserva.</description>
+Modelo de email para envio de voucher de reserva.
+21/03/2023 - Ajuste - Gabriel Oliveira
+O modelo de email será utilizado também para confirmação de cancelamento de reserva.</description>
 </StaticResource>

@@ -60,7 +60,7 @@ public class CancelarReservaOmnibeesControllerTest {
         Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
 
         Test.startTest();
-        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva, true);
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true);
         Test.stopTest();
 
         System.assertEquals(true, saida.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
@@ -106,10 +106,11 @@ public class CancelarReservaOmnibeesControllerTest {
     @isTest
     public static void cenarioExcecaoTest() {
         Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
-        delete reserva;
+        reserva.Numero_da_reserva__c = null;
+        update reserva;
 
         Test.startTest();
-        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva, true);
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true);
         Test.stopTest();
 
         System.assertEquals(false, saida.cancelouComSucesso, 'Não deveria ter cancelado a reserva');

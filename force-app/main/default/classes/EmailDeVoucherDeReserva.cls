@@ -2,7 +2,7 @@ public class EmailDeVoucherDeReserva {
     private ResgateWrapper reserva;
     private StaticResourceRepository staticResourceRepo;
 
-    private final String NOME_MODELO_VOUCHER_RESERVA = 'ModeloDoEmailDeVoucherDeReserva';
+    private final String NOME_MODELO_EMAIL_RESERVA = 'ModeloDoEmailDeReserva';
 
     public EmailDeVoucherDeReserva(ResgateWrapper reserva) {
         this.reserva = reserva;
@@ -37,7 +37,7 @@ public class EmailDeVoucherDeReserva {
 
     @TestVisible
     private String montarCorpo() {
-        StaticResource modelo = this.staticResourceRepo.obterPeloNome(NOME_MODELO_VOUCHER_RESERVA);
+        StaticResource modelo = this.staticResourceRepo.obterPeloNome(NOME_MODELO_EMAIL_RESERVA);
 
         return String.format(converterModeloEmString(modelo), new List<String> {
             obterPrimeiroNomeDaConta(),
@@ -45,13 +45,14 @@ public class EmailDeVoucherDeReserva {
             obterNomeDoHotel(),
             obterCidadeDoHotel(),
             obterEstadoDoHotel(),
+            obterStatusDaReserva(),
             obterDataDeCheckIn(),
             obterDataDeCheckOut()
         });
     }
 
     private String converterModeloEmString(StaticResource modelo) {return modelo.Body.toString();}
-    private String obterPrimeiroNomeDaConta() {return this.reserva.obterNomeDaConta().substringBefore(' ');}
+    private String obterPrimeiroNomeDaConta() {return this.reserva.obterPrimeiroNomeDaConta();}
     private String obterIdDaConta() {return this.reserva.obterIdDaConta();}
     private String obterEmailDaConta() {return this.reserva.obterEmailDaConta();}
     private String obterNumeroDaReserva() {return this.reserva.obterNumeroDaReserva();}
@@ -63,6 +64,14 @@ public class EmailDeVoucherDeReserva {
     private String obterDataDeCheckOut() {return this.reserva.obterDataDeCheckOut();}
     private String obterNomeDoArquivo() {return System.label.nomeArquivoVoucherReserva.replace('{numeroDaReserva}', obterNumeroDaReserva());}
     private String obterTipoDoConteudo() {return 'application/pdf';}
-    private String obterAssuntoDoEmail() {return System.label.assuntoVoucherReserva.replace('{numeroDaReserva}', obterNumeroDaReserva());}
     private String obterRemetende() {return ConfiguracaoEmpresaUtils.obterRemetente();}
+    private String obterStatusDaReserva() {return this.reserva.obterStatusDaReservaParaEnvioDeEmail();}
+
+    private String obterAssuntoDoEmail() { 
+        return String.format(System.label.assuntoEmailReserva, new List<String> {
+            obterStatusDaReserva(),
+            obterNumeroDaReserva()
+        });
+    }
+
 }

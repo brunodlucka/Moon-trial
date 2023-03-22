@@ -169,14 +169,14 @@
         <value>O cliente não possui contratos disponíveis para congelamento.</value>
     </labels>
     <labels>
-        <fullName>assuntoVoucherReserva</fullName>
-        <categories>Assuntos de Email</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Assunto do email de voucher de reserva</shortDescription>
-        <value>[Montreal Viagens] Reserva confirmada nº {numeroDaReserva}.</value>
-    </labels>
-    <labels>
+        <labels>
+            <fullName>assuntoEmailReserva</fullName>
+            <categories>Assuntos de Email</categories>
+            <language>pt_BR</language>
+            <protected>false</protected>
+            <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
+            <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
+        </labels>
         <fullName>nomeArquivoVoucherReserva</fullName>
         <categories>Omnibees</categories>
         <language>pt_BR</language>

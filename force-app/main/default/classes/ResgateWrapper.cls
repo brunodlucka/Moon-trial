@@ -87,6 +87,10 @@ public without sharing class ResgateWrapper {
         return this.resgate.Conta__r.Name;
     }
 
+    public String obterPrimeiroNomeDaConta() {
+        return obterNomeDaConta().substringBefore(' ');
+    }
+
     public String obterEmailDaConta() {
         return this.resgate.Conta__r.Email__c;
     }
@@ -101,5 +105,24 @@ public without sharing class ResgateWrapper {
 
     /*********************************************/
     /* Fim US 2392220 - Daniel Fehnle 28/09/2022 */
-    /*********************************************/    
+    /*********************************************/
+
+    public String obterStatusDaReservaParaEnvioDeEmail() {
+        String status = obterStatusDaReserva();
+        Map<String, String> statusMap = obterMapaDeStatus();
+
+        if(statusMap.containsKey(status)) {
+            return statusMap.get(status);
+        }
+
+        return status;
+    }
+
+    private Map<String, String> obterMapaDeStatus() {
+        return new Map<String, String> {
+            'Cancelado' => 'cancelada',
+            'Confirmado' => 'confirmada',
+            'Utilizado' => 'utilizada'
+        };
+    }
 }

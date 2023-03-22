@@ -16,14 +16,15 @@ public class ResgateWrapperTest {
 
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
+        reserva.Status__c = ResgatePickListsValues.CONFIRMADO;
+        reserva.Legado__c = true;
+        insert reserva;
     }
 
     @isTest
     public static void encapsularReserva() {
         Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
-        reserva.Legado__c = true;
-        update reserva;
 
         ResgateWrapper reservaEncapsulada = new ResgateWrapper(reserva);
 
@@ -41,9 +42,13 @@ public class ResgateWrapperTest {
         System.assertEquals('12:00', reservaEncapsulada.obterHoraDeCheckOut(), 'A hora de checkout deveria ser 12:00');
         System.assertEquals(reserva.Conta__c, reservaEncapsulada.obterIdDaConta(), 'O id da conta deveria ser esse');
         System.assertEquals('Test Account', reservaEncapsulada.obterNomeDaConta(), 'O nome da conta deveria ser Test Account');
+        System.assertEquals('Test', reservaEncapsulada.obterPrimeiroNomeDaConta(), 'O primeiro nome da conta deveria ser Test');
         System.assertEquals('email@test.com', reservaEncapsulada.obterEmailDaConta(), 'O email da conta deveria ser email@test.com');
         System.assertEquals(Date.newInstance(2022, 08, 19), reservaEncapsulada.obterDataDeCancelamentoGratis(), 'A data de cancelamento grátis deveria ser 19/08/2022');
         System.assertEquals(1054, reservaEncapsulada.obterCodigoDoHotel(), 'O código do hotel deveria ser 1054');
-        System.assertEquals(true, reservaEncapsulada.obterLegado());
+        System.assertEquals(true, reservaEncapsulada.obterLegado(), 'Deveria ser uma reserva do legado');
+        System.assertEquals(true, reservaEncapsulada.verificarDataAtualDataCancelamento(), 'A data atual deveria ser maior que a data de cancelamento grátis');
+        System.assertEquals(ResgatePickListsValues.CONFIRMADO, reservaEncapsulada.obterStatusDaReserva(),'O status deveria ser Confirmado');
+        System.assertEquals('confirmada', reservaEncapsulada.obterStatusDaReservaParaEnvioDeEmail(), 'O status para envio de email deveria ser confirmada');
     }
 }
