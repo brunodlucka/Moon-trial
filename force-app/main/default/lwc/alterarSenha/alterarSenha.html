@@ -20,7 +20,7 @@
                                     icon-name="utility:lock">
                     </lightning-icon>
                     <input type="password" class="h-45 slds-input"
-                            name="senhaAtual" placeholder="Senha atual"
+                            name="senhaAtual" placeholder={label.telaAlterarSenhaPlaceholderSenhaAtual}
                             oninput={alteracaoDadosHandle} data-id="inputSenha" />
                     <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
                         onclick={exibirEsconderSenhaClick} data-id="inputSenha">
@@ -44,7 +44,7 @@
                                     icon-name="utility:lock">
                     </lightning-icon>
                     <input type="password" class="h-45 slds-input pwdInput"
-                            name="novaSenha" placeholder="Nova senha"
+                            name="novaSenha" placeholder={label.telaAlterarSenhaPlaceholderNovaSenha}
                             oninput={alteracaoDadosHandle} data-id="inputNovaSenha" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" onkeyup={validarSenha} />
                     <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
                         onclick={exibirEsconderSenhaClick} data-id="inputNovaSenha">
@@ -68,7 +68,7 @@
                                     icon-name="utility:lock">
                     </lightning-icon>
                     <input type="password" class="h-45 slds-input"
-                            name="novaSenha2" placeholder="Confirmar nova senha"
+                            name="novaSenha2" placeholder={label.telaAlterarSenhaPlaceholderConfirmarNovaSenha}
                             oninput={alteracaoDadosHandle} data-id="inputNovaSenha2" />
                     <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
                         onclick={exibirEsconderSenhaClick} data-id="inputNovaSenha2">
@@ -88,9 +88,9 @@
             <lightning-layout-item size="12" class="slds-p-bottom_x-small">
                 <div class="pwdValidator">
                     <h3>Sua senha precisa conter:</h3>
-                    <p class="invalid letter">&emsp;Uma letra</p>
-                    <p class="invalid number">&emsp;Um número</p>
-                    <p class="invalid length">&emsp;Mínimo de 8 caracteres</p>
+                    <p class="invalid letter">&emsp;{label.telaAlterarSenhaRequerLetra}</p>
+                    <p class="invalid number">&emsp;{label.telaAlterarSenhaRequerNumero}</p>
+                    <p class="invalid length">&emsp;{label.telaAlterarSenhaRequerOitoCaracteres}</p>
                 </div>                
             </lightning-layout-item>                
 
