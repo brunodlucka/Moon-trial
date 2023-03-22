@@ -1,37 +1,39 @@
 global without sharing class ObterAssinaturaVindiController {
+    public static final Integer TOTAL_CICLOS_PADRAO = 12;
 
     @InvocableMethod
     public static List<FlowOutputs> executar(List<FlowInputs> inputs) {
         List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
         FlowOutputs flowOutput = new FlowOutputs();
-        //List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
-        //InformacaoAssinatura informacaoAssinatura = new InformacaoAssinatura();
-        try {
-            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
-            FlowInputs input = inputs.get(0);
 
-            SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
-            String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-            String produtoVindiId = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+        try {
+            SubscriptionRepository subRepo           = new SubscriptionRepository();
+            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
+
+            SBQQ__Subscription__c assinatura = subRepo.obterPorId(inputs.get(0).assinaturaId);
+            String assinaturaVindiId         = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
+            String produtoVindiId            = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
 
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
+            AssinaturaVindiCallout.ProductItem productItem       = response.subscription.obterProductItem(produtoVindiId);
 
-            flowOutput.numeroDaAssinatura = assinatura.Name;
-            flowOutput.ciclo = productItem.uses.format() + '/' + productItem.cycles.format();
-            flowOutput.nomeProduto = productItem.product.name; 
+            flowOutput.numeroDaAssinatura      = assinatura.Name;
+            flowOutput.ciclo                   = productItem.uses.format() + '/' + productItem.cycles.format();
+            flowOutput.nomeProduto             = productItem.product.name; 
             flowOutput.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
-            //informacoesAssinaturas.add(informacaoAssinatura);
-            flowOutput.cycles = productItem.cycles;
-            flowOutput.uses = productItem.uses;
-            //flowOutput.informacoesAssinaturas = JSON.serialize(informacoesAssinaturas);
-            flowOutputs.add(flowOutput);
+            flowOutput.cycles                  = isAssinaturaLegada(assinatura) ? TOTAL_CICLOS_PADRAO : productItem.cycles;
+            flowOutput.uses                    = productItem.uses;
 
+            flowOutputs.add(flowOutput);
             assinaturaCallout.salvarLogs(null);
         } catch (Exception e) {
             new Log().excecao(e);
         }
         return flowOutputs;
+    }
+
+    private static Boolean isAssinaturaLegada(SBQQ__Subscription__c assinatura) {
+        return assinatura.SBQQ__OriginalQuoteLine__r?.Ciclos_totais_Legado__c != null;
     }
 
     global class FlowInputs {
@@ -45,9 +47,6 @@ global without sharing class ObterAssinaturaVindiController {
         
         @InvocableVariable (label = 'Total ciclos' required = true)
         public Integer uses;
-
-        // @InvocableVariable
-        // public String informacoesAssinaturas;
 
         @InvocableVariable (label = 'Número da assinatura' required = true)
         public string numeroDaAssinatura;
@@ -75,6 +74,5 @@ global without sharing class ObterAssinaturaVindiController {
         
         @AuraEnabled
         public String valorMensalDaAssinatura;
-
     }
 }
