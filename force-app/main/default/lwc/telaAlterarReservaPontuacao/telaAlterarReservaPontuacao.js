@@ -115,7 +115,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
  
     obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta})
+        obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta, checkin:this.checkin})
         .then(result => 
         {
             this.assinaturasAtivasDTO = result;

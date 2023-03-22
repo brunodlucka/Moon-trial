@@ -56,14 +56,16 @@ public class AlterarDataReservaControllerTest
             if(qtdAtivoResgate < 4)
             {
                 ativo.Resgate__c = reserva.Id;
-                ativo.Status = AssetPickListsValues.RESERVADO;
+                ativo.Status = AssetPickListsValues.DISPONIVEL;
+                ativo.Data_Validade_Fim__c = Date.today().addDays(1);
                 ativo.Data_de_Utilizacao__c = Date.today().addDays(5);
                 qtdAtivoResgate++;
                 continue;
             }
             break;
         }
-        insert ativos;        
+        insert ativos;
+        //Asset ativoDisponivel = TestUtils.criarAtivo();        
 
         Item_de_resgate__c quarto = TestUtils.criarQuartoDaReserva(false, reserva);
         quarto.RoomId__c = 2892;
@@ -124,7 +126,7 @@ public class AlterarDataReservaControllerTest
         Account conta = [SELECT Id FROM Account LIMIT 1]; 
         Test.startTest();
         
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(conta.Id);
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(conta.Id, Date.today());
 
         Test.stopTest();
 
@@ -141,7 +143,9 @@ public class AlterarDataReservaControllerTest
         entrada.ativosDevolvidos = null;
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c);
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
+        System.debug('debug teste: ' + saida);
+        System.debug('Debug teste lista: '+ saida.listaAssinaturas);
         entrada.listaAssinaturas = saida.listaAssinaturas;
         entrada.listaAssinaturas[0].diariasSelecionadas = 2;
 
@@ -159,7 +163,7 @@ public class AlterarDataReservaControllerTest
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c);
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
         saida = AlterarDataReservaController.executar(entrada);
 
         Test.stopTest();
@@ -175,7 +179,7 @@ public class AlterarDataReservaControllerTest
         entrada.diferencaPontuacao = -20000;
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c);
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
         entrada.listaAssinaturas = saida.listaAssinaturas;
         entrada.listaAssinaturas[0].diariasSelecionadas = 0;
         entrada.ativosDevolvidos = new AssetRepository().obterDisponiveisPorAssinatura(new Set<Id>{entrada.listaAssinaturas[0].Id});
