@@ -39,14 +39,22 @@ public class CancelarReservaOmnibeesUseCaseTest {
         resgate.Legado__c = true;
         update resgate;
 
+        Test.startTest();
+
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
-            resgate, 
-            true).executar();
+            resgate.Id, 
+            true
+        ).executar();
+
+        Integer quantidadeDeEmailsEnviados = Limits.getEmailInvocations();
+
+        Test.stopTest();
 
         System.assertEquals(true, resposta.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
         System.assertEquals(null, resposta.descricaoDoErro, 'A descrição do erro deveria ser nula');
+        System.assertEquals(1, quantidadeDeEmailsEnviados, 'Deveria ter enviado um email');
     }
 
     @isTest
@@ -54,14 +62,22 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
+        Test.startTest();
+
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
-            resgate, 
-            true).executar();
+            resgate.Id, 
+            true
+        ).executar();
+
+        Integer quantidadeDeEmailsEnviados = Limits.getEmailInvocations();
+
+        Test.stopTest();
 
         System.assertEquals(true, resposta.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
         System.assertEquals(null, resposta.descricaoDoErro, 'A descrição do erro deveria ser nula');
+        System.assertEquals(1, quantidadeDeEmailsEnviados, 'Deveria ter enviado um email');
     }
 
     @isTest
@@ -73,7 +89,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         new CancelarReservaOmnibeesUseCase (
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
-            resgate,
+            resgate.Id,
             false).executar();
 
         Case casoCancelamento = obterCasoDeCancelamento();
@@ -135,7 +151,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         new CancelarReservaOmnibeesUseCase (
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
-            resgate,
+            resgate.Id,
             true).executar();
 
         Case casoCancelamento = obterCasoDeCancelamento();
@@ -173,7 +189,10 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
-            new ObterReservaOmnibeesCalloutStub(), new ErroAoCancelarReservaOmnibeesCalloutStub(), resgate, true).executar();
+            new ObterReservaOmnibeesCalloutStub(), 
+            new ErroAoCancelarReservaOmnibeesCalloutStub(), 
+            resgate.Id, 
+            true).executar();
 
         System.assertEquals(false, resposta.cancelouComSucesso, 'Não deveria ter cancelado a reserva');
         System.assertEquals(MSG_ERRO_NO_CANCELAMENTO, resposta.descricaoDoErro, 'A descrição do erro deveria ser essa');
@@ -181,9 +200,14 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
     @isTest
     public static void reservaNaoEncontradaNoSalesforceTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        String idErrado = conta.Id;
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
-            new ObterReservaOmnibeesCalloutStub(), new CancelarReservaOmnibeesCalloutStub(), null, true).executar();
+            new ObterReservaOmnibeesCalloutStub(), 
+            new CancelarReservaOmnibeesCalloutStub(), 
+            idErrado, 
+            true).executar();
 
         System.assertEquals(false, resposta.cancelouComSucesso, 'Não deveria ter cancelado a reserva');
         System.assertEquals(MSG_RESERVA_NAO_ENCONTRADA, resposta.descricaoDoErro, 'A descrição do erro deveria ser essa');
@@ -195,7 +219,10 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
-            new ReservaNaoEncontradaOmnibeesCalloutStub(), new ErroAoCancelarReservaOmnibeesCalloutStub(), resgate, true).executar();
+            new ReservaNaoEncontradaOmnibeesCalloutStub(), 
+            new ErroAoCancelarReservaOmnibeesCalloutStub(), 
+            resgate.Id, 
+            true).executar();
 
         System.assertEquals(false, resposta.cancelouComSucesso, 'Não deveria ter cancelado a reserva');
         System.assertEquals(MSG_RESERVA_NAO_ENCONTRADA, resposta.descricaoDoErro, 'A descrição do erro deveria ser essa');
