@@ -169,14 +169,14 @@
         <value>O cliente não possui contratos disponíveis para congelamento.</value>
     </labels>
     <labels>
-        <labels>
-            <fullName>assuntoEmailReserva</fullName>
-            <categories>Assuntos de Email</categories>
-            <language>pt_BR</language>
-            <protected>false</protected>
-            <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
-            <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
-        </labels>
+        <fullName>assuntoEmailReserva</fullName>
+        <categories>Assuntos de Email</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
+        <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
+    </labels>
+    <labels>
         <fullName>nomeArquivoVoucherReserva</fullName>
         <categories>Omnibees</categories>
         <language>pt_BR</language>
@@ -310,7 +310,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>Ambiente Salesforce</shortDescription>
-        <value>https://montrealviagens--johnlima.sandbox.my.site.com/</value>
+        <value>https://montrealviagens--hm.sandbox.my.site.com/</value>
     </labels>
     <labels>
         <fullName>Extrato</fullName>
