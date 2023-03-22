@@ -8,74 +8,70 @@
 public without sharing class BatchEmailAmenidadesHoteis implements Database.Batchable<sObject>, Database.AllowsCallouts{
 
     private Log log;
-    public class BatchEmailAmenidadesHoteisException extends Exception {}
+    private AdministracaoHotelariaRepository administracaoHotelariaRepo;
+    private DescricaoDeHoteisOmnibeesCallout descricaoDeHoteisOmnibeesCallout;
+    public BatchEmailAmenidadesHoteis() {
+        this.log = new Log();
+        this.administracaoHotelariaRepo = new AdministracaoHotelariaRepository();
+        this.descricaoDeHoteisOmnibeesCallout = new DescricaoDeHoteisOmnibeesCallout(this.log);
+    }
 
     public List<Administracao_Hotelaria__c> start(Database.BatchableContext bc) {
-        return new administracaoHotelariaRepository().obterTodosHoteis();
+        return administracaoHotelariaRepo.obterTodosHoteis();
     }
 
     public void execute(Database.BatchableContext bc, List<Administracao_Hotelaria__c> listHoteis) {
-        List<Administracao_Hotelaria__c> listaHoteisAtualizar = new List<Administracao_Hotelaria__c>();
+        try {
 
-        for(Administracao_Hotelaria__c hotel : listHoteis) {
-            DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveInfoResponse retornoAmenidadesEmail = obterAmenidadesEmail(hotel.Id_do_hotel_Omnibees__c);
-            if(retornoAmenidadesEmail==null){continue;}
-            listaHoteisAtualizar = montarListaAmenidadesEmailHotel(hotel, retornoAmenidadesEmail, listaHoteisAtualizar);
-           }
-        if(!listaHoteisAtualizar.isEmpty()){
-            try {
-                new administracaoHotelariaRepository().inserirOuAtualizarPorCodigoDoHotel(listaHoteisAtualizar);
-            } catch (Exception ex) {
-                new Log().excecao(ex);
-                throw new BatchEmailAmenidadesHoteisException('Não foi possível inserir/atualizar Email e Amenidades dos hotéis.', ex);
+            List<Administracao_Hotelaria__c> listaHoteisAtualizar = new List<Administracao_Hotelaria__c>();
+
+            for(Administracao_Hotelaria__c hotel : listHoteis) {
+
+                DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveInfoResponse infoHotel = descricaoDeHoteisOmnibeesCallout.obter(Integer.valueOf(hotel.Id_do_hotel_Omnibees__c));
+
+                DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents informacoesAdicionais = infoHotel?.obterInformacoesAdicionais();
+
+                if(informacoesAdicionais == null) {
+                    continue;
+                }
+
+                preencherInformacoes(hotel, informacoesAdicionais, listaHoteisAtualizar);
             }
+
+            if(!listaHoteisAtualizar.isEmpty()) {
+                administracaoHotelariaRepo.inserirOuAtualizarPorCodigoDoHotel(listaHoteisAtualizar);
+            }
+
+        } catch (Exception ex) {
+            throw new BatchEmailAmenidadesHoteisException(ex);
         }
     }
 
     public void finish(Database.BatchableContext bc) {
          if(!Test.isRunningTest()){
             BatchSincronizacaoHoteisSAP batchSincronizacaoHoteisSAP = new BatchSincronizacaoHoteisSAP();
-            Id batchIdSincronizacaoHoteisSAP = Database.executeBatch(batchSincronizacaoHoteisSAP,50);
+            Id batchIdSincronizacaoHoteisSAP = Database.executeBatch(batchSincronizacaoHoteisSAP, 50);
          }
     }
 
-    public static DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveInfoResponse obterAmenidadesEmail (String IdHotelOmnibees) {
-        Log log = new Log();
-        try {
-            DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveInfoResponse response = new DescricaoDeHoteisOmnibeesCallout(log).obter(Integer.valueOf(IdHotelOmnibees));
-            return response;
-        } catch (Exception ex) {
-            new Log().excecao(ex);
-            new BatchEmailAmenidadesHoteisException('BatchEmailAmenidadesHoteis.obterAmenidadesEmail.', ex);
+    private void preencherInformacoes (Administracao_Hotelaria__c hotel, DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents informacoesAdicionais, List<Administracao_Hotelaria__c> listaHoteisAtualizar) {
+        String amenidades = obterAmenidades(informacoesAdicionais);
+        String email      = obterEmailHotel(informacoesAdicionais);
+        String redeHoteleira = informacoesAdicionais.HotelRef.ChainName;
+
+        if(String.isNotBlank(amenidades) || String.isNotBlank(email) || String.isNotBlank(redeHoteleira)){
+            Administracao_Hotelaria__c hotelNovo = new Administracao_Hotelaria__c();
+            hotelNovo.Id                      = hotel.Id;
+            hotelNovo.Amenidades__c           = amenidades;
+            hotelNovo.Email_hotel_Omnibees__c = email;
+            hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
+            hotelNovo.Rede_do_hotel_Omnibees__c       = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
+            listaHoteisAtualizar.add(hotelNovo);
         }
-        return null;
+
     }
 
-    public static List<Administracao_Hotelaria__c> montarListaAmenidadesEmailHotel (Administracao_Hotelaria__c hotel,
-                                                                                      DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveInfoResponse retornoAmenidadesEmail,
-                                                                                      List<Administracao_Hotelaria__c> listaHoteisAtualizar) {
-        String amenidades='';
-        String email='';
-
-        if(retornoAmenidadesEmail.HotelDescriptiveContentsType!=null){
-            if(retornoAmenidadesEmail.HotelDescriptiveContentsType.HotelDescriptiveContents[0]!=null){
-                amenidades = obterAmenidades(retornoAmenidadesEmail.HotelDescriptiveContentsType.HotelDescriptiveContents[0]);
-                email      = obterEmailHotel(retornoAmenidadesEmail.HotelDescriptiveContentsType.HotelDescriptiveContents[0]);
-
-                if(amenidades!='' || email!=''){
-                    Administracao_Hotelaria__c hotelNovo = new Administracao_Hotelaria__c();
-                    hotelNovo.Id                      = hotel.Id;
-                    hotelNovo.Amenidades__c           = amenidades;
-                    hotelNovo.Email_hotel_Omnibees__c = email;
-                    hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
-                    listaHoteisAtualizar.add(hotelNovo);
-                }
-            }
-        }
-        return listaHoteisAtualizar;
-    }
-
-    private static String obterEmailHotel(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent) {
+    private String obterEmailHotel(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent) {
         String emailHotel ='';
         if(temEmail(hotelDescriptiveContent)){
             emailHotel = hotelDescriptiveContent.HotelInfo.OwnershipManagementInfosType.OwnershipManagementInfo[0].Emails[0];
@@ -83,43 +79,35 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
         return emailHotel;
     }
 
-    private static Boolean temGuestRooms(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent){
-        Boolean temGuestRooms = true;
-        if(hotelDescriptiveContent.FacilityInfo==null){
-            temGuestRooms = false;
-        }else if(hotelDescriptiveContent.FacilityInfo.GuestRoomsType==null){
-            temGuestRooms = false;
-        }else if(hotelDescriptiveContent.FacilityInfo.GuestRoomsType.GuestRooms==null){
-            temGuestRooms = false;
-        }
-        return temGuestRooms;
+    private Boolean temGuestRooms(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent){
+
+        List<DescricaoDeHoteisOmnibeesCallout.GuestRooms> gr = hotelDescriptiveContent?.FacilityInfo?.GuestRoomsType?.GuestRooms;
+
+        if(gr == null || gr.size() == 0) {return false;}
+
+        return true;
     }
 
-    private static Boolean temEmail(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent){
-        Boolean temEmail = true;
-        if(hotelDescriptiveContent.HotelInfo==null){
-            temEmail = false;
-        }else if(hotelDescriptiveContent.HotelInfo.OwnershipManagementInfosType==null){
-            temEmail = false;
-        }else if(hotelDescriptiveContent.HotelInfo.OwnershipManagementInfosType.OwnershipManagementInfo[0]==null){
-            temEmail = false;
-        }else if(hotelDescriptiveContent.HotelInfo.OwnershipManagementInfosType.OwnershipManagementInfo[0].Emails[0]==null){
-            temEmail = false;
-        }
-        return temEmail;
+    private Boolean temEmail(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent){
+
+        List<DescricaoDeHoteisOmnibeesCallout.OwnershipManagementInfo> osmi = hotelDescriptiveContent?.HotelInfo?.OwnershipManagementInfosType?.OwnershipManagementInfo;
+        if(osmi == null || osmi.size() == 0) { return false;}
+
+        if(osmi.get(0).Emails == null || osmi.get(0).Emails.get(0) == null) {return false;}
+
+        return true;
     }
 
-    private static Boolean temRoomAmenities(DescricaoDeHoteisOmnibeesCallout.GuestRooms quartoOmnibees){
-        Boolean temQuartoOmnibees = true;
-        if(quartoOmnibees.AmenitiesType==null){
-            temQuartoOmnibees = false;
-        }else if(quartoOmnibees.AmenitiesType.RoomAmenities==null){
-            temQuartoOmnibees = false;
-        }
-        return temQuartoOmnibees;
+    private Boolean temRoomAmenities(DescricaoDeHoteisOmnibeesCallout.GuestRooms quartoOmnibees){
+
+        List<DescricaoDeHoteisOmnibeesCallout.RoomAmenity> ra = quartoOmnibees?.AmenitiesType?.RoomAmenities;
+
+        if(ra == null || ra.size() == 0) {return false;}
+
+        return true;
     }
 
-    private static String obterAmenidades(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent) {
+    private String obterAmenidades(DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents hotelDescriptiveContent) {
         Retorno retorno = new Retorno();
         List<HotelAmenity> HotelAmenities = new List<HotelAmenity>();
         List<RoomAmenity> RoomAmenities = new List<RoomAmenity>();
@@ -157,16 +145,22 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
 
            return JSON.serialize(retorno);
     }
+
+
     private class Retorno {
         private List<HotelAmenity> HotelAmenities;
         private List<RoomAmenity> RoomAmenities;
     }
+
     private class HotelAmenity {
         private String Code;
         private String HotelAmenity;
     }
+
     private class RoomAmenity {
         private String Code;
         private String RoomAmenity;
     }
+
+    public class BatchEmailAmenidadesHoteisException extends Exception {}
 }

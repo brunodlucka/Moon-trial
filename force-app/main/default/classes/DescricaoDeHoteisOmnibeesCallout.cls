@@ -70,21 +70,34 @@ public class DescricaoDeHoteisOmnibeesCallout extends BaseCallOut implements Obt
     }
 
     public class HotelRef {
-        public Integer HotelCode;
+        public Integer HotelCode {get; set;}
+        public String ChainName {get; set;}
     }
+
     public class MultimediaObjects {
         public Boolean SendData;
     }
+
     public class HotelDescriptiveInfoResponse implements ObterDescricaoHoteisOmnibeesUseCase.IDescricaoDeHoteisOmnibeesResponse{
         public String EchoToken { get; set; }
         public DateTime TimeStamp { get; set; }
         public HotelDescriptiveContentsType HotelDescriptiveContentsType { get; set; }
+        
         public List<GuestRooms> obterDescricaoQuartos() {
             if(this.HotelDescriptiveContentsType == null) {
                 return new List<GuestRooms>();
             }
             return this.HotelDescriptiveContentsType.HotelDescriptiveContents[0].FacilityInfo.GuestRoomsType.GuestRooms;
         }
+
+        public HotelDescriptiveContents obterInformacoesAdicionais() {
+            List<HotelDescriptiveContents> hdc = this.HotelDescriptiveContentsType?.HotelDescriptiveContents;
+            if(hdc != null && hdc.size() > 0) {
+                return hdc[0];
+            }
+            return null;
+        }
+
         public List<String> obterUrlsDeImagensDoHotel() {
             List<String> urlsDeImagens = new List<String>();
             Integer limiteImgs = 150;
@@ -113,6 +126,8 @@ public class DescricaoDeHoteisOmnibeesCallout extends BaseCallOut implements Obt
     public class HotelDescriptiveContents {
         public FacilityInfo FacilityInfo { get; set; }
         public HotelInfo HotelInfo { get; set; }
+        public HotelRef HotelRef { get; set; }
+        
         private List<MultimediaDescriptions> obterMultimediaDescriptions() {
             return this.HotelInfo.obterMultimediaDescriptions();
         }
