@@ -1895,4 +1895,12 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
         <value>Mínimo de 8 caracteres</value>
     </labels>    
+    <labels>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
+    </labels>      
 </CustomLabels>
