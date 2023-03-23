@@ -121,23 +121,28 @@
                                     </p>
                                 </lightning-layout-item>
 
+                                <lightning-layout-item size="12">
+                                    <lightning-layout multiple-rows horizontal-align="center" class="slds-p-top_x-small">
+                                        <lightning-layout-item> 
+                                            <span class="slds-p-around_x-small">
+                                                <button 
+                                                    onclick={navegarParaListaDeReservas}
+                                                    class="slds-button slds-button_destructive botao-informar">
+                                                    {labels.modalConfirmacaoReservaInformarHospedes}
+                                                </button>
+                                            </span>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </lightning-layout-item>                                
+
+                                <lightning-layout-item size="12">
+                                    <p class="slds-p-top_medium texto-pequeno">
+                                        {labels.modalConfirmacaoReservaMensagemAgenciaViagens}
+                                    </p>
+                                </lightning-layout-item>                                
+
                             </lightning-layout>
                         </lightning-layout-item>
-
-                        <lightning-layout-item size="12">
-                            <lightning-layout multiple-rows horizontal-align="center" class="slds-p-top_x-small">
-                                <lightning-layout-item> 
-                                    <span class="slds-p-around_x-small">
-                                        <button 
-                                            onclick={navegarParaListaDeReservas}
-                                            class="slds-button slds-button_destructive botao-informar">
-                                            {labels.modalConfirmacaoReservaInformarHospedes}
-                                        </button>
-                                    </span>
-                                </lightning-layout-item>
-                            </lightning-layout>
-                        </lightning-layout-item>
-
                     </lightning-layout>
                 </div>
             </div>

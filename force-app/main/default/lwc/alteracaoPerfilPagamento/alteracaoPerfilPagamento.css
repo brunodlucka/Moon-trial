@@ -25,3 +25,11 @@
 .foot {
     margin-top: 5px;
 }
+
+.erroAgencia {
+    display: none;
+}
+
+.erroConta {
+    display: none;
+}

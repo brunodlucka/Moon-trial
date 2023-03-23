@@ -114,6 +114,13 @@ img {
     opacity: 1;
 }
 
+.apartir-plano {
+    font-style: normal;
+    font-size: 13px;
+    line-height: 12px;
+    color: grey;
+}
+
 @media (max-width: 764px) {
     .galeria {
         display: grid;

@@ -13,7 +13,7 @@ public class RedefinirSenhaDeComunidadeControllerTest {
     }
 
     private static Account criarConta () {
-        Account conta = new Account();
+        Account conta = TestUtils.criarConta(false);
 
         conta.Name = 'João da Silva';
         conta.Celular__c = '11988776655';

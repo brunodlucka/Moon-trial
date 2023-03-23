@@ -6,7 +6,6 @@
 
 public class ContractRepository extends AbstractRepository {
 
-   
     public Contract obterPor(String contractId) {
         List<Contract> contratos = [SELECT Id,
                                     AccountId,
@@ -20,6 +19,7 @@ public class ContractRepository extends AbstractRepository {
                                     ContractNumber,
                                     SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
                                     SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+                                    SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
                                     SBQQ__Quote__c,
                                     SBQQ__PreserveBundleStructureUponRenewals__c,
                                     StartDate,
@@ -147,6 +147,31 @@ public class ContractRepository extends AbstractRepository {
                         Data_de_cancelamento__c
                         FROM Contract
                         WHERE AccountId =: accountId
+                        AND SBQQ__OPPORTUNITY__R.TIPO_DA_OPORTUNIDADE__C != 'Renovação' 
                         AND Data_inicio_congelamento__c = null];
-    }    
+    }
+
+    public List<Contract> obterContratosAtivosSemIdAssinaturaSap() {
+        return [SELECT Id,
+                        AccountId,
+                        ContractTerm,
+                        Data_do_primeiro_vencimento__c,
+                        Data_do_ultimo_vencimento__c,
+                        Contrato_Pai__c,
+                        Contrato_Pai__r.Name,
+                        Contrato_Pai__r.Em_Carencia_Contratual__c,
+                        Id_Assinatura_SAP__c,
+                        ContractNumber,
+                        SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
+                        SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+                        SBQQ__Quote__c,
+                        SBQQ__PreserveBundleStructureUponRenewals__c,
+                        StartDate,
+                        EndDate,
+                        Status,
+                        Data_de_cancelamento__c  
+                FROM Contract 
+                WHERE ID_Assinatura_SAP__c = null 
+                AND Status =: ContratoFilhoPickListsValues.ATIVO];
+    }
 }

@@ -14,6 +14,7 @@ import labelLocalizacaoHotel from '@salesforce/label/c.telaMinhasReservasLabelLo
 import labelCheckin from '@salesforce/label/c.telaMinhasReservasLabelCheckin';
 import labelNumeroReserva from '@salesforce/label/c.telaMinhasReservasLabelNumeroReserva';
 import labelStatus from '@salesforce/label/c.telaMinhasReservasLabelStatus';
+import MensagemAgenciaViagens from '@salesforce/label/c.modalConfirmacaoReservaMensagemAgenciaViagens';
 
 const label = {
     labelSuasReservas: labelSuasReservas,
@@ -31,7 +32,8 @@ const label = {
     labelHotel: labelHotel,
     labelLocalizacaoHotel: labelLocalizacaoHotel,
     labelStatus: labelStatus,
-    erroDataFimMenor: erroDataFimMenor
+    erroDataFimMenor: erroDataFimMenor,
+    MensagemAgenciaViagens: MensagemAgenciaViagens
 };
 
 export {label};

@@ -165,6 +165,28 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
     }
 
+    public List<SBQQ__Subscription__c> obterPorAccountIdCheckin(String accountId, Date checkin) {
+        return [SELECT
+                    Name,
+                    Status__c,
+                    SBQQ__ProductName__c,
+                    SBQQ__Product__r.Name,
+                    SBQQ__Product__r.ProductCode,
+                    SBQQ__StartDate__c,
+                    SBQQ__EndDate__c,
+                    SBQQ__Product__r.Pontos_Omnibees__c,
+                    (
+                        SELECT Id,
+                        Data_Validade_Inicio__c,
+                        Data_Validade_Fim__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Status =: AssetPickListsValues.DISPONIVEL
+                        AND Data_Validade_Fim__c >= :checkin
+                    ) 
+                FROM SBQQ__Subscription__c WHERE SBQQ__Account__c =: accountId
+                AND Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
+
     public List<SBQQ__Subscription__c> obterPor(String accountId) {
        return obterPor(new List<Id>{accountId});
     }
@@ -325,4 +347,14 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
     }
 
+    public List<SBQQ__Subscription__c> obterPorLinhasDeCotacao(Set<Id> linhasDeCotacaoIds) {
+        return [SELECT Id,
+                        Name,
+                        SBQQ__Account__c,
+                        SBQQ__QuoteLine__r.SBQQ__Quote__c,
+                        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c
+                FROM SBQQ__Subscription__c
+                WHERE SBQQ__QuoteLine__c IN: linhasDeCotacaoIds
+                AND Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
 }

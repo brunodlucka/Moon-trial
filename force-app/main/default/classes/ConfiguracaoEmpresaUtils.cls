@@ -40,6 +40,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';
     private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
     private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
+    private static final String CODIGO_OPTANTE_BRADESCO = 'CodigoOptanteBradesco';
 
     
     //Tipos de registro Casos
@@ -224,5 +225,9 @@ public class ConfiguracaoEmpresaUtils {
     @AuraEnabled(cacheable=true)
     public static Integer obterLimiteMaximoCheckOut(){
         return Integer.valueOf(Empresa__c.getInstance(LIMITE_MAXIMO_DE_CHECK_OUT)?.Valor__c);
+    }
+
+    public static Empresa__c obterConfigEmpresaCodigoOptanteBradesco() {
+        return Empresa__c.getInstance(CODIGO_OPTANTE_BRADESCO);
     }
 }

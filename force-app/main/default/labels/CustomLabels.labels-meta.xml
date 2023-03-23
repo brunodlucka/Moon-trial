@@ -134,7 +134,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Pontos insuficientes para alteração</value>
+        <value>Diárias insuficientes para alteração</value>
     </labels>
     <labels>
         <fullName>telaAlterarReservaPontuacaoPontosSuficientes</fullName>
@@ -142,7 +142,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Pontos suficientes para alteração</value>
+        <value>Diárias suficientes para alteração</value>
     </labels>
     <labels>
         <fullName>msgBloqueioCongelamentoAtivosProrrogados</fullName>
@@ -169,12 +169,12 @@
         <value>O cliente não possui contratos disponíveis para congelamento.</value>
     </labels>
     <labels>
-        <fullName>assuntoVoucherReserva</fullName>
+        <fullName>assuntoEmailReserva</fullName>
         <categories>Assuntos de Email</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Assunto do email de voucher de reserva</shortDescription>
-        <value>[Montreal Viagens] Reserva confirmada nº {numeroDaReserva}.</value>
+        <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
+        <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
     </labels>
     <labels>
         <fullName>nomeArquivoVoucherReserva</fullName>
@@ -310,7 +310,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>Ambiente Salesforce</shortDescription>
-        <value>https://montrealviagens--johnlima.sandbox.my.site.com/</value>
+        <value>https://montrealviagens--hm.sandbox.my.site.com/</value>
     </labels>
     <labels>
         <fullName>Extrato</fullName>
@@ -1474,7 +1474,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Componente Tela de Resgate Diárias - Mensagem Pontos insufucientes para reserva</shortDescription>
-        <value>Pontos insuficientes para reserva</value>
+        <value>Diárias insuficientes para reserva</value>
     </labels>
     <labels>
         <fullName>telaDeResgateDiariasPontosSuficientes</fullName>
@@ -1482,7 +1482,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Componente Tela de Resgate Diárias - Mensagem de Pontos suficientes para reser</shortDescription>
-        <value>Pontos suficientes para reserva</value>
+        <value>Diárias suficientes para reserva</value>
     </labels>
     <labels>
         <fullName>telaDeResgateDiariasTabelaColunaAssinatura</fullName>
@@ -1847,4 +1847,60 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Mensagem para confirmar geração de boleto na tela de consulta de faturas</shortDescription>
         <value>Confirmar geração de boleto para pagamento desta fatura?</value>
     </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
+        <value>Confirmar nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Nova Senha</shortDescription>
+        <value>Nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Senha Atual</shortDescription>
+        <value>Senha atual</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerLetra</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer uma letra na nova senha</shortDescription>
+        <value>Uma letra</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerNumero</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer um número na nova senha</shortDescription>
+        <value>Um número</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
+        <value>Mínimo de 8 caracteres</value>
+    </labels>    
+    <labels>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
+    </labels>      
 </CustomLabels>

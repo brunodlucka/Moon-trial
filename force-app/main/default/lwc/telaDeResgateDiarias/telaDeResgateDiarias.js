@@ -89,13 +89,14 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({idCaso : this.idDoCaso})
+        console.log('checkin' + this.checkin);
+        obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
         {
             this.assinaturasAtivasDTO = result;
         })
         .catch(error => {
-            toastErro('Erro inesperado', this, error);
+            toastErro('Erro inesperado checkin', this, error);
         }).finally(() => {
             this.loadSpinner = false;
         });

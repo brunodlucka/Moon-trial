@@ -1,0 +1,123 @@
+<template>
+    <div if:true={spinner.mostrarSpinner} class="slds-spinner_container" data-id="loadingSpinner">
+        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+    </div>
+    <div class="slds-m-around_small slds-text-heading_small">
+
+        <template if:true={exibirMensagemDeErro}>
+            <div class="slds-p-bottom_small">
+                <p class="mensagem-de-erro">{mensagemDeErro}</p>
+            </div>
+        </template>
+
+        <lightning-layout multiple-rows>
+
+            <!-- Input Senha Atual -->
+            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right">
+                    <lightning-icon size="x-small" 
+                                    class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" 
+                                    icon-name="utility:lock">
+                    </lightning-icon>
+                    <input type="password" class="h-45 slds-input"
+                            name="senhaAtual" placeholder={label.telaAlterarSenhaPlaceholderSenhaAtual}
+                            oninput={alteracaoDadosHandle} data-id="inputSenha" />
+                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
+                        onclick={exibirEsconderSenhaClick} data-id="inputSenha">
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputSenhaShow" 
+                                    icon-name="utility:preview">
+                        </lightning-icon>
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputSenhaHide hidden" 
+                                    icon-name="utility:hide">
+                        </lightning-icon>                        
+                    </button>                            
+                </div>
+            </lightning-layout-item>
+
+            <!-- Input Senha Nova -->
+            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right">
+                    <lightning-icon size="x-small" 
+                                    class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" 
+                                    icon-name="utility:lock">
+                    </lightning-icon>
+                    <input type="password" class="h-45 slds-input pwdInput"
+                            name="novaSenha" placeholder={label.telaAlterarSenhaPlaceholderNovaSenha}
+                            oninput={alteracaoDadosHandle} data-id="inputNovaSenha" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" onkeyup={validarSenha} />
+                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
+                        onclick={exibirEsconderSenhaClick} data-id="inputNovaSenha">
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputNovaSenhaShow" 
+                                    icon-name="utility:preview">
+                        </lightning-icon>
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputNovaSenhaHide hidden" 
+                                    icon-name="utility:hide">
+                        </lightning-icon>                        
+                    </button>                               
+                </div>
+            </lightning-layout-item>
+            
+            <!-- Input Confirma Senha Nova -->
+            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left-right">
+                    <lightning-icon size="x-small" 
+                                    class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" 
+                                    icon-name="utility:lock">
+                    </lightning-icon>
+                    <input type="password" class="h-45 slds-input"
+                            name="novaSenha2" placeholder={label.telaAlterarSenhaPlaceholderConfirmarNovaSenha}
+                            oninput={alteracaoDadosHandle} data-id="inputNovaSenha2" />
+                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right outlineOff" 
+                        onclick={exibirEsconderSenhaClick} data-id="inputNovaSenha2">
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputNovaSenha2Show" 
+                                    icon-name="utility:preview">
+                        </lightning-icon>
+                        <lightning-icon size="x-small" 
+                                    class="slds-button__icon slds-icon-text-light inputNovaSenha2Hide hidden" 
+                                    icon-name="utility:hide">
+                        </lightning-icon>                        
+                    </button>                                 
+                </div>
+            </lightning-layout-item>   
+                
+            <!-- Validador de senha -->
+            <lightning-layout-item size="12" class="slds-p-bottom_x-small">
+                <div class="pwdValidator">
+                    <h3>Sua senha precisa conter:</h3>
+                    <p class="invalid letter">&emsp;{label.telaAlterarSenhaRequerLetra}</p>
+                    <p class="invalid number">&emsp;{label.telaAlterarSenhaRequerNumero}</p>
+                    <p class="invalid length">&emsp;{label.telaAlterarSenhaRequerOitoCaracteres}</p>
+                </div>                
+            </lightning-layout-item>                
+
+             <!-- Botão Resetar -->
+             <lightning-layout-item size="12" class="slds-p-vertical_x-small">
+                <button class="slds-button slds-button_brand botao-resetar h-45"
+                        title={textButton}
+                        onclick={alterarSenhaClick}>
+                    <b>{textButton}</b>
+                </button>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <template if:true={isDialogVisible}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Montreal Viagens</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <p>{dialogMessage}</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">OK</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>      
+</template>

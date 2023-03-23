@@ -31,7 +31,7 @@ public class AtualizarDadosClienteUseCaseTest {
         request5.Named_Credential__c = 'SAP';
         insert request5;
 
-        Account conta = new Account();
+        Account conta = TestUtils.criarConta(false);
         conta.Name = 'Teste';
         conta.email__c = 'bruno@teste.com';
         conta.Phone = '1154430348';

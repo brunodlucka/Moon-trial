@@ -50,7 +50,7 @@ public class AdimplenciaControllerTest {
     }
     
     private static Account criarConta (String idVindi) {
-        Account conta = new Account();
+        Account conta  = TestUtils.criarConta(false);
         
         conta.Name = 'João da Silva';
         conta.Celular__c = '11999887766';

@@ -4,6 +4,7 @@
     <active>true</active>
     <description>08/02/2023 - Rafaela Silva
 Validação de max de caracteres do campo rua para geração de boletos na Vindi.</description>
-    <errorConditionFormula>LEN(BillingStreet) &gt; 35</errorConditionFormula>
+    <errorConditionFormula>AND ( NOT(ISNULL(BillingStreet)),
+ LEN(BillingStreet) &gt; 35)</errorConditionFormula>
     <errorMessage>A rua digitada deve ter 35 caracteres no máximo.</errorMessage>
 </ValidationRule>

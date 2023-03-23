@@ -1085,6 +1085,8 @@ public without sharing class TestUtils {
                     Numero_do_Documento_2__c,
                     Tipo_do_Documento__c,
                     Limite_Credito_Disponivel__c,
+                    Limite_de_Credito__c, 
+                    Limite_de_Credito_Utilizado__c,
                     Description,
                     BillingStreet,
                     BillingPostalCode,
@@ -1282,6 +1284,7 @@ public without sharing class TestUtils {
                         Conta__r.Name,
                         Conta__r.Email__c,
                         Pontuacao_da_reserva__c,
+                        Legado__c,
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
