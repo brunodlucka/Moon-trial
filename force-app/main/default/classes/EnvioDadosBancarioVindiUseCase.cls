@@ -147,12 +147,12 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         cliente.converterDa(account);
 
         if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.BANCO_DO_BRASIL)
-            cliente.metadata.operacaoBB = customerVindi?.metadata?.operacaoBB != null ? customerVindi.metadata.operacaoBB : account.Numero_do_Documento_1__c.leftPad(18, '0');
+            cliente.metadata.operacaoBB = String.isNotEmpty(customerVindi?.metadata?.operacaoBB) ? customerVindi.metadata.operacaoBB : account.Numero_do_Documento_1__c.leftPad(18, '0');
         else if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.CAIXA) {
             cliente.metadata.operacaoCaixa = this.parametrosProcesso.codigoOperacao;
-            cliente.metadata.operacaoCaixaReference = customerVindi?.metadata?.operacaoCaixaReference != null ? customerVindi.metadata.operacaoCaixaReference : account.Numero_do_Documento_1__c.leftPad(25, '0');
+            cliente.metadata.operacaoCaixaReference = String.isNotEmpty(customerVindi?.metadata?.operacaoCaixaReference) ? customerVindi.metadata.operacaoCaixaReference : account.Numero_do_Documento_1__c.leftPad(25, '0');
         } else if (this.parametrosProcesso.banco == ContratoPaiPickListsValues.BRADESCO) {
-            if (customerVindi?.metadata?.operacaoBradesco != null) {
+            if (String.isNotEmpty(customerVindi?.metadata?.operacaoBradesco)) {
                 cliente.metadata.operacaoBradesco = customerVindi.metadata.operacaoBradesco;
                 this.parametrosProcesso.incrementaCodigoOptanteBradesco = false;
             } else {
