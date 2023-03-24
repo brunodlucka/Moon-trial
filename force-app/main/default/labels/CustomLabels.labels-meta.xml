@@ -1,35 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaAlterarReservaPontuacaoPontosInsuficientes</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Diárias insuficientes para alteração</value>
+        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
+        <value>Confirmar nova senha</value>
     </labels>
     <labels>
-        <fullName>telaAlterarReservaPontuacaoPontosSuficientes</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Diárias suficientes para alteração</value>
+        <shortDescription>Place holder do campo Nova Senha</shortDescription>
+        <value>Nova senha</value>
     </labels>
     <labels>
-        <fullName>telaDeResgateDiariasPontosInsuficientes</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Mensagem Pontos insufucientes para reserva</shortDescription>
-        <value>Diárias insuficientes para reserva</value>
+        <shortDescription>Place holder do campo Senha Atual</shortDescription>
+        <value>Senha atual</value>
     </labels>
     <labels>
-        <fullName>telaDeResgateDiariasPontosSuficientes</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>telaAlterarSenhaRequerLetra</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Mensagem de Pontos suficientes para reser</shortDescription>
-        <value>Diárias suficientes para reserva</value>
+        <shortDescription>Requer uma letra na nova senha</shortDescription>
+        <value>Uma letra</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerNumero</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer um número na nova senha</shortDescription>
+        <value>Um número</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
+        <value>Mínimo de 8 caracteres</value>
     </labels>
 </CustomLabels>
