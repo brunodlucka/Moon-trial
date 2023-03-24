@@ -202,7 +202,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
             this.quantidadeDeHoteisEncontrados = totalHoteisEncontrados + ' hotel encontrado.';
         }
         else{
-            this.quantidadeDeHoteisEncontrados = 'Nenhum hotel foi encontrado.';
+            this.quantidadeDeHoteisEncontrados = 'Ops... por enquanto não temos nenhum hotel nestas datas. Que tal tentar uma nova busca para uma data diferente?';
         }
     }
 
@@ -224,9 +224,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
                     codigoDoHotel: hotelCode,
                 }
             });
-            console.log('informacoesAdicionaisDoHotel ' + JSON.stringify(informacoesAdicionaisDoHotel.horario))
-            console.log(Object.keys(informacoesAdicionaisDoHotel.horario).length)
-            if(Object.keys(informacoesAdicionaisDoHotel.horario).length != 2) {
+            if(this.hotelSemHorarioCheckInOut(informacoesAdicionaisDoHotel)) {
                 toastErro(this.mensagemDeErroSemHorario, this);
             }
 
@@ -238,6 +236,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
             console.error(error);
             this.exibirMensagemDeErroAoCarregarQuartos();
         }
+    }
+
+    hotelSemHorarioCheckInOut(informacoesAdicionaisDoHotel) {
+        return Object.keys(informacoesAdicionaisDoHotel.horario).length != 2;
     }
 
     lancarEventoDeDetalhesDoHotel(hotel, informacoesAdicionaisDoHotel) {
