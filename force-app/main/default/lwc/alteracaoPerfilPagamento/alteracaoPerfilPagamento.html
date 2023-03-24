@@ -45,7 +45,8 @@
                 <label class="slds-form-element__label" for="txtAgencia">
                     <abbr class="slds-required" title="required">*</abbr>Agência</label>
                 <div class="slds-form-element__control">
-                    <input type="text" id="txtAgencia" name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input" aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} />
+                    <input type="text" id="txtAgencia" name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input"
+                     aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
                 </div>
                 <div class="slds-form-element__help erroAgencia" id="formErrorAgencia"></div>
             </div>   
@@ -53,7 +54,8 @@
                 <label class="slds-form-element__label" for="txtConta">
                     <abbr class="slds-required" title="required">*</abbr>Conta Corrente</label>
                 <div class="slds-form-element__control">
-                    <input type="text" id="txtConta" name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input" aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} />
+                    <input type="text" id="txtConta" name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input"
+                     aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
                 </div>
                 <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
             </div>                           
