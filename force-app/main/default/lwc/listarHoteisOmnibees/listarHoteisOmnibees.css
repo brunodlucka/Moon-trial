@@ -119,6 +119,8 @@ img {
     font-size: 13px;
     line-height: 12px;
     color: grey;
+    white-space: nowrap;
+    margin-left: -41px;
 }
 
 @media (max-width: 764px) {
