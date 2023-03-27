@@ -62,7 +62,7 @@ public without sharing class TestUtils {
                         Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
-                WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                WHERE RecordTypeId =: ResgateTipoDeRegistro.RESSARCIMENTO
                 LIMIT 1];
     }
 
