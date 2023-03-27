@@ -280,6 +280,11 @@
                                                         </lightning-layout-item>
                                                     </li>
                                                 </template>
+                                                <template if:true={botaoCancelarAlterarVisivel}>
+                                                    <lightning-layout-item size="11" class="slds-p-left_medium">
+                                                        <p>{labels.telaDeDetalhesDaReservaInformativoAlterarHospedes}</p>
+                                                    </lightning-layout-item>
+                                                </template>
                                             </lightning-layout-item>
                                         </lightning-layout-item>
                                     </lightning-layout>
@@ -515,6 +520,11 @@
                                                             <!-- <lightning-input value={hospede.Name} type="text" label="Nome" readonly></lightning-input> -->
                                                         </lightning-layout-item>
                                                     </li>
+                                                </template>
+                                                <template if:true={botaoCancelarAlterarVisivel}>
+                                                    <lightning-layout-item size="11" class="slds-p-left_medium">
+                                                        <p>{labels.telaDeDetalhesDaReservaInformativoAlterarHospedesMobile}</p>
+                                                    </lightning-layout-item>
                                                 </template>
                                             </lightning-layout-item>
                                         </lightning-layout-item>

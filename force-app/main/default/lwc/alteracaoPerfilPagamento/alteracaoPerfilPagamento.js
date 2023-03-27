@@ -409,4 +409,11 @@ onlyNumericAllowed(event) {
             $(erroConta).hide();
         }
     }    
+
+    removeHifen(event) {
+        let value = event.target.value;
+        if (event.keyCode === 8 && value.endsWith('-')) {
+            event.target.value = value.replace('-', '');
+        }
+    }
 }
