@@ -154,7 +154,7 @@ public class CaseRepositoryTest {
                         RecordTypeId
                         FROM Case LIMIT 1];
         caso.Id_Fatura_Vindi__c = '12345';
-        caso.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_CASO_RT;
+        caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
         update caso;
         
         Test.startTest();

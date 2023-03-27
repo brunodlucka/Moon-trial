@@ -106,7 +106,7 @@ public class GerarPedidosSAPUseCaseTest {
 
     private static Resgate__c criarResgateDeRessarcimento(Account conta, Case caso) {
         Resgate__c resgateRessarcido = TestUtils.criarResgate(false, conta, caso);
-        resgateRessarcido.RecordTypeId = ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT;
+        resgateRessarcido.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         resgateRessarcido.Credito_convertido__c = 2000;
         resgateRessarcido.Numero_da_nota_fiscal__c = '12345';
         return resgateRessarcido;
