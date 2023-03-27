@@ -1256,7 +1256,7 @@ public without sharing class TestUtils {
                         Fatura__c,
                         IdVindiFatura__c,
                         Status__c,
-                 		Administracao_Hotelaria__r.Name,
+                        Administracao_Hotelaria__r.Name,
                         Administracao_Hotelaria__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Hotel_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
@@ -1264,12 +1264,13 @@ public without sharing class TestUtils {
                         Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
                         Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
-                 		Valor__c,
+                        Administracao_Hotelaria__r.Pool__c,
+                        Valor__c,
                         Check_in__c,
                         Check_out__c,
                         Data_Cancelamento_Gratis__c,
                         CancelamentoComMulta__c,
-                 		CriadoNoSAP__c,
+                        CriadoNoSAP__c,
                         Conta__c,
                         Conta__r.Name,
                         Conta__r.Email__c,
@@ -1322,7 +1323,7 @@ public without sharing class TestUtils {
                     Name,
                     Hotel_Omnibees__c,
                     Nome_padrao__c, 
-                    Id_do_hotel_Omnibees__c,                    
+                    Id_do_hotel_Omnibees__c,
                     Endereco_do_hotel_Omnibees__c,
                     CEP_hotel_Omnibees__c,
                     Cidade_Omnibees__c,
@@ -1331,7 +1332,8 @@ public without sharing class TestUtils {
                     Telefone_contato_2__c,
                     Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                     Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c,
-                    Localizacao__r.Cidade_Omnibees__c
+                    Localizacao__r.Cidade_Omnibees__c,
+                    Pool__c
                 FROM Administracao_Hotelaria__c
                 WHERE Ativo__c = true 
                 AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS

@@ -125,8 +125,9 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Pool__c,
                         CancelamentoComMulta__c,
-                		Valor__c,
+                        Valor__c,
                         Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
