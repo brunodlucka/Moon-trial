@@ -1,51 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
-        <categories>Alterar Senha</categories>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
-        <value>Confirmar nova senha</value>
-    </labels>
-    <labels>
-        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
-        <categories>Alterar Senha</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Place holder do campo Nova Senha</shortDescription>
-        <value>Nova senha</value>
-    </labels>
-    <labels>
-        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
-        <categories>Alterar Senha</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Place holder do campo Senha Atual</shortDescription>
-        <value>Senha atual</value>
-    </labels>
-    <labels>
-        <fullName>telaAlterarSenhaRequerLetra</fullName>
-        <categories>Alterar Senha</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Requer uma letra na nova senha</shortDescription>
-        <value>Uma letra</value>
-    </labels>
-    <labels>
-        <fullName>telaAlterarSenhaRequerNumero</fullName>
-        <categories>Alterar Senha</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Requer um número na nova senha</shortDescription>
-        <value>Um número</value>
-    </labels>
-    <labels>
-        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
-        <categories>Alterar Senha</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
-        <value>Mínimo de 8 caracteres</value>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
     </labels>
 </CustomLabels>

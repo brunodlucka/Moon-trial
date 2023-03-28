@@ -22,6 +22,7 @@ import modalConfirmacaoReservaInformarHospedes from '@salesforce/label/c.modalCo
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
 import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
 import modalConfirmacaoReservaQuartos from '@salesforce/label/c.modalConfirmacaoReservaQuartos';
+import modalConfirmacaoReservaMensagemAgenciaViagens from '@salesforce/label/c.modalConfirmacaoReservaMensagemAgenciaViagens';
 
 export default class ModalConfirmacaoReserva extends NavigationMixin(LightningElement) {
 
@@ -58,7 +59,8 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaInformarHospedes,
         modalConfirmacaoReservaAdultos,
         modalConfirmacaoReservaCriancas,
-        modalConfirmacaoReservaQuartos
+        modalConfirmacaoReservaQuartos,
+        modalConfirmacaoReservaMensagemAgenciaViagens
     }
 
     @wire(getRecord, { recordId: '$idCaso', fields: [campoProtocolo] })
