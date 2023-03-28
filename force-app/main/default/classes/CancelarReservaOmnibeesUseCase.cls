@@ -9,6 +9,7 @@ public class CancelarReservaOmnibeesUseCase {
     private CaseRepository caseRepo;
     private AssetRepository assetRepo;
     private Resgate__c resgate;
+    private Id resgateId;
     ProtocoloRepository protoRepo;
     AdministracaodeAssuntosRepository assuntoRepo;
     AccountRepository accountRepo;
@@ -18,12 +19,12 @@ public class CancelarReservaOmnibeesUseCase {
     public CancelarReservaOmnibeesUseCase (
         IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
         ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, 
-        Resgate__c resgate,
+        Id resgateId,
         Boolean semMulta
     ) {
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
-        this.resgate = resgate;
+        this.resgateId = resgateId;
         this.semMulta = semMulta;
         this.resgateRepo = new ResgateRepository();
         this.caseRepo = new CaseRepository();
@@ -36,16 +37,18 @@ public class CancelarReservaOmnibeesUseCase {
 
     public Resposta executar() {
 
+        this.resgate = this.resgateRepo.obterPorId(this.resgateId);
+
         if(this.resgate == null) {
             return new ReservaNaoEncontrada();
         }
 
         ResgateWrapper resgateEncapsulado = new ResgateWrapper(this.resgate);
-        Resgate__c reserva = resgateRepo.obterPorNumeroDaReserva(resgateEncapsulado.obterNumeroDaReserva());
 
-        if(isLegado(reserva)) {
-            System.debug('Cancelamento Salesforce');
+        if(resgateEncapsulado.obterLegado()) {
+            System.debug('LEGADO - Cancelamento Salesforce');
             executarProcessosSalesforce();
+            new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             return new Sucesso();
         }
         else {
@@ -56,24 +59,25 @@ public class CancelarReservaOmnibeesUseCase {
                 this.obterReservaOmnibeesCallout.salvarLog();
                 return new ReservaNaoEncontrada();
             }
-    
-            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento(obterReservaResponse.obterDetalhesDaReserva(), resgateEncapsulado.obterNumeroDaReserva());
-    
+
+            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
+                obterReservaResponse.obterDetalhesDaReserva(), 
+                resgateEncapsulado.obterNumeroDaReserva()
+            );
+
             ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
-    
+
             this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
-    
+
             if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
                 return new ErroNoCancelamento();
             }
 
             executarProcessosSalesforce();
+            new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             return new Sucesso();
         }
-
     }
-
-    // US 2392221 - Benedito Reis Junior - 01/09/2022 
 
     private void executarProcessosSalesforce() {
         Savepoint sp = Database.setSavepoint();
@@ -124,10 +128,6 @@ public class CancelarReservaOmnibeesUseCase {
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}
 
-    private Boolean isLegado(Resgate__c reserva){
-        System.debug('LEGADO ' + reserva.Legado__c);
-        return reserva.Legado__c;}
-
     private Protocolo__c criarProtocolo(Account conta, Contact contato) {
 
         if(isCommunity()) {
@@ -154,7 +154,67 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.ContactId = contato.Id;
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        casoCancelamentoReserva.Resgate__c = this.resgate.Id;
         this.caseRepo.cadastrar(casoCancelamentoReserva);
+    }
+
+    public class EmailDeConfirmacaoDeCancelamento {
+        private final String NOME_MODELO_EMAIL_RESERVA = 'ModeloDoEmailDeReserva';
+
+        private Id resgateId;
+        private ResgateWrapper reserva;
+        private ResgateRepository resgateRepo;
+        private StaticResourceRepository staticResourceRepo;
+
+        public EmailDeConfirmacaoDeCancelamento(Id resgateId, ResgateRepository resgateRepo) {
+            this.resgateId = resgateId;
+            this.resgateRepo = resgateRepo;
+            this.staticResourceRepo = new StaticResourceRepository();
+        }
+
+        private void enviar() {
+            try {
+                // buscando o resgate atualizado no repositório
+                this.reserva = new ResgateWrapper(this.resgateRepo.obterPorId(this.resgateId));
+
+                Email email = new Email (
+                    obterAssuntoDoEmail(),
+                    montarCorpo(),
+                    new String[] {this.reserva.obterEmailDaConta()},
+                    ConfiguracaoEmpresaUtils.obterRemetente(),
+                    this.reserva.obterIdDaConta()
+                );
+
+                Boolean enviadoComSucesso = email.enviar();
+                System.debug('Email de cancelamento enviado com sucesso > ' + enviadoComSucesso);
+
+            } catch (Exception ex) {
+                new Log().excecao(ex);
+            }
+        }
+
+        @TestVisible
+        private String montarCorpo() {
+            StaticResource modelo = this.staticResourceRepo.obterPeloNome(NOME_MODELO_EMAIL_RESERVA);
+
+            return String.format(modelo.Body.toString(), new List<String> {
+                this.reserva.obterPrimeiroNomeDaConta(),
+                this.reserva.obterNumeroDaReserva(),
+                this.reserva.obterNomeDoHotel(),
+                this.reserva.obterCidadeDoHotel(),
+                this.reserva.obterEstadoDoHotel(),
+                this.reserva.obterStatusDaReservaParaEnvioDeEmail(),
+                this.reserva.obterDataDeCheckIn(),
+                this.reserva.obterDataDeCheckOut()
+            });
+        }
+
+        private String obterAssuntoDoEmail() { 
+            return String.format(System.label.assuntoEmailReserva, new List<String> {
+                this.reserva.obterStatusDaReservaParaEnvioDeEmail(),
+                this.reserva.obterNumeroDaReserva()
+            });
+        }
     }
 
     public interface IObterReservaOmnibeesCallout {

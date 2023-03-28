@@ -37,14 +37,14 @@ public without sharing class CancelarReservaOmnibeesController {
     }
 
     @AuraEnabled
-    public static SaidaDTO executar(Resgate__c resgate, Boolean semMulta) {
+    public static SaidaDTO executar(Id resgateId, Boolean semMulta) {
         SaidaDTO saida = new SaidaDTO();
         try {
             Log log = new Log();
             CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
                 new ObterReservaOmnibeesCallout(log), 
                 new CancelarReservaOmnibeesCallout(log), 
-                resgate,
+                resgateId,
                 semMulta).executar();
 
             saida.converterDa(resposta);
