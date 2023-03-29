@@ -16,27 +16,6 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
     preencheuComboboxes = false;
     ajustouElementoDeSelecaoDeQuartosParaEstruturaVertical = false;
 
-    /* get options() {
-        const opcoes = [];
-
-        for (let idade = 1; idade < 18; idade++) {
-            let rotulo;
-
-            if (idade == 1) {
-                rotulo = '1 ano';
-            } else {
-                rotulo = `${idade} anos`;
-            }
-
-            opcoes.push({
-                label: rotulo,
-                value: idade.toString(),
-            });
-        }
-
-        return opcoes;
-    } */
-
     get exibirBotaoExcluirQuarto() {
         if(this.reservas.length > 1) {
             return true;
@@ -167,7 +146,6 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
     }
 
     close() {
-        // this.quartosVisivel = false;
         this.obterElementoDeSelecaoDeQuartos().classList.add('slds-hide');
         this.statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
         this.dispararEventoDeSelecaoDeQuarto();
@@ -193,12 +171,10 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
 
         if (label === this.statusLableQuartos && title === 'Selecione quantidade de pessoas e quartos') {
             this.statusTitleQuartos = 'Show';
-            // this.quartosVisivel = true;
             elemento.classList.remove('slds-hide');
 
         } else if (title === 'Show') {
             this.statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
-            // this.quartosVisivel = false;
             elemento.classList.add('slds-hide');
 
             this.dispararEventoDeSelecaoDeQuarto();
