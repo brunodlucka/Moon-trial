@@ -160,7 +160,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         validarDadosDoContatoDepoisDeSalvarAlteracoesDeTela(contato);
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(5);
+        validarQuantidadeEsperadaDeLogsGerado(6);
     }
 
     @IsTest
@@ -189,7 +189,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(1);
+        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -219,7 +219,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(1);
+        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -253,7 +253,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
+        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
     @IsTest
@@ -291,7 +291,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
+        validarQuantidadeEsperadaDeLogsGerado(4);
     }
 
     @IsTest
@@ -332,7 +332,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('VALIDACAO', resposta.status);
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(4);
+        validarQuantidadeEsperadaDeLogsGerado(5);
     }
 
     @IsTest
@@ -382,7 +382,7 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         validarDadosDoContatoDepoisDeSalvarAlteracoesDeTela(contact);
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
+        validarQuantidadeEsperadaDeLogsGerado(4);
     }
 
     private static SBQQ__Quote__c obterCotacao() {

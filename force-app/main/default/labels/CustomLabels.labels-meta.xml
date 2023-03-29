@@ -169,12 +169,12 @@
         <value>O cliente não possui contratos disponíveis para congelamento.</value>
     </labels>
     <labels>
-        <fullName>assuntoVoucherReserva</fullName>
+        <fullName>assuntoEmailReserva</fullName>
         <categories>Assuntos de Email</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Assunto do email de voucher de reserva</shortDescription>
-        <value>[Montreal Viagens] Reserva confirmada nº {numeroDaReserva}.</value>
+        <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
+        <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
     </labels>
     <labels>
         <fullName>nomeArquivoVoucherReserva</fullName>
@@ -310,7 +310,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>Ambiente Salesforce</shortDescription>
-        <value>https://montrealviagens--johnlima.sandbox.my.site.com/</value>
+        <value>https://montrealviagens--hm.sandbox.my.site.com/</value>
     </labels>
     <labels>
         <fullName>Extrato</fullName>
@@ -1325,6 +1325,22 @@
         <value>ALTERAR RESERVA</value>
     </labels>
     <labels>
+        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedes</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo para guiar o cliente a realizar a alteração dos hóspedes</shortDescription>
+        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; no topo da página e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva, após essa data entre em contato com nosso atendimento para solicitar a alteração.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedesMobile</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo p/ guiar o cliente a realizar a alteração dos hóspedes mobile</shortDescription>
+        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; logo abaixo e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva, após essa data entre em contato com nosso atendimento para solicitar a alteração.</value>
+    </labels>
+    <labels>
         <fullName>telaDeDetalhesDaReservaBotaoCancelarReserva</fullName>
         <categories>Omnibees</categories>
         <language>pt_BR</language>
@@ -1847,4 +1863,60 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Mensagem para confirmar geração de boleto na tela de consulta de faturas</shortDescription>
         <value>Confirmar geração de boleto para pagamento desta fatura?</value>
     </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
+        <value>Confirmar nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Nova Senha</shortDescription>
+        <value>Nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Senha Atual</shortDescription>
+        <value>Senha atual</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerLetra</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer uma letra na nova senha</shortDescription>
+        <value>Uma letra</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerNumero</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer um número na nova senha</shortDescription>
+        <value>Um número</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
+        <value>Mínimo de 8 caracteres</value>
+    </labels>    
+    <labels>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
+    </labels>      
 </CustomLabels>

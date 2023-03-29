@@ -12,7 +12,7 @@ public class ConsultaClienteBotControllerTest {
         List<String> cpfRecebido = new List<String>{'47275101033'};
         List<ConsultaClienteBotController.BotOutputs> botOutputs = ConsultaClienteBotController.iniciar(cpfRecebido);
 
-        System.assertEquals(ConfiguracaoEmpresaUtils.PRINCIPAL_RT, botOutputs[0].contato.RecordTypeId, 'Deveria ter retornado o contato principal');
+        System.assertEquals(ContatoTipoDeRegistro.PRINCIPAL, botOutputs[0].contato.RecordTypeId, 'Deveria ter retornado o contato principal');
         System.assertEquals(cpfRecebido[0], botOutputs[0].contato.CPF__c, 'O CPF do Contato deveria ser 47275101033');
         System.assertEquals(botOutputs[0].conta.Id, botOutputs[0].contato.AccountId, 'O Contato deveria estar vinculado à Conta');
         System.assertEquals('email@test.com', botOutputs[0].contato.Email, 'O email do Contato deveria ser email@test.com');
@@ -29,14 +29,14 @@ public class ConsultaClienteBotControllerTest {
     public static void consultaContatoDependenteTest() {
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
         contato.Principal__c = false;
-        contato.RecordTypeId = ConfiguracaoEmpresaUtils.DEPENDENTE_RT;
+        contato.RecordTypeId = ContatoTipoDeRegistro.DEPENDENTE;
         contato.CPF__c = '16781674790';
         update contato;
 
         List<String> cpfRecebido = new List<String>{'16781674790'};
         List<ConsultaClienteBotController.BotOutputs> botOutputs = ConsultaClienteBotController.iniciar(cpfRecebido);
 
-        System.assertEquals(ConfiguracaoEmpresaUtils.DEPENDENTE_RT, botOutputs[0].contato.RecordTypeId, 'Deveria ter retornado o contato dependente');
+        System.assertEquals(ContatoTipoDeRegistro.DEPENDENTE, botOutputs[0].contato.RecordTypeId, 'Deveria ter retornado o contato dependente');
         System.assertEquals(cpfRecebido[0], botOutputs[0].contato.CPF__c, 'O CPF do Contato deveria ser 16781674790');
         System.assertEquals(botOutputs[0].conta.Id, botOutputs[0].contato.AccountId, 'O Contato deveria estar vinculado à Conta');
         System.assertEquals('email@test.com', botOutputs[0].contato.Email, 'O email do Contato deveria ser email@test.com');

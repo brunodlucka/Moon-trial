@@ -135,7 +135,7 @@ public class CaseRepository extends AbstractRepository {
                         RecordTypeId
                         FROM Case
                         WHERE Id_Fatura_Vindi__c =: idFatura AND
-                              RecordTypeId =: ConfiguracaoEmpresaUtils.COBRANCA_CASO_RT AND
+                              RecordTypeId =: CasoTipoDeRegistro.COBRANCA AND
                               Status !=: CasePickListsValues.FINALIZADO
                         LIMIT 1];
         if(caso.size()>0){

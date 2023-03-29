@@ -69,13 +69,13 @@ public class ResgateRepositoryTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         insert resgate;
 
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
-        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT);
+        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ResgateTipoDeRegistro.RESERVA);
         Test.stopTest();
 
         System.assertEquals(1, resgateAccountId.size());
@@ -174,5 +174,27 @@ public class ResgateRepositoryTest {
         Test.stopTest();
         
         System.assertEquals('RES051103-1059', resgateResponse[0].Numero_da_reserva__c);
+    }
+
+    @isTest
+    public static void obterUltimasReservasDaContaTest() {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c admAssunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, admAssunto);
+
+        Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
+        resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        insert resgate;
+
+        List<Resgate__c> resgates = new ResgateRepository().obterUltimasReservasDaConta (
+            conta.Id, 
+            new List<String>{ResgatePickListsValues.CONFIRMADO},
+            1
+        );
+
+        System.assertEquals(1, resgates.size());
     }
 }

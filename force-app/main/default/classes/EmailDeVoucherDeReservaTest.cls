@@ -16,7 +16,9 @@ public class EmailDeVoucherDeReservaTest {
 
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
 
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
+        reserva.Status__c = ResgatePickListsValues.CONFIRMADO;
+        insert reserva;
     }
 
     @isTest
@@ -26,6 +28,7 @@ public class EmailDeVoucherDeReservaTest {
         EmailDeVoucherDeReserva emailVoucherReserva = new EmailDeVoucherDeReserva(new ResgateWrapper(reserva));
 
         String corpo = emailVoucherReserva.montarCorpo();
+        System.debug('corpo >>> ' + corpo);
 
         Boolean contemPrimeiroNomeDaConta = corpo.contains(reserva.Conta__r.Name.substringBefore(' '));
 

@@ -71,7 +71,7 @@ public class AnteciparRenovacaoAssinaturaUseCase {
         oportunidade.Name = '(' + OpportunityPickListsValues.ANTECIPACAO_RENOVACAO + ') ' + conta.Name;
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.CENTRAL_ATENDIMENTO_RECEPTIVO;
         oportunidade.Pricebook2Id = pricebook.Id;
-        oportunidade.RecordTypeId = ConfiguracaoEmpresaUtils.PADRAO_RT;
+        oportunidade.RecordTypeId = OportunidadeTipoDeRegistro.PADRAO;
         oportunidade.StageName = OpportunityPickListsValues.COTACAO_CRIADA;
         oportunidade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
         oportunidade.Bypass_Validacao__c = true;

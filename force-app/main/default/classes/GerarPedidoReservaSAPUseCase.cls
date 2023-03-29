@@ -14,6 +14,7 @@ public class GerarPedidoReservaSAPUseCase {
     public static final String CONVERSAO = 'Reserva Omnibees';
     public static final String USAGE_MARCACAO_RESERVA = '28';
     public static final String USAGE_COMPRA = '39';
+    public static final String USAGE_COMPRA_HOTEL_POOL = '37';
     public static final String UM = '1';
     public static final String DOC_TYPE = 'I';
     public static final String NUM_AT_CARD = 'Conversão de diárias da Assinatura Nº';
@@ -141,6 +142,7 @@ public class GerarPedidoReservaSAPUseCase {
         pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
 
         pedido.DocumentLines = itens;
+
         return pedido;
     }
 
@@ -168,6 +170,17 @@ public class GerarPedidoReservaSAPUseCase {
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
 
+        String usage;
+        Decimal valorUnitarioDiaria;
+
+        if(hotelPool(resgate)) {
+            usage = USAGE_COMPRA_HOTEL_POOL;
+            valorUnitarioDiaria = 1.00;
+        } else {
+            usage = USAGE_COMPRA;
+            valorUnitarioDiaria = calcularValorUnitarioDiaria(resgate, totalDiarias);
+        }
+
         for (SBQQ__Subscription__c assinatura : lstAssinaturas) {
             List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinatura.get(assinatura.Id);
 
@@ -175,8 +188,8 @@ public class GerarPedidoReservaSAPUseCase {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
                 item.Quantity = 1;
                 item.FreeText = CONVERSAO;
-                item.Usage = USAGE_COMPRA;
-                item.UnitPrice = valorUnitarioDiaria(resgate, totalDiarias);
+                item.Usage = usage;
+                item.UnitPrice = valorUnitarioDiaria;
                 item.LineTotal = item.UnitPrice;
                 item.CostingCode = COSTING_CODE_COMPRA;
                 item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
@@ -188,11 +201,15 @@ public class GerarPedidoReservaSAPUseCase {
         }
 
         PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
-        taxExtension.MainUsage = USAGE_COMPRA;
+        taxExtension.MainUsage = usage;
         pedido.TaxExtension = taxExtension;
         pedido.DocumentLines = itens;
 
         return pedido;
+    }
+
+    private Boolean hotelPool(Resgate__c resgate) {
+        return resgate.Administracao_Hotelaria__r.Pool__c;
     }
 
     private Map<Id, List<Asset>> obterDiariasUtilizadasPorAssinaturaId(List<Asset> diariasUtilizadas) {
@@ -207,5 +224,5 @@ public class GerarPedidoReservaSAPUseCase {
         return diariasUtilizadasPorAssinaturaIdMap;
     }
 
-    private Decimal valorUnitarioDiaria(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor__c / totalDiarias;}
+    private Decimal calcularValorUnitarioDiaria(Resgate__c resgate, Integer totalDiarias) {return resgate.Valor__c / totalDiarias;}
 }

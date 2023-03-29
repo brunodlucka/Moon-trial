@@ -10,8 +10,16 @@ public class CasoTipoDeRegistroTest {
     public static void deveConterTiposDeRegistroValidos () {
         RecordType geral = obterTipoDeRegistro('Geral');
         RecordType retencao = obterTipoDeRegistro('Retencao');
+        RecordType cancelamentoAssinatura = obterTipoDeRegistro('Cancelamento_de_Assinaturas');
+        RecordType cobranca = obterTipoDeRegistro('Cobranca');
+        RecordType manutencaoAssinatura = obterTipoDeRegistro('Manutencao_de_Assinatura');
+        RecordType reserva = obterTipoDeRegistro('Reservas');
 
         System.assertEquals(CasoTipoDeRegistro.GERAL, geral.Id);
         System.assertEquals(CasoTipoDeRegistro.RETENCAO, retencao.Id);
+        System.assertEquals(CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA, cancelamentoAssinatura.Id);
+        System.assertEquals(CasoTipoDeRegistro.COBRANCA, cobranca.Id);
+        System.assertEquals(CasoTipoDeRegistro.MANUTENCAO_ASSINATURA, manutencaoAssinatura.Id);
+        System.assertEquals(CasoTipoDeRegistro.RESERVA, reserva.Id);
     }
 }

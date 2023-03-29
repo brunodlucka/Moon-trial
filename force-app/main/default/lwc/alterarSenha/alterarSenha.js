@@ -2,7 +2,23 @@ import { LightningElement, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
 import alterarSenhaExec from '@salesforce/apex/AlterarSenhaController.executar';
 
+import telaAlterarSenhaPlaceholderConfirmarNovaSenha from '@salesforce/label/c.telaAlterarSenhaPlaceholderConfirmarNovaSenha';
+import telaAlterarSenhaPlaceholderNovaSenha from '@salesforce/label/c.telaAlterarSenhaPlaceholderNovaSenha';
+import telaAlterarSenhaPlaceholderSenhaAtual from '@salesforce/label/c.telaAlterarSenhaPlaceholderSenhaAtual';
+import telaAlterarSenhaRequerLetra from '@salesforce/label/c.telaAlterarSenhaRequerLetra';
+import telaAlterarSenhaRequerNumero from '@salesforce/label/c.telaAlterarSenhaRequerNumero';
+import telaAlterarSenhaRequerOitoCaracteres from '@salesforce/label/c.telaAlterarSenhaRequerOitoCaracteres';
+
 export default class AlterarSenha extends NavigationMixin(LightningElement) {
+
+    label = {
+        telaAlterarSenhaPlaceholderConfirmarNovaSenha,
+        telaAlterarSenhaPlaceholderNovaSenha,
+        telaAlterarSenhaPlaceholderSenhaAtual,
+        telaAlterarSenhaRequerLetra,
+        telaAlterarSenhaRequerNumero,
+        telaAlterarSenhaRequerOitoCaracteres
+    };
 
     @track dialogMessage;
     @track isDialogVisible;

@@ -48,7 +48,7 @@ public class ItemdeResgateRepository extends AbstractRepository{
                                                 //QuantidadeDeQuartos__c
                                         FROM Item_de_resgate__c
                                         WHERE Resgate__c =: resgateId 
-                                        AND RecordTypeId =: ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT];
+                                        AND RecordTypeId =: ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL];
         return itens;
     }
 }
