@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>assuntoEmailReserva</fullName>
-        <categories>Assuntos de Email</categories>
+        <fullName>txtIndicativoInadimplencia</fullName>
+        <categories>Carta de Crédito</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
-        <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
+        <shortDescription>Texto do aviso de inadimplencia na tela de pesquisa</shortDescription>
+        <value>Atenção! Existem faturas em aberto. Para realizar uma reserva é necessário regularizar as pendências.</value>
     </labels>
 </CustomLabels>

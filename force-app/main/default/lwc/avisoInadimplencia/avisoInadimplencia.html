@@ -2,7 +2,8 @@
     <template if:true={possuiFaturasEmAberto}>
         <div class="slds-text-body_regular slds-var-p-bottom_large slds-var-p-top_large">
             <p style="color: #BF0000; font-size: 14px">
-                {labels.txtIndicativoInadimplencia},&nbsp;
+                {labels.txtIndicativoInadimplencia} <br>
+                 Para visualizar o extrato de faturas,&nbsp;
                 <a style="color: #BF0000;" onclick={redirecionarUsuario}>
                     <b><u>{labels.txtIndicativoInadimplenciaLink}</u></b>
                 </a>.
