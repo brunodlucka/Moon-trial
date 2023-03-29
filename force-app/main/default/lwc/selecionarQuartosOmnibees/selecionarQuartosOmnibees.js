@@ -10,11 +10,13 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
 
     janelaFoiClicada = null;
 
-
     @track statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
     @track quartosVisivel = false;
 
-    get options() {
+    preencheuComboboxes = false;
+    ajustouElementoDeSelecaoDeQuartosParaEstruturaVertical = false;
+
+    /* get options() {
         const opcoes = [];
 
         for (let idade = 1; idade < 18; idade++) {
@@ -33,7 +35,7 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         }
 
         return opcoes;
-    }
+    } */
 
     get exibirBotaoExcluirQuarto() {
         if(this.reservas.length > 1) {
@@ -46,7 +48,36 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         this.adicionarEventoDeFechamentoDoMenu();
         this.definirEstruturaInicialDeSelecaoQuartos();
         this.definicaoAutomatica();
-        
+    }
+
+    renderedCallback() {
+        if(this.camposAutomaticosNaoForamPreenchidos()) {  
+            return;  
+        }
+
+        if (!this.preencheuComboboxes) {
+            this.preencherComboboxes();;
+        }
+
+        if(!this.ajustouElementoDeSelecaoDeQuartosParaEstruturaVertical) {
+            this.ajustarElementoDeSelecaoDeQuartosParaEstruturaVertical();
+        }
+    }
+
+    camposAutomaticosNaoForamPreenchidos() {
+        return !this.camposParaPreenchimentoAutomaticoPesquisa || !this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente;
+    }
+
+    obterElementoDeSelecaoDeQuartos() {
+        return this.template.querySelector('.selecaoquartos');
+    }
+
+    ajustarElementoDeSelecaoDeQuartosParaEstruturaVertical() {
+        const elemento = this.obterElementoDeSelecaoDeQuartos();
+        if(elemento) {
+            elemento.classList.add('estrutura-vertical');
+            this.ajustouElementoDeSelecaoDeQuartosParaEstruturaVertical = true;
+        }
     }
 
     disconnectedCallback() {
@@ -82,7 +113,7 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
     }
 
     definicaoAutomatica() {
-        if(!this.camposParaPreenchimentoAutomaticoPesquisa || !this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente) {  
+        if(this.camposAutomaticosNaoForamPreenchidos()) {  
             return;  
         }
 
@@ -100,11 +131,44 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         this.counterAdulto = counterAdulto;
         this.counterCrianca = counterCrianca;
         this.counterQuarto = counterQuarto;
+    }
 
+    preencherComboboxes() {
+        this.reservas.forEach(quarto => {
+            quarto.criancas.forEach(crianca => {
+                const combobox = this.template.querySelector(`[data-selected-filho="${crianca.numero}"]`);
+                if(combobox) {
+                   const optionIndex = parseInt(crianca.idade);
+                    combobox.options[optionIndex].selected = true;
+                    this.preencheuComboboxes = true;
+                }
+            });
+        });
+    }
+
+    idadeDaCriancaFoiAlterada(event) {
+        try {
+            const idadeDaCrianca = event.target.value;
+            const numeroDaCrianca = event.target.dataset.recordFilho;
+
+            for (let i = 0; i < this.reservas.length; i++) {
+                for (let j = 0; j < this.reservas[i].criancas.length; j++) {
+                    if (numeroDaCrianca == this.reservas[i].criancas[j].numero) {
+                        this.reservas[i].criancas[j].idade = idadeDaCrianca;
+                    }
+                }
+            }
+
+            this.dispararEventoDeSelecaoDeQuarto();
+
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     close() {
-        this.quartosVisivel = false;
+        // this.quartosVisivel = false;
+        this.obterElementoDeSelecaoDeQuartos().classList.add('slds-hide');
         this.statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
         this.dispararEventoDeSelecaoDeQuarto();
     }
@@ -122,32 +186,20 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
         this.dispatchEvent(eventoDeSelecaoDeQuartos);
     }
 
-    idadeDaCriancaFoiAlterada(event) {
-        const idadeDaCrianca = event.target.value;
-        const numeroDaCrianca = event.target.dataset.recordFilho;
-
-        for (let i = 0; i < this.reservas.length; i++) {
-            for (let j = 0; j < this.reservas[i].criancas.length; j++) {
-                if (numeroDaCrianca == this.reservas[i].criancas[j].numero) {
-                    this.reservas[i].criancas[j].idade = idadeDaCrianca;
-                }
-            }
-        }
-
-        this.dispararEventoDeSelecaoDeQuarto();
-    }
-
     botaoInvocaQuartos() {
         const label = this.statusLableQuartos;
         const title = this.statusTitleQuartos;
+        const elemento = this.obterElementoDeSelecaoDeQuartos();
 
         if (label === this.statusLableQuartos && title === 'Selecione quantidade de pessoas e quartos') {
             this.statusTitleQuartos = 'Show';
-            this.quartosVisivel = true;
+            // this.quartosVisivel = true;
+            elemento.classList.remove('slds-hide');
 
         } else if (title === 'Show') {
             this.statusTitleQuartos = 'Selecione quantidade de pessoas e quartos';
-            this.quartosVisivel = false;
+            // this.quartosVisivel = false;
+            elemento.classList.add('slds-hide');
 
             this.dispararEventoDeSelecaoDeQuarto();
         }

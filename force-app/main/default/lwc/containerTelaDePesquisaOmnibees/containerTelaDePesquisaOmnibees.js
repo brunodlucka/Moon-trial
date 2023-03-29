@@ -366,7 +366,7 @@ class CamposParaPreenchimentoAutomaticoPesquisa {
             
             reserva.criancas.forEach((crianca, index) => {
                 let criancaAux = {};
-                criancaAux.numero = index;
+                criancaAux.numero = crianca.numero;
                 criancaAux.idade = crianca.idade;
                 reservaAux.criancas.push(criancaAux);
             });
