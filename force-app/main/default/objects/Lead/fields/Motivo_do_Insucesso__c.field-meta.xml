@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Motivo_do_Insucesso__c</fullName>
+    <description>13/09/21 - Léo Araujo
+Campo criado para registrar o motivo do insucesso na conversão de um Lead.</description>
+    <externalId>false</externalId>
+    <label>Motivo do Insucesso</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apenas Simulação - Procura por aéreo</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Procura por aéreo</label>
+            </value>
+            <value>
+                <fullName>Apenas Simulação - Pacote de viagem</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Pacote de viagem</label>
+            </value>
+            <value>
+                <fullName>Apenas Simulação - Cliente da concorrência</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Cliente da concorrência</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Achou caro</fullName>
+                <default>false</default>
+                <label>Sem interesse - Achou caro</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Não é o decisor da compra</fullName>
+                <default>false</default>
+                <label>Sem interesse - Não é o decisor da compra</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Inseguro sobre confiabilidade</fullName>
+                <default>false</default>
+                <label>Sem interesse - Inseguro sobre confiabilidade</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Não está pronto para comprar (vai pensar)</fullName>
+                <default>false</default>
+                <label>Sem interesse - Não está pronto para comprar (vai pensar)</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Chat</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Chat</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Site</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Site</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Parceiro</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Parceiro</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Não atende e não responde WhatsApp</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Não atende e não responde WhatsApp</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Telefone incompleto ou inexistente</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Telefone incompleto ou inexistente</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Não possui número para contato</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Não possui número para contato</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Número desconhecido não pertence ao cliente</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Número desconhecido não pertence ao cliente</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Não possui limite no cartão</fullName>
+                <default>false</default>
+                <label>Financeiro - Não possui limite no cartão</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Não possui cartão de crédito</fullName>
+                <default>false</default>
+                <label>Financeiro - Não possui cartão de crédito</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Sem limite de score / compra</fullName>
+                <default>false</default>
+                <label>Financeiro - Sem limite de score / compra</label>
+            </value>
+            <value>
+                <fullName>Teste Marketing</fullName>
+                <default>false</default>
+                <label>Teste Marketing</label>
+            </value>
+            <value>
+                <fullName>Busca outros serviços de viagem</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Busca outros serviços de viagem</label>
+            </value>
+            <value>
+                <fullName>Cadastro por engano</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Cadastro por engano</label>
+            </value>
+            <value>
+                <fullName>Não atende e não responde WhatsApp</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Não atende e não responde WhatsApp</label>
+            </value>
+            <value>
+                <fullName>Sem interesse</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sem interesse</label>
+            </value>
+            <value>
+                <fullName>Telefone Incorreto</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Telefone Incorreto</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
