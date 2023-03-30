@@ -134,6 +134,7 @@ public without sharing class TelaDeResgateDiariasController {
                 assinaturaDTO.Id = assinatura.Id;
                 assinaturaDTO.idBotaoSomar = assinaturaDTO.Id+'idBotaoSomar';
                 assinaturaDTO.idBotaoDiminuir = assinaturaDTO.Id+'idBotaoDiminuir';
+                assinaturaDTO.diariasNecessarias = 16;
 
                 this.listaAssinaturas.add(assinaturaDTO);
             }
@@ -152,6 +153,8 @@ public without sharing class TelaDeResgateDiariasController {
         @AuraEnabled public Integer pontosEquivalentesPorAssinatura {get; set;}
         @AuraEnabled public String idBotaoSomar {get; set;}
         @AuraEnabled public String idBotaoDiminuir {get; set;}
+        @AuraEnabled public Integer diariasNecessarias {get; set;}
+
     }
 
     public class QuartoDTO

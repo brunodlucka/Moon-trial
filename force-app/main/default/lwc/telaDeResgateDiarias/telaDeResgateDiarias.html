@@ -136,6 +136,12 @@
                                     </div>
                                 </th>
                             -->
+                            <th scope="col">
+                                <div class="slds-truncate slds-text-align_center tabelaHead"
+                                    title="Diárias Necessárias">
+                                    <b>{labels.telaDeResgateDiariasTabelaColunaDiariasNecessarias}</b>
+                                </div>
+                            </th>
                             </tr>
                         </thead>
                         <tbody class="corpoTabela">
@@ -195,8 +201,15 @@
                                         <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50"
                                         data-label={labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}>
                                         {assinaturaDTO.pontosEquivalentesPorAssinatura}
+                                        
                                     </td>
+
+                                    
                                 -->
+                                <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50"
+                                        data-label={labels.telaDeResgateDiariasTabelaColunaDiariasNecessarias}>
+                                        {assinaturaDTO.diariasNecessarias}
+                                </td>
                                 </tr>
                             </template>
 

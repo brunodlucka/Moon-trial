@@ -11,6 +11,7 @@ import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.
 import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis';
 import telaDeResgateDiariasTabelaColunaDiariasSelecionadas from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasSelecionadas';
 import telaDeResgateDiariasTabelaColunaPontosEquivalentes from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPontosEquivalentes';
+import telaDeResgateDiariasTabelaColunaDiariasNecessarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasNecessarias';
 import telaDeResgateDiariasMensagemEstouDeAcordo from'@salesforce/label/c.telaDeResgateDiariasMensagemEstouDeAcordo';
 import telaDeResgateDiariasPalavraDiarias from'@salesforce/label/c.telaDeResgateDiariasPalavraDiarias';
 import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.telaDeResgateDiariasMensagemMinhaAssinatura';
@@ -21,6 +22,7 @@ import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
+
 
 export default class TelaDeResgateDiarias extends LightningElement
 {
@@ -55,6 +57,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
+    totalDiariasNecessarias = 0;
     labels =
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
@@ -64,7 +67,8 @@ export default class TelaDeResgateDiarias extends LightningElement
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
-        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel
+        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel,
+        telaDeResgateDiariasTabelaColunaDiariasNecessarias
 
      };
 
@@ -310,5 +314,16 @@ export default class TelaDeResgateDiarias extends LightningElement
     get hotelLink() {
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
+
+    calcularTotalDiariasNecessarias() {
+        this.totalDiariasNecessarias = 0;
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
+           if(assinatura.diariasSelecionadas >0)
+           this.totalDiariasNecessarias = this.pontostotaisquartosselecionadosformatado - pontosEquivalentesTotaisFormatado;
+           
+        });
+    }
+
+
 
 }
