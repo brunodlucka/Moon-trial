@@ -74,6 +74,13 @@
                                     {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos}
                                     {labels.telaDeResgateDiariasPalavraQuartos}</span>
                             </lightning-layout-item>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                                large-device-size="4" class="slds-p-bottom_x-small">
+                                <lightning-icon icon-name="utility:event" size="small" class="iconeDestino">
+                                </lightning-icon>
+                                &nbsp;
+                                <span> {labels.telaDeResgateDiariasResumoEntrada}</span>
+                            </lightning-layout-item>
                         </lightning-layout>
                     </lightning-layout-item>
                     <br>
@@ -122,11 +129,13 @@
                                     </div>
                                 </th>
                                 <th scope="col">
-                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" style="display: flex;"
                                         title="Diárias Selecionadas">
                                         <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                                        <span style="position:relative; top:-2px;"> <lightning-helptext icon-name="utility:info" content="Selecione as diárias para pagamento da sua reserva"></lightning-helptext></span>
                                     </div>
                                 </th>
+                                
                                 <!--
 
                                     <th scope="col" class="larguraUltimaColuna">
@@ -204,7 +213,14 @@
                             <tr class="slds-hint-parent slds-show_medium">
                                 <td></td>
                                 <td></td>
-                                <td></td>
+                                <td>
+                                   
+                                        <h3 class="textoInformativo">
+                                            <b>{labels.telaDeResgateDiariasResumoInformativo}</b><br/>
+                                            <b>{labels.telaDeResgateDiariasResumoInformativo2}</b>
+                                        </h3>
+                                    
+                                </td>
                                 <td></td>
                                 <td></td>
                                 <td class="slds-cell-wrap">
@@ -257,7 +273,7 @@
                             <input disabled type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
                                 id="checkbox-unique-id-80" value="checkbox-unique-id-80"
                                 onclick={verificarBotaoConfirmarReserva} />
-                            <label class="slds-checkbox__label" for="checkbox-unique-id-80">
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-80">       
                                 <span class="slds-checkbox_faux"></span>
                                 <b>
                                     {labels.telaDeResgateDiariasMensagemEstouDeAcordo}<span class="textoVermelho"

@@ -10,6 +10,7 @@ import telaDeResgateDiariasTabelaColunaPlano from'@salesforce/label/c.telaDeResg
 import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias';
 import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis';
 import telaDeResgateDiariasTabelaColunaDiariasSelecionadas from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasSelecionadas';
+import telaDeResgateDiariasTabelaColunaDiariasNeccessarias from '@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasNeccessarias';
 import telaDeResgateDiariasTabelaColunaPontosEquivalentes from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPontosEquivalentes';
 import telaDeResgateDiariasMensagemEstouDeAcordo from'@salesforce/label/c.telaDeResgateDiariasMensagemEstouDeAcordo';
 import telaDeResgateDiariasPalavraDiarias from'@salesforce/label/c.telaDeResgateDiariasPalavraDiarias';
@@ -17,6 +18,10 @@ import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.tela
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
 import telaDeResgateDiariasPontosInsuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosInsuficientes';
 import telaDeResgateDiariasPontosSuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosSuficientes';
+import telaDeResgateDiariasMensagemHelpText from '@salesforce/label/c.telaDeResgateDiariasMensagemHelpText';
+import telaDeResgateDiariasResumoInformativo from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo';
+import telaDeResgateDiariasResumoInformativo2 from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo2';
+import telaDeResgateDiariasResumoEntrada from '@salesforce/label/c.telaDeResgateDiariasResumoEntrada';
 import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
@@ -61,9 +66,9 @@ export default class TelaDeResgateDiarias extends LightningElement
         telaDeResgateDiariasMensagemSuaReserva, telaDeResgateDiariasPalavraPontos,
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
-        telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
-        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
-        telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
+        telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaDiariasNeccessarias ,telaDeResgateDiariasTabelaColunaPontosEquivalentes, telaDeResgateDiariasResumoInformativo, telaDeResgateDiariasResumoInformativo2,
+        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias, telaDeResgateDiariasResumoEntrada,
+        telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais, telaDeResgateDiariasMensagemHelpText,
         telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel
 
      };
