@@ -373,8 +373,7 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>17/02/2023 - Rafaela Silva
-Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
+    <description>30/03/2023 - Leonardo Barão - Ajuste do BillingCountry na caixa atualizarConta</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -526,7 +525,7 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
         <inputAssignments>
             <field>BillingCountry</field>
             <value>
-                <stringValue>Brasil</stringValue>
+                <stringValue>BR</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -622,7 +621,7 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
         <inputAssignments>
             <field>BillingCountry</field>
             <value>
-                <stringValue>Brasil</stringValue>
+                <stringValue>BR</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
