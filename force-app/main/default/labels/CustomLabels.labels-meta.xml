@@ -1919,4 +1919,63 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Mensagem sobre agência de viagens</shortDescription>
         <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
     </labels>      
+    <labels>
+        <fullName>telaDeResgateDiariasMensagemHelpText</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>HelpText - ResgateDiarias</shortDescription>
+        <value>Selecione as diárias para pagamento da sua reserva</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasPagamento</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Pagamento em pontos</shortDescription>
+        <value>Selecione as diárias para usar na reserva:</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasPalavraDiarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Palavra diária(s)</shortDescription>
+        <value>diária(s)</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoEntrada</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo Entrada</shortDescription>
+        <value>Entrada a partir as 14:00 e saída até as 12:00</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoInformativo</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo informativo reserva</shortDescription>
+        <value>Caso não tenha a quantidade suficiente adicione mais diárias na sua assinatura ou entre em contato</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoInformativo2</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo informativo reserva2</shortDescription>
+        <value>com nossa central de atendimento para fazer o upgrade total ou parcial do plano.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTitulo</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
+        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva:</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</shortDescription>
+        <value>Diárias necessárias</value>
+    </labels>
 </CustomLabels>
