@@ -60,6 +60,13 @@ Subflow criado para marcar contato dependente no checkbox.</description>
                 <elementReference>varContato.Id</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>Dependente__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Dependente__c</field>
             <value>
@@ -75,7 +82,7 @@ Subflow criado para marcar contato dependente no checkbox.</description>
             <targetReference>Verifica_Dependente</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>varContato</name>
         <dataType>SObject</dataType>
