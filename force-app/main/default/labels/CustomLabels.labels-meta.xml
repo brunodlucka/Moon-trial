@@ -1971,4 +1971,11 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
         <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva:</value>
     </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</shortDescription>
+        <value>Diárias necessárias</value>
+    </labels>
 </CustomLabels>
