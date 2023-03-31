@@ -26,8 +26,8 @@
     <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>448</locationX>
-        <locationY>381</locationY>
+        <locationX>284</locationX>
+        <locationY>335</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_Flow_Habilitado</name>
@@ -40,12 +40,14 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Criado_ou_Atualizado</targetReference>
+                <targetReference>Atualizar_Contato_Dependente</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/06/2022 João Bonini</description>
+    <description>21/06/2022 João Bonini
+31/03/2023 Raquel Menezes - atualização de contato dependente.</description>
+    <environments>Default</environments>
     <interviewLabel>Contato - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contato - Flow - Depois Criar e Atualizar</label>
     <processMetadataValues>
@@ -78,6 +80,22 @@
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Atualizar_Contato_Dependente</name>
+        <label>Atualizar Contato Dependente</label>
+        <locationX>372</locationX>
+        <locationY>495</locationY>
+        <connector>
+            <targetReference>Criado_ou_Atualizado</targetReference>
+        </connector>
+        <flowName>Contato_Subflow_Atualizar_Contato_Dependente</flowName>
+        <inputAssignments>
+            <name>varContato</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <subflows>
         <name>Sincronizar_Email_de_Contato_e_do_Usuario</name>
         <label>Sincronizar Email de Contato e do Usuário</label>
