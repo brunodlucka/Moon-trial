@@ -48,7 +48,8 @@ public class CartaDeCreditoRepository extends AbstractRepository {
             	DocEntry_SAP__c,
             	TransNum_SAP__c,
             	TransNum_para_diarias_utilzadas__c,
-                Criado_No_SAP__c
+                Criado_No_SAP__c,
+                Origem__c
             	
             FROM Carta_de_Credito__c WHERE Criado_No_SAP__c = false
         ];
