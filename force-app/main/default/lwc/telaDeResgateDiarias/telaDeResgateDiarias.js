@@ -121,7 +121,8 @@ export default class TelaDeResgateDiarias extends LightningElement
         }
 
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
-        let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
+        let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];     
+        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, false, event);   
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
     }
 
@@ -129,6 +130,7 @@ export default class TelaDeResgateDiarias extends LightningElement
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
+        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, true, event);
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
     }
 
@@ -315,15 +317,23 @@ export default class TelaDeResgateDiarias extends LightningElement
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
 
-    calcularTotalDiariasNecessarias() {
-        this.totalDiariasNecessarias = 0;
-        this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
-           if(assinatura.diariasSelecionadas >0)
-           this.totalDiariasNecessarias = this.pontostotaisquartosselecionadosformatado - pontosEquivalentesTotaisFormatado;
-           
-        });
+    calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, isIncremento, event) {
+        console.log(assinatura.totalDiariasNecessarias);
+        assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+        console.log(assinatura.totalDiariasNecessarias);
+
+        assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - assinatura.pontosEquivalentesPorAssinatura)/assinatura.pontosEquivalentes);
+        console.log(assinatura.totalDiariasNecessarias);
+
+
+        this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
+
+        console.log(assinatura.totalDiariasNecessarias);
+
+    
+
     }
-
-
+           
+    
 
 }
