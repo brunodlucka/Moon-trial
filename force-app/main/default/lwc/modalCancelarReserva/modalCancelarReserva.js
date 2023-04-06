@@ -99,7 +99,7 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
 
     executarCancelamento() {
         this.loadSpinner = true;
-        executarCancelamento({resgate : this.resgate, semMulta : this.cancelamentoSemMulta})
+        executarCancelamento({resgateId : this.resgate.Id, semMulta : this.cancelamentoSemMulta})
 
         .then(result => {
             if(result.cancelouComSucesso) {

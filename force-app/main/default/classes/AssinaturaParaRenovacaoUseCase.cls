@@ -75,7 +75,7 @@ public class  AssinaturaParaRenovacaoUseCase {
         assinaturasAAtualizar.add(assinaturaAtual);
 
         Case caso = casoRepo.obterPorId(idCaso);
-        caso.RecordTypeId = ConfiguracaoEmpresaUtils.MANUTENCAO_RT; 
+        caso.RecordTypeId = CasoTipoDeRegistro.MANUTENCAO_ASSINATURA; 
         caso.Multa_por_permanencia_minima__c = multaPermanenciaMinima;
         caso.Multa_nao_compensatoria__c = multaNaoCompensatoria;
         caso.Assinatura__c = assinaturaAtual.Id;

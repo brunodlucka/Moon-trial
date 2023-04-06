@@ -15,6 +15,8 @@ import telaDeDetalhesDaReservaBotaoVoltarReservas from '@salesforce/label/c.tela
 import telaDeDetalhesDaReservaQuartosSelecionados from '@salesforce/label/c.telaDeDetalhesDaReservaQuartosSelecionados';
 import telaDeDetalhesDaReservaQuantidadeDeQuartos from '@salesforce/label/c.telaDeDetalhesDaReservaQuantidadeDeQuartos';
 import telaDeDetalhesDaReservaHospedes from '@salesforce/label/c.telaDeDetalhesDaReservaHospedes';
+import telaDeDetalhesDaReservaInformativoAlterarHospedes from '@salesforce/label/c.telaDeDetalhesDaReservaInformativoAlterarHospedes';
+import telaDeDetalhesDaReservaInformativoAlterarHospedesMobile from '@salesforce/label/c.telaDeDetalhesDaReservaInformativoAlterarHospedesMobile';
 import telaDeDetalhesDaReservaNome from '@salesforce/label/c.telaDeDetalhesDaReservaNome';
 import nomeArquivoVoucherReserva from'@salesforce/label/c.nomeArquivoVoucherReserva';
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
@@ -120,6 +122,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         telaDeDetalhesDaReservaQuartosSelecionados,
         telaDeDetalhesDaReservaQuantidadeDeQuartos,
         telaDeDetalhesDaReservaHospedes,
+        telaDeDetalhesDaReservaInformativoAlterarHospedes,
+        telaDeDetalhesDaReservaInformativoAlterarHospedesMobile,
         telaDeDetalhesDaReservaNome,
         telaDeResgateDiariasTabelaColunaAssinatura,
         telaDeResgateDiariasTabelaColunaValidadeDiarias,

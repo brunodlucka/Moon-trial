@@ -43,28 +43,22 @@
                 onchange={alterarBancoHandle} required class="banco"></lightning-combobox>
             <div class="slds-form-element divAgencia">
                 <label class="slds-form-element__label" for="txtAgencia">
-                    <abbr class="slds-required" title="required">* </abbr>Agência</label>
+                    <abbr class="slds-required" title="required">*</abbr>Agência</label>
                 <div class="slds-form-element__control">
-                    <input type="text" id="txtAgencia" name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input" aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} />
+                    <input type="text" id="txtAgencia" name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input"
+                     aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
                 </div>
                 <div class="slds-form-element__help erroAgencia" id="formErrorAgencia"></div>
             </div>   
             <div class="slds-form-element divConta">
                 <label class="slds-form-element__label" for="txtConta">
-                    <abbr class="slds-required" title="required">* </abbr>Conta Corrente</label>
+                    <abbr class="slds-required" title="required">*</abbr>Conta Corrente</label>
                 <div class="slds-form-element__control">
-                    <input type="text" id="txtConta" name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input" aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} />
+                    <input type="text" id="txtConta" name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input"
+                     aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
                 </div>
                 <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
             </div>                           
-            <!-- <lightning-input class="agencia" data-name="agencia" type="text" name="agencia" label="Agência" minlength={lengthAgencia}
-                maxlength={lengthAgencia} required></lightning-input> -->
-            <!-- <lightning-input class="conta" type="text" name="contaCorrente" label="Conta Corrente"
-                minlength={lengthConta} maxlength={lengthConta} onchange={alteracaoDadosHandle} required>
-            </lightning-input> -->
-            <lightning-input type="date" name="dataVencimentoDebitoConta" label="Data Vencimento"
-                min={dataVencimentoMinima} max={dataVencimentoMaxima} onchange={alteracaoDadosHandle} required>
-            </lightning-input>
             <div class="dados-pagamento-iten-large" if:true={isBancoDevePreencherOperacao}>
                 <lightning-input  type="number" name='codigoOperacao' onkeydown={onlyNumericAllowed}
                     label="Código de Operação" onchange={alteracaoDadosHandle} minlength=3 maxlength=3 required>

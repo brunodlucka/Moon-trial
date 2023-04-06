@@ -97,7 +97,7 @@ public class ResgateRepository extends AbstractRepository {
                                             RecordTypeId
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
-                                    AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+                                    AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
 
         if(resgates.size() > 0)
             return resgates[0];
@@ -125,13 +125,14 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Pool__c,
                         CancelamentoComMulta__c,
-                		Valor__c,
+                        Valor__c,
                         Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Administracao_Hotelaria__r.Name!=null
                 AND Check_out__c <=: dataMinimaDeValidacao
                 AND Legado__c = false
@@ -194,7 +195,7 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE Conta__c =: contaId
                 AND Status__c IN: status
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 ORDER BY CreatedDate DESC
                 LIMIT : limite];
     }

@@ -15,7 +15,7 @@ public without sharing class ResgateMinhasReservasController {
     // Verificar classe correta para inserção do metodo
     @AuraEnabled(cacheable=true)
     public static String obtemIdRecordType() {
-        return  ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        return  ResgateTipoDeRegistro.RESERVA;
     }
     
     private static Id obterIdDaContaLogada() {

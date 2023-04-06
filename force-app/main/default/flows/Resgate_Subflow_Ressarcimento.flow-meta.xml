@@ -2,9 +2,38 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>54.0</apiVersion>
     <decisions>
+        <name>Enviou_para_analise_financeira</name>
+        <label>Enviou para analise financeira</label>
+        <locationX>710</locationX>
+        <locationY>518</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PriorRecord.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Em análise financeira</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Registro_de_resgate.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Em análise financeira</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Encontrar_Fila</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Resgate_de_ressarcimento</name>
         <label>Resgate de ressarcimento?</label>
-        <locationX>776</locationX>
+        <locationX>974</locationX>
         <locationY>278</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -26,7 +55,7 @@
     <decisions>
         <name>Status_do_resgate</name>
         <label>Status do resgate</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>398</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -70,7 +99,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Encontrar_Fila</targetReference>
+                <targetReference>Enviou_para_analise_financeira</targetReference>
             </connector>
             <label>Em análise financeira</label>
         </rules>
@@ -103,7 +132,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <name>Encontrar_Fila</name>
         <label>Encontrar Fila</label>
         <locationX>578</locationX>
-        <locationY>518</locationY>
+        <locationY>638</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Caso_Em_andamento</targetReference>
@@ -130,7 +159,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
     <recordLookups>
         <name>Obter_tipo_de_registro</name>
         <label>Obter tipo de registro</label>
-        <locationX>776</locationX>
+        <locationX>974</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -193,6 +222,12 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
             </value>
         </filters>
         <inputAssignments>
+            <field>Resgate__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Disponível</stringValue>
@@ -204,7 +239,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <name>Caso_Em_andamento</name>
         <label>Caso - Em andamento</label>
         <locationX>578</locationX>
-        <locationY>638</locationY>
+        <locationY>758</locationY>
         <connector>
             <targetReference>Caso_Fila_Contas_a_pagar</targetReference>
         </connector>
@@ -228,7 +263,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <name>Caso_Fila_Contas_a_pagar</name>
         <label>Caso - Fila Contas a pagar</label>
         <locationX>578</locationX>
-        <locationY>758</locationY>
+        <locationY>878</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -297,7 +332,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <object>Case</object>
     </recordUpdates>
     <start>
-        <locationX>650</locationX>
+        <locationX>848</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_tipo_de_registro</targetReference>
@@ -324,6 +359,14 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>PriorRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Resgate__c</objectType>
     </variables>
     <variables>
         <name>Registro_de_resgate</name>

@@ -12,17 +12,17 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
     public void executar() {
         try{
-            List<Subscription_Integration_Event__e> events = new List<Subscription_Integration_Event__e>();            
+            List<Subscription_Integration_Event__e> events = new List<Subscription_Integration_Event__e>();
              for(Contract contrato : contratos) {
                 events.add(new Subscription_Integration_Event__e(ContractId__c = contrato.Id));
-            }   
+            }
             
-            System.debug('Publicando evento');            
+            System.debug('Publicando evento');
             List<Database.SaveResult> srs = EventBus.publish(events);
-            System.debug('Save Result:' + srs);  
+            System.debug('Save Result:' + srs);
         }catch(Exception ex) {
             new Log().excecao(ex);
-        }        
+        }
     }
 
     @future(callout=true)
@@ -33,10 +33,10 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
             }else if(adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
                 new EfetuarProcessosAlteracaoAssinatura(contrato).iniciar();
-            }   
+            }
         }catch(Exception e){
             new Log().excecao(e);
-        }        
+        }
     }
 
     public class EfetuarProcessosAssinatura {
@@ -47,7 +47,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
         private TokenSAP token;
         private QuoteRepository quoteRepository;
         private QuoteLineRepository quoteLineRepository;
-        
+
         public EfetuarProcessosAssinatura(Contract contrato) {
             this.contrato = contrato;
             this.log = new Log();
@@ -81,7 +81,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
                         new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
                     }
 
-                    
                     assinaturaVindiUseCase.vincularItemAssinaturaVindiALinhaCotacao();
                     assinaturaVindiUseCase.setDataVencimentoDebito();
 
@@ -115,10 +114,12 @@ public class EfetuarProcessosContratoCriadoUseCase {
         private QuoteRepository quoteRepo;
         private AccountRepository accountRepo;
         private QuoteLineRepository quoteLineRepo;
+        private SubscriptionRepository subscriptionRepo;
         private ProdutoAssinaturaVindiCallout produtoAssinaturaCallout;
         private CarenciaContratualUseCase carenciaContratualUseCase;
-        DescontoAssinaturaVindiCallout descontoCallout;
+        private DescontoAssinaturaVindiCallout descontoCallout;
         private ContractRepository contractRepository;
+        private List<Contract> contratosAAtualizar;
         private TokenSAP token;
 
         public EfetuarProcessosAlteracaoAssinatura(Contract contrato) {
@@ -128,10 +129,12 @@ public class EfetuarProcessosContratoCriadoUseCase {
             this.quoteRepo = new QuoteRepository();
             this.accountRepo = new AccountRepository();
             this.quoteLineRepo = new QuoteLineRepository();
+            this.subscriptionRepo = new SubscriptionRepository();
             this.produtoAssinaturaCallout = new ProdutoAssinaturaVindiCallout(log);
             this.carenciaContratualUseCase = new CarenciaContratualUseCase();
             this.descontoCallout = new DescontoAssinaturaVindiCallout(log);
             this.contractRepository = new ContractRepository();
+            this.contratosAAtualizar = new List<Contract>();
         }
 
         public void iniciar() {
@@ -143,22 +146,75 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 atualizarProdutosNaVindi(quoteLines, conta);
 
                 criarAssinaturaSAP(log, contrato, conta, cotacao, quoteLines);
-                
+
                 if(assinaturaCriadaNoSAP(contrato)) {
-                    new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();    
+                    new GerarParcelaSAPUseCase(conta, quoteLines, contrato, log, token).iniciar();
                 }
 
                 if(adicaoDiariasPelaComunidade(contrato)) {
                     validarPossibilidadeDeLiberacaoDeDiarias(contrato);
                 }
 
+                this.contratosAAtualizar.add(contrato);
+
+                SBQQ__Subscription__c assinaturaAAtualizar;
+                if(antecipacaoDeRenovacao()) {
+                    assinaturaAAtualizar = efetuarProcessosDeAntecipacaoDeRenovacao();
+                }
+
                 quoteLineRepo.atualizar(quoteLines);
-                this.contractRepository.atualizar(contrato);
+                this.contractRepository.atualizar(this.contratosAAtualizar);
+
+                if(assinaturaAAtualizar != null) {
+                    atualizarAssinaturaAntecipada(assinaturaAAtualizar);
+                }
+
                 this.log.setCotacao(cotacao.Id);
                 this.log.salvar();
-            }catch(Exception e){
+
+            } catch(Exception e){
                 new Log().excecao(e);
             }
+        }
+
+        private Boolean antecipacaoDeRenovacao() {
+            return 
+            this.contrato.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ANTECIPACAO_RENOVACAO
+            &&
+            this.contrato.SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c != null;
+        }
+
+        private SBQQ__Subscription__c efetuarProcessosDeAntecipacaoDeRenovacao() {
+            SBQQ__Subscription__c assinaturaAntecipada = this.subscriptionRepo.obterPorId(this.contrato.SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c);
+            Contract contratoAntigo = this.contractRepository.obterPor(assinaturaAntecipada.SBQQ__Contract__c);
+            preencherCamposDoContratoFilhoAntigo(contratoAntigo);
+            return preencherCamposDaAssinaturaAntecipada(assinaturaAntecipada);
+        }
+
+        private void preencherCamposDoContratoFilhoAntigo(Contract contratoAntigo) {
+            contratoAntigo.SBQQ__PreserveBundleStructureUponRenewals__c = false;
+            this.contratosAAtualizar.add(contratoAntigo);
+        }
+
+        private SBQQ__Subscription__c preencherCamposDaAssinaturaAntecipada(SBQQ__Subscription__c assinatura) {
+            assinatura.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinatura.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.ONETIME;
+            assinatura.SBQQ__RenewalQuantity__c = 0;
+            assinatura.SBQQ__RenewedDate__c = Date.today();
+
+            return assinatura;
+        }
+        
+        private void atualizarAssinaturaAntecipada(SBQQ__Subscription__c assinatura) {
+            SBQQ.TriggerControl.disable(); //Desabilita as triggers padrao do CPQ que não temos acesso.
+            try {
+                this.subscriptionRepo.atualizar(assinatura);
+            }
+            catch(Exception ex) {
+                SBQQ.TriggerControl.enable();
+                throw ex;
+            }
+            SBQQ.TriggerControl.enable();
         }
 
         private Boolean adicaoDiariasPelaComunidade(Contract contrato) {

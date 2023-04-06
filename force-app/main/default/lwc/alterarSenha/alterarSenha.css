@@ -1,0 +1,41 @@
+.mensagem-de-erro {
+    text-align: center;
+}
+
+.botao-resetar {
+    width: -webkit-fill-available;
+}
+
+.botao-resetar:hover {
+    filter:grayscale(0.2);
+}
+
+.h-45 {
+    height: 45px;
+}
+
+.valid {
+    color: green;
+}
+  
+.valid:before {
+    position: relative;
+    content: "✔";
+}
+
+.invalid {
+    color: red;
+}
+  
+.invalid:before {
+    position: relative;
+    content: "✖";
+}
+
+.hidden {
+    display: none;
+}
+
+.outlineOff:focus {
+    box-shadow:none;
+}

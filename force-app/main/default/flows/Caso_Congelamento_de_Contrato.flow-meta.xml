@@ -3,8 +3,8 @@
     <actionCalls>
         <name>EfetuarCongelamentoAssinatura</name>
         <label>Efetuar Congelamento Assinatura</label>
-        <locationX>1310</locationX>
-        <locationY>905</locationY>
+        <locationX>578</locationX>
+        <locationY>2390</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -30,8 +30,8 @@
     <actionCalls>
         <name>EfetuarCongelamentoAssinatura_0</name>
         <label>Efetuar Congelamento Assinatura</label>
-        <locationX>1273</locationX>
-        <locationY>637</locationY>
+        <locationX>842</locationX>
+        <locationY>2390</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -50,15 +50,15 @@
         <inputParameters>
             <name>quantidadeDeMesesParaCongelamento</name>
             <value>
-                <elementReference>Quantos_Meses_Deseja_Congelar</elementReference>
+                <elementReference>Quantos_Meses_Deseja_Congelar_0</elementReference>
             </value>
         </inputParameters>
     </actionCalls>
     <actionCalls>
         <name>ObterAssinaturasParaCongelamento</name>
         <label>Obter Assinaturas Para Congelamento</label>
-        <locationX>88</locationX>
-        <locationY>904</locationY>
+        <locationX>512</locationX>
+        <locationY>1550</locationY>
         <actionName>ObterAssinaturasCongelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -76,8 +76,8 @@
     <actionCalls>
         <name>ObterContratosParaCongelamento</name>
         <label>ObterContratosParaCongelamento</label>
-        <locationX>586</locationX>
-        <locationY>171</locationY>
+        <locationX>693</locationX>
+        <locationY>278</locationY>
         <actionName>ObterContratosParaCongelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -96,8 +96,8 @@
     <assignments>
         <name>AdicionarIdContratoNaLista</name>
         <label>AdicionarIdContratoNaLista</label>
-        <locationX>753</locationX>
-        <locationY>413</locationY>
+        <locationX>369</locationX>
+        <locationY>638</locationY>
         <assignmentItems>
             <assignToReference>idsDeContratos</assignToReference>
             <operator>Add</operator>
@@ -112,8 +112,8 @@
     <assignments>
         <name>ConverterRegistroAssinutaraParaId</name>
         <label>ConverterRegistroAssinutaraParaId</label>
-        <locationX>111</locationX>
-        <locationY>741</locationY>
+        <locationX>600</locationX>
+        <locationY>1334</locationY>
         <assignmentItems>
             <assignToReference>idsDaAssinatura</assignToReference>
             <operator>Add</operator>
@@ -128,8 +128,8 @@
     <decisions>
         <name>Escolheu_contrato</name>
         <label>Escolheu contrato?</label>
-        <locationX>221</locationX>
-        <locationY>457</locationY>
+        <locationX>281</locationX>
+        <locationY>974</locationY>
         <defaultConnector>
             <targetReference>ObterAssinaturas</targetReference>
         </defaultConnector>
@@ -153,8 +153,8 @@
     <decisions>
         <name>Falha_ao_obter_a_Assinatura</name>
         <label>Falha ao obter a Assinatura?</label>
-        <locationX>234</locationX>
-        <locationY>983</locationY>
+        <locationX>512</locationX>
+        <locationY>1670</locationY>
         <defaultConnector>
             <targetReference>Informacoes_das_assinaturas</targetReference>
         </defaultConnector>
@@ -178,8 +178,8 @@
     <decisions>
         <name>Parcelas_restantes_maior_que_limite</name>
         <label>Parcelas restantes é maior que limite?</label>
-        <locationX>706</locationX>
-        <locationY>906</locationY>
+        <locationX>710</locationX>
+        <locationY>2030</locationY>
         <defaultConnector>
             <targetReference>TelaMensagemQuantidadeMesesCongelamento_0</targetReference>
         </defaultConnector>
@@ -203,8 +203,8 @@
     <decisions>
         <name>Validacao_do_contrato_finalizada_com_sucesso</name>
         <label>Validação do contrato finalizada com sucesso?</label>
-        <locationX>725</locationX>
-        <locationY>278</locationY>
+        <locationX>693</locationX>
+        <locationY>398</locationY>
         <defaultConnector>
             <targetReference>Mensagem_Retornada_da_Validacao</targetReference>
         </defaultConnector>
@@ -225,16 +225,21 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>19/09/2022 - João Pedro Bonini
-Fluxo criado para fazer o congelamento dos contratos.</description>
+    <description>28/02/2023 - Rafaela Silva
+Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formula_Toggle</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
+    </formulas>
     <interviewLabel>Caso - Sub {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Congelamento de Contrato</label>
     <loops>
         <name>LoopAssinaturas</name>
         <label>LoopAssinaturas</label>
-        <locationX>340</locationX>
-        <locationY>747</locationY>
+        <locationX>512</locationX>
+        <locationY>1214</locationY>
         <collectionReference>ObterAssinaturas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -247,8 +252,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <loops>
         <name>LoopListaDeContratos</name>
         <label>LoopListaDeContratos</label>
-        <locationX>588</locationX>
-        <locationY>413</locationY>
+        <locationX>281</locationX>
+        <locationY>518</locationY>
         <collectionReference>ObterContratosParaCongelamento.contratos</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -267,7 +272,7 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -280,8 +285,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <recordLookups>
         <name>ObterAssinaturas</name>
         <label>ObterAssinaturas</label>
-        <locationX>496</locationX>
-        <locationY>747</locationY>
+        <locationX>512</locationX>
+        <locationY>1094</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>LoopAssinaturas</targetReference>
@@ -306,10 +311,31 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>obterCaso</name>
+        <label>obterCaso</label>
+        <locationX>693</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ObterContratosParaCongelamento</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>ObterLimiteCongelamento</name>
         <label>ObterLimiteCongelamento</label>
-        <locationX>553</locationX>
-        <locationY>904</locationY>
+        <locationX>710</locationX>
+        <locationY>1910</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Parcelas_restantes_maior_que_limite</targetReference>
@@ -318,11 +344,12 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
         <object>Limite_congelamento__mdt</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Falha_ao_obter_as_assinaturas_de_congelamento</name>
         <label>Falha ao obter as assinaturas de congelamento</label>
-        <locationX>339</locationX>
-        <locationY>1116</locationY>
+        <locationX>314</locationX>
+        <locationY>1790</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -338,8 +365,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>Informacoes_das_assinaturas</name>
         <label>Informações das assinaturas</label>
-        <locationX>427</locationX>
-        <locationY>906</locationY>
+        <locationX>710</locationX>
+        <locationY>1790</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -367,8 +394,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>Mensagem_Retornada_da_Validacao</name>
         <label>Mensagem Retornada da Validação</label>
-        <locationX>914</locationX>
-        <locationY>276</locationY>
+        <locationX>1106</locationX>
+        <locationY>518</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -384,8 +411,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>Tela_de_Escolha_de_Contrato</name>
         <label>Tela de Escolha de Contrato</label>
-        <locationX>399</locationX>
-        <locationY>408</locationY>
+        <locationX>281</locationX>
+        <locationY>854</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -432,12 +459,13 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>Tela_escolha_um_contrato</name>
         <label>Tela escolha um contrato</label>
-        <locationX>64</locationX>
-        <locationY>409</locationY>
+        <locationX>50</locationX>
+        <locationY>1094</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
+            <isGoTo>true</isGoTo>
             <targetReference>Tela_de_Escolha_de_Contrato</targetReference>
         </connector>
         <fields>
@@ -451,8 +479,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>TelaFinalAtualizarInformacoes</name>
         <label>TelaFinalAtualizarInformacoes</label>
-        <locationX>1188</locationX>
-        <locationY>905</locationY>
+        <locationX>578</locationX>
+        <locationY>2270</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -472,8 +500,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>TelaFinalAtualizarInformacoes_0</name>
         <label>TelaFinalAtualizarInformacoes</label>
-        <locationX>1085</locationX>
-        <locationY>636</locationY>
+        <locationX>842</locationX>
+        <locationY>2270</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -493,8 +521,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>TelaMensagemQuantidadeMesesCongelamento</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
-        <locationX>1053</locationX>
-        <locationY>905</locationY>
+        <locationX>578</locationX>
+        <locationY>2150</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -532,8 +560,8 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
     <screens>
         <name>TelaMensagemQuantidadeMesesCongelamento_0</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
-        <locationX>875</locationX>
-        <locationY>636</locationY>
+        <locationX>842</locationX>
+        <locationY>2150</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -566,10 +594,10 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>460</locationX>
-        <locationY>48</locationY>
+        <locationX>567</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>ObterContratosParaCongelamento</targetReference>
+            <targetReference>obterCaso</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -621,6 +649,13 @@ Fluxo criado para fazer o congelamento dos contratos.</description>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varToggle</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
 </Flow>

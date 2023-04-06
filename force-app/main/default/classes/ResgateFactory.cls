@@ -10,7 +10,7 @@ public class ResgateFactory {
         resgate.Conta__c =(String)cartaCredito.Conta__c;
         resgate.Caso__c =(String)cartaCredito.Caso__c;
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        resgate.recordTypeId = ConfiguracaoEmpresaUtils.DESC_MENSALIDADE_RESGATE_RT;
+        resgate.recordTypeId = ResgateTipoDeRegistro.DESCONTO_MENSALIDADE;
 
         return resgate;
     }
@@ -105,7 +105,7 @@ public class ResgateFactory {
         }
         
         public void definirTipoDeRegistroComoResgate() {
-            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+            this.idDoTipoDeRegistro = ResgateTipoDeRegistro.RESERVA;
         }
         
         public void definirTipoDeRegistro(Id tipoRegistro) {
@@ -251,7 +251,7 @@ public class ResgateFactory {
         /***********************************************/        
 
         public void definirTipoDeRegistroComoHotelReservaClubeMontreal() {
-            this.idDoTipoDeRegistro = ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT;
+            this.idDoTipoDeRegistro = ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL;
         }
 
         public void definirIdDoResgate(Id idDoResgate) {

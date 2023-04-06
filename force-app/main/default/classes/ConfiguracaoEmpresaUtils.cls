@@ -40,34 +40,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE = 'BatchInternationalHotels';
     private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
     private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
-
-    
-    //Tipos de registro Casos
-    public static final String CANCELAMENTO_DE_ASSINATURA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cancelamento_de_Assinaturas').getRecordTypeId();
-    public static final String COBRANCA_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
-    public static final String COBRANCA_CASO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Cobranca').getRecordTypeId();
-    public static final String GERAL_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Geral').getRecordTypeId();
-    public static final String MANUTENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Manutencao_de_Assinatura').getRecordTypeId();
-    public static final String RESERVAS_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Reservas').getRecordTypeId();
-    public static final String RETENCAO_RT = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('Retencao').getRecordTypeId();
-
-    //Tipos de registro Contato
-    public static final String DEPENDENTE_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Dependente').getRecordTypeId();
-    public static final String PRINCIPAL_RT = Schema.SObjectType.Contact.getRecordTypeInfosByDeveloperName().get('Principal').getRecordTypeId();
-
-    //Tipos de registro Item de Resgate
-    public static final String HOTEL_ITEM_DE_RESGATE_RT = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel').getRecordTypeId();
-    public static final String HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT = Schema.SObjectType.Item_de_Resgate__c.getRecordTypeInfosByDeveloperName().get('Hotel_Reserva_Clube_Montreal').getRecordTypeId();
-
-    //Tipos de registro Oportunidade
-    public static final String PADRAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Padrao').getRecordTypeId();
-    public static final String RENOVACAO_RT = Schema.SObjectType.Opportunity.getRecordTypeInfosByDeveloperName().get('Renovacao').getRecordTypeId();
-
-    //Tipos de registro Resgate
-    public static final String CONVERSAO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Conversao').getRecordTypeId();
-    public static final String DESC_MENSALIDADE_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Desconto_em_Mensalidade').getRecordTypeId();
-    public static final String RESERVA_RESGATE_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Reserva_Clube_Montreal').getRecordTypeId();
-    public static final String RESSARCIMENTO_RT = Schema.SObjectType.Resgate__c.getRecordTypeInfosByDeveloperName().get('Ressarcimento').getRecordTypeId();
+    private static final String CODIGO_OPTANTE_BRADESCO = 'CodigoOptanteBradesco';
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -114,7 +87,7 @@ public class ConfiguracaoEmpresaUtils {
     public static Integer obterDiaParaConsultarAdimplencia() {
         return Integer.valueOf(Empresa__c.getInstance(CONSULTA_ADIMPLENCIA_DIAS)?.Valor__c);
     }
-    
+
     public static Integer obterDiasParaCompensacaoBoleto() {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_PARA_COMPENSACAO_BOLETO)?.Valor__c);
     }
@@ -122,7 +95,7 @@ public class ConfiguracaoEmpresaUtils {
     public static Integer obterIdMetodoPagamento() {
         return Integer.valueOf(Empresa__c.getInstance(ID_METODO_PAGAMENTO)?.Valor__c);
     }
-    
+
     public static Integer obterPlanIdVindi() {
         return Integer.valueOf(Empresa__c.getInstance(PLAN_ID_VINDI)?.Valor__c);
     }
@@ -165,7 +138,7 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterBatchSizeInternationalHotels() {
         return Integer.valueOf(Empresa__c.getInstance(BATCH_INTERNATIONAL_HOTELS_BATCH_SIZE)?.Valor__c);
-    }    
+    }
 
     public static Integer obterBatchSizeCriacaoDeOppRenovacaoScheduler() {
         return Integer.valueOf(Empresa__c.getInstance(CRIAR_OPP_RENOVACAO_SCHEDULER_BATCH_SIZE)?.Valor__c);
@@ -186,7 +159,6 @@ public class ConfiguracaoEmpresaUtils {
     public static String obterCodigoParaHotelNaoConveniado() {
         return Empresa__c.getInstance(CODIGO_HOTEL_NAO_CONVENIADO)?.Valor__c;
     }
-
 
     public static String obterRemetente () {
         return Empresa__c.getInstance(REMETENTE)?.Valor__c;
@@ -224,5 +196,9 @@ public class ConfiguracaoEmpresaUtils {
     @AuraEnabled(cacheable=true)
     public static Integer obterLimiteMaximoCheckOut(){
         return Integer.valueOf(Empresa__c.getInstance(LIMITE_MAXIMO_DE_CHECK_OUT)?.Valor__c);
+    }
+
+    public static Empresa__c obterConfigEmpresaCodigoOptanteBradesco() {
+        return Empresa__c.getInstance(CODIGO_OPTANTE_BRADESCO);
     }
 }
