@@ -1,16 +1,27 @@
 public without sharing class AnteciparRenovacaoAssinaturaController {
 
     @InvocableMethod
-    public static List<Boolean> executar(List<FlowInput> entradas) {
+    public static List<FlowOutput> executar(List<FlowInput> inputs) {
+        List<FlowOutput> outputs = new List<FlowOutput>();
+        FlowOutput output = new FlowOutput();
+
         try {
-            FlowInput entrada = entradas.get(0);
-            new AnteciparRenovacaoAssinaturaUseCase(entrada.assinatura, entrada.caso, entrada.pricebookEntryId).executar();
-            return new List<Boolean>{true};
-        }
-        catch (Exception ex) {
+            FlowInput input = inputs.get(0);
+            AnteciparRenovacaoAssinaturaUseCase.Saida saida = new AnteciparRenovacaoAssinaturaUseCase (
+                input.assinatura, 
+                input.caso, 
+                input.pricebookEntryId).executar();
+
+            output.converterDa(saida);
+            outputs.add(output);
+
+        } catch (Exception ex) {
             new Log().excecao(ex);
-            return new List<Boolean>{false};
+            output.ocorreuExcecao();
+            outputs.add(output);
         }
+
+        return outputs;
     }
 
     public class FlowInput {
@@ -23,5 +34,26 @@ public without sharing class AnteciparRenovacaoAssinaturaController {
 
         @InvocableVariable (label='Id do Pricebook Entry' required=true)
         public String pricebookEntryId;
+    }
+
+    public class FlowOutput {
+
+        @InvocableVariable (label='Limite de crédito suficiente?' required=true)
+        public Boolean limiteCreditoSuficiente;
+
+        @InvocableVariable (label='Id da Oportunidade criada' required=true)
+        public Id oportunidadeId;
+
+        @InvocableVariable (label='Ocorreu exceção?' required=true)
+        public Boolean ocorreuExcecao;
+
+        public void converterDa(AnteciparRenovacaoAssinaturaUseCase.Saida saida) {
+            this.limiteCreditoSuficiente = saida.limiteCreditoSuficiente;
+            this.oportunidadeId = saida.oportunidadeId;
+        }
+
+        public void ocorreuExcecao() {
+            this.ocorreuExcecao = true;
+        }
     }
 }
