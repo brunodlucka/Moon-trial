@@ -68,7 +68,7 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura) {
             if(caso.Desconto_aprovado__c) { return; }
 
-            caso.RecordTypeId = ConfiguracaoEmpresaUtils.RETENCAO_RT;
+            caso.RecordTypeId = CasoTipoDeRegistro.RETENCAO;
             caso.Assinatura__c = assinatura.Id;
             caseRepo.atualizar(caso);
         }

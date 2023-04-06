@@ -285,7 +285,7 @@ public without sharing class AlterarDataReservaUseCase {
 
         for(Asset ativo : ativosReservados) {
             if(diferencaPontuacaoAbsoluto > pontuacaoAtivos) {
-                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Valor_Maximo__c * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal());
+                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Pontos_Omnibees__c);
                 ativos.add(ativo);
                 continue;
             }

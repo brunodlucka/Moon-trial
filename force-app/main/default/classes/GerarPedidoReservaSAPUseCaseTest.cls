@@ -1,5 +1,6 @@
 @isTest
 public class GerarPedidoReservaSAPUseCaseTest {
+
     @TestSetup
     public static void criarDadosTesteConsulta() {
         Account conta = TestUtils.criarConta(true);
@@ -48,7 +49,9 @@ public class GerarPedidoReservaSAPUseCaseTest {
         admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
         insert admHotelariaCidade;
 
-        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(false, admHotelariaCidade);
+        admHotelariaHotel.Pendente_sincronizacao_SAP__c = true;
+        insert admHotelariaHotel;
 
         Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
         reserva.Status__c = ResgatePickListsValues.UTILIZADO;
@@ -94,27 +97,13 @@ public class GerarPedidoReservaSAPUseCaseTest {
     }
 
     @isTest
-    public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaNoSap_Test() {
+    public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaCorretamenteNoSapTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         List<Resgate__c> resgates = new List<Resgate__c>();
         resgates.add(resgate);
 
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
-        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
-
-        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
-        mockCompra.setStaticResource('PostPedidoCompraSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        montarMocksDeSucesso(false);
 
         Test.startTest();
         new GerarPedidoReservaSAPUseCase(resgates).executar();
@@ -123,8 +112,55 @@ public class GerarPedidoReservaSAPUseCaseTest {
         resgate = TestUtils.obterPrimeiraReservaEncontrada();
         System.assertEquals(true, resgate.CriadoNoSAP__c);
 
-        List<Log__c> logs = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
+        List<Log__c> logs = [SELECT Id, Name, Tipo__c, Endpoint__c, Dados_Requisicao__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
+
         System.assertEquals(2, logs.size());
+
+        PedidoSAPCallout.Pedido pedidoRequest = (PedidoSAPCallout.Pedido) JSON.deserialize (
+            obterRequisicaoDoPedidoDeCompra(logs), 
+            PedidoSAPCallout.Pedido.class
+        );
+        Assert.areEqual('39', pedidoRequest.TaxExtension.MainUsage);
+
+        for(PedidoSAPCallout.ItemPedido item : pedidoRequest.DocumentLines) {
+            Assert.areEqual('39', item.Usage);
+            Assert.areEqual(143.00, item.UnitPrice);
+        }
+    }
+
+    @isTest
+    public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaCorretamenteNoSapParaHoteisPoolTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Administracao_Hotelaria__c hotel = TestUtils.obterPrimeiroHotelAtivo();
+        hotel.Pool__c = true;
+        update hotel;
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
+
+        List<Resgate__c> resgates = new List<Resgate__c>();
+        resgates.add(resgate);
+
+        montarMocksDeSucesso(true);
+
+        Test.startTest();
+        new GerarPedidoReservaSAPUseCase(resgates).executar();
+        Test.stopTest();
+
+        resgate = TestUtils.obterPrimeiraReservaEncontrada();
+        System.assertEquals(true, resgate.CriadoNoSAP__c);
+
+        List<Log__c> logs = [SELECT Id, Name, Tipo__c, Endpoint__c, Dados_Requisicao__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
+        System.assertEquals(2, logs.size());
+
+        PedidoSAPCallout.Pedido pedidoRequest = (PedidoSAPCallout.Pedido) JSON.deserialize (
+            obterRequisicaoDoPedidoDeCompra(logs), 
+            PedidoSAPCallout.Pedido.class
+        );
+        Assert.areEqual('37', pedidoRequest.TaxExtension.MainUsage);
+
+        for(PedidoSAPCallout.ItemPedido item : pedidoRequest.DocumentLines) {
+            Assert.areEqual('37', item.Usage);
+            Assert.areEqual(1.00, item.UnitPrice);
+        }
     }
 
     @isTest
@@ -230,5 +266,38 @@ public class GerarPedidoReservaSAPUseCaseTest {
         ativo.SBQQ__CurrentSubscription__c = assinatura.Id;
 
         return ativo;
+    }
+
+    private static void montarMocksDeSucesso(Boolean hotelPool) {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
+        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
+
+        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
+        if(hotelPool) {
+            mockCompra.setStaticResource('PostPedidoCompraHotelPoolSAPResource');
+            multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+        }
+        else {
+            mockCompra.setStaticResource('PostPedidoCompraSAPResource');
+            multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
+        }
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+    }
+
+    private static String obterRequisicaoDoPedidoDeCompra(List<Log__c> logs) {
+        for (Log__c log : logs) {
+            if(log.Endpoint__c.contains('PurchaseOrders')) {
+                return log.Dados_Requisicao__c;
+            }
+        }
+       return null;
     }
 }

@@ -34,7 +34,7 @@ public class ConsultaClienteBotUseCase {
         return this.resultado;
     }
 
-    private Boolean isContatoTitular(Contact contato) {return contato.RecordTypeId == ConfiguracaoEmpresaUtils.PRINCIPAL_RT;}
+    private Boolean isContatoTitular(Contact contato) {return contato.RecordTypeId == ContatoTipoDeRegistro.PRINCIPAL;}
 
     public class Resultado {
         public Contact contato;

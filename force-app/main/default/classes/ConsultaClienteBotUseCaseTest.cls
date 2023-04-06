@@ -12,7 +12,7 @@ public class ConsultaClienteBotUseCaseTest {
         String cpfRecebido = '47275101033';
         ConsultaClienteBotUseCase.Resultado resultado = new ConsultaClienteBotUseCase(cpfRecebido).consultar();
 
-        System.assertEquals(ConfiguracaoEmpresaUtils.PRINCIPAL_RT, resultado.contato.RecordTypeId, 'Deveria ter retornado o contato principal');
+        System.assertEquals(ContatoTipoDeRegistro.PRINCIPAL, resultado.contato.RecordTypeId, 'Deveria ter retornado o contato principal');
         System.assertEquals(cpfRecebido, resultado.contato.CPF__c, 'O CPF do Contato deveria ser 47275101033');
         System.assertEquals(resultado.conta.Id, resultado.contato.AccountId, 'O Contato deveria estar vinculado à Conta');
         System.assertEquals('email@test.com', resultado.contato.Email, 'O email do Contato deveria ser email@test.com');
@@ -29,14 +29,14 @@ public class ConsultaClienteBotUseCaseTest {
     public static void consultaContatoDependenteTest() {
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
         contato.Principal__c = false;
-        contato.RecordTypeId = ConfiguracaoEmpresaUtils.DEPENDENTE_RT;
+        contato.RecordTypeId = ContatoTipoDeRegistro.DEPENDENTE;
         contato.CPF__c = '16781674790';
         update contato;
 
         String cpfRecebido = '16781674790';
         ConsultaClienteBotUseCase.Resultado resultado = new ConsultaClienteBotUseCase(cpfRecebido).consultar();
 
-        System.assertEquals(ConfiguracaoEmpresaUtils.DEPENDENTE_RT, resultado.contato.RecordTypeId, 'Deveria ter retornado o contato dependente');
+        System.assertEquals(ContatoTipoDeRegistro.DEPENDENTE, resultado.contato.RecordTypeId, 'Deveria ter retornado o contato dependente');
         System.assertEquals(cpfRecebido, resultado.contato.CPF__c, 'O CPF do Contato deveria ser 16781674790');
         System.assertEquals(resultado.conta.Id, resultado.contato.AccountId, 'O Contato deveria estar vinculado à Conta');
         System.assertEquals('email@test.com', resultado.contato.Email, 'O email do Contato deveria ser email@test.com');

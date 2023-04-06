@@ -17,6 +17,10 @@ import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.tela
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais'; 
 import telaAlterarReservaPontuacaoPontosInsuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosInsuficientes'; 
 import telaAlterarReservaPontuacaoPontosSuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosSuficientes'; 
+import telaDeResgateDiariasMensagemHelpText from '@salesforce/label/c.telaDeResgateDiariasMensagemHelpText';
+import telaDeResgateDiariasResumoInformativo from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo';
+import telaDeResgateDiariasResumoInformativo2 from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo2';
+import telaDeResgateDiariasResumoEntrada from '@salesforce/label/c.telaDeResgateDiariasResumoEntrada';
 import botaoAlterarReservaDatas from'@salesforce/label/c.botaoAlterarReservaDatas'; 
  
 import FORM_FACTOR from '@salesforce/client/formFactor';
@@ -72,8 +76,8 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
-        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
-        telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
+        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasMensagemHelpText, telaDeResgateDiariasPalavraDiarias, telaDeResgateDiariasResumoInformativo, telaDeResgateDiariasResumoInformativo2, 
+        telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais, telaDeResgateDiariasResumoEntrada,
         telaAlterarReservaPontuacaoPontosInsuficientes, telaAlterarReservaPontuacaoPontosSuficientes,
         botaoAlterarReservaDatas
      };
@@ -115,7 +119,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
  
     obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta})
+        obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta, checkin:this.checkin})
         .then(result => 
         {
             this.assinaturasAtivasDTO = result;

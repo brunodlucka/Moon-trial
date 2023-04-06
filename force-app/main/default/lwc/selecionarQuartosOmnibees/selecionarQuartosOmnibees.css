@@ -30,11 +30,19 @@
     border-radius: 5px;
     overflow: auto;
 }
+
+.estrutura-vertical {
+    min-width: 300px;
+    z-index: 2;
+    background: white;
+}
+
 .divContador{
     border: solid 1px; 
     border-radius: 6px; 
     border-color: rgb(201, 201, 201);
 }
+
 .botaoContadorDecrementa{
     border-right: solid 1px; 
     margin-left: 0px; 
@@ -117,12 +125,22 @@ ul{
     white-space: nowrap;
 }
 
+.w-100 {
+    width: 100%;
+}
+
 @media screen and (max-width: 1100px) and (min-width: 750px) {
     .titleSelecionarQuartos {
-    font-size: xx-small;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+        font-size: xx-small;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    .estrutura-vertical {
+        min-width: auto;
+        z-index: 0;
+        background: none;
     }
 }
 
@@ -130,33 +148,52 @@ ul{
     .selecaoquartos{
         width: 55%;
     }
+
     .titleSelecionarQuartos {
         font-size: 8px;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
-        }
+    }
+
+    .estrutura-vertical {
+        min-width: auto;
+        z-index: 0;
+        background: none;
+    }
 }
 
 @media screen and (max-width: 600px) and (min-width: 500px) {
     .titleSelecionarQuartos {
-    font-size: x-small;
+        font-size: x-small;
     }
+
     .titleSelecionarQuartos {
         font-size: 8px;
         white-space: nowrap !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
-        }
+    }
+
+    .estrutura-vertical {
+        min-width: auto;
+        z-index: 0;
+        background: none;
+    }
 }
 
 @media screen and (max-width: 450px) {
-
     .titleSelecionarQuartos {
         font-size: small;
     }
 
     .selecaoquartos{
         width: 100%;
+    }
+
+    .estrutura-vertical {
+        min-width: auto;
+        z-index: 0;
+        background: none;
     }
 }

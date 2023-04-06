@@ -44,11 +44,16 @@ public class TelaDeResgateDiariasControllerTest
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId);
 
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
-        List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(true, 10, conta, produto, assinatura);
+        List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(false, 10, conta, produto, assinatura);
+        for(Asset a : lstAtivos){
+           a.Data_Validade_Fim__c = Date.today().addDays(1); 
+        }
+        
+        insert lstAtivos;
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         
         insert resgate;      
     }
@@ -59,13 +64,13 @@ public class TelaDeResgateDiariasControllerTest
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
         
-        List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(acc.Id);
+        List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckin(acc.Id, Date.today());
 
         TelaDeResgateDiariasController.Output output = new TelaDeResgateDiariasController.Output();
         output.converterDa(listaAssinaturasAtivas);
         
         Test.startTest();
-        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id);
+        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, DateTime.now());    
         System.debug(output);
         Test.stopTest();
 
