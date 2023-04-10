@@ -114,6 +114,29 @@ img {
     opacity: 1;
 }
 
+.apartir-plano {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 12px;
+    color: grey;
+    margin-bottom: -17px;
+}
+
+
+.apartir-plano-devices {
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 12px;
+    color: grey;
+    margin-bottom: -6px;
+    padding-top: 22px;
+    text-align: center;
+}
+
+
+
 @media (max-width: 764px) {
     .galeria {
         display: grid;
