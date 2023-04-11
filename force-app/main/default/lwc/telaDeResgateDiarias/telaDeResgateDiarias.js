@@ -72,14 +72,15 @@ export default class TelaDeResgateDiarias extends LightningElement
 
      };
 
-    connectedCallback() {
+    async connectedCallback() {
         try
         {
-            this.obterAssinaturasAtivas();
+            await this.obterAssinaturasAtivas(); 
             this.converterPontuacaoParaPtBr();
             this.inserirDatasFormatadasEmPtBr();
             this.inserirHospedesEQuartos();
-            this.posicionarComponenteNaTela();
+            this.posicionarComponenteNaTela();  
+            this.buscarDiariasNecessariasAoIniciar();   
         }
         catch(error) {
             toastErro('Erro inesperado', this, error);
@@ -91,10 +92,10 @@ export default class TelaDeResgateDiarias extends LightningElement
         window.scrollTo({top: topo, behavior: 'smooth'});
     }
 
-    obterAssinaturasAtivas() {
+    async obterAssinaturasAtivas() {
         this.loadSpinner = true;
         console.log('checkin' + this.checkin);
-        obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
+        await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
         {
             this.assinaturasAtivasDTO = result;
@@ -122,16 +123,16 @@ export default class TelaDeResgateDiarias extends LightningElement
 
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];     
-        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, false, event);   
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
+        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex);   
     }
 
     handleIncrement(event) {
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, true, event);
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
+        this.calcularTotalDiariasNecessarias(assinatura, assinaturaIndex);
     }
 
     calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isIncremento, event) {
@@ -317,23 +318,19 @@ export default class TelaDeResgateDiarias extends LightningElement
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
 
-    calcularTotalDiariasNecessarias(assinatura, assinaturaIndex, isIncremento, event) {
-        console.log(assinatura.totalDiariasNecessarias);
+    calcularTotalDiariasNecessarias(assinatura, assinaturaIndex) {
         assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
-        console.log(assinatura.totalDiariasNecessarias);
-
-        assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - assinatura.pontosEquivalentesPorAssinatura)/assinatura.pontosEquivalentes);
-        console.log(assinatura.totalDiariasNecessarias);
-
-
         this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
-
-        console.log(assinatura.totalDiariasNecessarias);
-
-    
-
     }
-           
+
+    buscarDiariasNecessariasAoIniciar(){
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
+            this.calcularPontosEquivalentesPorAssinatura(assinatura, assinatura.id, false, null );
+            assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+    });
+     
+       
+    }     
     
 
 }
