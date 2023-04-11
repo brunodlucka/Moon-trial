@@ -1525,6 +1525,14 @@
         <value>Diárias selecionadas</value>
     </labels>
     <labels>
+        <fullName>telaDeResgateDiariasTabelaColunaDiariasNecessarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Tabela - Coluna Diárias necessárias</shortDescription>
+        <value>Diárias Necessárias</value>
+    </labels>
+    <labels>
         <fullName>telaDeResgateDiariasTabelaColunaPlano</fullName>
         <categories>Omnibees</categories>
         <language>en_US</language>
