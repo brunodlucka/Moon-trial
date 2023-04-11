@@ -877,7 +877,7 @@
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNovoCep}) = 8</formulaExpression>
                     </validationRule>
                     <visibilityRule>
@@ -1438,10 +1438,9 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
-                    <helpText>&lt;p&gt;Insira somente números sem formatação. Exemplo: 02031320&lt;/p&gt;</helpText>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;Insira somente números sem formatação. Exemplo: 02031320&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!CEP_0}) = 8 &amp;&amp; 
 REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </validationRule>
@@ -1745,7 +1744,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!CEP_Espelho}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -1798,7 +1797,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Logradouro_Espelho}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -1820,7 +1819,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Numero_Espelho}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
@@ -1845,7 +1844,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Bairro_Espelho}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -1901,7 +1900,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Estado_Espelho}) = 2</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2090,7 +2089,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!CEP_Espelho_0}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2143,7 +2142,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Logradouro_Espelho_0}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2165,7 +2164,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Numero_Espelho_0}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2190,7 +2189,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Bairro_Espelho_0}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2246,7 +2245,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Estado_Espelho_0}) = 2</formulaExpression>
                     </validationRule>
                 </fields>
@@ -2305,7 +2304,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 23, 23);&quot;&gt;Digite apenas números!&lt;/span&gt;&lt;/p&gt;</helpText>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O valor de CPF inserido está incorreto!&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!Numero_do_Documento}) = 11 &amp;&amp; 
 REGEX({!Numero_do_Documento},&quot;[0-9]*&quot;) &amp;&amp; NOT(
 NOT(
