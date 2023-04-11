@@ -5,7 +5,7 @@
 Campo para armazenar o Bairro retornado da API de Busca CEP</description>
     <externalId>false</externalId>
     <label>Bairro</label>
-    <length>50</length>
+    <length>35</length>
     <required>false</required>
     <trackFeedHistory>true</trackFeedHistory>
     <trackHistory>true</trackHistory>

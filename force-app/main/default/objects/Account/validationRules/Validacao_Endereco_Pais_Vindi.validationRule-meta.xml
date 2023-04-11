@@ -6,5 +6,5 @@
 Validação de max de caracteres do país para a geração de boletos na Vindi.</description>
     <errorConditionFormula>AND ( NOT(ISBLANK(BillingCountry)),
  LEN(BillingCountry) &lt;&gt; 2)</errorConditionFormula>
-    <errorMessage>O País digitado deve ter 2 caracteres. Ex: BR,</errorMessage>
+    <errorMessage>O país digitado deve conter 2 caracteres que representam sua sigla. Exemplo: BR.</errorMessage>
 </ValidationRule>

@@ -3,7 +3,7 @@
     <fullName>Numero__c</fullName>
     <externalId>false</externalId>
     <label>Número</label>
-    <length>10</length>
+    <length>8</length>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
