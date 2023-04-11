@@ -23,5 +23,13 @@
 		<members>Contact.Validar_CPF</members>
 		<name>ValidationRule</name>
 	</types>
+	<types>
+		<members>*</members>
+		<name>CustomLabels</name>
+	</types>
+	<types>
+		<members>telaDeResgateDiarias</members>
+		<name>LightningComponentBundle</name>
+	</types>
 	<version>55.0</version>
 </Package>
