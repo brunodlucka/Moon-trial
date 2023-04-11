@@ -1,10 +1,12 @@
 public class GerarParcelaMultaSAPUseCase {
     private static final String UM = '1';
     private static final String DOC_TYPE = 'I';
-    private static final String SEQUENCECODE = '-2';
-    private static final String ITEMCODE = '000000';
-    private static final String USAGE = '22';
-    private static final String CONTROL_ACCOUNT_PARA_PARCELA_MULTA = '215040001';
+    private static final String SEQUENCECODE = '35';
+    private static final String ITEMCODE = '000506';
+    private static final String USAGE = '33';
+    private static final String CONTROL_ACCOUNT_PARA_PARCELA_MULTA = '112010024';
+    private static final String COSTING_CODE = '11212200';
+    //private static final String CONTROL_ACCOUNT_PARA_PARCELA_MULTA = '215040001';
     ParcelaSAPCallout parcelaSAPCallout;
     ParametrosEntrada parametros;
     ProductRepository productRepo;
@@ -36,11 +38,15 @@ public class GerarParcelaMultaSAPUseCase {
         parcela.DocType = DOC_TYPE;
         parcela.DocDate = String.valueOf(Date.today());
         parcela.DocDueDate = String.valueOf(Date.today());
-        parcela.NumAtCard = this.parametros.contrato.ContractNumber;
+        parcela.NumAtCard = 'Multa Não Compensatória - ' + this.parametros.contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
         parcela.SequenceSerial = this.parametros.conta.Id_Assinatura_Vindi__c;
         parcela.Comments = montarComentario();
         parcela.ControlAccount = CONTROL_ACCOUNT_PARA_PARCELA_MULTA;
+
+        ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE;
+        parcela.TaxExtension = taxExtension;  
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
@@ -51,6 +57,7 @@ public class GerarParcelaMultaSAPUseCase {
         item.AgreementRowNumber = UM;
         item.U_Category = this.parametros.categoriaSap;
         item.U_TypeId = UM;
+        item.CostingCode = COSTING_CODE;
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
 
         return parcela;
