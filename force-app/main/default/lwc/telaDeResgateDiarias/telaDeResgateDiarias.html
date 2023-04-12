@@ -127,6 +127,7 @@
                                         <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
                                     </div>
                                 </th>
+                                
                                 <!--
 
                                     <th scope="col" class="larguraUltimaColuna">
@@ -136,6 +137,14 @@
                                     </div>
                                 </th>
                             -->
+                            <th scope="col">
+
+                                <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Necessárias"> 
+                                    <b>{labels.telaDeResgateDiariasTabelaColunaDiariasNecessarias}</b>
+                                    <span style="position:relative; top:-5px;"><lightning-helptext content="Número total de diárias que são necessárias para a confirmação da reserva. 
+                                    O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
+                                </div>
+                            </th>
                             </tr>
                         </thead>
                         <tbody class="corpoTabela">
@@ -195,8 +204,15 @@
                                         <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50"
                                         data-label={labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}>
                                         {assinaturaDTO.pontosEquivalentesPorAssinatura}
+                                        
                                     </td>
+
+                                    
                                 -->
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center h-50"
+                                            data-label={labels.telaDeResgateDiariasTabelaColunaDiariasNecessarias}>
+                                            {assinaturaDTO.totalDiariasNecessarias}
+                                    </td>
                                 </tr>
                             </template>
 
@@ -257,7 +273,7 @@
                             <input disabled type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
                                 id="checkbox-unique-id-80" value="checkbox-unique-id-80"
                                 onclick={verificarBotaoConfirmarReserva} />
-                            <label class="slds-checkbox__label" for="checkbox-unique-id-80">
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-80">       
                                 <span class="slds-checkbox_faux"></span>
                                 <b>
                                     {labels.telaDeResgateDiariasMensagemEstouDeAcordo}<span class="textoVermelho"
