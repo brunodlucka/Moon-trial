@@ -141,6 +141,13 @@ public without sharing class ConfirmarReservaController
         return 'SUCESSO';
     }
 
+    @AuraEnabled
+    public static Resgate__c obterPorIdCasoAndCheckinAndCheckout(EntradaDTO entrada)
+    {
+        return new ResgateRepository().obterPorIdCasoAndCheckinAndCheckout(entrada.idDoCaso, Date.parse(entrada.dataDeCheckIn), Date.parse(entrada.dataDeCheckOut));
+
+    }
+
     //DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022
     @AuraEnabled
     public static String reservaEmProcessamento(Id idDoCaso, Boolean isCommunity, Boolean isRunning)
