@@ -12,34 +12,9 @@
         <dataType>String</dataType>
     </choices>
     <decisions>
-        <name>Existe_oportunidade_de_adicao_de_diarias_em_aberto</name>
-        <label>Existe oportunidade de adição de diárias em aberto?</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
-        <defaultConnector>
-            <targetReference>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>SimExisteOppAdicaoDiariasEmAberto</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>RecordOppAdicaoDiarias.Id</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Tela_Erro_oportunidade_de_adicao_de_diarias_em_aberto</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Resultado_da_consulta_de_adimplencia</name>
         <label>Resultado da consulta de adimplência</label>
-        <locationX>380</locationX>
+        <locationX>182</locationX>
         <locationY>518</locationY>
         <defaultConnector>
             <targetReference>Tela_Cliente_inadimplente</targetReference>
@@ -56,7 +31,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Obter_oportunidade_de_adicao_de_diarias_em_aberto</targetReference>
+                <targetReference>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas</targetReference>
             </connector>
             <label>Adimplente</label>
         </rules>
@@ -64,7 +39,7 @@
     <decisions>
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
-        <locationX>743</locationX>
+        <locationX>512</locationX>
         <locationY>398</locationY>
         <defaultConnector>
             <targetReference>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas</targetReference>
@@ -89,7 +64,7 @@
     <decisions>
         <name>Validacao</name>
         <label>Validação</label>
-        <locationX>1106</locationX>
+        <locationX>842</locationX>
         <locationY>638</locationY>
         <defaultConnector>
             <targetReference>Subflow_Reducao_de_diarias</targetReference>
@@ -140,13 +115,7 @@
             <label>Redução de uma quantidade maior que a disponível</label>
         </rules>
     </decisions>
-    <description>31/03/2023 - Leonardo Barão - Interceptação de adição de diárias caso a assinatura escolhida possua oportunidade de adição de diárias em aberto.</description>
     <environments>Default</environments>
-    <formulas>
-        <name>oppAdicaoDiariasAbertoLink</name>
-        <dataType>String</dataType>
-        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; {!RecordOppAdicaoDiarias.Id}</expression>
-    </formulas>
     <interviewLabel>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias v3</label>
     <processMetadataValues>
@@ -171,7 +140,7 @@
     <recordLookups>
         <name>Obter_assinatura_renovavel</name>
         <label>Obter assinatura renovável</label>
-        <locationX>743</locationX>
+        <locationX>512</locationX>
         <locationY>278</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -199,7 +168,7 @@
     <recordLookups>
         <name>Obter_assinatura_selecionada</name>
         <label>Obter assinatura selecionada</label>
-        <locationX>743</locationX>
+        <locationX>512</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -217,80 +186,11 @@
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Obter_oportunidade_de_adicao_de_diarias_em_aberto</name>
-        <label>Obter oportunidade de adição de diárias em aberto</label>
-        <locationX>182</locationX>
-        <locationY>638</locationY>
-        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Existe_oportunidade_de_adicao_de_diarias_em_aberto</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Tipo_da_Oportunidade__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Adição de Diárias</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>StageName</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Fechado Ganho</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>StageName</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Fechado Perdido</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_conta</elementReference>
-            </value>
-        </filters>
-        <object>Opportunity</object>
-        <outputReference>RecordOppAdicaoDiarias</outputReference>
-        <queriedFields>Id</queriedFields>
-    </recordLookups>
-    <recordUpdates>
-        <name>Atualizar_caso_para_finalizado</name>
-        <label>Atualizar caso para finalizado</label>
-        <locationX>50</locationX>
-        <locationY>998</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Description</field>
-            <value>
-                <stringValue>Caso finalizado, pois já havia uma oportunidade de adição de diárias em aberto para esse cliente</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_Cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
-        <locationX>578</locationX>
+        <locationX>314</locationX>
         <locationY>638</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -305,29 +205,9 @@
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>Tela_Erro_oportunidade_de_adicao_de_diarias_em_aberto</name>
-        <label>Erro oportunidade de adição de diarias em aberto</label>
-        <locationX>50</locationX>
-        <locationY>878</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Atualizar_caso_para_finalizado</targetReference>
-        </connector>
-        <fields>
-            <name>MsgErroOportunidadeAdicaoDiariasEmAberto</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com a adição de diárias, pois já existe uma oportunidade de adição de diárias em aberto para esse cliente. &lt;/span&gt;&lt;a href=&quot;{!oppAdicaoDiariasAbertoLink}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt; para acessar a oportunidade em aberto.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>Tela_Escolha_uma_quant_de_diarias_menor</name>
         <label>Escolha uma quant. de diárias menor</label>
-        <locationX>1106</locationX>
+        <locationX>842</locationX>
         <locationY>758</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -370,8 +250,8 @@
     <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas</name>
         <label>Indique a quantidade de diárias que serão adicionadas</label>
-        <locationX>314</locationX>
-        <locationY>878</locationY>
+        <locationX>50</locationX>
+        <locationY>638</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -442,7 +322,7 @@
     <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas</name>
         <label>Indique a quantidade de diárias que serão reduzidas</label>
-        <locationX>1106</locationX>
+        <locationX>842</locationX>
         <locationY>518</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -524,7 +404,7 @@
     <screens>
         <name>Tela_Nao_e_possivel_remover_todas_as_diarias</name>
         <label>Não é possível remover todas as diárias</label>
-        <locationX>842</locationX>
+        <locationX>578</locationX>
         <locationY>758</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -540,7 +420,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>617</locationX>
+        <locationX>386</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_assinatura_selecionada</targetReference>
@@ -550,8 +430,8 @@
     <subflows>
         <name>Subflow_Adicao_de_diarias</name>
         <label>Subflow - Adição de diárias</label>
-        <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationX>50</locationX>
+        <locationY>758</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -582,7 +462,7 @@
     <subflows>
         <name>Subflow_Reducao_de_diarias</name>
         <label>Subflow - Redução de diárias</label>
-        <locationX>1370</locationX>
+        <locationX>1106</locationX>
         <locationY>758</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</flowName>
         <inputAssignments>
@@ -669,13 +549,5 @@
         <value>
             <booleanValue>true</booleanValue>
         </value>
-    </variables>
-    <variables>
-        <name>RecordOppAdicaoDiarias</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Opportunity</objectType>
     </variables>
 </Flow>
