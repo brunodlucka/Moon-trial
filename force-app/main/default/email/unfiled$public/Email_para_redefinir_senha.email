@@ -1,0 +1,9 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400">
+    <tr valign="top" height="400">
+        <td tEditID="c1r1" style="background-color: #ffffff; beditid: r3st1; color: #000000; blabel: main; font-size: 12pt; font-family: arial;" aEditID="c1r1" locked="0">
+            <![CDATA[<div style=""><font face="arial">Olá, {!Receiving_User.FirstName},</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Você solicitou redefinição da sua senha da Comunidade de
+            Clientes, clique no botão abaixo para redefinir.</font></div><div style=""><font face="arial"><br></font></div><div style=""><a style="background: #ea0a2c; border: 2px solid #ea0a2c; text-decoration: none; padding: 15px 25px; color: #fff; border-radius: 4px; display:inline-block;" href={!Community_Url}>Trocar senha</a></div><div style=""><font face="arial"><br></font></div><div
+            style=""><font face="arial">Obrigado,</font></div><div style=""><font face="arial">{!Organization.Name}</font></div>]]>
+        </td>
+    </tr>
+</table>

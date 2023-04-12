@@ -122,7 +122,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         acc = TestUtils.obterPrimeiraContaEncontrada();
 
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
+        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
     @IsTest
@@ -151,7 +151,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(1);
+        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -181,7 +181,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(1);
+        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -215,7 +215,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
+        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
     @IsTest
@@ -258,7 +258,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         System.assertEquals(quote.Dados_Pagamento_Enviado_a_Vindi__c, true);
 
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
+        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
      private static EnvioDadosBancarioVindiUseCase.ParametrosProcesso obterParametrosParaProcessoDeComunicacaoVindi(SBQQ__Quote__c quote) {

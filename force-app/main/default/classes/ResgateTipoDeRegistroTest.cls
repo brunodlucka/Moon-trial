@@ -12,9 +12,11 @@ public class ResgateTipoDeRegistroTest {
         RecordType conversao = obterTipoDeRegistro('Conversao');
         RecordType descontoMensalidade = obterTipoDeRegistro('Desconto_em_Mensalidade');
         RecordType reservaClubeMontreal = obterTipoDeRegistro('Reserva_Clube_Montreal');
+        RecordType ressarcimento = obterTipoDeRegistro('Ressarcimento');
 
         System.assertEquals(ResgateTipoDeRegistro.CONVERSAO, conversao.Id);
         System.assertEquals(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, descontoMensalidade.Id);
         System.assertEquals(ResgateTipoDeRegistro.RESERVA, reservaClubeMontreal.Id);
+        System.assertEquals(ResgateTipoDeRegistro.RESSARCIMENTO, ressarcimento.Id);
     }
 }

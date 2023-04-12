@@ -104,7 +104,7 @@ public class ResgateMinhasReservasControllerTest {
     
     @isTest
     public static void obtemRecordTypeIdDeReservaClubeMontreal() {
-        String recordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        String recordTypeId = ResgateTipoDeRegistro.RESERVA;
         
      	Test.startTest();
         	String recordTypeIdObtidoNoMetodo = ResgateMinhasReservasController.obtemIdRecordType();

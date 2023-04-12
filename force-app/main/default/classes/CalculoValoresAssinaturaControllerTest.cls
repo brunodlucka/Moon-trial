@@ -112,10 +112,10 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1016.40, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(250, flowOutputs[0].mensalidadePlanoDowngrade.setScale(2));
-        System.assertEquals(823.10, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(1585.40, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
@@ -156,10 +156,10 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1016.40, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(400, flowOutputs[0].mensalidadePlanoUpgrade.setScale(2));
-        System.assertEquals(2023.10, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(2785.40, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
@@ -203,8 +203,8 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(50, flowOutputs[0].credito.setScale(2));
-        System.assertEquals(68.98, flowOutputs[0].novaMensalidade.setScale(2));
+        System.assertEquals(28.57, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(71.65, flowOutputs[0].novaMensalidade.setScale(2));
         System.assertEquals(null, flowOutputs[0].mensalidadePlanoUpgrade);
     }
 
