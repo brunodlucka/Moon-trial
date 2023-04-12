@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Endereco_Pais_Vindi</fullName>
+    <active>true</active>
+    <description>08/02/2023 - Rafaela Silva
+Validação de max de caracteres do país para a geração de boletos na Vindi.</description>
+    <errorConditionFormula>AND ( NOT(ISBLANK(BillingCountry)),
+ LEN(BillingCountry) &lt;&gt; 2)</errorConditionFormula>
+    <errorMessage>O país digitado deve conter 2 caracteres que representam sua sigla. Exemplo: BR.</errorMessage>
+</ValidationRule>

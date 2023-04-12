@@ -1064,8 +1064,8 @@
             <label>Completa</label>
         </rules>
     </decisions>
-    <description>23/01/2023 - Léo Araujo
-Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma vez que a geração dos boletos na Vindi falha caso o &quot;Complemento&quot; seja preenchido.</description>
+    <description>17/02/2023 - Rafaela Silva
+Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -2329,7 +2329,7 @@ Fluxo atualizado. O campo de endereço &quot;Complemento&quot; foi removido, uma
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;O valor de CPF inserido está incorreto!&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCPF}) = 11 &amp;&amp; 
 REGEX({!txtCPF},&quot;[0-9]*&quot;) &amp;&amp; NOT(
 NOT(
@@ -2501,6 +2501,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNovoCep}) = 8</formulaExpression>
+                    </validationRule>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2585,6 +2589,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNovoCep_AlterarDados}) = 8</formulaExpression>
+                    </validationRule>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -2669,6 +2677,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNovoCep_AlterarDados_Basica}) = 8</formulaExpression>
+                    </validationRule>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -3044,6 +3056,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep_AlterarDados}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -3390,6 +3406,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep_AlterarDados_Basica}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -3958,6 +3978,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4306,6 +4330,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep_Espelho}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4355,6 +4383,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtLogradouro}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4373,6 +4405,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Numero</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNumero}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4394,6 +4430,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtBairro}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4421,6 +4461,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCidade}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4442,6 +4486,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtEstado}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4767,6 +4815,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep_Espelho_AlterarDados}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4816,6 +4868,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtLogradouro_AlterarDados}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4837,6 +4893,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Numero</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNumero_AlterarDados}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4858,6 +4918,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtBairro_AlterarDados}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4885,6 +4949,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCidade_AlterarDados}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -4906,6 +4974,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtEstado_AlterarDados}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5227,6 +5299,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCep_Espelho_AlterarDados_Basica}) = 8</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5276,6 +5352,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtLogradouro_AlterarDados_Basica}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5297,6 +5377,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Numero</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtNumero_AlterarDados_Basica}) &lt; 9</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5318,6 +5402,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtBairro_AlterarDados_Basica}) &lt; 36</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5345,6 +5433,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtCidade_AlterarDados_Basica}) &lt; 26</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -5366,6 +5458,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>LEN({!txtEstado_AlterarDados_Basica}) = 2</formulaExpression>
+                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>

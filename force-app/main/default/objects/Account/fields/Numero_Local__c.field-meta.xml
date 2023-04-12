@@ -5,7 +5,7 @@
 Numero do local.</description>
     <externalId>false</externalId>
     <label>Número</label>
-    <length>5</length>
+    <length>8</length>
     <required>false</required>
     <trackFeedHistory>true</trackFeedHistory>
     <trackHistory>false</trackHistory>

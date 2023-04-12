@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Endereco_Estado_Vindi</fullName>
+    <active>true</active>
+    <description>08/02/2023 - Rafaela Silva
+Validação de max de caracteres do campo estado para geração de boletos na Vindi.</description>
+    <errorConditionFormula>AND ( NOT(ISBLANK(BillingState)),
+ LEN(BillingState) &lt;&gt; 2)</errorConditionFormula>
+    <errorMessage>O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.</errorMessage>
+</ValidationRule>
