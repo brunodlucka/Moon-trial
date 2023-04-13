@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>ConfirmarReservaController</members>
-		<members>ResgateRepository</members>
-		<name>ApexClass</name>
-	</types>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">	
 	<types>
 		<members>*</members>
 		<name>CustomLabels</name>
 	</types>
 	<types>
-		<members>botaoConfirmarReserva</members>
-		<members>modalConfirmacaoReserva</members>
+		<members>telaAlterarReservaPontuacao</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>

@@ -1994,4 +1994,12 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <shortDescription>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</shortDescription>
         <value>Diárias necessárias</value>
     </labels>
+    <labels>
+        <fullName>telaDeAlterarReservaTabelaColunaDiariasNecessarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Alterar Reserva - Tabela - Coluna Diárias necessárias</shortDescription>
+        <value>Diárias Necessárias</value>
+    </labels>
 </CustomLabels>

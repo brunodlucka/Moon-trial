@@ -86,7 +86,15 @@
                     <th scope="col">
                         <div class="slds-truncate slds-text-align_center tabelaHead" style="display: flex;" title="Diárias Selecionadas">
                             <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
-                            <span style="padding-top: 3px;  padding-right: 3px"> <lightning-helptext icon-name="utility:info" content="Selecione as diárias para pagamento da sua reserva"></lightning-helptext></span>  
+                            <span style="position:relative; top:-5px;"> <lightning-helptext icon-name="utility:info" content="Selecione as diárias para pagamento da sua reserva"></lightning-helptext></span>  
+                        </div>
+                    </th>
+
+                    <th scope="col" class="larguraUltimaColuna">
+                        <div class="slds-truncate slds-text-align_center tabelaHead larguraUltimaColuna" title="Diárias Necessárias"> 
+                            <b>{labels.telaDeAlterarReservaTabelaColunaDiariasNecessarias}</b>
+                            <span style="position:relative; top:-5px;"><lightning-helptext content="Número total de diárias que são necessárias para a confirmação da reserva. 
+                            O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
                         </div>
                     </th>
                     <!--
@@ -144,6 +152,11 @@
                                 </div>
                             </div>
                         </td>
+                        <td style="text-align: left; padding-left: 66px;" class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Diárias necessárias" >
+                            {assinaturaDTO.totalDiariasNecessarias}
+                        </td>
+
+                      
                         <!--
 
                             <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Pontos Equivalentes">
