@@ -90,8 +90,8 @@
                         </div>
                     </th>
 
-                    <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Necessárias"> 
+                    <th scope="col" class="larguraUltimaColuna">
+                        <div class="slds-truncate slds-text-align_center tabelaHead larguraUltimaColuna" title="Diárias Necessárias"> 
                             <b>{labels.telaDeAlterarReservaTabelaColunaDiariasNecessarias}</b>
                             <span style="position:relative; top:-5px;"><lightning-helptext content="Número total de diárias que são necessárias para a confirmação da reserva. 
                             O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
@@ -152,8 +152,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center"
-                            data-label={labels.telaDeResgateDiariasTabelaColunaDiariasNecessarias}>
+                        <td style="text-align: left; padding-left: 66px;" class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Diárias necessárias" >
                             {assinaturaDTO.totalDiariasNecessarias}
                         </td>
 
