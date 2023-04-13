@@ -1026,7 +1026,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>modalConfirmacaoReservaInformacoesHospedes</shortDescription>
-        <value>Se desejar, pode adiantar seu check-in preenchendo as informacões dos hóspedes</value>
+        <value>Adiante o seu check-in preenchendo as informações dos hóspedes. Você pode alterar as informações até a data do cancelamento gratuito</value>
     </labels>
     <labels>
         <fullName>modalConfirmacaoReservaInformarHospedes</fullName>
@@ -1034,7 +1034,15 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>modalConfirmacaoReservaInformarHospedes</shortDescription>
-        <value>VER MINHA RESERVA</value>
+        <value>INFORMAR HÓSPEDES</value>
+    </labels>
+    <labels>
+        <fullName>modalConfirmacaoReservaPreencherDepois</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>modalConfirmacaoReservaPreencherDepois</shortDescription>
+        <value>PREENCHER DEPOIS</value>
     </labels>
     <labels>
         <fullName>modalConfirmacaoReservaPreencherDepois</fullName>

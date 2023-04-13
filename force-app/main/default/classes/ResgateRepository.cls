@@ -104,6 +104,41 @@ public class ResgateRepository extends AbstractRepository {
         return null; 
     }
 
+    public Resgate__c obterPorIdCasoAndCheckinAndCheckout(Id idDoCaso, Date dataDeCheckIn, Date dataDeCheckOut) {
+        system.debug('obterPorIdCasoAndCheckinAndCheckout: '+idDoCaso + ', ' + dataDeCheckIn + ', ' + dataDeCheckOut);
+        List<Resgate__c> resgates = [SELECT Id,
+                                            Name,
+                                            Pontuacao_da_reserva__c,
+                                            Numero_da_reserva__c,
+                                            Caso__c,
+                                            Conta__c,
+                                            Status__c,
+                                            Check_in__c,
+                                            Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
+                                            Administracao_Hotelaria__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            Legado__c,
+                                            RecordTypeId
+                                    FROM Resgate__c 
+                                    WHERE Caso__c =: idDoCaso
+                                    //AND Check_in__c =: dataDeCheckIn
+                                    //AND Check_out__c =: dataDeCheckOut
+                                    AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
+
+        system.debug('obterPorIdCasoAndCheckinAndCheckout resgates.size(): '+resgates.size());              
+        if(resgates.size() > 0)
+            return resgates[0];
+        return null; 
+    }
+
     public List<Resgate__c> obterResgateDeReservasMontreal(Date dataMinimaDeValidacao) {
         return [SELECT Id,
                         Name,
