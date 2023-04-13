@@ -142,6 +142,9 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
         this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
             assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
         this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
         });
     }
@@ -331,6 +334,9 @@ export default class TelaDeResgateDiarias extends LightningElement
     buscarDiariasNecessariasAoIniciar(){
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
             assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
         });       
     }     
     
