@@ -234,9 +234,11 @@ public class AssetRepositoryTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Set<Id> setIdAssinaturas = new Set<Id>{assinatura.Id};
 
+
+
         Test.startTest();
-        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
-        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
+        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas, Date.today());
+        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas, Date.today());
         Test.stopTest();
 
         System.assert(assets.size() == 0, String.valueOf(assets.size()));
