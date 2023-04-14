@@ -17,7 +17,7 @@ public without sharing class EsqueciMinhaSenhaController {
                 return false;
             }
 
-            return Site.forgotPassword(usuario.Username);
+            return Site.forgotPassword(usuario.Username, 'Email_para_redefinir_senha');
         }
         catch (Exception ex) {
             new Log().excecao(ex);
