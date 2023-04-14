@@ -18,6 +18,8 @@ import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeR
 import telaAlterarReservaPontuacaoPontosInsuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosInsuficientes'; 
 import telaAlterarReservaPontuacaoPontosSuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosSuficientes'; 
 import botaoAlterarReservaDatas from'@salesforce/label/c.botaoAlterarReservaDatas'; 
+import telaDeAlterarReservaTabelaColunaDiariasNecessarias from'@salesforce/label/c.telaDeAlterarReservaTabelaColunaDiariasNecessarias';
+
  
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
@@ -42,7 +44,9 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     @api pontuacao; 
     @api diferencaPontuacao; 
     @track loadSpinner = false;
-    @api mostrarDetalhesDoHotelOmnibees
+    @api mostrarDetalhesDoHotelOmnibees;
+    @api pontostotaisquartosselecionados;
+
     
     naoAceitouAcordo = true;
     modalAlterarReservaDataMsgIsOpen = false;
@@ -65,6 +69,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
+    totalDiariasNecessarias = 0;
     labels = 
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento, 
@@ -72,22 +77,24 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
-        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
+        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias, 
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaAlterarReservaPontuacaoPontosInsuficientes, telaAlterarReservaPontuacaoPontosSuficientes,
-        botaoAlterarReservaDatas
+        botaoAlterarReservaDatas, telaDeAlterarReservaTabelaColunaDiariasNecessarias
      };
 
      get isMobile() {
         return FORM_FACTOR === 'Small';
     }
 
-    connectedCallback() {
+    async connectedCallback() {
         try
         {
-            this.obterAssinaturasAtivas();
+            await this.obterAssinaturasAtivas();
             this.inserirDatasFormatadasEmPtBr();
             this.idDoCaso = this.informacoesDaReserva.Caso__c;
+            this.buscarDiariasNecessariasAoIniciar();  
+
         } 
         catch(error) {
             console.error('erro 79 ', error);
@@ -113,9 +120,9 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         }, 0);
     }
  
-    obterAssinaturasAtivas() {
+    async obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta})
+        await obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta, checkin:this.checkin})
         .then(result => 
         {
             this.assinaturasAtivasDTO = result;
@@ -140,17 +147,38 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             let iconeBotao = botaoSomar.firstChild;
             iconeBotao.variant = "success";
         }
+        this.calcularDiarias(event, false);
 
-        const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
-        let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
+        // const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
+        // let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
+        // this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
     }
 
+    // handleIncrement(event) {
+    //     let assinaturaId = event.target.dataset.id;
+    //     const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
+    //     let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
+    //     this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
+    // }
+
     handleIncrement(event) {
+        this.calcularDiarias(event, true);
+    }
+
+    calcularDiarias(event, isSoma) {
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
+        // recupera o item da lista ao qual o usuario clicou no botao de adicionar
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
+
+        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
+            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
+            this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
+        });
     }
 
     calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isIncremento, event) {
@@ -302,5 +330,15 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         let convertTexto = dia+"/"+mes+"/"+ano;
         return convertTexto;
     }
+
+    buscarDiariasNecessariasAoIniciar(){
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
+            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
+        });   
+            
+    } 
 
 }
