@@ -4,7 +4,6 @@
     <active>true</active>
     <description>08/02/2023 - Rafaela Silva
 Validação de max de caracteres do campo estado para geração de boletos na Vindi.</description>
-    <errorConditionFormula>AND ( NOT(ISBLANK(BillingState)),
- LEN(BillingState) &lt;&gt; 2)</errorConditionFormula>
-    <errorMessage>O Estado digitado deve ter 2 caracteres. Ex: DF.</errorMessage>
+    <errorConditionFormula>AND(LEN(BillingState) &lt;&gt; 2,  ISCHANGED(BillingState))</errorConditionFormula>
+    <errorMessage>O Estado digitado deve ter 2 caracteres no máximo.</errorMessage>
 </ValidationRule>
