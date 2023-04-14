@@ -1,27 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>modalConfirmacaoReservaInformacoesHospedes</fullName>
-        <categories>Omnibees: Modal Confirmação de Reservas</categories>
-        <language>pt_BR</language>
+        <fullName>telaDeAlterarReservaTabelaColunaDiariasNecessarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>modalConfirmacaoReservaInformacoesHospedes</shortDescription>
-        <value>Adiante o seu check-in preenchendo as informações dos hóspedes. Você pode alterar as informações até a data do cancelamento gratuito</value>
-    </labels>
-    <labels>
-        <fullName>modalConfirmacaoReservaInformarHospedes</fullName>
-        <categories>Omnibees: Modal Confirmação de Reservas</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>modalConfirmacaoReservaInformarHospedes</shortDescription>
-        <value>INFORMAR HÓSPEDES</value>
-    </labels>
-    <labels>
-        <fullName>modalConfirmacaoReservaPreencherDepois</fullName>
-        <categories>Omnibees: Modal Confirmação de Reservas</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>modalConfirmacaoReservaPreencherDepois</shortDescription>
-        <value>PREENCHER DEPOIS</value>
+        <shortDescription>Componente Tela de Alterar Reserva - Tabela - Coluna Diárias necessárias</shortDescription>
+        <value>Diárias Necessárias</value>
     </labels>
 </CustomLabels>
