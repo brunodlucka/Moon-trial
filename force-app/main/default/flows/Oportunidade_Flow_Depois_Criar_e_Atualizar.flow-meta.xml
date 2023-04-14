@@ -113,7 +113,7 @@ Verifica o perfil do usuário.</description>
                 <leftValueReference>$Record.Owner.Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Parceiros de Negócios</stringValue>
+                    <stringValue>Parceiro de negócio</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -186,9 +186,6 @@ Ajustado para que o campo origem seja atualizado quando o usuário parceiro de n
         <label>Atualizar Data Inicial da Cotação</label>
         <locationX>490</locationX>
         <locationY>1031</locationY>
-        <connector>
-            <targetReference>Criar_Contrato_e_Assinatura</targetReference>
-        </connector>
         <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
         <inputAssignments>
             <name>idCotacao</name>
@@ -200,19 +197,6 @@ Ajustado para que o campo origem seja atualizado quando o usuário parceiro de n
             <name>OportunidadedeEntrada</name>
             <value>
                 <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Criar_Contrato_e_Assinatura</name>
-        <label>Criar Contrato e Assinatura</label>
-        <locationX>490</locationX>
-        <locationY>1151</locationY>
-        <flowName>Oportunidade_Subflow_Criar_Contrato_e_Assinatura</flowName>
-        <inputAssignments>
-            <name>idOportunidade</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
             </value>
         </inputAssignments>
     </subflows>
