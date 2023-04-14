@@ -274,6 +274,13 @@
                 AND Status = :AssetPickListsValues.DISPONIVEL];
     }
 
+    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas               
+                AND Status = :AssetPickListsValues.DISPONIVEL];
+    }
+
     /**
      * @author Daniel Fehnle @ Deloitte
      * @date 25/08/2022
