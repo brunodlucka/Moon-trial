@@ -237,8 +237,8 @@ public class AssetRepositoryTest {
 
 
         Test.startTest();
-        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas, Date.today());
-        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas, Date.today());
+        List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
+        List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
         Test.stopTest();
 
         System.assert(assets.size() == 0, String.valueOf(assets.size()));

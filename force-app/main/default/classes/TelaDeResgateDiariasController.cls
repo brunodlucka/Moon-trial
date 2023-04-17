@@ -1,15 +1,15 @@
 public without sharing class TelaDeResgateDiariasController {
 
     @AuraEnabled
-    public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin)
+    public static Output obterAssinaturasAtivas(String idCaso)
     {
         try {
             
-            Date checkinDate = checkin.date();
+            //Date checkinDate = checkin.date();
             Output output = new Output();
             Id contaId = obterIdDaConta(idCaso);
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckin(contaId, checkinDate);
-            System.debug('lstAssinaturaAtiva: ' + json.serialize(listaAssinaturasAtivas));
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
+            //System.debug('lstAssinaturaAtiva: ' + json.serialize(listaAssinaturasAtivas));
             output.converterDa(listaAssinaturasAtivas);
             return output;
         } catch (Exception e) {

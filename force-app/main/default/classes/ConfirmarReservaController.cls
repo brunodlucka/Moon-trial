@@ -8,7 +8,7 @@
 public without sharing class ConfirmarReservaController 
 {
     @AuraEnabled
-    public static String validacaoReserva(EntradaDTO entrada, Boolean isCommunity, Date dataDeCheckIn)
+    public static String validacaoReserva(EntradaDTO entrada, Boolean isCommunity)
     {
         AssetRepository ativoRepository = new AssetRepository();
         CaseRepository casoRepository = new CaseRepository();
@@ -35,7 +35,7 @@ public without sharing class ConfirmarReservaController
             }
             
             Set<Id> setIdAssSelecionadas = new Set<Id>();
-            for(AggregateResult ativos: ativoRepository.obterDisponiveisPorAssinaturaGroupBy(mapAssinaturasDiarias.keySet(), dataDeCheckIn))
+            for(AggregateResult ativos: ativoRepository.obterDisponiveisPorAssinaturaGroupBy(mapAssinaturasDiarias.keySet()))
             {
                 Integer totalDiariasAtivos = (Integer) ativos.get('totalDiarias');
                 Id idAssinatura = (Id) ativos.get('SBQQ__CurrentSubscription__c');
