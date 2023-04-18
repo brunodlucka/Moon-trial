@@ -4,6 +4,6 @@
     <active>false</active>
     <description>08/02/2023 - Rafaela Silva
 Validação de max de caracteres do país para a geração de boletos na Vindi.</description>
-    <errorConditionFormula>AND(LEN(BillingCountry) &lt;&gt; 2, ISCHANGED(BillingCountry))</errorConditionFormula>
-    <errorMessage>O País digitado deve ter 2 caracteres no máximo.</errorMessage>
+    <errorConditionFormula>AND (NOT(ISBLANK(BillingCountry)), (LEN(BillingCountry) &lt;&gt; 2), OR(ISNEW(),ISCHANGED(BillingCountry)))</errorConditionFormula>
+    <errorMessage>O País digitado deve conter 2 caracteres que representam sua sigla. Exemplo: BR.</errorMessage>
 </ValidationRule>

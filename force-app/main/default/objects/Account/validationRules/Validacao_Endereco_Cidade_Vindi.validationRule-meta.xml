@@ -4,6 +4,6 @@
     <active>true</active>
     <description>08/02/2023 - Rafaela Silva
 Validação de max de caracteres para geração de boletos na Vindi.</description>
-    <errorConditionFormula>AND(LEN(BillingCity) &gt; 35, ISCHANGED(BillingCity))</errorConditionFormula>
+    <errorConditionFormula>AND (NOT(ISNULL(BillingCity)),(LEN(BillingCity) &gt; 25), OR(ISNEW(),ISCHANGED(BillingCity)))</errorConditionFormula>
     <errorMessage>A cidade digitada deve ter 25 caracteres no máximo.</errorMessage>
 </ValidationRule>
