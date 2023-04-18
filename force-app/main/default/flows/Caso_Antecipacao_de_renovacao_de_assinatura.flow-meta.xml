@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
-        <locationX>858</locationX>
+        <locationX>1097</locationX>
         <locationY>278</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -25,12 +25,12 @@
     <actionCalls>
         <name>Efetuar_Antecipacao_de_Renovacao</name>
         <label>Efetuar Antecipação de Renovação</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>1478</locationY>
         <actionName>AnteciparRenovacaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Efetuou_antecipacao_com_sucesso</targetReference>
+            <targetReference>Ocorreu_excecao</targetReference>
         </connector>
         <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
@@ -52,15 +52,23 @@
             </value>
         </inputParameters>
         <outputParameters>
-            <assignToReference>antecipacaoRealizadaComSucesso</assignToReference>
-            <name>output</name>
+            <assignToReference>oportunidadeId</assignToReference>
+            <name>oportunidadeId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>limiteCreditoSuficiente</assignToReference>
+            <name>limiteCreditoSuficiente</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>ocorreuExcecao</assignToReference>
+            <name>ocorreuExcecao</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
     <decisions>
         <name>Cliente_adimplente</name>
         <label>Cliente adimplente?</label>
-        <locationX>858</locationX>
+        <locationX>1097</locationX>
         <locationY>398</locationY>
         <defaultConnector>
             <targetReference>Obter_contrato_pai</targetReference>
@@ -83,34 +91,9 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Efetuou_antecipacao_com_sucesso</name>
-        <label>Efetuou antecipação com sucesso?</label>
-        <locationX>182</locationX>
-        <locationY>1598</locationY>
-        <defaultConnector>
-            <targetReference>Antecipacao_nao_concluida</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>NÃO</defaultConnectorLabel>
-        <rules>
-            <name>Efetuou_antecipacao_com_sucesso_SIM</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>antecipacaoRealizadaComSucesso</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Tela_de_antecipacao_concluida</targetReference>
-            </connector>
-            <label>SIM</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
-        <locationX>611</locationX>
+        <locationX>825</locationX>
         <locationY>638</locationY>
         <defaultConnector>
             <targetReference>Tela_nao_ha_assinaturas_elegiveis</targetReference>
@@ -135,7 +118,7 @@
     <decisions>
         <name>Ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas?</label>
-        <locationX>380</locationX>
+        <locationX>545</locationX>
         <locationY>878</locationY>
         <defaultConnector>
             <targetReference>Tela_ha_oportunidades_abertas</targetReference>
@@ -157,10 +140,61 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>18/11/2022 - Léo Araujo
-Fluxo para permitir que o atendente possa renovar uma assinatura antecipadamente.
-Ajuste - 23/11/2022 - Gabriel Oliveira
-Criação e atualização de registros ao fim do processo foram transferidas do fluxo para uma classe apex, possibilitando assim que as triggers do CPQ sejam desativadas antes de atualizar a assinatura e o processo seja efetuado corretamente para todos os perfis.</description>
+    <decisions>
+        <name>Limite_de_credito_suficiente</name>
+        <label>Limite de crédito suficiente?</label>
+        <locationX>446</locationX>
+        <locationY>1718</locationY>
+        <defaultConnector>
+            <targetReference>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NÃO</defaultConnectorLabel>
+        <rules>
+            <name>Limite_de_credito_suficiente_SIM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>limiteCreditoSuficiente</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_de_antecipacao_concluida</targetReference>
+            </connector>
+            <label>SIM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Ocorreu_excecao</name>
+        <label>Ocorreu exceção?</label>
+        <locationX>248</locationX>
+        <locationY>1598</locationY>
+        <defaultConnector>
+            <targetReference>Limite_de_credito_suficiente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NÃO</defaultConnectorLabel>
+        <rules>
+            <name>Ocorreu_excecao_SIM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ocorreuExcecao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Antecipacao_nao_concluida</targetReference>
+            </connector>
+            <label>SIM</label>
+        </rules>
+    </decisions>
+    <description>28/02/2023 - Rafaela Silva
+Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção
+
+17/03/23 - Ajuste - Gabriel Oliveira
+Incluída a verificação de limite de crédito disponível para que, caso não haja o limite, o usuário será informado e da oportunidade criada em análise de crédito.</description>
     <environments>Default</environments>
     <formulas>
         <name>Janela_para_antecipacao_de_renovacao</name>
@@ -203,7 +237,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_assinaturas_renovaveis</name>
         <label>Obter assinaturas renováveis</label>
-        <locationX>611</locationX>
+        <locationX>825</locationX>
         <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -238,6 +272,20 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
                 <elementReference>Janela_para_antecipacao_de_renovacao</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__RenewedDate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewalQuantity__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <sortField>SBQQ__EndDate__c</sortField>
@@ -247,7 +295,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>858</locationX>
+        <locationX>1097</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -268,7 +316,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -296,7 +344,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_oportunidades_abertas</name>
         <label>Obter oportunidades abertas</label>
-        <locationX>380</locationX>
+        <locationX>545</locationX>
         <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -338,7 +386,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_pricebook_de_renovacao</name>
         <label>Obter pricebook de renovação</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>1118</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -366,7 +414,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <recordLookups>
         <name>Obter_pricebook_entry</name>
         <label>Obter pricebook entry</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>1238</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -395,7 +443,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Antecipacao_nao_concluida</name>
         <label>Antecipação não concluída</label>
-        <locationX>314</locationX>
+        <locationX>50</locationX>
         <locationY>1718</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -412,7 +460,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>638</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -429,8 +477,8 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_de_antecipacao_concluida</name>
         <label>Antecipação concluída</label>
-        <locationX>50</locationX>
-        <locationY>1718</locationY>
+        <locationX>314</locationX>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -446,7 +494,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_de_Double_check</name>
         <label>Double-check</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -467,7 +515,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_de_erro_na_consulta_de_adimplencia</name>
         <label>Erro na consulta de adimplência</label>
-        <locationX>1370</locationX>
+        <locationX>1634</locationX>
         <locationY>398</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -484,7 +532,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_de_escolha_de_assinatura_para_renovacao</name>
         <label>Escolha de assinatura para renovação</label>
-        <locationX>182</locationX>
+        <locationX>248</locationX>
         <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -552,7 +600,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -569,7 +617,7 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <screens>
         <name>Tela_nao_ha_assinaturas_elegiveis</name>
         <label>Não há assinaturas elegíveis</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>758</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -583,8 +631,25 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</name>
+        <label>Solicitação de antecipação criada com sucesso</label>
+        <locationX>578</locationX>
+        <locationY>1838</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>solicitacaoFinalizada</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Solicitação de &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Antecipação de renovação &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;finalizada com sucesso! Uma oportunidade em &quot;Análise de Crédito&quot; foi criada (clique &lt;/span&gt;&lt;a href=&quot;/{!oportunidadeId}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(16, 19, 231); background-color: rgb(255, 255, 255);&quot;&gt;&lt;strong&gt;aqui&lt;/strong&gt;&lt;/a&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;para abrir a oportunidade). Caso seja aprovada, no próximo faturamento, o cliente será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
-        <locationX>732</locationX>
+        <locationX>971</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
@@ -594,6 +659,27 @@ Criação e atualização de registros ao fim do processo foram transferidas do 
     <variables>
         <name>antecipacaoRealizadaComSucesso</name>
         <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>limiteCreditoSuficiente</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>ocorreuExcecao</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>oportunidadeId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>

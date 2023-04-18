@@ -19,6 +19,7 @@ public class ContractRepository extends AbstractRepository {
                                     ContractNumber,
                                     SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
                                     SBQQ__Opportunity__r.Origem_da_Oportunidade__c,
+                                    SBQQ__Opportunity__r.Assinatura_para_Antecipacao_de_Renovacao__c,
                                     SBQQ__Quote__c,
                                     SBQQ__PreserveBundleStructureUponRenewals__c,
                                     StartDate,
@@ -139,6 +140,7 @@ public class ContractRepository extends AbstractRepository {
                         Id_Assinatura_SAP__c,
                         ContractNumber,
                         SBQQ__Opportunity__r.Tipo_da_Oportunidade__c,
+                        SBQQ__RenewalOpportunity__r.StageName,
                         SBQQ__Quote__c,
                         StartDate,
                         EndDate,
@@ -146,6 +148,7 @@ public class ContractRepository extends AbstractRepository {
                         Data_de_cancelamento__c
                         FROM Contract
                         WHERE AccountId =: accountId
+                        AND SBQQ__RenewalOpportunity__r.StageName !=: OpportunityPickListsValues.FECHADOGANHO
                         AND Data_inicio_congelamento__c = null];
     }
 

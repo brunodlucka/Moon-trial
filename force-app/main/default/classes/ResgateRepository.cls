@@ -97,8 +97,43 @@ public class ResgateRepository extends AbstractRepository {
                                             RecordTypeId
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
-                                    AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+                                    AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
 
+        if(resgates.size() > 0)
+            return resgates[0];
+        return null; 
+    }
+
+    public Resgate__c obterPorIdCasoAndCheckinAndCheckout(Id idDoCaso, Date dataDeCheckIn, Date dataDeCheckOut) {
+        system.debug('obterPorIdCasoAndCheckinAndCheckout: '+idDoCaso + ', ' + dataDeCheckIn + ', ' + dataDeCheckOut);
+        List<Resgate__c> resgates = [SELECT Id,
+                                            Name,
+                                            Pontuacao_da_reserva__c,
+                                            Numero_da_reserva__c,
+                                            Caso__c,
+                                            Conta__c,
+                                            Status__c,
+                                            Check_in__c,
+                                            Check_out__c,
+                                            Data_Cancelamento_Gratis__c,
+                                            Administracao_Hotelaria__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Amenidades__c,
+                                            Administracao_Hotelaria__r.Hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Endereco_do_hotel_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Nome_padrao__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
+                                            Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                                            Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            Legado__c,
+                                            RecordTypeId
+                                    FROM Resgate__c 
+                                    WHERE Caso__c =: idDoCaso
+                                    //AND Check_in__c =: dataDeCheckIn
+                                    //AND Check_out__c =: dataDeCheckOut
+                                    AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
+
+        system.debug('obterPorIdCasoAndCheckinAndCheckout resgates.size(): '+resgates.size());              
         if(resgates.size() > 0)
             return resgates[0];
         return null; 
@@ -125,13 +160,14 @@ public class ResgateRepository extends AbstractRepository {
                         Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                         Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                         Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                        Administracao_Hotelaria__r.Pool__c,
                         CancelamentoComMulta__c,
-                		Valor__c,
+                        Valor__c,
                         Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Administracao_Hotelaria__r.Name!=null
                 AND Check_out__c <=: dataMinimaDeValidacao
                 AND Legado__c = false
@@ -194,7 +230,7 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE Conta__c =: contaId
                 AND Status__c IN: status
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 ORDER BY CreatedDate DESC
                 LIMIT : limite];
     }

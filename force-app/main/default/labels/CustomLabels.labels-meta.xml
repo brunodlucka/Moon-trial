@@ -134,7 +134,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Pontos insuficientes para alteração</value>
+        <value>Diárias insuficientes para alteração</value>
     </labels>
     <labels>
         <fullName>telaAlterarReservaPontuacaoPontosSuficientes</fullName>
@@ -142,7 +142,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Tela de Alterar Reserva Pontuação - Mensagem Pontos insuficientes para reserva</shortDescription>
-        <value>Pontos suficientes para alteração</value>
+        <value>Diárias suficientes para alteração</value>
     </labels>
     <labels>
         <fullName>msgBloqueioCongelamentoAtivosProrrogados</fullName>
@@ -169,12 +169,12 @@
         <value>O cliente não possui contratos disponíveis para congelamento.</value>
     </labels>
     <labels>
-        <fullName>assuntoVoucherReserva</fullName>
+        <fullName>assuntoEmailReserva</fullName>
         <categories>Assuntos de Email</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Assunto do email de voucher de reserva</shortDescription>
-        <value>[Montreal Viagens] Reserva confirmada nº {numeroDaReserva}.</value>
+        <shortDescription>Assunto dos emails de reserva. 0 representa o status e 1 o nº da reserva.</shortDescription>
+        <value>[Montreal Viagens] Reserva {0} nº {1}.</value>
     </labels>
     <labels>
         <fullName>nomeArquivoVoucherReserva</fullName>
@@ -310,7 +310,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>Ambiente Salesforce</shortDescription>
-        <value>https://montrealviagens--johnlima.sandbox.my.site.com/</value>
+        <value>https://montrealviagens--hm.sandbox.my.site.com/</value>
     </labels>
     <labels>
         <fullName>Extrato</fullName>
@@ -1026,7 +1026,7 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>modalConfirmacaoReservaInformacoesHospedes</shortDescription>
-        <value>Se desejar, pode adiantar seu check-in preenchendo as informacões dos hóspedes</value>
+        <value>Adiante o seu check-in preenchendo as informações dos hóspedes. Você pode alterar as informações até a data do cancelamento gratuito</value>
     </labels>
     <labels>
         <fullName>modalConfirmacaoReservaInformarHospedes</fullName>
@@ -1034,7 +1034,15 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>modalConfirmacaoReservaInformarHospedes</shortDescription>
-        <value>VER MINHA RESERVA</value>
+        <value>INFORMAR HÓSPEDES</value>
+    </labels>
+    <labels>
+        <fullName>modalConfirmacaoReservaPreencherDepois</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>modalConfirmacaoReservaPreencherDepois</shortDescription>
+        <value>PREENCHER DEPOIS</value>
     </labels>
     <labels>
         <fullName>modalConfirmacaoReservaPreencherDepois</fullName>
@@ -1325,6 +1333,22 @@
         <value>ALTERAR RESERVA</value>
     </labels>
     <labels>
+        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedes</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo para guiar o cliente a realizar a alteração dos hóspedes</shortDescription>
+        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; no topo da página e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva, após essa data entre em contato com nosso atendimento para solicitar a alteração.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedesMobile</fullName>
+        <categories>Omnibees</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo p/ guiar o cliente a realizar a alteração dos hóspedes mobile</shortDescription>
+        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; logo abaixo e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva, após essa data entre em contato com nosso atendimento para solicitar a alteração.</value>
+    </labels>
+    <labels>
         <fullName>telaDeDetalhesDaReservaBotaoCancelarReserva</fullName>
         <categories>Omnibees</categories>
         <language>pt_BR</language>
@@ -1474,7 +1498,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Componente Tela de Resgate Diárias - Mensagem Pontos insufucientes para reserva</shortDescription>
-        <value>Pontos insuficientes para reserva</value>
+        <value>Diárias insuficientes para reserva</value>
     </labels>
     <labels>
         <fullName>telaDeResgateDiariasPontosSuficientes</fullName>
@@ -1482,7 +1506,7 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Componente Tela de Resgate Diárias - Mensagem de Pontos suficientes para reser</shortDescription>
-        <value>Pontos suficientes para reserva</value>
+        <value>Diárias suficientes para reserva</value>
     </labels>
     <labels>
         <fullName>telaDeResgateDiariasTabelaColunaAssinatura</fullName>
@@ -1507,6 +1531,14 @@
         <protected>false</protected>
         <shortDescription>Componente Tela de Resgate Diárias - Tabela - Coluna Diárias selecionadas</shortDescription>
         <value>Diárias selecionadas</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTabelaColunaDiariasNecessarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Tabela - Coluna Diárias necessárias</shortDescription>
+        <value>Diárias Necessárias</value>
     </labels>
     <labels>
         <fullName>telaDeResgateDiariasTabelaColunaPlano</fullName>
@@ -1846,5 +1878,128 @@ endereço https://www.viagensmontreal.com/como-funciona.</value>
         <protected>false</protected>
         <shortDescription>Mensagem para confirmar geração de boleto na tela de consulta de faturas</shortDescription>
         <value>Confirmar geração de boleto para pagamento desta fatura?</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderConfirmarNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Confirmar nova senha</shortDescription>
+        <value>Confirmar nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderNovaSenha</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Nova Senha</shortDescription>
+        <value>Nova senha</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaPlaceholderSenhaAtual</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Place holder do campo Senha Atual</shortDescription>
+        <value>Senha atual</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerLetra</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer uma letra na nova senha</shortDescription>
+        <value>Uma letra</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerNumero</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer um número na nova senha</shortDescription>
+        <value>Um número</value>
+    </labels>
+    <labels>
+        <fullName>telaAlterarSenhaRequerOitoCaracteres</fullName>
+        <categories>Alterar Senha</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Requer no mínimo 8 caracteres na nova senha</shortDescription>
+        <value>Mínimo de 8 caracteres</value>
+    </labels>    
+    <labels>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal você também pode comprar passagens aéreas, aluguel de carros, ingressos para passeios, parques, além de vários outros serviços incluindo cruzeiros. Aproveite nossos serviços para complementar sua viagem. Para mais informações entre em contato no 0800 610 3311, opção 3.</value>
+    </labels>      
+    <labels>
+        <fullName>telaDeResgateDiariasMensagemHelpText</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>HelpText - ResgateDiarias</shortDescription>
+        <value>Selecione as diárias para pagamento da sua reserva</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasPagamento</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Pagamento em pontos</shortDescription>
+        <value>Selecione as diárias para usar na reserva:</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasPalavraDiarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Palavra diária(s)</shortDescription>
+        <value>diária(s)</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoEntrada</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo Entrada</shortDescription>
+        <value>Entrada a partir as 14:00 e saída até as 12:00</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoInformativo</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo informativo reserva</shortDescription>
+        <value>Caso não tenha a quantidade suficiente adicione mais diárias na sua assinatura ou entre em contato</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasResumoInformativo2</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tela de Resgate - Resumo informativo reserva2</shortDescription>
+        <value>com nossa central de atendimento para fazer o upgrade total ou parcial do plano.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTitulo</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
+        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva:</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</fullName>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>telaDeResgateDiariasTabelaColunaDiariasNeccessarias</shortDescription>
+        <value>Diárias necessárias</value>
+    </labels>
+    <labels>
+        <fullName>telaDeAlterarReservaTabelaColunaDiariasNecessarias</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Alterar Reserva - Tabela - Coluna Diárias necessárias</shortDescription>
+        <value>Diárias Necessárias</value>
     </labels>
 </CustomLabels>

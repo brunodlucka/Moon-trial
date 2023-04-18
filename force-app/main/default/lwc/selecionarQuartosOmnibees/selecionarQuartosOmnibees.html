@@ -1,3 +1,5 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
 <template>
     <div class="slds-form-element divSelecionarQuartos" onclick={elementoFilhoFoiClicado}>
         <button class="slds-form-element__control slds-button botaoSelecionarQuartos" title={statusTitleQuartos}
@@ -7,88 +9,117 @@
             <p class="titleSelecionarQuartos right">{statusLableQuartos}</p>
         </button>
     </div>
-    <template if:true={quartosVisivel}>
-        <div class="slds-grid slds-wrap slds-dropdown-trigger slds-dropdown-trigger_click slds-size_1-of-1 slds-form-element__control selecaoquartos"
-            onclick={elementoFilhoFoiClicado}>
-            <ul class="slds-col slds-size_12-of-12 slds-grid slds-wrap">
-                <template for:each={reservas} for:item="reserva" for:index="index">
-                    <li key={reserva} data-record-id={reserva.number} class="slds-grid slds-wrap">
-                        <lightning-layout-item class="slds-grid slds-grid_align-start divQuarto" size="3"
-                            small-device-size="4" medium-device-size="4" large-device-size="4">
-                            <b>Quarto {reserva.number}</b>
-                            <template if:true={exibirBotaoExcluirQuarto}>
-                                <lightning-button-icon icon-name="utility:delete" data-reserva-id={reserva.number}
-                                    variant="bare" alternative-text="Delete"
-                                    class="slds-grid slds-grid_vertical-align-center slds-m-left_xx-small botaoDeletaQuarto"
-                                    title="Delete" onclick={handleRemoverQuarto}></lightning-button-icon>
-                            </template>
-                        </lightning-layout-item>
-                        <div class="slds-form-element slds-col slds-size_12-of-12 divAdultoCrianca">
-                            <div class="slds-form-element__control slds-grid slds-wrap">
-                                <div class="slds-col slds-size_5-of-12 slds-grid slds-grid_align-center">
-                                    <label
-                                        class="slds-grid slds-grid_align-center slds-col slds-size_6-of-12 slds-form-element__label"
-                                        for="text-input-id-1"><b>Adultos</b></label>
-                                </div>
-                                <div
-                                    class="slds-col slds-size_6-of-12 slds-form-element__control slds-grid slds-grid_align-space divContador">
-                                    <lightning-button-icon variant="container"
-                                        class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorDecrementa"
-                                        data-reserva-id={reserva.number} icon-name="utility:dash"
-                                        onclick={handleDecrementAdult}></lightning-button-icon>
-                                    <input type="number" value={reserva.adulto} min="0" placeholder="Adultos"
-                                        class="slds-col slds-input inputQuartoAdulto" readonly />
-                                    <lightning-button-icon variant="container"
-                                        class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorIncrementa"
-                                        data-reserva-id={reserva.number} icon-name="utility:add"
-                                        onclick={handleIncrementAdult}></lightning-button-icon>
-                                </div>
+    <div class="slds-grid slds-wrap slds-dropdown-trigger slds-dropdown-trigger_click slds-size_1-of-1 slds-form-element__control selecaoquartos slds-hide"
+        onclick={elementoFilhoFoiClicado}>
+        <ul class="slds-col slds-size_12-of-12 slds-grid slds-wrap">
+            <template for:each={reservas} for:item="reserva" for:index="index">
+                <li key={reserva} data-record-id={reserva.number} class="slds-grid slds-wrap">
+                    <lightning-layout-item class="slds-grid slds-grid_align-start divQuarto" size="3"
+                        small-device-size="4" medium-device-size="4" large-device-size="4">
+                        <b>Quarto {reserva.number}</b>
+                        <template if:true={exibirBotaoExcluirQuarto}>
+                            <lightning-button-icon icon-name="utility:delete" data-reserva-id={reserva.number}
+                                variant="bare" alternative-text="Delete"
+                                class="slds-grid slds-grid_vertical-align-center slds-m-left_xx-small botaoDeletaQuarto"
+                                title="Delete" onclick={handleRemoverQuarto}></lightning-button-icon>
+                        </template>
+                    </lightning-layout-item>
+                    <div class="slds-form-element slds-col slds-size_12-of-12 divAdultoCrianca">
+                        <div class="slds-form-element__control slds-grid slds-wrap">
+                            <div class="slds-col slds-size_5-of-12 slds-grid slds-grid_align-center">
+                                <label
+                                    class="slds-grid slds-grid_align-center slds-col slds-size_6-of-12 slds-form-element__label"
+                                    for="text-input-id-1"><b>Adultos</b></label>
+                            </div>
+                            <div
+                                class="slds-col slds-size_6-of-12 slds-form-element__control slds-grid slds-grid_align-space divContador">
+                                <lightning-button-icon variant="container"
+                                    class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorDecrementa"
+                                    data-reserva-id={reserva.number} icon-name="utility:dash"
+                                    onclick={handleDecrementAdult}></lightning-button-icon>
+                                <input type="number" value={reserva.adulto} min="0" placeholder="Adultos"
+                                    class="slds-col slds-input inputQuartoAdulto" readonly />
+                                <lightning-button-icon variant="container"
+                                    class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorIncrementa"
+                                    data-reserva-id={reserva.number} icon-name="utility:add"
+                                    onclick={handleIncrementAdult}></lightning-button-icon>
                             </div>
                         </div>
-                        <div class="slds-form-element slds-col slds-size_12-of-12 divAdultoCrianca">
-                            <div class="slds-form-element__control slds-grid slds-grid_vertical-align-center slds-wrap"
-                                style=" padding-top: 8px;">
-                                <div
-                                    class="slds-col slds-size_5-of-12 slds-grid slds-grid_vertical slds-grid_align-center">
-                                    <label class="slds-form-element__label slds-grid slds-grid_align-center"
-                                        for="text-input-id-1"><b>Crianças</b></label>
-                                    <div class="slds-grid slds-grid_align-center">
-                                        <label class="slds-form-element__label" for="text-input-id-1"
-                                            style="padding-top: 0px;">(0 a 17 anos)</label>
-                                    </div>
-                                </div>
-                                <div
-                                    class="slds-col slds-size_6-of-12 slds-form-element__control slds-grid slds-grid_align-space divContador">
-                                    <lightning-button-icon variant="container" data-reserva-id={reserva.number}
-                                        class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorDecrementa"
-                                        icon-name="utility:dash" onclick={handleDecrementChild}></lightning-button-icon>
-                                    <input type="number" value={reserva.crianca} min="0" placeholder="Crianças"
-                                        class="slds-col slds-input inputQuartoAdulto" readonly />
-                                    <lightning-button-icon variant="container" data-reserva-id={reserva.number}
-                                        class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorIncrementa"
-                                        icon-name="utility:add" onclick={handleIncrementChild}></lightning-button-icon>
+                    </div>
+                    <div class="slds-form-element slds-col slds-size_12-of-12 divAdultoCrianca">
+                        <div class="slds-form-element__control slds-grid slds-grid_vertical-align-center slds-wrap"
+                            style=" padding-top: 8px;">
+                            <div
+                                class="slds-col slds-size_5-of-12 slds-grid slds-grid_vertical slds-grid_align-center">
+                                <label class="slds-form-element__label slds-grid slds-grid_align-center"
+                                    for="text-input-id-1"><b>Crianças</b></label>
+                                <div class="slds-grid slds-grid_align-center">
+                                    <label class="slds-form-element__label" for="text-input-id-1"
+                                        style="padding-top: 0px;">(0 a 17 anos)</label>
                                 </div>
                             </div>
+                            <div
+                                class="slds-col slds-size_6-of-12 slds-form-element__control slds-grid slds-grid_align-space divContador">
+                                <lightning-button-icon variant="container" data-reserva-id={reserva.number}
+                                    class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorDecrementa"
+                                    icon-name="utility:dash" onclick={handleDecrementChild}></lightning-button-icon>
+                                <input type="number" value={reserva.crianca} min="0" placeholder="Crianças"
+                                    class="slds-col slds-input inputQuartoAdulto" readonly />
+                                <lightning-button-icon variant="container" data-reserva-id={reserva.number}
+                                    class="slds-col slds-icon slds-m-left_xx-small slds-icon-text-default botaoContadorIncrementa"
+                                    icon-name="utility:add" onclick={handleIncrementChild}></lightning-button-icon>
+                            </div>
                         </div>
-                        <ul class="slds-grid slds-wrap slds-col slds-size_12-of-12">
-                            <template for:each={reserva.criancas} for:item="crianca">
-                                <li key={crianca} class="slds-col slds-size_6-of-12" data-record-id={reserva.number}
-                                    data-record-filho={crianca.numero} style="overflow: visible; padding-right: 8px; padding-left: 8px;">
-                                    <lightning-combobox label="Informe a idade" required="true" name="progress"
-                                        data-record-id={reserva.number} data-record-filho={crianca.numero}
-                                        value={crianca.idade} placeholder="Idade da criança" options={options}
-                                        onchange={idadeDaCriancaFoiAlterada}></lightning-combobox>
-                                </li>
-                            </template>
-                        </ul>
-                    </li>
-                </template>
-            </ul>
-            <div class="slds-align_absolute-center">
-                <button class="slds-button slds-m-left_x-small botaoAddQuarto" onclick={handleAdicionarQuarto}>
-                    <p>Adicionar quarto</p>
-                </button>
-            </div>
+                    </div>
+                    <ul class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                        <template for:each={reserva.criancas} for:item="crianca">
+                            <li key={crianca} class="slds-col slds-size_6-of-12" data-record-id={reserva.number}
+                                data-record-filho={crianca.numero} style="overflow: visible; padding-right: 8px; padding-left: 8px;">
+
+                                <div class="slds-form-element" data-record-filho={crianca.numero}>
+                                    <label class="slds-form-element__label" for="select-01">
+                                        <abbr class="slds-required" title="required">* </abbr>
+                                        Informe a idade
+                                    </label>
+                                    <br>
+                                    <select name="age" required 
+                                            class="slds-select w-100" 
+                                            onchange={idadeDaCriancaFoiAlterada} 
+                                            id={crianca.numero}
+                                            data-record-filho={crianca.numero}
+                                            data-selected-filho={crianca.numero}
+                                    >
+                                        <option value="-1" disabled selected>Idade da criança</option>
+                                        <option value="1">1 ano de idade</option>
+                                        <option value="2">2 anos de idade</option>
+                                        <option value="3">3 anos de idade</option>
+                                        <option value="4">4 anos de idade</option>
+                                        <option value="5">5 anos de idade</option>
+                                        <option value="6">6 anos de idade</option>
+                                        <option value="7">7 anos de idade</option>
+                                        <option value="8">8 anos de idade</option>
+                                        <option value="9">9 anos de idade</option>
+                                        <option value="10">10 anos de idade</option>
+                                        <option value="11">11 anos de idade</option>
+                                        <option value="12">12 anos de idade</option>
+                                        <option value="13">13 anos de idade</option>
+                                        <option value="14">14 anos de idade</option>
+                                        <option value="15">15 anos de idade</option>
+                                        <option value="16">16 anos de idade</option>
+                                        <option value="17">17 anos de idade</option>
+                                    </select>
+                                </div>
+
+                            </li>
+                        </template>
+                    </ul>
+                </li>
+            </template>
+        </ul>
+        <div class="slds-align_absolute-center">
+            <button class="slds-button slds-m-left_x-small botaoAddQuarto" onclick={handleAdicionarQuarto}>
+                <p>Adicionar quarto</p>
+            </button>
         </div>
-    </template>
+    </div>
 </template>

@@ -30,6 +30,7 @@ public class ClienteVindiCallout extends BaseCallOut {
         if(erroServico())
             throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
 
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
         return (CustomerResponse) JSON.deserialize(response.getBody().replace('number', 'number_z').replace('bank_debit.caixa.operation', 'operacaoCaixa').replace('bank_debit.banco_do_brasil.reference', 'operacaoBB').replace('bank_debit.caixa_economica.reference', 'operacaoCaixaReference').replace('bank_debit.bradesco.operation', 'operacaoBradesco'), CustomerResponse.class);
     }
 

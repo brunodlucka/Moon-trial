@@ -35,7 +35,7 @@ public class FaturaVindiConversaoUseCase {
             resgate.Status__c == ResgatePickListsValues.AGUARDANDO_PAGAMENTO && 
             String.isBlank(resgate.IdVindiFatura__c) &&
             resgate.Diferenca__c > Decimal.valueOf(ConfiguracaoEmpresaUtils.obterDiferencaValorConversao()) &&
-            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+            resgate.RecordTypeId == ResgateTipoDeRegistro.CONVERSAO;
     }
 
     public class FaturaVindiConversao implements Queueable, Database.AllowsCallouts {

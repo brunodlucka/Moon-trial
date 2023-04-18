@@ -147,7 +147,7 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
                         caso.ContactId = conta.Contacts.get(0).Id;
                         caso.Origin = CasePickListsValues.AUTOMATICO;
                         caso.Id_Fatura_Vindi__c = fatura.id;
-                        caso.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_RT;
+                        caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
                         caso.Assunto__c = assunto?.Id; 
                         caso.Vencimento_da_fatura__c = Date.newInstance(fatura.due_at.year(), fatura.due_at.month(), fatura.due_at.day());
                         caso.Forma_de_pagamento__c = OpportunityPickListsValues.BOLETO;

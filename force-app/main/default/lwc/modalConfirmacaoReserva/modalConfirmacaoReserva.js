@@ -19,9 +19,11 @@ import modalConfirmacaoReservaAssinatura from '@salesforce/label/c.modalConfirma
 import modalConfirmacaoReservaAssinaturas from '@salesforce/label/c.modalConfirmacaoReservaAssinaturas';
 import modalConfirmacaoReservaInformacoesHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformacoesHospedes';
 import modalConfirmacaoReservaInformarHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformarHospedes';
+import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalConfirmacaoReservaPreencherDepois';
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
 import modalConfirmacaoReservaCriancas from '@salesforce/label/c.modalConfirmacaoReservaCriancas';
 import modalConfirmacaoReservaQuartos from '@salesforce/label/c.modalConfirmacaoReservaQuartos';
+import modalConfirmacaoReservaMensagemAgenciaViagens from '@salesforce/label/c.modalConfirmacaoReservaMensagemAgenciaViagens';
 
 export default class ModalConfirmacaoReserva extends NavigationMixin(LightningElement) {
 
@@ -56,9 +58,11 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaAssinaturas,
         modalConfirmacaoReservaInformacoesHospedes,
         modalConfirmacaoReservaInformarHospedes,
+        modalConfirmacaoReservaPreencherDepois,
         modalConfirmacaoReservaAdultos,
         modalConfirmacaoReservaCriancas,
-        modalConfirmacaoReservaQuartos
+        modalConfirmacaoReservaQuartos,
+        modalConfirmacaoReservaMensagemAgenciaViagens
     }
 
     @wire(getRecord, { recordId: '$idCaso', fields: [campoProtocolo] })
@@ -86,6 +90,15 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         else{
             this.navegarParaProtocolo();
         }
+    }
+
+    async navegarParaEdicaoDeHospedes() {
+        this.dispatchEvent(new CustomEvent("exibirmodeleditarhospedes", {
+            detail: {
+                modalEditarHospedes: true,
+                modalConfirmacaoReserva: false
+            }
+        }));
     }
 
     navegarParaConsultarReservas() {

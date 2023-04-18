@@ -10,17 +10,24 @@ import telaDeResgateDiariasTabelaColunaPlano from'@salesforce/label/c.telaDeResg
 import telaDeResgateDiariasTabelaColunaValidadeDiarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaValidadeDiarias';
 import telaDeResgateDiariasTabelaColunaDiariasDisponiveis from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasDisponiveis';
 import telaDeResgateDiariasTabelaColunaDiariasSelecionadas from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasSelecionadas';
+import telaDeResgateDiariasTabelaColunaDiariasNeccessarias from '@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasNeccessarias';
 import telaDeResgateDiariasTabelaColunaPontosEquivalentes from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaPontosEquivalentes';
+import telaDeResgateDiariasTabelaColunaDiariasNecessarias from'@salesforce/label/c.telaDeResgateDiariasTabelaColunaDiariasNecessarias';
 import telaDeResgateDiariasMensagemEstouDeAcordo from'@salesforce/label/c.telaDeResgateDiariasMensagemEstouDeAcordo';
 import telaDeResgateDiariasPalavraDiarias from'@salesforce/label/c.telaDeResgateDiariasPalavraDiarias';
 import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.telaDeResgateDiariasMensagemMinhaAssinatura';
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais';
 import telaDeResgateDiariasPontosInsuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosInsuficientes';
 import telaDeResgateDiariasPontosSuficientes from'@salesforce/label/c.telaDeResgateDiariasPontosSuficientes';
+import telaDeResgateDiariasMensagemHelpText from '@salesforce/label/c.telaDeResgateDiariasMensagemHelpText';
+import telaDeResgateDiariasResumoInformativo from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo';
+import telaDeResgateDiariasResumoInformativo2 from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo2';
+import telaDeResgateDiariasResumoEntrada from '@salesforce/label/c.telaDeResgateDiariasResumoEntrada';
 import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
+
 
 export default class TelaDeResgateDiarias extends LightningElement
 {
@@ -55,6 +62,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     pontosEquivalentesPorAssinatura = 0;
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
+    totalDiariasNecessarias = 0;
     labels =
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
@@ -64,18 +72,20 @@ export default class TelaDeResgateDiarias extends LightningElement
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
-        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel
+        telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel,
+        telaDeResgateDiariasTabelaColunaDiariasNecessarias
 
      };
 
-    connectedCallback() {
+    async connectedCallback() {
         try
         {
-            this.obterAssinaturasAtivas();
+            await this.obterAssinaturasAtivas(); 
             this.converterPontuacaoParaPtBr();
             this.inserirDatasFormatadasEmPtBr();
             this.inserirHospedesEQuartos();
-            this.posicionarComponenteNaTela();
+            this.posicionarComponenteNaTela();  
+            this.buscarDiariasNecessariasAoIniciar();   
         }
         catch(error) {
             toastErro('Erro inesperado', this, error);
@@ -87,15 +97,16 @@ export default class TelaDeResgateDiarias extends LightningElement
         window.scrollTo({top: topo, behavior: 'smooth'});
     }
 
-    obterAssinaturasAtivas() {
+    async obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        obterAssinaturasAtivas({idCaso : this.idDoCaso})
+        console.log('checkin' + this.checkin);
+        await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
         {
             this.assinaturasAtivasDTO = result;
         })
         .catch(error => {
-            toastErro('Erro inesperado', this, error);
+            toastErro('Erro inesperado checkin', this, error);
         }).finally(() => {
             this.loadSpinner = false;
         });
@@ -115,16 +126,27 @@ export default class TelaDeResgateDiarias extends LightningElement
             iconeBotao.variant = "success";
         }
 
-        const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
-        let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
+        this.calcularDiarias(event, false);
     }
 
     handleIncrement(event) {
+        this.calcularDiarias(event, true);
+    }
+
+    calcularDiarias(event, isSoma) {
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
+        // recupera o item da lista ao qual o usuario clicou no botao de adicionar
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
+
+        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
+            assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
+        this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
+        });
     }
 
     calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isIncremento, event) {
@@ -159,7 +181,6 @@ export default class TelaDeResgateDiarias extends LightningElement
             let iconeBotaoSomar = event.target;
             this.desabilitarIndividualmenteBotao(iconeBotaoSomar);
         }
-        this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
     }
 
     calcularPontosEquivalentesTotal() {
@@ -309,5 +330,15 @@ export default class TelaDeResgateDiarias extends LightningElement
     get hotelLink() {
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;
     }
+
+    buscarDiariasNecessariasAoIniciar(){
+        this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
+            assinatura.totalDiariasNecessarias = Math.ceil((this.pontostotaisquartosselecionados - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
+        });       
+    }     
+    
 
 }

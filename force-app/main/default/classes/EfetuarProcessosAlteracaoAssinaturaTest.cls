@@ -134,18 +134,26 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
 
     @isTest
     static void antecipacaoDeRenovacaoDentroDoLimiteTest() {
-        criarMocksDeSucesso();
-
-        Id catalogoId = Test.getStandardPricebookId();
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        op.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
-        update op;
-        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+
+        criarMocksDeSucesso();
+        montarCenarioParaAntecipacaoDeRenovacao(conta);
+
+        Opportunity oppAntecipacao = obterOportunidadeDaAntecipacaoRenovacao();
+        SBQQ__Quote__c quote = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Opportunity2__c =: oppAntecipacao.Id];
+        SBQQ__QuoteLine__c quoteLine = obterLinhaDeCotacao(quote.Id);
+
+        Pricebook2 catalogoRenovacao = new Pricebook2();
+        catalogoRenovacao.Name = 'Renovação';
+        catalogoRenovacao.IsActive = true;
+        insert catalogoRenovacao;
+
+        Product2 basico = [SELECT Id FROM Product2 WHERE IdVindi__c = '172758'];
+        PricebookEntry entradaRenovacao = TestUtils.criarPricebookEntry(catalogoRenovacao.Id, basico, 310.90);
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
-        contrato.SBQQ__Opportunity__c = op.Id;
+        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoRenovacao.Id, quote.Id, oppAntecipacao.Id);
+        contrato.SBQQ__Opportunity__c = oppAntecipacao.Id;
         contrato.SBQQ__Quote__c = quote.Id;
 
         Test.startTest();
@@ -153,16 +161,25 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         insert contrato;
         Test.getEventBus().deliver();
         Test.stopTest();
-   
-        Contract contratoAtualizado = [SELECT Id, Id_Assinatura_SAP__C FROM Contract LIMIT 1];        
-        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
-        
+
+        oppAntecipacao = obterOportunidadeDaAntecipacaoRenovacao();
+        quote = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Opportunity2__c =: oppAntecipacao.Id];
+        quoteLine = obterLinhaDeCotacao(quote.Id);
+        Contract contratoNovo = [SELECT Id, Id_Assinatura_SAP__C FROM Contract WHERE Id =: contrato.Id LIMIT 1];
+        SBQQ__Subscription__c assinaturaAntecipada = obterAssinaturaAntecipada(oppAntecipacao.Assinatura_para_Antecipacao_de_Renovacao__c);
+        Contract contratoAntigo = obterContratoAntigo(assinaturaAntecipada.SBQQ__Contract__c);
+
+        Assert.areEqual(SubscriptionPickListsValues.ONETIME, assinaturaAntecipada.SBQQ__ProductSubscriptionType__c);
+        Assert.areEqual(SubscriptionPickListsValues.ONETIME, assinaturaAntecipada.SBQQ__SubscriptionType__c);
+        Assert.areEqual(0, assinaturaAntecipada.SBQQ__RenewalQuantity__c);
+
+        Assert.isFalse(contratoAntigo.SBQQ__PreserveBundleStructureUponRenewals__c);
+
         System.assertEquals('5015660', quoteLine.DocEntry__c);
         System.assertEquals('4319244', quoteLine.DocNum__c);
-        System.assertEquals('7245385', quoteLine.TransNum__c);     
+        System.assertEquals('7245385', quoteLine.TransNum__c);
         System.assert(quoteLine.IdVindiItemAssinatura__c == '813381');
-        System.assert(quoteLine.IdVindiItemAssinaturaDesconto__c == '73563');
-        System.assertEquals('620783', contratoAtualizado.ID_Assinatura_SAP__c);
+        System.assertEquals('620783', contratoNovo.ID_Assinatura_SAP__c);
     }
 
     @isTest
@@ -198,6 +215,8 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         System.assert(logs.size()>0);
     }
 
+    // métodos auxiliares
+
     private static void criarMocksDeSucesso() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         StaticResourceCalloutMock addProdutos = new StaticResourceCalloutMock();
@@ -225,6 +244,92 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
+    }
+
+    private static void montarCenarioParaAntecipacaoDeRenovacao(Account conta) {
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+
+        Opportunity oppAntecipacao = TestUtils.criarOportunidade(conta, contato, FORMA_DE_PAGAMENTO, false);
+        oppAntecipacao.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+        insert oppAntecipacao;
+
+        SBQQ__Quote__c quote = TestUtils.criarCotacao(oppAntecipacao, FORMA_DE_PAGAMENTO, true);
+
+        Product2 basico = TestUtils.criarProdutoBasicoDuplo();
+        basico.Valor_Maximo__c = 161.37;
+        basico.IdVindi__c = '172758';
+        insert basico;
+
+        PricebookEntry entradaPadrao = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), basico, 300.90);
+        insert entradaPadrao;
+
+        SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, entradaPadrao, 7);
+        linhaBasico.IdVindiItemAssinatura__c = '799523';
+        insert linhaBasico;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, oppAntecipacao.Id);
+        contratoFilho.StartDate = Date.today();
+        insert contratoFilho;
+
+        SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
+        assBasico.DiariasNaoUtilizadas__c = 7;
+        insert assBasico;
+
+        oppAntecipacao = obterOportunidadeDaAntecipacaoRenovacao();
+        oppAntecipacao.Assinatura_para_Antecipacao_de_Renovacao__c = assBasico.Id;
+        update oppAntecipacao;
+
+        List<Asset> ativos = new List<Asset>();
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        ativos.add(TestUtils.criarAtivo(false, conta, basico, assBasico));
+        insert ativos;
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+    }
+
+    private static Opportunity obterOportunidadeDaAntecipacaoRenovacao() {
+        return [SELECT Id,
+                        Name,
+                        StageName,
+                        Tipo_da_Oportunidade__c,
+                        Assinatura_para_Antecipacao_de_Renovacao__c
+                    FROM Opportunity 
+                    WHERE Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ANTECIPACAO_RENOVACAO 
+                    LIMIT 1];
+    }
+
+    private static SBQQ__Subscription__c obterAssinaturaAntecipada(Id assinaturaId) {
+        return [SELECT Id, 
+                        SBQQ__Contract__c,
+                        SBQQ__ProductSubscriptionType__c, 
+                        SBQQ__SubscriptionType__c, 
+                        SBQQ__RenewalQuantity__c, 
+                        SBQQ__RenewedDate__c 
+                FROM SBQQ__Subscription__c 
+                WHERE Id =: assinaturaId LIMIT 1];
+    }
+
+    private static Contract obterContratoAntigo(Id contratoId) {
+        return [SELECT Id, SBQQ__PreserveBundleStructureUponRenewals__c FROM Contract WHERE Id =: contratoId LIMIT 1];
+    }
+
+    private static SBQQ__QuoteLine__c obterLinhaDeCotacao(Id quoteId) {
+        return [SELECT Id, 
+                        DocEntry__c, 
+                        DocNum__c, 
+                        TransNum__c, 
+                        IdVindiItemAssinatura__c, 
+                        IdVindiItemAssinaturaDesconto__c 
+                FROM SBQQ__QuoteLine__c WHERE SBQQ__Quote__c =: quoteId];
     }
 
 }

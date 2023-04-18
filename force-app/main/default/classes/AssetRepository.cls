@@ -4,7 +4,7 @@
  * @Data: 06/12/2021
  */
 
-public class AssetRepository extends AbstractRepository {
+ public class AssetRepository extends AbstractRepository {
 
     public List<Asset> obterPor(List<Id> assinaturaIds) {
         return [SELECT Id,
@@ -266,10 +266,18 @@ public class AssetRepository extends AbstractRepository {
      * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
      * @return Lista de Ativos disponíveis
      */
-    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas)
+    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
     {
         return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset 
                 WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
+                AND Data_Validade_Fim__c >= :dataDeCheckIn
+                AND Status = :AssetPickListsValues.DISPONIVEL];
+    }
+
+    public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas)
+    {
+        return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset 
+                WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas               
                 AND Status = :AssetPickListsValues.DISPONIVEL];
     }
 
@@ -280,11 +288,12 @@ public class AssetRepository extends AbstractRepository {
      * @param setIdAssinaturas Set de Ids de Assinaturas relacionadas com os Ativos
      * @return AggregateResult com a quantidade de Ativos disponíveis por Assinatura
      */
-    public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas)
+    public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
     {
         return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset 
                 WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas 
                 AND Status = :AssetPickListsValues.DISPONIVEL
+                AND Data_Validade_Fim__c >= :dataDeCheckIn
                 GROUP BY SBQQ__CurrentSubscription__c];
     }
 

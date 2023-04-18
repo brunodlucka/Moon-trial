@@ -4,6 +4,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import criarProtocoloECaso from '@salesforce/apex/ConfirmarReservaController.criarProtocoloECaso';
 import reservaEmProcessamento from '@salesforce/apex/ConfirmarReservaController.reservaEmProcessamento';
 import validacaoReserva from '@salesforce/apex/ConfirmarReservaController.validacaoReserva';
+import obterPorIdCasoAndCheckinAndCheckout from '@salesforce/apex/ConfirmarReservaController.obterPorIdCasoAndCheckinAndCheckout';
 import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
 //import consultarInadimplencia from '@salesforce/apex/AvisoInadimplenciaController.consultarInadimplencia'; // vai ser tratado pela classe ConfirmarReservaController
 import obterIdContratoPai from '@salesforce/apex/AvisoInadimplenciaController.obterIdContratoPai';
@@ -17,6 +18,7 @@ import modalFalhaReservaOutrosErros               from '@salesforce/label/c.moda
 import modalFalhaReservaBotaoVoltar               from '@salesforce/label/c.modalFalhaReservaBotaoVoltar';
 import modalFalhaReservaBotaoVerificarPendencias  from '@salesforce/label/c.modalFalhaReservaBotaoVerificarPendencias';
 import modalFalhaReservaBotaoConfirmarReserva     from '@salesforce/label/c.modalFalhaReservaBotaoConfirmarReserva';
+import obterInformacoesResgate from '@salesforce/apex/DetalhesConsultaReservaController.obter';
 
 const RESERVAEMPROCESSAMENTO = "RESERVAEMPROCESSAMENTO";
 const DIARIASINDISPONIVEIS = "DIARIASINDISPONIVEIS";
@@ -39,11 +41,17 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         modalFalhaReservaBotaoConfirmarReserva
     }
 
-    ShowModalProcessando = false;
-    ShowModalErro        = false;
-    ShowModalSucesso     = false;    
-    retorno              = '';
-    comunidade           = false;
+    ShowModalProcessando                    = false;
+    ShowModalErro                           = false;
+    ShowModalSucesso                 = false;
+    ShowModalEditarHospedeSucesso    = false;
+    retorno                                 = '';
+    comunidade                              = false;
+    
+    parametrosEntradaAlterarReservas;
+    quartosSelecionados = [];
+    @api resgate = {};
+    @api numeroDaReserva;
 
     @api naoAceitouAcordo;
     @api idDoCaso;
@@ -92,6 +100,45 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     }
     openModalSucesso(){  
         this.ShowModalSucesso = true;
+    }
+
+    async openModalEditarHospedeSucesso(event){
+
+        this.loadSpinner = true;
+        await obterInformacoesResgate({resgateId : this.resgate.Id, numeroDaReserva : this.resgate.Numero_da_reserva__c})
+        .then(result => {
+            
+            this.resgate = result.resgate;
+            this.quartosSelecionados = result.quartosSelecionados;
+            this.parametrosEntradaAlterarReservas = {
+                codigoDoHotel: this.resgate.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                dataDeCheckIn: result.checkIn,
+                dataDeCheckOut: result.checkOut,
+                numeroDaReserva: this.comunidade ? result.resgate.Numero_da_reserva__c : null,
+                numeroDaReservaNoResgate : this.resgate.Numero_da_reserva__c,
+                hospedes: result.hospedes,
+                quartos: result.quartosSelecionados,
+                _recordId: 0,
+                dadosDiaria: result.dadosDiaria,
+                resgate: this.resgate,
+                itensDeResgate: result.itensDeResgate,
+                idConta: this.resgate.Conta__c,
+            }
+
+            this.ShowModalSucesso = event.detail.modalConfirmacaoReserva;
+            this.ShowModalEditarHospedeSucesso = event.detail.modalEditarHospedes;
+
+        }).catch(error => {
+            console.error('Erro:' + JSON.stringify(error));
+        }).finally(() => {
+            this.loadSpinner = false;
+        });
+
+        
+    }
+    fechaModais(event) {
+        this.ShowModalSucesso = event.detail.modalConfirmacaoReserva;
+        this.ShowModalEditarHospedeSucesso = event.detail.modalEditarHospedes;
     }
     getLabelBotao(){
         return this.labelBotao;
@@ -181,6 +228,10 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         this.Retorno = await validacaoReserva({
             entrada: paramEntrada, 
             isCommunity: this.comunidade
+        });
+
+        this.resgate = await obterPorIdCasoAndCheckinAndCheckout({
+            entrada: paramEntrada
         });
 
         if(this.Retorno == SUCESSO){

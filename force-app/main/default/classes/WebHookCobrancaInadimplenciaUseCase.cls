@@ -107,7 +107,7 @@ public class WebHookCobrancaInadimplenciaUseCase implements IWebHookActionUseCas
 
         c.EntitlementId = assunto.Direito__c;
         c.Comments = JSON.serialize(data);
-        c.RecordTypeId = ConfiguracaoEmpresaUtils.COBRANCA_RT;
+        c.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
         caseRepo.cadastrar(c);
         return c;
     }

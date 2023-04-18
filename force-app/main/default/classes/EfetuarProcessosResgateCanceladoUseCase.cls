@@ -80,7 +80,7 @@ public class EfetuarProcessosResgateCanceladoUseCase {
                 && 
                 resgate.Status__c == ResgatePickListsValues.CANCELADO 
                 &&
-                resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+                resgate.RecordTypeId == ResgateTipoDeRegistro.CONVERSAO;
         }
 
         private List<String> obterResgatesIds(List<Resgate__c> resgates) {
@@ -138,7 +138,7 @@ public class EfetuarProcessosResgateCanceladoUseCase {
         private Boolean cancelouResgateTipoConversao(Resgate__c resgate) {
             return this.OldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CANCELADO && 
             resgate.Status__c == ResgatePickListsValues.CANCELADO &&
-            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+            resgate.RecordTypeId == ResgateTipoDeRegistro.CONVERSAO;
         }
     }
 }

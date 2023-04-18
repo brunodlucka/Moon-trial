@@ -62,5 +62,5 @@ Valida se o número de CPF informado é válido.</description>
 		)
 	)	
 )</errorConditionFormula>
-    <errorMessage>O número de CPF informado é inválido.</errorMessage>
+    <errorMessage>O CPF deve ser válido e deve ter 8 caracteres numéricos.</errorMessage>
 </ValidationRule>

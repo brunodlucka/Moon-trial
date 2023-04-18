@@ -31,6 +31,11 @@
                         &nbsp;
                         <span>{hospedesAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {hospedesCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
                     </lightning-layout-item>
+                    <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4" class="slds-p-bottom_x-small">
+                        <lightning-icon icon-name="utility:event" size="small" class="iconeDestino"></lightning-icon>
+                        &nbsp;
+                        <span> {labels.telaDeResgateDiariasResumoEntrada}</span>
+                    </lightning-layout-item>
                 </lightning-layout>
             </lightning-layout-item>
             <br>
@@ -39,10 +44,13 @@
 
     <br>
     <br>
+
+    <!--
     <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
         <b>{labels.telaAlterarReservaMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
     </h3>
-    
+    -->
+
     <br>
     <br>
     <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
@@ -76,15 +84,27 @@
                         </div>
                     </th>
                     <th scope="col">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Selecionadas">
+                        <div class="slds-truncate slds-text-align_center tabelaHead" style="display: flex;" title="Diárias Selecionadas">
                             <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                            <span style="position:relative; top:-5px;"> <lightning-helptext icon-name="utility:info" content="Selecione as diárias para pagamento da sua reserva"></lightning-helptext></span>  
                         </div>
                     </th>
+
                     <th scope="col" class="larguraUltimaColuna">
-                        <div class="slds-truncate slds-text-align_center tabelaHead" title="Pontos equivalentes">
-                            <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
+                        <div class="slds-truncate slds-text-align_center tabelaHead"  style="display: flex;"  title="Diárias Necessárias"> 
+                            <b>{labels.telaDeAlterarReservaTabelaColunaDiariasNecessarias}</b>
+                            <span style="position:relative; top:-5px;"><lightning-helptext content="Número total de diárias que são necessárias para a confirmação da reserva. 
+                            O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
                         </div>
                     </th>
+                    <!--
+
+                        <th scope="col" class="larguraUltimaColuna">
+                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Pontos equivalentes">
+                                <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
+                            </div>
+                        </th>
+                    -->
                 </tr>
             </thead>
             <tbody class="corpoTabela">
@@ -132,9 +152,18 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Pontos Equivalentes">
-                            {assinaturaDTO.pontosEquivalentesPorAssinatura}
+                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Diárias necessárias" >
+                            {assinaturaDTO.totalDiariasNecessarias}
                         </td>
+
+
+                      
+                        <!--
+
+                            <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Pontos Equivalentes">
+                                {assinaturaDTO.pontosEquivalentesPorAssinatura}
+                            </td>
+                        -->
                     </tr>
                 </template>
 
@@ -145,8 +174,24 @@
                     <td></td>
                     <td></td>
                     <td></td>
+                    <!-- <td>
+                        <div class="slds-p-around_medium lgc-bg" style="display: flex;">      
+                            <span style="padding-top: 3px;  padding-right: 3px"> 
+                            <h3 class="textoInformativo">
+                                <b>{labels.telaDeResgateDiariasResumoInformativo}</b><br/>
+                                <b>{labels.telaDeResgateDiariasResumoInformativo2}</b>
+                            </h3>
+                            </span>
+                        </div>
+                    </td> -->
                     <td class="slds-cell-wrap">
-                        <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
+                        <h3 class="slds-text-align_center pontosTotais">
+                        
+                        <!--
+
+                            <b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
+                        -->
+                        </h3>
                         <br>
                         <h3 class="pontosInsuficientes slds-text-align_center" if:false={pontosSuficientesReserva}
                             data-id="pontos-Insuficientes-Reserva">
@@ -157,6 +202,8 @@
                             <b>{labels.telaAlterarReservaPontuacaoPontosSuficientes}</b>
                         </h3>
                     </td>
+
+
                 </tr>
                 <!-- tablet e desktop -->
 
@@ -165,7 +212,10 @@
 
         <!-- somente mobile -->
         <div class="slds-hide_medium slds slds-p-top_medium" style="width: 100%;">
-            <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
+            <!--
+
+                <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
+            -->
             <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small" if:false={pontosSuficientesReserva}
                 data-id="pontos-Insuficientes-Reserva">
                 <b>{labels.telaAlterarReservaPontuacaoPontosInsuficientes}</b>

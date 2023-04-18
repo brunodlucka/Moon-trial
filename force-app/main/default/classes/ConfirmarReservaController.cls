@@ -8,7 +8,7 @@
 public without sharing class ConfirmarReservaController 
 {
     @AuraEnabled
-    public static String validacaoReserva(EntradaDTO entrada, Boolean isCommunity)
+    public static String validacaoReserva(EntradaDTO entrada, Boolean isCommunity, Date dataDeCheckIn)
     {
         AssetRepository ativoRepository = new AssetRepository();
         CaseRepository casoRepository = new CaseRepository();
@@ -35,7 +35,7 @@ public without sharing class ConfirmarReservaController
             }
             
             Set<Id> setIdAssSelecionadas = new Set<Id>();
-            for(AggregateResult ativos: ativoRepository.obterDisponiveisPorAssinaturaGroupBy(mapAssinaturasDiarias.keySet()))
+            for(AggregateResult ativos: ativoRepository.obterDisponiveisPorAssinaturaGroupBy(mapAssinaturasDiarias.keySet(), dataDeCheckIn))
             {
                 Integer totalDiariasAtivos = (Integer) ativos.get('totalDiarias');
                 Id idAssinatura = (Id) ativos.get('SBQQ__CurrentSubscription__c');
@@ -139,6 +139,13 @@ public without sharing class ConfirmarReservaController
         }
         
         return 'SUCESSO';
+    }
+
+    @AuraEnabled
+    public static Resgate__c obterPorIdCasoAndCheckinAndCheckout(EntradaDTO entrada)
+    {
+        return new ResgateRepository().obterPorIdCasoAndCheckinAndCheckout(entrada.idDoCaso, Date.parse(entrada.dataDeCheckIn), Date.parse(entrada.dataDeCheckOut));
+
     }
 
     //DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022

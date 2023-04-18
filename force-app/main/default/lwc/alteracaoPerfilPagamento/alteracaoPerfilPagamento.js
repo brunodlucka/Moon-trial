@@ -373,6 +373,10 @@ onlyNumericAllowed(event) {
     }
 
     validaAgencia(event) {
+        if (event.target.value.endsWith('-')) {
+            event.target.value = event.target.value.replace('-', '');
+        }
+        
         const agencia = event.target.value;
         const divAgencia = this.template.querySelector('.divAgencia');
         const erroAgencia = this.template.querySelector('.erroAgencia');
@@ -392,6 +396,10 @@ onlyNumericAllowed(event) {
     }
 
     validaContaCorrente(event) {
+        if (event.target.value.endsWith('-')) {
+            event.target.value = event.target.value.replace('-', '');
+        }
+
         const conta = event.target.value;
         const divConta = this.template.querySelector('.divConta');
         const erroConta = this.template.querySelector('.erroConta');
@@ -409,4 +417,11 @@ onlyNumericAllowed(event) {
             $(erroConta).hide();
         }
     }    
+
+    removeHifen(event) {
+        let value = event.target.value;
+        if (event.keyCode === 8 && value.endsWith('-')) {
+            event.target.value = value.replace('-', '');
+        }
+    }
 }

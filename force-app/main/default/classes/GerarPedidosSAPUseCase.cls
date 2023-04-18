@@ -38,8 +38,8 @@ public class GerarPedidosSAPUseCase {
     private Boolean concluiuResgate(Resgate__c resgate, Map<Id, Resgate__c> oldRecordMap) {
         return oldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CONCLUIDO &&
             resgate.Status__c == ResgatePickListsValues.CONCLUIDO &&
-            (resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT || 
-            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT);
+            (resgate.RecordTypeId == ResgateTipoDeRegistro.CONVERSAO || 
+            resgate.RecordTypeId == ResgateTipoDeRegistro.RESSARCIMENTO);
     }
 
 
@@ -328,7 +328,7 @@ public class GerarPedidosSAPUseCase {
         }
 
         private Boolean isRessarcimento(Resgate__c resgate) {
-            return resgate.RecordTypeId == ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT;
+            return resgate.RecordTypeId == ResgateTipoDeRegistro.RESSARCIMENTO;
         }
     }
 }
