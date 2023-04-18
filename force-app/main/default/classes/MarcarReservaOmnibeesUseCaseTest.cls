@@ -52,6 +52,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
                 Status = 'Disponível',
                 Name = 'Diária disponível ' + indice,
                 SBQQ__CurrentSubscription__c = idDaAssinatura
+                //Data_Validade_Fim__c = Date.Today().addDays(5)
             );
 
             ativos.add(ativo);
@@ -341,17 +342,23 @@ public class MarcarReservaOmnibeesUseCaseTest {
 
         List<Asset> ativos = obterAtivos();
         System.debug('GABRIEL >>>>>>> ATIVOS NA CLASSE DE TESTE APOS A MARCACAO >>>>>> ' + ativos);
-
+        
         Resgate__c resgate = obterResgate();
 
         Date dataDeCheckIn = Date.today().addDays(5);
         Date dataDeCheckOut = Date.today().addDays(12);
 
+        
+
         Integer quantidadeDeDiarias = dataDeCheckIn.daysBetween(dataDeCheckOut);
 
         System.assertEquals(quantidadeDeDiarias, ativos.size());
+        System.debug('QUANTIDADE DE DIARIAS: '+ativos.size());
+
+        
 
         for (Asset ativo : ativos) {
+           
             System.assertEquals('Reservado', ativo.Status);
             System.assertEquals(resgate.Id, ativo.Resgate__c);
             System.assertEquals(Date.today(), ativo.Data_de_Utilizacao__c);
@@ -535,7 +542,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
     }
 
     private static List<Asset> obterAtivos () {
-        return [SELECT Id, Status, Resgate__c, Data_de_Utilizacao__c, SBQQ__CurrentSubscription__c FROM Asset];
+        return [SELECT Id, Status, Resgate__c, Data_de_Utilizacao__c, Data_Validade_Fim__c, SBQQ__CurrentSubscription__c FROM Asset];
     }
 
     private static Administracao_Hotelaria__c obterHotel () {

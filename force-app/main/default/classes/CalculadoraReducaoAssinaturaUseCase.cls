@@ -31,7 +31,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularCredito() {
-        this.resultado.credito = this.fatura.valorPago;
+        this.resultado.credito = this.fatura.valorPago / this.diariasContratadas() * this.diariasAlteradas;
     }
 
     protected override void calcularNovaMensalidadeTotal() {

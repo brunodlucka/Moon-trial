@@ -234,6 +234,8 @@ public class AssetRepositoryTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Set<Id> setIdAssinaturas = new Set<Id>{assinatura.Id};
 
+
+
         Test.startTest();
         List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
         List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);

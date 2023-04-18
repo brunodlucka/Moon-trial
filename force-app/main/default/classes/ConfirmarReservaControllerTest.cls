@@ -40,7 +40,12 @@ public class ConfirmarReservaControllerTest
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId);
 
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
-        List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(true, 5, conta, produto, assinatura);
+        List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(false, 5, conta, produto, assinatura);
+        /*for (Asset ativo:lstAtivos) {
+            ativo.Data_Validade_Fim__c = Date.Today().addDays(1);
+        }
+
+        insert lstAtivos;*/
 
         insert MarcarReservaOmnibeesCalloutFixtures.criarConfiguracaoCriarReservaDeHotelOmnibees();
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();

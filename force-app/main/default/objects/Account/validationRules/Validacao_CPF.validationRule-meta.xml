@@ -56,6 +56,5 @@ VALUE(MID(Numero_do_Documento_1__c,9,1))*3+
 VALUE(MID(Numero_do_Documento_1__c,10,1))*2,11),11),10)=
 VALUE(MID(Numero_do_Documento_1__c,11,1)))))
 ))</errorConditionFormula>
-    <errorDisplayField>Numero_do_Documento_1__c</errorDisplayField>
-    <errorMessage>CPF inválido!</errorMessage>
+    <errorMessage>O CPF deve ser válido e deve ter 8 caracteres numéricos.</errorMessage>
 </ValidationRule>

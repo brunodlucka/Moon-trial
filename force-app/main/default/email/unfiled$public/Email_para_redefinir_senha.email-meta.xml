@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>11/04/2023 - Leonardo Barão - Email enviado para redefinição de senha</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email para redefinir senha</name>
+    <style>freeForm</style>
+    <subject>[Montreal Viagens] Redefinição de senha</subject>
+    <textOnly>Olá, {!Receiving_User.FirstName},
+
+Você solicitou redefinição da sua senha da Comunidade de Clientes, clique no botão abaixo para redefinir.
+
+{!Community_Url}
+
+Obrigado,
+{!Organization.Name}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

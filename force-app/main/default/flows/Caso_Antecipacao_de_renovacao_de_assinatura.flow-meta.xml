@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
-        <locationX>1025</locationX>
-        <locationY>326</locationY>
+        <locationX>1097</locationX>
+        <locationY>278</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -25,8 +25,8 @@
     <actionCalls>
         <name>Efetuar_Antecipacao_de_Renovacao</name>
         <label>Efetuar Antecipação de Renovação</label>
-        <locationX>348</locationX>
-        <locationY>1526</locationY>
+        <locationX>248</locationX>
+        <locationY>1478</locationY>
         <actionName>AnteciparRenovacaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -68,8 +68,8 @@
     <decisions>
         <name>Cliente_adimplente</name>
         <label>Cliente adimplente?</label>
-        <locationX>1025</locationX>
-        <locationY>446</locationY>
+        <locationX>1097</locationX>
+        <locationY>398</locationY>
         <defaultConnector>
             <targetReference>Obter_contrato_pai</targetReference>
         </defaultConnector>
@@ -93,8 +93,8 @@
     <decisions>
         <name>Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
-        <locationX>777</locationX>
-        <locationY>686</locationY>
+        <locationX>825</locationX>
+        <locationY>638</locationY>
         <defaultConnector>
             <targetReference>Tela_nao_ha_assinaturas_elegiveis</targetReference>
         </defaultConnector>
@@ -118,8 +118,8 @@
     <decisions>
         <name>Ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas?</label>
-        <locationX>546</locationX>
-        <locationY>926</locationY>
+        <locationX>545</locationX>
+        <locationY>878</locationY>
         <defaultConnector>
             <targetReference>Tela_ha_oportunidades_abertas</targetReference>
         </defaultConnector>
@@ -143,8 +143,8 @@
     <decisions>
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
-        <locationX>158</locationX>
-        <locationY>1749</locationY>
+        <locationX>446</locationX>
+        <locationY>1718</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -168,8 +168,8 @@
     <decisions>
         <name>Ocorreu_excecao</name>
         <label>Ocorreu exceção?</label>
-        <locationX>348</locationX>
-        <locationY>1646</locationY>
+        <locationX>248</locationX>
+        <locationY>1598</locationY>
         <defaultConnector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </defaultConnector>
@@ -224,7 +224,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -237,8 +237,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_assinaturas_renovaveis</name>
         <label>Obter assinaturas renováveis</label>
-        <locationX>777</locationX>
-        <locationY>566</locationY>
+        <locationX>825</locationX>
+        <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ha_assinaturas_elegiveis</targetReference>
@@ -279,6 +279,13 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
                 <booleanValue>true</booleanValue>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__RenewalQuantity__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <sortField>SBQQ__EndDate__c</sortField>
@@ -288,8 +295,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>1025</locationX>
-        <locationY>206</locationY>
+        <locationX>1097</locationX>
+        <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Consulta_de_adimplencia</targetReference>
@@ -309,8 +316,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
-        <locationX>1272</locationX>
-        <locationY>566</locationY>
+        <locationX>1370</locationX>
+        <locationY>518</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_cliente_inadimplente</targetReference>
@@ -337,8 +344,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_oportunidades_abertas</name>
         <label>Obter oportunidades abertas</label>
-        <locationX>546</locationX>
-        <locationY>806</locationY>
+        <locationX>545</locationX>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ha_oportunidades_abertas</targetReference>
@@ -379,8 +386,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_pricebook_de_renovacao</name>
         <label>Obter pricebook de renovação</label>
-        <locationX>348</locationX>
-        <locationY>1166</locationY>
+        <locationX>248</locationX>
+        <locationY>1118</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook_entry</targetReference>
@@ -407,8 +414,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <recordLookups>
         <name>Obter_pricebook_entry</name>
         <label>Obter pricebook entry</label>
-        <locationX>348</locationX>
-        <locationY>1286</locationY>
+        <locationX>248</locationX>
+        <locationY>1238</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_de_Double_check</targetReference>
@@ -436,8 +443,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Antecipacao_nao_concluida</name>
         <label>Antecipação não concluída</label>
-        <locationX>527</locationX>
-        <locationY>1735</locationY>
+        <locationX>50</locationX>
+        <locationY>1718</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -453,8 +460,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
-        <locationX>1272</locationX>
-        <locationY>686</locationY>
+        <locationX>1370</locationX>
+        <locationY>638</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -470,8 +477,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_de_antecipacao_concluida</name>
         <label>Antecipação concluída</label>
-        <locationX>50</locationX>
-        <locationY>1965</locationY>
+        <locationX>314</locationX>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -487,8 +494,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_de_Double_check</name>
         <label>Double-check</label>
-        <locationX>348</locationX>
-        <locationY>1406</locationY>
+        <locationX>248</locationX>
+        <locationY>1358</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -508,8 +515,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_de_erro_na_consulta_de_adimplencia</name>
         <label>Erro na consulta de adimplência</label>
-        <locationX>1536</locationX>
-        <locationY>446</locationY>
+        <locationX>1634</locationX>
+        <locationY>398</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -525,8 +532,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_de_escolha_de_assinatura_para_renovacao</name>
         <label>Escolha de assinatura para renovação</label>
-        <locationX>348</locationX>
-        <locationY>1046</locationY>
+        <locationX>248</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -593,8 +600,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas</label>
-        <locationX>744</locationX>
-        <locationY>1046</locationY>
+        <locationX>842</locationX>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -610,8 +617,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_nao_ha_assinaturas_elegiveis</name>
         <label>Não há assinaturas elegíveis</label>
-        <locationX>1008</locationX>
-        <locationY>806</locationY>
+        <locationX>1106</locationX>
+        <locationY>758</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -627,8 +634,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
     <screens>
         <name>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</name>
         <label>Solicitação de antecipação criada com sucesso</label>
-        <locationX>263</locationX>
-        <locationY>1969</locationY>
+        <locationX>578</locationX>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -642,8 +649,8 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>899</locationX>
-        <locationY>48</locationY>
+        <locationX>971</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
         </connector>

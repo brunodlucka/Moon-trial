@@ -187,6 +187,7 @@
 
     .larguraUltimaColuna {
         width: fit-content;
+        padding-right: 485px;
     }
 
     .negritoMobile {

@@ -4,7 +4,7 @@
  * @Data: 06/12/2021
  */
 
-public class AssetRepository extends AbstractRepository {
+ public class AssetRepository extends AbstractRepository {
 
     public List<Asset> obterPor(List<Id> assinaturaIds) {
         return [SELECT Id,
