@@ -364,5 +364,18 @@
                 WHERE SBQQ__CurrentSubscription__c IN :lstAssinaturasId 
                 AND Ativo_Prorrogado__c = true];
     }
+
+    public List<Asset> obterResgatesParaGerarPedidoDeVenda(Date dataMinimaDeValidacao) {
+        return [SELECT Resgate__r.Name
+                FROM Asset 
+                WHERE Resgate__c != NULL
+                AND (Resgate__r.CriadoNoSAP__c = false OR DocEntry__c = NULL)
+                AND Resgate__r.Administracao_Hotelaria__r.Name != NULL
+                AND Resgate__r.Check_out__c <=: dataMinimaDeValidacao
+                AND Resgate__r.RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                AND Resgate__r.Legado__c = false
+                AND (Resgate__r.Status__c = 'Utilizado' OR(Resgate__r.Status__c = 'Cancelado' AND Resgate__r.CancelamentoComMulta__c=true))
+                ORDER BY Resgate__r.Name];
+    }
     
 }
