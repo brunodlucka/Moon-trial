@@ -268,12 +268,9 @@ export default class PaginaAceite extends LightningElement {
 
         if (this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO) {
             try {
-                console.log('Iniciando tokenização:');
                 let response = await tokenizarCartaoDeCredito(this.dadosPagina, this.spinner, this);
                 this.dadosPagina.paymentProfileToken = response.payment_profile.gateway_token;
-                console.log('finalizou tokenização fora do catch');
             } catch (error) {
-                console.log('finalizou tokenização dentro do catch');
                 this.inserirMascaras();
                 this.spinner.mostrarSpinner = false;
                 return;
