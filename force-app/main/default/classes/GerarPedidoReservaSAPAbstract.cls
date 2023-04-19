@@ -11,7 +11,6 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected SubscriptionRepository assinaturaRepo;
     protected ResgateRepository resgateRepo;
     protected Log log;
-    protected List<Resgate__c> resgatesAAtualizar;
 
     protected PedidoSAPCallout pedidoSAPCallout;
     protected final String COSTING_CODE_VENDA = '11212200';
@@ -32,7 +31,6 @@ public abstract class GerarPedidoReservaSAPAbstract {
         this.resgateRepo = new ResgateRepository();
         this.assetRepo = new AssetRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(log);
-        this.resgatesAAtualizar = new List<Resgate__c>();
     }
 
     public abstract void executar();

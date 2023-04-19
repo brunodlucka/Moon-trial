@@ -5,8 +5,11 @@
  */
 public class GerarPedidoVendaReservaSAPUseCase extends GerarPedidoReservaSAPAbstract {
 
+    private List<Asset> ativosAAtualizar;
+
     public GerarPedidoVendaReservaSAPUseCase(List<Resgate__c> resgates) {
         super(resgates);
+        this.ativosAAtualizar = new List<Asset>();
     }
 
     public override void executar() {
@@ -19,8 +22,8 @@ public class GerarPedidoVendaReservaSAPUseCase extends GerarPedidoReservaSAPAbst
             
             this.log.salvar();
 
-            if (!this.resgatesAAtualizar.isEmpty()) {
-                this.resgateRepo.atualizar(this.resgatesAAtualizar);
+            if (!this.ativosAAtualizar.isEmpty()) {
+                this.assetRepo.atualizar(this.ativosAAtualizar);
             }
 
         } catch (Exception ex) {
@@ -29,7 +32,6 @@ public class GerarPedidoVendaReservaSAPUseCase extends GerarPedidoReservaSAPAbst
     }    
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
-        Boolean criouTodosOsPedidos = true;
         Integer AgreementRowNumber = 1;
 
         Account conta = contaRepo.obterPorId(resgate.Conta__c);
@@ -45,17 +47,16 @@ public class GerarPedidoVendaReservaSAPUseCase extends GerarPedidoReservaSAPAbst
 
             this.log.setResgateId(resgate.Id);
 
-            if(!pedido.pedidoCriado()) {
-                criouTodosOsPedidos = false;
-                break;
+            System.debug('Assinatura para atualizar: ' + assinatura.Name);
+            for (Asset ativo : ativosPorAssinatura) {
+                Asset ativoAAtualizar = new Asset(Id = ativo.Id);
+                ativoAAtualizar.DocEntry__c = pedido.DocEntry;
+                System.debug('Ativo para atualizar: ' + ativoAAtualizar);
+                this.ativosAAtualizar.add(ativoAAtualizar);
             }
 
             AgreementRowNumber += 1;
         }
-
-        Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
-        resgateAAtualizar.CriadoNoSAP__c = criouTodosOsPedidos; //Verificar o campo de retorno do SAP
-        this.resgatesAAtualizar.add(resgateAAtualizar);
     }
 
     private PedidoSAPCallout.Pedido montarPedidoDeVenda(Account conta, SBQQ__Subscription__c assinatura, Resgate__c resgate, List<Asset> ativosPorAssinatura, Integer AgreementRowNumber) {

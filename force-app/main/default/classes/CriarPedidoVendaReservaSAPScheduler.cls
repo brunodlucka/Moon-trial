@@ -5,7 +5,7 @@ global class CriarPedidoVendaReservaSAPScheduler implements Database.Batchable<S
     ResgateRepository resgateRepo = new ResgateRepository();
     AssetRepository ativoRepo = new AssetRepository();
 
-    Set<String> setResgates = new Set<String>();
+    Set<Id> setResgatesId = new Set<Id>();
 
     global void execute(SchedulableContext sc) {
         System.debug('SchedulableContext ');
@@ -20,10 +20,10 @@ global class CriarPedidoVendaReservaSAPScheduler implements Database.Batchable<S
         ativos = ativoRepo.obterResgatesParaGerarPedidoDeVenda(dataDeValidacao);
 
         for (Asset ativo : ativos) {
-            setResgates.add(ativo.Resgate__r.Name);
+            setResgatesId.add(ativo.Resgate__c);
         }
 
-        resgates = resgateRepo.obterResgateDeReservasMontrealParaGerarPedidoDeVenda(setResgates);
+        resgates = resgateRepo.obterResgateDeReservasMontrealParaGerarPedidoDeVenda(setResgatesId);
 
         System.debug('diasArmazenamento ' + diasArmazenamento);
         System.debug('dataDeValidacao ' + dataDeValidacao);

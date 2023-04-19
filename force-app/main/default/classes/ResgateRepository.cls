@@ -177,7 +177,7 @@ public class ResgateRepository extends AbstractRepository {
     }
 
     // Query utilizada para gerar os pedidos de venda, baseado numa lista de resgates populado pelo método obterResgatesParaGerarPedidoDeVenda da classe AssetRepository
-    public List<Resgate__c> obterResgateDeReservasMontrealParaGerarPedidoDeVenda(Set<String> setResgates) {
+    public List<Resgate__c> obterResgateDeReservasMontrealParaGerarPedidoDeVenda(Set<Id> setResgatesId) {
         return [SELECT Id,
                     Name,
                     Caso__c,
@@ -204,7 +204,7 @@ public class ResgateRepository extends AbstractRepository {
                     Pontuacao_da_reserva__c,
                     RecordTypeId
             FROM Resgate__c 
-            WHERE Name IN: setResgates];
+            WHERE Id IN: setResgatesId];
     }
 
     // Query utilizada para integrar os pedidos de venda e compra baseado num Set de números de reserva, utilizado pelo script de execução manual

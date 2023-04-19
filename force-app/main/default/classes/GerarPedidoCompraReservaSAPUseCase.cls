@@ -5,8 +5,11 @@
  */
 public class GerarPedidoCompraReservaSAPUseCase extends GerarPedidoReservaSAPAbstract {
 
+    private List<Resgate__c> resgatesAAtualizar;
+
     public GerarPedidoCompraReservaSAPUseCase(List<Resgate__c> resgates) {
         super(resgates);
+        this.resgatesAAtualizar = new List<Resgate__c>();
     }
 
     public override void executar() {
@@ -39,7 +42,7 @@ public class GerarPedidoCompraReservaSAPUseCase extends GerarPedidoReservaSAPAbs
 
         this.log.setResgateId(resgate.Id);
 
-        if (!pedido.pedidoCriado()) {
+        if (pedido.pedidoCriado()) {
             Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
             resgateAAtualizar.CriadoNoSAP__c = true;
             this.resgatesAAtualizar.add(resgateAAtualizar);
