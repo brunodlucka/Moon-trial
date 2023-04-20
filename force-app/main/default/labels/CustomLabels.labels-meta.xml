@@ -1,11 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaDeAlterarReservaTabelaColunaDiariasNecessarias</fullName>
+        <fullName>telaDeResgateDiariasMensagemUpgrade</fullName>
         <categories>Omnibees</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Alterar Reserva - Tabela - Coluna Diárias necessárias</shortDescription>
-        <value>Diárias Necessárias</value>
+        <shortDescription>Componente Tela de Resgate - Upgrade</shortDescription>
+        <value>Caso não tenha a quantidade suficiente, adicione mais diárias na sua assinatura ou entre em contato com nossa central de atendimento para fazer o upgrade total ou parcial do plano.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasPagamento</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Pagamento em pontos</shortDescription>
+        <value>Selecione as diárias para usar na reserva:</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTitulo</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
+        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva:</value>
+    </labels>
+    <labels>
+        <fullName>txtTituloConfiraDadosDaReserva</fullName>
+        <categories>Voucher de Reserva</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto de conferir dados da reserva</shortDescription>
+        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva::</value>
     </labels>
 </CustomLabels>

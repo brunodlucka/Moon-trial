@@ -22,6 +22,7 @@ import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
+import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
 
 
 export default class TelaDeResgateDiarias extends LightningElement
@@ -58,6 +59,8 @@ export default class TelaDeResgateDiarias extends LightningElement
     pontosEquivalentesTotais = 0;
     pontosEquivalentesTotaisFormatado;
     totalDiariasNecessarias = 0;
+    horarioCheckInFormatado;
+    horarioCheckOutFormatado;
     labels =
     {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento,
@@ -68,7 +71,7 @@ export default class TelaDeResgateDiarias extends LightningElement
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel,
-        telaDeResgateDiariasTabelaColunaDiariasNecessarias
+        telaDeResgateDiariasTabelaColunaDiariasNecessarias, telaDeResgateDiariasMensagemUpgrade
 
      };
 
@@ -81,6 +84,8 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.inserirHospedesEQuartos();
             this.posicionarComponenteNaTela();  
             this.buscarDiariasNecessariasAoIniciar();   
+            this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);
+            this.horarioCheckOutFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckOut);
         }
         catch(error) {
             toastErro('Erro inesperado', this, error);
@@ -333,7 +338,35 @@ export default class TelaDeResgateDiarias extends LightningElement
                 assinatura.totalDiariasNecessarias = 0;
             }
         });       
-    }     
+    }  
+    
+    formatarHoraEmPtBr(hora) {
+        const splitTime = hora.split(" ");
+        const splitTime2 = splitTime[0].split(':');
+        const abreviacao = splitTime[1];
+
+        let horaSemMinutos = splitTime2[0];
+        let intHoraSemMinutos = parseInt(horaSemMinutos);
+        let minutos = splitTime2[1];
+
+        let horaFormatada;
+
+        if(this.estaAntesDoMeioDia(abreviacao)) {
+            if(intHoraSemMinutos == 12) {
+                horaFormatada = '00' + ':' + minutos;
+                return horaFormatada;
+            }
+            horaFormatada = horaSemMinutos + ':' + minutos;
+            return horaFormatada;
+        }
+
+        if(intHoraSemMinutos == 12) {
+            horaFormatada = intHoraSemMinutos + ':' + minutos;
+            return horaFormatada;
+        }
+        horaFormatada = (intHoraSemMinutos + 12) + ':' + minutos;
+        return horaFormatada;
+    }
     
 
 }
