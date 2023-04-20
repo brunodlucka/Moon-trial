@@ -4,7 +4,7 @@
     <active>true</active>
     <description>08/02/2023 - Rafaela Silva
 Validação de max de caracteres para geração de boletos na Vindi.</description>
-    <errorConditionFormula>AND (NOT(ISNULL(BillingPostalCode )),
+    <errorConditionFormula>AND (NOT( ISBLANK(BillingPostalCode )),
 LEN(BillingPostalCode ) &lt;&gt; 8, OR(ISNEW(),ISCHANGED(BillingPostalCode)))</errorConditionFormula>
     <errorMessage>O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.</errorMessage>
 </ValidationRule>
