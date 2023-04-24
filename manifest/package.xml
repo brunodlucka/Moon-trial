@@ -15,5 +15,13 @@
 		<members>TelaDeResgateDiariasControllerTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>Account.Validacao_Endereco_CEP_Vindi</members>
+		<members>Account.Validacao_Endereco_Cidade_Vindi</members>
+		<members>Account.Validacao_Endereco_Estado_Vindi</members>
+		<members>Account.Validacao_Endereco_Pais_Vindi</members>
+		<members>Account.Validacao_Endereco_Rua_Vindi</members>
+		<name>ValidationRule</name>
+	</types>
 	<version>55.0</version>
 </Package>
