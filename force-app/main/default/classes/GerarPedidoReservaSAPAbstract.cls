@@ -40,8 +40,10 @@ public abstract class GerarPedidoReservaSAPAbstract {
     protected Set<Id> obterAssinaturaIds(List<Asset> ativos) {
         Set<Id> ids = new Set<Id>();
         for(Asset ativo : ativos) {
-            Id assinaturaId = ativo.SBQQ__CurrentSubscription__c;
-            ids.add(assinaturaId);
+            if (String.isEmpty(ativo.DocEntry__c)) {
+                Id assinaturaId = ativo.SBQQ__CurrentSubscription__c;
+                ids.add(assinaturaId);
+            }
         }
         return ids;
     }

@@ -34,18 +34,25 @@ public class GerarPedidoCompraReservaSAPUseCase extends GerarPedidoReservaSAPAbs
     protected override void gerarPedidosDo(Resgate__c resgate) {
         List<Asset> ativos = assetRepo.obterPorResgates(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
-        Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
-        List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
-        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
 
-        pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
+        // se tiver assinatura sem DocEntry, aborta o processo para pedido de compra
+        if (assinaturaIds.size() == 0 && ativos.size() > 0) {
+            Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
+            List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(diariasUtilizadasPorAssinaturaIdMap.keySet());
+            PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
+    
+            pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
+    
+            this.log.setResgateId(resgate.Id);
 
-        this.log.setResgateId(resgate.Id);
-
-        if (pedido.pedidoCriado()) {
-            Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
-            resgateAAtualizar.CriadoNoSAP__c = true;
-            this.resgatesAAtualizar.add(resgateAAtualizar);
+            System.debug('Resgate para criar PC: ' + resgate.Name +  
+                         ' DocEntry: ' + pedido.DocEntry);
+    
+            if (pedido.pedidoCriado()) {
+                Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
+                resgateAAtualizar.CriadoNoSAP__c = true;
+                this.resgatesAAtualizar.add(resgateAAtualizar);
+            }
         }
     }
 

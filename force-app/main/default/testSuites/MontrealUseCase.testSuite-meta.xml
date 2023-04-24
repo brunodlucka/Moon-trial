@@ -60,7 +60,8 @@
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
-    <testClassName>GerarPedidoReservaSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>

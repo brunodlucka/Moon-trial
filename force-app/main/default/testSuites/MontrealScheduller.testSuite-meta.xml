@@ -6,14 +6,13 @@
     <testClassName>CancelamentoInvoluntarioSchedulerTest</testClassName>
     <testClassName>ConsultaAdimplenciaVindiSchedulerTest</testClassName>
     <testClassName>CriarOppRenovacaoSchedulerTest</testClassName>
-    <testClassName>CriarPedidoReservaSAPSchedulerTest</testClassName>
+    <testClassName>CriarPedidoCompraReservaSAPSchedulerTest</testClassName>
+    <testClassName>CriarPedidoVendaReservaSAPSchedulerTest</testClassName>
     <testClassName>CriarSBQQQuoteRenovacaoSchedulerTest</testClassName>
     <testClassName>ExcluirLogsSchedulerTest</testClassName>
     <testClassName>ExecutarBatchSincronizacaoAdmHotelTest</testClassName>
     <testClassName>ExpirarDiariasVencidasSchedulerTest</testClassName>
     <testClassName>GanharOportunidadeRenovacaoSchedulerTest</testClassName>
-    <testClassName>AgendarSincronizacaoHotelariaTest</testClassName>
     <testClassName>BatchEmailAmenidadesHoteisTest</testClassName>
     <testClassName>BatchSincronizacaoHoteisSAPTest</testClassName>
-    <testClassName>ExecutarSincronizacaoHotelariaTest</testClassName>
 </ApexTestSuite>

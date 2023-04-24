@@ -47,11 +47,13 @@ public class GerarPedidoVendaReservaSAPUseCase extends GerarPedidoReservaSAPAbst
 
             this.log.setResgateId(resgate.Id);
 
-            System.debug('Assinatura para atualizar: ' + assinatura.Name);
+            System.debug('Resgate para criar PV: ' + resgate.Name + 
+                         ' Assinatura: ' + assinatura.Name + 
+                         ' DocEntry: ' + pedido.DocEntry);
+
             for (Asset ativo : ativosPorAssinatura) {
                 Asset ativoAAtualizar = new Asset(Id = ativo.Id);
                 ativoAAtualizar.DocEntry__c = pedido.DocEntry;
-                System.debug('Ativo para atualizar: ' + ativoAAtualizar);
                 this.ativosAAtualizar.add(ativoAAtualizar);
             }
 
