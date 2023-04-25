@@ -74,6 +74,14 @@
                                     {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos}
                                     {labels.telaDeResgateDiariasPalavraQuartos}</span>
                             </lightning-layout-item>
+
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
+                                large-device-size="4" class="slds-p-bottom_x-small">
+                                <lightning-icon icon-name="utility:event" size="small" class="iconeDestino">
+                                </lightning-icon>
+                                &nbsp;
+                                <span>Entrada a partir das {horarioCheckInFormatado} e saída até às {horarioCheckOutFormatado}</span>
+                            </lightning-layout-item>
                             <!--<lightning-layout-item size="12" small-device-size="12" medium-device-size="4"
                                 large-device-size="4" class="slds-p-bottom_x-small">
                                 <lightning-icon icon-name="utility:event" size="small" class="iconeDestino">
@@ -129,9 +137,10 @@
                                     </div>
                                 </th>
                                 <th scope="col">
-                                    <div class="slds-truncate slds-text-align_center tabelaHead" style="display: flex;"
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
                                         title="Diárias Selecionadas">
                                         <b>{labels.telaDeResgateDiariasTabelaColunaDiariasSelecionadas}</b>
+                                        <span style="position:relative; top:-5px;"><lightning-helptext content="Selecione as diárias para pagamento da sua reserva."></lightning-helptext></span>
                                     </div>
                                 </th>
                                 
@@ -152,8 +161,8 @@
                                     O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
                                 </div>
                             </th>
-                            </tr>
-                        </thead>
+                        </tr>
+                    </thead>
                         <tbody class="corpoTabela">
                             <template for:each={assinaturasAtivasDTO.listaAssinaturas} for:item="assinaturaDTO">
                                 <tr key={assinaturaDTO.Id} class="slds-hint-parent ">
@@ -274,6 +283,13 @@
 
                 </div>
                 <br>
+                <br>
+                <div>
+                    <h3 class="slds-text-align_center">
+                        <b>{labels.telaDeResgateDiariasMensagemUpgrade}</b>
+                    </h3>
+                    <hr>
+                </div>
                 <div class="slds-form-element centralizacaoTextoBotao">
                     <div class="slds-form-element__control">
                         <div class="slds-checkbox">
