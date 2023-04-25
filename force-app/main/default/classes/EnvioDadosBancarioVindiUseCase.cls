@@ -115,7 +115,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         ClienteVindiCallOut.Customer customer = customerResponse.obterPrimeiroCliente();
         if(clienteCadastradoNaVindi(customer)) {
             customer.preencherIdClienteVindiNa(this.account);
-            customerResponse = clienteVindiCallout.atualizar(newCustomer(this.account));
+            customerResponse = clienteVindiCallout.atualizar(updateCustomer(this.account, customer));
 
             if(customerResponse.customer != null)
                 customerResponse.customer.preencherIdsDeTelefoneNa(this.account);
@@ -141,6 +141,28 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         
         return cliente;
     }
+
+    public ClienteVindiCallOut.Customer updateCustomer(Account account, ClienteVindiCallOut.Customer customerVindi){
+        ClienteVindiCallOut.Customer cliente = new ClienteVindiCallOut.Customer();
+        cliente.converterDa(account);
+
+        if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.BANCO_DO_BRASIL)
+            cliente.metadata.operacaoBB = String.isNotEmpty(customerVindi?.metadata?.operacaoBB) ? customerVindi.metadata.operacaoBB : account.Numero_do_Documento_1__c.leftPad(18, '0');
+        else if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.CAIXA) {
+            cliente.metadata.operacaoCaixa = this.parametrosProcesso.codigoOperacao;
+            cliente.metadata.operacaoCaixaReference = String.isNotEmpty(customerVindi?.metadata?.operacaoCaixaReference) ? customerVindi.metadata.operacaoCaixaReference : account.Numero_do_Documento_1__c.leftPad(25, '0');
+        } else if (this.parametrosProcesso.banco == ContratoPaiPickListsValues.BRADESCO) {
+            if (String.isNotEmpty(customerVindi?.metadata?.operacaoBradesco)) {
+                cliente.metadata.operacaoBradesco = customerVindi.metadata.operacaoBradesco;
+                this.parametrosProcesso.incrementaCodigoOptanteBradesco = false;
+            } else {
+                cliente.metadata.operacaoBradesco = this.parametrosProcesso.codigoOptanteBradescoUseCase.obterCodigoOptanteBradesco().leftPad(7, '0');
+                this.parametrosProcesso.incrementaCodigoOptanteBradesco = true;
+            }
+        }
+
+        return cliente;
+    }    
 
     protected virtual void obterObjetosDoProcesso() {
         this.quote = this.quoteRepo.obterPorId(parametrosProcesso.quoteId);
@@ -168,6 +190,8 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         public String banco {get; set;}
         public String dataVencimentoDebitoConta {get; set;}
         public String codigoOperacao { get; set; }
+        public Boolean incrementaCodigoOptanteBradesco { get; set; }
+        public CodigoOptanteBradescoUseCase codigoOptanteBradescoUseCase { get; set; }
         /*Débito Conta */
 
         public String quoteId {get; set;}

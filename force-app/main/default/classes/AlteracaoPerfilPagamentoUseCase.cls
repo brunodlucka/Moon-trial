@@ -2,6 +2,8 @@ public class AlteracaoPerfilPagamentoUseCase {
     private ContratoPaiRepository contratoPaiRepo;
     private AccountRepository accountRepo;
     private PerfilPagamentoVindiCallOut perfilPagamentoVindiCallOut;
+    private ClienteVindiCallout clienteVindiCallout;
+    private AssinaturaVindiCallout assinaturaVindiCallout;
     private Contrato_Pai__c contratoPai;
     private Account account;
     Resposta resposta;
@@ -19,6 +21,8 @@ public class AlteracaoPerfilPagamentoUseCase {
         this.contratoPaiRepo = new ContratoPaiRepository();
         this.accountRepo = new AccountRepository();
         this.clienteSapCallOut = new ClienteSAPCallout(log);
+        this.clienteVindiCallout = new ClienteVindiCallout(log);
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout(log);
     }
 
     public Resposta iniciar() {
@@ -44,6 +48,11 @@ public class AlteracaoPerfilPagamentoUseCase {
 
         salvarLogs();
         atualizarInformacoesDoContratoPai(isTipoCartaoCredito);
+
+        if (this.parametrosProcesso.incrementaCodigoOptanteBradesco) {
+            this.parametrosProcesso.codigoOptanteBradescoUseCase.atualizarCodigoOptanteBradesco();
+        }
+
         return resposta.sucesso();
     }
 
@@ -66,7 +75,7 @@ public class AlteracaoPerfilPagamentoUseCase {
             resposta = new AlterarPerfilPagamentoCartaoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account).iniciar();
         }
         else {
-            resposta = new AlterarPerfilPagamentoDebitoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account).iniciar();
+            resposta = new AlterarPerfilPagamentoDebitoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account, this.clienteVindiCallout, this.assinaturaVindiCallout).iniciar();
         }
         return resposta;
     }

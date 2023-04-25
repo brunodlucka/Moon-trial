@@ -282,6 +282,7 @@
         requisicao.clienteVindiId = '9686898';
         requisicao.formaPagamento = 'Débito em Conta';
         requisicao.codigoOperacao = '123';
+        requisicao.incrementaCodigoOptanteBradesco = false;
             
         return requisicao;
     }

@@ -1,16 +1,17 @@
 public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancarioVindiUseCase {
 
-    public AlterarPerfilPagamentoDebitoVindiUseCase(ParametrosProcesso parametrosProcesso, PerfilPagamentoVindiCallOut perfilPagamentoCallOut, Account account) {
+    public AlterarPerfilPagamentoDebitoVindiUseCase(ParametrosProcesso parametrosProcesso, PerfilPagamentoVindiCallOut perfilPagamentoCallOut, Account account, ClienteVindiCallout clienteVindiCallout, AssinaturaVindiCallout assinaturaVindiCallout) {
         super(parametrosProcesso);
         this.perfilPagamentoCallOut = perfilPagamentoCallOut;
         this.account = account;
+        this.clienteVindiCallout = clienteVindiCallout;
+        this.assinaturaVindiCallout = assinaturaVindiCallout;
     }
 
     public override Resposta iniciar() {
         ClienteVindiCallOut.CustomerResponse customerResponse = gerenciarClienteVindi();
         if(customerResponse.falhaNaChamada()) {
              atualizarObjetosObrigatorios();
-             ClienteVindiCallout.salvarLogs(this.account);
              return this.resposta.falhaValidacaoDadosCliente();
         }
 
@@ -20,18 +21,19 @@ public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancari
              return this.resposta.falhaNaChamada(paymentResponse.errors);
         }
 
-        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c, this.parametrosProcesso.banco);
         if(assinaturaResponse.falhaNaChamada()) {
             atualizarObjetosObrigatorios();
             return this.resposta.falhaNaChamada(assinaturaResponse.errors);
         }
 
-        
         return resposta.sucesso();
      }
 
      protected override void atualizarObjetosObrigatorios() {
+        this.clienteVindiCallout.salvarLogs(this.account);
         this.perfilPagamentoCallOut.salvarLogs(null);
+        this.assinaturaVindiCallout.salvarLogs();
     }
 
      protected override PerfilPagamentoVindiCallOut.PaymentProfileRequest montarRequisicaoPerfilPagamento(ClienteVindiCallout.Customer clienteVindi) {
