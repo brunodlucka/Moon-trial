@@ -4,8 +4,8 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>618</locationX>
-        <locationY>381</locationY>
+        <locationX>500</locationX>
+        <locationY>617</locationY>
         <defaultConnector>
             <targetReference>Sincronizar_Email_de_Contato_e_do_Usuario</targetReference>
         </defaultConnector>
@@ -20,14 +20,17 @@
                     <elementReference>$Record.Id</elementReference>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>Atualizar_Contato_Dependente</targetReference>
+            </connector>
             <label>Criado</label>
         </rules>
     </decisions>
     <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>284</locationX>
-        <locationY>335</locationY>
+        <locationX>503</locationX>
+        <locationY>403</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_Flow_Habilitado</name>
@@ -40,13 +43,14 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Atualizar_Contato_Dependente</targetReference>
+                <targetReference>Criado_ou_Atualizado</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <description>21/06/2022 João Bonini
-31/03/2023 Raquel Menezes - atualização de contato dependente.</description>
+31/03/2023 Raquel Menezes - atualização de contato dependente.
+19/04/2023 Raquel Menezes - Atualizar contato dependente somente quando for criado.</description>
     <environments>Default</environments>
     <interviewLabel>Contato - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contato - Flow - Depois Criar e Atualizar</label>
@@ -70,8 +74,8 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>330</locationX>
-        <locationY>48</locationY>
+        <locationX>384</locationX>
+        <locationY>50</locationY>
         <connector>
             <targetReference>Flow_Habilitado</targetReference>
         </connector>
@@ -81,13 +85,11 @@
     </start>
     <status>Active</status>
     <subflows>
+        <description>Atualizar contato dependente.</description>
         <name>Atualizar_Contato_Dependente</name>
         <label>Atualizar Contato Dependente</label>
-        <locationX>372</locationX>
-        <locationY>495</locationY>
-        <connector>
-            <targetReference>Criado_ou_Atualizado</targetReference>
-        </connector>
+        <locationX>245</locationX>
+        <locationY>618</locationY>
         <flowName>Contato_Subflow_Atualizar_Contato_Dependente</flowName>
         <inputAssignments>
             <name>varContato</name>
@@ -99,8 +101,8 @@
     <subflows>
         <name>Sincronizar_Email_de_Contato_e_do_Usuario</name>
         <label>Sincronizar Email de Contato e do Usuário</label>
-        <locationX>812</locationX>
-        <locationY>378</locationY>
+        <locationX>882</locationX>
+        <locationY>610</locationY>
         <flowName>Contato_Subflow_Sincronizar_Email_de_Contato_e_do_Usuario</flowName>
         <inputAssignments>
             <name>Email_do_Contato</name>
