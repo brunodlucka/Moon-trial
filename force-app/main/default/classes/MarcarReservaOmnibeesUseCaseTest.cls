@@ -51,8 +51,8 @@ public class MarcarReservaOmnibeesUseCaseTest {
                 AccountId = idDaConta,
                 Status = 'Disponível',
                 Name = 'Diária disponível ' + indice,
-                SBQQ__CurrentSubscription__c = idDaAssinatura
-                //Data_Validade_Fim__c = Date.Today().addDays(5)
+                SBQQ__CurrentSubscription__c = idDaAssinatura,
+                Data_Validade_Fim__c = Date.Today().addDays(5)
             );
 
             ativos.add(ativo);

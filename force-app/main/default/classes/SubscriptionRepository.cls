@@ -165,7 +165,7 @@ public class SubscriptionRepository extends AbstractRepository {
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
     }
 
-    /*public List<SBQQ__Subscription__c> obterPorAccountIdCheckin(String accountId, Date checkin) {
+    public List<SBQQ__Subscription__c> obterPorAccountIdECheckin(String accountId, Date checkin) {
         return [SELECT
                     Name,
                     Status__c,
@@ -185,7 +185,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     ) 
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c =: accountId
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
-    }*/
+    }
 
     public List<SBQQ__Subscription__c> obterPor(String accountId) {
        return obterPor(new List<Id>{accountId});
