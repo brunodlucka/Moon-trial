@@ -41,11 +41,11 @@ public class ConfirmarReservaControllerTest
 
         SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
         List<Asset> lstAtivos = TestUtils.criarListaDeAtivos(false, 5, conta, produto, assinatura);
-        /*for (Asset ativo:lstAtivos) {
+        for (Asset ativo:lstAtivos) {
             ativo.Data_Validade_Fim__c = Date.Today().addDays(1);
         }
 
-        insert lstAtivos;*/
+        insert lstAtivos;
 
         insert MarcarReservaOmnibeesCalloutFixtures.criarConfiguracaoCriarReservaDeHotelOmnibees();
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoEmpresaQuantidadeMaximaDeHoteisPorPagina();
@@ -159,7 +159,7 @@ public class ConfirmarReservaControllerTest
         ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
 
         Test.startTest();
-        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false);
+        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false, Date.today());
         Test.stopTest();
 
         System.assertEquals(retornoReserva, 'CLIENTEINADIMPLENTE', 'Mensagem diferente de CLIENTEINADIMPLENTE');
@@ -175,7 +175,7 @@ public class ConfirmarReservaControllerTest
         ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
 
         Test.startTest();
-        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false);
+        retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false, Date.today());
         Test.stopTest();
 
         System.assertEquals(retornoReserva, 'QUARTOINDISPONIVEL', 'Mensagem diferente de QUARTOINDISPONIVEL');
@@ -201,7 +201,7 @@ public class ConfirmarReservaControllerTest
             system.debug(usuarioPortal);
             Id idDoCaso = ConfirmarReservaController.criarProtocoloECaso();
             entrada.idDoCaso = idDoCaso;
-            retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, true);
+            retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, true, Date.today());
         }
         Test.stopTest();
 

@@ -505,7 +505,7 @@ public class MarcarReservaOmnibeesUseCase
     }
 
     private Map<SubscriptionOmnibees, List<Asset>> montarMapaDeListaDeAtivosPorAssinatura(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas) {
-        List<Asset> ativosDisponiveisDasAssinaturas = this.ativoRepository.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet());
+        List<Asset> ativosDisponiveisDasAssinaturas = this.ativoRepository.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet(), dataDeCheckIn);
 
         Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = new Map<SubscriptionOmnibees, List<Asset>>();
 
