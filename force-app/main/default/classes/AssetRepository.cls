@@ -368,10 +368,10 @@
 
     public List<Asset> obterResgatesParaGerarPedidoDeVenda(Date dataMinimaDeValidacao) {
         return [SELECT Resgate__c
-                FROM Asset 
+                FROM Asset
                 WHERE Resgate__c != NULL
                 AND DocEntry__c = NULL
-                AND Resgate__r.CriadoNoSAP__c = false 
+                AND Resgate__r.CriadoNoSAP__c = false
                 AND Resgate__r.Administracao_Hotelaria__r.Name != NULL
                 AND Resgate__r.Check_out__c <=: dataMinimaDeValidacao
                 AND Resgate__r.RecordTypeId =: ResgateTipoDeRegistro.RESERVA
