@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contato_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Contato_Subflow_Atualizar_Contato_Dependente</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Account.Validacao_Endereco_CEP_Vindi</members>
-		<members>Account.Validacao_Endereco_Cidade_Vindi</members>
-		<members>Account.Validacao_Endereco_Estado_Vindi</members>
-		<members>Account.Validacao_Endereco_Pais_Vindi</members>
-		<members>Account.Validacao_Endereco_Rua_Vindi</members>
-		<name>ValidationRule</name>
-	</types>
+		<members>listagemDeQuartosOmnibees</members>
+		<name>LightningComponentBundle</name>
+	</types>	
 	<version>55.0</version>
 </Package>

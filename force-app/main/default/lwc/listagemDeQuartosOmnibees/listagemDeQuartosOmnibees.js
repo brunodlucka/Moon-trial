@@ -376,7 +376,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             this.excluirPlanoDoQuarto(quartoEscolhido, indiceQuarto, idTarifa, rph);
             for (const toggleElement of toggleList) {
                 if(rph === toggleElement.dataset.recordRph) {
-                    toggleElement.disabled = false;
+                    toggleElement.style.display = 'block';
                     continue;
                 }
             }
@@ -385,7 +385,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
 
         for (const toggleElement of toggleList) {
             if(rph === toggleElement.dataset.recordRph && toggleElement.checked === false && checkbox == true) {
-                toggleElement.disabled = true;
+                toggleElement.style.display = 'none';
                 continue;
             }
         }
