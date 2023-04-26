@@ -379,5 +379,23 @@
                 AND (Resgate__r.Status__c = 'Utilizado' OR(Resgate__r.Status__c = 'Cancelado' AND Resgate__r.CancelamentoComMulta__c=true))
                 ORDER BY Resgate__c];
     }
+
+
+     public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
+     {
+         return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset
+         WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
+         AND Data_Validade_Fim__c >= :dataDeCheckIn
+         AND Status = :AssetPickListsValues.DISPONIVEL];
+     }
+
+     public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
+     {
+         return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset
+         WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
+         AND Status = :AssetPickListsValues.DISPONIVEL
+         AND Data_Validade_Fim__c >= :dataDeCheckIn
+         GROUP BY SBQQ__CurrentSubscription__c];
+     }
     
 }
