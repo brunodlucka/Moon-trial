@@ -200,7 +200,8 @@
                                     Product2Id,
                                     Product2.IdSAP__c,
                                     Product2.Categoria_SAP__c,
-                                    Product2.Control_Account__c
+                                    Product2.Control_Account__c,
+                                    DocEntry__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -365,26 +366,18 @@
                 AND Ativo_Prorrogado__c = true];
     }
 
-        public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
-        {
-            return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset
-                    WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
-                    AND Data_Validade_Fim__c >= :dataDeCheckIn
-                    AND Status = :AssetPickListsValues.DISPONIVEL];
-        }
-
-        public List<AggregateResult> obterDisponiveisPorAssinaturaGroupBy(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
-            {
-                return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset
-                        WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
-                        AND Status = :AssetPickListsValues.DISPONIVEL
-                        AND Data_Validade_Fim__c >= :dataDeCheckIn
-                        GROUP BY SBQQ__CurrentSubscription__c];
-            }
-
-
-
-
-
+    public List<Asset> obterResgatesParaGerarPedidoDeVenda(Date dataMinimaDeValidacao) {
+        return [SELECT Resgate__c
+                FROM Asset
+                WHERE Resgate__c != NULL
+                AND DocEntry__c = NULL
+                AND Resgate__r.CriadoNoSAP__c = false
+                AND Resgate__r.Administracao_Hotelaria__r.Name != NULL
+                AND Resgate__r.Check_out__c <=: dataMinimaDeValidacao
+                AND Resgate__r.RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                AND Resgate__r.Legado__c = false
+                AND (Resgate__r.Status__c = 'Utilizado' OR(Resgate__r.Status__c = 'Cancelado' AND Resgate__r.CancelamentoComMulta__c=true))
+                ORDER BY Resgate__c];
+    }
     
 }
