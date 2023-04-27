@@ -185,7 +185,7 @@ public class PaginaAceiteControllerTest {
         List<Log__c> logs = [SELECT Dados_Requisicao__c, Endpoint__c FROM Log__c];
         for(Log__c l : logs){
             if(l.Endpoint__c == 'callout:Vindi/customers'){
-                System.assert(l.Dados_Requisicao__c.Contains('"bank_debit.banco_do_brasil.reference":"24537878029"'));
+                System.assert(l.Dados_Requisicao__c.Contains('"bank_debit.banco_do_brasil.reference":"000000024537878029"'));
             }
         }
     }
