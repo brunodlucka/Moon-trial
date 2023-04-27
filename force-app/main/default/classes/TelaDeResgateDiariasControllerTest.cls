@@ -70,7 +70,7 @@ public class TelaDeResgateDiariasControllerTest
         output.converterDa(listaAssinaturasAtivas);
         
         Test.startTest();
-        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today());
+        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today());    
         System.debug(output);
         Test.stopTest();
 

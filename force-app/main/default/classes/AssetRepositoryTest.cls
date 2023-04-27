@@ -239,9 +239,13 @@ public class AssetRepositoryTest {
         Test.startTest();
         List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
         List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
+        List<Asset> assetsDate = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas, Date.today());
+        List<AggregateResult> agResultDate = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas, Date.today());
+
         Test.stopTest();
 
         System.assert(assets.size() == 0, String.valueOf(assets.size()));
+        System.assert(assetsDate.size() == 0, String.valueOf(assetsDate.size()));
     }
 
     @isTest
