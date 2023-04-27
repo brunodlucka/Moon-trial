@@ -53,7 +53,7 @@ public class TelaDeResgateDiariasControllerTest
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
         
         insert resgate;      
     }

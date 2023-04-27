@@ -17,10 +17,6 @@ import telaDeResgateDiariasMensagemMinhaAssinatura from'@salesforce/label/c.tela
 import telaDeResgateDiariasMensagemPontosTotais from'@salesforce/label/c.telaDeResgateDiariasMensagemPontosTotais'; 
 import telaAlterarReservaPontuacaoPontosInsuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosInsuficientes'; 
 import telaAlterarReservaPontuacaoPontosSuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosSuficientes'; 
-//import telaDeResgateDiariasMensagemHelpText from '@salesforce/label/c.telaDeResgateDiariasMensagemHelpText';
-//import telaDeResgateDiariasResumoInformativo from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo';
-//import telaDeResgateDiariasResumoInformativo2 from '@salesforce/label/c.telaDeResgateDiariasResumoInformativo2';
-//import telaDeResgateDiariasResumoEntrada from '@salesforce/label/c.telaDeResgateDiariasResumoEntrada';
 import botaoAlterarReservaDatas from'@salesforce/label/c.botaoAlterarReservaDatas'; 
 import telaDeAlterarReservaTabelaColunaDiariasNecessarias from'@salesforce/label/c.telaDeAlterarReservaTabelaColunaDiariasNecessarias';
 
@@ -81,7 +77,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
         telaDeResgateDiariasTabelaColunaValidadeDiarias, telaDeResgateDiariasTabelaColunaDiariasDisponiveis,
         telaDeResgateDiariasTabelaColunaDiariasSelecionadas, telaDeResgateDiariasTabelaColunaPontosEquivalentes,
-        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
+        telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias, 
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaAlterarReservaPontuacaoPontosInsuficientes, telaAlterarReservaPontuacaoPontosSuficientes,
         botaoAlterarReservaDatas, telaDeAlterarReservaTabelaColunaDiariasNecessarias
@@ -177,11 +173,11 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
 
         this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
         this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
-        assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
-        if(assinatura.totalDiariasNecessarias < 0){
-            assinatura.totalDiariasNecessarias = 0;
-        }
-        this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
+            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            if(assinatura.totalDiariasNecessarias < 0){
+                assinatura.totalDiariasNecessarias = 0;
+            }
+            this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
         });
     }
 
@@ -341,7 +337,8 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
             if(assinatura.totalDiariasNecessarias < 0){
                 assinatura.totalDiariasNecessarias = 0;
             }
-        });       
+        });   
+            
     } 
 
 }
