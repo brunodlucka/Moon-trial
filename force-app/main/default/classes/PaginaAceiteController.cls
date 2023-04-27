@@ -128,6 +128,8 @@ public without sharing class PaginaAceiteController {
             parametrosProcesso.banco = this.dadosPagamento.banco;
             parametrosProcesso.dataVencimentoDebitoConta = this.dadosPagamento.dataVencimentoDebitoConta;
             parametrosProcesso.codigoOperacao = this.dadosPagamento.codigoOperacao;
+            parametrosProcesso.incrementaCodigoOptanteBradesco = false;
+            parametrosProcesso.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
 
             parametrosProcesso.quoteId = this.quoteId;
             parametrosProcesso.nome = this.dadosCadastrais.nome;

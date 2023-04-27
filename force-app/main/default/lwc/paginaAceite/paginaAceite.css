@@ -112,3 +112,11 @@
 .termos-paragrafo span {
     font-weight: 800;
 }
+
+.erroAgencia {
+    display: none;
+}
+
+.erroConta {
+    display: none;
+}
