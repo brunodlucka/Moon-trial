@@ -20,7 +20,16 @@ public class OpportunityRepository extends AbstractRepository {
                         CPF__c,
                         Tipo_da_Oportunidade__c,
                         SBQQ__Contracted__c,
-                        Data_do_Limite_de_Credito__c
+                        Data_do_Limite_de_Credito__c,
+                        ClearSale_Score_Geral__c,
+                        ClearSale_Engajamento_Digital__c,
+                        ClearSale_Potencial_de_Consumo__c,
+                        ClearSale_Compra__c,
+                        ClearSale_Pagamento__c,
+                        ClearSale_Relacionados__c,
+                        ClearSale_Dispositivo__c,
+                        ClearSale_Demografia__c,
+                        ClearSale_Localidade__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
