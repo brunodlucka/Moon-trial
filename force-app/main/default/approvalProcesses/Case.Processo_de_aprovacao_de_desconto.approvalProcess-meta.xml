@@ -5,13 +5,21 @@
     <allowedSubmitters>
         <type>owner</type>
     </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>COO</submitter>
+        <type>roleSubordinatesInternal</type>
+    </allowedSubmitters>
     <approvalPageFields>
-        <field>CaseNumber</field>
-        <field>Owner</field>
         <field>CreatedDate</field>
+        <field>Owner</field>
+        <field>CaseNumber</field>
         <field>Categoria__c</field>
         <field>Tema__c</field>
         <field>Assunto__c</field>
+        <field>Desconto__c</field>
+        <field>Ciclos_descontados__c</field>
+        <field>Valor_total_do_desconto__c</field>
+        <field>Account</field>
         <field>Assinatura__c</field>
     </approvalPageFields>
     <approvalStep>
@@ -19,6 +27,10 @@
         <assignedApprover>
             <approver>
                 <name>deloitte@montrealviagens.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>leonardo.araujo@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>

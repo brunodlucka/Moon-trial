@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <assignments>
+        <description>Em cada iteração do loop (ou seja, para cada diária retornada da pesquisa anterior), é somado 1 à variável &quot;Quantidade_de_ativos_nao_utilizados&quot;. Ao final, o valor da variável representará a quantidade de diárias não utilizadas da conta relacionada à assinatura que acionou o fluxo.</description>
+        <name>Contador_de_ativos_nao_utilizados</name>
+        <label>Contador de ativos não utilizados</label>
+        <locationX>264</locationX>
+        <locationY>398</locationY>
+        <assignmentItems>
+            <assignToReference>Quantidade_de_ativos_nao_utilizados</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_em_ativos_nao_utilizados</targetReference>
+        </connector>
+    </assignments>
+    <description>27/04/2023 - Léo Araujo
+Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;Diárias não utilizadas&quot; é atualizado. É feito uma pesquisa na quantidade de ativos disponíveis relacionados à conta da inscrição que acionou o flow. Esses ativos são contados e essa quantidade é atualizada no campo &quot;Diárias não utilizadas&quot; da conta da inscrição que acionou o flow.</description>
+    <environments>Default</environments>
+    <interviewLabel>Inscrição - Subflow - Quantidade de diárias não utilizadas {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inscrição - Subflow - Quantidade de diárias não utilizadas</label>
+    <loops>
+        <name>Loop_em_ativos_nao_utilizados</name>
+        <label>Loop em ativos não utilizados</label>
+        <locationX>176</locationX>
+        <locationY>278</locationY>
+        <collectionReference>obter_ativos</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Contador_de_ativos_nao_utilizados</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>atualizar_conta</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Obtenção de todos os ativos com status &quot;Disponível&quot; relacionados à conta da inscrição que acionou o fluxo.</description>
+        <name>obter_ativos</name>
+        <label>Obter ativos</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_em_ativos_nao_utilizados</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Disponível</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Asset</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Atualização do campo &quot;Diárias não utilizadas&quot; na conta relacionada à inscrição que acionou o fluxo.</description>
+        <name>atualizar_conta</name>
+        <label>Atualizar conta</label>
+        <locationX>176</locationX>
+        <locationY>614</locationY>
+        <faultConnector>
+            <targetReference>criar_log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Diarias_nao_utilizadas__c</field>
+            <value>
+                <elementReference>Quantidade_de_ativos_nao_utilizados</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>obter_ativos</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>criar_log</name>
+        <label>Criar log</label>
+        <locationX>440</locationX>
+        <locationY>734</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <stringValue>Inscrição - Subflow - Quantidade de diárias não utilizadas</stringValue>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>Quantidade_de_ativos_nao_utilizados</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>Registro_de_inscricao</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
+</Flow>
