@@ -3,8 +3,8 @@ import { loadStyle } from 'lightning/platformResourceLoader';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getCardFlag } from 'c/bandeirasCartaoCredito';
 import { toastAviso, toastErro } from 'c/showToast';
-import { cpfValido, tokenizarCartaoDeCredito } from 'c/utils';
-import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara, mascaraConta, mascaraAgencia } from 'c/mascaras';
+import { cpfValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
+import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara } from 'c/mascaras';
 
 import obterInformacoesDoProcessoDeAssinaturaDoCliente from '@salesforce/apex/PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente';
 import enviarDadosBancarios from '@salesforce/apex/PaginaAceiteController.enviarDadosBancarios';
@@ -84,9 +84,18 @@ export default class PaginaAceite extends LightningElement {
     @track dataVencimentoMinima;
     @track dataVencimentoMaxima;
     @track respostaDosProcessosSalesforce = {};
+    @track dataVencimentoDebConta;
 
     get isBancoDevePreencherOperacao() {
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
+    }
+
+    get selecaoBancoPendente() {
+        if (this.dadosPagina.dadosPagamento.banco) {
+            return false;
+        } else {
+            return true;
+        }
     }
 
     connectedCallback() {
@@ -170,10 +179,13 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
+            this.dataVencimentoDebConta = '';
         } else {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
+            this.dataVencimentoDebConta = this.dataVencimentoMinima;
+            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
         }
     }
 
@@ -246,7 +258,8 @@ export default class PaginaAceite extends LightningElement {
         } else if (name == "contaCorrente") {
             this.dadosPagina.dadosPagamento.contaCorrente = value;
         } else if (name == "dataVencimentoDebitoConta") {
-            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = value;
+            this.dataVencimentoDebConta = value;
+            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
             this.exibirMensagemDePrevisaoDeDebito();
         } else if (name == "codigoOperacao") {
             this.dadosPagina.dadosPagamento.codigoOperacao = event.target.value;
@@ -405,8 +418,8 @@ export default class PaginaAceite extends LightningElement {
         let dataInicial = this.addDays(new Date(), 10);
         let dataFinal = this.addDays(new Date(), 40);
 
-        this.dataVencimentoMinima = dataInicial.getFullYear() + "-" + (dataInicial.getMonth() + 1) + "-" + dataInicial.getDate();
-        this.dataVencimentoMaxima = dataFinal.getFullYear() + "-" + (dataFinal.getMonth() + 1) + "-" + dataFinal.getDate();
+        this.dataVencimentoMinima = converterParaFormatoAmericano(dataInicial);
+        this.dataVencimentoMaxima = converterParaFormatoAmericano(dataFinal);
     }
 
     addDays(date, days) {
