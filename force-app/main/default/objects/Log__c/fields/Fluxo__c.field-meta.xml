@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fluxo__c</fullName>
+    <description>27/04/2023 - Léo Araujo
+Campo utilizado no subfluxo &quot;Log - Subflow - Exceção de flows&quot; para indicar o nome do fluxo que gerou o log de exceção.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica o nome do fluxo que gerou o log de exceção.</inlineHelpText>
+    <label>Fluxo</label>
+    <length>200</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

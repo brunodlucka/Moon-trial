@@ -5,6 +5,10 @@
     <allowedSubmitters>
         <type>owner</type>
     </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>COO</submitter>
+        <type>roleSubordinatesInternal</type>
+    </allowedSubmitters>
     <approvalPageFields>
         <field>CreatedDate</field>
         <field>Owner</field>
@@ -26,7 +30,7 @@
                 <type>user</type>
             </approver>
             <approver>
-                <name>leoaraujo@deloitte.hm.com</name>
+                <name>leonardo.araujo@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
