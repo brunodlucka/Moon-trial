@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <description>247/04/2023 - Léo Araujo
+Esse subflow foi desenvolvido com o intuito de instituir e padronizar a criação de logs de exceção para flows.</description>
+    <environments>Default</environments>
+    <interviewLabel>Log - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Log - Subflow - Exceção de flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>criar_log</name>
+        <label>Criar log</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Excecao__c</field>
+            <value>
+                <elementReference>Mensagem_de_erro_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Fluxo__c</field>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tipo__c</field>
+            <value>
+                <stringValue>Exceção de fluxo</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>criar_log</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Id da conta relacionada ao registro acionador do flow.</description>
+        <name>Id_da_conta</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Mensagem_de_erro_do_flow</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Nome_do_flow</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -105,6 +105,11 @@
                 <default>false</default>
                 <label>Adicão diária comunidade</label>
             </value>
+            <value>
+                <fullName>Exceção de fluxo</fullName>
+                <default>false</default>
+                <label>Exceção de fluxo</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
