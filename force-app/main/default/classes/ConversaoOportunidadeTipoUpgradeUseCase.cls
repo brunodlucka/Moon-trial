@@ -135,10 +135,10 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout(this.log);
 
             String assinaturaVindiId = subscriptionAntiga.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-            String produtoVindiId = subscriptionAntiga.SBQQ__Product__r.IdVindi__c;
+            String productItemVindiId = subscriptionAntiga.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
 
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
 
             CalculadoraValoresAssinaturaUseCase calculadora;
 

@@ -59,6 +59,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
         assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
         insert assinaturaAtual;
 
         oportunidadeUpgrade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
