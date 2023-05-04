@@ -11,8 +11,20 @@ public class AnaliseCreditoClearSaleUseCaseTest {
         Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, true);
         
         		
-		Request_Parameters__c request2 = new Request_Parameters__c ();
-        request2.Name = 'PostAuthenticationClearSaleAPI';
+		Request_Parameters__c request1 = new Request_Parameters__c ();
+        request1.Name = 'PostAuthenticationClearSaleAPI';
+        request1.Endpoint__c = '/fake';
+        request1.Content_Type__c = 'Application/json';
+        request1.Method__c = 'POST';
+        request1.TimeOut__c = 20000;
+        request1.Client_ID__c = 'id';
+        request1.Client_Secret__c = 'secret';
+        request1.Username__c = 'username';
+        request1.Password__c = 'password';
+        insert request1;
+
+        Request_Parameters__c request2 = new Request_Parameters__c ();
+        request2.Name = 'PostConsultaClearSaleAPI';
         request2.Endpoint__c = '/fake';
         request2.Content_Type__c = 'Application/json';
         request2.Method__c = 'POST';
