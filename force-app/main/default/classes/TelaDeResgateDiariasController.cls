@@ -3,7 +3,7 @@ public without sharing class TelaDeResgateDiariasController {
     @AuraEnabled
     public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin)
     {
-        try {
+        try {            
             Output output = new Output();
             Id contaId = obterIdDaConta(idCaso);
             Date checkinDate = checkin.date();

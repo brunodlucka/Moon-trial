@@ -120,7 +120,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
             if(customerResponse.customer != null)
                 customerResponse.customer.preencherIdsDeTelefoneNa(this.account);
        }else {
-            customerResponse = clienteVindiCallout.cadastrar(newCustomer(this.account));
+            customerResponse = clienteVindiCallout.cadastrar(updateCustomer(this.account, null));
             if(customerResponse.customer != null) {
                 customerResponse.customer.preencherIdClienteVindiNa(this.account);
                 customerResponse.customer.preencherIdsDeTelefoneNa(this.account);
@@ -128,18 +128,6 @@ public virtual class EnvioDadosBancarioVindiUseCase {
 
        }
        return customerResponse;
-    }
-
-    public ClienteVindiCallOut.Customer newCustomer(Account account){
-        ClienteVindiCallOut.Customer cliente = new ClienteVindiCallOut.Customer();
-        cliente.converterDa(account);
-
-        if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.BANCO_DO_BRASIL)
-            cliente.metadata.operacaoBB = account.Numero_do_Documento_1__c;
-        else if(this.parametrosProcesso.banco == ContratoPaiPickListsValues.CAIXA)
-            cliente.metadata.operacaoCaixa = this.parametrosProcesso.codigoOperacao;
-        
-        return cliente;
     }
 
     public ClienteVindiCallOut.Customer updateCustomer(Account account, ClienteVindiCallOut.Customer customerVindi){

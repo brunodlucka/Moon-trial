@@ -105,6 +105,16 @@
                 <default>false</default>
                 <label>Adicão diária comunidade</label>
             </value>
+            <value>
+                <fullName>Exceção de fluxo</fullName>
+                <default>false</default>
+                <label>Exceção de fluxo</label>
+            </value>
+            <value>
+                <fullName>Consulta Clear Sale</fullName>
+                <default>false</default>
+                <label>Consulta Clear Sale</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

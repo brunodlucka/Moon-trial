@@ -140,23 +140,34 @@
                             required></lightning-input>
                     </div>
                 </div>
-                <div class="dados-pagamento" if:true={mostrarTelaPagamentoDebito}>
+                <div if:true={mostrarTelaPagamentoDebito}>
                     <div if:true={dadosPagina.clienteFidelizado} class="mensagemValidacaoContainer">
                         <label class="mensagemValidacao">{_mensagemCobrancaValidacaoDadosBancarios}</label>
                     </div>
-                    <lightning-combobox class="dados-pagamento-iten-large" name="banco" label="Banco"
+                    <lightning-combobox class="banco dados-pagamento-iten-medium" name="banco" label="Banco"
                         placeholder="selecione o Banco" options={bancos} onchange={alterarBancoHandle} required>
                     </lightning-combobox>
-                    <lightning-input class="agencia dados-pagamento-iten-small" type="text" name="agencia"
-                        label="Agência" minlength={lengthAgencia} maxlength={lengthAgencia}
-                        onchange={alteracaoDadosHandle} required></lightning-input>
-                    <lightning-input class="conta dados-pagamento-iten-large" type="text" name="contaCorrente"
-                        label="Conta Corrente" minlength={lengthConta} maxlength={lengthConta}
-                        onchange={alteracaoDadosHandle} required>
-                    </lightning-input>
+                    <div class="slds-form-element divAgencia">
+                        <label class="slds-form-element__label" for="txtAgencia">
+                            <abbr class="slds-required" title="required">*</abbr>Agência</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="txtAgencia" disabled={selecaoBancoPendente} name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input dados-pagamento-iten-medium"
+                             aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
+                        </div>
+                        <div class="slds-form-element__help erroAgencia" id="formErrorAgencia"></div>
+                    </div>
+                    <div class="slds-form-element divConta">
+                        <label class="slds-form-element__label" for="txtConta">
+                            <abbr class="slds-required" title="required">*</abbr>Conta Corrente</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="txtConta" disabled={selecaoBancoPendente} name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input dados-pagamento-iten-medium"
+                             aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
+                        </div>
+                        <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
+                    </div>
                     <lightning-input class="dados-pagamento-iten-small" type="date" name="dataVencimentoDebitoConta"
                         label="Data Vencimento" min={dataVencimentoMinima} max={dataVencimentoMaxima}
-                        onchange={alteracaoDadosHandle} required>
+                        onchange={alteracaoDadosHandle} value={dataVencimentoDebConta} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                         <lightning-input  type="number" name='codigoOperacao'
@@ -198,6 +209,21 @@
                                 <span class="slds-form-element__label">Li e concordo com a <a
                                         href="https://www.viagensmontreal.com/politica-privacidade"
                                         target="_blank">Política de Privacidade da Montreal Viagens</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <abbr class="slds-required" title="required">*</abbr>
+                            <input type="checkbox" id="custom-check-regulamento-mesdasmaes" class="custom-check" name="options" />
+                            <label class="slds-checkbox__label" for="custom-check-regulamento-mesdasmaes">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label">Li e concordo com o <a
+                                        href="https://drive.google.com/file/d/1RXOVjOLhlIEwuw-BgIEEcDdWw0jXkliI/view"
+                                        target="_blank">Regulamento do Mês das Mães</a></span>
                             </label>
                         </div>
                     </div>

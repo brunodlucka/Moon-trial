@@ -3,8 +3,8 @@ import { loadStyle } from 'lightning/platformResourceLoader';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getCardFlag } from 'c/bandeirasCartaoCredito';
 import { toastAviso, toastErro } from 'c/showToast';
-import { cpfValido, tokenizarCartaoDeCredito } from 'c/utils';
-import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara, mascaraConta, mascaraAgencia } from 'c/mascaras';
+import { cpfValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
+import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara } from 'c/mascaras';
 
 import obterInformacoesDoProcessoDeAssinaturaDoCliente from '@salesforce/apex/PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente';
 import enviarDadosBancarios from '@salesforce/apex/PaginaAceiteController.enviarDadosBancarios';
@@ -19,6 +19,11 @@ import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeA
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
+
+import { loadScript } from 'lightning/platformResourceLoader';
+import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
+import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
+import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
 
 const CARTAO_CREDITO = "Cartão de Crédito";
 const DEBITO_CONTA = "Débito em Conta";
@@ -42,13 +47,9 @@ export default class PaginaAceite extends LightningElement {
     quantidadeDigitosPorBancoMap = new Map();
     activeSections = ['Dados de Pagamento'];
 
-    // tiposPagamento = [
-    //     { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
-    //     { label: DEBITO_CONTA, value: DEBITO_CONTA }
-    // ]
-
     tiposPagamento = [
-        { label: CARTAO_CREDITO, value: CARTAO_CREDITO }
+        { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
+        { label: DEBITO_CONTA, value: DEBITO_CONTA }
     ]
 
     bancos = [
@@ -83,14 +84,35 @@ export default class PaginaAceite extends LightningElement {
     @track dataVencimentoMinima;
     @track dataVencimentoMaxima;
     @track respostaDosProcessosSalesforce = {};
+    @track dataVencimentoDebConta;
 
     get isBancoDevePreencherOperacao() {
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
     }
 
+    get selecaoBancoPendente() {
+        if (this.dadosPagina.dadosPagamento.banco) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     connectedCallback() {
         this.preecherMapaDeValidacoesPorBanco();
         this.obterInformacoesDoProcessoDeAssinaturaDoCliente();
+
+        Promise.all([
+            loadScript(this, jQueryV2)
+        ]).then(() => {
+            Promise.all([
+                loadScript(this, jQueryUIV2)
+            ]).then(() => {
+                Promise.all([
+                    loadScript(this, jQueryMask)
+                ])
+            })
+        })   
     }
 
     renderedCallback() {
@@ -157,10 +179,13 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
+            this.dataVencimentoDebConta = '';
         } else {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
+            this.dataVencimentoDebConta = this.dataVencimentoMinima;
+            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
         }
     }
 
@@ -170,6 +195,7 @@ export default class PaginaAceite extends LightningElement {
         this.dadosPagina.dadosPagamento.banco = banco;
         let digitos = this.quantidadeDigitosPorBancoMap.get(banco);
         this.definirLengthAgenciaEConta(digitos);
+        this.insereMascaraAgenciaConta();
 
         let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
 
@@ -228,13 +254,12 @@ export default class PaginaAceite extends LightningElement {
         } else if (name == "banco") {
             this.dadosPagina.dadosPagamento.banco = value;
         } else if (name == "agencia") {
-            event.target.value = mascaraAgencia(value, this.dadosPagina.dadosPagamento.banco);
-            this.dadosPagina.dadosPagamento.agencia = retirarMascara(event.target.value);
+            this.dadosPagina.dadosPagamento.agencia = value;
         } else if (name == "contaCorrente") {
-            event.target.value = mascaraConta(value, this.dadosPagina.dadosPagamento.banco)
-            this.dadosPagina.dadosPagamento.contaCorrente = event.target.value;
+            this.dadosPagina.dadosPagamento.contaCorrente = value;
         } else if (name == "dataVencimentoDebitoConta") {
-            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = value;
+            this.dataVencimentoDebConta = value;
+            this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
             this.exibirMensagemDePrevisaoDeDebito();
         } else if (name == "codigoOperacao") {
             this.dadosPagina.dadosPagamento.codigoOperacao = event.target.value;
@@ -246,6 +271,11 @@ export default class PaginaAceite extends LightningElement {
         let camposObrigatoriosPreenchidos = this.validarPreenchimentoDosCampos();
         if (!camposObrigatoriosPreenchidos) {
             toastAviso('Há campos obrigatórios não preenchidos.', this);
+            return;
+        }
+        
+        if (!this.validarErroFormulario()) {
+            toastAviso('Formulário possuí campos inválidos.', this);
             return;
         }
 
@@ -279,6 +309,10 @@ export default class PaginaAceite extends LightningElement {
 
         this.enviarDados();
     }
+
+    validarErroFormulario() {
+        return this.template.querySelector('.slds-has-error') !== null ? false : true;
+    }  
 
     enviarDados() {
         this.spinner.mostrarSpinner = true;
@@ -348,7 +382,7 @@ export default class PaginaAceite extends LightningElement {
 
     validarPreenchimentoDosCampos() {
         let camposObrigatoriosPreenchidos = true;
-        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox');
+        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, input');
         elements.forEach(element => {
             if (!element.checkValidity()) {
                 element.reportValidity();
@@ -384,8 +418,8 @@ export default class PaginaAceite extends LightningElement {
         let dataInicial = this.addDays(new Date(), 10);
         let dataFinal = this.addDays(new Date(), 40);
 
-        this.dataVencimentoMinima = dataInicial.getFullYear() + "-" + (dataInicial.getMonth() + 1) + "-" + dataInicial.getDate();
-        this.dataVencimentoMaxima = dataFinal.getFullYear() + "-" + (dataFinal.getMonth() + 1) + "-" + dataFinal.getDate();
+        this.dataVencimentoMinima = converterParaFormatoAmericano(dataInicial);
+        this.dataVencimentoMaxima = converterParaFormatoAmericano(dataFinal);
     }
 
     addDays(date, days) {
@@ -395,12 +429,12 @@ export default class PaginaAceite extends LightningElement {
     }
 
     preecherMapaDeValidacoesPorBanco() {
-        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, { Agencia: 4, Conta: 7 });
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, { Agencia: 4, Conta: 7 });
-        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, { Agencia: 4, Conta: 10 });
-        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, { Agencia: 6, Conta: 10 });
-        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, { Agencia: 4, Conta: 9 });
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, { Agencia: 4, Conta: 11 });
+        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, {Agencia:4, Conta:10});
+        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, {Agencia:4, Conta:6});
     }
 
     definirLengthAgenciaEConta(digitos) {
@@ -431,4 +465,84 @@ export default class PaginaAceite extends LightningElement {
     }
 
     ocorreuExcecao(status) { return status == "EXCECAO"; }
+
+    insereMascaraAgenciaConta() {
+        const agencia = this.template.querySelector('.agencia');
+        const conta = this.template.querySelector('.conta');
+        const bancoField = this.template.querySelector('.banco');
+        const banco = $(bancoField).val();
+
+        if (banco == 'banco_do_brasil') {
+            $(agencia).mask('0000-A')        
+            $(conta).mask('0000999-0')
+        } else if (banco == 'bradesco') {
+            $(agencia).mask('0000-0') 
+            $(conta).mask('0000999-0')
+        } else if (banco == 'caixa') {
+            $(agencia).mask('0000') 
+            $(conta).mask('00009999-0')
+        } else if (banco == 'itau') {
+            $(agencia).mask('0000') 
+            $(conta).mask('0000999-0')
+        } else if (banco == 'santander') {
+            $(agencia).mask('0000') 
+            $(conta).mask('00000000-0')          
+        } else if (banco == 'banco_de_brasilia') {
+            $(agencia).mask('0000') 
+            $(conta).mask('0000999-0')
+        }
+    }
+
+    validaAgencia(event) {
+        if (event.target.value.endsWith('-')) {
+            event.target.value = event.target.value.replace('-', '');
+        }
+        
+        const agencia = event.target.value;
+        const divAgencia = this.template.querySelector('.divAgencia');
+        const erroAgencia = this.template.querySelector('.erroAgencia');
+
+        if (!agencia) {
+            $(divAgencia).addClass('slds-has-error');
+            $(erroAgencia).html('Preencha esse campo.');
+            $(erroAgencia).show();
+        } else if (agencia.length < this.lengthAgencia || agencia.endsWith('-')) {
+            $(divAgencia).addClass('slds-has-error');
+            $(erroAgencia).html('Agência inválida.');
+            $(erroAgencia).show();
+        } else {
+            $(divAgencia).removeClass('slds-has-error');
+            $(erroAgencia).hide();
+        }
+    }
+
+    validaContaCorrente(event) {
+        if (event.target.value.endsWith('-')) {
+            event.target.value = event.target.value.replace('-', '');
+        }
+
+        const conta = event.target.value;
+        const divConta = this.template.querySelector('.divConta');
+        const erroConta = this.template.querySelector('.erroConta');
+
+        if (!conta) {
+            $(divConta).addClass('slds-has-error');
+            $(erroConta).html('Preencha esse campo.');
+            $(erroConta).show();
+        } else if (conta.length < this.lengthConta || conta.endsWith('-') || !conta.includes('-')) {
+            $(divConta).addClass('slds-has-error');
+            $(erroConta).html('Conta Corrente inválida.');
+            $(erroConta).show();
+        } else {
+            $(divConta).removeClass('slds-has-error');
+            $(erroConta).hide();
+        }
+    }    
+
+    removeHifen(event) {
+        let value = event.target.value;
+        if (event.keyCode === 8 && value.endsWith('-')) {
+            event.target.value = value.replace('-', '');
+        }
+    }
 }
