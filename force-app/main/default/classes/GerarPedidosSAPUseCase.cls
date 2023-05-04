@@ -15,6 +15,8 @@ public class GerarPedidosSAPUseCase {
     public static final String DOC_TYPE = 'I';
     public static final String NUM_AT_CARD = 'Conversão de diárias da Assinatura Nº';
     public static final String NUM_AT_CARD_RESSARCIMENTO = 'Ressarcimento de hotel não coveniado. Resgate SF Nº';
+    public static final String USAGE_VENDA_RESSARCIMENTO_CONVERSAO = '28';
+
 
     public GerarPedidosSAPUseCase(List<Resgate__c> newRecordList, Map<Id, Resgate__c> oldRecordMap) {
         this.newRecordList = newRecordList;
@@ -176,10 +178,13 @@ public class GerarPedidosSAPUseCase {
             pedido.BPL_IDAssignedToInvoice = UM;
             pedido.DocType = DOC_TYPE;
             pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+            PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+            taxExtension.MainUsage = USAGE_VENDA_RESSARCIMENTO_CONVERSAO;
+            pedido.TaxExtension = taxExtension;
 
             item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
             item.U_ConvertionId = resgate.IdSAP__c;
-            item.U_Category = assinatura.SBQQ__Product__r.Name;
+            item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
             item.U_TypeId = UM;
 
             pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>{item};
@@ -208,6 +213,9 @@ public class GerarPedidosSAPUseCase {
             pedido.CardCode = assinatura.SBQQ__Account__r.Id_SAP__c;
             pedido.SequenceSerial = assinatura.SBQQ__Contract__r.ContractNumber.substringAfter('CF');
             pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+            PedidoSAPCallout.Tax taxExtension = new PedidoSAPCallout.Tax();
+            taxExtension.MainUsage = USAGE_VENDA_RESSARCIMENTO_CONVERSAO;
+            pedido.TaxExtension = taxExtension;
 
             for(Asset ativo : diariasUtilizadas) {
                 PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
@@ -216,9 +224,9 @@ public class GerarPedidosSAPUseCase {
                 item.UnitPrice = assinatura.SBQQ__ListPrice__c;
                 item.LineTotal = item.UnitPrice;
                 item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                item.Usage = USAGE_VENDA_RESERVA;
+                item.Usage = USAGE_VENDA_RESSARCIMENTO_CONVERSAO;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
-                item.U_Category = assinatura.SBQQ__Product__r.Name;
+                item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.CostingCode = COSTING_CODE_VENDA;
                 item.U_TypeId = UM;
                 item.AgreementRowNumber = String.valueOf(AgreementRowNumber);
@@ -237,7 +245,6 @@ public class GerarPedidosSAPUseCase {
             pedido.NumAtCard = NUM_AT_CARD_RESSARCIMENTO + resgate.Name.substringAfter('RGT-');
             pedido.BPL_IDAssignedToInvoice = UM;
             pedido.DocType = DOC_TYPE;
-
             pedido.DocumentLines = itens;
             return pedido;
         }
