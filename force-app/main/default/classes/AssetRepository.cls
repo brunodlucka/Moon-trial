@@ -4,7 +4,7 @@
  * @Data: 06/12/2021
  */
 
- public class AssetRepository extends AbstractRepository {
+public class AssetRepository extends AbstractRepository {
 
     public List<Asset> obterPor(List<Id> assinaturaIds) {
         return [SELECT Id,
@@ -200,8 +200,7 @@
                                     Product2Id,
                                     Product2.IdSAP__c,
                                     Product2.Categoria_SAP__c,
-                                    Product2.Control_Account__c,
-                                    DocEntry__c
+                                    Product2.Control_Account__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -365,21 +364,6 @@
                 WHERE SBQQ__CurrentSubscription__c IN :lstAssinaturasId 
                 AND Ativo_Prorrogado__c = true];
     }
-
-    public List<Asset> obterResgatesParaGerarPedidoDeVenda(Date dataMinimaDeValidacao) {
-        return [SELECT Resgate__c
-                FROM Asset
-                WHERE Resgate__c != NULL
-                AND DocEntry__c = NULL
-                AND Resgate__r.CriadoNoSAP__c = false
-                AND Resgate__r.Administracao_Hotelaria__r.Name != NULL
-                AND Resgate__r.Check_out__c <=: dataMinimaDeValidacao
-                AND Resgate__r.RecordTypeId =: ResgateTipoDeRegistro.RESERVA
-                AND Resgate__r.Legado__c = false
-                AND (Resgate__r.Status__c = 'Utilizado' OR(Resgate__r.Status__c = 'Cancelado' AND Resgate__r.CancelamentoComMulta__c=true))
-                ORDER BY Resgate__c];
-    }
-
 
      public List<Asset> obterDisponiveisPorAssinatura(Set<Id> setIdAssinaturas, Date dataDeCheckIn)
      {
