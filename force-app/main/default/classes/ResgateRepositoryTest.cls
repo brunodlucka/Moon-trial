@@ -69,13 +69,13 @@ public class ResgateRepositoryTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
         insert resgate;
 
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
-        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ResgateTipoDeRegistro.RESERVA);
+        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT);
         Test.stopTest();
 
         System.assertEquals(1, resgateAccountId.size());
@@ -84,20 +84,8 @@ public class ResgateRepositoryTest {
     @isTest
     public static void obterPorNumeroDaReservaTest() {
         String numeroDaReserva = 'RES051103-1059';
-        Account conta = TestUtils.criarConta(true);
-        Contact contato = TestUtils.criarContato(conta, true);
 
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
-        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
-        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
-        insert admHotelariaCidade;
-
-        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
-
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = criarReservaFactory();
         
         System.debug('reserva '+ reserva);
 
@@ -117,20 +105,8 @@ public class ResgateRepositoryTest {
         config.Name = 'DiasParaConsultarCheckOutReserva';
         config.Valor__c = '2';
         insert config;
-        Account conta = TestUtils.criarConta(true);
-        Contact contato = TestUtils.criarContato(conta, true);
 
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
-        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
-        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
-        insert admHotelariaCidade;
-
-        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
-
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = criarReservaFactory();
         
         ResgateRepository resgateRepository = new ResgateRepository();
         
@@ -150,21 +126,8 @@ public class ResgateRepositoryTest {
         String queryDinamica = 'Numero_da_reserva__c =\'RES051103-1059\'';
         String [] campos = new List<String>();
         campos.add('Numero_da_reserva__c');
-        
-        Account conta = TestUtils.criarConta(true);
-        Contact contato = TestUtils.criarContato(conta, true);
 
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
-        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
-        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
-        insert admHotelariaCidade;
-
-        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
-
-        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+        Resgate__c reserva = criarReservaFactory();
         
         ResgateRepository resgateRepository = new ResgateRepository();
         
@@ -186,7 +149,7 @@ public class ResgateRepositoryTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
         insert resgate;
 
         List<Resgate__c> resgates = new ResgateRepository().obterUltimasReservasDaConta (
@@ -196,5 +159,67 @@ public class ResgateRepositoryTest {
         );
 
         System.assertEquals(1, resgates.size());
+    }
+
+    @isTest
+    public static void obterResgateDeReservasMontrealPorNumeroDaReservaTest() {
+        Set<String> numeroDaReserva = new Set<String> {
+            'RES051103-1059'
+        };
+
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Test.startTest();
+        List<Resgate__c> listResgates = resgateRepository.obterResgateDeReservasMontrealPorNumeroDaReserva(numeroDaReserva);
+        Test.stopTest();
+
+        System.assert(listResgates.size() > 0);
+    }
+
+    @isTest
+    public static void obterResgateDeReservasMontrealParaGerarPedidoDeVendaTest() {
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();        
+
+        Test.startTest();
+        List<Resgate__c> listResgates = resgateRepository.obterResgateDeReservasMontrealParaGerarPedidoDeVenda(new Set<Id> { reserva.Id });
+        Test.stopTest();
+
+        System.assert(listResgates.size() > 0);
+    }
+
+    @isTest
+    public static void obterPorIdCasoAndCheckinAndCheckoutTest() {
+        Resgate__c reserva = criarReservaFactory();
+
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Test.startTest();
+        Resgate__c resgateRetornado = resgateRepository.obterPorIdCasoAndCheckinAndCheckout(reserva.Caso__c, Date.today(), Date.today());
+        Test.stopTest();
+
+        System.assertNotEquals(null, resgateRetornado);
+    }
+
+    public static Resgate__c criarReservaFactory() {
+        Account conta = TestUtils.criarConta(true);
+        Contact contato = TestUtils.criarContato(conta, true);
+
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
+        Administracao_Hotelaria__c admHotelariaCidade = TestUtils.criarAdministracaoDeHotelaria(false);
+        admHotelariaCidade.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.CIDADES;
+        insert admHotelariaCidade;
+
+        Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
+
+        Resgate__c reserva = TestUtils.criarReserva(true, conta, caso, admHotelariaHotel);
+
+        return reserva;
     }
 }

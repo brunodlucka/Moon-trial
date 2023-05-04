@@ -19,9 +19,9 @@
     <testClassName>CalculadoraDowngradeAssUseCaseTest</testClassName>
     <testClassName>CalculadoraUpgradeAssinaturaUseCaseTest</testClassName>
     <testClassName>CalculadoraValoresAssinaturaUseCaseTest</testClassName>
-    <testClassName>CalcularDiariasAssinaturaUseCaseTest</testClassName>
     <testClassName>CancelarReservaOmnibeesUseCaseTest</testClassName>
     <testClassName>CartaCreditoPdfUseCaseTest</testClassName>
+    <testClassName>CodigoOptanteBradescoUseCaseTest</testClassName>
     <testClassName>ConsultaAssinaturasBotUseCaseTest</testClassName>
     <testClassName>ConsultaCasosBotUseCaseTest</testClassName>
     <testClassName>ConsultaClienteBotUseCaseTest</testClassName>
@@ -59,8 +59,10 @@
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
