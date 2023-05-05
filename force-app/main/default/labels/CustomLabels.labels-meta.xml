@@ -1,35 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaDeResgateDiariasMensagemUpgrade</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate - Upgrade</shortDescription>
-        <value>Caso não tenha a quantidade suficiente, adicione mais diárias na sua assinatura ou entre em contato com nossa central de atendimento para fazer o upgrade total ou parcial do plano.</value>
-    </labels>
-    <labels>
-        <fullName>telaDeResgateDiariasPagamento</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Pagamento em pontos</shortDescription>
-        <value>Selecione as diárias para usar na reserva:</value>
-    </labels>
-    <labels>
-        <fullName>telaDeResgateDiariasTitulo</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
-        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva:</value>
-    </labels>
-    <labels>
-        <fullName>txtTituloConfiraDadosDaReserva</fullName>
-        <categories>Voucher de Reserva</categories>
+        <fullName>msgDisplayValorTaxaVerificacao</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto de conferir dados da reserva</shortDescription>
-        <value>Confira os dados da hospedagem e selecione as diárias para confirmar sua reserva::</value>
+        <shortDescription>Display text quando forma pagamento = Débito em Conta</shortDescription>
+        <value>Será cobrado R$ 1,00 em caráter de validação de dados bancários sem posterior estorno.</value>
     </labels>
 </CustomLabels>
