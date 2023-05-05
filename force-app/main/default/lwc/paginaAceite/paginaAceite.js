@@ -133,18 +133,12 @@ export default class PaginaAceite extends LightningElement {
     }
 
     exibirMensagemDePrevisaoDeDebito() {
-        let diasASomar = 0;
+        let diasASomar = this.diasASomarDebito(this.dadosPagina.dadosPagamento.banco);
         let dataEscolhida = '';
-        //let mensagemDaData = "*O débito da sua assinatura ocorrerá na sua conta bancária todo dia DATA de cada mês.";
         let mensagemDaData = msgmDataDeDebitoEmConta;
-        if (this.dadosPagina.dadosPagamento.banco == ITAU || this.dadosPagina.dadosPagamento.banco == BANCO_DO_BRASIL || this.dadosPagina.dadosPagamento.banco == SANTANDER || this.dadosPagina.dadosPagamento.banco == CAIXA) {
-            diasASomar = 5;
-        } else {
-            diasASomar = 4;
-        }
 
         dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
-        let dataEscolhidaFormatada = new Date(dataEscolhida);
+        let dataEscolhidaFormatada = new Date(dataEscolhida.replace(/-/g, '/'));
         let dataDoDebito = this.addDays(dataEscolhidaFormatada, diasASomar);
         let mensagem = mensagemDaData.replace('{0}', dataDoDebito.getDate());
         this.template.querySelector(".mensagemDiaDoDebito").innerText = mensagem;
@@ -199,7 +193,7 @@ export default class PaginaAceite extends LightningElement {
 
         let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
 
-        if (dataEscolhida && dataEscolhida.toString() !== 'undefined') {
+        if (dataEscolhida) {
             this.exibirMensagemDePrevisaoDeDebito();
         }
     }
@@ -423,9 +417,30 @@ export default class PaginaAceite extends LightningElement {
     }
 
     addDays(date, days) {
-        const copy = new Date(Number(date))
+        const copy = new Date(date)
         copy.setDate(date.getDate() + days)
         return copy
+    }
+
+    diasASomarDebito(banco) {
+        let diasASomar = 0;
+        switch (banco) {
+            case CAIXA_VALUE:
+            case SANTANDER_VALUE:
+            case BANCO_DE_BRASILIA_VALUE:
+                diasASomar = 3;
+                break;
+            case BRADESCO_VALUE:
+            case BANCO_DO_BRASIL_VALUE:
+                diasASomar = 4;
+                break;
+            case ITAU_VALUE:
+                diasASomar = 6;
+                break;
+            default:
+                break;
+        }        
+        return diasASomar;
     }
 
     preecherMapaDeValidacoesPorBanco() {
