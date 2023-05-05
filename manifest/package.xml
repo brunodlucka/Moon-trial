@@ -1,37 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	
 	<types>
-      <members>AnaliseCreditoClearSaleUseCase</members>
-	  <members>AnaliseCreditoClearSaleUseCaseTest</members>
-      <members>ClearSaleAPICallout</members>
-	  <members>ClearSaleAPICalloutTest</members>
-      <members>LogTipo</members>
-      <members>LogTipoTest</members>
-      <members>OpportunityRepository</members>
-	  <members>OpportunityTriggerHandler</members>
-      <name>ApexClass</name>
-   </types>
-   <types>
-      <members>Log__c.Tipo__c</members>
-      <members>Opportunity.ClearSale_Compra__c</members>
-      <members>Opportunity.ClearSale_Demografia__c</members>
-      <members>Opportunity.ClearSale_Dispositivo__c</members>
-      <members>Opportunity.ClearSale_Engajamento_Digital__c</members>
-      <members>Opportunity.ClearSale_Localidade__c</members>
-      <members>Opportunity.ClearSale_Pagamento__c</members>
-      <members>Opportunity.ClearSale_Potencial_de_Consumo__c</members>
-      <members>Opportunity.ClearSale_Relacionados__c</members>
-      <members>Opportunity.ClearSale_Score_Geral__c</members>
-      <name>CustomField</name>
-   </types>
-   <types>
-      <members>ClearSale</members>
-      <name>NamedCredential</name>
-   </types>
-   <types>
-      <members>PostClearSale</members>
-      <name>StaticResource</name>
-   </types>
+		<members>EfetuarCancelamentoAssinaturaUseCase</members>
+		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
 	<version>55.0</version>
 </Package>
