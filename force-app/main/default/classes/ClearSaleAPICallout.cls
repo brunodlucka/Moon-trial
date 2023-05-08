@@ -65,7 +65,7 @@ public class ClearSaleAPICallout {
         return bodyResponse;
     }
 
-    public CorpoDaResposta consultar (String cpf) {
+    public CorpoDaResposta consultar (String cpf, Id contaId) {
         CorpoDaRequisicao corpo = montarCorpoDaRequisicao(cpf);
         System.debug('ClearSaleAPICallout: requisicao para o cpf: ' + cpf);
         HttpRestBuilder montador = new HttpRestBuilder();
@@ -80,8 +80,11 @@ public class ClearSaleAPICallout {
         HttpResponse resposta = montador.send();
 		System.debug('ClearSaleAPICallout: send: end');
         
-        log.add(montador.getHttpRequest(), resposta, LogTipo.CONSULTA_CLEAR_SALE);
-
+        System.debug('ClearSaleAPICallout: setContaId: '+contaId);
+        
+        this.log.add(montador.getHttpRequest(), resposta, LogTipo.CONSULTA_CLEAR_SALE);
+        this.log.setContaId(contaId);
+        
         System.debug('ClearSaleAPICallout: response: statusCode = ' + resposta.getStatusCode());
         if (resposta.getStatusCode() != StatusCode.OK) {
             return null;

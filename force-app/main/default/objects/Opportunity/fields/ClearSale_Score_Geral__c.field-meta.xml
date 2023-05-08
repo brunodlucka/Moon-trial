@@ -3,6 +3,7 @@
     <fullName>ClearSale_Score_Geral__c</fullName>
     <description>Clear Sale API Field (score)</description>
     <externalId>false</externalId>
+    <inlineHelpText>Score geral de crédito</inlineHelpText>
     <label>Score Geral</label>
     <precision>18</precision>
     <required>false</required>

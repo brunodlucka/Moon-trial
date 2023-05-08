@@ -3,6 +3,7 @@
     <fullName>ClearSale_Relacionados__c</fullName>
     <description>Clear Sale API Field - (rapportindex)</description>
     <externalId>false</externalId>
+    <inlineHelpText>Scores dos CPF relacionados ao cliente</inlineHelpText>
     <label>Relacionados</label>
     <precision>18</precision>
     <required>false</required>

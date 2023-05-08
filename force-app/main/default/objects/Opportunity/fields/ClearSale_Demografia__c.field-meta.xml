@@ -3,6 +3,7 @@
     <fullName>ClearSale_Demografia__c</fullName>
     <description>Clear sale API field ( statusIndex )</description>
     <externalId>false</externalId>
+    <inlineHelpText>Características fixas como data e local de nascimento do cliente</inlineHelpText>
     <label>Demografia</label>
     <precision>18</precision>
     <required>false</required>

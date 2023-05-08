@@ -20,7 +20,7 @@ public class AnaliseCreditoClearSaleUseCase {
     public Boolean estaEmAnaliseDeCredito(Opportunity opt){
         return opt.StageName == OpportunityPickListsValues.ANALISE_CREDITO && 
                oldRecordMap.get(opt.Id).StageName != opt.StageName &&
-               opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO;
+               (opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.ADESAO || opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.REATIVACAO);
     }
 
     @future(callout=true)
@@ -46,7 +46,7 @@ public class AnaliseCreditoClearSaleUseCase {
             try {
                 Opportunity opportunityForUpdate = new OpportunityRepository().obterPorId(this.opportunityId);
                 
-                ClearSaleAPICallout.CorpoDaResposta respostaClearSale = consultarApiClearSale(opportunityForUpdate.CPF__c);
+                ClearSaleAPICallout.CorpoDaResposta respostaClearSale = consultarApiClearSale(opportunityForUpdate.CPF__c, opportunityForUpdate.AccountId);
                 
                 System.debug('AnaliseCreditoClearSaleUseCase:respostaClearSale ' + respostaClearSale);
                 
@@ -64,9 +64,9 @@ public class AnaliseCreditoClearSaleUseCase {
             }
         }
 
-        public ClearSaleAPICallout.CorpoDaResposta consultarApiClearSale(String cpf){
+        public ClearSaleAPICallout.CorpoDaResposta consultarApiClearSale(String cpf, Id idConta){
             System.debug('AnaliseCreditoClearSaleUseCase:consultarApiClearSale:cpf = '+cpf);
-            return this.clearSaleAPICallout.consultar(cpf);
+            return this.clearSaleAPICallout.consultar(cpf, idConta);
         }
 
         public void salvarRespostaClearSale(Opportunity opportunityForUpdate, ClearSaleAPICallout.CorpoDaResposta respostaClearSale){

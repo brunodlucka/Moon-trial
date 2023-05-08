@@ -3,6 +3,7 @@
     <fullName>ClearSale_Dispositivo__c</fullName>
     <description>Clear sale API field ( profileIndex )</description>
     <externalId>false</externalId>
+    <inlineHelpText>Tipo de endereço, tipo de device, categoria do cartão do cliente</inlineHelpText>
     <label>Dispositivo</label>
     <precision>18</precision>
     <required>false</required>

@@ -3,6 +3,7 @@
     <fullName>ClearSale_Potencial_de_Consumo__c</fullName>
     <description>Clear Sale API Field - (goodfor)</description>
     <externalId>false</externalId>
+    <inlineHelpText>Total de compras, tipos de cartões usados e CEPs relacionados ao cliente</inlineHelpText>
     <label>Potencial de Consumo</label>
     <length>255</length>
     <required>false</required>

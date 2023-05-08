@@ -3,6 +3,7 @@
     <fullName>ClearSale_Localidade__c</fullName>
     <description>Clear sale API field ( postalIndex )</description>
     <externalId>false</externalId>
+    <inlineHelpText>Valor e frequência de compras nos CEPs relacionados ao cliente</inlineHelpText>
     <label>Localidade</label>
     <precision>18</precision>
     <required>false</required>

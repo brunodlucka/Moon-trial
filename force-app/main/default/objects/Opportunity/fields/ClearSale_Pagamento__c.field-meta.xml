@@ -3,6 +3,7 @@
     <fullName>ClearSale_Pagamento__c</fullName>
     <description>Clear Sale API Field - (behaviorindex)</description>
     <externalId>false</externalId>
+    <inlineHelpText>Formas de pagamento utilizadas e frequência de compra do cliente</inlineHelpText>
     <label>Pagamento</label>
     <precision>18</precision>
     <required>false</required>

@@ -3,6 +3,7 @@
     <fullName>ClearSale_Compra__c</fullName>
     <description>Clear Sale API Field - (varietyindex)</description>
     <externalId>false</externalId>
+    <inlineHelpText>Qualidade e variedade do que o cliente compra</inlineHelpText>
     <label>Compra</label>
     <precision>18</precision>
     <required>false</required>

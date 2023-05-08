@@ -38,7 +38,7 @@ public class ClearSaleAPICalloutTest {
         ClearSaleAPICallout clearSaleAPICallout = new ClearSaleAPICallout(log);
         Test.startTest();
         
-        ClearSaleAPICallout.CorpoDaResposta resposta = clearSaleAPICallout.consultar('02196148148');
+        ClearSaleAPICallout.CorpoDaResposta resposta = clearSaleAPICallout.consultar('02196148148', null);
         Test.stopTest();
         
         System.AssertEquals(847, resposta.behaviourIndex);
