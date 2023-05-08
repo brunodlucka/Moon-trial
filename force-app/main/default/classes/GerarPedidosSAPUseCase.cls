@@ -230,7 +230,7 @@ public class GerarPedidosSAPUseCase {
                 item.UnitPrice = assinatura.SBQQ__ListPrice__c;
                 item.LineTotal = item.UnitPrice;
                 item.AgreementNo = assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
-                item.Usage = USAGE_VENDA_RESSARCIMENTO =;
+                item.Usage = USAGE_VENDA_RESSARCIMENTO;
                 item.U_BookingId = resgate.Name.substringAfter('RGT-');
                 item.U_Category = assinatura.SBQQ__Product__r.Categoria_SAP__c;
                 item.CostingCode = COSTING_CODE_VENDA;
