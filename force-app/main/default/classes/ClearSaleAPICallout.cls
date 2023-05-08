@@ -132,61 +132,6 @@ public class ClearSaleAPICallout {
         public Integer postalIndex;
         public Integer rapportIndex;
 
-        public Integer obterId () {
-            return id;
-        }
-
-        public String obterOrderId () {
-            return orderId;
-        }
-        
-        public String obterCreationDate(){
-            return creationDate;
-        }
-        
-        public String obterReferenceDate(){
-            return referenceDate;
-        }
-        
-        public String obterDocument(){
-            return document;
-        }
-        
-        public Integer obterScore(){
-            return score;
-        }
-        
-        public Boolean obterDigital(){
-            return digital;
-        }
-        
-        public String obterGoodFor(){
-            return goodFor;
-        }
-        
-        public Integer obterVarietyIndex(){
-            return varietyIndex;
-        }
-        
-        public Integer obterBehaviourIndex(){
-            return behaviourIndex;
-        }
-        
-        public Integer obterProfileIndex(){
-            return profileIndex;
-        }
-        
-        public Integer obterStatusIndex(){
-            return statusIndex;
-        }
-        
-        public Integer obterPostalIndex(){
-            return postalIndex;
-        }
-        
-        public Integer obterRapportIndex(){
-            return rapportIndex;
-        }
     }
     
 }

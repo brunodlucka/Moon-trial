@@ -27,4 +27,5 @@
     <testClassName>ProdutoAssinaturaVindiCalloutTest</testClassName>
     <testClassName>ReconciliacaoSAPCallOutTest</testClassName>
     <testClassName>ViaCepCallOutTest</testClassName>
+    <testClassName>ClearSaleAPICalloutTest</testClassName>
 </ApexTestSuite>

@@ -282,12 +282,13 @@ public class EfetuarCancelamentoAssinaturaUseCase {
     }
 
     private void cancelarConta(Account conta) {
-        if(conta.Type == AccountPickListsValues.EX_CLIENTE) {
+        Account contaCancelamento = new Account(Id = conta.Id, Type = conta.Type);
+        if(contaCancelamento.Type == AccountPickListsValues.EX_CLIENTE) {
             return;
         }else{
-            conta.Type = AccountPickListsValues.EX_CLIENTE;
+            contaCancelamento.Type = AccountPickListsValues.EX_CLIENTE;
         }
-        this.listaAtualizacoesSalesforce.add(conta);
+        this.listaAtualizacoesSalesforce.add(contaCancelamento);
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
