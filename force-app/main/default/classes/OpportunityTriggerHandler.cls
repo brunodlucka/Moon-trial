@@ -16,6 +16,7 @@ public class OpportunityTriggerHandler {
         new TransacaoVerificacaoDebitoContaUseCase(oldRecordMap, newRecordList).executar();
         new DeletaClienteVindiUseCase(oldRecordMap, newRecordList).executar();
         new ConversaoOportunidadeTipoUpgradeUseCase(oldRecordMap,newRecordList).executar();
+        new AnaliseCreditoClearSaleUseCase(oldRecordMap,newRecordList).executar();
     }
 
     public void onBeforeUpdate(){

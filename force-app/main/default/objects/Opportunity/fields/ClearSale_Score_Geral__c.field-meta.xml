@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ClearSale_Score_Geral__c</fullName>
+    <description>08/05/2023 - André Pereira
+Utilizado para armazenar o valor do elemento score retornado da consulta na API ClearSale.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Score geral de crédito</inlineHelpText>
+    <label>Score Geral</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
