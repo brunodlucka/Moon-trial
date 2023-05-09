@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Atualizar_status_para_Repescagem__c</fullName>
+    <description>09/05/2023 - Léo Araujo
+Caso o lead esteja no status &quot;Não atende&quot; há pelo menos 7 dias, o campo é marcado como verdadeiro.</description>
+    <externalId>false</externalId>
+    <formula>AND(
+    ISPICKVAL(Status, &quot;Não atende&quot;) = true,
+    TODAY() - Data_da_ultima_mudanca_de_status__c &gt;= 7
+    )</formula>
+    <inlineHelpText>Caso o lead esteja no status &quot;Não atende&quot; há pelo menos 7 dias, o campo é marcado como verdadeiro</inlineHelpText>
+    <label>Atualizar status para &quot;Repescagem&quot;</label>
+    <type>Checkbox</type>
+</CustomField>

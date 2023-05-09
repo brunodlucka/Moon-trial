@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>56.0</apiVersion>
+    <apiVersion>58.0</apiVersion>
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>248</locationX>
-        <locationY>455</locationY>
+        <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Email_alterado</targetReference>
+            <targetReference>decisao_Status_ha_7_dias_em_Nao_atende</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -27,10 +27,37 @@
         </rules>
     </decisions>
     <decisions>
+        <description>Quando o status do lead for igual à &quot;Não atende&quot; e a data da última mudança de status for maior ou igual à data atual menos 7 dias, esse lead deve ter seu status alterado automaticamente para &quot;Repescagem&quot;.</description>
+        <name>decisao_Status_ha_7_dias_em_Nao_atende</name>
+        <label>Status há 7 dias em &quot;Não atende&quot;?</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Email_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Status_ha_7_dias_em_Nao_atende</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Atualizar_status_para_Repescagem__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Subflow_Atualizar_status_para_Repescagem</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
         <locationX>446</locationX>
-        <locationY>575</locationY>
+        <locationY>839</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_email_alterado</name>
@@ -52,7 +79,7 @@
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
         <locationX>545</locationX>
-        <locationY>335</locationY>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_flow_habilitado</name>
@@ -70,6 +97,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>09/05/2023 - Léo Araujo
+Adicionada uma atualização automática do status do lead para &quot;Repescagem&quot; caso esse lead esteja no status &quot;Não atende&quot; há 7 dias.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Flow - Depois criar e atualizar</label>
@@ -107,7 +136,7 @@
         <name>Lead_Subflow_Apontar_pricebook_padrao</name>
         <label>Lead - Subflow - Apontar pricebook padrão</label>
         <locationX>50</locationX>
-        <locationY>575</locationY>
+        <locationY>539</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_email_espelho_1</targetReference>
         </connector>
@@ -123,7 +152,7 @@
         <name>Lead_Subflow_Atualizar_email_espelho_1</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>50</locationX>
-        <locationY>695</locationY>
+        <locationY>647</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_Empresa</targetReference>
         </connector>
@@ -139,7 +168,7 @@
         <name>Lead_Subflow_Atualizar_email_espelho_2</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>314</locationX>
-        <locationY>695</locationY>
+        <locationY>947</locationY>
         <flowName>Lead_Subflow_Atualizar_email_espelho</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
@@ -152,8 +181,24 @@
         <name>Lead_Subflow_Atualizar_Empresa</name>
         <label>Lead - Subflow - Atualizar &quot;Empresa&quot;</label>
         <locationX>50</locationX>
-        <locationY>815</locationY>
+        <locationY>755</locationY>
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
+        <inputAssignments>
+            <name>Registro_de_lead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Lead_Subflow_Atualizar_status_para_Repescagem</name>
+        <label>Lead - Subflow - Atualizar status para &quot;Repescagem&quot;</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Email_alterado</targetReference>
+        </connector>
+        <flowName>Lead_Subflow_Atualizar_status_para_Repescagem</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
             <value>

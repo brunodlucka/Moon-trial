@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>56.0</apiVersion>
+    <apiVersion>58.0</apiVersion>
+    <assignments>
+        <description>Atualiza o campo &quot;Data da última mudança de status&quot; com a data atual.</description>
+        <name>atribuicao_Atualizar_a_data_da_ultima_mudanca_de_status</name>
+        <label>Atualizar a data da última mudança de status</label>
+        <locationX>776</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Data_da_ultima_mudanca_de_status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Email_alterado</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>Bloquear_criacao_do_lead_1</name>
         <label>Bloquear criação do lead</label>
         <locationX>50</locationX>
-        <locationY>791</locationY>
+        <locationY>719</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
             <operator>Assign</operator>
@@ -18,7 +35,7 @@
         <name>Bloquear_criacao_do_lead_2</name>
         <label>Bloquear criação do lead</label>
         <locationX>578</locationX>
-        <locationY>911</locationY>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
             <operator>Assign</operator>
@@ -31,9 +48,9 @@
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>545</locationX>
-        <locationY>431</locationY>
+        <locationY>395</locationY>
         <defaultConnector>
-            <targetReference>Email_alterado</targetReference>
+            <targetReference>decisao_Status_do_lead_alterado</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -41,9 +58,9 @@
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.Id</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <operator>IsNull</operator>
                 <rightValue>
-                    <elementReference>$Record.Id</elementReference>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -53,10 +70,36 @@
         </rules>
     </decisions>
     <decisions>
+        <description>Caso o status do lead tenha sido alterado, a decição resultará em &quot;Sim&quot;.</description>
+        <name>decisao_Status_do_lead_alterado</name>
+        <label>Status do lead alterado?</label>
+        <locationX>908</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Email_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Status_do_lead_alterado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuicao_Atualizar_a_data_da_ultima_mudanca_de_status</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
         <locationX>908</locationX>
-        <locationY>551</locationY>
+        <locationY>803</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_email_alterado</name>
@@ -78,7 +121,7 @@
         <name>Existem_leads_com_mesmo_email_1</name>
         <label>Existem leads com mesmo email?</label>
         <locationX>182</locationX>
-        <locationY>671</locationY>
+        <locationY>611</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_existem_leads_com_mesmo_email_1</name>
@@ -100,7 +143,7 @@
         <name>Existem_leads_com_mesmo_email_2</name>
         <label>Existem leads com mesmo email?</label>
         <locationX>710</locationX>
-        <locationY>791</locationY>
+        <locationY>1019</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_existem_leads_com_mesmo_email_2</name>
@@ -122,7 +165,7 @@
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
         <locationX>957</locationX>
-        <locationY>311</locationY>
+        <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_flow_habilitado</name>
@@ -140,6 +183,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>09/05/2023 - Léo Araujo
+Adicionado uma atualização da data da última mudança de status do lead.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Antes criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Flow - Antes criar e atualizar</label>
@@ -166,7 +211,7 @@
         <name>Obter_leads_com_mesmo_email_1</name>
         <label>Obter leads com mesmo email</label>
         <locationX>182</locationX>
-        <locationY>551</locationY>
+        <locationY>503</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existem_leads_com_mesmo_email_1</targetReference>
@@ -208,7 +253,7 @@
         <name>Obter_leads_com_mesmo_email_2</name>
         <label>Obter leads com mesmo email</label>
         <locationX>710</locationX>
-        <locationY>671</locationY>
+        <locationY>911</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existem_leads_com_mesmo_email_2</targetReference>
