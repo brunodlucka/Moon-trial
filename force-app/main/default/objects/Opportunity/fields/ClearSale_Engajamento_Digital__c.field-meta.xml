@@ -2,9 +2,10 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ClearSale_Engajamento_Digital__c</fullName>
     <defaultValue>false</defaultValue>
-    <inlineHelpText>Parâmetro de classificação que indica se o cliente tem ou não presença digital</inlineHelpText>
-    <description>Clear Sale API Field - (digital)</description>
+    <description>08/05/2023 - André Pereira
+Utilizado para armazenar o valor do elemento digital retornado da consulta na API ClearSale.</description>
     <externalId>false</externalId>
+    <inlineHelpText>Parâmetro de classificação que indica se o cliente tem ou não presença digital</inlineHelpText>
     <label>Engajamento Digital</label>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>

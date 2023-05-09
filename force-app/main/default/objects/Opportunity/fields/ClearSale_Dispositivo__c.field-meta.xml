@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ClearSale_Dispositivo__c</fullName>
-    <description>Clear sale API field ( profileIndex )</description>
+    <description>08/05/2023 - André Pereira
+Utilizado para armazenar o valor do elemento profileIndex retornado da consulta na API ClearSale.</description>
     <externalId>false</externalId>
     <inlineHelpText>Tipo de endereço, tipo de device, categoria do cartão do cliente</inlineHelpText>
     <label>Dispositivo</label>
