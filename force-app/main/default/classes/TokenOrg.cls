@@ -20,7 +20,7 @@ public class TokenOrg {
         paramsUrl.put(CLIENT_ID, params.Client_ID__c);
         paramsUrl.put(CLIENT_SECRET, params.Client_Secret__c);
         paramsUrl.put(USERNAME, params.Username__c);
-        paramsUrl.put(PASSWORD, escaparParametroDaRequisicao(params.Password__c));
+        paramsUrl.put(PASSWORD, params.Password__c);
 
         HttpResponse response = new HttpRestBuilder()
             .setEndpoint(params.EndPoint__c)
@@ -32,9 +32,5 @@ public class TokenOrg {
         String token = (String) tokenMap.get(ACCESS_TOKEN);
         this.log.add(LogTipo.OBTER_TOKEN_AUTENTICACAO, '', response.getStatusCode() == 200 ? 'Token obtido com sucesso!' : response.getBody());
         return token;
-    }
-
-    private static String escaparParametroDaRequisicao (String parametro) {
-        return EncodingUtil.urlEncode(parametro, 'UTF-8');
     }
 }
