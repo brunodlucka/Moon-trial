@@ -42,11 +42,11 @@ public without sharing class AtualizarHospedesUseCase {
 
             AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse = alterarReservaOmnibeesUseCase.obterDisponibilidade(entradaDaUseCase);
 
-            if(tarifasForamAlteradas(obterReservaResponse, disponibilidadeResponse)) {
-                throw new AlterarReservaOmnibeesUseCase.AlterarReservaOmnibeesUseCaseException (
-                    'Não foi possível prosseguir com a alteração pois as tarifas foram alteradas'
-                );
-            }
+            // if(tarifasForamAlteradas(obterReservaResponse, disponibilidadeResponse)) {
+            //     throw new AlterarReservaOmnibeesUseCase.AlterarReservaOmnibeesUseCaseException (
+            //         'Não foi possível prosseguir com a alteração pois as tarifas foram alteradas'
+            //     );
+            // }
 
             AlterarReservaOmnibeesCallout.Entrada entradaParaEfetivacaoDaAlteracao = alterarReservaOmnibeesUseCase.iniciarAlteracao (
                 entradaDaUseCase,
