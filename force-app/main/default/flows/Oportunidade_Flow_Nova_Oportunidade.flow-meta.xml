@@ -1089,8 +1089,8 @@
             <label>Tem Perfil Vendedor?</label>
         </rules>
     </decisions>
-    <description>17/02/2023 - Rafaela Silva
-Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
+    <description>11/05/2023 - Andre Pereira
+Fluxo atualizado. Foi adicionado uma decision no começo do fluxo para verificar se o user logado tem perfil de Vendedor. Caso tenha é direcionado para uma tela de erro e finalizado o fluxo.</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -2244,8 +2244,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
         <locationX>3588</locationX>
         <locationY>185</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
         <fields>
             <name>Erro_Perfil_VendedorDisplay</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 8, 8);&quot;&gt;Você não tem permissão para criar oportunidades manualmente. Converta um lead em uma oportunidade.&lt;/span&gt;&lt;/p&gt;</fieldText>
