@@ -182,6 +182,8 @@ public class SubscriptionRepository extends AbstractRepository {
                         FROM SBQQ__CoveredAssets__r
                         WHERE Status =: AssetPickListsValues.DISPONIVEL
                         AND Data_Validade_Fim__c >= :checkin
+                        ORDER BY Data_Validade_Fim__c DESC
+
                     ) 
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c =: accountId
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
