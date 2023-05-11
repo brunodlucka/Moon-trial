@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>58.0</apiVersion>
+    <apiVersion>57.0</apiVersion>
     <assignments>
         <description>Atualiza o campo &quot;Data da última mudança de status&quot; com a data atual.</description>
         <name>atribuicao_Atualizar_a_data_da_ultima_mudanca_de_status</name>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>58.0</apiVersion>
+    <apiVersion>57.0</apiVersion>
     <description>09/05/2023 - Léo Araujo
 Esse subfluxo atualiza o status do lead para &quot;Repescagem&quot;.</description>
     <environments>Default</environments>
