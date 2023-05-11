@@ -55,7 +55,7 @@ public without sharing class AlterarDataReservaUseCase {
         criarRegistros();
         if(entrada.diferencaPontuacao != 0)
         {
-            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.ativosDevolvidos, this.resgate.Id);
+            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.ativosDevolvidos, this.resgate.Id, entrada.entradaUseCase.dataDeCheckIn);
         }
 
         this.resgate.Check_In__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckIn, horarios.obterHoraDeCheckIn());
@@ -133,10 +133,10 @@ public without sharing class AlterarDataReservaUseCase {
         }
     }
 
-    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, List<Asset> ativosDevolvidos, Id idDoResgate) {
+    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, List<Asset> ativosDevolvidos, Id idDoResgate, Date dateCheckout) {
         List<Asset> lstAtivos = new List<Asset>();
         if(ativosDevolvidos == null || ativosDevolvidos.isEmpty()) {
-            Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas);
+            Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas, dateCheckout);
 
             for(SubscriptionOmnibees assinatura : mapaDeListaDeAtivosPorAssinatura.keySet()) {
                 List<Asset> todosAtivosDeUmaAssinatura = mapaDeListaDeAtivosPorAssinatura.get(assinatura);
@@ -165,8 +165,8 @@ public without sharing class AlterarDataReservaUseCase {
         this.assetRepo.atualizar(lstAtivos);
     }
 
-    private Map<SubscriptionOmnibees, List<Asset>> montarMapaDeListaDeAtivosPorAssinatura(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas) {
-        List<Asset> ativosDisponiveisDasAssinaturas = this.assetRepo.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet());
+    private Map<SubscriptionOmnibees, List<Asset>> montarMapaDeListaDeAtivosPorAssinatura(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, Date dateCheckout) {
+        List<Asset> ativosDisponiveisDasAssinaturas = this.assetRepo.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet(), dateCheckout);
 
         Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = new Map<SubscriptionOmnibees, List<Asset>>();
 
