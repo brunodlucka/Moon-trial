@@ -7,7 +7,7 @@
         <locationX>248</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>decisao_Status_ha_7_dias_em_Nao_atende</targetReference>
+            <targetReference>decisao_Status_do_lead_alterado</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -27,9 +27,9 @@
         </rules>
     </decisions>
     <decisions>
-        <description>Quando o status do lead for igual à &quot;Não atende&quot; e a data da última mudança de status for maior ou igual à data atual menos 7 dias, esse lead deve ter seu status alterado automaticamente para &quot;Repescagem&quot;.</description>
-        <name>decisao_Status_ha_7_dias_em_Nao_atende</name>
-        <label>Status há 7 dias em &quot;Não atende&quot;?</label>
+        <description>Caso o status do lead tenha sido alterado, a decição resultará em &quot;Sim&quot;.</description>
+        <name>decisao_Status_do_lead_alterado</name>
+        <label>Status do lead alterado?</label>
         <locationX>446</locationX>
         <locationY>539</locationY>
         <defaultConnector>
@@ -37,19 +37,18 @@
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim_decisao_Status_ha_7_dias_em_Nao_atende</name>
+            <name>Sim_decisao_Status_do_lead_alterado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Atualizar_status_para_Repescagem__c</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Lead_Subflow_Atualizar_status_para_Repescagem</targetReference>
+                <targetReference>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</targetReference>
             </connector>
-            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
             <label>Sim</label>
         </rules>
     </decisions>
@@ -98,7 +97,7 @@
         </rules>
     </decisions>
     <description>09/05/2023 - Léo Araujo
-Adicionada uma atualização automática do status do lead para &quot;Repescagem&quot; caso esse lead esteja no status &quot;Não atende&quot; há 7 dias.</description>
+Adicionada uma verificação da alteração do status do lead. Caso o status tenha sido alterado, o campo &quot;Data da última mudança de status&quot; é atualizado com a data atual.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Flow - Depois criar e atualizar</label>
@@ -149,6 +148,23 @@ Adicionada uma atualização automática do status do lead para &quot;Repescagem
         </inputAssignments>
     </subflows>
     <subflows>
+        <description>Esse subflow atualiza o campo &quot;Data da última mudança de status&quot; do lead com a data atual.</description>
+        <name>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</name>
+        <label>Lead - Subflow - Atualizar data da última mudança de status</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Email_alterado</targetReference>
+        </connector>
+        <flowName>Lead_Subflow_Atualizar_data_da_ltima_mudanca_de_status</flowName>
+        <inputAssignments>
+            <name>Registro_de_lead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Lead_Subflow_Atualizar_email_espelho_1</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>50</locationX>
@@ -183,22 +199,6 @@ Adicionada uma atualização automática do status do lead para &quot;Repescagem
         <locationX>50</locationX>
         <locationY>755</locationY>
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
-        <inputAssignments>
-            <name>Registro_de_lead</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Lead_Subflow_Atualizar_status_para_Repescagem</name>
-        <label>Lead - Subflow - Atualizar status para &quot;Repescagem&quot;</label>
-        <locationX>314</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Email_alterado</targetReference>
-        </connector>
-        <flowName>Lead_Subflow_Atualizar_status_para_Repescagem</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
             <value>
