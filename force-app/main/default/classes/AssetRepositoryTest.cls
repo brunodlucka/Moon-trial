@@ -234,6 +234,8 @@ public class AssetRepositoryTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Set<Id> setIdAssinaturas = new Set<Id>{assinatura.Id};
 
+
+
         Test.startTest();
         List<Asset> assets = new AssetRepository().obterDisponiveisPorAssinatura(setIdAssinaturas);
         List<AggregateResult> agResult = new AssetRepository().obterDisponiveisPorAssinaturaGroupBy(setIdAssinaturas);
@@ -272,5 +274,23 @@ public class AssetRepositoryTest {
         Test.stopTest();
 
         System.assert(listaAssets.size() == 7);
+    }
+
+    @isTest
+    public static void obterResgatesParaGerarPedidoDeVendaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
+        Item_de_resgate__c itemResgate = TestUtils.criarItemDeResgate(true, resgate);
+
+        Test.startTest();
+        List<Asset> listaAssets = new AssetRepository().obterResgatesParaGerarPedidoDeVenda(Date.today());
+        Test.stopTest();
+
+        System.assert(listaAssets.size() == 0);
     }
 }
