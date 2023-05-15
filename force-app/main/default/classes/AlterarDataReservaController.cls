@@ -162,11 +162,13 @@ public without sharing class AlterarDataReservaController
 
     
     @AuraEnabled
-    public static SaidaDTO obterAssinaturasAtivas(String idConta) 
+    public static SaidaDTO obterAssinaturasAtivas(String idConta, Datetime checkin) 
     {
         SaidaDTO saida = new SaidaDTO();          
         try {
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(idConta);
+
+            Date checkinDate = checkin.date();
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdECheckin(idConta, checkinDate);
 
             saida.converterAssinaturaDTO(listaAssinaturasAtivas);
 			System.debug('==== saida'+saida);

@@ -44,7 +44,9 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     @api pontuacao; 
     @api diferencaPontuacao; 
     @track loadSpinner = false;
-    @api mostrarDetalhesDoHotelOmnibees
+    @api mostrarDetalhesDoHotelOmnibees;
+    @api pontostotaisquartosselecionados;
+
     
     naoAceitouAcordo = true;
     modalAlterarReservaDataMsgIsOpen = false;
