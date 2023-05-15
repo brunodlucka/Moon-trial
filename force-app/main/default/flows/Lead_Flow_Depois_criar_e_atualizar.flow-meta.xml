@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>56.0</apiVersion>
+    <apiVersion>57.0</apiVersion>
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>248</locationX>
-        <locationY>455</locationY>
+        <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Email_alterado</targetReference>
+            <targetReference>decisao_Status_do_lead_alterado</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -27,10 +27,36 @@
         </rules>
     </decisions>
     <decisions>
+        <description>Caso o status do lead tenha sido alterado, a decição resultará em &quot;Sim&quot;.</description>
+        <name>decisao_Status_do_lead_alterado</name>
+        <label>Status do lead alterado?</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Email_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Status_do_lead_alterado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
         <locationX>446</locationX>
-        <locationY>575</locationY>
+        <locationY>839</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_email_alterado</name>
@@ -52,7 +78,7 @@
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
         <locationX>545</locationX>
-        <locationY>335</locationY>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_flow_habilitado</name>
@@ -70,6 +96,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>09/05/2023 - Léo Araujo
+Adicionada uma verificação da alteração do status do lead. Caso o status tenha sido alterado, o campo &quot;Data da última mudança de status&quot; é atualizado com a data atual.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Flow - Depois criar e atualizar</label>
@@ -107,7 +135,7 @@
         <name>Lead_Subflow_Apontar_pricebook_padrao</name>
         <label>Lead - Subflow - Apontar pricebook padrão</label>
         <locationX>50</locationX>
-        <locationY>575</locationY>
+        <locationY>539</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_email_espelho_1</targetReference>
         </connector>
@@ -120,10 +148,27 @@
         </inputAssignments>
     </subflows>
     <subflows>
+        <description>Esse subflow atualiza o campo &quot;Data da última mudança de status&quot; do lead com a data atual.</description>
+        <name>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</name>
+        <label>Lead - Subflow - Atualizar data da última mudança de status</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Email_alterado</targetReference>
+        </connector>
+        <flowName>Lead_Subflow_Atualizar_data_da_ltima_mudanca_de_status</flowName>
+        <inputAssignments>
+            <name>Registro_de_lead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Lead_Subflow_Atualizar_email_espelho_1</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>50</locationX>
-        <locationY>695</locationY>
+        <locationY>647</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_Empresa</targetReference>
         </connector>
@@ -139,7 +184,7 @@
         <name>Lead_Subflow_Atualizar_email_espelho_2</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>314</locationX>
-        <locationY>695</locationY>
+        <locationY>947</locationY>
         <flowName>Lead_Subflow_Atualizar_email_espelho</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
@@ -152,7 +197,7 @@
         <name>Lead_Subflow_Atualizar_Empresa</name>
         <label>Lead - Subflow - Atualizar &quot;Empresa&quot;</label>
         <locationX>50</locationX>
-        <locationY>815</locationY>
+        <locationY>755</locationY>
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>

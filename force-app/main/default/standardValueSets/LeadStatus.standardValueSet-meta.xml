@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Aberto</fullName>
+        <default>true</default>
+        <label>Aberto</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Tentativa 1</fullName>
+        <default>false</default>
+        <label>Tentativa 1</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Tentativa 2</fullName>
+        <default>false</default>
+        <label>Tentativa 2</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Tentativa 3</fullName>
+        <default>false</default>
+        <label>Tentativa 3</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Trabalhando</fullName>
+        <default>false</default>
+        <label>Trabalhando</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Não atende</fullName>
+        <default>false</default>
+        <label>Não atende</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Repescagem</fullName>
+        <default>false</default>
+        <label>Repescagem</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Fechado - Não Convertido</fullName>
+        <default>false</default>
+        <label>Fechado - Não Convertido</label>
+        <converted>false</converted>
+    </standardValue>
+    <standardValue>
+        <fullName>Fechado - Convertido</fullName>
+        <default>false</default>
+        <label>Fechado - Convertido</label>
+        <converted>true</converted>
+    </standardValue>
+</StandardValueSet>

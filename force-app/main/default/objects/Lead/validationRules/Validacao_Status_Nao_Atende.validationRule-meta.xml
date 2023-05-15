@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validacao_Status_Nao_Atende</fullName>
+    <active>true</active>
+    <description>09/05/2023 - Léo Araujo
+Essa regra impede que um Lead tenha seu status alterado quando estiver há 7 dias no status &quot;Não atende&quot;. A exceção à regra é a alteração para o status &quot;Fechado - Convertido&quot;.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status) = true,
+    ISPICKVAL(PRIORVALUE(Status), &quot;Não atende&quot;) = true,
+    TODAY() - Data_da_ultima_mudanca_de_status__c &lt; 7,
+    ISPICKVAL(Status, &quot;Fechado - Convertido&quot;) = false
+    )</errorConditionFormula>
+    <errorMessage>Um Lead com status &quot;Não atende&quot; só pode ter seu status alterado para &quot;Convertido&quot;.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <description>12/05/2023 - Léo Araujo
+Esse subflow atualiza o campo &quot;Data da última mudança de status&quot; do lead com a data atual.</description>
+    <environments>Default</environments>
+    <interviewLabel>Lead - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Subflow - Atualizar data da última mudança de status</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Atualiza o campo &quot;Data da última mudança de status&quot; com a data atual.</description>
+        <name>Atualizar_a_data_da_ultima_mudanca_de_status</name>
+        <label>Atualizar a data da última mudança de status</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Registro_de_lead.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Data_da_ultima_mudanca_de_status__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Atualizar_a_data_da_ultima_mudanca_de_status</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Registro_de_lead</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Lead</objectType>
+    </variables>
+</Flow>
