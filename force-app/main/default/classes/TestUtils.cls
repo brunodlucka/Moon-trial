@@ -62,19 +62,9 @@ public without sharing class TestUtils {
                         Pontuacao_da_reserva__c,
                         RecordTypeId
                 FROM Resgate__c 
-                WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESSARCIMENTO_RT
+                WHERE RecordTypeId =: ResgateTipoDeRegistro.RESSARCIMENTO
                 LIMIT 1];
     }
-
-    // public static User criarUsuario(Account acc, Boolean persistir){
-    //     User usuario = new User();
-    //     usuario.AccountId = acc.Id;
-    //     usuario.CompanyName = 'Test Company';
-    //     usuario.Username = 'Test Username';
-    //     if(persistir)
-    //         insert usuario;
-    //     return usuario;
-    // }
 
     public static Contact criarContato(Account acc, Boolean persistir) {
         Contact contato = new Contact();
@@ -493,7 +483,7 @@ public without sharing class TestUtils {
         resgate.Caso__c = caso.Id;
         resgate.Conta__c = conta.Id;
         resgate.Status__c = 'Novo';
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.CONVERSAO;
         if(persistir)
         {
             insert resgate;
@@ -523,7 +513,7 @@ public without sharing class TestUtils {
         item.Descricao_do_quarto__c = 'Descrição do quarto qualquer';
         item.Politica_de_cancelamento__c = 'Cancelamento grátis até 7 dias';
         item.Regime_de_alimentacao__c = 'Café da manhã incluso';
-        item.RecordTypeId = ConfiguracaoEmpresaUtils.HOTEL_RESERVA_CLUBE_MONTREAL_ITEM_DE_RESGATE_RT;
+        item.RecordTypeId = ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL;
         if(persistir)
         {
             insert item;
@@ -838,7 +828,7 @@ public without sharing class TestUtils {
         resgate.Conta__c = (String)cartaCredito.Conta__c;
         resgate.Caso__c = (String)cartaCredito.Caso__c;
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        resgate.recordTypeId = ConfiguracaoEmpresaUtils.DESC_MENSALIDADE_RESGATE_RT;
+        resgate.recordTypeId = ResgateTipoDeRegistro.DESCONTO_MENSALIDADE;
 
         return resgate;
     }
@@ -852,7 +842,7 @@ public without sharing class TestUtils {
         reserva.Check_out__c = Datetime.newInstance(2022, 08, 23, 12, 0, 0);
         reserva.Data_Cancelamento_Gratis__c = Date.newInstance(2022, 08, 19);
         reserva.Numero_da_reserva__c = 'RES051103-1059';
-        reserva.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        reserva.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         if(persistir)
             insert reserva;
 
@@ -1288,7 +1278,7 @@ public without sharing class TestUtils {
                         Legado__c,
                         RecordTypeId
                 FROM Resgate__c 
-                WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 LIMIT 1];
     }
 
@@ -1320,7 +1310,7 @@ public without sharing class TestUtils {
                         Conta__r.Email__c,
                         RecordTypeId
                 FROM Resgate__c 
-                WHERE RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+                WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
     }
     
     public static Administracao_Hotelaria__c obterPrimeiroHotelAtivo () {

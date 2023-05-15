@@ -87,8 +87,8 @@ public class InformacoesTelaInicialControllerTest {
 
             Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
             resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        	resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
-            
+            resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
+
             insert resgate;
         }
     }

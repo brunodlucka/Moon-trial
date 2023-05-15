@@ -52,7 +52,7 @@ public class FinalizarProcessoConversaoUseCase {
             resgate.Status__c == ResgatePickListsValues.AGUARDANDO_PAGAMENTO && 
             String.isBlank(resgate.IdVindiFatura__c) &&
             resgate.Diferenca__c <= Decimal.valueOf(ConfiguracaoEmpresaUtils.obterDiferencaValorConversao()) &&
-            resgate.RecordTypeId == ConfiguracaoEmpresaUtils.CONVERSAO_RT;
+            resgate.RecordTypeId == ResgateTipoDeRegistro.CONVERSAO;
     }
 
     private Boolean atendeRequisitoParaConverterDiarias(Resgate__c resgate, List<Asset> assets) {

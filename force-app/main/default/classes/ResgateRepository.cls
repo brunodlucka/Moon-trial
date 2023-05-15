@@ -131,8 +131,9 @@ public class ResgateRepository extends AbstractRepository {
                                     WHERE Caso__c =: idDoCaso
                                     //AND Check_in__c =: dataDeCheckIn
                                     //AND Check_out__c =: dataDeCheckOut
-                                    AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT];
+                                    AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];
 
+        system.debug('obterPorIdCasoAndCheckinAndCheckout resgates.size(): '+resgates.size());              
         if(resgates.size() > 0)
             return resgates[0];
         return null; 
@@ -167,7 +168,7 @@ public class ResgateRepository extends AbstractRepository {
                         RecordTypeId
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Administracao_Hotelaria__r.Name!=null
                 AND Check_out__c <=: dataMinimaDeValidacao
                 AND Legado__c = false
@@ -292,7 +293,7 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c
                 WHERE Conta__c =: contaId
                 AND Status__c IN: status
-                AND RecordTypeId =: ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 ORDER BY CreatedDate DESC
                 LIMIT : limite];
     }

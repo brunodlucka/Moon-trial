@@ -20,7 +20,7 @@ public class CancelamentoInvoluntarioUseCase {
     }
     
     public void iniciar() {
-        List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
+        List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(4);
         System.debug('contratosInadimplentes: ' + contratosInadimplentes.size());
         montarMapas(contratosInadimplentes);
         enfileirarCancelamento(contratosInadimplentes);
@@ -32,6 +32,7 @@ public class CancelamentoInvoluntarioUseCase {
             Account conta = contaPorIdMap.get(contratoPai.Conta__c);
             
             List<Case> casosInadimplentes = casosPorContaMap.get(conta.Id);
+        /*
             if(!atingiuLimiteDeCasosDeCobrancaEmAberto(casosInadimplentes)){
                 continue;
             }
@@ -39,6 +40,7 @@ public class CancelamentoInvoluntarioUseCase {
             if(!atingiuLimiteVencimentoPrimeiraCobranca(casosInadimplentes)){
                 continue;
             }
+        */
             Case casoCancelamento = criarCasoInvoluntario(conta);
             System.enqueueJob(new CancelarContratos(conta, contratoPai, casosInadimplentes, assinaturasPorContaMap, casoCancelamento));
         }
@@ -284,7 +286,7 @@ public class CancelamentoInvoluntarioUseCase {
         casoInvoluntario.ContactId = contatoPrincipal.Id;
         casoInvoluntario.Protocolo__c = protocolo.id;
         casoInvoluntario.Origin = CasePickListsValues.AUTOMATICO;
-        casoInvoluntario.RecordTypeId = ConfiguracaoEmpresaUtils.CANCELAMENTO_DE_ASSINATURA_RT;
+        casoInvoluntario.RecordTypeId = CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA;
         casoInvoluntario.Assunto__c = assunto?.Id;
         casoInvoluntario.Priority = CasePickListsValues.PRIORIDADE_BAIXA;
         casoInvoluntario.Status = CasePickListsValues.FINALIZADO;

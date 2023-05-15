@@ -69,13 +69,13 @@ public class ResgateRepositoryTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         insert resgate;
 
         ResgateRepository resgateRepository = new ResgateRepository();
 
         Test.startTest();
-        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT);
+        List<Resgate__c> resgateAccountId = resgateRepository.obterPorAccountId(conta.Id,new List<String>{ResgatePickListsValues.CONFIRMADO}, ResgateTipoDeRegistro.RESERVA);
         Test.stopTest();
 
         System.assertEquals(1, resgateAccountId.size());
@@ -149,7 +149,7 @@ public class ResgateRepositoryTest {
 
         Resgate__c resgate = TestUtils.criarResgate(false, conta, caso);
         resgate.Status__c = ResgatePickListsValues.CONFIRMADO;
-        resgate.RecordTypeId = ConfiguracaoEmpresaUtils.RESERVA_RESGATE_RT;
+        resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         insert resgate;
 
         List<Resgate__c> resgates = new ResgateRepository().obterUltimasReservasDaConta (

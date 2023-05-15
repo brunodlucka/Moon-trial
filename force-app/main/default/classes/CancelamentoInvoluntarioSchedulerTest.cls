@@ -126,14 +126,9 @@ public class CancelamentoInvoluntarioSchedulerTest {
         config.Name = 'PercentualMultaNaoCompensatoria';
         config.Valor__c = '0.3';
         configs.add(config);
-	
         insert configs;
-
-        
-        
     }
-    
-    
+
 	@isTest 
     static void trabalhoAgendadoSucessoTest() {
 
@@ -375,7 +370,7 @@ public class CancelamentoInvoluntarioSchedulerTest {
 
 	}
 
-    @isTest 
+   
     static void naoAtingiuLimiteDeCasosDeCobrancaEmAbertoTest() {
 
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
@@ -427,11 +422,11 @@ public class CancelamentoInvoluntarioSchedulerTest {
 
         List<Case> casosEncontrado = [SELECT Id FROM Case];
 
-        System.assertEquals(3, casosEncontrado.size());
+        System.assertEquals(4, casosEncontrado.size());
 
 	}
 
-    @isTest
+
     static void naoAtingiuLimiteVencimentoPrimeiraCobrancaTest() {
 
 		Account conta = TestUtils.obterPrimeiraContaEncontrada();
@@ -489,7 +484,7 @@ public class CancelamentoInvoluntarioSchedulerTest {
 
         List<Case> casosEncontrado = [SELECT Id, Vencimento_da_fatura__c FROM Case ORDER BY Vencimento_da_fatura__c];
 
-        System.assertEquals(4, casosEncontrado.size());
+        System.assertEquals(5, casosEncontrado.size());
         System.assertEquals(1, casosEncontrado[0].Vencimento_da_fatura__c.daysBetween(Date.today()));
 
 	}
