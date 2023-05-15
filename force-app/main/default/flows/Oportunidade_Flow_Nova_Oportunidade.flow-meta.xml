@@ -3,8 +3,8 @@
     <actionCalls>
         <name>actionBuscaCepService</name>
         <label>buscaCEP</label>
-        <locationX>1564</locationX>
-        <locationY>1376</locationY>
+        <locationX>4208</locationX>
+        <locationY>1346</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -45,8 +45,8 @@
     <actionCalls>
         <name>actionBuscaCepService_AlterarDados</name>
         <label>buscaCEP</label>
-        <locationX>2047</locationX>
-        <locationY>1000</locationY>
+        <locationX>4241</locationX>
+        <locationY>4508</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -87,8 +87,8 @@
     <actionCalls>
         <name>actionBuscaCepService_AlterarDados_0</name>
         <label>buscaCEP</label>
-        <locationX>1697</locationX>
-        <locationY>559</locationY>
+        <locationX>1238</locationX>
+        <locationY>2270</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -129,8 +129,8 @@
     <actionCalls>
         <name>Controle_Adimplencia</name>
         <label>Controle_Adimplencia</label>
-        <locationX>1108</locationX>
-        <locationY>72</locationY>
+        <locationX>864</locationX>
+        <locationY>1454</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -151,8 +151,8 @@
     <actionCalls>
         <name>ControleAdimplencia</name>
         <label>ControleAdimplencia</label>
-        <locationX>1522</locationX>
-        <locationY>1218</locationY>
+        <locationX>3999</locationX>
+        <locationY>3284</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -173,8 +173,8 @@
     <actionCalls>
         <name>irParaReg</name>
         <label>irParaReg</label>
-        <locationX>2221</locationX>
-        <locationY>1319</locationY>
+        <locationX>4208</locationX>
+        <locationY>2660</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -189,8 +189,8 @@
     <actionCalls>
         <name>irParaReg_0</name>
         <label>irParaReg</label>
-        <locationX>2331</locationX>
-        <locationY>1373</locationY>
+        <locationX>4241</locationX>
+        <locationY>5714</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -205,8 +205,8 @@
     <actionCalls>
         <name>irParaReg_0_0</name>
         <label>irParaReg</label>
-        <locationX>2216</locationX>
-        <locationY>1151</locationY>
+        <locationX>4241</locationX>
+        <locationY>4100</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -221,8 +221,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>937</locationX>
-        <locationY>420</locationY>
+        <locationX>2426</locationX>
+        <locationY>1346</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -237,8 +237,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>1630</locationX>
-        <locationY>679</locationY>
+        <locationX>314</locationX>
+        <locationY>2378</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -253,8 +253,8 @@
     <actionCalls>
         <name>irParaReg_0_0_0_0_0</name>
         <label>irParaReg</label>
-        <locationX>2256</locationX>
-        <locationY>533</locationY>
+        <locationX>1370</locationX>
+        <locationY>2918</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -270,8 +270,8 @@
     <assignments>
         <name>Alterar_Cep</name>
         <label>Alterar Cep</label>
-        <locationX>1564</locationX>
-        <locationY>1551</locationY>
+        <locationX>3834</locationX>
+        <locationY>1778</locationY>
         <assignmentItems>
             <assignToReference>varCep</assignToReference>
             <operator>Assign</operator>
@@ -286,8 +286,8 @@
     <assignments>
         <name>Alterar_Cep_0</name>
         <label>Alterar Cep</label>
-        <locationX>1901</locationX>
-        <locationY>880</locationY>
+        <locationX>3867</locationX>
+        <locationY>4940</locationY>
         <assignmentItems>
             <assignToReference>varCepAlterarDados</assignToReference>
             <operator>Assign</operator>
@@ -302,8 +302,8 @@
     <assignments>
         <name>Alterar_Cep_0_0</name>
         <label>Alterar Cep</label>
-        <locationX>1527</locationX>
-        <locationY>395</locationY>
+        <locationX>842</locationX>
+        <locationY>2702</locationY>
         <assignmentItems>
             <assignToReference>varCepBasico</assignToReference>
             <operator>Assign</operator>
@@ -350,8 +350,8 @@
     <decisions>
         <name>Cliente_Adimplente_0_0</name>
         <label>Cliente Adimplente</label>
-        <locationX>1343</locationX>
-        <locationY>229</locationY>
+        <locationX>864</locationX>
+        <locationY>1562</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Adimplente_0_0</name>
@@ -387,8 +387,8 @@
     <decisions>
         <name>Cliente_Adimplente_0_0_0</name>
         <label>Cliente Adimplente</label>
-        <locationX>1671</locationX>
-        <locationY>1218</locationY>
+        <locationX>3999</locationX>
+        <locationY>3392</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Adimplente_0_0_0</name>
@@ -424,8 +424,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>937</locationX>
-        <locationY>1334</locationY>
+        <locationX>4274</locationX>
+        <locationY>1022</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim</name>
@@ -461,8 +461,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1502</locationX>
-        <locationY>893</locationY>
+        <locationX>4230</locationX>
+        <locationY>3068</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim_email</name>
@@ -498,8 +498,8 @@
     <decisions>
         <name>Cliente_j_tem_oportunidade_Email_Basica</name>
         <label>Cliente já tem oportunidade?</label>
-        <locationX>1184</locationX>
-        <locationY>407</locationY>
+        <locationX>1106</locationX>
+        <locationY>1238</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Sim_email_0</name>
@@ -535,8 +535,8 @@
     <decisions>
         <name>ClienteCadastradoNaVindi</name>
         <label>Cliente já tem cadastro na Vindi?</label>
-        <locationX>1645</locationX>
-        <locationY>900</locationY>
+        <locationX>4241</locationX>
+        <locationY>3176</locationY>
         <defaultConnector>
             <targetReference>Dados_estao_corretos</targetReference>
         </defaultConnector>
@@ -560,8 +560,8 @@
     <decisions>
         <name>ClienteCadastradoNaVindi_0</name>
         <label>Cliente já tem cadastro na Vindi?</label>
-        <locationX>1076</locationX>
-        <locationY>249</locationY>
+        <locationX>1106</locationX>
+        <locationY>1346</locationY>
         <defaultConnector>
             <targetReference>Dados_estao_corretos_Basica</targetReference>
         </defaultConnector>
@@ -585,8 +585,8 @@
     <decisions>
         <name>Dados_estao_corretos</name>
         <label>Dados estão corretos?</label>
-        <locationX>1901</locationX>
-        <locationY>1207</locationY>
+        <locationX>4241</locationX>
+        <locationY>3884</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Dados_Corretos_Cpf</name>
@@ -652,8 +652,8 @@
     <decisions>
         <name>Dados_estao_corretos_Basica</name>
         <label>Dados estão corretos?</label>
-        <locationX>1344</locationX>
-        <locationY>402</locationY>
+        <locationX>1106</locationX>
+        <locationY>2054</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Dados_Corretos_Email_Basica</name>
@@ -689,8 +689,8 @@
     <decisions>
         <name>decisaoClienteExiste</name>
         <label>Cliente Existe?</label>
-        <locationX>1133</locationX>
-        <locationY>1217</locationY>
+        <locationX>4230</locationX>
+        <locationY>1130</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>CPF_Encontrado</name>
@@ -767,8 +767,8 @@
     <decisions>
         <name>decisaoClienteExiste_0</name>
         <label>Cliente Existe?</label>
-        <locationX>935</locationX>
-        <locationY>871</locationY>
+        <locationX>1898</locationX>
+        <locationY>914</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Existe_Novo_Cliente_Email_Basica</name>
@@ -811,8 +811,8 @@
     <decisions>
         <name>decisaoRetornoApiCep</name>
         <label>Retorno da API</label>
-        <locationX>1688</locationX>
-        <locationY>1377</locationY>
+        <locationX>4208</locationX>
+        <locationY>1454</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>ErroAPI</name>
@@ -848,8 +848,8 @@
     <decisions>
         <name>decisaoRetornoApiCep_AlterarDados</name>
         <label>Retorno da API</label>
-        <locationX>2039</locationX>
-        <locationY>886</locationY>
+        <locationX>4241</locationX>
+        <locationY>4616</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>ErroAPI_AlterarDados</name>
@@ -885,8 +885,8 @@
     <decisions>
         <name>decisaoRetornoApiCep_AlterarDados_0</name>
         <label>Retorno da API</label>
-        <locationX>1689</locationX>
-        <locationY>411</locationY>
+        <locationX>1238</locationX>
+        <locationY>2378</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>ErroAPI_AlterarDados_0</name>
@@ -922,8 +922,8 @@
     <decisions>
         <name>decisaoUsuario</name>
         <label>Decisão do Usuário</label>
-        <locationX>1680</locationX>
-        <locationY>1704</locationY>
+        <locationX>3878</locationX>
+        <locationY>1670</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cadastrar_Manual</name>
@@ -959,8 +959,8 @@
     <decisions>
         <name>decisaoUsuario_AlterarDados</name>
         <label>Decisão do Usuário</label>
-        <locationX>1891</locationX>
-        <locationY>684</locationY>
+        <locationX>3911</locationX>
+        <locationY>4832</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cadastrar_Manual_AlterarDados</name>
@@ -996,8 +996,8 @@
     <decisions>
         <name>decisaoUsuario_AlterarDados_0</name>
         <label>Decisão do Usuário</label>
-        <locationX>1570</locationX>
-        <locationY>225</locationY>
+        <locationX>842</locationX>
+        <locationY>2594</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Cadastrar_Manual_AlterarDados_0</name>
@@ -1030,8 +1030,8 @@
     <decisions>
         <name>Opp_Completa_ou_Basica</name>
         <label>Opp Completa ou Básica?</label>
-        <locationX>610</locationX>
-        <locationY>1097</locationY>
+        <locationX>3878</locationX>
+        <locationY>590</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Basica</name>
@@ -1064,8 +1064,33 @@
             <label>Completa</label>
         </rules>
     </decisions>
-    <description>17/02/2023 - Rafaela Silva
-Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos campos : CEP, Cidade, Estado, Logradouro e Bairro.</description>
+    <decisions>
+        <name>Tem_Perfil_Vendedor</name>
+        <label>Tem Perfil Vendedor</label>
+        <locationX>3878</locationX>
+        <locationY>182</locationY>
+        <defaultConnector>
+            <targetReference>Inicio</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Tem_Perfil_VendedorSim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Vendedor</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Erro_Perfil_Vendedor</targetReference>
+            </connector>
+            <label>Tem Perfil Vendedor?</label>
+        </rules>
+    </decisions>
+    <description>11/05/2023 - Andre Pereira
+Fluxo atualizado. Foi adicionado uma decision no começo do fluxo para verificar se o user logado tem perfil de Vendedor. Caso tenha é direcionado para uma tela de erro e finalizado o fluxo.</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -1108,8 +1133,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarConta</name>
         <label>criarConta</label>
-        <locationX>2108</locationX>
-        <locationY>1637</locationY>
+        <locationX>4208</locationX>
+        <locationY>2336</locationY>
         <connector>
             <targetReference>criarContato</targetReference>
         </connector>
@@ -1197,8 +1222,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarConta_Basica</name>
         <label>criarConta</label>
-        <locationX>945</locationX>
-        <locationY>738</locationY>
+        <locationX>2426</locationX>
+        <locationY>1022</locationY>
         <connector>
             <targetReference>criarContato_Basico</targetReference>
         </connector>
@@ -1232,8 +1257,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarContato</name>
         <label>criarContato</label>
-        <locationX>2242</locationX>
-        <locationY>1636</locationY>
+        <locationX>4208</locationX>
+        <locationY>2444</locationY>
         <connector>
             <targetReference>criarOportunidade</targetReference>
         </connector>
@@ -1282,8 +1307,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarContato_Basico</name>
         <label>criarContato</label>
-        <locationX>944</locationX>
-        <locationY>635</locationY>
+        <locationX>2426</locationX>
+        <locationY>1130</locationY>
         <connector>
             <targetReference>criarOportunidade_Basica</targetReference>
         </connector>
@@ -1323,8 +1348,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade</name>
         <label>criarOportunidade</label>
-        <locationX>2234</locationX>
-        <locationY>1458</locationY>
+        <locationX>4208</locationX>
+        <locationY>2552</locationY>
         <connector>
             <targetReference>irParaReg</targetReference>
         </connector>
@@ -1388,8 +1413,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade_0</name>
         <label>criarOportunidade</label>
-        <locationX>2114</locationX>
-        <locationY>1153</locationY>
+        <locationX>4241</locationX>
+        <locationY>3992</locationY>
         <connector>
             <targetReference>irParaReg_0_0</targetReference>
         </connector>
@@ -1450,8 +1475,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade_0_0</name>
         <label>criarOportunidade</label>
-        <locationX>1481</locationX>
-        <locationY>681</locationY>
+        <locationX>314</locationX>
+        <locationY>2270</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0_0</targetReference>
         </connector>
@@ -1512,8 +1537,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade_AlterarDados</name>
         <label>criarOportunidade</label>
-        <locationX>2329</locationX>
-        <locationY>1246</locationY>
+        <locationX>4241</locationX>
+        <locationY>5606</locationY>
         <connector>
             <targetReference>irParaReg_0</targetReference>
         </connector>
@@ -1574,8 +1599,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade_AlterarDados_Basica</name>
         <label>criarOportunidade</label>
-        <locationX>2255</locationX>
-        <locationY>409</locationY>
+        <locationX>1370</locationX>
+        <locationY>2810</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0_0_0</targetReference>
         </connector>
@@ -1636,8 +1661,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordCreates>
         <name>criarOportunidade_Basica</name>
         <label>criarOportunidade</label>
-        <locationX>939</locationX>
-        <locationY>532</locationY>
+        <locationX>2426</locationX>
+        <locationY>1238</locationY>
         <connector>
             <targetReference>irParaReg_0_0_0</targetReference>
         </connector>
@@ -1689,8 +1714,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>Obter_catalogo_de_precos</name>
         <label>Obter catálogo de preços</label>
-        <locationX>515</locationX>
-        <locationY>1089</locationY>
+        <locationX>3878</locationX>
+        <locationY>482</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Opp_Completa_ou_Basica</targetReference>
@@ -1710,8 +1735,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterContaExistente</name>
         <label>obterContaExistente</label>
-        <locationX>806</locationX>
-        <locationY>1076</locationY>
+        <locationX>4274</locationX>
+        <locationY>698</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterContato</targetReference>
@@ -1738,8 +1763,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterContaExistente_Basica</name>
         <label>obterContaExistente</label>
-        <locationX>618</locationX>
-        <locationY>869</locationY>
+        <locationX>1898</locationX>
+        <locationY>698</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterContato_Basico_Inicio</targetReference>
@@ -1759,8 +1784,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterContato</name>
         <label>obterContato</label>
-        <locationX>801</locationX>
-        <locationY>1203</locationY>
+        <locationX>4274</locationX>
+        <locationY>806</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterOportunidade</targetReference>
@@ -1780,8 +1805,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterContato_Basico</name>
         <label>obterContato</label>
-        <locationX>1352</locationX>
-        <locationY>681</locationY>
+        <locationX>314</locationX>
+        <locationY>2162</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarOportunidade_0_0</targetReference>
@@ -1801,8 +1826,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterContato_Basico_Inicio</name>
         <label>obterContato</label>
-        <locationX>806</locationX>
-        <locationY>869</locationY>
+        <locationX>1898</locationX>
+        <locationY>806</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisaoClienteExiste_0</targetReference>
@@ -1822,8 +1847,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterOportunidade</name>
         <label>obterOportunidade</label>
-        <locationX>802</locationX>
-        <locationY>1332</locationY>
+        <locationX>4274</locationX>
+        <locationY>914</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_j_tem_oportunidade</targetReference>
@@ -1857,8 +1882,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterOportunidade_Email</name>
         <label>obterOportunidade</label>
-        <locationX>1362</locationX>
-        <locationY>960</locationY>
+        <locationX>4230</locationX>
+        <locationY>2960</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_j_tem_oportunidade_Email</targetReference>
@@ -1899,8 +1924,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordLookups>
         <name>obterOportunidade_Email_Basica</name>
         <label>obterOportunidade</label>
-        <locationX>1187</locationX>
-        <locationY>590</locationY>
+        <locationX>1106</locationX>
+        <locationY>1130</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_j_tem_oportunidade_Email_Basica</targetReference>
@@ -1941,8 +1966,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordUpdates>
         <name>atualizarConta</name>
         <label>atualizarConta</label>
-        <locationX>2326</locationX>
-        <locationY>1001</locationY>
+        <locationX>4241</locationX>
+        <locationY>5390</locationY>
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -2025,8 +2050,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordUpdates>
         <name>atualizarConta_Basica</name>
         <label>atualizarConta</label>
-        <locationX>1991</locationX>
-        <locationY>410</locationY>
+        <locationX>1370</locationX>
+        <locationY>2594</locationY>
         <connector>
             <targetReference>atualizarContato_0</targetReference>
         </connector>
@@ -2109,8 +2134,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordUpdates>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
-        <locationX>2327</locationX>
-        <locationY>1119</locationY>
+        <locationX>4241</locationX>
+        <locationY>5498</locationY>
         <connector>
             <targetReference>criarOportunidade_AlterarDados</targetReference>
         </connector>
@@ -2145,8 +2170,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <recordUpdates>
         <name>atualizarContato_0</name>
         <label>atualizarContato</label>
-        <locationX>2122</locationX>
-        <locationY>410</locationY>
+        <locationX>1370</locationX>
+        <locationY>2702</locationY>
         <connector>
             <targetReference>criarOportunidade_AlterarDados_Basica</targetReference>
         </connector>
@@ -2182,8 +2207,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <screens>
         <name>ClienteInadimplente_0_0</name>
         <label>ClienteInadimplente</label>
-        <locationX>1349</locationX>
-        <locationY>50</locationY>
+        <locationX>820</locationX>
+        <locationY>1670</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2199,8 +2224,8 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
     <screens>
         <name>ClienteInadimplente_0_0_0</name>
         <label>ClienteInadimplente</label>
-        <locationX>1660</locationX>
-        <locationY>1099</locationY>
+        <locationX>3955</locationX>
+        <locationY>3500</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2214,10 +2239,26 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Erro_Perfil_Vendedor</name>
+        <label>Erro Perfil Vendedor</label>
+        <locationX>3588</locationX>
+        <locationY>185</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Erro_Perfil_VendedorDisplay</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 8, 8);&quot;&gt;Você não tem permissão para criar oportunidades manualmente. Converta um lead em uma oportunidade.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Inicio</name>
         <label>Inicio</label>
-        <locationX>419</locationX>
-        <locationY>1077</locationY>
+        <locationX>3878</locationX>
+        <locationY>374</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2329,7 +2370,7 @@ Fluxo atualizado. Foram adicionadas regras de número máximo de caracteres nos 
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;O valor de CPF inserido está incorreto!&lt;/span&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCPF}) = 11 &amp;&amp; 
 REGEX({!txtCPF},&quot;[0-9]*&quot;) &amp;&amp; NOT(
 NOT(
@@ -2468,8 +2509,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>1687</locationX>
-        <locationY>1541</locationY>
+        <locationX>3878</locationX>
+        <locationY>1562</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -2502,7 +2543,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNovoCep}) = 8</formulaExpression>
                     </validationRule>
                     <visibilityRule>
@@ -2556,8 +2597,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP_0</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>2047</locationX>
-        <locationY>742</locationY>
+        <locationX>3911</locationX>
+        <locationY>4724</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -2590,7 +2631,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNovoCep_AlterarDados}) = 8</formulaExpression>
                     </validationRule>
                     <visibilityRule>
@@ -2644,8 +2685,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_Erro_Busca_CEP_0_0</name>
         <label>Tela de Erro Busca CEP</label>
-        <locationX>1697</locationX>
-        <locationY>219</locationY>
+        <locationX>842</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -2678,7 +2719,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNovoCep_AlterarDados_Basica}) = 8</formulaExpression>
                     </validationRule>
                     <visibilityRule>
@@ -2732,8 +2773,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>Tela_de_erro_na_criacao_de_contato</name>
         <label>Tela de erro na criação de contato</label>
-        <locationX>2244</locationX>
-        <locationY>1814</locationY>
+        <locationX>4802</locationX>
+        <locationY>2552</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2748,8 +2789,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaAlterarDadosCliente</name>
         <label>telaAlterarDadosCliente</label>
-        <locationX>1911</locationX>
-        <locationY>1010</locationY>
+        <locationX>4241</locationX>
+        <locationY>4400</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3057,7 +3098,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep_AlterarDados}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -3102,8 +3143,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaAlterarDadosCliente_Basica</name>
         <label>telaAlterarDadosCliente</label>
-        <locationX>1457</locationX>
-        <locationY>559</locationY>
+        <locationX>1238</locationX>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3407,7 +3448,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep_AlterarDados_Basica}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -3452,8 +3493,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteJaPossuiOpp</name>
         <label>telaClienteJaPossuiOpp</label>
-        <locationX>1034</locationX>
-        <locationY>1039</locationY>
+        <locationX>4274</locationX>
+        <locationY>6098</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3468,8 +3509,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteJaPossuiOpp_0</name>
         <label>telaClienteJaPossuiOpp</label>
-        <locationX>1046</locationX>
-        <locationY>406</locationY>
+        <locationX>50</locationX>
+        <locationY>1346</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3484,8 +3525,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste</name>
         <label>TelaClienteNovoJaExiste</label>
-        <locationX>1379</locationX>
-        <locationY>1231</locationY>
+        <locationX>3130</locationX>
+        <locationY>1238</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3550,8 +3591,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1373</locationX>
-        <locationY>1105</locationY>
+        <locationX>3394</locationX>
+        <locationY>1238</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3616,8 +3657,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaClienteNovoJaExiste_Email_Basico</name>
         <label>TelaClienteNovoJaExiste_Email</label>
-        <locationX>1170</locationX>
-        <locationY>841</locationY>
+        <locationX>1106</locationX>
+        <locationY>1022</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3682,8 +3723,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste</name>
         <label>telaClienteNovoNExiste</label>
-        <locationX>1387</locationX>
-        <locationY>1364</locationY>
+        <locationX>4208</locationX>
+        <locationY>1238</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -3979,7 +4020,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4024,8 +4065,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho</name>
         <label>telaClienteNovoNExiste Espelho</label>
-        <locationX>1825</locationX>
-        <locationY>1546</locationY>
+        <locationX>4208</locationX>
+        <locationY>2120</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -4331,7 +4372,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep_Espelho}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4384,7 +4425,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtLogradouro}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4406,7 +4447,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNumero}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4431,7 +4472,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtBairro}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4462,7 +4503,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCidade}) &lt; 26</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4487,7 +4528,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtEstado}) = 2</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4509,8 +4550,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho_AlterarDados</name>
         <label>telaClienteNovoNExiste Espelho AlterarDados</label>
-        <locationX>2193</locationX>
-        <locationY>1000</locationY>
+        <locationX>4241</locationX>
+        <locationY>5282</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -4816,7 +4857,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep_Espelho_AlterarDados}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4869,7 +4910,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtLogradouro_AlterarDados}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4894,7 +4935,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNumero_AlterarDados}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4919,7 +4960,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtBairro_AlterarDados}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4975,7 +5016,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtEstado_AlterarDados}) = 2</formulaExpression>
                     </validationRule>
                 </fields>
@@ -4997,8 +5038,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>telaClienteNovoNExiste_Espelho_AlterarDados_0</name>
         <label>telaClienteNovoNExiste Espelho AlterarDados</label>
-        <locationX>1864</locationX>
-        <locationY>410</locationY>
+        <locationX>1370</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -5300,7 +5341,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O CEP digitado deve ter 8 caracteres.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtCep_Espelho_AlterarDados_Basica}) = 8</formulaExpression>
                     </validationRule>
                 </fields>
@@ -5353,7 +5394,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtLogradouro_AlterarDados_Basica}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -5378,7 +5419,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtNumero_AlterarDados_Basica}) &lt; 9</formulaExpression>
                     </validationRule>
                 </fields>
@@ -5403,7 +5444,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtBairro_AlterarDados_Basica}) &lt; 36</formulaExpression>
                     </validationRule>
                 </fields>
@@ -5459,7 +5500,7 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <errorMessage>&lt;p&gt;O Estado digitado deve ter 2 caracteres. Ex: DF.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
                         <formulaExpression>LEN({!txtEstado_AlterarDados_Basica}) = 2</formulaExpression>
                     </validationRule>
                 </fields>
@@ -5481,8 +5522,8 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
     <screens>
         <name>TelaConferencia</name>
         <label>Tela Conferencia</label>
-        <locationX>1969</locationX>
-        <locationY>1546</locationY>
+        <locationX>4208</locationX>
+        <locationY>2228</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -5509,10 +5550,10 @@ VALUE(MID({!txtCPF},11,1))))))</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>38</locationX>
-        <locationY>1058</locationY>
+        <locationX>3752</locationX>
+        <locationY>48</locationY>
         <connector>
-            <targetReference>Inicio</targetReference>
+            <targetReference>Tem_Perfil_Vendedor</targetReference>
         </connector>
     </start>
     <status>Active</status>
