@@ -233,15 +233,19 @@
                                                                     </div>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                class="slds-p-horizontal_medium">
+                                                                class="slds-p-horizontal_medium alinharEsquerda">
                                                                 <template if:true={tarifa.reembolsavel}>
                                                                         <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
                                                                 </template>
                                                                 <template if:true={tarifa.naoReembolsavel}>
                                                                         <span class="mensagemNaoReembolsavel">● {tarifa.politicaDeCancelamento}</span>
                                                                 </template>
+                                                                <br><br>
+                                                                <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                                <template if:true={tarifa.extrasIncluidos}>
                                                                     <br><br>
-                                                                    <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                                    <span>● {tarifa.extrasIncluidos}</span> 
+                                                                </template>
                                                             </lightning-layout-item>
                                                             <!-- <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
@@ -474,15 +478,19 @@
                                                                     </div>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                class="slds-p-horizontal_medium">
+                                                                class="slds-p-horizontal_medium alinharEsquerda">
                                                                 <template if:true={tarifa.reembolsavel}>
                                                                         <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
                                                                 </template>
                                                                 <template if:true={tarifa.naoReembolsavel}>
                                                                         <span class="mensagemNaoReembolsavel">● {tarifa.politicaDeCancelamento}</span>
                                                                 </template>
+                                                                <br><br>
+                                                                <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                                <template if:true={tarifa.extrasIncluidos}>
                                                                     <br><br>
-                                                                    <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                                    <span>● {tarifa.extrasIncluidos}</span> 
+                                                                </template>
                                                             </lightning-layout-item>
                                                             <!-- <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">

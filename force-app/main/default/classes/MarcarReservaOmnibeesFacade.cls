@@ -79,6 +79,7 @@ public class MarcarReservaOmnibeesFacade {
                 //DEFEITO 2431555 - Kaiser - 30/08/2022 - inicio
                 itemResgate.definirPoliticaDeCancelamento(quartoTarifado.obterPolitica());
                 itemResgate.definirRegimeDeAlimentacao(quartoTarifado.obterRegimeAlimentacao());
+                itemResgate.definirExtrasIncluidos(quartoTarifado.obterExtrasIncluidos());
                 itemResgate.definirQuantidadeQuartos(quartoTarifado.obterQuantidadeDeQuartos());
                 itemResgate.definirIdDoQuarto(quartoTarifado.obterIdDoQuarto());
                 //DEFEITO 2431555 - Kaiser - 30/08/2022 - final
@@ -583,6 +584,7 @@ public class MarcarReservaOmnibeesFacade {
         private String descricaoDoQuarto;
         private String politicaDeCancelamento;
         private String regimeDeAlimentacao;
+        private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
         
@@ -608,7 +610,11 @@ public class MarcarReservaOmnibeesFacade {
 
         private void definirRegimeDeAlimentacao(String regimeDeAlimentacao) {
             this.regimeDeAlimentacao = regimeDeAlimentacao;
-        }     
+        } 
+        
+        private void definirExtrasIncluidos(String extrasIncluidos) {
+            this.extrasIncluidos = extrasIncluidos;
+        }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final
 
         public String obterNomeDoQuarto(){
@@ -634,6 +640,10 @@ public class MarcarReservaOmnibeesFacade {
         public String obterRegimeDeAlimentacao(){
             return regimeDeAlimentacao;
         }     
+
+        public String obterExtrasIncluidos() {
+            return extrasIncluidos;
+        }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final        
     }
 

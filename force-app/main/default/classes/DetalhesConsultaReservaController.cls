@@ -92,6 +92,7 @@ public without sharing class DetalhesConsultaReservaController {
                     Tarifa tarifa = new Tarifa();
                     tarifa.politicaDeCancelamento = item.Politica_de_cancelamento__c;
                     tarifa.regimeDeAlimentacao = item.Regime_de_alimentacao__c;
+                    tarifa.definirExtrasIncluidos(item.Extras_incluidos__c);
                     tarifas.add(tarifa);
                     quarto.tarifas = tarifas;
                     List<Hospede__c> hospedesQuarto = new List<Hospede__c>();
@@ -209,7 +210,20 @@ public without sharing class DetalhesConsultaReservaController {
         @AuraEnabled
         public String regimeDeAlimentacao {get; set;}
         @AuraEnabled
+        public String extrasIncluidos {get; set;}
+        @AuraEnabled
         public Decimal quantidadeQuartos {get; set;}
+
+        public void definirExtrasIncluidos(String extrasIncluidos) {
+            if (String.isNotEmpty(extrasIncluidos)) {
+                String titulo = Label.txtExtrasIncluidosNaTarifaOmnibees + ' ';
+                this.extrasIncluidos = titulo + extrasIncluidos;
+            }
+        }
+
+        public String obterExtrasIncluidos() {
+            return extrasIncluidos;
+        }
     }
 
 }

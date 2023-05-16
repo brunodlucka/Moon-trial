@@ -279,6 +279,7 @@ public without sharing class ConfirmarReservaController
             quartoTarifado.definirIdDoQuarto(quartoEscolhidoDTO.idDoQuarto);
             quartoTarifado.definirPolitica(quartoEscolhidoDTO.politica);
             quartoTarifado.definirRegimeAlimentacao(quartoEscolhidoDTO.regimeAlimentacao);
+            quartoTarifado.definirExtrasIncluidos(quartoEscolhidoDTO.extrasIncluidos);
             quartoTarifado.definirQuantidadeDeQuartos(quartoEscolhidoDTO.quantidade);
             quartoTarifado.definirRoomStayCandidateRPH(quartoEscolhidoDTO.roomStayCandidateRPH);
             quartoTarifado.definirQuantidadeDeAdultos(quartoEscolhidoDTO.qtdAdultos);
@@ -384,6 +385,7 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public Integer quantidade           {get; set;}
         @AuraEnabled public String  politica             {get; set;}
         @AuraEnabled public String  regimeAlimentacao    {get; set;}
+        @AuraEnabled public String  extrasIncluidos      {get; set;}
         @AuraEnabled public Integer roomStayCandidateRPH {get; set;}
         @AuraEnabled public Integer qtdAdultos           {get; set;}
         @AuraEnabled public Integer qtdCriancas          {get; set;}

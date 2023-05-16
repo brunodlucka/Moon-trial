@@ -331,6 +331,7 @@ public class OmnibeesData {
         public String RatePlanName;
         public List<Guarantee> Guarantees;
         public List<CancelPenalty> CancelPenalties;
+        public List<RatePlanInclusion> RatePlanInclusions;
         public MealsIncluded  MealsIncluded;
         public Integer RatePlanId;
         public RatePlanDescription RatePlanDescription;
@@ -369,6 +370,37 @@ public class OmnibeesData {
             return politicas;
         }
 
+        public String obterExtrasIncluidos() {
+            List<String> extrasIncluidos = new List<String>();
+
+            if (String.isNotEmpty(this.MealsIncluded?.Description)) {
+                extrasIncluidos.add(concatenaPontoFinalNaDescricao(this.MealsIncluded.Description));
+            }
+
+            if (this.RatePlanInclusions != null) {
+                for (RatePlanInclusion ratePlanInclusion : this.RatePlanInclusions) {
+                    if (String.isNotEmpty(ratePlanInclusion.RatePlanInclusionDesciption?.obterDescription())) {
+                        extrasIncluidos.add(concatenaPontoFinalNaDescricao(ratePlanInclusion.RatePlanInclusionDesciption.obterDescription()));
+                    }
+                }
+            }
+
+            if (extrasIncluidos.size() > 0) {
+                extrasIncluidos.add(0, Label.txtExtrasIncluidosNaTarifaOmnibees);
+                return String.join(extrasIncluidos, ' ');
+            }
+
+            return null;
+        }
+
+        public String concatenaPontoFinalNaDescricao(String descricao) {
+            if (!descricao.endsWith('.')) {
+                descricao += '.';
+            }
+
+            return descricao;
+        }
+
         public String obterRegimeDeAlimentacao(){
             String regimeAlimentacao = '';
             
@@ -387,7 +419,7 @@ public class OmnibeesData {
                     break;
                 }
             }
-            return regimeAlimentacao;
+            return regimeAlimentacao.contains('Meia pensão') ? 'Meia pensão' : regimeAlimentacao;
         }
 
         public Integer obterMealPlanCode(){
@@ -518,6 +550,24 @@ public class OmnibeesData {
         public String obterDescription()
         {
             return this.Description;
+        }
+    }
+
+    public class RatePlanInclusion implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlanInclusions {
+        RatePlanInclusionDescription RatePlanInclusionDesciption;
+
+        public RatePlanInclusionDescription obterRatePlanInclusionDescription() {
+            return this.RatePlanInclusionDesciption;
+        }
+    }
+
+    public class RatePlanInclusionDescription implements ObterDisponiblidadeHoteisOmnibeesUseCase.IRatePlanInclusionDescription {
+        public String Name;
+        public Integer Language;
+        public String Description;
+
+        public String obterDescription() { 
+            return this.Description; 
         }
     }
 

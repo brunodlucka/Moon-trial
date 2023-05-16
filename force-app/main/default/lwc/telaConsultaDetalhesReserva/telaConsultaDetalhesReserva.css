@@ -281,3 +281,7 @@ li.divisao-quartos {
 .text-align-right {
     text-align: right;
 }
+
+.alinharEsquerda {
+    text-align: left;
+}

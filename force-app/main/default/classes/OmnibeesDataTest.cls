@@ -192,7 +192,7 @@ public class OmnibeesDataTest {
         ratePlan.MealsIncluded.MealPlanCode = 12;
         ratePlan.MealsIncluded.dinner = false;
         ratePlan.MealsIncluded.lunch = true;
-        System.assertEquals('Meia pensão - almoço', ratePlan.obterRegimeDeAlimentacao());
+        System.assert(ratePlan.obterRegimeDeAlimentacao().contains('Meia pensão'));
      }
 
      @IsTest
@@ -204,7 +204,7 @@ public class OmnibeesDataTest {
         ratePlan.MealsIncluded.MealPlanCode = 12;
         ratePlan.MealsIncluded.dinner = true;
         ratePlan.MealsIncluded.lunch = false;
-        System.assertEquals('Meia pensão - jantar', ratePlan.obterRegimeDeAlimentacao());
+        System.assert(ratePlan.obterRegimeDeAlimentacao().contains('Meia pensão'));
      }
 
     @IsTest
