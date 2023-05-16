@@ -268,12 +268,13 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         }
         return quarto;
     }
-    novaTarifa(quantidade, classificacao, politicas, regimeAlimentacao, pontuacao, ratePlanId, TotalAfterTax, adults, childs, amountIncludingMarkup, amountIsPackage, temCrianca, listaDeAdultos, listaDeCriancas, rph) {
+    novaTarifa(quantidade, classificacao, politicas, regimeAlimentacao, extrasIncluidos, pontuacao, ratePlanId, TotalAfterTax, adults, childs, amountIncludingMarkup, amountIsPackage, temCrianca, listaDeAdultos, listaDeCriancas, rph) {
         let tarifa = {
             "quantidade" : quantidade,
             "classificacao" : classificacao,
             "politicas" : politicas,
             "regimeAlimentacao" : regimeAlimentacao,
+            "extrasIncluidos" : extrasIncluidos,
             "pontuacao" : pontuacao,
             "ratePlanId" : ratePlanId,
             "TotalAfterTax" : TotalAfterTax,
@@ -298,6 +299,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             tarifaOriginal.classificacao,
             tarifaOriginal.ratePlan.CancelPenalties,
             tarifaOriginal.ratePlan.regimeAlimentacao,
+            tarifaOriginal.ratePlan.extrasIncluidos,
             pontuacao,
             idTarifa, 
             tarifaOriginal.TotalAfterTax,
@@ -328,6 +330,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             tarifaSelecionada.classificacao,
             tarifaSelecionada.ratePlan.CancelPenalties,
             tarifaSelecionada.ratePlan.regimeAlimentacao,
+            tarifaSelecionada.ratePlan.extrasIncluidos,
             pontuacao,
             idTarifa, 
             tarifaSelecionada.TotalAfterTax,

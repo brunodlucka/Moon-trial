@@ -7,6 +7,7 @@ public class QuartoTarifadoOmnibees {
     private Datetime dataDeCheckOut;
     private String politica;
     private String regimeAlimentacao;
+    private String extrasIncluidos;
     private Integer quantidadeDeAdultos;
     private Integer quantidadeDeCriancas;
     private Boolean amountIncludingMarkup;
@@ -33,6 +34,10 @@ public class QuartoTarifadoOmnibees {
     public void definirRegimeAlimentacao (String regimeAlimentacao) {
         this.regimeAlimentacao = regimeAlimentacao;
     }
+
+    public void definirExtrasIncluidos(String extrasIncluidos) {
+        this.extrasIncluidos = extrasIncluidos;
+    }
     
     public String obterPolitica () {
         return politica;
@@ -45,6 +50,10 @@ public class QuartoTarifadoOmnibees {
     public String obterRegimeAlimentacao () {
         return regimeAlimentacao;
     }    
+
+    public String obterExtrasIncluidos() {
+        return extrasIncluidos;
+    }
     //DEFEITO 2431555 - Kaiser - 30/08/2022 - final    
 
     public Integer obterIdDaTarifa () {

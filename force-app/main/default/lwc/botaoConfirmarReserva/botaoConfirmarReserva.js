@@ -162,6 +162,7 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     quantidade: tarifa.quantidade,
                     politica  : tarifa.politicas[0].descricao,
                     regimeAlimentacao: tarifa.regimeAlimentacao,
+                    extrasIncluidos: tarifa.extrasIncluidos,
                     roomStayCandidateRPH: tarifa.Rph,
                     qtdAdultos: tarifa.Adultos,
                     qtdCriancas: tarifa.Criancas

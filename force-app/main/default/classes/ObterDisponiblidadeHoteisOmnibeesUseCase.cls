@@ -249,6 +249,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Boolean aceitaPagamentoEmEuro();
         Boolean aceitaPagamentoEmReal();
         OmnibeesData.MealsIncluded obterMealsIncluded();
+        String obterExtrasIncluidos();
     }
 
     public interface ICancelPenalties {
@@ -269,6 +270,14 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
     public interface IPenaltyDescription{
         String obterDescription();
         void setDescription(String description); 
+    }
+
+    public interface IRatePlanInclusions {
+        IRatePlanInclusionDescription obterRatePlanInclusionDescription();
+    }
+
+    public interface IRatePlanInclusionDescription {
+        String obterDescription();
     }
 
     private class MapaDeHoteisPorCodigo {

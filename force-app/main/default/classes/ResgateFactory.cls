@@ -54,6 +54,7 @@ public class ResgateFactory {
             itemDeResgate.Descricao_do_quarto__c = itemInput.obterDescricaoDoQuarto();
             itemDeResgate.Politica_de_cancelamento__c = itemInput.obterPoliticaDeCancelamento();
             itemDeResgate.Regime_de_alimentacao__c = itemInput.obterRegimeDeAlimentacao();
+            itemDeResgate.Extras_incluidos__c = itemInput.obterExtrasIncluidos();
 
             lstItemDeResgate.add(itemDeResgate);
         }
@@ -243,6 +244,7 @@ public class ResgateFactory {
         private String descricaoDoQuarto;
         private String politicaDeCancelamento;
         private String regimeDeAlimentacao;
+        private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
         
@@ -280,6 +282,13 @@ public class ResgateFactory {
         
         public void definirRegimeDeAlimentacao(String regimeDeAlimentacao) {
             this.regimeDeAlimentacao = regimeDeAlimentacao;
+        }
+
+        public void definirExtrasIncluidos(String extrasIncluidos) {
+            if (String.isNotEmpty(extrasIncluidos)) {
+                String titulo = Label.txtExtrasIncluidosNaTarifaOmnibees + ' ';
+                this.extrasIncluidos = extrasIncluidos.replace(titulo, '');
+            }
         }
         
         public void definirQuantidadeQuartos(Integer quantidadeQuartos) {
@@ -334,6 +343,10 @@ public class ResgateFactory {
         private String obterRegimeDeAlimentacao() {
             return regimeDeAlimentacao;
         }    
+
+        private String obterExtrasIncluidos() {
+            return extrasIncluidos;
+        }
 
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
