@@ -178,11 +178,12 @@ public class SubscriptionRepository extends AbstractRepository {
                     (
                         SELECT Id,
                         Data_Validade_Inicio__c,
-                        Data_Validade_Fim__c
+                        Data_Validade_Fim__c,
+                        Data_de_validade_projetada__c
                         FROM SBQQ__CoveredAssets__r
                         WHERE Status =: AssetPickListsValues.DISPONIVEL
-                        AND Data_Validade_Fim__c >= :checkin
-                        ORDER BY Data_Validade_Fim__c DESC
+                        AND Data_de_validade_projetada__c >= :checkin
+                        ORDER BY Data_de_validade_projetada__c DESC
 
                     ) 
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c =: accountId

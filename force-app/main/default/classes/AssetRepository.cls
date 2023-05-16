@@ -385,7 +385,7 @@
      {
          return [SELECT Id, SBQQ__CurrentSubscription__c FROM Asset
          WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
-         AND Data_Validade_Fim__c >= :dataDeCheckIn
+         AND Data_de_validade_projetada__c >= :dataDeCheckIn
          AND Status = :AssetPickListsValues.DISPONIVEL];
      }
 
@@ -394,7 +394,7 @@
          return [SELECT COUNT(Id) totalDiarias, SBQQ__CurrentSubscription__c FROM Asset
          WHERE SBQQ__CurrentSubscription__c IN :setIdAssinaturas
          AND Status = :AssetPickListsValues.DISPONIVEL
-         AND Data_Validade_Fim__c >= :dataDeCheckIn
+         AND Data_de_validade_projetada__c >= :dataDeCheckIn
          GROUP BY SBQQ__CurrentSubscription__c];
      }
     
