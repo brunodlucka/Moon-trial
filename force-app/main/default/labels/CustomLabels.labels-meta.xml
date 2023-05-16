@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgDisplayValorTaxaVerificacao</fullName>
+        <fullName>msgBloqueioAlteracaoFormaPgtoParaDebito</fullName>
         <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Display text quando forma pagamento = Débito em Conta</shortDescription>
-        <value>Será cobrado R$ 1,00 em caráter de validação de dados bancários sem posterior estorno.</value>
+        <shortDescription>Mensagem de validação para downgrade de forma de pagamento</shortDescription>
+        <value>Não é possível alterar a forma de pagamento! Contate a central de atendimento.</value>
     </labels>
 </CustomLabels>

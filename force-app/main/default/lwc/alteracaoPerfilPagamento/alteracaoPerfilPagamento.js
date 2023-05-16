@@ -115,7 +115,13 @@ onlyNumericAllowed(event) {
 
     definirPerfisPagamentosPermitidos() {
         this.tiposPagamento.push({ label: CARTAO_CREDITO, value: CARTAO_CREDITO });
-        this.tiposPagamento.push({ label: DEBITO_CONTA, value: DEBITO_CONTA });
+        if ( !opcaoPagamentoAtualEhCartaoCredito() ) {
+            this.tiposPagamento.push({ label: DEBITO_CONTA, value: DEBITO_CONTA });
+        }   
+    }
+
+    opcaoPagamentoAtualEhCartaoCredito(){
+        return CARTAO_CREDITO.equals(this.dadosPagina.dadosPagamento.perfilPagamentoAtual);
     }
 
     alterarTipoPagamentoHandle(event) {
