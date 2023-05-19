@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaMontrealViaSiteUseCase</members>
-		<members>AssinaturaMontrealViaSiteUseCaseTest</members>
+		<members>EfetuarDescontoRetencaoUseCaseTest</members>
+		<members>EfetuarProcessoDescontoRetencaoUseCase</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Caso_Aplicacao_de_desconto_de_retencao</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>

@@ -32,6 +32,7 @@ public class EfetuarDescontoRetencaoUseCaseTest {
 
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
         assBasico.SBQQ__OriginalQuoteLine__c = linhaBasico.Id;
+        assBasico.SBQQ__Discount__c = 0;
         insert assBasico;
         
         Entitlement direito = TestUtils.criarDireito(true, conta);
