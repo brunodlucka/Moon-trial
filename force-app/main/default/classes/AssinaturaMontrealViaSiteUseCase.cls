@@ -14,6 +14,7 @@ global class AssinaturaMontrealViaSiteUseCase {
     AccountRepository accountRepo;
     OpportunityRepository opportunityRepo;
     QuoteRepository quoteRepo;
+    QuoteLineRepository quoteLineRepo;
     Response assinaturaResponse;
 
     public AssinaturaMontrealViaSiteUseCase() {
@@ -21,6 +22,7 @@ global class AssinaturaMontrealViaSiteUseCase {
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.quoteRepo = new QuoteRepository();
+        this.quoteLineRepo = new QuoteLineRepository();
         this.log = new Log();
         this.assinaturaResponse = new Response();
     }
@@ -199,21 +201,11 @@ global class AssinaturaMontrealViaSiteUseCase {
     }
 
     private void inserirLinhasCotacao(Request assinaturaRequest, SBQQ__Quote__c cotacao) {
-         QuoteReader quoteReader = new QuoteReader();
-         ProductReader productReader = new ProductReader();
-
-         QuoteModel quoteModel = quoteReader.read(cotacao.Id);
-         ProductModel productModel = productReader.read(assinaturaRequest.dadosProduto.idProduto, assinaturaRequest.dadosProduto.idPriceBook, 'BRL');
-
-         List<ProductModel> productModels = new List<ProductModel>();
-         productModels.add(productModel);
-
-         ProductAdder productAdder = new ProductAdder();
-         QuoteModel cotacaoComProdutos = productAdder.add(quoteModel, productModels, 0);
-
-         cotacaoComProdutos.lineItems[0].record.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
-         QuoteCalculator quoteCalculator = new QuoteCalculator();
-         quoteCalculator.calculate(cotacaoComProdutos, 'MyCallback');
+        SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
+        linha.SBQQ__Product__c = assinaturaRequest.dadosProduto.idProduto;
+        linha.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
+        linha.SBQQ__Quote__c = cotacao.Id;
+        this.quoteLineRepo.cadastrar(linha);
     }
 
     global class Request {
