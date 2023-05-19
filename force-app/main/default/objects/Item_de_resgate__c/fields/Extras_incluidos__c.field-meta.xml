@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Extras_incluidos__c</fullName>
-    <description>Extras incluídos na tarifa retornada do Omnibees</description>
+    <description>16/05/2023 - Léo Barão
+Armazena os extras incluídos da tarifa retornada da consulta na API Omnibees GetHotelAvailCustom, nos elementos RoomStaysType &gt; RoomStays &gt; RatePlans &gt; MealsIncluded &gt; Description e RoomStaysType &gt; RoomStays &gt; RatePlans &gt; RatePlanInclusions &gt; RatePlanDescription &gt; Description.</description>
     <externalId>false</externalId>
+    <inlineHelpText>Extras incluídos na tarifa reservada</inlineHelpText>
     <label>Extras incluídos</label>
     <length>32768</length>
     <trackHistory>false</trackHistory>
