@@ -41,6 +41,7 @@ public class EfetuarDescontoManualAssUseCaseTest {
         assinatura.SBQQ__Quantity__c = 7;
         assinatura.SBQQ__ListPrice__c = 200;
         assinatura.SBQQ__NetPrice__c = 200;
+        assinatura.SBQQ__Discount__c = 0;
         insert assinatura;
 
         Case caso = CriarCartaDeCreditoSAPUseCaseFixtures.criarCaso(conta.Id, assinatura.Id);
