@@ -57,12 +57,13 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void atualizarAssinatura(SBQQ__Subscription__c assinatura){
-            assinatura.SBQQ__Discount__c = calcularDesconto();
+            calcularDesconto(assinatura);
             subRepo.atualizar(assinatura);
         }
 
-        private Decimal calcularDesconto() {
-            return (this.parametroProcesso.descontoAplicado*(this.parametroProcesso.ciclosDescontados/this.parametroProcesso.cycles)).setScale(2);
+        private void calcularDesconto(SBQQ__Subscription__c assinatura) {
+            assinatura.SBQQ__Discount__c = ((assinatura.SBQQ__Discount__c + this.parametroProcesso.descontoAplicado)*(this.parametroProcesso.ciclosDescontados/this.parametroProcesso.cycles)).setScale(2);
+            assinatura.SBQQ__NetPrice__c = (assinatura.SBQQ__ListPrice__c - (assinatura.SBQQ__ListPrice__c * assinatura.SBQQ__Discount__c/100)).setScale(2);
         }
 
         private void atualizarCaso(Case caso, SBQQ__Subscription__c assinatura) {
