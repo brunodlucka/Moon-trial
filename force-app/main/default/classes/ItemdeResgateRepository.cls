@@ -42,6 +42,7 @@ public class ItemdeResgateRepository extends AbstractRepository{
                                                 Nome_do_quarto__c,
                                                 Politica_de_cancelamento__c,
                                                 Regime_de_alimentacao__c,
+                                                Extras_incluidos__c,
                                                 Descricao__c,
                                                 Descricao_do_quarto__c,
                                                 RoomId__c

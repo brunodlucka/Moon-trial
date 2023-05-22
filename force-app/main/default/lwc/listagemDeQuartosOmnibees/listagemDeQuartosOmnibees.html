@@ -160,7 +160,7 @@
                                                                 </div>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                class="slds-p-horizontal_medium">
+                                                                class="slds-p-horizontal_medium alinharEsquerda">
                                                                 <template for:each={tarifa.ratePlan.CancelPenalties} for:item="politica">
                                                                     <template if:true={politica.naoReembolsavel}>
                                                                         <div key={politica} class="divisao-quartos mensagemNaoReembolsavel">
@@ -175,6 +175,11 @@
                                                                 </template>
                                                                 <br>
                                                                 <span>● {tarifa.ratePlan.regimeAlimentacao}</span>
+                                                                <template if:true={tarifa.ratePlan.extrasIncluidos}>
+                                                                    <br>
+                                                                    <br>
+                                                                    <span>● {tarifa.ratePlan.extrasIncluidos}</span>
+                                                                </template>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
@@ -317,7 +322,7 @@
                                                                 </div>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                class="slds-p-horizontal_medium">
+                                                                class="slds-p-horizontal_medium alinharEsquerda">
                                                                 <template for:each={tarifa.politicas} for:item="politica">
                                                                     <template if:true={politica.naoReembolsavel}>
                                                                         <div key={politica} class="divisao-quartos mensagemNaoReembolsavel">
@@ -332,6 +337,11 @@
                                                                 </template>
                                                                 <br>
                                                                 <span>● {tarifa.regimeAlimentacao}</span>
+                                                                <template if:true={tarifa.extrasIncluidos}>
+                                                                    <br>
+                                                                    <br>
+                                                                    <span>● {tarifa.extrasIncluidos}</span>
+                                                                </template>
                                                             </lightning-layout-item>
                                                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
                                                                 class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">

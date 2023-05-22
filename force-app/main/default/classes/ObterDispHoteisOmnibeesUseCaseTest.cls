@@ -619,6 +619,7 @@ public class ObterDispHoteisOmnibeesUseCaseTest {
         public Boolean jantaIncluso() {return true;}
         public Integer obterMealPlanCode() {return 987;}
         public Datetime obterDataDeCheckin() {return Datetime.newInstance(1960, 3, 17);}
+        public String obterExtrasIncluidos() {return 'Extras incluídos: Estacionamento para 1 vaga incluso na diária.';}
     }
 
     private class CancelPenaltiesStub implements ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties {

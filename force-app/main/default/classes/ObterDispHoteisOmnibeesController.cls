@@ -253,6 +253,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     ratePlan.Janta = ratePlanInterface.jantaIncluso();
                     ratePlan.RatePlanId = ratePlanInterface.obterRatePlanId();
                     ratePlan.regimeAlimentacao = ratePlanInterface.obterRegimeDeAlimentacao();
+                    ratePlan.extrasIncluidos = ratePlanInterface.obterExtrasIncluidos();
 
                     List<CancelPenaltiesDTO> cancelPenaltiesList = new List<CancelPenaltiesDTO>();
                     for(ObterDisponiblidadeHoteisOmnibeesUseCase.ICancelPenalties politicaCancelamento : ratePlanInterface.obterPoliticasDeCancelamento()) {
@@ -342,6 +343,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                             }
                             taxaQuarto.ratePlan.CancelPenalties = cancelPenaltiesList;
                             taxaQuarto.ratePlan.regimeAlimentacao = rp.regimeAlimentacao;
+                            taxaQuarto.ratePlan.extrasIncluidos = rp.extrasIncluidos;
                             roomTypeMap.get(roomRate.RoomID).roomRates.add(taxaQuarto);
                         }
                     }
@@ -489,6 +491,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
         @AuraEnabled public String regimeAlimentacao;
         @AuraEnabled public Integer AlimentacaoCode;
         @AuraEnabled public List<CancelPenaltiesDTO> CancelPenalties;
+        @AuraEnabled public String extrasIncluidos;
     }
 
     public class CancelPenaltiesDTO {

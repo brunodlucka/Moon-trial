@@ -209,6 +209,10 @@
     text-align: right;
 }
 
+.alinharEsquerda {
+    text-align: left;
+}
+
 .list-first {
     /* border-bottom: 1px solid #BF0000; */
     padding-top: 5px;
