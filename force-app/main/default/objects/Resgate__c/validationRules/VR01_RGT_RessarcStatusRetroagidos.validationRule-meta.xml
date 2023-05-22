@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_RGT_RessarcStatusRetroagidos</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+Status de resgates de ressarcimento não podem ser retroagidos. A exceção é, desde que o resgate não esteja concluído, alterar o status para &quot;Cancelado&quot;.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot; &amp;&amp; ((CASE(Status__c,&quot;Novo&quot;,1,&quot;Em análise financeira&quot;,2,&quot;Concluído&quot;,3,0) &lt; CASE(PRIORVALUE(Status__c),&quot;Novo&quot;,1,&quot;Em análise financeira&quot;,2,&quot;Concluído&quot;,3,0) &amp;&amp; TEXT(Status__c) &lt;&gt; &quot;Cancelado&quot;) || (ISCHANGED(Status__c) &amp;&amp; TEXT(PRIORVALUE(Status__c)) = &quot;Concluído&quot; &amp;&amp; TEXT(Status__c) = &quot;Cancelado&quot;))</errorConditionFormula>
+    <errorMessage>O status do resgate não pode ser retroagido [VR01_RGT]</errorMessage>
+</ValidationRule>

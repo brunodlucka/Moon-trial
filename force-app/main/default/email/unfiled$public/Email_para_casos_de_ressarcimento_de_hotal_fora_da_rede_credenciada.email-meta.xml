@@ -6,7 +6,7 @@
     <letterhead>Email_Transacional_V01</letterhead>
     <name>Email para casos de ressarcimento de hotal fora da rede credenciada</name>
     <style>freeForm</style>
-    <subject>[Montreal Viagens] Ressarcimento</subject>
+    <subject>[Montreal Viagens] Ressarcimento de hotel não conveniado</subject>
     <textOnly>Olá, {!Case.Account}!
 
 Para dar continuidade ao seu processo de ressarcimento de hotel fora da rede credenciada, registrado através do protocolo {!Case.Protocolo__c} em {!Case.CreatedDate}, responda este email anexando a nota fiscal do serviço utilizado.

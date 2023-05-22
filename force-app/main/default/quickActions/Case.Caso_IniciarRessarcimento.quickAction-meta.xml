@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>18/05/2023 - Léo Araujo</description>
+    <flowDefinition>Caso_Screen_Flow_Ressarcimento_de_hotel_nao_conveniado</flowDefinition>
+    <label>Iniciar Ressarcimento</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

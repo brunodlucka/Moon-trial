@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR04_RGT_RessarcCamposObrigatorios</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+É obrigatório que o valor do pacote e o crédito convertido estejam preenchidos para que o status do resgate possa ser alterado para &quot;Em análise financeira&quot;.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot; &amp;&amp; ISCHANGED(Status__c) &amp;&amp; TEXT(Status__c) = &quot;Em análise financeira&quot; &amp;&amp; (ISNULL(Valor_do_pacote__c) || ISNULL(Credito_convertido__c))</errorConditionFormula>
+    <errorMessage>Antes de enviar o resgate para análise financeira, crie um item de resgate e converta diárias [VR04_RGT]</errorMessage>
+</ValidationRule>

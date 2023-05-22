@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ignorar_regras_de_validacao__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>18/05/2023 - Léo Araujo
+Criado com o intuito de padronizar um bypass de menor granularidade para regras de validação. Quando verdadeiro, o usuário não aciona as regras.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Quando verdadeiro, o usuário não aciona as regras de validação.</inlineHelpText>
+    <label>Ignorar regras de validação</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>

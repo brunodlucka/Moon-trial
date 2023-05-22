@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_compacto_Caso</fullName>
+    <fields>CaseNumber</fields>
+    <fields>Protocolo__c</fields>
+    <fields>Status</fields>
+    <fields>Assunto__c</fields>
+    <label>Layout compacto - Caso</label>
+</CompactLayout>
