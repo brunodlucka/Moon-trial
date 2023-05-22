@@ -2,111 +2,107 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>54.0</apiVersion>
     <decisions>
-        <name>Enviou_para_analise_financeira</name>
-        <label>Enviou para analise financeira</label>
-        <locationX>710</locationX>
-        <locationY>518</locationY>
+        <name>decisao_Fila_encontrada</name>
+        <label>Fila encontrada?</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>criar_Log_1</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim</name>
+            <name>Sim_decisao_Fila_encontrada</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>PriorRecord.Status__c</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>obter_Id_da_fila_Contas_a_pagar</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
-                    <stringValue>Em análise financeira</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>Registro_de_resgate.Status__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Em análise financeira</stringValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Encontrar_Fila</targetReference>
+                <targetReference>atualizar_Proprietario_do_caso_para_a_fila</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Resgate_de_ressarcimento</name>
-        <label>Resgate de ressarcimento?</label>
+        <name>decisao_Novo_status_do_resgate</name>
+        <label>Novo status do resgate</label>
         <locationX>974</locationX>
-        <locationY>278</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>atualizar_Status_dos_ativos_para_Disponivel</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Cancelado</defaultConnectorLabel>
         <rules>
-            <name>Sim_resgate_de_ressarcimento</name>
+            <name>Em_analise_financeira_decisao_Novo_status_do_resgate</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Registro_de_resgate.RecordTypeId</leftValueReference>
+                <leftValueReference>Resgate_Record.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>Obter_tipo_de_registro.Id</elementReference>
+                    <stringValue>Em análise financeira</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Status_do_resgate</targetReference>
+                <targetReference>obter_Id_da_fila_Contas_a_pagar</targetReference>
             </connector>
-            <label>Sim</label>
+            <label>Em análise financeira</label>
         </rules>
-    </decisions>
-    <decisions>
-        <name>Status_do_resgate</name>
-        <label>Status do resgate</label>
-        <locationX>578</locationX>
-        <locationY>398</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
-            <name>Concluido</name>
+            <name>Concluido_decisao_Novo_status_do_resgate</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Fase_do_resgate</leftValueReference>
+                <leftValueReference>Resgate_Record.Status__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Concluído</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Caso_Finalizado</targetReference>
+                <targetReference>atualizar_Status_dos_ativos_para_Convertido</targetReference>
             </connector>
             <label>Concluído</label>
         </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_Status_do_resgate_foi_alterado</name>
+        <label>Status do resgate foi alterado?</label>
+        <locationX>1700</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Cancelado</name>
+            <name>Sim_decisao_Status_do_resgate_foi_alterado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Fase_do_resgate</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>Resgate_PriorRecord.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
                 <rightValue>
-                    <stringValue>Cancelado</stringValue>
+                    <elementReference>Resgate_Record.Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Resgate_Record.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Novo</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Atualizar_diarias_para_Disponivel</targetReference>
+                <targetReference>decisao_Novo_status_do_resgate</targetReference>
             </connector>
-            <label>Cancelado</label>
-        </rules>
-        <rules>
-            <name>Em_analise_financeira</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Fase_do_resgate</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Em análise financeira</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Enviou_para_analise_financeira</targetReference>
-            </connector>
-            <label>Em análise financeira</label>
+            <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/03/2022 - Léo Araujo
-Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&quot;, o status do caso relacionado deve ser alterado para &quot;Finalizado&quot;.</description>
+    <description>17/05/2023 - Léo Araujo
+Quando o status de um resgate de ressarcimento de hotel não conveniado é alterado para &quot;Em análise financeira&quot;, o proprietário do caso é alterado para a fila de &quot;Contas a pagar&quot;. Também, quando o status do resgate é alterado para &quot;Concluído&quot;, o status do caso é alterado para &quot;Finalizado&quot; e o status dos ativos é alterado para &quot;Convertido&quot;. Por fim, quando o status do resgate é alterado para &quot;Cancelado&quot;, o status do caso é alterado para &quot;Finalizado&quot; e o status dos ativos é alterado para &quot;Disponível&quot;.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>Alterar_valor_do_toggle</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!Resgate_Record.Caso__r.Toggle__c} = TRUE, FALSE, TRUE)</expression>
+    </formulas>
     <interviewLabel>Resgate - Subflow - Ressarcimento {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Resgate - Subflow - Ressarcimento</label>
     <processMetadataValues>
@@ -129,13 +125,13 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>Encontrar_Fila</name>
-        <label>Encontrar Fila</label>
-        <locationX>578</locationX>
-        <locationY>638</locationY>
+        <name>obter_Id_da_fila_Contas_a_pagar</name>
+        <label>Obter Id da fila &quot;Contas a pagar&quot;</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Caso_Em_andamento</targetReference>
+            <targetReference>decisao_Fila_encontrada</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -156,47 +152,127 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <object>Group</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Obter_tipo_de_registro</name>
-        <label>Obter tipo de registro</label>
-        <locationX>974</locationX>
-        <locationY>158</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Resgate_de_ressarcimento</targetReference>
-        </connector>
+    <recordUpdates>
+        <name>atualizar_Proprietario_do_caso_para_a_fila</name>
+        <label>Atualizar proprietário do caso para a fila</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <faultConnector>
+            <targetReference>criar_Log_2</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>SobjectType</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Resgate__c</stringValue>
+                <elementReference>Resgate_Record.Caso__c</elementReference>
             </value>
         </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
+        <inputAssignments>
+            <field>OwnerId</field>
             <value>
-                <stringValue>Ressarcimento</stringValue>
+                <elementReference>obter_Id_da_fila_Contas_a_pagar.Id</elementReference>
             </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>RecordType</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <recordUpdates>
-        <name>Atualizar_diarias_para_Convertido</name>
-        <label>Atualizar diárias para &quot;Convertido&quot;</label>
-        <locationX>50</locationX>
-        <locationY>638</locationY>
+        <name>atualizar_Status_do_caso_para_Finalizado_1</name>
+        <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
+        <locationX>842</locationX>
+        <locationY>458</locationY>
+        <faultConnector>
+            <targetReference>criar_Log_5</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Resgate_Record.Caso__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Toggle__c</field>
+            <value>
+                <elementReference>Alterar_valor_do_toggle</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>atualizar_Status_do_caso_para_Finalizado_2</name>
+        <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
+        <locationX>1634</locationX>
+        <locationY>458</locationY>
+        <faultConnector>
+            <targetReference>criar_Log_7</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Resgate_Record.Caso__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Toggle__c</field>
+            <value>
+                <elementReference>Alterar_valor_do_toggle</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>atualizar_Status_dos_ativos_para_Convertido</name>
+        <label>Atualizar status dos ativos para &quot;Convertido&quot;</label>
+        <locationX>842</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>atualizar_Status_do_caso_para_Finalizado_1</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>criar_Log_4</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Resgate__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_do_resgate</elementReference>
+                <elementReference>Resgate_Record.Id</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>Data_de_Utilizacao__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Status</field>
             <value>
@@ -206,21 +282,27 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <object>Asset</object>
     </recordUpdates>
     <recordUpdates>
-        <name>Atualizar_diarias_para_Disponivel</name>
-        <label>Atualizar diárias para &quot;Disponível&quot;</label>
-        <locationX>314</locationX>
-        <locationY>518</locationY>
+        <name>atualizar_Status_dos_ativos_para_Disponivel</name>
+        <label>Atualizar status dos ativos para &quot;Disponível&quot;</label>
+        <locationX>1634</locationX>
+        <locationY>350</locationY>
         <connector>
-            <targetReference>Caso_Finalizado_0</targetReference>
+            <targetReference>atualizar_Status_do_caso_para_Finalizado_2</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>criar_Log_6</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Resgate__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_do_resgate</elementReference>
+                <elementReference>Resgate_Record.Id</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>Data_de_Utilizacao__c</field>
+        </inputAssignments>
         <inputAssignments>
             <field>Resgate__c</field>
             <value>
@@ -235,133 +317,177 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         </inputAssignments>
         <object>Asset</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Caso_Em_andamento</name>
-        <label>Caso - Em andamento</label>
-        <locationX>578</locationX>
-        <locationY>758</locationY>
-        <connector>
-            <targetReference>Caso_Fila_Contas_a_pagar</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Em andamento</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Caso_Fila_Contas_a_pagar</name>
-        <label>Caso - Fila Contas a pagar</label>
-        <locationX>578</locationX>
-        <locationY>878</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>Encontrar_Fila.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Caso_Finalizado</name>
-        <label>Caso - Finalizado</label>
-        <locationX>50</locationX>
-        <locationY>518</locationY>
-        <connector>
-            <targetReference>Atualizar_diarias_para_Convertido</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Resgate_Confirmado__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Caso_Finalizado_0</name>
-        <label>Caso - Finalizado</label>
-        <locationX>314</locationX>
-        <locationY>638</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status</field>
-            <value>
-                <stringValue>Finalizado</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Case</object>
-    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>848</locationX>
+        <locationX>1574</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_tipo_de_registro</targetReference>
+            <targetReference>decisao_Status_do_resgate_foi_alterado</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>criar_Log_1</name>
+        <label>Criar log</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>criar_Log_2</name>
+        <label>Criar log</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>criar_Log_4</name>
+        <label>Criar log</label>
+        <locationX>1370</locationX>
+        <locationY>458</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>criar_Log_5</name>
+        <label>Criar log</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>criar_Log_6</name>
+        <label>Criar log</label>
+        <locationX>2162</locationX>
+        <locationY>458</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>criar_Log_7</name>
+        <label>Criar log</label>
+        <locationX>1898</locationX>
+        <locationY>566</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Resgate_Record.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
-        <name>Fase_do_resgate</name>
+        <name>Nome_do_flow</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
-        <isInput>true</isInput>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <value>
+            <stringValue>Resgate - Subflow - Ressarcimento</stringValue>
+        </value>
     </variables>
     <variables>
-        <name>Id_do_caso</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>Id_do_resgate</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>PriorRecord</name>
+        <name>Resgate_PriorRecord</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -369,7 +495,7 @@ Num processo de ressarcimento, quando o status do resgate for &quot;Concluído&q
         <objectType>Resgate__c</objectType>
     </variables>
     <variables>
-        <name>Registro_de_resgate</name>
+        <name>Resgate_Record</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>

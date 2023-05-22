@@ -1,36 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>54.0</apiVersion>
+    <apiVersion>57.0</apiVersion>
     <decisions>
-        <name>Alterou_Status_para_finalizado</name>
-        <label>Alterou Status para finalizado?</label>
-        <locationX>622</locationX>
-        <locationY>575</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <name>decisao_Caso_foi_aceito_de_uma_fila</name>
+        <label>Caso foi aceito de uma fila?</label>
+        <locationX>710</locationX>
+        <locationY>839</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Alterou</name>
+            <name>Sim_decisao_Caso_foi_aceito_de_uma_fila</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Status</leftValueReference>
-                <operator>IsChanged</operator>
+                <leftValueReference>$Record__Prior.Owner:Group.Type</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <stringValue>Queue</stringValue>
                 </rightValue>
             </conditions>
-            <label>Alterou</label>
+            <conditions>
+                <leftValueReference>$Record.Owner:Group.Type</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Queue</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Caso_finalizado_pelo_webhook__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Caso_Subflow_Ressarcimento</targetReference>
+            </connector>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Criado_ou_Atualizado</name>
-        <label>Criado ou Atualizado?</label>
-        <locationX>402</locationX>
-        <locationY>455</locationY>
+        <name>decisao_Criado_ou_atualizado</name>
+        <label>Criado ou atualizado?</label>
+        <locationX>446</locationX>
+        <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Alterou_Status_para_finalizado</targetReference>
+            <targetReference>decisao_Status_do_caso_igual_Finalizado</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
-            <name>Criado</name>
+            <name>Criado_decisao_Criado_ou_atualizado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record__Prior.Id</leftValueReference>
@@ -40,19 +57,19 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Verificar_Fila_Gerente_de_cobranca</targetReference>
+                <targetReference>Caso_Subflow_Parametrizacao_do_caso_por_assunto</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Flow_habilitado</name>
+        <name>decisao_Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>710</locationX>
-        <locationY>335</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <locationX>776</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim</name>
+            <name>Sim_decisao_Flow_habilitado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Setup.TriggerFlow__c.Caso_Flow__c</leftValueReference>
@@ -62,46 +79,66 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Criado_ou_Atualizado</targetReference>
+                <targetReference>decisao_Criado_ou_atualizado</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <description>07/01/2023 - Vitor Nishida
-Regra necessária para atender a US 2532015 - Ajuste de roteamento de caso -  Caso de cobrança manual</description>
-        <name>Verificar_Fila_Gerente_de_cobranca</name>
-        <label>Verificar Fila Gerente de cobrança</label>
+        <name>decisao_Origem_do_caso_igual_Web</name>
+        <label>Origem do caso é igual à &quot;Web&quot;?</label>
         <locationX>182</locationX>
-        <locationY>575</locationY>
-        <defaultConnectorLabel>Não é dila Gestor de cobrança</defaultConnectorLabel>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>Caso_Subflow_Email_to_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Fila_Gestor_de_cobranca</name>
+            <name>Sim_decisao_Origem_do_caso_igual_Web</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Assunto__r.Fila__c</leftValueReference>
+                <leftValueReference>$Record.Origin</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Gestor de cobrança</stringValue>
+                    <stringValue>Web</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>EncontrarFila</targetReference>
+                <targetReference>Caso_Subflow_Web_to_Case</targetReference>
             </connector>
-            <label>Fila  Gestor de cobrança</label>
+            <label>Sim</label>
         </rules>
     </decisions>
-    <description>26/04/2022 - Eduardo
-
-07/01/2023 - Vitor Nishida
-Ajustado para que os casos de cobrança manual sejam alterado o proprietário para a Fila Gestor de cobrança.
-US 2532015
-
-14/01/2022 - Desativado a ação de chamar o subflow:  Caso - Subflow - Contador Casos Cobrança Inadimplentes 
-devido a este processo já rodar através de uma classe: ContadorDeCasosCobrancaUseCase</description>
+    <decisions>
+        <description>Verifica se o caso foi finalizado para chamada do subflow de envio de nps.</description>
+        <name>decisao_Status_do_caso_igual_Finalizado</name>
+        <label>Status do caso igual à &quot;Finalizado&quot;?</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Status_do_caso_igual_Finalizado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalizado</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <environments>Default</environments>
-    <interviewLabel>Caso - Flow - Depois Criar Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Caso - Flow - Depois Criar e Atualizar</label>
+    <interviewLabel>Caso - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Caso - Flow - Depois criar e atualizar</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -121,57 +158,120 @@ devido a este processo já rodar através de uma classe: ContadorDeCasosCobranca
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>EncontrarFila</name>
-        <label>EncontrarFila</label>
-        <locationX>50</locationX>
-        <locationY>695</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Atualiza_proprietario_do_caso</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Type</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Queue</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Fila_Gestor_de_cobranca</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Group</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <description>07/01/2023 - Vitor Nishida</description>
-        <name>Atualiza_proprietario_do_caso</name>
-        <label>Atualiza proprietário do caso</label>
-        <locationX>50</locationX>
-        <locationY>815</locationY>
-        <inputAssignments>
-            <field>OwnerId</field>
-            <value>
-                <elementReference>EncontrarFila.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>584</locationX>
+        <locationX>650</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Flow_habilitado</targetReference>
+            <targetReference>decisao_Flow_habilitado</targetReference>
         </connector>
         <object>Case</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <subflows>
+        <description>Subfluxo para envio do e-mail de atendimento quando caso de 2º nível é finalizado.</description>
+        <name>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</name>
+        <label>Caso - Subflow -  Email Caso de 2 nível finalizado</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>decisao_Caso_foi_aceito_de_uma_fila</targetReference>
+        </connector>
+        <flowName>Caso_Subflow_Email_Caso_de_2_nivel_finalizado</flowName>
+        <inputAssignments>
+            <name>Caso</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Caso_Subflow_Email_to_Case</name>
+        <label>Caso - Subflow - Email-to-Case</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <flowName>Caso_Subflow_Email_to_Case</flowName>
+        <inputAssignments>
+            <name>IdCaso</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>OrigemdoCaso</name>
+            <value>
+                <elementReference>$Record.Origin</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>SuppliedEmail</name>
+            <value>
+                <elementReference>$Record.SuppliedEmail</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <description>Atualiza o caso com parâmetros estipulados através do administração de assuntos estipulados.</description>
+        <name>Caso_Subflow_Parametrizacao_do_caso_por_assunto</name>
+        <label>Caso - Subflow - Parametrização do caso por assunto</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>decisao_Origem_do_caso_igual_Web</targetReference>
+        </connector>
+        <flowName>Caso_Subflow_Parametriza_o_do_caso_por_assunto</flowName>
+        <inputAssignments>
+            <name>Caso</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Caso_Subflow_Ressarcimento</name>
+        <label>Caso - Subflow - Ressarcimento</label>
+        <locationX>578</locationX>
+        <locationY>947</locationY>
+        <flowName>Caso_Subflow_Ressarcimento</flowName>
+        <inputAssignments>
+            <name>Caso_Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Caso_Subflow_Web_to_Case</name>
+        <label>Caso - Subflow - Web-to-Case</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <flowName>Caso_Subflow_WebToCase</flowName>
+        <inputAssignments>
+            <name>IdCaso</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>NomeContatoWeb</name>
+            <value>
+                <elementReference>$Record.Nome_Web__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>OrigemDoCaso</name>
+            <value>
+                <elementReference>$Record.Origin</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>SuppliedEmail</name>
+            <value>
+                <elementReference>$Record.SuppliedEmail</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
 </Flow>

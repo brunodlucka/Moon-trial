@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR05_RGT_RessarcCampoNotaFiscal</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+É obrigatório que o número da nota fiscal esteja preenchido para que o status do resgate possa ser alterado para &quot;Concluído&quot;.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot; &amp;&amp; ISCHANGED(Status__c) &amp;&amp; TEXT(Status__c) = &quot;Concluído&quot; &amp;&amp; ISBLANK(Numero_da_nota_fiscal__c)</errorConditionFormula>
+    <errorMessage>Antes de concluir o resgate, preencha o número da nota fiscal [VR05_RGT]</errorMessage>
+</ValidationRule>

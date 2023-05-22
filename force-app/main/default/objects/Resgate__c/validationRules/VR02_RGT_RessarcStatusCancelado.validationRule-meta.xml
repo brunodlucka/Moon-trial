@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_RGT_RessarcStatusCancelado</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+Status de resgates cancelados não podem ser alterados.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot; &amp;&amp; ISCHANGED(Status__c) &amp;&amp; TEXT(PRIORVALUE(Status__c)) = &quot;Cancelado&quot;</errorConditionFormula>
+    <errorMessage>Após cancelado, o status do resgate não pode ser alterado [VR02_RGT]</errorMessage>
+</ValidationRule>
