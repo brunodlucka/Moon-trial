@@ -1,67 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Case.Layout_compacto_Caso</members>
-		<name>CompactLayout</name>
+		<members>Case.Financeiro</members>
+		<name>BusinessProcess</name>
 	</types>
 	<types>
-		<members>Administracao_de_Assuntos__c.Tipo_de_registro__c</members>
-		<members>User.Ignorar_regras_de_validacao__c</members>
+		<members>Log__c.Fluxo__c</members>
+		<members>Log__c.Tipo__c</members>
+		<members>TriggerFlow__c.Resgate_Flow__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>unfiled$public/Email_para_casos_de_ressarcimento_de_hotal_fora_da_rede_credenciada</members>
-		<name>EmailTemplate</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Caso_Financeiro_Padrao</members>
-		<members>Pagina_de_registro_Log_Padrao</members>
-		<members>Pagina_de_resgistro_Resgate_Ressarcimento_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Caso_Flow_Depois_criar_e_atualizar</members>
-		<members>Caso_Screen_Flow_Ressarcimento_de_hotel_nao_conveniado</members>
-		<members>Caso_Subflow_Ressarcimento</members>
 		<members>Log_Screen_Subflow_Excecao_de_flows</members>
-		<members>Resgate_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Resgate_Subflow_Ressarcimento</members>
+		<members>Log_Subflow_Excecao_de_flows</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>Case-Layout de página - Caso - Financeiro - Padrão</members>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Administrador</members>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Atendimento</members>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Financeiro</members>
-		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Geral</members>
-		<members>User-Layout de página - Usuário - Administrador</members>
-		<members>User-Layout de página - Usuário - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Caso_Financeiro</members>
-		<name>PathAssistant</name>
-	</types>
-	<types>
-		<members>Case.Caso_IniciarRessarcimento</members>
-		<name>QuickAction</name>
-	</types>
-	<types>
-		<members>Case.Financeiro</members>
-		<name>RecordType</name>
-	</types>
-	<types>
-		<members>Account</members>
-		<name>SharingRules</name>
-	</types>
-	<types>
-		<members>Case.VR01_CSE_RessarcAlteracaoStatus</members>
-		<members>Resgate__c.VR01_RGT_RessarcStatusRetroagidos</members>
-		<members>Resgate__c.VR02_RGT_RessarcStatusCancelado</members>
-		<members>Resgate__c.VR03_RGT_RessarcCamposBloqueados</members>
-		<members>Resgate__c.VR04_RGT_RessarcCamposObrigatorios</members>
-		<members>Resgate__c.VR05_RGT_RessarcCampoNotaFiscal</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>55.0</version>
 </Package>
