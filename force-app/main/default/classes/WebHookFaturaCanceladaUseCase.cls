@@ -29,11 +29,15 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
         casoAberto.Status = CasePickListsValues.FINALIZADO;
         casoAberto.Caso_finalizado_pelo_webhook__c = true;
         casoAberto.OwnerId = usuario.id;
+        casoAberto.Motivo_da_Finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_FATURA_CANCELADA;
+
         this.log.add(LogTipo.WEBHOOK_FATURA_CANCELADA, JSON.serialize(data), '');
         this.log.setCasoId(casoAberto.Id);
+        this.log.setContaId(casoAberto.AccountId);
+        this.log.salvar();
 
         caseRepo.atualizar(casoAberto);
-        this.log.salvar();
+        
     }
 
     public User casoPossuiUmUsuarioDeProprietario(Case casoAbertoDeInadimplencia) {

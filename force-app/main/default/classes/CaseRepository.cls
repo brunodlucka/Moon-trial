@@ -150,7 +150,9 @@ public class CaseRepository extends AbstractRepository {
                         Status,
                         Id_Fatura_Vindi__c,
                         OwnerId,
-                        RecordTypeId
+                        RecordTypeId,
+                        Motivo_do_cancelamento__c,
+                        AccountId
                         FROM Case
                         WHERE Id_Fatura_Vindi__c =: idFatura AND
                               RecordTypeId =: CasoTipoDeRegistro.COBRANCA AND
