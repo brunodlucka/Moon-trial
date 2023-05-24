@@ -30,6 +30,11 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
                 
         atualizarInformacoesDePagamento(OpportunityPickListsValues.DEBITO_CONTA, paymentResponse.payment_profile.id);
         atualizarObjetosObrigatorios();
+
+        if (this.parametrosProcesso.incrementaCodigoOptanteBradesco) {
+            this.parametrosProcesso.codigoOptanteBradescoUseCase.atualizarCodigoOptanteBradesco();
+        }
+
         return resposta.sucesso();
      }
 
