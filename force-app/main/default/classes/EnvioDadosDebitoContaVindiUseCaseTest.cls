@@ -282,6 +282,10 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         requisicao.complemento = 'esquina';
         requisicao.cidade = 'Madrid';
         requisicao.estado = 'CE';
+        
+        requisicao.incrementaCodigoOptanteBradesco = false;
+        requisicao.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
+
         return requisicao;
     }
 
