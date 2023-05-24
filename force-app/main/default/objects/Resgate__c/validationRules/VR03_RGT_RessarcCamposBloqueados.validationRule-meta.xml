@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_RGT_RessarcCamposBloqueados</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+Campos de resgates concluídos e cancelados não podem ser alterados.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Ressarcimento&quot; &amp;&amp; (TEXT(Status__c) = &quot;Concluído&quot; || TEXT(Status__c) = &quot;Cancelado&quot;) &amp;&amp; (ISCHANGED(Numero_da_nota_fiscal__c) || ISCHANGED(Valor_do_pacote__c))</errorConditionFormula>
+    <errorMessage>Após concluído ou cancelado, o resgate não pode ter seus campos alterados [VR03_RGT]</errorMessage>
+</ValidationRule>

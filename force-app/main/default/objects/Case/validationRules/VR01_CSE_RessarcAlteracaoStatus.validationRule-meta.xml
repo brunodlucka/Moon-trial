@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_CSE_RessarcAlteracaoStatus</fullName>
+    <active>true</active>
+    <description>18/05/2023 - Léo Araujo
+Um caso de ressarcimento de hotel não conveniado não pode ter seu status alterado manualmente. Nesse cenário, a mudança de status é feita automaticamente de acordo com o status do resgate.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; RecordType.DeveloperName = &quot;Financeiro&quot; &amp;&amp; Assunto__r.Id_externo__c = &quot;AS-0067&quot; &amp;&amp; ISCHANGED(Status) &amp;&amp; NOT(ISCHANGED(Toggle__c))</errorConditionFormula>
+    <errorMessage>Não é possível alterar manualmente o status do caso de ressarcimento [VR01_CSE]</errorMessage>
+</ValidationRule>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <description>17/05/2023 - Léo Araujo
+Esse subflow foi desenvolvido com o intuito de instituir e padronizar a criação de logs de exceção especificamente para fluxos de tela. Para outros tipos de fluxos, o &quot;Log - Subflow - Exceção de flows&quot; poderá ser utilizado.</description>
+    <environments>Default</environments>
+    <interviewLabel>Log - Screen Subflow - Exceção de flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Log - Screen Subflow - Exceção de flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>criar_log</name>
+        <label>Criar log</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <connector>
+            <targetReference>Tela_de_erro</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Excecao__c</field>
+            <value>
+                <elementReference>Mensagem_de_erro_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Fluxo__c</field>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tipo__c</field>
+            <value>
+                <stringValue>Exceção de fluxo</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordRollbacks>
+        <name>Rollback</name>
+        <label>Rollback</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <connector>
+            <targetReference>criar_log</targetReference>
+        </connector>
+    </recordRollbacks>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Tela_de_erro</name>
+        <label>Tela de erro</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_de_erro</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Não será possível prosseguir com fluxo de {!Nome_do_processo}, pois &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;houve um erro no processo&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;. Um representante do time de TI já foi notificado e o problema será resolvido o quanto antes.﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Rollback</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Id da conta relacionada ao registro acionador do flow.</description>
+        <name>Id_da_conta</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Mensagem_de_erro_do_flow</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Nome_do_flow</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Nome_do_processo</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>
