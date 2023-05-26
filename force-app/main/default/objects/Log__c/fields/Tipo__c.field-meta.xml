@@ -115,6 +115,11 @@
                 <default>false</default>
                 <label>Consulta Clear Sale</label>
             </value>
+            <value>
+                <fullName>WebHook Fatura Cancelada</fullName>
+                <default>false</default>
+                <label>WebHook Fatura Cancelada</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
