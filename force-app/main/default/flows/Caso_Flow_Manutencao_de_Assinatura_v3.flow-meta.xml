@@ -4,7 +4,7 @@
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
         <locationX>314</locationX>
-        <locationY>734</locationY>
+        <locationY>1166</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -22,12 +22,39 @@
             <name>isAdimplente</name>
         </outputParameters>
     </actionCalls>
+    <actionCalls>
+        <description>Realiza a chamada na ObterAssinaturaVindiController para obter o uses e cycles do product item da Vindi.</description>
+        <name>Obter_Assinatura_Vindi</name>
+        <label>Obter Assinatura Vindi</label>
+        <locationX>886</locationX>
+        <locationY>566</locationY>
+        <actionName>ObterAssinaturaVindiController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Possui_ciclos_restantes</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>assinaturaId</name>
+            <value>
+                <elementReference>Loop_em_assinaturas_ativas.Id</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>VAR_CicloAtual</assignToReference>
+            <name>cycles</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>VAR_TotalCiclos</assignToReference>
+            <name>uses</name>
+        </outputParameters>
+    </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
         <name>Converter_registro_para_Id</name>
         <label>Converter registro para Id</label>
-        <locationX>402</locationX>
-        <locationY>518</locationY>
+        <locationX>754</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>Colecao_de_Ids_de_assinaturas</assignToReference>
             <operator>Add</operator>
@@ -55,10 +82,35 @@
         <dataType>String</dataType>
     </choices>
     <decisions>
+        <name>A_colecao_de_assinaturas_possui_registros</name>
+        <label>A coleção de assinaturas possui registros?</label>
+        <locationX>666</locationX>
+        <locationY>1058</locationY>
+        <defaultConnector>
+            <targetReference>Fechar_caso_2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_colecao_assinaturas_possui_registros</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Colecao_de_Ids_de_assinaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Consulta_de_adimplencia</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Escolheu_assinatura</name>
         <label>Escolheu assinatura?</label>
         <locationX>314</locationX>
-        <locationY>974</locationY>
+        <locationY>1382</locationY>
         <defaultConnector>
             <targetReference>Tipo_de_manutencao</targetReference>
         </defaultConnector>
@@ -80,10 +132,61 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Existem_assinaturas_elegiveis</name>
+        <label>Existem assinaturas elegíveis?</label>
+        <locationX>974</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Fechar_caso</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_existem_assinaturas_elegiveis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_assinaturas_ativas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_em_assinaturas_ativas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verifica se o ciclo atual e o total de ciclos retornado da Vindi é diferente.</description>
+        <name>Possui_ciclos_restantes</name>
+        <label>Possui ciclos restantes?</label>
+        <locationX>886</locationX>
+        <locationY>674</locationY>
+        <defaultConnector>
+            <targetReference>Loop_em_assinaturas_ativas</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_possui_ciclos_restantes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>VAR_CicloAtual</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>VAR_TotalCiclos</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Converter_registro_para_Id</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
         <locationX>578</locationX>
-        <locationY>1094</locationY>
+        <locationY>1490</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Alteracao_de_diarias</name>
@@ -130,21 +233,22 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
+    <description>25/05/2023 - Leonardo Barão - Inclusão da chamada da ação do Apex ObterAssinaturaVindiController dentro do loop de assinaturas ativas para comparar se o ciclo atual e o total de ciclos da assinatura é diferente, assim adicionando a assinatura a coleção de assinaturas selecionáveis.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Manutenção de Assinatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Manutenção de Assinatura v3</label>
     <loops>
         <name>Loop_em_assinaturas_ativas</name>
         <label>Loop em assinaturas ativas</label>
-        <locationX>314</locationX>
-        <locationY>398</locationY>
+        <locationX>666</locationX>
+        <locationY>458</locationY>
         <collectionReference>Obter_assinaturas_ativas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Converter_registro_para_Id</targetReference>
+            <targetReference>Obter_Assinatura_Vindi</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Consulta_de_adimplencia</targetReference>
+            <targetReference>A_colecao_de_assinaturas_possui_registros</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -169,11 +273,11 @@
     <recordLookups>
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
-        <locationX>314</locationX>
-        <locationY>278</locationY>
+        <locationX>974</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_em_assinaturas_ativas</targetReference>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -204,6 +308,20 @@
                 <numberValue>0.0</numberValue>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewedDate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -211,8 +329,8 @@
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>314</locationX>
-        <locationY>158</locationY>
+        <locationX>974</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_assinaturas_ativas</targetReference>
@@ -229,26 +347,81 @@
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Fechar_caso</name>
+        <label>Fechar caso</label>
+        <locationX>1282</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_caso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado, pois o cliente não possuía assinaturas elegíveis.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Fechar_caso_2</name>
+        <label>Fechar caso</label>
+        <locationX>1018</locationX>
+        <locationY>1166</locationY>
+        <connector>
+            <targetReference>Nao_existem_assinaturas_elegiveis</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_caso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado, pois o cliente não possuía assinaturas elegíveis.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Escolha_uma_assinatura</name>
         <label>Escolha uma assinatura</label>
         <locationX>50</locationX>
-        <locationY>1094</locationY>
+        <locationY>1490</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
+        <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Lista_de_assinaturas</targetReference>
-        </connector>
         <fields>
             <name>Texto_Selecione_ao_menos_uma_assinatura</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Para prosseguir, é necessário que ao menos uma assinatura seja selecionada.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -256,7 +429,7 @@
         <name>Lista_de_assinaturas</name>
         <label>Lista de assinaturas</label>
         <locationX>314</locationX>
-        <locationY>854</locationY>
+        <locationY>1274</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -304,8 +477,42 @@
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
+    <screens>
+        <name>Nao_existem_assinaturas_elegiveis</name>
+        <label>Não existem assinaturas elegíveis</label>
+        <locationX>1018</locationX>
+        <locationY>1274</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>C_pia_1_de_Texto_nao_existem_assinaturas_elegiveis</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;﻿Não será possível prosseguir com o caso de {!Obter_caso.Assunto__r.Name}, pois o cliente &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Tela_Nao_existem_assinaturas_elegiveis</name>
+        <label>Não existem assinaturas elegíveis</label>
+        <locationX>1282</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_nao_existem_assinaturas_elegiveis</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;﻿Não será possível prosseguir com o caso de {!Obter_caso.Assunto__r.Name}, pois o cliente &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <start>
-        <locationX>188</locationX>
+        <locationX>848</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
@@ -316,7 +523,7 @@
         <name>Subflow_Alteracao_de_diarias</name>
         <label>Subflow - Alteração de diárias</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1598</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -354,7 +561,7 @@
         <name>Subflow_Alteracao_de_plano</name>
         <label>Subflow - Alteração de plano</label>
         <locationX>578</locationX>
-        <locationY>1214</locationY>
+        <locationY>1598</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -405,5 +612,23 @@
         <value>
             <stringValue>50005000004BuNUAA0</stringValue>
         </value>
+    </variables>
+    <variables>
+        <description>Ciclo atual retornado da Vindi</description>
+        <name>VAR_CicloAtual</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <description>Total de ciclos retornado da Vindi</description>
+        <name>VAR_TotalCiclos</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
     </variables>
 </Flow>
