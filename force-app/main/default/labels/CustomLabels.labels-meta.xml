@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtExtrasIncluidosNaTarifaOmnibees</fullName>
-        <categories>Omnibees</categories>
+        <fullName>msgBloqueioAlteracaoFormaPgtoParaDebito</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto concatenado de extras incluídos na tarifa retornada do Omnibees</shortDescription>
-        <value>Extras incluídos:</value>
+        <shortDescription>Mensagem de validação para downgrade de forma de pagamento</shortDescription>
+        <value>Não é possível alterar a forma de pagamento! Contate a central de atendimento.</value>
     </labels>
 </CustomLabels>

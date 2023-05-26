@@ -108,6 +108,7 @@ onlyNumericAllowed(event) {
         })
         .catch(error => {
             toastErro('Erro inesperado', this, error);
+            console.error(error);
         }).finally(() => {
             this.spinner.mostrarSpinner = false;
         });
@@ -115,13 +116,13 @@ onlyNumericAllowed(event) {
 
     definirPerfisPagamentosPermitidos() {
         this.tiposPagamento.push({ label: CARTAO_CREDITO, value: CARTAO_CREDITO });
-        if ( !opcaoPagamentoAtualEhCartaoCredito() ) {
+        if ( !this.opcaoPagamentoAtualEhCartaoCredito() ) {
             this.tiposPagamento.push({ label: DEBITO_CONTA, value: DEBITO_CONTA });
         }   
     }
 
     opcaoPagamentoAtualEhCartaoCredito(){
-        return CARTAO_CREDITO.equals(this.dadosPagina.dadosPagamento.perfilPagamentoAtual);
+        return CARTAO_CREDITO === this.dadosPagina.dadosPagamento.perfilPagamentoAtual;
     }
 
     alterarTipoPagamentoHandle(event) {
