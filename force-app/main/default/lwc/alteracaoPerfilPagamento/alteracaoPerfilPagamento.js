@@ -122,7 +122,7 @@ onlyNumericAllowed(event) {
     }
 
     opcaoPagamentoAtualEhCartaoCredito(){
-        return CARTAO_CREDITO === this.dadosPagina.dadosPagamento.perfilPagamentoAtual;
+        return CARTAO_CREDITO === this.dadosPagina.perfilPagamentoAtual;
     }
 
     alterarTipoPagamentoHandle(event) {
