@@ -1,25 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValues</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>LogTipo</members>
-		<members>TestUtils</members>
-		<members>WebHookActionFactory</members>
-		<members>WebHookEventType</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
+		<members>AtualizarHospedesUseCase</members>
+		<members>AtualizarHospedesUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.Motivo_da_Finalizacao__c</members>
-		<members>Log__c.Tipo__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Case-Layout de página - Caso - Cobrança - Padrão</members>
-		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
