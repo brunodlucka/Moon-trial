@@ -129,7 +129,7 @@
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Test.startTest();
-        AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
+        AlteracaoPerfilPagamentoUseCase.Resposta resposta = new AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), true).iniciar();
         System.debug(resposta);
         Test.stopTest();
         
