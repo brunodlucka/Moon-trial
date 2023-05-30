@@ -183,7 +183,8 @@ public class GerarPedidosSAPUseCase {
             pedido.NumAtCard = NUM_AT_CARD + assinatura.Name.substringAfter('SUB-');
             pedido.BPL_IDAssignedToInvoice = UM;
             pedido.DocType = DOC_TYPE;
-            pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);          
+            pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);      
+            pedido.U_Mon_Resgate = resgate.Name;    
 
             item.ItemCode = assinatura.SBQQ__Product__r.IdSAP__c;
             item.U_ConvertionId = resgate.IdSAP__c;
@@ -251,6 +252,7 @@ public class GerarPedidosSAPUseCase {
             pedido.NumAtCard = NUM_AT_CARD_RESSARCIMENTO + resgate.Name.substringAfter('RGT-');
             pedido.BPL_IDAssignedToInvoice = UM;
             pedido.DocType = DOC_TYPE;
+            pedido.U_Mon_Resgate = resgate.Name;
             pedido.DocumentLines = itens;
             return pedido;
         }

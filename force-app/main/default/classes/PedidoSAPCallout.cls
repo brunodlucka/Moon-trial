@@ -73,6 +73,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String BPL_IDAssignedToInvoice { get; set; }
         public String Comments { get; set; }
         public String DocType { get; set; }
+        public String U_Mon_Resgate { get; set; }
         public ItemPedido[] DocumentLines { get; set; }
         public Tax TaxExtension  { get; set; }
 

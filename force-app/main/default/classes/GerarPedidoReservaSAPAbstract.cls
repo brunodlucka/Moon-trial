@@ -111,6 +111,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(assinatura.SBQQ__Product__r.Control_Account__c);
+        pedido.U_Mon_Resgate = resgate.Name;
 
         pedido.DocumentLines = itens;
 
@@ -140,6 +141,7 @@ public abstract class GerarPedidoReservaSAPAbstract {
         pedido.BPL_IDAssignedToInvoice = UM;
         pedido.DocType = DOC_TYPE;
         pedido.ControlAccount = String.valueOf(lstAssinaturas[0].SBQQ__Product__r.Control_Account__c);
+        pedido.U_Mon_Resgate = resgate.Name;
 
         String usage;
         Decimal valorUnitarioDiaria;

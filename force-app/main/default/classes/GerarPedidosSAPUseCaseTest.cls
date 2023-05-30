@@ -121,7 +121,7 @@ public class GerarPedidosSAPUseCaseTest {
 
         List<Asset> assets = [SELECT Id, AccountId, Name, Status, Resgate__c, SBQQ__CurrentSubscription__c, Price FROM Asset];
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.DISPONIVEL;
+            asset.Status = AssetPickListsValues.CONVERTIDO;
             asset.Resgate__c = resgate.Id;
         }
         update assets;
