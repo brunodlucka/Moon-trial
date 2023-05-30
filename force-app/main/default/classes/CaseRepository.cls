@@ -144,6 +144,26 @@ public class CaseRepository extends AbstractRepository {
         return null;
     }
 
+    
+    public Case obterCasoDeCobrancaManualViaIdFatura(String idFatura){
+        List<Case> caso = [ SELECT ID,
+                        Status,
+                        Id_Fatura_Vindi__c,
+                        OwnerId,
+                        RecordTypeId,
+                        Motivo_do_cancelamento__c,
+                        AccountId
+                        FROM Case
+                        WHERE Id_Fatura_Vindi__c =: idFatura AND
+                              RecordTypeId =: CasoTipoDeRegistro.COBRANCA AND
+                              Status !=: CasePickListsValues.FINALIZADO AND
+                              Assunto__r.Name = 'Cobrança Manual'
+                        LIMIT 1];
+        if(caso.size()>0){
+            return caso[0];
+        }
+        return null;
+    }
 
     public List<Case> obterCasosInadimplentesAbertoPor(List<Id> accountIds) {
         return [SELECT Id,

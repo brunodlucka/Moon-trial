@@ -1046,7 +1046,9 @@ public without sharing class TestUtils {
                 Desconto_aprovado__c,
                 RecordTypeId,
                 OwnerId,
-                Protocolo__c
+                Protocolo__c,
+                Id_Fatura_Vindi__c,
+                Assunto__r.Name
                 FROM Case 
                 LIMIT 1];
     }
