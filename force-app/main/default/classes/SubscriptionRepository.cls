@@ -51,6 +51,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__Quantity__c,
                     SBQQ__ListPrice__c,
                     SBQQ__NetPrice__c,
+                    SBQQ__Discount__c,
                     Valor_Total_Liquido_da_Assinatura__c,
                     Valor_Total_Bruto_da_Assinatura__c,
                     Valor_Mensal_da_Assinatura__c,
