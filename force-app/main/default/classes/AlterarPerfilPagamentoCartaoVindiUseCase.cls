@@ -1,26 +1,28 @@
 public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancarioVindiUseCase {
 
-    public AlterarPerfilPagamentoCartaoVindiUseCase(ParametrosProcesso parametrosProcesso, PerfilPagamentoVindiCallOut perfilPagamentoCallOut, Account account) {
+    public AlterarPerfilPagamentoCartaoVindiUseCase(ParametrosProcesso parametrosProcesso, PerfilPagamentoVindiCallOut perfilPagamentoCallOut, Account account, ClienteVindiCallout clienteVindiCallout, AssinaturaVindiCallout assinaturaVindiCallout) {
         super(parametrosProcesso);
         this.perfilPagamentoCallOut = perfilPagamentoCallOut;
         this.account = account;
+        this.clienteVindiCallout = clienteVindiCallout;
+        this.assinaturaVindiCallout = assinaturaVindiCallout;
     }
 
     public override Resposta iniciar() {
 
-        ClienteVindiCallOut.CustomerResponse customerResponse = clienteVindiCallout.consultarPorCpf(account.Numero_do_Documento_1__c);
+        ClienteVindiCallOut.CustomerResponse customerResponse = this.clienteVindiCallout.consultarPorCpf(account.Numero_do_Documento_1__c);
         if(customerResponse.falhaNaChamada()) {
              atualizarObjetosObrigatorios();
              return this.resposta.falhaValidacaoDadosCliente();
         }
 
-        PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse = perfilPagamentoCallOut.cadastrar(montarRequisicaoPerfilPagamento(null));
+        PerfilPagamentoVindiCallOut.PaymentProfileResponse paymentResponse = this.perfilPagamentoCallOut.cadastrar(montarRequisicaoPerfilPagamento(null));
         if(paymentResponse.falhaNaChamada()) {
             atualizarObjetosObrigatorios();
             return this.resposta.falhaNaChamada(paymentResponse.errors);
         }
 
-        paymentResponse = perfilPagamentoCallOut.verificarCartaoCredito(paymentResponse.payment_profile.id);
+        paymentResponse = this.perfilPagamentoCallOut.verificarCartaoCredito(paymentResponse.payment_profile.id);
         if(paymentResponse.falhaNaChamada()) {
             atualizarObjetosObrigatorios();
             return this.resposta.falhaNaChamada(paymentResponse.errors);
@@ -32,7 +34,7 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
             return this.resposta.cartaoInvalidoNaEntidadeEmissora();
         }
 
-        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
+        AssinaturaVindiCallout.SubscriptionResponse assinaturaResponse = this.assinaturaVindiCallout.atualizar(montarRequisicao(paymentResponse), account.Id_Assinatura_Vindi__c);
 
         if(assinaturaResponse.falhaNaChamada()) {
             atualizarObjetosObrigatorios();
@@ -43,7 +45,9 @@ public class AlterarPerfilPagamentoCartaoVindiUseCase extends EnvioDadosBancario
     }
 
     protected override void atualizarObjetosObrigatorios() {
+        this.clienteVindiCallout.salvarLogs(this.account);
         this.perfilPagamentoCallOut.salvarLogs(null);
+        this.assinaturaVindiCallout.salvarLogs();
     }
 
     protected override PerfilPagamentoVindiCallOut.PaymentProfileRequest montarRequisicaoPerfilPagamento(ClienteVindiCallout.Customer clienteVindi) {
