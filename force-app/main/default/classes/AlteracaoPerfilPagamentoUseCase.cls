@@ -76,7 +76,7 @@ public class AlteracaoPerfilPagamentoUseCase {
     private EnvioDadosBancarioVindiUseCase.Resposta alterarFormaPagamentoVindi() {
         EnvioDadosBancarioVindiUseCase.Resposta resposta;
         if(this.isTipoCartaoCredito) {
-            resposta = new AlterarPerfilPagamentoCartaoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account).iniciar();
+            resposta = new AlterarPerfilPagamentoCartaoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account, this.clienteVindiCallout, this.assinaturaVindiCallout).iniciar();
         }
         else {
             resposta = new AlterarPerfilPagamentoDebitoVindiUseCase(this.parametrosProcesso, this.perfilPagamentoVindiCallOut, this.account, this.clienteVindiCallout, this.assinaturaVindiCallout).iniciar();
