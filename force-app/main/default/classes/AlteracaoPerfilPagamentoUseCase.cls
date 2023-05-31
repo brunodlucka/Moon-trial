@@ -33,6 +33,10 @@ public class AlteracaoPerfilPagamentoUseCase {
             return this.resposta.falhaAlteracaoPerfilPagamentoForaDaDataPermitida();
         }
 
+        if( ContratoPaiPickListsValues.CARTAO_CREDITO.equals(contratoPai.Forma_Pagamento__c) && !this.isTipoCartaoCredito){
+            return this.resposta.falhaAlteracaoPerfilPagamentoDebitoQuandoJaEstaEmCartaoDeCredito();
+        }
+
         EnvioDadosBancarioVindiUseCase.Resposta respostaVindi = alterarFormaPagamentoVindi();
         
         if(respostaVindi.status != 'SUCESSO') {
@@ -85,12 +89,19 @@ public class AlteracaoPerfilPagamentoUseCase {
         public String mensagem = '';
         private final String STATUS_VALIDACAO = 'VALIDACAO';
         private final String MENSAGEM_DATA_ALTERACAO_INVALIDA = System.Label.msgBloqueioPeriodoAlteracaoFormaPgto;
+        private final String MENSAGEM_DATA_ALTERACAO_DEBITO = System.Label.msgBloqueioAlteracaoFormaPgtoParaDebito;
         private final String STATUS_SUCESSO = 'SUCESSO';
         private final String MENSAGEM_SUCESSO = System.Label.msgPedidoEmAnaliseDeCredito;
 
         public Resposta falhaAlteracaoPerfilPagamentoForaDaDataPermitida() {
             this.status = STATUS_VALIDACAO;
             this.mensagem = MENSAGEM_DATA_ALTERACAO_INVALIDA;
+            return this;
+        }
+
+        public Resposta falhaAlteracaoPerfilPagamentoDebitoQuandoJaEstaEmCartaoDeCredito() {
+            this.status = STATUS_VALIDACAO;
+            this.mensagem = MENSAGEM_DATA_ALTERACAO_DEBITO;
             return this;
         }
 
