@@ -17,8 +17,8 @@
                                 </criteria>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Finalizado</rightValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -45,22 +45,6 @@
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Novo</rightValue>
-                                </criteria>
-                            </visibilityRule>
-                        </valueListItems>
-                        <valueListItems>
-                            <value>Case.Ressarcimento_de_Hotel</value>
-                            <visibilityRule>
-                                <booleanFilter>1 AND 2</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>AS-0067</rightValue>
-                                </criteria>
-                                <criteria>
-                                    <leftValue>{!Record.Status}</leftValue>
-                                    <operator>NE</operator>
-                                    <rightValue>Finalizado</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
