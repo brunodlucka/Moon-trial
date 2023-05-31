@@ -428,6 +428,13 @@
                 <stringValue>Ativo</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
