@@ -45,12 +45,14 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  // utilizado para atualizar a assinatura vinculando um cartão de crédito
   public SubscriptionResponse atualizar(PaymentProfile IdPerfilPagamento, String assinaturaId) {
 
     PaymentProfile payment = new PaymentProfile();
     payment.id = IdPerfilPagamento.id;
     Subscription assinatura = new Subscription();
     assinatura.payment_profile = payment;
+    assinatura.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE;
 
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
@@ -64,13 +66,14 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  // utilizado para atualizar a assinatura vinculando uma conta bancária
   public SubscriptionResponse atualizar(PaymentProfile IdPerfilPagamento, String assinaturaId, String banco) {
 
     PaymentProfile payment = new PaymentProfile();
     payment.id = IdPerfilPagamento.id;
     Subscription assinatura = new Subscription();
     assinatura.payment_profile = payment;
-    assinatura.payment_method_code = banco != null ? VindiUtils.obterPaymentMethodsCodeDo(banco) : null;
+    assinatura.payment_method_code = String.isNotEmpty(banco) ? VindiUtils.obterPaymentMethodsCodeDo(banco) : null;
 
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
