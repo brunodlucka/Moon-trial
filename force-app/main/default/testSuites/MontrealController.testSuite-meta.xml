@@ -51,6 +51,7 @@
     <testClassName>HoteisOmnibeesControllerTest</testClassName>
     <testClassName>InformacoesTelaInicialControllerTest</testClassName>
     <testClassName>ObterAssCongelamentoControllerTest</testClassName>
+    <testClassName>ObterAssinaturaIdsVindiControllerTest</testClassName>
     <testClassName>ObterContratosCongelamentoControllerTest</testClassName>
     <testClassName>ObterDescHotelOmnibeesControllerTest</testClassName>
     <testClassName>ObterDispHoteisOmnibeesControllerTest</testClassName>
