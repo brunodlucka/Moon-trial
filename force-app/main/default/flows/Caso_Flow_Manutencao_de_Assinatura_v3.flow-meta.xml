@@ -4,7 +4,7 @@
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
         <locationX>314</locationX>
-        <locationY>1166</locationY>
+        <locationY>674</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -23,49 +23,29 @@
         </outputParameters>
     </actionCalls>
     <actionCalls>
-        <description>Realiza a chamada na ObterAssinaturaVindiController para obter o uses e cycles do product item da Vindi.</description>
-        <name>Obter_Assinatura_Vindi</name>
-        <label>Obter Assinatura Vindi</label>
-        <locationX>886</locationX>
-        <locationY>566</locationY>
-        <actionName>ObterAssinaturaVindiController</actionName>
+        <description>Realiza a chamada na ObterAssinaturaIdsVindiController para obter os Ids de assinatura que possuem ciclos restantes na Vindi.</description>
+        <name>Obter_Assinatura_Ids_Vindi</name>
+        <label>Obter Assinatura Ids Vindi</label>
+        <locationX>710</locationX>
+        <locationY>458</locationY>
+        <actionName>ObterAssinaturaIdsVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Possui_ciclos_restantes</targetReference>
+            <targetReference>A_colecao_de_assinaturas_possui_registros</targetReference>
         </connector>
         <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
-            <name>assinaturaId</name>
+            <name>subscriptions</name>
             <value>
-                <elementReference>Loop_em_assinaturas_ativas.Id</elementReference>
+                <elementReference>Obter_assinaturas_ativas</elementReference>
             </value>
         </inputParameters>
         <outputParameters>
-            <assignToReference>VAR_CicloAtual</assignToReference>
-            <name>cycles</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>VAR_TotalCiclos</assignToReference>
-            <name>uses</name>
+            <assignToReference>Colecao_de_Ids_de_assinaturas</assignToReference>
+            <name>output</name>
         </outputParameters>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
-    <assignments>
-        <name>Converter_registro_para_Id</name>
-        <label>Converter registro para Id</label>
-        <locationX>754</locationX>
-        <locationY>782</locationY>
-        <assignmentItems>
-            <assignToReference>Colecao_de_Ids_de_assinaturas</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>Loop_em_assinaturas_ativas.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Loop_em_assinaturas_ativas</targetReference>
-        </connector>
-    </assignments>
     <choices>
         <name>AlterarDiarias</name>
         <choiceText>Alterar Diárias (Adicionar ou Remover)</choiceText>
@@ -84,8 +64,8 @@
     <decisions>
         <name>A_colecao_de_assinaturas_possui_registros</name>
         <label>A coleção de assinaturas possui registros?</label>
-        <locationX>666</locationX>
-        <locationY>1058</locationY>
+        <locationX>710</locationX>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Fechar_caso_2</targetReference>
         </defaultConnector>
@@ -110,7 +90,7 @@
         <name>Escolheu_assinatura</name>
         <label>Escolheu assinatura?</label>
         <locationX>314</locationX>
-        <locationY>1382</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Tipo_de_manutencao</targetReference>
         </defaultConnector>
@@ -134,7 +114,7 @@
     <decisions>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
-        <locationX>974</locationX>
+        <locationX>1040</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Fechar_caso</targetReference>
@@ -151,33 +131,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Loop_em_assinaturas_ativas</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <description>Verifica se o ciclo atual e o total de ciclos retornado da Vindi é diferente.</description>
-        <name>Possui_ciclos_restantes</name>
-        <label>Possui ciclos restantes?</label>
-        <locationX>886</locationX>
-        <locationY>674</locationY>
-        <defaultConnector>
-            <targetReference>Loop_em_assinaturas_ativas</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim_possui_ciclos_restantes</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>VAR_CicloAtual</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <elementReference>VAR_TotalCiclos</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Converter_registro_para_Id</targetReference>
+                <targetReference>Obter_Assinatura_Ids_Vindi</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -186,7 +140,7 @@
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
         <locationX>578</locationX>
-        <locationY>1490</locationY>
+        <locationY>998</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Alteracao_de_diarias</name>
@@ -233,24 +187,10 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
-    <description>25/05/2023 - Leonardo Barão - Inclusão da chamada da ação do Apex ObterAssinaturaVindiController dentro do loop de assinaturas ativas para comparar se o ciclo atual e o total de ciclos da assinatura é diferente, assim adicionando a assinatura a coleção de assinaturas selecionáveis.</description>
+    <description>31/05/2023 - Leonardo Barão - Inclusão da chamada da ação do Apex ObterAssinaturaIdsVindiController para obter uma coleção de Ids de assinatura com ciclos restantes na Vindi para que somente essas possam ter a manutenção de plano realizada.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Manutenção de Assinatura {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Manutenção de Assinatura v3</label>
-    <loops>
-        <name>Loop_em_assinaturas_ativas</name>
-        <label>Loop em assinaturas ativas</label>
-        <locationX>666</locationX>
-        <locationY>458</locationY>
-        <collectionReference>Obter_assinaturas_ativas</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Obter_Assinatura_Vindi</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>A_colecao_de_assinaturas_possui_registros</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -273,7 +213,7 @@
     <recordLookups>
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
-        <locationX>974</locationX>
+        <locationX>1040</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -329,7 +269,7 @@
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>974</locationX>
+        <locationX>1040</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -350,7 +290,7 @@
     <recordUpdates>
         <name>Fechar_caso</name>
         <label>Fechar caso</label>
-        <locationX>1282</locationX>
+        <locationX>1370</locationX>
         <locationY>458</locationY>
         <connector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
@@ -380,8 +320,8 @@
     <recordUpdates>
         <name>Fechar_caso_2</name>
         <label>Fechar caso</label>
-        <locationX>1018</locationX>
-        <locationY>1166</locationY>
+        <locationX>1106</locationX>
+        <locationY>674</locationY>
         <connector>
             <targetReference>Nao_existem_assinaturas_elegiveis</targetReference>
         </connector>
@@ -412,7 +352,7 @@
         <name>Escolha_uma_assinatura</name>
         <label>Escolha uma assinatura</label>
         <locationX>50</locationX>
-        <locationY>1490</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
@@ -429,7 +369,7 @@
         <name>Lista_de_assinaturas</name>
         <label>Lista de assinaturas</label>
         <locationX>314</locationX>
-        <locationY>1274</locationY>
+        <locationY>782</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -480,8 +420,8 @@
     <screens>
         <name>Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
-        <locationX>1018</locationX>
-        <locationY>1274</locationY>
+        <locationX>1106</locationX>
+        <locationY>782</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -497,7 +437,7 @@
     <screens>
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Não existem assinaturas elegíveis</label>
-        <locationX>1282</locationX>
+        <locationX>1370</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -512,7 +452,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>848</locationX>
+        <locationX>914</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_caso</targetReference>
@@ -523,7 +463,7 @@
         <name>Subflow_Alteracao_de_diarias</name>
         <label>Subflow - Alteração de diárias</label>
         <locationX>314</locationX>
-        <locationY>1598</locationY>
+        <locationY>1106</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
@@ -561,7 +501,7 @@
         <name>Subflow_Alteracao_de_plano</name>
         <label>Subflow - Alteração de plano</label>
         <locationX>578</locationX>
-        <locationY>1598</locationY>
+        <locationY>1106</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</flowName>
         <inputAssignments>
             <name>Assunto_do_caso</name>
