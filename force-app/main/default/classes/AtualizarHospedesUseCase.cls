@@ -111,6 +111,9 @@ public without sharing class AtualizarHospedesUseCase {
         Map<String, OmnibeesData.RoomRate> roomRatesGetBookingsMap = mapearRoomRates(obterReservaResponse.obterRoomStays());
         Map<String, OmnibeesData.RoomRate> roomRatesHotelAvailMap = mapearRoomRates(disponibilidadeResponse.obterEstadiaEmQuartos());
 
+        System.debug('roomRatesGetBookingsMap: ' + roomRatesGetBookingsMap);
+        System.debug('roomRatesHotelAvailMap: ' + roomRatesHotelAvailMap);
+
         List<OmnibeesData.RoomRate> tarifasCorrespondentes = new List<OmnibeesData.RoomRate>();
         for(OmnibeesData.RoomRate tarifa: roomRatesHotelAvailMap.values()) {
             if(roomRatesGetBookingsMap.containsKey(montarChaveDoMapaDeRoomRates(tarifa))) {
@@ -134,7 +137,7 @@ public without sharing class AtualizarHospedesUseCase {
     }
 
     private static String montarChaveDoMapaDeRoomRates(OmnibeesData.RoomRate tarifa) {
-        return String.valueOf(tarifa.RoomID + '_' + tarifa.RatePlanID + '_' + tarifa.Total.AmountAfterTax);
+        return String.valueOf(tarifa.RoomID + '_' + tarifa.RatePlanID + '_' + tarifa.Total.AmountAfterTax.setScale(2));
     }
 
     @future(callout=true)
