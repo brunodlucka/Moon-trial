@@ -18,6 +18,11 @@
                 <default>false</default>
                 <label>Fatura cancelada</label>
             </value>
+            <value>
+                <fullName>Inatividade</fullName>
+                <default>false</default>
+                <label>Inatividade</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
