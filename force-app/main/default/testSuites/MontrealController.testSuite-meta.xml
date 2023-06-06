@@ -4,6 +4,7 @@
     <testClassName>AdimplenciaControllerTest</testClassName>
     <testClassName>AlteracaoPerfilPagamentoControllerTest</testClassName>
     <testClassName>AlterarDataReservaControllerTest</testClassName>
+    <testClassName>AlterarSenhaControllerTest</testClassName>
     <testClassName>AnteciparParcelasControllerTest</testClassName>
     <testClassName>AssinaturaMontrealControllerTest</testClassName>
     <testClassName>AssinaturaParaRenovacaoControllerTest</testClassName>
@@ -13,7 +14,6 @@
     <testClassName>AvisoInadimplenciaControllerTest</testClassName>
     <testClassName>BuscaCepControllerTest</testClassName>
     <testClassName>CalcAntecipacaoParcelasControllerTest</testClassName>
-    <testClassName>CalcularDiariasAssinaturaControllerTest</testClassName>
     <testClassName>CalculoValoresAssinaturaControllerTest</testClassName>
     <testClassName>CancelarReservaOmnibeesControllerTest</testClassName>
     <testClassName>CarenciaContratualControllerTest</testClassName>
@@ -50,6 +50,7 @@
     <testClassName>HoteisOmnibeesControllerTest</testClassName>
     <testClassName>InformacoesTelaInicialControllerTest</testClassName>
     <testClassName>ObterAssCongelamentoControllerTest</testClassName>
+    <testClassName>ObterAssinaturaIdsVindiControllerTest</testClassName>
     <testClassName>ObterContratosCongelamentoControllerTest</testClassName>
     <testClassName>ObterDescHotelOmnibeesControllerTest</testClassName>
     <testClassName>ObterDispHoteisOmnibeesControllerTest</testClassName>
