@@ -389,21 +389,30 @@ public without sharing class TestUtils {
         }
         return direito;
     }
-
+    
     public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito) {
-        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
-        assunto.Ativo__c = true;
-        assunto.Fila__c = 'Cobrança';
-        assunto.Name = 'Cobrança manual';
-        assunto.Segmentacao_URA__c = 'Ouvidoria';
-        assunto.Tipo_do_Webhook__c = 'charge_rejected';
-        assunto.Status_inicial__c = 'Novo';
-        assunto.Direito__c = direito.Id;
+        return criarAssunto(persistir, direito, CasePickListsValues.ASSUNTO_COBRANCA_MANUAL, null);
+    }
+
+    public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito, String assunto, String nivelAtendimento) {
+        Administracao_de_Assuntos__c admAssunto = new Administracao_de_Assuntos__c();
+        admAssunto.Ativo__c = true;
+        admAssunto.Fila__c = 'Cobrança';
+        admAssunto.Name = assunto;
+        admAssunto.Segmentacao_URA__c = 'Ouvidoria';
+        admAssunto.Tipo_do_Webhook__c = 'charge_rejected';
+        admAssunto.Status_inicial__c = 'Novo';
+        admAssunto.Direito__c = direito.Id;
+        
+        if ( nivelAtendimento != null ){
+            admAssunto.Nivel_de_atendimento__c = nivelAtendimento;
+        }
+
         if(persistir)
         {
-            insert assunto;
+            insert admAssunto;
         }
-        return assunto;
+        return admAssunto;
     }
 
     public static Administracao_de_Assuntos__c criarAssuntoRetaguarda(Boolean persistir, Entitlement direito) {

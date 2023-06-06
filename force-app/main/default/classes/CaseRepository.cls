@@ -127,6 +127,27 @@ public class CaseRepository extends AbstractRepository {
                 AND ClosedDate >=: diaFechadoRecente)))];
     }
 
+    public List<Case> obterCasosInativosInativosAMaisDe5DiasParaFinalizacao() {
+        return [SELECT Id,
+                        CaseNumber,
+                        Protocolo__r.Name,
+                        Categoria__c,
+                        Status,
+                        Assunto__r.Name,
+                        CreatedDate,
+                        ClosedDate,
+                        isClosed,
+                        Data_destino__c,
+                        Nivel_de_atendimento__c,
+                        Motivo_da_Finalizacao__c,
+                        LastModifiedDate 
+                FROM Case
+                WHERE LastModifiedDate <= LAST_N_DAYS:5
+                    AND Status !=: CasePickListsValues.FINALIZADO 
+                    AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
+                    AND Assunto__r.Name !=: CasePickListsValues.ASSUNTO_COBRANCA_MANUAL];
+    }
+
     public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){
         List<Case> caso = [ SELECT ID,
                         Status,

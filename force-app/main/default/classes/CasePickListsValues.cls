@@ -57,11 +57,18 @@ public class CasePickListsValues {
 
     //Motivo_da_Finalizacao__c
     public static final String MOTIVO_FINALIZACAO_FATURA_CANCELADA = 'Fatura cancelada';
+    public static final String MOTIVO_FINALIZACAO_INATIVIDADE = 'Inatividade';
     //Motivo_da_Finalizacao__c
 
     //Cancelamento_Parcial_ou_Total__c
     public static final String PARCIAL = 'Parcial';
     public static final String TOTAL = 'Total';
     //Cancelamento_Parcial_ou_Total__c
+
+
+    // Assunto__r.Name
+    public static final String ASSUNTO_COBRANCA_MANUAL = 'Cobrança manual';
+    public static final String ASSUNTO_ADICAO_DIARIAS = 'Adição de diárias';
+    // Assunto__r.Name
 
 }
