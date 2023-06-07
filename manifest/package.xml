@@ -2,14 +2,17 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
 		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
 		<members>FinalizacaoAutomaticaCaseScheduler</members>
+		<members>FinalizacaoAutomaticaCaseSchedulerTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.Motivo_da_Finalizacao__c</members>
-		<name>CustomField</name>
+		<members>MontrealScheduller</members>
+		<name>ApexTestSuite</name>
 	</types>
 	<version>55.0</version>
 </Package>
