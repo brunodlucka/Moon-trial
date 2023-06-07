@@ -62,6 +62,10 @@ public class EfetuarProcessoDescontoRetencaoUseCase {
         }
 
         private void calcularDesconto(SBQQ__Subscription__c assinatura) {
+            if (assinatura.SBQQ__Discount__c == null) {
+                assinatura.SBQQ__Discount__c = 0;
+            }
+            
             assinatura.SBQQ__Discount__c = (assinatura.SBQQ__Discount__c + this.parametroProcesso.descontoAplicado * this.parametroProcesso.ciclosDescontados / this.parametroProcesso.cycles).setScale(2);
             assinatura.SBQQ__NetPrice__c = (assinatura.SBQQ__ListPrice__c - assinatura.SBQQ__ListPrice__c * assinatura.SBQQ__Discount__c / 100).setScale(2);
         }

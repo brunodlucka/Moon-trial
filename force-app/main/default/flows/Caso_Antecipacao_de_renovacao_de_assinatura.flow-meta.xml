@@ -4,7 +4,7 @@
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
         <locationX>1097</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -26,7 +26,7 @@
         <name>Efetuar_Antecipacao_de_Renovacao</name>
         <label>Efetuar Antecipação de Renovação</label>
         <locationX>248</locationX>
-        <locationY>1478</locationY>
+        <locationY>1322</locationY>
         <actionName>AnteciparRenovacaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -69,7 +69,7 @@
         <name>Cliente_adimplente</name>
         <label>Cliente adimplente?</label>
         <locationX>1097</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Obter_contrato_pai</targetReference>
         </defaultConnector>
@@ -94,7 +94,7 @@
         <name>Ha_assinaturas_elegiveis</name>
         <label>Há assinaturas elegíveis?</label>
         <locationX>825</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Tela_nao_ha_assinaturas_elegiveis</targetReference>
         </defaultConnector>
@@ -119,7 +119,7 @@
         <name>Ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas?</label>
         <locationX>545</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Tela_ha_oportunidades_abertas</targetReference>
         </defaultConnector>
@@ -144,7 +144,7 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>446</locationX>
-        <locationY>1718</locationY>
+        <locationY>1538</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -169,7 +169,7 @@
         <name>Ocorreu_excecao</name>
         <label>Ocorreu exceção?</label>
         <locationX>248</locationX>
-        <locationY>1598</locationY>
+        <locationY>1430</locationY>
         <defaultConnector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </defaultConnector>
@@ -190,16 +190,18 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>28/02/2023 - Rafaela Silva
-Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção
-
-17/03/23 - Ajuste - Gabriel Oliveira
-Incluída a verificação de limite de crédito disponível para que, caso não haja o limite, o usuário será informado e da oportunidade criada em análise de crédito.</description>
+    <description>05/06/2023 - Heitor - Ajuste do URL das oportunidades da conta vinculada ao caso.</description>
     <environments>Default</environments>
     <formulas>
         <name>Janela_para_antecipacao_de_renovacao</name>
         <dataType>Date</dataType>
         <expression>ADDMONTHS({!$Flow.CurrentDate},3)</expression>
+    </formulas>
+    <formulas>
+        <description>Retorna ao usuário o objeto Oportunidade do cliente</description>
+        <name>URL_oportunidade</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340})) &amp; &apos;/lightning/r/Account/&apos;&amp;{!Obter_caso.AccountId} &amp; &apos;/related/Opportunities/view&apos;</expression>
     </formulas>
     <formulas>
         <name>Valor_mensal_da_antecipacao</name>
@@ -238,7 +240,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_assinaturas_renovaveis</name>
         <label>Obter assinaturas renováveis</label>
         <locationX>825</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ha_assinaturas_elegiveis</targetReference>
@@ -296,7 +298,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_caso</name>
         <label>Obter caso</label>
         <locationX>1097</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Consulta_de_adimplencia</targetReference>
@@ -317,7 +319,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
         <locationX>1370</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_cliente_inadimplente</targetReference>
@@ -345,7 +347,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_oportunidades_abertas</name>
         <label>Obter oportunidades abertas</label>
         <locationX>545</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Ha_oportunidades_abertas</targetReference>
@@ -387,7 +389,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_pricebook_de_renovacao</name>
         <label>Obter pricebook de renovação</label>
         <locationX>248</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook_entry</targetReference>
@@ -415,7 +417,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Obter_pricebook_entry</name>
         <label>Obter pricebook entry</label>
         <locationX>248</locationX>
-        <locationY>1238</locationY>
+        <locationY>1106</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_de_Double_check</targetReference>
@@ -444,7 +446,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Antecipacao_nao_concluida</name>
         <label>Antecipação não concluída</label>
         <locationX>50</locationX>
-        <locationY>1718</locationY>
+        <locationY>1538</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -461,13 +463,13 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
         <locationX>1370</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_cliente_inadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois existem faturas em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--hm.sandbox.lightning.force.com/lightning/r/Contrato_Pai__c/{!Obter_contrato_pai.Id}/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar o extrato de faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois existem faturas em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;/{!Obter_contrato_pai.Id}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Clique aqui&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar o extrato de faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -478,7 +480,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_de_antecipacao_concluida</name>
         <label>Antecipação concluída</label>
         <locationX>314</locationX>
-        <locationY>1838</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -495,7 +497,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_de_Double_check</name>
         <label>Double-check</label>
         <locationX>248</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -516,7 +518,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_de_erro_na_consulta_de_adimplencia</name>
         <label>Erro na consulta de adimplência</label>
         <locationX>1634</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -533,7 +535,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_de_escolha_de_assinatura_para_renovacao</name>
         <label>Escolha de assinatura para renovação</label>
         <locationX>248</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -601,13 +603,13 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_ha_oportunidades_abertas</name>
         <label>Há oportunidades abertas</label>
         <locationX>842</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Texto_ha_oportunidades_abertas</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens--hm.sandbox.lightning.force.com/lightning/r/Account/{!Obter_caso.AccountId}/related/Opportunities/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível continuar com o processo de antecipação de renovação, pois o cliente possui oportunidades em aberto.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!URL_oportunidade}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt; para visualizar a lista de oportunidades do cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -618,7 +620,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_nao_ha_assinaturas_elegiveis</name>
         <label>Não há assinaturas elegíveis</label>
         <locationX>1106</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -635,7 +637,7 @@ Incluída a verificação de limite de crédito disponível para que, caso não 
         <name>Tela_Solicitacao_de_antecipacao_criada_com_sucesso</name>
         <label>Solicitação de antecipação criada com sucesso</label>
         <locationX>578</locationX>
-        <locationY>1838</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>

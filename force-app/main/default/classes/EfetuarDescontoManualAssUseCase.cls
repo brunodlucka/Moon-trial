@@ -87,6 +87,10 @@ public class EfetuarDescontoManualAssUseCase {
     }
 
     private void persistirDescontoNaAssinatura() {
+        if (this.assinatura.SBQQ__Discount__c == null) {
+            this.assinatura.SBQQ__Discount__c = 0;
+        }
+
         this.assinatura.SBQQ__Discount__c = (this.assinatura.SBQQ__Discount__c + obterValorResgatado() / this.assinatura.Valor_Total_Bruto_da_Assinatura__c * 100).setScale(2);
         this.assinatura.SBQQ__NetPrice__c = (this.assinatura.SBQQ__ListPrice__c - this.assinatura.SBQQ__ListPrice__c * this.assinatura.SBQQ__Discount__c / 100).setScale(2);
         this.subRepo.atualizar(this.assinatura);

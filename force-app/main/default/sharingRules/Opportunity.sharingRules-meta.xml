@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Edita_Oportunidade_Analista_Credito</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Edita Oportunidade - Analista Crédito
+Compartilhamento que permite a edição das oportunidades para os Analistas de Crédito.</description>
+        <label>Edita Oportunidade - Analista Crédito</label>
+        <sharedTo>
+            <group>Analista_de_Credito</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>StageName</field>
+            <operation>equals</operation>
+            <value>Análise de Crédito</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>Oportunidade_Acesso_de_leitura_aos_usuarios_internos</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>05/06/2023 - Léo Araujo
+Essa regra de compartilhamento concede acesso de leitura para todas as oportunidades à todos os usuários internos Montreal.</description>
+        <label>Oportunidade - Acesso de leitura aos usuários internos</label>
+        <sharedTo>
+            <group>Equipe_Interna_Montreal</group>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
