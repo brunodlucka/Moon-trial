@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchInternationalHotels</members>
-		<members>BatchInternationalHotelsTest</members>
+		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
+		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Asset</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
