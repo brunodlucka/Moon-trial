@@ -3,7 +3,8 @@
     <fullName>DocEntry__c</fullName>
     <description>Campo utilizado para armazenar o DocEntry retornado do SAP na integração de pedido de venda.</description>
     <externalId>false</externalId>
-    <label>DocEntry</label>
+    <inlineHelpText>DocEntry do pedido de venda</inlineHelpText>
+    <label>DocEntry PV</label>
     <length>50</length>
     <required>false</required>
     <trackHistory>false</trackHistory>

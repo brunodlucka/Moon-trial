@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DocEntry_PC__c</fullName>
+    <description>09/06/2023 - Leonardo Barão - Campo utilizado para armazenar o DocEntry retornado do SAP na integração de pedido de compra.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>DocEntry do pedido de compra</inlineHelpText>
+    <label>DocEntry PC</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

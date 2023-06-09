@@ -1,19 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
-		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>GerarPedidoCompraConversaoSAP</members>
+		<members>GerarPedidoCompraRessarcimentoSAP</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidoVendaConversaoSAP</members>
+		<members>GerarPedidoVendaRessarcimentoSAP</members>
+		<members>GerarPedidosConversaoSAP</members>
+		<members>GerarPedidosConversaoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAP</members>
+		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>ResgateRepository</members>
+		<members>ResgateTriggerHandler</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Asset</members>
-		<name>CustomObject</name>
+		<members>Asset.DocEntry_PC__c</members>
+		<members>Asset.DocEntry__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
-		<name>Flow</name>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>Resgate__c-Layout de página - Resgate - Conversão - Padrão</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Administrador</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Atendimento</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Financeiro</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Geral</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>

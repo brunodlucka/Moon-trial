@@ -17,7 +17,8 @@ public class ResgateTriggerHandler {
     public void onAfterUpdate() {
         new FaturaVindiConversaoUseCase(newRecordList, oldRecordMap).executar();
         new EfetuarProcessosResgateCanceladoUseCase(newRecordList, oldRecordMap).executar();
-        new GerarPedidosSAPUseCase(newRecordList, oldRecordMap).executar();
+        new GerarPedidosConversaoSAPUseCase(newRecordList, oldRecordMap).executar();
+        new GerarPedidosRessarcimentoSAPUseCase(newRecordList, oldRecordMap).executar();
     }
     
     public void onBeforeUpdate() {
