@@ -8,7 +8,7 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
     public class BatchInternationalHotelsException extends Exception {}
 
     Map<Integer, Administracao_Hotelaria__c> mapTrataCidadesDuplicadas = new Map<Integer, Administracao_Hotelaria__c>();
-    Map<Integer, Administracao_Hotelaria__c> mapTrataHoteisDuplicados  = new Map<Integer, Administracao_Hotelaria__c>();
+    Map<String, Administracao_Hotelaria__c> mapTrataHoteisDuplicados  = new Map<String, Administracao_Hotelaria__c>();
     AdministracaoHotelariaRepository admHotelariaRepo = new AdministracaoHotelariaRepository();
 
     public List<Administracao_Hotelaria__c> start(Database.BatchableContext bc) {
@@ -76,7 +76,7 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
     public void preparaMapHoteisDedup(){
         List<Administracao_Hotelaria__c> lstHoteisAtivos = admHotelariaRepo.obterHoteisAtivosPorCidades();
         for(Administracao_Hotelaria__c hotel : lstHoteisAtivos) {
-            this.mapTrataHoteisDuplicados.put(Integer.valueOf(hotel.Id_do_hotel_Omnibees__c), hotel);
+            this.mapTrataHoteisDuplicados.put(hotel.Id_do_hotel_Omnibees__c, hotel);
         }
     }
 
@@ -132,7 +132,7 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
     }
 
     public Administracao_Hotelaria__c trataRegistroHotelDuplicado(Administracao_Hotelaria__c novoHotel){
-        Integer codigoHotel = Integer.valueOf(novoHotel.Id_do_hotel_Omnibees__c);
+        String codigoHotel = novoHotel.Id_do_hotel_Omnibees__c;
         if (!this.mapTrataHoteisDuplicados.containsKey(codigoHotel)){
             novoHotel.Pendente_Sincronizacao_SAP__c = true;
             novoHotel.Registro_inserido_SAP__c      = false;

@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
-        <locationX>176</locationX>
-        <locationY>278</locationY>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -73,8 +73,8 @@
     <actionCalls>
         <name>Efetuar_a_reducao_de_diarias</name>
         <label>Efetuar a redução de diárias</label>
-        <locationX>176</locationX>
-        <locationY>878</locationY>
+        <locationX>182</locationX>
+        <locationY>782</locationY>
         <actionName>EfetuarReducaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -178,8 +178,8 @@
     <decisions>
         <name>Tipo_de_reducao_escolhida</name>
         <label>Tipo de redução escolhida</label>
-        <locationX>176</locationX>
-        <locationY>998</locationY>
+        <locationX>182</locationX>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Atualizar_assinatura_2</targetReference>
         </defaultConnector>
@@ -195,11 +195,13 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Atualizar_caso_1</targetReference>
+                <targetReference>Atualizar_Ativo_Manuten_o_Tempor_ria</targetReference>
             </connector>
             <label>Redução temporária</label>
         </rules>
     </decisions>
+    <description>20/05/2023 - Rafaela Silva
+Manutenção de assinaturas - Identificação de ativos cancelados temporariamente</description>
     <environments>Default</environments>
     <formulas>
         <name>diariasRestantesContratadasDoPlanoAtual</name>
@@ -243,8 +245,8 @@
     <recordLookups>
         <name>Obter_assinatura</name>
         <label>Obter assinatura</label>
-        <locationX>176</locationX>
-        <locationY>158</locationY>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Buscar_ciclos_e_calcular_valores</targetReference>
@@ -264,14 +266,14 @@
     <recordRollbacks>
         <name>Reverter_processos</name>
         <label>Reverter processos</label>
-        <locationX>528</locationX>
-        <locationY>998</locationY>
+        <locationX>578</locationX>
+        <locationY>890</locationY>
     </recordRollbacks>
     <recordUpdates>
         <name>Atualizar_assinatura_2</name>
         <label>Atualizar assinatura</label>
-        <locationX>264</locationX>
-        <locationY>1118</locationY>
+        <locationX>314</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>Atualizar_caso_1</targetReference>
         </connector>
@@ -292,10 +294,42 @@
         <object>SBQQ__Subscription__c</object>
     </recordUpdates>
     <recordUpdates>
+        <description>Atualizar manutenção temporária para true.</description>
+        <name>Atualizar_Ativo_Manuten_o_Tempor_ria</name>
+        <label>Atualizar Ativo Manutenção Temporária</label>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
+        <connector>
+            <targetReference>Atualizar_caso_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__CurrentSubscription__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Id_da_assinatura</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Cancelado por Redução</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Manutencao_temporaria__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Atualizar_caso</name>
         <label>Atualizar caso</label>
-        <locationX>176</locationX>
-        <locationY>758</locationY>
+        <locationX>182</locationX>
+        <locationY>674</locationY>
         <connector>
             <targetReference>Efetuar_a_reducao_de_diarias</targetReference>
         </connector>
@@ -318,8 +352,8 @@
     <recordUpdates>
         <name>Atualizar_caso_1</name>
         <label>Atualizar caso</label>
-        <locationX>176</locationX>
-        <locationY>1334</locationY>
+        <locationX>182</locationX>
+        <locationY>1190</locationY>
         <connector>
             <targetReference>Tela_Reducao_concluida_com_sucesso</targetReference>
         </connector>
@@ -366,8 +400,8 @@
     <screens>
         <name>Tela_Confirmar_reducao</name>
         <label>Confirmar redução</label>
-        <locationX>176</locationX>
-        <locationY>638</locationY>
+        <locationX>182</locationX>
+        <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -387,8 +421,8 @@
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>176</locationX>
-        <locationY>398</locationY>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -610,8 +644,8 @@
     <screens>
         <name>Tela_Reducao_concluida_com_sucesso</name>
         <label>Redução concluída com sucesso</label>
-        <locationX>176</locationX>
-        <locationY>1454</locationY>
+        <locationX>182</locationX>
+        <locationY>1298</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -627,8 +661,8 @@
     <screens>
         <name>Tela_tipo_de_reducao</name>
         <label>Tipo de redução</label>
-        <locationX>176</locationX>
-        <locationY>518</locationY>
+        <locationX>182</locationX>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -652,7 +686,7 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_assinatura</targetReference>
