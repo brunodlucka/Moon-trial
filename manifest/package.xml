@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>FinalizacaoAutomaticaCaseScheduler</members>
-		<members>FinalizacaoAutomaticaCaseSchedulerTest</members>
-		<members>TestUtils</members>
+		<members>AlterarDataReservaUseCase</members>
+		<members>AlterarDataReservaControllerTest</members>
+		<members>AtualizarHospedesUseCase</members>
+		<members>AtualizarHospedesUseCaseTest</members>
+		<members>EmailDeVoucherDeReserva</members>
+		<members>EmailDeVoucherDeReservaTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
