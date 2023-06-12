@@ -1,12 +1,18 @@
 public class EmailDeVoucherDeReserva {
     private ResgateWrapper reserva;
     private StaticResourceRepository staticResourceRepo;
+    private Boolean alteracaoReserva;
 
     private final String NOME_MODELO_EMAIL_RESERVA = 'ModeloDoEmailDeReserva';
-
+    
     public EmailDeVoucherDeReserva(ResgateWrapper reserva) {
+        this(reserva, false);
+    }
+
+    public EmailDeVoucherDeReserva(ResgateWrapper reserva, Boolean alteracaoReserva) {
         this.reserva = reserva;
         this.staticResourceRepo = new StaticResourceRepository();
+        this.alteracaoReserva = alteracaoReserva;
     }
 
     public Boolean enviar() {
@@ -65,7 +71,12 @@ public class EmailDeVoucherDeReserva {
     private String obterNomeDoArquivo() {return System.label.nomeArquivoVoucherReserva.replace('{numeroDaReserva}', obterNumeroDaReserva());}
     private String obterTipoDoConteudo() {return 'application/pdf';}
     private String obterRemetende() {return ConfiguracaoEmpresaUtils.obterRemetente();}
-    private String obterStatusDaReserva() {return this.reserva.obterStatusDaReservaParaEnvioDeEmail();}
+    private String obterStatusDaReserva() {
+        if (this.alteracaoReserva){
+            return 'alterada';
+        }
+        return this.reserva.obterStatusDaReservaParaEnvioDeEmail();
+    }
 
     private String obterAssuntoDoEmail() { 
         return String.format(System.label.assuntoEmailReserva, new List<String> {
