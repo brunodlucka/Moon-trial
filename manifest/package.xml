@@ -14,5 +14,15 @@
 		<members>MontrealScheduller</members>
 		<name>ApexTestSuite</name>
 	</types>
+	<types>
+		<members>Case-Layout de página - Caso - Cancelamento de assinatura - Padrão</members>
+		<members>Case-Layout de página - Caso - Cobrança - Padrão</members>
+		<members>Case-Layout de página - Caso - Financeiro - Padrão</members>
+		<members>Case-Layout de página - Caso - Manutenção de assinatura - Padrão</members>
+		<members>Case-Layout de página - Caso - Ouvidoria - Padrão</members>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<members>Case-Layout de página - Caso - Retenção - Padrão</members>
+		<name>Layout</name>
+	</types>
 	<version>55.0</version>
 </Package>
