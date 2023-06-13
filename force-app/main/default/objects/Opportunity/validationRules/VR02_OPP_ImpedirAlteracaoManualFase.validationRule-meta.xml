@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_OPP_ImpedirAlteracaoManualFase</fullName>
+    <active>true</active>
+    <description>07/06/2023 - Léo Araujo
+Validação criada com a finalidade de impedir a alteração manual da fase de uma Oportunidade.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(StageName) &amp;&amp; !Bypass_Validacao__c</errorConditionFormula>
+    <errorMessage>Não é possível alterar manualmente a fase de uma Oportunidade [VR02_OPP]</errorMessage>
+</ValidationRule>

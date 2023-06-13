@@ -9,7 +9,6 @@
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
-        <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
@@ -66,6 +65,11 @@
                 <fullName>Lead - Redes Sociais</fullName>
                 <default>false</default>
                 <label>Lead - Redes Sociais</label>
+            </value>
+            <value>
+                <fullName>Lead - Manual</fullName>
+                <default>false</default>
+                <label>Lead - Manual</label>
             </value>
             <value>
                 <fullName>Migração</fullName>

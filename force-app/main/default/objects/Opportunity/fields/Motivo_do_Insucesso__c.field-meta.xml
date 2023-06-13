@@ -40,9 +40,9 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <label>Desistência da compra</label>
             </value>
             <value>
-                <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</fullName>
+                <fullName>Esta oportunidade foi perdida em decorrência da criação de uma oportunidade pelo site.</fullName>
                 <default>false</default>
-                <label>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
+                <label>Esta oportunidade foi perdida em decorrência da criação de uma oportunidade pelo site.</label>
             </value>
             <value>
                 <fullName>Recusado pelo Analista de Crédito</fullName>
@@ -53,6 +53,12 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <fullName>Cancelamento do contrato filho</fullName>
                 <default>false</default>
                 <label>Cancelamento do contrato filho</label>
+            </value>
+            <value>
+                <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
             </value>
         </valueSetDefinition>
     </valueSet>
