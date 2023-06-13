@@ -97,7 +97,10 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>08/05/2023 - Léo Araujo
+    <description>07/06/2023 - Léo Araujo
+Adicionado o subflow Oportunidade - Subflow - Perda automática de oportunidades em aberto.
+
+08/05/2023 - Léo Araujo
 Removida a atualização da data da análise de crédito na Oportunidade.
 
 13/01/2023 - Vitor Nishida 
@@ -178,10 +181,26 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         </inputAssignments>
     </subflows>
     <subflows>
+        <name>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</name>
+        <label>Oportunidade - Subflow - Perda automática de oportunidades em aberto</label>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
+        <flowName>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</name>
         <label>Oportunidade - Subflow - Remover Hífen da Oportunidade</label>
         <locationX>182</locationX>
         <locationY>839</locationY>
+        <connector>
+            <targetReference>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</targetReference>
+        </connector>
         <flowName>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</flowName>
         <inputAssignments>
             <name>Id_da_oportunidade</name>
