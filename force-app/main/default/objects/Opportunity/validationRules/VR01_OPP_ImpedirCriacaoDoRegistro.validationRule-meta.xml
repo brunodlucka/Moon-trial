@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_OPP_ImpedirCriacaoDoRegistro</fullName>
+    <active>true</active>
+    <description>06/06/2023 - Léo Araujo
+Quando uma Oportunidade é criada, caso existam Oportunidades relacionadas à mesma Conta e com característica específicas, o fluxo &quot;Oportunidade - Flow - Antes Criar e Atualizar&quot; marca o campo Toggle como verdadeiro.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; Toggle__c</errorConditionFormula>
+    <errorMessage>Não foi possível criar a Oportunidade, pois o cliente já possui uma Oportunidade em aberto [VR01_OPP]</errorMessage>
+</ValidationRule>
