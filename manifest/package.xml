@@ -1,21 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
-		<members>Opportunity.Origem_da_Oportunidade__c</members>
-		<members>Opportunity.Toggle__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
-		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Opportunity.VR01_OPP_ImpedirCriacaoDoRegistro</members>
-		<members>Opportunity.VR02_OPP_ImpedirAlteracaoManualFase</members>
-		<name>ValidationRule</name>
+		<members>Opportunity-Layout de página - Oportunidade - Analista de crédito e Financeiro</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
