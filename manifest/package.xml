@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity-Layout de página - Oportunidade - Analista de crédito e Financeiro</members>
-		<name>Layout</name>
+		<members>Case.Layout_compacto_Caso</members>
+		<name>CompactLayout</name>
 	</types>
 	<version>55.0</version>
 </Package>

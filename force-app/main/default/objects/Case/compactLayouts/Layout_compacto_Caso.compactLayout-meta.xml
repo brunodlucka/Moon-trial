@@ -3,6 +3,7 @@
     <fullName>Layout_compacto_Caso</fullName>
     <fields>CaseNumber</fields>
     <fields>Protocolo__c</fields>
+    <fields>AccountId</fields>
     <fields>Status</fields>
     <fields>Assunto__c</fields>
     <label>Layout compacto - Caso</label>
