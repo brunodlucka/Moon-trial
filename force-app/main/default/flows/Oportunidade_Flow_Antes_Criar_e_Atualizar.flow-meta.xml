@@ -2,9 +2,37 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>57.0</apiVersion>
     <assignments>
+        <description>Marcação do campo Toggle como verdadeiro. Quando esse campo é marcado, a regra de validação VR01_OPP_ImpedirCriacaoDoRegistro é acionada, impedindo a criação do registro.</description>
+        <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
+        <label>Alterar valor do toggle</label>
+        <locationX>578</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Marcação do campo Toggle como verdadeiro. Quando esse campo é marcado, a regra de validação VR01_OPP_ImpedirCriacaoDoRegistro	 é acionada, impedindo a criação do registro.</description>
+        <name>atribuicao_Alterar_valor_do_toggle_Site</name>
+        <label>Alterar valor do toggle</label>
+        <locationX>50</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Toggle__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>atribuicao_Atualizar_data_da_analise</name>
         <label>Atualizar data da análise</label>
-        <locationX>248</locationX>
+        <locationX>1304</locationX>
         <locationY>611</locationY>
         <assignmentItems>
             <assignToReference>$Record.Data_da_Analise__c</assignToReference>
@@ -18,9 +46,26 @@
         </connector>
     </assignments>
     <assignments>
+        <description>Atribuição da origem da oportunidade convertida de lead.</description>
+        <name>atribuicao_Definir_origem_da_oportunidade</name>
+        <label>Definir origem da oportunidade</label>
+        <locationX>314</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Origem_da_Oportunidade__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Lead - {!$Record.LeadSource}</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>decisao_Origem_igual_Site</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Contratar</name>
         <label>Contratar</label>
-        <locationX>50</locationX>
+        <locationX>1106</locationX>
         <locationY>1019</locationY>
         <assignmentItems>
             <assignToReference>$Record.SBQQ__Contracted__c</assignToReference>
@@ -33,7 +78,7 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>83</locationX>
+        <locationX>941</locationX>
         <locationY>395</locationY>
         <defaultConnector>
             <targetReference>decisao_Passou_por_analise_de_credito</targetReference>
@@ -43,19 +88,134 @@
             <name>Criado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Id</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
-                    <elementReference>$Record__Prior.Id</elementReference>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>decisao_Oportunidade_convertida_de_lead</targetReference>
+            </connector>
             <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Caso o cliente possua alguma oportunidade cuja fase seja diferente de fechado ganho, fechado perdido e em renovação, o resultado será &quot;Sim&quot;.</description>
+        <name>decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
+        <label>Bloquear criação da oportunidade?</label>
+        <locationX>710</locationX>
+        <locationY>1019</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obter_Oportunidades_em_aberto</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Renewal__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Upgrade de Plano</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuicao_Alterar_valor_do_toggle_Nao_site</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Caso o cliente possua alguma oportunidade na fase de análise de crédito, pendente ou validação de dados bancários, o resultado será &quot;Sim&quot;.</description>
+        <name>decisao_Bloquear_criacao_da_oportunidade_Site</name>
+        <label>Bloquear criação da oportunidade?</label>
+        <locationX>182</locationX>
+        <locationY>1019</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Site</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obter_Oportunidades_em_analise_financeira</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuicao_Alterar_valor_do_toggle_Site</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verificação da origem da oportunidade. Caso ela seja proveniente de uma conversão de lead, o resultado será &quot;Sim&quot;.</description>
+        <name>decisao_Oportunidade_convertida_de_lead</name>
+        <label>Oportunidade convertida de lead?</label>
+        <locationX>446</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Origem_igual_Site</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Oportunidade_convertida_de_lead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LeadSource</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuicao_Definir_origem_da_oportunidade</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verificação da origem da oportunidade. Caso ela seja proveniente do site Montreal, o resultado será &quot;Sim&quot;.</description>
+        <name>decisao_Origem_igual_Site</name>
+        <label>Origem igual à &quot;Site&quot;?</label>
+        <locationX>446</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>obter_Oportunidades_em_aberto</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_decisao_Origem_igual_Site</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origem_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Site</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_Oportunidades_em_analise_financeira</targetReference>
+            </connector>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
         <name>decisao_Passou_por_analise_de_credito</name>
         <label>Passou por análise de crédito?</label>
-        <locationX>380</locationX>
+        <locationX>1436</locationX>
         <locationY>503</locationY>
         <defaultConnector>
             <targetReference>Ganhou</targetReference>
@@ -80,7 +240,7 @@
     <decisions>
         <name>Deve_ser_contratada</name>
         <label>Deve ser contratada?</label>
-        <locationX>182</locationX>
+        <locationX>1238</locationX>
         <locationY>911</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -102,7 +262,7 @@
     <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>462</locationX>
+        <locationX>1419</locationX>
         <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -124,7 +284,7 @@
     <decisions>
         <name>Ganhou</name>
         <label>Ganhou?</label>
-        <locationX>380</locationX>
+        <locationX>1436</locationX>
         <locationY>803</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -150,9 +310,17 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>08/05/2023 - Léo Araujo
+    <description>07/06/2023 - Léo Araujo
+Adicionada uma árvore no caminho de criação de oportunidade. Quando uma oportunidade é criada, caso seja proveniente da conversão de um lead, sua origem é atribuída. Caso a oportunidade criada seja proveniente do site, é verificado se o cliente possui oportunidades em análise financeira. Se sim, a criação da oportunidade é bloqueada. Caso a oportunidade criada não seja proveniente do site, é verificado se o cliente possui oportunidades em aberto. Se sim, a criação da oportunidade é bloqueada.
+
+08/05/2023 - Léo Araujo
 Adicionada a atualização da data da análise de crédito na Oportunidade.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>Novo_valor_do_toggle</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!$Record.Toggle__c}=TRUE, FALSE, TRUE)</expression>
+    </formulas>
     <interviewLabel>Oportunidade - Flow - Antes Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Flow - Antes Criar e Atualizar</label>
     <processMetadataValues>
@@ -174,8 +342,108 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Obtenção das oportunidades cujas fases sejam diferentes de fechado ganho, fechado perdido e em renovação.</description>
+        <name>obter_Oportunidades_em_aberto</name>
+        <label>Obter oportunidades em aberto</label>
+        <locationX>710</locationX>
+        <locationY>911</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>decisao_Bloquear_criacao_da_oportunidade_Nao_site</targetReference>
+        </connector>
+        <filterLogic>((1 AND 2) OR 3) AND 4 AND 5 AND 6</filterLogic>
+        <filters>
+            <field>CPF__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CPF__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>CPF__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Ganho</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Em Renovação</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Obtenção das oportunidades nas fases de análise de crédito, pendente ou validação de dados bancários.</description>
+        <name>obter_Oportunidades_em_analise_financeira</name>
+        <label>Obter oportunidades em análise financeira</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>decisao_Bloquear_criacao_da_oportunidade_Site</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3 OR 4)</filterLogic>
+        <filters>
+            <field>CPF__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CPF__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Análise de Crédito</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pendente</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Validação de Dados Bancários</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>336</locationX>
+        <locationX>1293</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_Habilitado</targetReference>
@@ -185,4 +453,20 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
+    <variables>
+        <name>currentItem_filtro_Oportunidades_em_aberto</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_filtro_Oportunidades_em_analise_financeira_0</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
 </Flow>
