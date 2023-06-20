@@ -348,6 +348,10 @@
         <fields>Endpoint__c</fields>
         <relatedList>Log__c.Caso__c</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>SBQQ__Subscription__c.Caso_de_cancelamento__c</relatedList>
+    </relatedLists>
     <relatedObjects>ContactId</relatedObjects>
     <relatedObjects>AccountId</relatedObjects>
     <showEmailCheckbox>false</showEmailCheckbox>

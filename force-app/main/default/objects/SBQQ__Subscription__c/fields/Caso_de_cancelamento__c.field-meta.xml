@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Caso_de_cancelamento__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>16/06/2023 - Leonardo Barão - Campo utilizado para atrelar o caso de cancelamento involuntário na assinatura que será cancelada.</description>
+    <externalId>false</externalId>
+    <label>Caso de cancelamento</label>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Inscrições</relationshipLabel>
+    <relationshipName>Inscricoes</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
