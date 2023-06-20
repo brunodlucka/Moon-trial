@@ -373,7 +373,7 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>30/03/2023 - Leonardo Barão - Ajuste do BillingCountry na caixa atualizarConta</description>
+    <description>12/06/2023 - Rafaela Silva - Alteração de como executar o fluxo para Contexto do sistema sem compartilhamento - acessar todos os dados</description>
     <dynamicChoiceSets>
         <description>Recurso utilizado para retornar os valores cadastrados no campo Tipo do Documento do objeto Conta</description>
         <name>picklist_Conta_TipoDoDocumento</name>
@@ -812,6 +812,7 @@
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_de_Erro_Busca_CEP</name>
         <label>Tela de Erro Busca CEP</label>
