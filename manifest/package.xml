@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>EfetuarReducaoAssinaturaUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoInvoluntarioUseCase</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>SBQQ__Subscription__c.Caso_de_cancelamento__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>55.0</version>
 </Package>
