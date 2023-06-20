@@ -29,7 +29,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Motivo_da_Finalizacao__c</field>
+                <field>Motivo_da_finalizacao__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -347,6 +347,10 @@
         <fields>Conta__c</fields>
         <fields>Endpoint__c</fields>
         <relatedList>Log__c.Caso__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <relatedList>SBQQ__Subscription__c.Caso_de_cancelamento__c</relatedList>
     </relatedLists>
     <relatedObjects>ContactId</relatedObjects>
     <relatedObjects>AccountId</relatedObjects>
