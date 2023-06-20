@@ -112,7 +112,7 @@ public class ExtratoDiariasPdfControllerTest {
         PricebookEntry bookCompleto = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), completo, 500.90);
         insert bookCompleto;
 
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, QuotePickListsValues.ADESAO, true);
 
         SBQQ__QuoteLine__c linhaCompleto = TestUtils.criarLinhaDeCotacao(quote, completo, bookCompleto, 15);
