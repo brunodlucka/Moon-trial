@@ -1,334 +1,575 @@
 public class CancelamentoInvoluntarioUseCase {
-    ContratoPaiRepository contratoPaiRepo;
-    CaseRepository caseRepo;
+    List<ParametrosProcesso> parametrosDasAssinaturasEmCancelamento;
+    Case casoInvoluntario;
+    Id accountId;
+    Set<SObject> listaAtualizacoesSalesforce;
+    Log log;
+    TokenSAP token;
+    SubscriptionRepository subscriptionRepo;
+    AssetRepository assetRepo;
     AccountRepository accRepo;
-    SubscriptionRepository assinaturaRepo;
-    ProtocoloRepository protoRepo;
+    ContactRepository contactRepo;
+    CaseRepository caseRepo;
+    ContractRepository contractRepo;
+    ProtocoloRepository protocoloRepo;
     AdministracaodeAssuntosRepository assuntoRepo;
-    
-    Map<Id, Account> contaPorIdMap;
-    Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap;
-    Map<Id, List<Case>> casosPorContaMap;
-    
-    public CancelamentoInvoluntarioUseCase() {
-        this.contratoPaiRepo = new ContratoPaiRepository();
+    ContratoPaiRepository contratoPaiRepo;
+    QuoteRepository quoteRepo;
+    QuoteLineRepository quoteLineRepo;
+    PedidoSAPCallout pedidoSAPCallout;
+    AssinaturaSAPCallout assinaturaSAPCallout;
+    AssinaturaVindiCallout assinaturaVindiCallout;
+    FaturaVindiCallout faturaVindiCallout;
+    ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    Product2 produtoMulta;
+    ProductRepository productRepo;
+    SObjectRepository sobjectRepo;
+    Datetime dataCancelamento;
+    Decimal valorPago;
+    Decimal saldoFinal;
+    Decimal totalMultas;
+    Decimal valorTotalDiariasUtilizadas;
+    Boolean cancelamentoTotal;
+    List<SBQQ__Subscription__c> listaAssinaturas;
+
+    public CancelamentoInvoluntarioUseCase(List<ParametrosProcesso> parametros, Case casoInvoluntario, Id accountId) {
+        this.parametrosDasAssinaturasEmCancelamento = parametros;
+        this.casoInvoluntario = casoInvoluntario;
+        this.accountId = accountId;
+        this.listaAtualizacoesSalesforce = new Set<SObject>();
+        this.log = new Log();
+        this.token = new TokenSAP(this.log);
+        this.subscriptionRepo = new SubscriptionRepository();
+        this.assetRepo = new AssetRepository();
         this.accRepo = new AccountRepository();
-        this.assinaturaRepo = new SubscriptionRepository();
+        this.contactRepo = new ContactRepository();
         this.caseRepo = new CaseRepository();
-        this.protoRepo = new ProtocoloRepository();
+        this.contractRepo = new ContractRepository();
+        this.protocoloRepo = new ProtocoloRepository();
         this.assuntoRepo = new AdministracaodeAssuntosRepository();
+        this.contratoPaiRepo = new ContratoPaiRepository();
+        this.quoteRepo = new QuoteRepository();
+        this.quoteLineRepo = new QuoteLineRepository();
+        this.pedidoSAPCallout = new pedidoSAPCallout(this.log);
+        this.assinaturaSAPCallout = new AssinaturaSAPCallout(this.log);
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.productRepo = new ProductRepository();
+        this.sobjectRepo = new SObjectRepository();
+        this.dataCancelamento = DateTime.now();
+        this.valorPago = 0;
+        this.saldoFinal = 0;
+        this.totalMultas = 0;
+        this.cancelamentoTotal = false;
+        this.listaAssinaturas = new List<SBQQ__Subscription__c>();
     }
-    
+
     public void iniciar() {
-        List<Contrato_Pai__c> contratosInadimplentes = contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
-        montarMapas(contratosInadimplentes);
-        enfileirarCancelamento(contratosInadimplentes);
-    }
+        this.produtoMulta = this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA);
+
+        Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap = preencherMapaDeAssinaturaPorId();
+        List<SBQQ__Subscription__c> assinaturas = assinaturaPorIdMap.values();
+        Map<Id, Contract> contratoPorIdMap = preencherMapaDeContratoPorId(assinaturas); 
+        Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = preencherMapaDeCotacaoPorId(contratoPorIdMap.values());
+        Map<Id, SBQQ__QuoteLine__c> linhaDeCotacaoPorIdMap = preenhcerMapaDeLinhaDeCotacaoPorId(assinaturas);
+        Map<Id, Contrato_Pai__c> contratoPaiPorIdDeContaMap = preencherMapaDeContratoPaiPorIdDeConta(new List<Id> { this.accountId });
+        Map<Id, Account> contaPorIdMap = preencherMapaDeContaPorId(new List<Id> { this.accountId } );
+
+        Contrato_Pai__c contratoPai = contratoPaiPorIdDeContaMap.get(this.accountId);
+        Account conta = contaPorIdMap.get(this.accountId);
+
+        try {
+            atualizarTotaisAssinaturasCanceladas(this.parametrosDasAssinaturasEmCancelamento);
+            realizarOperacoesVindi(conta, contratoPai, assinaturaPorIdMap);
+            System.debug('caso involuntario pos vindi: ' + this.casoInvoluntario);
     
-    private void enfileirarCancelamento(List<Contrato_Pai__c> contratosInadimplentes) {
-
-        for(Contrato_Pai__c contratoPai : contratosInadimplentes){
-            Account conta = contaPorIdMap.get(contratoPai.Conta__c);
-            
-            List<Case> casosInadimplentes = casosPorContaMap.get(conta.Id);
-            if(!atingiuLimiteDeCasosDeCobrancaEmAberto(casosInadimplentes)){
-                continue;
-            }
-            
-            if(!atingiuLimiteVencimentoPrimeiraCobranca(casosInadimplentes)){
-                continue;
-            }
-            Case casoCancelamento = criarCasoInvoluntario(conta);
-            System.enqueueJob(new CancelarContratos(conta, contratoPai, casosInadimplentes, assinaturasPorContaMap, casoCancelamento));
-        }
-    }
+            this.valorTotalDiariasUtilizadas = 0;
     
-    public class CancelarContratos implements Queueable, Database.AllowsCallouts {
-        Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap;
-        CobrancaVindiCallout cobrancaVindiCallOut;
-        Account conta;
-        AdministracaodeAssuntosRepository assuntoRepo;
-        Contrato_Pai__c contratoPai;
-        CaseRepository caseRepo;
-        SubscriptionRepository assinaRepo;
-        ProtocoloRepository protoRepo;
-        List<Case> casosInadimplentes;
-        Case casoCancelamento;
-        
-        public CancelarContratos(Account conta, Contrato_Pai__c contratoPai, List<Case> casosInadimplentes, Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap, Case casoCancelamento) {
-            this.conta = conta;
-            this.assinaRepo = new SubscriptionRepository();
-            this.contratoPai = contratoPai;
-            this.casoCancelamento = casoCancelamento;
-            this.assinaturasPorContaMap = assinaturasPorContaMap;
-            this.casosInadimplentes = casosInadimplentes;
-            this.cobrancaVindiCallOut = new CobrancaVindiCallout();
-            this.protoRepo = new ProtocoloRepository();
-            this.caseRepo = new CaseRepository();
-            this.assuntoRepo = new AdministracaodeAssuntosRepository();
-        }
-
-        public void execute(QueueableContext context) {
-            try {
-                CobrancaVindiCallout.ChargeResponse resposta = cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c);
-                
-                if(!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)){
-                    List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
-                    fecharCasos(casosComFaturaPaga);
-                    caseRepo.excluir(casoCancelamento);
-                    return;
-                }
-                
-                cancelar(conta, contratoPai, casoCancelamento);
-            } 
-            catch (Exception ex) {
-                new Log().excecao(ex);
-            }
-            
-        }
-        
-        private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
-            List<SBQQ__Subscription__c> assinaturasPorConta = assinaturasPorContaMap.get(conta.Id);
-            List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta, contratoPai, casoCancelamento);
-            
-            SBQQ.TriggerControl.disable();  //Desabilita as triggers padrao do CPQ que não temos acesso.
-            try {
-                new EfetuarCancelamentoAssinaturaUseCase(parametrosDeCancelamento).iniciar();
-                finalizarOperacaoesCancelamento(conta, parametrosDeCancelamento, casoCancelamento);
-            } 
-            catch (Exception ex) {
-                SBQQ.TriggerControl.enable();
-                throw ex;
-            }
-            SBQQ.TriggerControl.enable();
-        }
-
-        private void finalizarOperacaoesCancelamento(Account conta, List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametrosDeCancelamento, Case casoCancelamento){
-
-            List<SBQQ__Subscription__c> assinaturasPorConta = assinaturasPorContaMap.get(conta.Id);
-            assinaturasPorConta = this.assinaRepo.obterPorId(obterAssinaturasIds(assinaturasPorConta));//analisar necessidade
-            
-          	List<SBQQ__Subscription__c> assinaturasCancelamentoInvoluntario = calcularValoresPendentesAposCancelamentoTotal(casoCancelamento, parametrosDeCancelamento, assinaturasPorConta);
-            assinaRepo.atualizar(assinaturasCancelamentoInvoluntario);
-            caseRepo.atualizar(casoCancelamento);
-        }
-        
-        private List<SBQQ__Subscription__c> calcularValoresPendentesAposCancelamentoTotal(Case casoCancelamento, List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametrosDeCancelamento, List<SBQQ__Subscription__c> assinaturasPorConta) {
-            List<SBQQ__Subscription__c> assinaturasCancelamentoInvoluntario = new List<SBQQ__Subscription__c>();
-            casoCancelamento.Cancelamento_Parcial_ou_Total__c = CasePickListsValues.TOTAL;
-            Decimal multaPermanenciaMinima = 0;
-            Decimal multaNaoCompensatoria = 0;
-            Decimal multaAdesao = 0;
-            Decimal debitosPendentes = 0;
-            Decimal valorPago = 0;
-            Decimal saldoFinal = 0;
-            Decimal valorDiariasUtilizadas = 0;
-            String assinaturasCanceladas = '';
-            for (SBQQ__Subscription__c assinatura : assinaturasPorConta) {
-                for (EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso parametro : parametrosDeCancelamento) {
-                    if(assinatura.id == parametro.subscriptionId){
-                        multaPermanenciaMinima = multaPermanenciaMinima + parametro.multaPermanenciaMinima;
-                        casoCancelamento.Multa_por_permanencia_minima__c = multaPermanenciaMinima;
-                        multaNaoCompensatoria = multaNaoCompensatoria + parametro.multaNaoCompensatoria;
-                        casoCancelamento.Multa_nao_compensatoria__c = multaNaoCompensatoria;
-                        multaAdesao = multaAdesao + parametro.multaAdesao;
-                        casoCancelamento.Multa_de_Adesao__c = multaAdesao;
-                        debitosPendentes = debitosPendentes + parametro.debitosPendentes;
-                        casoCancelamento.Debitos_pendentes__c = debitosPendentes;
-                        valorPago = valorPago + parametro.valorPago;
-                        casoCancelamento.Valor_Pago_Assinaturas_Canceladas__c = valorPago;
-                        saldoFinal = saldoFinal + parametro.saldoFinal;
-                        casoCancelamento.Saldo_Final__c = saldoFinal;
-                        valorDiariasUtilizadas = valorDiariasUtilizadas + assinatura.DiariasUtilizadas__c * assinatura.SBQQ__NetPrice__c;
-                        casoCancelamento.Valor_Total_Diarias_Utilizadas__c = valorDiariasUtilizadas;
-                        assinaturasCanceladas = assinaturasCanceladas + '\n' + assinatura.name + ' - ' + assinatura.SBQQ__ProductName__c;
-                        casoCancelamento.Assinaturas_Canceladas__c = assinaturasCanceladas;
-                    }
-                    if(saldoFinalPositivo(casoCancelamento)) {
-                        assinatura.Status__c = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO;
-                    } else if(saldoFinalNegativo(casoCancelamento)) {
-                        assinatura.Status__c = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO;
-                    } else {
-                        assinatura.Status__c = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
-                    }
-                    casoCancelamento.Tipo_de_cancelamento__c = assinatura.Status__c;
-                }
-                assinaturasCancelamentoInvoluntario.add(assinatura);
-            }
-            return assinaturasCancelamentoInvoluntario;
-        }
-        
-        private Boolean saldoFinalPositivo(Case casoInvoluntario) {return casoInvoluntario.Saldo_Final__c > 0;}
-        
-        private Boolean saldoFinalNegativo(Case casoInvoluntario) {return casoInvoluntario.Saldo_Final__c < 0;}
-        
-        private List<Id> obterAssinaturasIds(List<SBQQ__Subscription__c> assinaturas){
-            List<Id> idsAssinaturas = new List<Id>();
-            for(SBQQ__Subscription__c assinatura : assinaturas){
-                Id idAssinatura = assinatura.id;
-                idsAssinaturas.add(idAssinatura);
-            }
-
-            return idsAssinaturas;
-        }
-        
-        private void fecharCasos(List<Case> casosComFaturaPaga){
-            List<Case> casosFinalizados = new List<Case>();
-            for(Case casoComFaturaPaga : casosComFaturaPaga){
-                casoComFaturaPaga.Status = CasePickListsValues.FINALIZADO;
-                casosFinalizados.add(casoComFaturaPaga);
-            }
-
-            caseRepo.atualizar(casosFinalizados);
-        }
-        
-        private Boolean atingiuLimiteDeFaturasEmAbertoNaVindi(CobrancaVindiCallout.ChargeResponse resposta){
-            return resposta.charges.size() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
-        }
-        
-        private List<Case> procurarCasosComFaturaPagaNaVindi(CobrancaVindiCallout.ChargeResponse resposta, List<Case> casosInadimplentes){
-
-        List<Case> casosComFaturaPaga = new List<Case>();
-        for(Case caso : casosInadimplentes) {
-            Boolean encontrouFaturaDoCaso = false;
-           for(CobrancaVindiCallout.Charge charge : resposta.charges) {
-                if(caso.Id_Fatura_Vindi__c == String.valueOf(charge.bill.id)) {
-                    encontrouFaturaDoCaso = true;
-                    break;
-                }
-            }
-
-
-            if(!encontrouFaturaDoCaso) {
-                casosComFaturaPaga.add(caso);
-            }
-
-        }
-        return casosComFaturaPaga;
-    }
-        
-        private List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> montarEstruturaDeCalculoDeValoresDeCancelamento(List<SBQQ__Subscription__c> assinaturas, Contrato_Pai__c contratoPai, Case casoCancelemento){
-            List<CalculoValoresAssinaturaController.FlowInputs> listaDeValoreCalculados = new List<CalculoValoresAssinaturaController.FlowInputs>();
-            List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> listaDeEstruturaCancelemnto = new List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso>();
-            Integer contadorDeAssinaturaAtiva = assinaturas.size();
+            for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
+                SBQQ__Subscription__c assinatura = assinaturaPorIdMap.get(parametros.subscriptionId);
+                assinatura.IdVindiFatura__c = this.casoInvoluntario.Id_Fatura_Vindi__c;
     
-            for(SBQQ__Subscription__c assinatura : assinaturas){
-                CalculadoraValoresAssinaturaUseCase.Resultado resultado = calcularMultas(assinatura, (Integer)assinatura.DiariasNaoUtilizadas__c, contadorDeAssinaturaAtiva, contratoPai.Data_Inicio__c );
-                EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso param = new EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso();
+                this.valorTotalDiariasUtilizadas += valorDiariasUtilizadas(assinatura, parametros);
     
-                param.subscriptionId = assinatura.id;
-                param.casoId = casoCancelemento.Id;
-                param.diariasUtilizadas = (Integer)assinatura.DiariasUtilizadas__c;
-                param.multaNaoCompensatoria = resultado.multaNaoCompensatoria;
-                param.multaPermanenciaMinima = resultado.multaPermanenciaMinima;
-                param.valorPago = resultado.valorPago;
-                param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
-                param.saldoFinal = resultado.saldoFinal;
-                param.numAssinaturasAtivas = contadorDeAssinaturaAtiva;
-                param.multaAdesao = resultado.multaAdesao;
-                param.debitosPendentes = resultado.debitosPendentes;
-                param.idsMultasEmAberto = resultado.idsMultasEmAberto;
-                if(isUltimaAssinaturaAtiva(contadorDeAssinaturaAtiva)){
-                    param.cancelamentoTotalOuParcial = 'Total';
-                }else{
-                    param.cancelamentoTotalOuParcial = 'Parcial';
-                }
-                contadorDeAssinaturaAtiva = contadorDeAssinaturaAtiva-1;
-                listaDeEstruturaCancelemnto.add(param);
+                SBQQ__QuoteLine__c linhaMulta = new SBQQ__QuoteLine__c();
+                linhaMulta.SBQQ__Product__c = this.produtoMulta.Id;
+    
+                Contract contratoFilho = contratoPorIdMap.get(assinatura.SBQQ__Contract__c);
+                SBQQ__Quote__c cotacao = cotacaoPorIdMap.get(contratoFilho.SBQQ__Quote__c);
+                SBQQ__QuoteLine__c linhaParcela = linhaDeCotacaoPorIdMap.get(assinatura.SBQQ__QuoteLine__c);
+    
+                realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoInvoluntario, linhaMulta);
+                System.debug('realizou operacoes SAP para a assinatura: ' + assinatura.Id);
+                realizarOperacoesSalesforce(assinatura, contratoFilho, contratoPai, conta, parametros, cotacao, linhaMulta, linhaParcela);
+                System.debug('realizou operacoes salesforce para a assinatura: ' + assinatura.Id);
             }
-            return listaDeEstruturaCancelemnto;
-        }
-        
-        private CalculadoraValoresAssinaturaUseCase.Resultado calcularMultas(SBQQ__Subscription__c assinatura, Integer diasAlterados, Integer numAssinaturasAtivas, Date dataAtivacaoContratoPai){
-
-            String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-            String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
-            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
-            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
-            CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, diasAlterados, productItem.cycles, numAssinaturasAtivas, dataAtivacaoContratoPai);
-            CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
-            return resultado;
-        }        
-        
-        private Boolean isUltimaAssinaturaAtiva(Integer contadorDeAssinaturaAtiva){
-            return contadorDeAssinaturaAtiva == 1;
+    
+            calcularValoresCasoInvoluntario();
+            criarCasoInvoluntario();
+            atribuirCasoInvoluntarioNasAssinaturas();
+            criarCartaDeCredito();
+    
+            List<SObject> listaOrganizada = new List<SObject> (listaAtualizacoesSalesforce);
+            listaOrganizada.sort();
+            sobjectRepo.cadastrarAtualizar(listaOrganizada);
+    
+            this.log.setContaId(this.accountId);
+            this.log.setCasoId(this.casoInvoluntario.Id);
+            this.log.salvar();
+        } catch (Exception ex) {
+            new Log().excecao(ex, conta);
         }
     }
-          
-    private Case criarCasoInvoluntario(Account conta){
-        ContactRepository contatoRepo = new ContactRepository();
-        
-        Protocolo__c protocolo = new Protocolo__c();
-        protocolo.Conta__c = conta.Id;
-        protocolo.Origem__c = 'Automação';
-        protoRepo.cadastrar(protocolo);
 
+    private Set<Id> obterIdsDeAssinaturas() {
+        Set<Id> assinaturasIds = new Set<Id>();
+        for(ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
+            assinaturasIds.add(parametros.subscriptionId);
+        }
+        return assinaturasIds;
+    }
 
-        Case casoInvoluntario = new Case();
-        Administracao_de_Assuntos__c assunto = assuntoRepo.obterPorIdExterno('AS-0089');
-        Contact contatoPrincipal = contatoRepo.obterContatoPrincipalDa(conta);
-        casoInvoluntario.AccountId = conta.Id;
-        casoInvoluntario.ContactId = contatoPrincipal.Id;
-        casoInvoluntario.Protocolo__c = protocolo.id;
-        casoInvoluntario.Origin = CasePickListsValues.AUTOMATICO;
-        casoInvoluntario.RecordTypeId = CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA;
-        casoInvoluntario.Assunto__c = assunto?.Id;
-        casoInvoluntario.Priority = CasePickListsValues.PRIORIDADE_BAIXA;
-        casoInvoluntario.Status = CasePickListsValues.FINALIZADO;
-        casoInvoluntario.Categoria__c = CasePickListsValues.AUTOMATICO;
-        casoInvoluntario.Motivo_do_cancelamento__c = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
-        caseRepo.cadastrar(casoInvoluntario);
-        return casoInvoluntario;
-    }
-    
-    private void montarMapas(List<Contrato_Pai__c> contratosInadimplentes) {
-        List<Id> contasId = obterAccountIds(contratosInadimplentes);
-        this.contaPorIdMap = new Map<Id, Account>(accRepo.obterPorIds(contasId));
-        List<Case> casosInadimplentes = caseRepo.obterCasosInadimplentesAbertoPor(contasId);
-        this.casosPorContaMap = obterCasosPorConta(casosInadimplentes);
-        List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPor(contasId);
-        this.assinaturasPorContaMap = obterAssinaturasPorConta(assinaturas);
-    }
-    
-    private static Map<Id, List<SBQQ__Subscription__c>> obterAssinaturasPorConta(List<SBQQ__Subscription__c> assinaturas) {
-        Map<Id, List<SBQQ__Subscription__c>> assinaturasPorAccountId = new Map<Id, List<SBQQ__Subscription__c>>();
+    private Map<Id, SBQQ__Subscription__c> preencherMapaDeAssinaturaPorId() {
+        List<SBQQ__Subscription__c> assinaturas = this.subscriptionRepo.obterPorId(obterIdsDeAssinaturas());
+
+        Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap = new Map<Id, SBQQ__Subscription__c>();
         for(SBQQ__Subscription__c assinatura : assinaturas) {
-            if(assinaturasPorAccountId.containsKey(assinatura.SBQQ__Account__c)) {
-                assinaturasPorAccountId.get(assinatura.SBQQ__Account__c).add(assinatura);
-            } else {
-                assinaturasPorAccountId.put(assinatura.SBQQ__Account__c, new List<SBQQ__Subscription__c> {assinatura});
-            }
+            assinaturaPorIdMap.put(assinatura.Id, assinatura);
         }
-        return assinaturasPorAccountId;
-    }
-    
-    private static Map<Id, List<Case>> obterCasosPorConta(List<Case> casosInadimplentes) {
-        Map<Id, List<Case>> casosPorAccountId = new Map<Id, List<Case>>();
-        for(Case caso : casosInadimplentes) {
-            if(casosPorAccountId.containsKey(caso.AccountId)) {
-                casosPorAccountId.get(caso.AccountId).add(caso);
-            } else {
-                casosPorAccountId.put(caso.AccountId, new List<Case> {caso});
-            }
-        }
-        return casosPorAccountId;
-    }
-    
-    private static List<Id> obterAccountIds(List<Contrato_Pai__c> contratosInadimplentes) {
-        List<Id> ids = new List<Id>();
-        for(Contrato_Pai__c contrato : contratosInadimplentes) {
-            Id contaId = contrato.Conta__c;
-            ids.add(contaId);
-        }
-        return ids;
+
+        return assinaturaPorIdMap;
     }
 
-    private Boolean atingiuLimiteVencimentoPrimeiraCobranca(List<Case> casosInadimplentes){
-        return casosInadimplentes[0].Vencimento_da_fatura__c.daysBetween(Date.today()) >= ConfiguracaoEmpresaUtils.obterTempoDoLimiteVencimentoDaFaturaMaisAntiga();
-    }   
+    private List<Id> obterIdsDeContratos(List<SBQQ__Subscription__c> assinaturas) {
+        List<Id> contratosIds = new List<Id>();
+        for(SBQQ__Subscription__c assinatura : assinaturas) {
+            contratosIds.add(assinatura.SBQQ__Contract__c);
+        }
+        return contratosIds;
+    }
 
-    private Boolean atingiuLimiteDeCasosDeCobrancaEmAberto(List<Case> casosInadimplentes){
-        return casosInadimplentes.size() == ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
+    private Map<Id,Contract> preencherMapaDeContratoPorId(List<SBQQ__Subscription__c> assinaturas) {
+        List<Id> contratosIds = obterIdsDeContratos(assinaturas);
+        List<Contract> contratos = this.contractRepo.obterPor(contratosIds);
+
+        Map<Id,Contract> contratoPorIdMap = new Map<Id,Contract>();
+        for(Contract contrato : contratos) {
+            contratoPorIdMap.put(contrato.Id, contrato);
+        }
+
+        return contratoPorIdMap;
+    }
+
+    private Set<Id> obterIdsDeLinhasDeCotacao(List<SBQQ__Subscription__c> assinaturas) {
+        Set<Id> linhasDeCotacaoIds = new Set<Id>();
+        for(SBQQ__Subscription__c assinatura : assinaturas) {
+            linhasDeCotacaoIds.add(assinatura.SBQQ__QuoteLine__c);
+        }
+        return linhasDeCotacaoIds;
+    }
+
+    private Map<Id,SBQQ__QuoteLine__c> preenhcerMapaDeLinhaDeCotacaoPorId(List<SBQQ__Subscription__c> assinaturas) {
+        Set<Id> linhasDeCotacaoIds = obterIdsDeLinhasDeCotacao(assinaturas);
+        List<SBQQ__QuoteLine__c> linhasDeCotacao = this.quoteLineRepo.obterPorIds(linhasDeCotacaoIds);
+
+        Map<Id, SBQQ__QuoteLine__c> linhaDeCotacaoPorIdMap = new Map<Id, SBQQ__QuoteLine__c>();
+        for(SBQQ__QuoteLine__c linha : linhasDeCotacao) {
+            linhaDeCotacaoPorIdMap.put(linha.Id, linha);
+        }
+
+        return linhaDeCotacaoPorIdMap;
+    }
+
+    private Map<Id, Contrato_Pai__c> preencherMapaDeContratoPaiPorIdDeConta(List<Id> contasIds) {
+        List<Contrato_Pai__c> contratosPai = this.contratoPaiRepo.obterPor(contasIds);
+
+        Map<Id, Contrato_Pai__c> contratoPaiPorIdDeContaMap = new Map<Id, Contrato_Pai__c>();
+        for(Contrato_Pai__c contratoPai : contratosPai) {
+            contratoPaiPorIdDeContaMap.put(contratoPai.Conta__c, contratoPai);
+        }
+
+        return contratoPaiPorIdDeContaMap;
+    }
+
+    private Map<Id, Account> preencherMapaDeContaPorId(List<Id> contasIds) {
+        List<Account> contas = this.accRepo.obterPorIds(contasIds);
+
+        Map<Id, Account> contaPorIdMap = new Map<Id, Account>();
+        for(Account conta : contas) {
+            contaPorIdMap.put(conta.Id, conta);
+        }
+
+        return contaPorIdMap;
+    }
+
+    private Set<Id> obterCotacoesIds(List<Contract> contratos) {
+        Set<Id> cotacoesIds = new Set<Id>();
+        for(Contract contrato : contratos) {
+            cotacoesIds.add(contrato.SBQQ__Quote__c);
+        }
+        return cotacoesIds;
+    }
+
+    private Map<Id, SBQQ__Quote__c> preencherMapaDeCotacaoPorId(List<Contract> contratos) {
+        Set<Id> cotacoesIds = obterCotacoesIds(contratos);
+        List<SBQQ__Quote__c> cotacoes = this.quoteRepo.obterPorIds(cotacoesIds);
+
+        Map<Id, SBQQ__Quote__c> cotacaoPorIdMap = new Map<Id, SBQQ__Quote__c>();
+        for(SBQQ__Quote__c cotacao : cotacoes) {
+            cotacaoPorIdMap.put(cotacao.Id, cotacao);
+        }
+
+        return cotacaoPorIdMap;
+    }
+
+    private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contratoFilho, Contrato_Pai__c contratoPai, Account conta, ParametrosProcesso parametros, SBQQ__Quote__c cotacao, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
+        List<SBQQ__Subscription__c> assinaturas = subscriptionRepo.obterDoContratoFilho(contratoFilho.Id);
+
+        if (isUltimaAssinaturaDoContratoFilho(assinaturas, assinatura)) {
+            cancelarContratoFilho(contratoFilho);
+        }
+
+        if (isUltimaAssinaturaDoCliente()) {
+            cancelarContratoPai(contratoPai);
+            cancelarConta(conta);
+        }
+
+        cancelarAssinatura(assinatura, parametros);
+        cancelarAtivos(assinatura);
+
+        definirValoresNaLinhaDeMulta(cotacao, parametros, linhaMulta);
+    }
+
+    private void definirValoresNaLinhaDeMulta(SBQQ__Quote__c cotacao, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaMulta) {
+        linhaMulta.SBQQ__NetPrice__c = parametros.totalMultas();
+        linhaMulta.SBQQ__Quote__c = cotacao.Id;
+        linhaMulta.SBQQ__Quantity__c = 1;
+        linhaMulta.SBQQ__Number__c = 2;
+
+        this.listaAtualizacoesSalesforce.add(linhaMulta);
+    }
+
+    private Boolean isUltimaAssinaturaDoContratoFilho(List<SBQQ__Subscription__c> assinaturas, SBQQ__Subscription__c assinatura) {
+        return assinaturas.size() == 1 && assinaturas[0].id == assinatura.Id || assinaturas.size() == this.parametrosDasAssinaturasEmCancelamento.size();
+    }
+
+    private void cancelarContratoFilho(Contract contratoFilho) {
+        if (contratoFilho.Status != ContratoFilhoPickListsValues.CANCELADO) {
+            contratoFilho.Status = ContratoFilhoPickListsValues.CANCELADO;
+            contratoFilho.Data_de_cancelamento__c = this.dataCancelamento;
+            this.listaAtualizacoesSalesforce.add(contratoFilho);
+        }
+    }
+
+    private void cancelarContratoPai(Contrato_Pai__c contratoPai) {
+        if (contratoPai.Status__c != ContratoPaiPickListsValues.CANCELADO) {
+            contratoPai.Status__c = ContratoPaiPickListsValues.CANCELADO;
+            contratoPai.Data_Encerramento__c = Date.today();
+            this.listaAtualizacoesSalesforce.add(contratoPai);
+        }
+    }
+
+    private void cancelarConta(Account conta) {
+        Account contaCancelamento = new Account(Id = conta.Id, Type = conta.Type);
+        if (contaCancelamento.Type != AccountPickListsValues.EX_CLIENTE) {
+            contaCancelamento.Type = AccountPickListsValues.EX_CLIENTE;
+            this.listaAtualizacoesSalesforce.add(contaCancelamento);
+        }
+    }
+
+    private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
+        String statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
+
+        if (saldoFinalPositivo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; } 
+        else if (saldoFinalNegativo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; } 
+
+        assinatura.Status__c = statusAssinatura;
+        assinatura.Motivo_do_cancelamento__c = parametros.motivoCancelamento;
+        assinatura.Data_de_cancelamento__c = DateTime.now();
+        assinatura.Multa__c = (parametros.multaAdesao + parametros.multaPermanenciaMinima + parametros.multaNaoCompensatoria);
+        this.listaAssinaturas.add(assinatura);
+    }
+
+    private void cancelarAtivos(SBQQ__Subscription__c assinatura) {
+        String[] assetsStatus = new String[] {AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL, AssetPickListsValues.EM_CONVERSAO};
+        List<Asset> assets = this.assetRepo.obterPor(new String[]{assinatura.Id}, assetsStatus);
+
+        for (Asset asset : assets) {
+            asset.Status = AssetPickListsValues.CANCELADO;
+            this.listaAtualizacoesSalesforce.add(asset);
+        }
+    }
+
+    private String obterTipoDeCancelamentoDoCasoInvoluntario() {
+        String tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
+
+        if (saldoFinalPositivo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; }
+        if (saldoFinalNegativo()) { tipoCancelamento = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; }
+
+        return tipoCancelamento;
+    }
+
+    private void calcularValoresCasoInvoluntario() {
+        // valores ja calculados anteriormente
+        this.casoInvoluntario.Valor_Pago_Assinaturas_Canceladas__c = this.valorPago;
+        this.casoInvoluntario.Saldo_Final__c = this.saldoFinal;
+        this.casoInvoluntario.Valor_Total_Diarias_Utilizadas__c = this.valorTotalDiariasUtilizadas;
+        this.casoInvoluntario.Cancelamento_Parcial_ou_Total__c = this.cancelamentoTotal ? CasePickListsValues.TOTAL : CasePickListsValues.PARCIAL;
+        this.casoInvoluntario.Tipo_de_cancelamento__c = obterTipoDeCancelamentoDoCasoInvoluntario();
+
+        this.casoInvoluntario.Multa_por_permanencia_minima__c = 0;
+        this.casoInvoluntario.Multa_nao_compensatoria__c = 0;
+        this.casoInvoluntario.Multa_de_Adesao__c = 0;
+        this.casoInvoluntario.Debitos_pendentes__c = 0;
+        this.casoInvoluntario.Assinaturas_Canceladas__c = '';
+
+        for (SBQQ__Subscription__c assinatura : this.listaAssinaturas) {
+            for (ParametrosProcesso parametro : this.parametrosDasAssinaturasEmCancelamento) {
+                if (assinatura.Id == parametro.subscriptionId) {
+                    this.casoInvoluntario.Multa_por_permanencia_minima__c += parametro.multaPermanenciaMinima;
+                    this.casoInvoluntario.Multa_nao_compensatoria__c += parametro.multaNaoCompensatoria;
+                    this.casoInvoluntario.Multa_de_Adesao__c += parametro.multaAdesao;
+                    this.casoInvoluntario.Debitos_pendentes__c += parametro.debitosPendentes;
+                }
+            }
+        }
+    }
+
+    private void atribuirCasoInvoluntarioNasAssinaturas() {
+        for (SBQQ__Subscription__c assinatura : this.listaAssinaturas) {
+            assinatura.Caso_de_cancelamento__c = this.casoInvoluntario.Id;
+            this.listaAtualizacoesSalesforce.add(assinatura);
+        }
+    }
+
+    private Protocolo__c criarProtocolo() {
+        Protocolo__c protocolo = new Protocolo__c();
+        protocolo.Conta__c = this.accountId;
+        protocolo.Origem__c = 'Automação';
+        protocolo.Contato__c = this.casoInvoluntario.ContactId;
+        this.protocoloRepo.cadastrar(protocolo);
+        return protocolo;
+    }
+
+    private void criarCasoInvoluntario() {
+        this.casoInvoluntario.Protocolo__c = criarProtocolo().Id;
+        this.caseRepo.cadastrar(this.casoInvoluntario);
+    }
+
+    private void criarCartaDeCredito() {
+        if (saldoFinalPositivo()) {
+            CartaDeCreditoFactory.ParametrosCartaDeCredito parametroCarta = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
+
+            parametroCarta.caso = this.casoInvoluntario;
+            parametroCarta.saldo = this.saldoFinal;
+            parametroCarta.valorPago = this.valorPago;
+            parametroCarta.totalMultas = this.totalMultas;
+            parametroCarta.valorDiariasUtilizadas = this.valorTotalDiariasUtilizadas;
+    
+            CartaDeCreditoFactory factory = new CartaDeCreditoFactory();
+            Carta_de_Credito__c cartaDeCredito = factory.criarCartaDeCreditoParaCancelamentoCredito(parametroCarta);
+            this.listaAtualizacoesSalesforce.add(cartaDeCredito);
+        }
+    }
+
+    private void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai, Map<Id, SBQQ__Subscription__c> mapAssinaturas) {
+        if (saldoFinalNegativo()) {
+            FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
+            bill.customer_id = conta.Id_Vindi__c;
+
+            if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.CARTAO_CREDITO)
+                bill.payment_method_code = 'credit_card';
+            else if(contratoPai.Forma_Pagamento__c == ContratoPaiPickListsValues.DEBITO_CONTA)
+                bill.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(contratoPai.Banco__c);
+            else
+                bill.payment_method_code = 'bank_slip';
+
+            bill.bill_items = new List<FaturaVindiCallout.BillItem>();
+            FaturaVindiCallout.BillItem billItem = new FaturaVindiCallout.BillItem();
+            billItem.product_id = produtoMulta.IdVindi__c; 
+            billItem.amount = String.valueOf(this.saldoFinal * -1);
+            bill.bill_items.add(billItem);
+
+            FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.cadastrar(bill);
+            casoInvoluntario.Id_Fatura_Vindi__c = billResponse.bill.id;
+            casoInvoluntario.Vencimento_da_fatura__c = billResponse.bill.obterDataVencimento();
+            casoInvoluntario.Valor_da_Fatura__c = this.saldoFinal;
+        }
+
+        if (isUltimaAssinaturaDoCliente()){
+            this.assinaturaVindiCallout.deletarAssinatura(conta.Id_Assinatura_Vindi__c);
+        }
+        else {
+            for (ParametrosProcesso parametros : this.parametrosDasAssinaturasEmCancelamento) {
+                SBQQ__Subscription__c assinatura = mapAssinaturas.get(parametros.subscriptionId);
+
+                this.produtoAssinaturaVindiCallout.deletarProdutosNaAssinatura(assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
+                if (assinaturaPossuiMultasEmAberto(parametros)) {
+                    deletarMultasNaAssinaturaVindi(parametros);
+                }
+            }
+        }
+    }
+
+    private Boolean assinaturaPossuiMultasEmAberto(ParametrosProcesso parametros) {
+        return parametros.idsMultasEmAberto != null;
+    }
+
+    private void deletarMultasNaAssinaturaVindi(ParametrosProcesso parametros) {
+        for(String idMultaEmAberto : parametros.idsMultasEmAberto) {
+            this.produtoAssinaturaVindiCallout.deletarProdutosNaAssinatura(idMultaEmAberto);
+        }
+    }
+
+    private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
+        PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(this.montarFiltro(acc.Id_SAP__c));
+
+        if(temValorDeMulta(parametros)) {
+            gerarParcelaUnicaParaMulta(contratoFilho, assinatura, linhaMulta, parametros);
+        }
+
+        if(!pedidoResponse.clienteTemPedidoAberto()) {
+            if(assinaturaPossuiDiariasUtilizadas(assinatura)){
+                gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
+            }
+            cancelarAssinaturaSAP(assinatura, contratoFilho);
+        }
+        else {
+            criarCasoSAP(acc, assinatura);
+        }
+    }
+
+    private void gerarParcelaUnicaParaDiariasUtilizadas (Account acc, SBQQ__Subscription__c assinatura, Contract contratoFilho, List<SBQQ__QuoteLine__c> linhasCotacao, Case casoCancelamento, ParametrosProcesso parametros) {
+        GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada entrada = new GerarParcelaDiariasUtilizadasUseCase.ParametrosEntrada();
+        entrada.conta = acc;
+        entrada.assinatura = assinatura;
+        entrada.contrato = contratoFilho;
+        entrada.linhas = linhasCotacao;
+        entrada.casoCancelamento = casoCancelamento;
+        entrada.saldoFinal = parametros.saldoFinal;
+        entrada.log = this.log;
+        entrada.token = this.token;
+
+        new GerarParcelaDiariasUtilizadasUseCase(entrada).iniciar();
+
+        for(SBQQ__QuoteLine__c linha : linhasCotacao) {
+            this.listaAtualizacoesSalesforce.add(linha);
+        }
+    }
+
+    private Boolean temValorDeMulta(ParametrosProcesso parametros){
+        return parametros.totalMultas() > 0;
+    }
+
+    private void gerarParcelaUnicaParaMulta(Contract contrato, SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta, ParametrosProcesso parametros) {
+        Account conta = accRepo.obterPorId(contrato.AccountId);
+
+        GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosEntradaParcelaSAP = new GerarParcelaMultaSAPUseCase.ParametrosEntrada();
+        parametrosEntradaParcelaSAP.conta = conta;
+        parametrosEntradaParcelaSAP.contrato = contrato;
+        parametrosEntradaParcelaSAP.log = this.log;
+        parametrosEntradaParcelaSAP.token = this.token;
+        parametrosEntradaParcelaSAP.totalMultas = parametros.totalMultas().setScale(2);
+        parametrosEntradaParcelaSAP.linha = linhaMulta;
+        parametrosEntradaParcelaSAP.assinatura = assinatura;
+        parametrosEntradaParcelaSAP.categoriaSAP = assinatura.SBQQ__Product__r.Categoria_SAP__c;
+
+        new GerarParcelaMultaSAPUseCase(parametrosEntradaParcelaSAP).iniciar();
+    }
+
+    private Boolean assinaturaPossuiDiariasUtilizadas(SBQQ__Subscription__c assinatura) {
+        return assinatura.DiariasUtilizadas__c > 0 ;
+    }
+
+    private String montarFiltro(String idClienteSap){
+        return '?$filter=DocumentStatus+ne+\'bost_Close\'+and+CardCode+eq+\'' + idClienteSap + '\'';
+    }
+
+    private void cancelarAssinaturaSAP(SBQQ__Subscription__c assinatura, contract contratoFilho) {
+        AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
+        AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
+        subscriptionStatus.Status = 'asOnHold';
+        this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+        
+        AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
+        List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+        for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()){
+            if(item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c){
+                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
+                break;
+            }
+        }
+        subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
+        this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
+        
+        if(isUltimaAssinaturaDoCliente()){
+            subscriptionStatus.Status = 'asTerminated';
+            subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
+            subscriptionStatus.TerminateDate = String.valueOf(Date.today());
+            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+        }
+        else{
+            subscriptionStatus.Status = 'asApproved';
+            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+        }
+    }
+
+    private void criarCasoSAP(Account acc, SBQQ__Subscription__c assinatura){
+        Protocolo__c protocolo = new Protocolo__c();
+        protocolo.Conta__c = acc.id;
+        protocolo.Contato__c = this.contactRepo.obterContatoPrincipalDa(acc).id;
+        protocolo.Origem__c = CasePickListsValues.AUTOMACAO;
+        //protocolo.Segmentacao_URA__c = CasePickListsValues.SAC;
+        this.listaAtualizacoesSalesforce.add(protocolo);
+
+        Case caso = new Case();
+        caso.Protocolo__c = protocolo.id;
+        caso.AccountId = acc.id;
+        caso.Assinatura__c = assinatura.id;
+        caso.Assunto__c = assuntoRepo.obterPorIdExterno('AS-0084').Id;
+        caso.Categoria__c = CasePickListsValues.AUTOMATICO;
+        caso.Status = CasePickListsValues.NOVO;
+        this.listaAtualizacoesSalesforce.add(caso);
+    }
+
+    private Decimal valorDiariasUtilizadas(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {return parametros.diariasUtilizadas * assinatura.SBQQ__NetPrice__c;}
+    private Boolean saldoFinalPositivo(ParametrosProcesso parametros) {return parametros.saldoFinal > 0;}
+    private Boolean saldoFinalNegativo(ParametrosProcesso parametros) {return parametros.saldoFinal < 0;}
+
+    private void atualizarTotaisAssinaturasCanceladas(List<ParametrosProcesso> parametros) {
+        for (ParametrosProcesso param : parametros) {
+            this.valorPago += param.valorPago;
+            this.saldoFinal += param.saldoFinal;
+            this.totalMultas += param.totalMultas();
+
+            if (param.cancelamentoTotalOuParcial == 'Total') {
+                this.cancelamentoTotal = true;
+            }
+        }
+    }
+
+    private Boolean saldoFinalPositivo() { return this.saldoFinal > 0; }
+    private Boolean saldoFinalNegativo() { return this.saldoFinal < 0; }
+    private Boolean isUltimaAssinaturaDoCliente() { return this.cancelamentoTotal; }
+
+    public class ParametrosProcesso {
+        public String subscriptionId;
+        public String casoId;
+        public Integer diariasUtilizadas;
+        public Decimal multaNaoCompensatoria;
+        public Decimal multaPermanenciaMinima = 0;
+        public Decimal valorPago;
+        public String motivoCancelamento;
+        public Decimal saldoFinal;
+        public Integer numAssinaturasAtivas;
+        public Decimal multaAdesao = 0;
+        public Decimal debitosPendentes;
+        public List<String> idsMultasEmAberto;
+        public String cancelamentoTotalOuParcial;
+
+        public Decimal totalMultas() {
+            return this.multaAdesao + this.multaNaoCompensatoria + this.multaPermanenciaMinima;
+        }
     }
 }

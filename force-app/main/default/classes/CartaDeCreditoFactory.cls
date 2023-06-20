@@ -20,11 +20,6 @@ public class CartaDeCreditoFactory {
         cartaDeCredito.Data_de_emissao__c = Date.today();
         cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.CANCELAMENTO;
         cartaDeCredito.Valor_pago__c = parametros.valorPago;
-        // cartaDeCredito.AssinaturaCancelada__c = parametros.assinaturaCancelada.Id;
-        // cartaDeCredito.DocEntry_para_diarias_utilzadas__c = parametros.docEntryDiariasUtilizadas;
-        // cartaDeCredito.DocEntry_para_multa__c = parametros.docEntryMulta;
-        // cartaDeCredito.TransNum_para_diarias_utilzadas__c = parametros.transNumDiariasUtilizadas;
-        // cartaDeCredito.TransNum_para_multa__c = parametros.transNumMulta;
         cartaDeCredito.Valor_total_multas__c = parametros.totalMultas.setScale(2);
         cartaDeCredito.Valor_diarias_utilizadas__c = parametros.valorDiariasUtilizadas;
         cartaDeCredito.Data_de_emissao__c = System.today();
