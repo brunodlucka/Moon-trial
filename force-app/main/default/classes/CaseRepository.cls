@@ -127,7 +127,7 @@ public class CaseRepository extends AbstractRepository {
                 AND ClosedDate >=: diaFechadoRecente)))];
     }
 
-    public List<Case> obterCasosInativosInativosAMaisDe5DiasParaFinalizacao() {
+    public List<Case> obterCasosInativosAMaisDe5DiasParaFinalizacao() {
         return [SELECT Id,
                         CaseNumber,
                         Protocolo__r.Name,
@@ -139,10 +139,10 @@ public class CaseRepository extends AbstractRepository {
                         isClosed,
                         Data_destino__c,
                         Nivel_de_atendimento__c,
-                        Motivo_da_Finalizacao__c,
+                        Motivo_da_finalizacao__c,
                         LastModifiedDate 
                 FROM Case
-                WHERE LastModifiedDate <= LAST_N_DAYS:5
+                WHERE LastModifiedDate <=: Date.today().addDays(-ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso())
                     AND Status !=: CasePickListsValues.FINALIZADO 
                     AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
                     AND Assunto__r.Name !=: CasePickListsValues.ASSUNTO_COBRANCA_MANUAL];
