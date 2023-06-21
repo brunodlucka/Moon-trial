@@ -66,7 +66,8 @@ public class GerarParcelaSAPUseCase {
         parcela.CardCode = conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
-        parcela.DocDate = String.valueOf(Date.today());
+        parcela.DocDate = assinatura.CreatedDate.format();
+
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
