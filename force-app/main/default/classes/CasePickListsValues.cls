@@ -55,10 +55,10 @@ public class CasePickListsValues {
     public static final String CLIENTE_INADIMPLENTE_EM_4_PARCELAS = 'Cliente inadimplente em 4 parcelas';
     //Motivo_do_cancelamento__c
 
-    //Motivo_da_Finalizacao__c
+    //Motivo_da_finalizacao__c
     public static final String MOTIVO_FINALIZACAO_FATURA_CANCELADA = 'Fatura cancelada';
     public static final String MOTIVO_FINALIZACAO_INATIVIDADE = 'Inatividade';
-    //Motivo_da_Finalizacao__c
+    //Motivo_da_finalizacao__c
 
     //Cancelamento_Parcial_ou_Total__c
     public static final String PARCIAL = 'Parcial';
