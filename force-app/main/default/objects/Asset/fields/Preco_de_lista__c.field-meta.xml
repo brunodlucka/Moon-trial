@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preco_de_lista__c</fullName>
+    <description>21/06/2023 - Léo Araujo
+Campo criado para utilização em relatórios, uma vez que o preço de lista não foi preenchido na migração.</description>
+    <externalId>false</externalId>
+    <formula>SBQQ__CurrentSubscription__r.SBQQ__ListPrice__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Preço de lista</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>
