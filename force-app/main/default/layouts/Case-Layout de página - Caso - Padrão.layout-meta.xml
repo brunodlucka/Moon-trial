@@ -41,7 +41,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Motivo_da_Finalizacao__c</field>
+                <field>Motivo_da_finalizacao__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
