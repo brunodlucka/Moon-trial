@@ -1,6 +1,7 @@
 public class EfetuarReducaoAssinaturaUseCase {
     public static final String CREDITO = 'Crédito';
     public static final String REDUCAO = 'Redução';
+    public static final String REDUCAO_TEMPORARIA = 'Redução temporária';
 
     SubscriptionRepository subscriptionRepo;
     AccountRepository accRepo;
@@ -161,6 +162,9 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         for(Asset asset : assets) {
             asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
+            if(parametros.tipoReducao == REDUCAO_TEMPORARIA){
+                asset.Manutencao_temporaria__c = true;
+            }
         }
 
         this.assetRepo.atualizar(assets);
@@ -294,6 +298,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         public Decimal novoValorTotal;
         public Decimal novaMensalidade;
         public String casoId;
+        public String tipoReducao;
 
         public Integer novaQuantidadeDiarias(){
             return diariasContratadas - diariasAlteradas;
