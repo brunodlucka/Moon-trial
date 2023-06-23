@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>CasePickListsValues</members>
-		<members>CasePickListsValuesTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>FinalizacaoAutomaticaCaseScheduler</members>
-		<members>FinalizacaoAutomaticaCaseSchedulerTest</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
+	
 	<types>
 		<members>Case-Layout de página - Caso - Cancelamento de assinatura - Padrão</members>
 		<members>Case-Layout de página - Caso - Cobrança - Padrão</members>
