@@ -103,6 +103,11 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
                 <label>Teste Marketing</label>
             </value>
             <value>
+                <fullName>Oportunidade criada pelo site</fullName>
+                <default>false</default>
+                <label>Oportunidade criada pelo site</label>
+            </value>
+            <value>
                 <fullName>Busca outros serviços de viagem</fullName>
                 <default>false</default>
                 <isActive>false</isActive>
