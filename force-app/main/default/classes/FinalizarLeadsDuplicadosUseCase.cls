@@ -14,10 +14,13 @@ public class FinalizarLeadsDuplicadosUseCase {
     public void executar() {
         System.debug('FinalizarLeadsDuplicadosUseCase:executar');
         for(Opportunity opt : newRecordList){
+
             System.debug('FinalizarLeadsDuplicadosUseCase:for - OptId = '+ opt.Name + ' Origem = '+ opt.Origem_da_Oportunidade__c);
+            
             if(oportunidadeEhDeOrigemSite(opt)){
                 tratarLeadsAbertos(opt);
             }
+            
         }
     }
 

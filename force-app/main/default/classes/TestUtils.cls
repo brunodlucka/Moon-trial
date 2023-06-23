@@ -2,13 +2,17 @@
 public without sharing class TestUtils {
 
     public static Account criarConta(Boolean persistir) {
+        return criarConta(persistir, 'email@test.com');
+    }
+
+    public static Account criarConta(Boolean persistir, String email) {
         
         Account acc = new Account();
         acc.Name = 'Test Account';
         acc.Data_de_Nascimento__c = Date.valueOf('1990-01-01');
         acc.Tipo_do_Documento__c = 'CPF';
         acc.Numero_do_Documento_1__c = '47275101033';
-        acc.Email__c = 'email@test.com';
+        acc.Email__c = email;
         acc.Phone = '1154430348';
         acc.Extensao__c = '674643';
         acc.Celular__c = '11990029002';
