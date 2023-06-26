@@ -10,14 +10,13 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Asset</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
-		<name>Flow</name>
+		<members>Case-Layout de página - Caso - Cancelamento de assinatura - Padrão</members>
+		<members>Case-Layout de página - Caso - Cobrança - Padrão</members>
+		<members>Case-Layout de página - Caso - Manutenção de assinatura - Padrão</members>
+		<members>Case-Layout de página - Caso - Ouvidoria - Padrão</members>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<members>Case-Layout de página - Caso - Retenção - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>

@@ -140,6 +140,19 @@ public class Log {
         salvar();
     }
 
+    public void excecao(Exception ex, Account conta) {
+        this.log = new Log__c();
+        setTipo(LogTipo.EXCECAO);
+
+        if(ex != null) {
+            log.Excecao__c = 'Message:' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString();
+            log.Conta__c = conta.Id;
+        }
+
+        this.logs.add(this.log);
+        salvar();
+    }
+
     public void excecao(Exception ex, SBQQ__Subscription__c assinatura) {
         this.log = new Log__c();
         setTipo(LogTipo.EXCECAO);
