@@ -10,8 +10,8 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Asset</members>
-		<name>CustomObject</name>
+		<members>Asset.Manutencao_temporaria__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
