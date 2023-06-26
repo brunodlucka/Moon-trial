@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manutencao_temporaria__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>09/06/23 - Rafaela Silva - Campo para Identificação de ativos cancelados temporariamente.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Identificação de ativos cancelados temporariamente.</inlineHelpText>
+    <label>Manutenção temporária</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
