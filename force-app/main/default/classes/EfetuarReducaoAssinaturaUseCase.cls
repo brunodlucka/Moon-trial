@@ -158,13 +158,12 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     private void cancelarAssets() {
         List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
-        List<Asset> assets = this.assetRepo.obterPor(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
+        List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
 
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
-            if(parametros.tipoReducao == REDUCAO_TEMPORARIA){
-                asset.Manutencao_temporaria__c = true;
-            }
+            asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;   
+            asset.Manutencao_temporaria__c = true;
+       
         }
 
         this.assetRepo.atualizar(assets);
