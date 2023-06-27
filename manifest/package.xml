@@ -9,6 +9,7 @@
         <members>FinalizacaoAutomaticaCaseSchedulerTest</members>
         <members>WebHookFaturaCanceladaUseCase</members>
         <members>WebHookFaturaCanceladaUseCaseTest</members>
+        <members>ConfiguracaoEmpresaUtils</members>
         <name>ApexClass</name>
     </types>
     <types>
