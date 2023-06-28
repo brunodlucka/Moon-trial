@@ -1,6 +1,5 @@
 public class CobrancaVindiCallout extends BaseCallOut {
-    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+status!=paid';
-    public static final String BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO = 'bank_slip';
+    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+due_at>={1}';
 
     private Log log;
 
@@ -8,8 +7,9 @@ public class CobrancaVindiCallout extends BaseCallOut {
         this.log = new Log();
     }
 
-    public ChargeResponse consultarCobrancaPor(String CustomerIdVindi) {
-        String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi});
+    public ChargeResponse consultarCobrancaPor(String CustomerIdVindi, Date dataVencimento) {
+        String paramDataVencimento = dataVencimento.format();
+        String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi, paramDataVencimento});
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', parametro1);
 
@@ -119,6 +119,16 @@ public class CobrancaVindiCallout extends BaseCallOut {
 
         public Boolean naoTemCobrancas () {
             return charges.size() == 0;
+        }
+
+        public Integer quantidadeDeFaturasEmAberto() {
+            Integer qtd = 0;
+            for (Charge fatura : charges) {
+                if (fatura.status != 'paid') {
+                    qtd++;
+                }
+            }
+            return qtd;
         }
     }
 

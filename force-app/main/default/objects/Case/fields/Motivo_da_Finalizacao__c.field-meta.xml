@@ -23,6 +23,11 @@
                 <default>false</default>
                 <label>Inatividade</label>
             </value>
+            <value>
+                <fullName>Cancelamento involuntário</fullName>
+                <default>false</default>
+                <label>Cancelamento involuntário</label>
+            </value>            
         </valueSetDefinition>
     </valueSet>
 </CustomField>

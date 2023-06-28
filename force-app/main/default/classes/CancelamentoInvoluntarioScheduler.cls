@@ -1,5 +1,4 @@
 global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sObject>, Database.AllowsCallouts, Schedulable {
-    ContratoPaiRepository contratoPaiRepo = new ContratoPaiRepository();
     CaseRepository caseRepo = new CaseRepository();
     AccountRepository accRepo = new AccountRepository();
     SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
@@ -14,7 +13,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
     public List<Contrato_Pai__c> start(Database.BatchableContext bc) {        
         System.debug('iniciando batch...');
-        List<Contrato_Pai__c> contratosInadimplentes = this.contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
+        List<Contrato_Pai__c> contratosInadimplentes = new ContratoPaiRepository().obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.debug('contratos: ' + contratosInadimplentes);
         return contratosInadimplentes;
     }
@@ -31,13 +30,23 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         montarMapas(contratosInadimplentes);
 
         for (Account conta : this.contaPorIdMap.values()) {
+            List<SBQQ__Subscription__c> assinaturasConta = this.assinaturasPorContaMap.get(conta.Id);
+            if (assinaturasConta == null) { assinaturasConta = new List<SBQQ__Subscription__c>(); }
+
+            System.debug('execute conta: ' + conta);
+            System.debug('execute conta assinaturas size: ' + assinaturasConta.size());
+            
             try {
                 List<Case> casosInadimplentes = this.casosPorContaMap.get(conta.Id);
     
+                if (casosInadimplentes == null) { continue; }
+
+                Date dataVencimentoMaisAntiga = casosInadimplentes[0].Vencimento_da_fatura__c;
+
                 if (!atingiuLimiteDeCasosDeCobrancaEmAberto(casosInadimplentes)) { continue; }
                 if (!atingiuLimiteVencimentoPrimeiraCobranca(casosInadimplentes)) { continue; }
 
-                CobrancaVindiCallout.ChargeResponse resposta = this.cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c);
+                CobrancaVindiCallout.ChargeResponse resposta = this.cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c, dataVencimentoMaisAntiga);
 
                 if (!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)) {
                     List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
@@ -61,12 +70,18 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         List<SBQQ__Subscription__c> assinaturasPorConta = this.assinaturasPorContaMap.get(conta.Id);
         List<CancelamentoInvoluntarioUseCase.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta, contratoPai, casoCancelamento);
         
-        System.debug('conta cancelamento invol: ' + conta);
-        System.debug('parametrosDeCancelamento: ' + parametrosDeCancelamento);
+        System.debug('cancelar contaCancelamentoInvol: ' + conta);
+        System.debug('cancelar parametrosDeCancelamento: ' + parametrosDeCancelamento);
 
         SBQQ.TriggerControl.disable();  //Desabilita as triggers padrao do CPQ que não temos acesso.
         try {
             new CancelamentoInvoluntarioUseCase(parametrosDeCancelamento, casoCancelamento, conta.Id).iniciar();
+
+            // se o caso involuntario possuir ID gerado, encerra os casos de cobrança manual
+            if (casoCancelamento.Id != null) {
+                List<Case> casosParaFinalizar = this.casosPorContaMap.get(conta.Id);
+                fecharCasos(casosParaFinalizar);
+            }
         } 
         catch (Exception ex) {
             SBQQ.TriggerControl.enable();
@@ -88,20 +103,13 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             param.casoId = casoCancelemento.Id;
             param.diariasUtilizadas = (Integer)assinatura.DiariasUtilizadas__c;
             param.multaNaoCompensatoria = resultado.multaNaoCompensatoria;
-            param.multaPermanenciaMinima = resultado.multaPermanenciaMinima;
             param.valorPago = resultado.valorPago;
             param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
             param.saldoFinal = resultado.saldoFinal;
             param.numAssinaturasAtivas = contadorDeAssinaturaAtiva;
-            param.multaAdesao = resultado.multaAdesao;
             param.debitosPendentes = resultado.debitosPendentes;
             param.idsMultasEmAberto = resultado.idsMultasEmAberto;
-            if(isUltimaAssinaturaAtiva(contadorDeAssinaturaAtiva)){
-                param.cancelamentoTotalOuParcial = 'Total';
-            }else{
-                param.cancelamentoTotalOuParcial = 'Parcial';
-            }
-            contadorDeAssinaturaAtiva = contadorDeAssinaturaAtiva-1;
+
             listaDeEstruturaCancelemnto.add(param);
         }
         return listaDeEstruturaCancelemnto;
@@ -109,6 +117,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     
     private CalculadoraValoresAssinaturaUseCase.Resultado calcularMultas(SBQQ__Subscription__c assinatura, Integer diasAlterados, Integer numAssinaturasAtivas, Date dataAtivacaoContratoPai){
 
+        System.debug('calcularMultas assinaturaId: ' + assinatura.Id);
         String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         String produtoVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
         AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
@@ -116,12 +125,9 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
         CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, diasAlterados, productItem.cycles, numAssinaturasAtivas, dataAtivacaoContratoPai);
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
+        System.debug('calcularMultas resultado: ' + resultado);
         return resultado;
     }        
-    
-    private Boolean isUltimaAssinaturaAtiva(Integer contadorDeAssinaturaAtiva){
-        return contadorDeAssinaturaAtiva == 1;
-    }
 
     private Case criarCasoInvoluntario(Account conta){
         ContactRepository contatoRepo = new ContactRepository();
@@ -189,31 +195,32 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     }   
 
     private Boolean atingiuLimiteDeCasosDeCobrancaEmAberto(List<Case> casosInadimplentes) {
-        return casosInadimplentes.size() == ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
+        return casosInadimplentes.size() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
     }
 
     private Boolean atingiuLimiteDeFaturasEmAbertoNaVindi(CobrancaVindiCallout.ChargeResponse resposta) {
-        return resposta.charges.size() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
+        return resposta.quantidadeDeFaturasEmAberto() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
     }
 
     private List<Case> procurarCasosComFaturaPagaNaVindi(CobrancaVindiCallout.ChargeResponse resposta, List<Case> casosInadimplentes) {
         List<Case> casosComFaturaPaga = new List<Case>();
         for (Case caso : casosInadimplentes) {
-            Boolean encontrouFaturaDoCaso = false;
             for (CobrancaVindiCallout.Charge charge : resposta.charges) {
-                if (caso.Id_Fatura_Vindi__c == String.valueOf(charge.bill.id)) { encontrouFaturaDoCaso = true; break; }
+                if (caso.Id_Fatura_Vindi__c == String.valueOf(charge.bill.id) && charge.status == 'paid') { 
+                    casosComFaturaPaga.add(caso);
+                    break;
+                }
             }
-
-            if (!encontrouFaturaDoCaso) { casosComFaturaPaga.add(caso); }
         }
         return casosComFaturaPaga;
     }
 
-    private void fecharCasos(List<Case> casosComFaturaPaga) {
+    private void fecharCasos(List<Case> casosParaFinalizar) {
         List<Case> casosFinalizados = new List<Case>();
-        for (Case casoComFaturaPaga : casosComFaturaPaga) {
-            casoComFaturaPaga.Status = CasePickListsValues.FINALIZADO;
-            casosFinalizados.add(casoComFaturaPaga);
+        for (Case caso : casosParaFinalizar) {
+            caso.Status = CasePickListsValues.FINALIZADO;
+            caso.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO;
+            casosFinalizados.add(caso);
         }
 
         this.caseRepo.atualizar(casosFinalizados);

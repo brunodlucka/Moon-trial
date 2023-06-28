@@ -15,29 +15,30 @@ public class CartaDeCreditoTriggerHandler {
         Map<Id, Case> casoPorCarta = new Map<Id, Case>(caseRepo.obterPorIds(ids));
 
         System.debug('CARTADECREDITOTRIGGER: onAfterInsert init ');
-        CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoSAPUseCase = new CriarCartaDeCreditoSAPUseCase(
-            new CartaDeCreditoRepository(),
-            new CriarCartaDeCreditoSAPCallout(log),
-            new ReconciliacaoSAPCallOut(log),
-            log
-        );
 
         Map<Id,Carta_de_Credito__c> novoMapaCartas = new Map<Id,Carta_de_Credito__c>();
 
         for(Carta_de_Credito__c carta : cartasDeCredito) {
+            novoMapaCartas.put(carta.Id, carta);
             Case caso = casoPorCarta.get(carta.Caso__c);
             System.debug('caso.Assunto__r.Id_externo__c' + caso.Assunto__r.Id_externo__c);
             if(caso.Assunto__r.Id_externo__c != 'AS-0089') {
                 cartas.add(carta);
-                novoMapaCartas.put(carta.Id, carta);
             }
         }
 
-        criarCartaDeCreditoSAPUseCase.executar(cartas);
+        if (!cartas.isEmpty()) {
+            CriarCartaDeCreditoSAPUseCase criarCartaDeCreditoSAPUseCase = new CriarCartaDeCreditoSAPUseCase(
+                new CartaDeCreditoRepository(),
+                new CriarCartaDeCreditoSAPCallout(log),
+                new ReconciliacaoSAPCallOut(log),
+                log
+            );
 
+            criarCartaDeCreditoSAPUseCase.executar(cartas);
+        }
 
         CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(novoMapaCartas);
-
         cartaCreditoPdfUseCase.executar();
     }
 }

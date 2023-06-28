@@ -82,6 +82,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public interface CorpoDaRespostaInterface {
         Integer obterDocEntry ();
+        Integer obterDocNum ();
         Integer obterTransNum ();
     }
 
@@ -119,11 +120,16 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public class CorpoDaResposta implements CorpoDaRespostaInterface {
         public Integer DocEntry;
+        public Integer DocNum;
         public Integer TransNum;
 
         public Integer obterDocEntry () {
             return DocEntry;
         }
+
+        public Integer obterDocNum () {
+            return DocNum;
+        }     
 
         public Integer obterTransNum () {
             return TransNum;

@@ -95,4 +95,45 @@ public class CartaDeCreditoRepository extends AbstractRepository {
             FROM Carta_de_Credito__c WHERE Id IN :ids
         ];
     }
+
+    public List<Carta_de_Credito__c> obterPorIds (Set<Id> ids) {
+        return [
+            SELECT Id,
+                Origem__c,
+                DocEntry_SAP__c,
+                Valor_inicial__c,
+                Valor_resgatado__c,
+                Valor_disponivel__c,
+                Data_de_emissao__c,
+                Data_de_validade__c,
+                ReconcileAmount_SAP__c,
+                Conta__r.Name, 
+                Conta__r.Id_SAP__c,
+                Conta__r.BillingCity,
+                Conta__r.BillingStreet,
+                Conta__r.BillingState,
+                Conta__r.BillingPostalCode,
+                Conta__r.Celular__c,
+                Conta__r.Id_Vindi__c,
+                Conta__r.Numero_do_Documento_2__c,
+                Caso__r.Assinatura__r.UnitPrice_SAP__c,
+                Caso__r.Valor_Pago_Assinaturas_Canceladas__c,
+                Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                Caso__r.Assinatura__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
+                Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                Caso__r.Assinatura_Gerada__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
+                AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.DocEntry__c,
+                AssinaturaCancelada__r.SBQQ__OriginalQuoteLine__r.TransNum__c,
+                AssinaturaCancelada__r.Valor_Total_Liquido_da_Assinatura__c,
+                Valor_pago__c,
+                DocEntry_para_diarias_utilzadas__c,
+                TransNum_para_diarias_utilzadas__c,
+                Valor_total_multas__c,
+                Valor_diarias_utilizadas__c,
+                DocEntry_para_multa__c,
+                TransNum_para_multa__c
+
+            FROM Carta_de_Credito__c WHERE Id IN :ids
+        ];
+    }
 }

@@ -99,6 +99,7 @@ public class ContratoPaiRepository extends AbstractRepository {
                     Isento_Taxa_Adesao__c
                 FROM Contrato_Pai__c
                 WHERE  Contador_de_casos_de_inadimplencia__c =: limiteDeCobranca
+                AND Id = 'a1N8B000000dmZxUAI'
                 AND Status__c !=: ContratoPaiPickListsValues.CANCELADO];
 
     }
