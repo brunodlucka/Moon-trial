@@ -208,7 +208,7 @@ public class ConverterDiariasUseCase {
 
         public void converterDa(List<SBQQ__Subscription__c> assinaturas) {
             List<String> assinaturasIds = obterAssinaturasIds(assinaturas);
-            List<Asset> assets = this.assetRepo.obterPor(assinaturasIds, new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.EM_CONVERSAO});
+            List<Asset> assets = this.assetRepo.obterPor(assinaturasIds, new List<String>{AssetPickListsValues.DISPONIVEL});
             if(assets.isEmpty()) {
                 this.naoPossuiDiariasDisponiveis = true;
                 return;
