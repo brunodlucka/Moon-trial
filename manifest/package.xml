@@ -19,5 +19,14 @@
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Financeiro</members>
+		<members>Account-Layout de página - Conta - Gestão atendimento</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
+	</types>
 	<version>55.0</version>
 </Package>
