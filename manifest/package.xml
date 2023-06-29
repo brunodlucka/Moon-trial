@@ -8,5 +8,9 @@
 		<members>Opportunity.Retorno_Vindi__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>Oportunidade_Padrao</members>
+		<name>PathAssistant</name>
+	</types>
 	<version>55.0</version>
 </Package>
