@@ -22,6 +22,7 @@ public class WebHookFaturaVerificacaoRejeitadaUseCase implements IWebHookActionU
                 opportunity.IdVindiFatura__c = null;
                 opportunity.Epoch_Vindi_Fatura__c = null;
                 opportunity.Bypass_Validacao__c = true;
+                opportunity.Retorno_Vindi__c = data.charge.last_transaction.gateway_message;
                 this.opportunityRepo.atualizar(opportunity);
             }
         }
