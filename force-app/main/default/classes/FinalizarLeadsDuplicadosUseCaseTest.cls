@@ -1,7 +1,7 @@
 @isTest
 public class FinalizarLeadsDuplicadosUseCaseTest {
 
-    @isTest static void atualizaOportunidadeDadosClearSaleSucesso() {
+    @isTest static void deveFinalizarLeadsAbertosQuandoInsereOportunidadeDoSite() {
 
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Oportunidade_Trigger__c = true;

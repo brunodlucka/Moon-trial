@@ -9,7 +9,6 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
     <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
-        <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>

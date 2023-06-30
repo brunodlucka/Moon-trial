@@ -3,12 +3,16 @@ public class FinalizarLeadsDuplicadosUseCase {
     public Map<Id, Opportunity> oldRecordMap;
     public List<Opportunity> newRecordList;
     private UserRepository userRepository;
+    private OpportunityRepository opportunityRepository;
+    private LeadRepository leadRepository;
     private User usuarioIntegracao;
 
     public FinalizarLeadsDuplicadosUseCase(Map<Id,Opportunity> oldRecordMap, List<Opportunity> newRecordList) {
         this.oldRecordMap = oldRecordMap;
         this.newRecordList = newRecordList;
         this.userRepository = new UserRepository();
+        this.opportunityRepository = new OpportunityRepository();
+        this.leadRepository = new LeadRepository();
     }
 
     public void executar() {
@@ -29,20 +33,10 @@ public class FinalizarLeadsDuplicadosUseCase {
     }
 
     public void tratarLeadsAbertos(Opportunity opt) {
-        Opportunity opEmail = [select Account.Email__c  from Opportunity where Id =: opt.Id].get(0);
+        String opEmail = opportunityRepository.obterEmailDaOportunidade(opt.Id);
 
         System.debug('FinalizarLeadsDuplicadosUseCase:tratarLeadsAbertos json = '+JSON.serialize(opEmail));
-        List<Lead> leads = [SELECT 
-                            Id, 
-                            Name, 
-                            Email, 
-                            Status,
-                            Proprietario_do_Lead__c,
-                            Motivo_do_Insucesso__c
-                        FROM Lead 
-                        WHERE 
-                            Email =: opEmail.Account.Email__c
-                            and Status !=: 'Fechado - Convertido'];
+        List<Lead> leads = leadRepository.obterLeadsAbertosParaOEmail(opEmail);
 
         System.debug('FinalizarLeadsDuplicadosUseCase:tratarLeadsAbertos = leads size = '+ leads.size());
 
