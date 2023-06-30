@@ -24,6 +24,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
                 if(parcela.criada()){
                     linha.DocEntry_Parcela_Unica_Diaria_Utilizada__c = parcela.DocEntry;
                     linha.TransNum_Parcela_Unica_Diaria_Utilizada__c = parcela.TransNum;
+                    entrada.DocNum_Parcela_Unica_Diaria_Utilizada = parcela.DocNum;
                 }
             }
 
@@ -99,5 +100,6 @@ public class GerarParcelaDiariasUtilizadasUseCase {
         public List<SBQQ__QuoteLine__c> linhas;
         public SBQQ__Subscription__c assinatura;
         public Case casoCancelamento;
+        public String DocNum_Parcela_Unica_Diaria_Utilizada; // utilizado para alimentar o Item de manutenção de diárias utilizadas
     }
 }

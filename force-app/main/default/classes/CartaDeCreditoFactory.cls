@@ -22,15 +22,12 @@ public class CartaDeCreditoFactory {
         cartaDeCredito.Valor_pago__c = parametros.valorPago;
         cartaDeCredito.Valor_total_multas__c = parametros.totalMultas.setScale(2);
         cartaDeCredito.Valor_diarias_utilizadas__c = parametros.valorDiariasUtilizadas;
-        cartaDeCredito.Data_de_emissao__c = System.today();
-        cartaDeCredito.Criado_No_SAP__c = false;
         return cartaDeCredito;
     }
 
     public Carta_de_Credito__c criarCartaDeCreditoParaCancelamentoCredito(ParametrosCartaDeCredito parametros) {
         criarCartaDeCreditoParaCancelamento(parametros);
         cartaDeCredito.Valor_inicial__c = parametros.saldo;
-        cartaDeCredito.Criado_No_SAP__c = false;
         return cartaDeCredito;
     }
 
