@@ -5,5 +5,13 @@
 		<members>Pagina_de_registro_Oportunidade_Parceiro</members>
 		<name>FlexiPage</name>
 	</types>
+	<types>
+		<members>Oportunidade_Reenviar_para_Validacao_de_dados_bancarios</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Opportunity.Reenviar_para_validacao</members>
+		<name>QuickAction</name>
+	</types>
 	<version>55.0</version>
 </Package>

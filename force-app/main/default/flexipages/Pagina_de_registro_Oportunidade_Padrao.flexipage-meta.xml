@@ -68,6 +68,22 @@
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Opportunity.Reenviar_para_validacao</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.StageName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Pendente</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Tipo_de_Pendencia__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Validação de Dados Bancários</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
