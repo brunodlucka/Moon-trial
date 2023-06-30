@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_Compacto_Ativo_Padr_o</fullName>
+    <fields>Name</fields>
+    <fields>Status</fields>
+    <fields>AccountId</fields>
+    <fields>Product2Id</fields>
+    <fields>SBQQ__CurrentSubscription__c</fields>
+    <fields>Data_Validade_Inicio__c</fields>
+    <fields>Data_Validade_Fim__c</fields>
+    <label>Layout Compacto Ativo - Padrão</label>
+</CompactLayout>
