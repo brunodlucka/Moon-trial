@@ -226,7 +226,7 @@ public class CobrancaVindiCalloutTest {
 
         Test.startTest();
         CobrancaVindiCallout vindiCallOut = new CobrancaVindiCallout();
-        CobrancaVindiCallout.ChargeResponse chargeResponse = vindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c);
+        CobrancaVindiCallout.ChargeResponse chargeResponse = vindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c, Date.today());
         vindiCallOut.salvarLogs();
         Test.stopTest();
         
