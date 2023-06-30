@@ -128,6 +128,7 @@ public class CaseRepository extends AbstractRepository {
     }
 
     public List<Case> obterCasosInativosAMaisDe5DiasParaFinalizacao() {
+        Date dataCorteInativos = Date.today().addDays(-ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso());
         return [SELECT Id,
                         CaseNumber,
                         Protocolo__r.Name,
@@ -142,7 +143,7 @@ public class CaseRepository extends AbstractRepository {
                         Motivo_da_finalizacao__c,
                         LastModifiedDate 
                 FROM Case
-                WHERE LastModifiedDate <=: Date.today().addDays(-ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso())
+                WHERE LastModifiedDate <=: dataCorteInativos
                     AND Status !=: CasePickListsValues.FINALIZADO 
                     AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
                     AND Assunto__r.Name !=: CasePickListsValues.ASSUNTO_COBRANCA_MANUAL];
