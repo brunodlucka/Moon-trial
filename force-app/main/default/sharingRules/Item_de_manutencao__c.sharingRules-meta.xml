@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Item_de_manutencao_Usuario_integracao_Acesso_de_leitura_gravacao</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>26/06/2023 - Léo Araujo
+Essa regra de compartilhamento fornece acesso de leitura/gravação dos registros de &quot;Item de manutenção&quot; aos usuários atribuídos ao papel &quot;Admin&quot;, notadamente ao usuário &quot;Usuário integração&quot;.</description>
+        <label>Item de manutenção - Usuário integração - Acesso de leitura/gravação</label>
+        <sharedTo>
+            <role>Admin</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
