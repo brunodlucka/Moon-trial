@@ -1,26 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>FinalizarLeadsDuplicadosUseCase</members>
-		<members>FinalizarLeadsDuplicadosUseCaseTest</members>
-		<members>LeadPickListsValues</members>
-        <members>LeadPickListsValuesTest</members>
-        <members>LeadRepository</members>
-        <members>LeadRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-        <members>OpportunityRepository</members>
-        <members>OpportunityRepositoryTest</members>
-		<members>TestUtils</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>MontrealUseCase</members>
-        <members>MontrealRepository</members>
-		<name>ApexTestSuite</name>
-	</types>
-    <types>
-		<members>Lead.Motivo_do_Insucesso__c</members>
-		<name>CustomField</name>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Financeiro</members>
+		<members>Account-Layout de página - Conta - Gestão atendimento</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
