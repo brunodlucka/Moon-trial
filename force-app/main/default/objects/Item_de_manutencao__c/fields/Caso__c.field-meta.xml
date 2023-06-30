@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Caso__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>25/06/2023 - Léo Araujo
+Indica o caso de manutenção de assinaturas responsável por criar esse registro,</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica o caso de manutenção de assinaturas responsável por criar esse registro</inlineHelpText>
+    <label>Caso</label>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Itens de manutenção</relationshipLabel>
+    <relationshipName>Contas_correntes</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
