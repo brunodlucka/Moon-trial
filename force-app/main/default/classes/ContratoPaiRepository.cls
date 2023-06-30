@@ -100,6 +100,5 @@ public class ContratoPaiRepository extends AbstractRepository {
                 FROM Contrato_Pai__c
                 WHERE  Contador_de_casos_de_inadimplencia__c =: limiteDeCobranca
                 AND Status__c !=: ContratoPaiPickListsValues.CANCELADO];
-
     }
 }

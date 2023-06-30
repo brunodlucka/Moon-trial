@@ -1,23 +1,100 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
-		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
-		<members>EfetuarReducaoAssinaturaUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoInvoluntarioUseCase</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoRepository</members>
+		<members>CartaDeCreditoRepositoryTest</members>
+		<members>CartaDeCreditoTriggerHandler</members>
+		<members>CartaDeCreditoTriggerHandlerTest</members>
+		<members>CasePickListsValues</members>
+		<members>CasePickListsValuesTest</members>
+		<members>CobrancaVindiCallout</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>CriarCartaDeCreditoSAPCallout</members>
+		<members>CriarCartaDeCreditoSAPCalloutTest</members>
+		<members>CriarCartaDeCreditoSAPUseCaseFixtures</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>GerarParcelaDiariasUtilizadasUseCase</members>
+		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
+		<members>ItemDeManutencaoGerarCCSAPUseCase</members>
+		<members>ItemDeManutencaoGerarCCSAPUseCaseTest</members>
+		<members>ItemDeManutencaoRepository</members>
+		<members>ItemDeManutencaoRepositoryTest</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<members>ItemDeManutencaoTriggerHandler</members>
+		<members>ItemDeManutencaoTriggerHandlerTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>ReconciliacaoSAPCallOut</members>
+		<members>ReconciliacaoSAPCallOutTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Asset.Manutencao_temporaria__c</members>
+		<members>ItemDeManutencaoTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Case.Motivo_da_finalizacao__c</members>
+		<members>Item_de_manutencao__c.Assinatura__c</members>
+		<members>Item_de_manutencao__c.Assinatura_reconciliada__c</members>
+		<members>Item_de_manutencao__c.Caso__c</members>
+		<members>Item_de_manutencao__c.Conta__c</members>
+		<members>Item_de_manutencao__c.Diarias_utilizadas_reconciliadas__c</members>
+		<members>Item_de_manutencao__c.DocEntry__c</members>
+		<members>Item_de_manutencao__c.DocEntry_primario__c</members>
+		<members>Item_de_manutencao__c.DocEntry_secundario__c</members>
+		<members>Item_de_manutencao__c.DocNum__c</members>
+		<members>Item_de_manutencao__c.DocNum_primario__c</members>
+		<members>Item_de_manutencao__c.DocNum_secundario__c</members>
+		<members>Item_de_manutencao__c.Multa_nao_compensatoria_reconciliada__c</members>
+		<members>Item_de_manutencao__c.TransNum__c</members>
+		<members>Item_de_manutencao__c.TransNum_primario__c</members>
+		<members>Item_de_manutencao__c.TransNum_secundario__c</members>
+		<members>Item_de_manutencao__c.Valor__c</members>
+		<members>Item_de_manutencao__c.Valor_primario__c</members>
+		<members>Item_de_manutencao__c.Valor_secundario__c</members>
+		<members>SBQQ__Subscription__c.Caso_de_cancelamento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</members>
-		<name>Flow</name>
+		<members>Item_de_manutencao__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<members>Pagina_de_registro_Inscricao_Padrao</members>
+		<members>Pagina_de_registro_Item_de_manutencao_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Case-Layout de página - Caso - Cancelamento de assinatura - Padrão</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Multas e diárias utilizadas - Admin</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Multas e diárias utilizadas - Padrão</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Valores pagos - Admin</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Valores pagos - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c.Diarias_utilizadas</members>
+		<members>Item_de_manutencao__c.Multa_nao_compensatoria</members>
+		<members>Item_de_manutencao__c.Valores_pagos</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>Item_de_manutencao__c</members>
+		<name>SharingRules</name>
 	</types>
 	<version>55.0</version>
 </Package>

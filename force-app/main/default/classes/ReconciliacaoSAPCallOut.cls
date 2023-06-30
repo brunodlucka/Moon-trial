@@ -4,6 +4,7 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
 
     public interface CalloutInterface {
         void criar (ComandoInterface comando);
+        Boolean criarComRetorno (ComandoInterface comando);
     }
 
     public ReconciliacaoSAPCallOut(Log log) {
@@ -57,6 +58,21 @@ public class ReconciliacaoSAPCallOut extends BaseCallOut implements CalloutInter
         HttpRequest request = builder.getHttpRequest();
 
         this.log.add(request, response, LogTipo.INTEGRACAO_SAP);
+    }
+
+    public Boolean criarComRetorno(ComandoInterface comando) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarReconciliacaoSAP')
+            .setBody(JSON.serialize(montarCorpo(comando)))
+            .setHeader(montarCabecalho())
+            .send();
+
+        HttpRequest request = builder.getHttpRequest();
+
+        this.log.add(request, response, LogTipo.INTEGRACAO_SAP);        
+
+        return sucesso();
     }
 
     public interface ComandoInterface {
