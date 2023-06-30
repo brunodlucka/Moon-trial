@@ -1,5 +1,5 @@
 public class CobrancaVindiCallout extends BaseCallOut {
-    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+due_at>={1}';
+    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+due_at%20%3E%3D%20{1}';
 
     private Log log;
 
@@ -8,7 +8,7 @@ public class CobrancaVindiCallout extends BaseCallOut {
     }
 
     public ChargeResponse consultarCobrancaPor(String CustomerIdVindi, Date dataVencimento) {
-        String paramDataVencimento = dataVencimento.format();
+        String paramDataVencimento = formatarData(dataVencimento);
         String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi, paramDataVencimento});
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', parametro1);
@@ -65,6 +65,14 @@ public class CobrancaVindiCallout extends BaseCallOut {
         ChargeResponse chargeResponse = (ChargeResponse)JSON.deserialize(response.getBody(), ChargeResponse.class);
 
         return chargeResponse;
+    }
+
+    public static String formatarData(Date data) {
+        String dia = String.valueOf(data.day()).leftPad(2, '0');
+        String mes = String.valueOf(data.month()).leftPad(2, '0');
+        String ano = String.valueOf(data.year());
+
+        return ano + '-' + mes + '-' + dia;
     }
 
     private static String escaparParametroDaRequisicao (String parametro) {

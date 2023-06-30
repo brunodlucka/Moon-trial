@@ -35,6 +35,7 @@ public class CancelamentoInvoluntarioUseCase {
     Boolean clienteTemPedidoAbertoSAP;
     List<SBQQ__Subscription__c> listaAssinaturas;
     List<Item_de_manutencao__c> listaItemDeManut;
+    Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas;
 
     public CancelamentoInvoluntarioUseCase(List<ParametrosProcesso> parametros, Case casoInvoluntario, Id accountId) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
@@ -72,6 +73,7 @@ public class CancelamentoInvoluntarioUseCase {
         this.clienteTemPedidoAbertoSAP = false;
         this.listaAssinaturas = new List<SBQQ__Subscription__c>();
         this.listaItemDeManut = new List<Item_de_manutencao__c>();
+        this.mapContratoFilhoAssinaturas = new Map<Id, List<SBQQ__Subscription__c>>();
     }
 
     public void iniciar() {
@@ -103,6 +105,8 @@ public class CancelamentoInvoluntarioUseCase {
                 Contract contratoFilho = contratoPorIdMap.get(assinatura.SBQQ__Contract__c);
                 SBQQ__Quote__c cotacao = cotacaoPorIdMap.get(contratoFilho.SBQQ__Quote__c);
                 SBQQ__QuoteLine__c linhaParcela = linhaDeCotacaoPorIdMap.get(assinatura.SBQQ__QuoteLine__c);
+
+                this.listaAssinaturas.add(assinatura);
     
                 realizarOperacoesSAP(assinatura, contratoFilho, conta, parametros, linhaParcela, this.casoInvoluntario, linhaMulta);
                 System.debug('realizou operacoes SAP para a assinatura: ' + assinatura.Id);
@@ -142,7 +146,16 @@ public class CancelamentoInvoluntarioUseCase {
         Map<Id, SBQQ__Subscription__c> assinaturaPorIdMap = new Map<Id, SBQQ__Subscription__c>();
         for(SBQQ__Subscription__c assinatura : assinaturas) {
             assinaturaPorIdMap.put(assinatura.Id, assinatura);
+
+            // preenche mapa de contrato filho com suas respectivas assinaturas
+            if (this.mapContratoFilhoAssinaturas.get(assinatura.SBQQ__Contract__c) == null) {
+                this.mapContratoFilhoAssinaturas.put(assinatura.SBQQ__Contract__c, new List<SBQQ__Subscription__c> { assinatura });
+            } else {
+                this.mapContratoFilhoAssinaturas.get(assinatura.SBQQ__Contract__c).add(assinatura);
+            }
         }
+
+        System.debug('preencherMapaDeAssinaturaPorId mapContratoFilhoAssinaturas: ' + this.mapContratoFilhoAssinaturas);
 
         return assinaturaPorIdMap;
     }
@@ -230,8 +243,8 @@ public class CancelamentoInvoluntarioUseCase {
     }
 
     private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contratoFilho, Contrato_Pai__c contratoPai, Account conta, ParametrosProcesso parametros, SBQQ__Quote__c cotacao, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela) {
-        List<SBQQ__Subscription__c> assinaturas = subscriptionRepo.obterDoContratoFilho(contratoFilho.Id);
-
+        List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
+        
         criarItensDeManutencao(assinatura, parametros, linhaMulta, linhaParcela);
         cancelarAssinatura(assinatura, parametros);
         cancelarAtivos(assinatura);
@@ -294,16 +307,20 @@ public class CancelamentoInvoluntarioUseCase {
     }
 
     private void cancelarAssinatura(SBQQ__Subscription__c assinatura, ParametrosProcesso parametros) {
-        String statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
+        for (SBQQ__Subscription__c assinaturaCancelada : this.listaAssinaturas) {
+            if (assinaturaCancelada.Id == assinatura.Id) {
+                String statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_QUITADO_INVOLUNTARIO;
 
-        if (saldoFinalPositivo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; } 
-        else if (saldoFinalNegativo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; } 
-
-        assinatura.Status__c = statusAssinatura;
-        assinatura.Motivo_do_cancelamento__c = parametros.motivoCancelamento;
-        assinatura.Data_de_cancelamento__c = DateTime.now();
-        assinatura.Multa__c = parametros.multaNaoCompensatoria;
-        this.listaAssinaturas.add(assinatura);
+                if (saldoFinalPositivo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_CREDITO_INVOLUNTARIO; } 
+                else if (saldoFinalNegativo(parametros)) { statusAssinatura = SubscriptionPickListsValues.CANCELAMENTO_DEBITO_INVOLUNTARIO; } 
+        
+                assinaturaCancelada.Status__c = statusAssinatura;
+                assinaturaCancelada.Motivo_do_cancelamento__c = parametros.motivoCancelamento;
+                assinaturaCancelada.Data_de_cancelamento__c = DateTime.now();
+                assinaturaCancelada.Multa__c = parametros.multaNaoCompensatoria;
+                break;
+            }
+        }
     }
 
     private void cancelarAtivos(SBQQ__Subscription__c assinatura) {
@@ -320,6 +337,10 @@ public class CancelamentoInvoluntarioUseCase {
         Item_de_manutencao__c itemDefault = new Item_de_manutencao__c();
         itemDefault.Assinatura__c = assinatura.Id;
         itemDefault.Conta__c = this.accountId;
+
+        System.debug('criarItensDeManutencao linhaMulta: ' + linhaMulta);
+        System.debug('criarItensDeManutencao linhaParcela: ' + linhaParcela);
+        System.debug('criarItensDeManutencao DocNum da parcela: ' + parametros.DocNum_Parcela_Unica_Diaria_Utilizada);
 
         // Item de multa não compensatória
         if (temValorDeMulta(parametros)) {
@@ -350,6 +371,8 @@ public class CancelamentoInvoluntarioUseCase {
             itemValoresPagos.Valor_primario__c = parametros.valorPago;
             this.listaItemDeManut.add(itemValoresPagos);
         }
+
+        System.debug('criarItensDeManutencao listaItens: ' + this.listaItemDeManut);
     }
 
     private String obterTipoDeCancelamentoDoCasoInvoluntario() {
@@ -382,6 +405,7 @@ public class CancelamentoInvoluntarioUseCase {
         for (Item_de_manutencao__c item : this.listaItemDeManut) {
             item.Caso__c = this.casoInvoluntario.Id;
             this.listaAtualizacoesSalesforce.add(item);
+            System.debug('atribuirCasoInvoluntarioNosItensDeManutencao itemDeManutencao: ' + item);
         }
     }
 
@@ -444,9 +468,9 @@ public class CancelamentoInvoluntarioUseCase {
             casoInvoluntario.Vencimento_da_fatura__c = billResponse.bill.obterDataVencimento();
             casoInvoluntario.Valor_da_Fatura__c = (this.saldoFinal * -1);
             casoInvoluntario.Forma_de_pagamento__c = formaPagtoDePara.get(contratoPai.Forma_Pagamento__c);
-
-            this.assinaturaVindiCallout.deletarAssinatura(conta.Id_Assinatura_Vindi__c);
         }
+
+        this.assinaturaVindiCallout.deletarAssinatura(conta.Id_Assinatura_Vindi__c);
     }
 
     private void verificaSeClientePossuiPedidoAbertoNoSAP(Account acc) {
@@ -455,15 +479,22 @@ public class CancelamentoInvoluntarioUseCase {
     }
 
     private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
-        if(temValorDeMulta(parametros)) {
+        List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
+        
+        if (temValorDeMulta(parametros)) {
             gerarParcelaUnicaParaMulta(acc, contratoFilho, assinatura, linhaMulta, parametros);
         }
 
-        if(!this.clienteTemPedidoAbertoSAP) {
-            if(assinaturaPossuiDiariasUtilizadas(assinatura)){
+        if (!this.clienteTemPedidoAbertoSAP) {
+            if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
                 gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
             }
-            cancelarAssinaturaSAP(assinatura, contratoFilho);
+
+            System.debug('realizarOperacoesSAP isUltimaAssinaturaDoContratoFilho: ' + isUltimaAssinaturaDoContratoFilho(assinaturas));
+
+            if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
+                cancelarAssinaturaSAP(assinatura, contratoFilho);    
+            }
         }
         else {
             criarCasoSAP(acc, assinatura);

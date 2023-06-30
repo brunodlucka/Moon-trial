@@ -19,11 +19,11 @@ public class CartaDeCreditoTriggerHandler {
         Map<Id,Carta_de_Credito__c> novoMapaCartas = new Map<Id,Carta_de_Credito__c>();
 
         for(Carta_de_Credito__c carta : cartasDeCredito) {
-            novoMapaCartas.put(carta.Id, carta);
             Case caso = casoPorCarta.get(carta.Caso__c);
             System.debug('caso.Assunto__r.Id_externo__c' + caso.Assunto__r.Id_externo__c);
             if(caso.Assunto__r.Id_externo__c != 'AS-0089') {
                 cartas.add(carta);
+                novoMapaCartas.put(carta.Id, carta);
             }
         }
 
@@ -36,9 +36,9 @@ public class CartaDeCreditoTriggerHandler {
             );
 
             criarCartaDeCreditoSAPUseCase.executar(cartas);
-        }
 
-        CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(novoMapaCartas);
-        cartaCreditoPdfUseCase.executar();
+            CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(novoMapaCartas);
+            cartaCreditoPdfUseCase.executar();
+        }
     }
 }

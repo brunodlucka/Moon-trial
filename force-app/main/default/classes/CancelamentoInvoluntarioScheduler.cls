@@ -102,12 +102,12 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             param.subscriptionId = assinatura.id;
             param.casoId = casoCancelemento.Id;
             param.diariasUtilizadas = (Integer)assinatura.DiariasUtilizadas__c;
-            param.multaNaoCompensatoria = resultado.multaNaoCompensatoria;
-            param.valorPago = resultado.valorPago;
+            param.multaNaoCompensatoria = resultado.multaNaoCompensatoria.setScale(2);
+            param.valorPago = resultado.valorPago.setScale(2);
             param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
-            param.saldoFinal = resultado.saldoFinal;
+            param.saldoFinal = resultado.saldoFinal.setScale(2);
             param.numAssinaturasAtivas = contadorDeAssinaturaAtiva;
-            param.debitosPendentes = resultado.debitosPendentes;
+            param.debitosPendentes = resultado.debitosPendentes.setScale(2);
             param.idsMultasEmAberto = resultado.idsMultasEmAberto;
 
             listaDeEstruturaCancelemnto.add(param);
