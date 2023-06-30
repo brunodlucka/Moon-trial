@@ -166,4 +166,9 @@ public class OpportunityRepository extends AbstractRepository {
                     WHERE SBQQ__RenewedContract__c IN: contratosCancelados
                     AND StageName !=: OpportunityPickListsValues.FECHADOGANHO];
     }
+
+    public String obterEmailDaOportunidade(Id id){
+        Opportunity opEmail = [select Account.Email__c  from Opportunity where Id =: id].get(0);
+        return opEmail.Account.Email__c;
+    }
 }
