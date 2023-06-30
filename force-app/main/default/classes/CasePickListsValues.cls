@@ -55,13 +55,26 @@ public class CasePickListsValues {
     public static final String CLIENTE_INADIMPLENTE_EM_4_PARCELAS = 'Cliente inadimplente em 4 parcelas';
     //Motivo_do_cancelamento__c
 
-    //Motivo_da_Finalizacao__c
+    //Motivo_da_finalizacao__c
     public static final String MOTIVO_FINALIZACAO_FATURA_CANCELADA = 'Fatura cancelada';
-    //Motivo_da_Finalizacao__c
+    public static final String MOTIVO_FINALIZACAO_INATIVIDADE = 'Inatividade';
+    public static final String MOTIVO_FINALIZACAO_CANCELAMENTO_INVOLUNTARIO = 'Cancelamento involuntário';
+    //Motivo_da_finalizacao__c
 
     //Cancelamento_Parcial_ou_Total__c
     public static final String PARCIAL = 'Parcial';
     public static final String TOTAL = 'Total';
     //Cancelamento_Parcial_ou_Total__c
 
+
+    // Assunto__r.Name
+    public static final String ASSUNTO_COBRANCA_MANUAL = 'Cobrança manual';
+    public static final String ASSUNTO_ADICAO_DIARIAS = 'Adição de diárias';
+    // Assunto__r.Name
+
+    // Forma_de_pagamento__c
+    public static final String FORMA_PAGTO_BOLETO = 'Boleto';
+    public static final String FORMA_PAGTO_CARTAO_DE_CREDITO = 'Cartão de crédito';
+    public static final String FORMA_PAGTO_DEBITO_EM_CONTA = 'Débito em conta';
+    // Forma_de_pagamento__c    
 }

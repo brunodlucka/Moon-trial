@@ -53,7 +53,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public CorpoDaRespostaInterface criar (ComandoInterface comando, Integer usage) {
         CorpoDaRequisicao corpo = montarCorpoDaRequisicaoPeloComando(comando, usage);
-        
+        System.debug('CARTADECREDITOTRIGGER: requisicao para o sap: payload = ' + corpo.converterParaJSON());
         HttpRestBuilder montador = new HttpRestBuilder();
 
         montador
@@ -82,6 +82,7 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public interface CorpoDaRespostaInterface {
         Integer obterDocEntry ();
+        Integer obterDocNum ();
         Integer obterTransNum ();
     }
 
@@ -119,11 +120,16 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
 
     public class CorpoDaResposta implements CorpoDaRespostaInterface {
         public Integer DocEntry;
+        public Integer DocNum;
         public Integer TransNum;
 
         public Integer obterDocEntry () {
             return DocEntry;
         }
+
+        public Integer obterDocNum () {
+            return DocNum;
+        }     
 
         public Integer obterTransNum () {
             return TransNum;

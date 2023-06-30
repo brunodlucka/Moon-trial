@@ -25,11 +25,11 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
         insert entradasPadrao;
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
-                           linhaBasico.SBQQ__Renewal__c = false;
-                           linhaBasico.SBQQ__Existing__c = false;
+        				   linhaBasico.SBQQ__Renewal__c = false;
+        				   linhaBasico.SBQQ__Existing__c = false;
         SBQQ__QuoteLine__c linhaCompleto = TestUtils.criarLinhaDeCotacao(quote, multa, bookCompleto, 10);
-                           linhaCompleto.SBQQ__Renewal__c = false;
-                           linhaCompleto.SBQQ__Existing__c = false;
+                		   linhaCompleto.SBQQ__Renewal__c = false;
+        				   linhaCompleto.SBQQ__Existing__c = false;
         List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c>{linhaBasico, linhaCompleto};
         insert linhas;
 
@@ -37,6 +37,7 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoPadraoId, quote.Id, opp.Id);
 
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
+        //SBQQ__Subscription__c assCompleto = TestUtils.criarAssinatura(false, conta, completo, contratoFilho, linhaCompleto);
         List<SBQQ__Subscription__c> assinaturas = new List<SBQQ__Subscription__c>{assBasico};
         insert assinaturas;
         
@@ -80,7 +81,7 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
         contrato.Data_do_ultimo_vencimento__c = Date.today();
         update contrato;
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        assinatura.DiariasUtilizadas__c = 1;
+		assinatura.DiariasUtilizadas__c = 1;
         update assinatura;
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Diarias_utilizadas_reconciliadas__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>28/06/2023 - Léo Araujo
+Indica se o parcelão das diárias utilizadas foi reconciliado no SAP com o crédito primário.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica se o parcelão das diárias utilizadas foi reconciliado no SAP com o crédito primário</inlineHelpText>
+    <label>Diárias utilizadas reconciliadas</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
