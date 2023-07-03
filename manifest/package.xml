@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>Account-Layout de página - Conta - Administrador</members>
-		<members>Account-Layout de página - Conta - Financeiro</members>
-		<members>Account-Layout de página - Conta - Gestão atendimento</members>
-		<members>Account-Layout de página - Conta - Padrão</members>
-		<members>Account-Layout de página - Conta - Parceiro</members>
-		<members>Account-Layout de página - Conta - Titular</members>
-		<name>Layout</name>
-	</types>
-	<version>55.0</version>
-</Package>
+    <types>
+        <members>IntegrarAssinaturaParcelaoController</members>
+        <members>IntegrarAssinaturaParcelaoControllerTest</members> 
+        <name>ApexClass</name>
+    </types>
+    <version>55.0</version>
+</Package>  
+ 
+ 
