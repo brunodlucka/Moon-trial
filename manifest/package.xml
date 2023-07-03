@@ -1,12 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account-Layout de página - Conta - Administrador</members>
-		<members>Account-Layout de página - Conta - Financeiro</members>
-		<members>Account-Layout de página - Conta - Gestão atendimento</members>
-		<members>Account-Layout de página - Conta - Padrão</members>
-		<members>Account-Layout de página - Conta - Parceiro</members>
-		<members>Account-Layout de página - Conta - Titular</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>GerarPedidoCompraConversaoSAP</members>
+		<members>GerarPedidoCompraRessarcimentoSAP</members>
+		<members>GerarPedidoSAPAbstract</members>
+		<members>GerarPedidoVendaConversaoSAP</members>
+		<members>GerarPedidoVendaRessarcimentoSAP</members>
+		<members>GerarPedidosConversaoSAP</members>
+		<members>GerarPedidosConversaoSAPUseCase</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
+		<members>GerarPedidosRessarcimentoSAP</members>
+		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>ResgateTriggerHandler</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>Asset.DocEntry_PC__c</members>
+		<members>Asset.DocEntry__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>Resgate__c-Layout de página - Resgate - Conversão - Padrão</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Administrador</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Atendimento</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Financeiro</members>
+		<members>Resgate__c-Layout de página - Resgate - Ressarcimento - Geral</members>
 		<name>Layout</name>
 	</types>
 	<version>55.0</version>

@@ -114,10 +114,17 @@
         <fields>SBQQ__CurrentSubscription__c</fields>
         <fields>ASSET.STATUS</fields>
         <fields>Valor_de_resgate__c</fields>
+        <fields>DocEntry__c</fields>
         <relatedList>Asset.Resgate__c</relatedList>
     </relatedLists>
     <relatedLists>
         <relatedList>RelatedEntityHistoryList</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Codigo_Resposta__c</fields>
+        <fields>Endpoint__c</fields>
+        <relatedList>Log__c.Resgate__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>true</showHighlightsPanel>
@@ -125,7 +132,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00hHZ0000005Xo9</masterLabel>
+        <masterLabel>00h8B000001JaYx</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>2</sizeY>
         <summaryLayoutItems>
