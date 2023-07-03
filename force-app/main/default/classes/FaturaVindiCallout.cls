@@ -173,7 +173,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public class BillResponse implements AnteciparParcelasUseCase.EmitirFaturaNoPeriodoResponse {
-        public Bill bill {get; set;}
+        public BillExtension bill {get; set;}
         public List<BillExtension> bills { get; set; }
         public List<Error> errors { get; set; }
         public Boolean falhaNaChamada() {return errors?.size() > 0;}
@@ -202,6 +202,14 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public String installments { get; set; }
         public String amount { get; set; }        
         public String status { get; set; }
+
+        public Date obterDataVencimento() {
+            if (this.due_at != null) {
+                return this.due_at.date();
+            }
+
+            return null;
+        }
     }
 
     public class Period {

@@ -15,4 +15,5 @@
     <testClassName>GanharOportunidadeRenovacaoSchedulerTest</testClassName>
     <testClassName>BatchEmailAmenidadesHoteisTest</testClassName>
     <testClassName>BatchSincronizacaoHoteisSAPTest</testClassName>
+    <testClassName>FinalizacaoAutomaticaCaseSchedulerTest</testClassName>
 </ApexTestSuite>

@@ -121,7 +121,7 @@ public without sharing class AlterarDataReservaUseCase {
         try {
             ResgateRepository resgateRepo = new ResgateRepository();
             Resgate__c resgate = resgateRepo.obterPorId(resgateId);
-            Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate)).enviar();
+            Boolean enviadoComSucesso = new EmailDeVoucherDeReserva(new ResgateWrapper(resgate), true).enviar();
             System.debug('enviado com sucesso > ' + enviadoComSucesso);
             if(enviadoComSucesso) {
                 resgate.Data_de_envio_do_voucher__c = Datetime.now();
