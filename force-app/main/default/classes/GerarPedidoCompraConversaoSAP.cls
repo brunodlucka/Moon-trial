@@ -20,8 +20,8 @@ public class GerarPedidoCompraConversaoSAP extends GerarPedidoSAPAbstract {
 
             this.log.salvar();
 
-            if (!this.resgatesAAtualizar.isEmpty()) {
-                this.resgateRepo.atualizar(this.resgatesAAtualizar);
+            if (!this.ativosAAtualizar.isEmpty()) {
+                this.assetRepo.atualizar(this.ativosAAtualizar);
             }
         } catch (Exception ex) {
             new Log().excecao(ex, resgateDaIteracao);

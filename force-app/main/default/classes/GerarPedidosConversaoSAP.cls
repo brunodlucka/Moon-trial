@@ -38,6 +38,7 @@ public class GerarPedidosConversaoSAP extends GerarPedidoSAPAbstract {
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
         Set<Id> assinaturaIdsPV = obterAssinaturaIdsParaGerarPV(diariasUtilizadas);
         Set<Id> assinaturaIdsPC = obterAssinaturaIdsParaGerarPC(diariasUtilizadas);
+        Map<Id, Asset> mapAtivosAtualizados = new Map<Id, Asset>();
         
         for (Id assinaturaId : assinaturaIdsPV) {
             SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
@@ -59,8 +60,8 @@ public class GerarPedidosConversaoSAP extends GerarPedidoSAPAbstract {
             for (Asset ativo : diariasUtilizadasDaAssinatura) {
                 Asset ativoAAtualizar = new Asset(Id = ativo.Id);
                 ativoAAtualizar.DocEntry__c = pedido.DocEntry;
-                this.ativosAAtualizar.add(ativoAAtualizar);
-            }                         
+                mapAtivosAtualizados.put(ativo.Id, ativoAAtualizar);
+            }                             
         }
 
         if (criouTodosOsPedidos && diariasUtilizadasPorAssinaturaMap.size() > 0) {
@@ -82,11 +83,20 @@ public class GerarPedidosConversaoSAP extends GerarPedidoSAPAbstract {
                                 ' DocEntry: ' + pedido.DocEntry);
         
                 for (Asset ativo : diariasUtilizadasDaAssinatura) {
+                    if (mapAtivosAtualizados.get(ativo.Id) != null) {
+                        mapAtivosAtualizados.get(ativo.Id).DocEntry_PC__c = pedido.DocEntry;
+                        continue;
+                    }
+
                     Asset ativoAAtualizar = new Asset(Id = ativo.Id);
                     ativoAAtualizar.DocEntry_PC__c = pedido.DocEntry;
-                    this.ativosAAtualizar.add(ativoAAtualizar);
+                    mapAtivosAtualizados.put(ativoAAtualizar.Id, ativoAAtualizar);
                 }
             }
+        }
+
+        for (Asset ativoAAtualizar : mapAtivosAtualizados.values()) {
+            this.ativosAAtualizar.add(ativoAAtualizar);
         }
 
         Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);

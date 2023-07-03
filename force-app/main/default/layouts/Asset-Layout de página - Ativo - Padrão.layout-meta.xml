@@ -34,14 +34,18 @@
                 <field>DocEntry__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
-                <field>DocEntry_PC__c</field>
+                <behavior>Readonly</behavior>
+                <field>Manutencao_temporaria__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Preco__c</field>
+                <field>Preco_de_lista__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Preco_liquido__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
@@ -54,6 +58,10 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>Assinatura_Renovada__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DocEntry_PC__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsTopToBottom</style>

@@ -62,7 +62,8 @@
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
-    <testClassName>GerarPedidosSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>

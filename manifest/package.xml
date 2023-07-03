@@ -2,6 +2,7 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
 		<members>GerarPedidoCompraConversaoSAP</members>
 		<members>GerarPedidoCompraRessarcimentoSAP</members>
 		<members>GerarPedidoSAPAbstract</members>
@@ -9,11 +10,18 @@
 		<members>GerarPedidoVendaRessarcimentoSAP</members>
 		<members>GerarPedidosConversaoSAP</members>
 		<members>GerarPedidosConversaoSAPUseCase</members>
+		<members>GerarPedidosConversaoSAPUseCaseTest</members>
 		<members>GerarPedidosRessarcimentoSAP</members>
 		<members>GerarPedidosRessarcimentoSAPUseCase</members>
+		<members>GerarPedidosRessarcimentoSAPUseCaseTest</members>
 		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
 		<members>ResgateTriggerHandler</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
 	</types>
 	<types>
 		<members>Asset.DocEntry_PC__c</members>
