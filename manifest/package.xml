@@ -6,6 +6,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>SBQQ__Quote__c.SBQQ__LineEditor</members>
+		<name>FieldSet</name>
+	</types>
+	<types>
 		<members>paginaAceite</members>
 		<name>LightningComponentBundle</name>
 	</types>
