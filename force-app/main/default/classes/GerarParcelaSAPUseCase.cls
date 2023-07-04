@@ -31,6 +31,14 @@ public class GerarParcelaSAPUseCase {
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
     }
 
+    public static String formatarData(Date data) {
+        String dia = String.valueOf(data.day()).leftPad(2, '0');
+        String mes = String.valueOf(data.month()).leftPad(2, '0');
+        String ano = String.valueOf(data.year());
+
+        return ano + '-' + mes + '-' + dia;
+    }
+
     public void iniciar() {
         try {
             for(SBQQ__QuoteLine__c linha : linhas) {
@@ -66,7 +74,12 @@ public class GerarParcelaSAPUseCase {
         parcela.CardCode = conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
-        parcela.DocDate = assinatura.CreatedDate.format();
+
+        SBQQ__Subscription__c assinatura = [
+            SELECT Id, CreatedDate 
+            FROM SBQQ__Subscription__c 
+            WHERE SBQQ__QuoteLine__c = :linha.Id AND SBQQ__Contract__c = :contrato.id LIMIT 1];
+        parcela.DocDate = String.valueOf(assinatura.CreatedDate);
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
@@ -101,4 +114,5 @@ public class GerarParcelaSAPUseCase {
     private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
         return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
     }
+
 }
