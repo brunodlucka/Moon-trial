@@ -7,6 +7,10 @@ public class CobrancaVindiCallout extends BaseCallOut {
         this.log = new Log();
     }
 
+    public CobrancaVindiCallout(Log log) {
+        this.log = log;
+    }
+
     public ChargeResponse consultarCobrancaPor(String CustomerIdVindi, Date dataVencimento) {
         String paramDataVencimento = formatarData(dataVencimento);
         String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi, paramDataVencimento});
