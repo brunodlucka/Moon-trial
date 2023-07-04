@@ -31,14 +31,6 @@ public class GerarParcelaSAPUseCase {
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
     }
 
-    public static String formatarData(Date data) {
-        String dia = String.valueOf(data.day()).leftPad(2, '0');
-        String mes = String.valueOf(data.month()).leftPad(2, '0');
-        String ano = String.valueOf(data.year());
-
-        return ano + '-' + mes + '-' + dia;
-    }
-
     public void iniciar() {
         try {
             for(SBQQ__QuoteLine__c linha : linhas) {
