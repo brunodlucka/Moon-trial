@@ -201,7 +201,8 @@
                                     Product2.IdSAP__c,
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
-                                    DocEntry__c
+                                    DocEntry__c,
+                                    DocEntry_PC__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
