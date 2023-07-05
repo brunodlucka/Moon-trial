@@ -67,11 +67,10 @@ public class GerarParcelaSAPUseCase {
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
 
-        SBQQ__Subscription__c assinatura = [
-            SELECT Id, CreatedDate 
-            FROM SBQQ__Subscription__c 
-            WHERE SBQQ__QuoteLine__c = :linha.Id AND SBQQ__Contract__c = :contrato.id LIMIT 1];
-        parcela.DocDate = String.valueOf(assinatura.CreatedDate);
+        Set<Id> linhaDeCotacaoId = new Set<Id>();
+        linhaDeCotacaoId.add(linha.Id);
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
+        parcela.DocDate = !assinaturas.isEmpty() ? String.valueOf(assinaturas[0].CreatedDate) : null;
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
