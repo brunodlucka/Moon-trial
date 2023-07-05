@@ -1,15 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CriarAssinaturaSAPScheduler</members>
-		<members>CriarAssinaturaSAPSchedulerTest</members>
-		<members>AssinaturaSAPCallout</members>
-		<members>AssinaturaSAPCalloutTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoInvoluntarioUseCase</members>
+		<members>CartaCreditoPdfController</members>
+		<members>CartaCreditoPdfControllerTest</members>
+		<members>CobrancaVindiCallout</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>GerenciaFaturaVindiUseCase</members>
+		<members>GerenciaFaturaVindiUseCaseTest</members>
+        <members>GerarPDFCartaDeCreditoEventHandlerTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>CartaCreditoPdf</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
+		<members>GerarPDFCartaDeCreditoEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Gerar_PDF_Event__e.Carta_de_credito_ID__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Gerar_PDF_Event__e</members>
+		<name>CustomObject</name>
 	</types>
 	<version>55.0</version>
 </Package>
