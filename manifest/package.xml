@@ -1,17 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>PaginaAceiteController</members>
-		<members>PaginaAceiteControllerTest</members>
+		<members>CancelamentoInvoluntarioScheduler</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoInvoluntarioUseCase</members>
+		<members>CartaCreditoPdfController</members>
+		<members>CartaCreditoPdfControllerTest</members>
+		<members>CobrancaVindiCallout</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>GerenciaFaturaVindiUseCase</members>
+		<members>GerenciaFaturaVindiUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>SBQQ__Quote__c.SBQQ__LineEditor</members>
-		<name>FieldSet</name>
+		<members>CartaCreditoPdf</members>
+		<name>ApexPage</name>
 	</types>
 	<types>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
+		<members>GerarPDFCartaDeCreditoEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Gerar_PDF_Event__e.Carta_de_credito_ID__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Gerar_PDF_Event__e</members>
+		<name>CustomObject</name>
 	</types>
 	<version>55.0</version>
 </Package>

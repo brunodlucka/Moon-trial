@@ -1,19 +1,31 @@
 global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sObject>, Database.AllowsCallouts, Schedulable {
-    CaseRepository caseRepo = new CaseRepository();
-    AccountRepository accRepo = new AccountRepository();
-    SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
-    ProtocoloRepository protoRepo = new ProtocoloRepository();
-    AdministracaodeAssuntosRepository assuntoRepo = new AdministracaodeAssuntosRepository();
-    CobrancaVindiCallout cobrancaVindiCallOut = new CobrancaVindiCallout();
+    Log log;
+
+    ContratoPaiRepository contratoPaiRepo;
+    CaseRepository caseRepo;
+    AccountRepository accRepo;
+    SubscriptionRepository assinaturaRepo;
+    AdministracaodeAssuntosRepository assuntoRepo;
+    CobrancaVindiCallout cobrancaVindiCallOut;
     
     Map<Id, Account> contaPorIdMap = new Map<Id, Account>();
     Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap = new Map<Id, List<SBQQ__Subscription__c>>();
     Map<Id, List<Case>> casosPorContaMap = new Map<Id, List<Case>>();
     Map<Id, Contrato_Pai__c> contratoPaiPorContaMap = new Map<Id, Contrato_Pai__c>();
 
+    public CancelamentoInvoluntarioScheduler() {
+        this.log = new Log();
+        this.contratoPaiRepo = new ContratoPaiRepository();
+        this.caseRepo = new CaseRepository();
+        this.accRepo = new AccountRepository();
+        this.assinaturaRepo = new SubscriptionRepository();
+        this.assuntoRepo = new AdministracaodeAssuntosRepository();
+        this.cobrancaVindiCallOut = new CobrancaVindiCallout(log);
+    }
+
     public List<Contrato_Pai__c> start(Database.BatchableContext bc) {        
         System.debug('iniciando batch...');
-        List<Contrato_Pai__c> contratosInadimplentes = new ContratoPaiRepository().obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
+        List<Contrato_Pai__c> contratosInadimplentes = this.contratoPaiRepo.obterContratosQueExcederamLimiteDeCobranca(ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.debug('contratos: ' + contratosInadimplentes);
         return contratosInadimplentes;
     }
@@ -51,6 +63,8 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
                 if (!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)) {
                     List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
                     fecharCasos(casosComFaturaPaga);
+                    this.log.setContaId(conta.Id);
+                    this.cobrancaVindiCallOut.salvarLogs();
                     continue;
                 }
 
@@ -75,7 +89,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         SBQQ.TriggerControl.disable();  //Desabilita as triggers padrao do CPQ que não temos acesso.
         try {
-            new CancelamentoInvoluntarioUseCase(parametrosDeCancelamento, casoCancelamento, conta.Id).iniciar();
+            new CancelamentoInvoluntarioUseCase(parametrosDeCancelamento, casoCancelamento, conta.Id, this.log).iniciar();
 
             // se o caso involuntario possuir ID gerado, encerra os casos de cobrança manual
             if (casoCancelamento.Id != null) {
