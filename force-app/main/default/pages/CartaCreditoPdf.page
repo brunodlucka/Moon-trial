@@ -7,19 +7,19 @@
         <th style="width:10%;text-align:center" rowspan="6">Credor</th> 
       </tr>
       <tr>
-        <td style="width:90%"><b>Nome:</b> {!carta.Conta__r.name}</td>
+        <td style="width:90%"><b>Nome:</b> {!nome}</td>
       </tr>
       <tr>
-        <td style="width:90%"><b>CPF:</b> {!carta.Conta__r.Numero_do_Documento_2__c}</td>
+        <td style="width:90%"><b>CPF:</b> {!cpf}</td>
       </tr>
       <tr>
-        <td style="width:90%"><b>Endereço:</b> {!carta.Conta__r.BillingStreet} {!carta.Conta__r.BillingCity}-{!carta.Conta__r.BillingState} {!carta.Conta__r.BillingPostalCode}</td>
+        <td style="width:90%"><b>Endereço:</b> {!rua} {!cidade}-{!estado} {!cep}</td>
       </tr>
       <tr>
         <td style="width:90%"><b>Celular:</b> {!celularFormatado}</td>
       </tr>
       <tr>
-        <td style="width:90%"><b>Código Cliente:</b> {!carta.Conta__r.Id_Vindi__c}</td>
+        <td style="width:90%"><b>Código Cliente:</b> {!codigoCliente}</td>
       </tr>
     </table>
 
@@ -32,21 +32,21 @@
       <tr>
           <td style="width:90%"><b>Valor: </b>R
             <apex:outputText value="{0, Number, Currency}">
-              <apex:param value="{!carta.Valor_disponivel__c}"></apex:param>
+              <apex:param value="{!valorDisponivel}"></apex:param>
           </apex:outputText>
         </td>
       </tr>
       <tr>
         <td style="width:90%"><b>Data de Emissao:</b>
           <apex:outputtext value="{0, date, dd/MM/yyyy}">
-            <apex:param value="{!carta.Data_de_emissao__c}"></apex:param>
+            <apex:param value="{!dataEmissao}"></apex:param>
           </apex:outputtext>
         </td>
       </tr>
       <tr>
         <td style="width:90%"><b>Data de Validade:</b> 
           <apex:outputtext value="{0, date, dd/MM/yyyy}">
-            <apex:param value="{!carta.Data_de_validade__c}"></apex:param>
+            <apex:param value="{!dataValidade}"></apex:param>
           </apex:outputtext>
         </td>
       </tr>

@@ -32,4 +32,5 @@
     <testClassName>SurveyQuestionRepositoryTest</testClassName>
     <testClassName>SurveyRepositoryTest</testClassName>
     <testClassName>UserRepositoryTest</testClassName>
+    <testClassName>LeadRepositoryTest</testClassName>
 </ApexTestSuite>
