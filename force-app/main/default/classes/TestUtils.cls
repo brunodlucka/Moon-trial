@@ -1029,7 +1029,9 @@ public without sharing class TestUtils {
                     Numero_da_reserva__c,
                     CriadoNoSAP__c,
                     Quantidade_de_ciclos_descontados__c,
-                    RecordTypeId
+                    RecordTypeId,
+                    IdSAP__c,
+                    Valor_de_reembolso__c
                 FROM Resgate__c
                 LIMIT 1];
     }

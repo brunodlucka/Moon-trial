@@ -37,12 +37,12 @@ public class CancelamentoInvoluntarioUseCase {
     List<Item_de_manutencao__c> listaItemDeManut;
     Map<Id, List<SBQQ__Subscription__c>> mapContratoFilhoAssinaturas;
 
-    public CancelamentoInvoluntarioUseCase(List<ParametrosProcesso> parametros, Case casoInvoluntario, Id accountId) {
+    public CancelamentoInvoluntarioUseCase(List<ParametrosProcesso> parametros, Case casoInvoluntario, Id accountId, Log log) {
         this.parametrosDasAssinaturasEmCancelamento = parametros;
         this.casoInvoluntario = casoInvoluntario;
         this.accountId = accountId;
         this.listaAtualizacoesSalesforce = new Set<SObject>();
-        this.log = new Log();
+        this.log = log;
         this.token = new TokenSAP(this.log);
         this.subscriptionRepo = new SubscriptionRepository();
         this.assetRepo = new AssetRepository();
@@ -436,7 +436,14 @@ public class CancelamentoInvoluntarioUseCase {
             CartaDeCreditoFactory factory = new CartaDeCreditoFactory();
             Carta_de_Credito__c cartaDeCredito = factory.criarCartaDeCreditoParaCancelamentoCredito(parametroCarta);
             this.cartaCreditoRepo.cadastrar(cartaDeCredito);
+            publicarEventoGerarPDFCartaDeCredito(cartaDeCredito.Id);
         }
+    }
+
+    private void publicarEventoGerarPDFCartaDeCredito(Id cartaDeCreditoId) {
+        Gerar_PDF_Event__e event = new Gerar_PDF_Event__e();
+        event.Carta_de_credito_ID__c = cartaDeCreditoId;
+        EventBus.publish(event);
     }
 
     private void realizarOperacoesVindi(Account conta, Contrato_Pai__c contratoPai) {
