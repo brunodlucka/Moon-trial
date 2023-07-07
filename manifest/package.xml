@@ -4,23 +4,31 @@
 		<members>FinalizarLeadsDuplicadosUseCase</members>
 		<members>FinalizarLeadsDuplicadosUseCaseTest</members>
 		<members>LeadPickListsValues</members>
-        <members>LeadPickListsValuesTest</members>
-        <members>LeadRepository</members>
-        <members>LeadRepositoryTest</members>
+		<members>LeadPickListsValuesTest</members>
+		<members>LeadRepository</members>
+		<members>LeadRepositoryTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
 		<members>OpportunityTriggerHandler</members>
-        <members>OpportunityRepository</members>
-        <members>OpportunityRepositoryTest</members>
 		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>MontrealRepository</members>
 		<members>MontrealUseCase</members>
-        <members>MontrealRepository</members>
 		<name>ApexTestSuite</name>
 	</types>
-    <types>
+	<types>
 		<members>Lead.Motivo_do_Insucesso__c</members>
 		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Lead</members>
+		<name>SharingRules</name>
+	</types>
+	<types>
+		<members>Lead.Validacao_Status_Nao_Atende</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>55.0</version>
 </Package>
