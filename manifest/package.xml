@@ -1,17 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CriarAssinaturaSAPScheduler</members>
-		<members>CriarAssinaturaSAPSchedulerTest</members>
-		<members>AssinaturaSAPCallout</members>
-		<members>AssinaturaSAPCalloutTest</members>
-		<members>GerarParcelaSAPUseCase</members>
-		<members>GerarParcelaSAPUseCaseTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>EfetuarProcessosContratoCriadoUseCaseTest</members>
+		<members>FinalizarLeadsDuplicadosUseCase</members>
+		<members>FinalizarLeadsDuplicadosUseCaseTest</members>
+		<members>LeadPickListsValues</members>
+		<members>LeadPickListsValuesTest</members>
+		<members>LeadRepository</members>
+		<members>LeadRepositoryTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
+		<members>OpportunityTriggerHandler</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>MontrealRepository</members>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>Lead.Motivo_do_Insucesso__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Lead</members>
+		<name>SharingRules</name>
+	</types>
+	<types>
+		<members>Lead.Validacao_Status_Nao_Atende</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>55.0</version>
 </Package>
