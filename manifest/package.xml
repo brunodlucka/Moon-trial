@@ -9,6 +9,8 @@
 		<members>GerarParcelaSAPUseCaseTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>EfetuarProcessosContratoCriadoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
