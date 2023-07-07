@@ -90,10 +90,12 @@ public class EfetuarProcessosContratoCriadoUseCase {
                 }
 
                 this.log.setCotacao(cotacao.Id);
-                this.log.salvar();
             }catch(Exception ex) {
                 System.debug(ex);
-                new  Log().excecao(ex);
+                this.log.excecaoSemSalvar(ex);
+            } finally {
+                this.log.setContaId(contrato.AccountId);
+                this.log.salvar();
             }
         }
 
