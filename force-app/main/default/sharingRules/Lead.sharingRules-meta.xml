@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
-    <sharingCriteriaRules>
+    <sharingOwnerRules>
         <fullName>Lead_Usuario_Integracao</fullName>
         <accessLevel>Edit</accessLevel>
         <description>07/07/2023 - André Pereira - Regra criada para ser utilizada na perda automática de leads</description>
@@ -8,11 +8,8 @@
         <sharedTo>
             <role>Admin</role>
         </sharedTo>
-        <criteriaItems>
-            <field>OwnerId</field>
-            <operation>equals</operation>
-            <value>0058B000000DfxBQAS</value>
-        </criteriaItems>
-        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
-    </sharingCriteriaRules>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
 </SharingRules>
