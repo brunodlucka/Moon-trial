@@ -1,34 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>FinalizarLeadsDuplicadosUseCase</members>
-		<members>FinalizarLeadsDuplicadosUseCaseTest</members>
-		<members>LeadPickListsValues</members>
-		<members>LeadPickListsValuesTest</members>
-		<members>LeadRepository</members>
-		<members>LeadRepositoryTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>TestUtils</members>
+		<members>WebHookFaturaVerificacaoRejeitadaUseCase</members>
+		<members>WebHookFVerificacaoRejeitadaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>MontrealRepository</members>
-		<members>MontrealUseCase</members>
-		<name>ApexTestSuite</name>
-	</types>
-	<types>
-		<members>Lead.Motivo_do_Insucesso__c</members>
+		<members>Opportunity.Retorno_Vindi__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Lead</members>
-		<name>SharingRules</name>
-	</types>
-	<types>
-		<members>Lead.Validacao_Status_Nao_Atende</members>
-		<name>ValidationRule</name>
+		<members>Oportunidade_Padrao</members>
+		<name>PathAssistant</name>
 	</types>
 	<version>55.0</version>
 </Package>
