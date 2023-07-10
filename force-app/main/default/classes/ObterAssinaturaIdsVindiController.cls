@@ -13,7 +13,9 @@ global without sharing class ObterAssinaturaIdsVindiController {
 
             for (List<SBQQ__Subscription__c> subs : subscriptions) {
                 for (SBQQ__Subscription__c sub : subs) {
-                    assinaturaIds.add(sub.Id);
+                    if(sub.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c != null){
+                        assinaturaIds.add(sub.Id);
+                    }
                 }
             }
 
