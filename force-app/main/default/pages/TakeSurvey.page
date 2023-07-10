@@ -26,7 +26,7 @@
             </apex:outputPanel>
                     
                     <div style = "background-color: #c00; text-align: center ; border-radius: 3px; color: #b10202; font-size: 14px; Border: solid;border-width: thin;">
-                    <font style = "color : #ffba00">Avaliação de Atendimento</font>
+                    <font style = "color : #ffba00">{!Survey__c.Name}</font>
                     </div>
                     
             <apex:pageMessages />
