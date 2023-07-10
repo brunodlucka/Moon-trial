@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>07/07/2023 - Léo Araujo - Email de pesquisa NPS de pós-hospedagem</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email para envio de pesquisa NPS pós-hospedagem</name>
+    <style>freeForm</style>
+    <subject>Como foi a sua hospedagem? Conte-nos!</subject>
+    <textOnly>Olá, {!Contact.Name}!
+
+Agradecemos por escolher a Montreal Viagens. Queremos saber como foi a sua experiência no {!Resgate__c.Hotel__c}.Você pode preencher uma pesquisa rápida? Não levará nem 5 minutos e vai nos ajudar a melhorar o nosso atendimento.
+
+Clique aqui e responda agora.
+
+Nos vemos na sua próxima hospedagem.
+
+Mel | Montreal Viagens
+
+O mundo ao nosso alcance.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

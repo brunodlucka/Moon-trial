@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enviar_email_para_NPS_pos_hospedagem__c</fullName>
+    <description>07/07/2023 - Léo Araujo
+Fórmula utilizada para identificar para quais resgates devem ser enviados emails de pesquisa NPS pós-hospedagem. Fórmula utilizada para identificar para quais resgates devem ser enviados emails de pesquisa NPS pós-hospedagem. Se o resgate for de reserva, estiver utilizado e a data de check-out for igual à ontem, o valor do campo será TRUE.</description>
+    <externalId>false</externalId>
+    <formula>IF(RecordType.DeveloperName = &quot;Reserva_Clube_Montreal&quot; &amp;&amp; TEXT(Status__c) = &quot;Utilizado&quot; &amp;&amp; DATEVALUE(Check_out__c) +1 = TODAY(),TRUE,FALSE)</formula>
+    <inlineHelpText>Quando TRUE, indica que deve ser enviado um email de pesquisa NPS pós-hospedagem.</inlineHelpText>
+    <label>Enviar email para NPS pós-hospedagem</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
