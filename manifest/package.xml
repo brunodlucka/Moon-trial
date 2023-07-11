@@ -1,31 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TakeSurvey</members>
-		<name>ApexPage</name>
-	</types>
-	<types>
-		<members>Resgate__c.Enviar_email_para_NPS_pos_hospedagem__c</members>
-		<members>SurveyTaker__c.Resgate__c</members>
-		<members>TriggerFlow__c.Survey_Taker_Flow__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_pos_hospedagem</members>
-		<name>EmailTemplate</name>
-	</types>
-	<types>
-		<members>Resgate_Schedule_Flow_Email_de_pesquisa_NPS_pos_hospedagem</members>
-		<members>Survey_Taker_Flow_Antes_criar_e_atualizar</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>SurveyTaker__c-Layout de página - Survey Taker - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Survey__c</members>
-		<name>SharingRules</name>
+		<members>ObterAssinaturaIdsVindiController</members>
+		<members>ObterAssinaturaIdsVindiControllerTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
 </Package>
