@@ -13,7 +13,7 @@ global without sharing class ObterAssinaturaIdsVindiController {
 
             for (List<SBQQ__Subscription__c> subs : subscriptions) {
                 for (SBQQ__Subscription__c sub : subs) {
-                    if(sub.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c != null){
+                    if(sub.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c != null){
                         assinaturaIds.add(sub.Id);
                     }
                 }
@@ -23,7 +23,7 @@ global without sharing class ObterAssinaturaIdsVindiController {
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturas[0].SBQQ__Account__r.Id_Assinatura_Vindi__c);
 
             for (SBQQ__Subscription__c assinatura : assinaturas) {
-                String produtoVindiId = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
+                String produtoVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
     
                 AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
 
