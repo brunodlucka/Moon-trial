@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ApexPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>54.0</apiVersion>
     <availableInTouch>false</availableInTouch>
     <confirmationTokenRequired>false</confirmationTokenRequired>
-    <description>Iago Silva 14/12/2021: Página criada para mockar o Chat.</description>
-    <label>WebChat</label>
+    <description>Processe solicitações de autorregistro em lotes, em vez de individualmente</description>
+    <label>MicrobatchSelfReg</label>
 </ApexPage>
