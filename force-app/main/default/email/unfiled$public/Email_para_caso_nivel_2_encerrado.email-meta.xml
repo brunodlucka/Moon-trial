@@ -9,10 +9,13 @@
     <subject>Protocolo de solicitação de caso encerrado</subject>
     <textOnly>Olá, {!Contact.Name}.
 
-Sua ocorrência foi concluída no dia {!Case.ClosedDate}. Seguem abaixo os dados do atendimento:
+Sua solicitação {!Case.Assunto_do_Caso__c} foi concluída no dia {!Case.ClosedDate}.
 
-Número do protocolo: {!Case.Protocolo__c}
-Descrição: {!Case.Description}.
+O seu protocolo é {!Case.Protocolo__c}.
+
+Em breve você receberá um novo contato com a resposta da área responsável pelo seu atendimento.
+
+Avaliar atendimento
 
 Caso tenha alguma dúvida, entre em contato conosco pelo telefone 0800 610 3311, pelo Portal do Cliente no site ou no App Montreal Viagens.</textOnly>
     <type>html</type>

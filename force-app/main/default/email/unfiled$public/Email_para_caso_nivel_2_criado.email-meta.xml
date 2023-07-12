@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email enviado ao cliente, com caso de 2º nível foi criado, para que possa acompanhar o andamento, junto à empresa de sua solicitação ou reclamação.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Email para caso nivel 2 criado</name>
+    <style>freeForm</style>
+    <subject>Protocolo de solicitação de caso criado</subject>
+    <textOnly>Olá, {!Contact.Name}.
+
+
+Registramos sua ocorrência solicitada no dia {!Case.CreatedDate}. Seguem abaixo os dados da sua solicitação:
+
+Número do protocolo: {!Case.Protocolo__c}
+
+Assunto: {!Case.Assunto__c}
+
+Previsão de resposta: {!Case.SlaExitDate}
+
+Caso tenha alguma dúvida, entre em contato conosco pelo telefone 0800 610 3311, pelo Portal do Cliente no site ou no App Montreal Viagens.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

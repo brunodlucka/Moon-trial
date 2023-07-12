@@ -1,0 +1,27 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial">Olá, {!SBQQ__Quote__c.SBQQ__Account__c}!</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="Arial, sans-serif" style=""><span style="background-color: rgb(255, 255, 255);"><br></span></font></div><div style=""><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="color: rgb(34, 34, 34); background: white;"><font face="Arial, sans-serif" style="">Estamos
+muito felizes por ter escolhido a Montreal Viagens. Falta pouco para
+finalizarmos sua assinatura.<o:p></o:p></font></span></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="mso-ascii-font-family:Calibri;mso-hansi-font-family:
+Calibri;mso-bidi-font-family:Calibri;color:#222222;background:white"><o:p><font face="Arial, sans-serif">&nbsp;</font></o:p></span></p><p class="MsoNormal" style=""><span style="background: white;"><font face="Arial, sans-serif" style=""><font color="#222222" face="arial"><span style="font-size: 12pt;">Recebemos
+seu pedido {!NullValue(</span></font><font color=\"\"#222222\"\">SBQQ__Quote__c.</font></font></span><font color=\"\"#222222\"\" face=\"\"Arial, "\" \"sans-serif\"=\"\">Name")}.</font><font color="#222222" face="arial" style="background-color: white;"><span style="font-size: 12pt;">&nbsp;Para concluir sua Assinatura insira seus dados
+de pagamento clicando </span></font><i style="background-color: white; color: rgb(34, 34, 34); font-family: arial; font-size: 12pt;"><a href="https://dev1-montreal.cs198.force.com/pagina-de-aceite?p={!SBQQ__Quote__c.Id}">aqui</a></i><font color="#222222" face="arial" style="background-color: white;"><span style="font-size: 12pt;">.</span></font></p><p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><br></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;">
+
+
+
+
+
+
+
+</p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; text-align: justify; line-height: normal; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; vertical-align: baseline;"><span style="background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 9pt; font-family: &quot;Segoe UI Emoji&quot;, sans-serif; color: rgb(34, 34, 34); background-color: rgb(255, 255, 255);">🔒
+</span><span style="background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 9pt; color: rgb(34, 34, 34);"><span style="background-color: rgb(255, 255, 255);">Ao clicar
+no link você será direcionado para um ambiente seguro. Nós não alugamos ou
+vendemos seus dados pessoais para ninguém. Cumprimos com os mais altos padrões
+de segurança online.&nbsp;</span><span style="background-color: white;"><o:p></o:p></span></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><o:p><font face="Arial, sans-serif">&nbsp;</font></o:p></span></p>
+
+<p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><span style="color: rgb(34, 34, 34); background: white;"><font face="Arial, sans-serif" style="">Obrigado,</font></span></p><p style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin: 0cm 0cm 7.5pt;"><font face="arial"><span style="background-color: rgb(255, 255, 255);">Montreal Viagens</span></font></p><font face="Arial, sans-serif" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><span style="background-color: rgb(255, 255, 255);"></span></font></div>]]></td>
+</tr>
+</table>

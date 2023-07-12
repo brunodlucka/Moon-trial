@@ -1,0 +1,30 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Olá, </span><span style="font-size:16.0pt;line-height:150%;font-family:&quot;Merriweather Black&quot;">{!Contact.Name}</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">.<o:p></o:p></span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather"><o:p>&nbsp;</o:p></span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Registramos
+sua ocorrência solicitada no dia </span><span style="font-size:16.0pt;
+line-height:150%;font-family:&quot;Merriweather Black&quot;">{!Case.CreatedDate}</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">. Seguem
+abaixo os dados da sua solicitação:<o:p></o:p></span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Número do
+protocolo: </span><span style="font-size:16.0pt;line-height:150%;font-family:
+&quot;Merriweather Black&quot;">{!Case.Protocolo__c}</span><span style="font-size:16.0pt;
+line-height:150%;font-family:Merriweather"><o:p></o:p></span></p><p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:
+&quot;Merriweather Black&quot;">Assunto:&nbsp;{!Case.Assunto__c}</span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Previsão de
+resposta:&nbsp;{!Case.Data_destino__c}</span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Caso tenha
+alguma dúvida, entre em contato conosco pelo telefone </span><span style="font-size:16.0pt;line-height:150%;font-family:&quot;Merriweather Black&quot;">0800
+610 3311</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">,
+pelo </span><span style="font-size:16.0pt;line-height:150%;font-family:&quot;Merriweather Black&quot;">Portal
+do Cliente</span><span style="font-size:16.0pt;line-height:150%;font-family:
+Merriweather"> no site ou no </span><span style="font-size:16.0pt;line-height:
+150%;font-family:&quot;Merriweather Black&quot;">App Montreal Viagens</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">.<o:p></o:p></span></p>]]></td>
+</tr>
+</table>

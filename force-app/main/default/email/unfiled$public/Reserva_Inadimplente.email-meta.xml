@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>E-mail enviado para clientes com reserva futura e inadimplente</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Email_Transacional_V01</letterhead>
+    <name>Reserva Inadimplente</name>
+    <style>freeForm</style>
+    <subject>URGENTE! Cancelamento de reserva por atraso no pagamento</subject>
+    <textOnly>Olá, {!Contact.FirstName}!
+
+
+Informamos que foram  feitas  diversas  tentativas  de  contato  pelos números cadastrados, porém sem êxito.
+
+Em razão de existirem parcelas do seu  plano  em  atraso,  caso  não ocorra o pagamento dos valores em até 48 horas, as reservas abaixo serão canceladas conforme Cláusula 9.1.11 do Regulamento Geral.
+
+
+Dados da Reserva:
+
+Código da Reserva: 
+Hotel: 
+Data de Check-in: 
+
+
+
+Cláusula 9.1.11 - Ocorrendo inadimplência por parte do(a) CLIENTE, poderá  ocorrer  o  cancelamento  de  reserva(s),  a  qualquer  tempo, independente   de   notificação   prévia,  ainda  que  já  confirmada(s) mediante  expedição  de  VOUCHER, sem que disso resulte direito à indenização do(a)  CLIENTE  e/ou  hóspede,  conforme o Art. 476 do Código Civil Brasileiro.
+
+
+Em caso de dúvidas, entre em  contato com a nossa   central   de   Atendimento  no  telefone  0800 610 3311 ou através do nosso WhatsApp no número 61 99686-3311.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

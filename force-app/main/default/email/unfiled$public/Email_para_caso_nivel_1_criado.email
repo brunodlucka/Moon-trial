@@ -1,0 +1,44 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Olá, </span><span style="font-size:16.0pt;line-height:150%;font-family:&quot;Merriweather Black&quot;">{!Contact.Name}</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">.<o:p></o:p></span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">&nbsp;</span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">Conforme sua
+solicitação, seguem abaixo os dados do seu atendimento realizado no dia {!Case.CreatedDate}</span><span style="font-size:16.0pt;line-height:150%;font-family:Merriweather">.<o:p></o:p></span></p>
+
+<p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size: 16pt; line-height: 150%; font-family: Merriweather;">Número do
+protocolo: </span><span style="font-size: 16pt; line-height: 150%; font-family: &quot;Merriweather Black&quot;;">{!Case.Protocolo__c}</span></p><p class="MsoNormal" align="center" style="text-align:center;line-height:150%"><span style="font-size:16.0pt;line-height:150%;font-family:
+&quot;Merriweather Black&quot;">Assunto:&nbsp;{!Case.Assunto__c}.</span></p>
+
+<span style="font-size:16.0pt;line-height:107%;font-family:Merriweather;
+mso-fareast-font-family:Calibri;mso-fareast-theme-font:minor-latin;mso-bidi-font-family:
+&quot;Times New Roman&quot;;mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;
+mso-fareast-language:EN-US;mso-bidi-language:AR-SA">Caso tenha alguma dúvida,
+entre em contato conosco pelo telefone </span><span style="font-size:16.0pt;
+line-height:107%;font-family:&quot;Merriweather Black&quot;;mso-fareast-font-family:Calibri;
+mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA">0800 610 3311</span><span style="font-size:16.0pt;
+line-height:107%;font-family:Merriweather;mso-fareast-font-family:Calibri;
+mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA">, pelo </span><span style="font-size:16.0pt;
+line-height:107%;font-family:&quot;Merriweather Black&quot;;mso-fareast-font-family:Calibri;
+mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA">Portal do Cliente</span><span style="font-size:
+16.0pt;line-height:107%;font-family:Merriweather;mso-fareast-font-family:Calibri;
+mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA"> no site ou no </span><span style="font-size:
+16.0pt;line-height:107%;font-family:&quot;Merriweather Black&quot;;mso-fareast-font-family:
+Calibri;mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA">App Montreal Viagens</span><span style="font-size:16.0pt;line-height:107%;font-family:Merriweather;mso-fareast-font-family:
+Calibri;mso-fareast-theme-font:minor-latin;mso-bidi-font-family:&quot;Times New Roman&quot;;
+mso-bidi-theme-font:minor-bidi;mso-ansi-language:PT-BR;mso-fareast-language:
+EN-US;mso-bidi-language:AR-SA">.</span>]]></td>
+</tr>
+</table>
