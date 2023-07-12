@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentAsset xmlns="http://soap.sforce.com/2006/04/metadata">
+    <isVisibleByExternalUsers>false</isVisibleByExternalUsers>
+    <language>pt_BR</language>
+    <masterLabel>logoprincipal1</masterLabel>
+    <originNetwork>Knowledge Web</originNetwork>
+    <relationships>
+        <network>
+            <access>VIEWER</access>
+            <name>Knowledge Web</name>
+        </network>
+        <workspace>
+            <access>INFERRED</access>
+            <isManagingWorkspace>true</isManagingWorkspace>
+            <name>sfdc_asset_company_assets</name>
+        </workspace>
+    </relationships>
+    <versions>
+        <version>
+            <number>1</number>
+            <pathOnClient>logoprincipal.png</pathOnClient>
+        </version>
+    </versions>
+</ContentAsset>
