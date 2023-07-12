@@ -41,7 +41,6 @@ $RECYCLE.BIN/
 
 # Componentes não versionados Montreal
 manifest/
-tabs/
 objectTranslations/
 roles/
 profiles/
