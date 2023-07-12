@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bloqueio_edicao_nome</fullName>
+    <active>true</active>
+    <description>12/01/2023 - Alex -
+Bloqueio de edição do campo nome no perfil atendimento.</description>
+    <errorConditionFormula>and(
+ISCHANGED(Name),
+$Profile.Name = &quot;Atendente&quot;
+)</errorConditionFormula>
+    <errorMessage>Não é permitido editar este campo.</errorMessage>
+</ValidationRule>

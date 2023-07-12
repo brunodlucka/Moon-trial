@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campos_Chaves_de_Conversao</fullName>
+    <fields>Name</fields>
+    <fields>Caso__c</fields>
+    <fields>Conta__c</fields>
+    <fields>Valor_do_pacote__c</fields>
+    <label>Campos Chaves de Conversão</label>
+</CompactLayout>

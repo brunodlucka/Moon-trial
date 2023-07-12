@@ -3,8 +3,76 @@
     <fullName>Cobranca</fullName>
     <active>true</active>
     <businessProcess>Cobrança</businessProcess>
+    <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <description>Eduardo 11/02 - TIpo de registro  criado para Caso de cobrança manual</description>
     <label>Cobrança</label>
+    <picklistValues>
+        <picklist>Assunto_da_Solicitacao__c</picklist>
+        <values>
+            <fullName>AS-0008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0015</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0016</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0034</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0035</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0038</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0046</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0055</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0063</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0064</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0066</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0067</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0093</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0094</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0095</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
         <values>
@@ -54,18 +122,41 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Dinheiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Débito em conta</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_da_finalizacao__c</picklist>
+        <values>
+            <fullName>Fatura cancelada</fullName>
             <default>false</default>
         </values>
     </picklistValues>
     <picklistValues>
         <picklist>Motivo_do_cancelamento__c</picklist>
         <values>
-            <fullName>Conteção de gastos</fullName>
+            <fullName>Cadastro sem autorização do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comunicado de óbito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contenção de gastos</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Desconhece a aquisição</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência dentro 7 dias</fullName>
             <default>false</default>
         </values>
         <values>
@@ -81,7 +172,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Problema no atendimento da Montreal</fullName>
+            <fullName>Não pretende viajar nos próximos meses</fullName>
             <default>false</default>
         </values>
         <values>
@@ -93,19 +184,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Sem pretensão de viajar</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Suspeita de fraude</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Tarifa balcão mais vantajosa</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Óbito</fullName>
+            <fullName>Valor de balcão ou internet mais vantajoso</fullName>
             <default>false</default>
         </values>
     </picklistValues>

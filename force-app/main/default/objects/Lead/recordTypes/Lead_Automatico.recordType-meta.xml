@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Automatico</fullName>
+    <active>true</active>
+    <businessProcess>Padrão</businessProcess>
+    <label>Lead Automático</label>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apparel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Banking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food %26 Beverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machinery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not For Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recreation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telecommunications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LeadSource</picklist>
+        <values>
+            <fullName>Cold calling %28Adição de Diárias%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cold calling %28Reativação%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outras Campanhas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RD Station</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redes Sociais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telefone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Whatsapp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_do_Insucesso__c</picklist>
+        <values>
+            <fullName>Apenas Simulação - Cliente da concorrência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apenas Simulação - Pacote de viagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apenas Simulação - Procura por aéreo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fechou venda em outro canal - Chat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fechou venda em outro canal - Parceiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fechou venda em outro canal - Site</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro - Não possui cartão de crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro - Não possui limite no cartão</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro - Sem limite de score %2F compra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem interesse - Achou caro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem interesse - Inseguro sobre confiabilidade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem interesse - Não está pronto para comprar %28vai pensar%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem interesse - Não é o decisor da compra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tentativa de contato sem sucesso - Não atende e não responde WhatsApp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tentativa de contato sem sucesso - Não possui número para contato</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tentativa de contato sem sucesso - Número desconhecido não pertence ao cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tentativa de contato sem sucesso - Telefone incompleto ou inexistente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Teste Marketing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Name</picklist>
+        <values>
+            <fullName>Dr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dra%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prof%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Profa%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sr%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sra%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Srta%2E</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Produto_de_Interesse__c</picklist>
+        <values>
+            <fullName>Plano Black</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Básico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Completo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Exclusivo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Ideal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Plus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Requinte</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Frio</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Morno</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quente</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

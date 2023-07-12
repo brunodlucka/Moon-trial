@@ -5,6 +5,7 @@
     <description>23/09/2022 - Léo Araujo</description>
     <externalId>false</externalId>
     <label>Registro inserido no SAP</label>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

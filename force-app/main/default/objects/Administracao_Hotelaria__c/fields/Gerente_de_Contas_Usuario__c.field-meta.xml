@@ -4,8 +4,8 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <description>Campo criado para vincular o Gerente de Conta (Usuário) a um hotéis.</description>
     <externalId>false</externalId>
-    <inlineHelpText>Gerente de Contas vinculado ao hotel.</inlineHelpText>
-    <label>Gerente de Contas</label>
+    <inlineHelpText>Gerente de contas vinculado ao hotel.</inlineHelpText>
+    <label>Gerente de contas</label>
     <referenceTo>User</referenceTo>
     <relationshipName>Administracao_Hotelaria</relationshipName>
     <required>false</required>

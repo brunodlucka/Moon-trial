@@ -11,6 +11,7 @@ Campo criado para indicar a localização (cidade, estado ou país) do registro 
     <relationshipLabel>Administração Hotelaria</relationshipLabel>
     <relationshipName>Localizacao</relationshipName>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>
 </CustomField>

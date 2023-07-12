@@ -5,18 +5,13 @@
     <externalId>false</externalId>
     <label>Status</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
-            <value>
-                <fullName>Cancelado</fullName>
-                <default>false</default>
-                <label>Cancelado</label>
-            </value>
             <value>
                 <fullName>Novo</fullName>
                 <default>true</default>
@@ -46,6 +41,11 @@
                 <fullName>Utilizado</fullName>
                 <default>false</default>
                 <label>Utilizado</label>
+            </value>
+            <value>
+                <fullName>Cancelado</fullName>
+                <default>false</default>
+                <label>Cancelado</label>
             </value>
         </valueSetDefinition>
     </valueSet>

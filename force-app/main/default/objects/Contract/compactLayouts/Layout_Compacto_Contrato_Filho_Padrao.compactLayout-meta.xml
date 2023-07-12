@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Layout_Compacto_Contrato_Filho_Padrao</fullName>
+    <fields>ContractNumber</fields>
+    <fields>AccountId</fields>
+    <fields>Status</fields>
+    <fields>StartDate</fields>
+    <fields>EndDate</fields>
+    <label>Layout Compacto Contrato Filho - Padrão</label>
+</CompactLayout>

@@ -8,6 +8,7 @@ Campo criado para armazenar a idade da criança no processo de marcação de res
     <precision>2</precision>
     <required>false</required>
     <scale>0</scale>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Number</type>
     <unique>false</unique>

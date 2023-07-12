@@ -6,7 +6,7 @@
 Campo booleano que será marcado como verdadeiro quando um processo de Conversão for concluído e os todos os pedidos de compra e venda forem criados com sucesso no SAP</description>
     <externalId>false</externalId>
     <label>Criado no SAP</label>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

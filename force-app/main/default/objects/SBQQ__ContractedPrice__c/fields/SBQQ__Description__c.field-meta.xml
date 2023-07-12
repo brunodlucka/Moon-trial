@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__Description__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Description for the Contracted Price</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Descrição para esse preço contratado. Isso será copiado para a &quot;Descrição de preço especial&quot; dos itens de linha de cotação usando esse preço.</inlineHelpText>
+    <label>Description</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

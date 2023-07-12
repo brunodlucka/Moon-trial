@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__WidthDiscardedWhenHidden__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Flag that determines whether width of this column is re-allocated to another column or discarded when the column is dynamically hidden.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Selecione a caixa de seleção para a coluna exibida condicionalmente a fim de substituir outra coluna. Ao deixar essa caixa desmarcada, a largura dessa coluna será realocada quando ela for oculta para outra coluna, mantendo, assim, a largura da tabela inalterada.</inlineHelpText>
+    <label>Discard Width When Hidden</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

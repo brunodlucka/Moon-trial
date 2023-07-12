@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assuntos_2_Nivel</fullName>
+    <columns>Id_externo__c</columns>
+    <columns>NAME</columns>
+    <columns>Categoria__c</columns>
+    <columns>Categorias_Flow_Magic_Builder__c</columns>
+    <columns>Tema__c</columns>
+    <columns>Temas_para_Informacao__c</columns>
+    <columns>Ativo__c</columns>
+    <columns>Nivel_de_atendimento__c</columns>
+    <columns>Envio_de_email__c</columns>
+    <columns>Fila__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Nivel_de_atendimento__c</field>
+        <operation>equals</operation>
+        <value>2º Nível</value>
+    </filters>
+    <label>Assuntos 2º Nível</label>
+</ListView>

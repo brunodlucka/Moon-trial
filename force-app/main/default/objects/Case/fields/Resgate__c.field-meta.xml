@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resgate__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>14/02/2023 - Gabriel Oliveira
+Campo para vincular aos Casos de alteração ou cancelamento de reserva, o Resgate que está sendo atualizado. 
+A princípio será utlizado apenas para este cenário, porém pode ser usado futuramente também para outros processos que relacionam Caso e Resgate.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Resgate alterado ou cancelado.</inlineHelpText>
+    <label>Resgate</label>
+    <referenceTo>Resgate__c</referenceTo>
+    <relationshipLabel>Manutenções realizadas</relationshipLabel>
+    <relationshipName>Casos</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

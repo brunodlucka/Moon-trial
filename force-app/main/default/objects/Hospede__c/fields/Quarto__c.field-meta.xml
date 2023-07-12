@@ -8,6 +8,7 @@ Campo criado para armazenar o quarto após o processo de marcação de reserva n
     <precision>2</precision>
     <required>false</required>
     <scale>0</scale>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Number</type>
     <unique>false</unique>

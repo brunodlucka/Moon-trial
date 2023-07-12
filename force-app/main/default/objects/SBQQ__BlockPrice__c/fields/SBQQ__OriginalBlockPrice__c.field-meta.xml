@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__OriginalBlockPrice__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>The original product block price where this block price is snapshotted from.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>O preço de bloco do produto original do qual o instantâneo desse preço de bloco é capturado.</inlineHelpText>
+    <label>Original Block Price</label>
+    <referenceTo>SBQQ__BlockPrice__c</referenceTo>
+    <relationshipLabel>Block Prices</relationshipLabel>
+    <relationshipName>SnapshotBlockPrices</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

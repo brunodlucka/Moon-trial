@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bairro_da_Empresa__c</fullName>
+    <description>09/09/21
+Campo para armazenar o bairro onde a Montreal está localizada e apresentar na cotação do cliente</description>
+    <externalId>false</externalId>
+    <label>Bairro da Empresa</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

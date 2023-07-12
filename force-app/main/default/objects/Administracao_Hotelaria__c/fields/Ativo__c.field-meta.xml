@@ -7,6 +7,7 @@ Indica se o registro de cidade ou hotel está ativo ou inativo.</description>
     <externalId>false</externalId>
     <inlineHelpText>Indica se o registro de cidade ou hotel está ativo ou inativo.</inlineHelpText>
     <label>Ativo</label>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

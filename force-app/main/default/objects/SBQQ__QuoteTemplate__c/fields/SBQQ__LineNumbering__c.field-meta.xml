@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__LineNumbering__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Specifies how line items are numbered on generated document.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Especifique como numerar itens de linha em documentos gerados. &quot;Iniciar na cotação&quot; numera todas as linhas sequencialmente entre os grupos (se houver). &quot;Iniciar no grupo&quot; redefine os números dentro de cada grupo.</inlineHelpText>
+    <label>Line Numbering</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Start at quote</fullName>
+                <default>true</default>
+                <label>Start at quote</label>
+            </value>
+            <value>
+                <fullName>Start at group</fullName>
+                <default>false</default>
+                <label>Start at group</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

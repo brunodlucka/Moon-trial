@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contrato_Pai_sem_forma_de_pagamento</fullName>
+    <columns>NAME</columns>
+    <columns>Conta__c</columns>
+    <columns>Id_Assinatura_Vindi__c</columns>
+    <columns>Forma_Pagamento__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Forma_Pagamento__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Contrato Pai sem forma de pagamento</label>
+</ListView>

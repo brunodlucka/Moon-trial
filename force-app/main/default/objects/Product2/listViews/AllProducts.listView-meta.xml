@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllProducts</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>SBQQ__SortOrder__c</columns>
+    <columns>Valor_Minimo__c</columns>
+    <columns>Valor_Maximo__c</columns>
+    <columns>PRODUCT2.ACTIVE</columns>
+    <columns>IdSAP__c</columns>
+    <columns>IdVindi__c</columns>
+    <columns>SBQQ__SubscriptionPricing__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Todos os Produtos</label>
+</ListView>

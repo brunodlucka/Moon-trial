@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Controle_de_Status_do_Lead_Na_Criacao</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISNEW(), 
+				OR(ISPICKVAL(Status, &apos;Fechado - Não Convertido&apos;),
+						 ISPICKVAL(Status, &apos;Fechado - Convertido&apos;)))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Um lead não pode ser criado com Status &quot;Fechado&quot;</errorMessage>
+</ValidationRule>

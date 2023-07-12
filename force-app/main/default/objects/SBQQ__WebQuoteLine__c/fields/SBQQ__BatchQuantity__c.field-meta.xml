@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SBQQ__BatchQuantity__c</fullName>
+    <deprecated>false</deprecated>
+    <description>For products sold in batches quantity in each batch. Defaulted from the product record.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Se os produtos forem vendidos em lotes, isso armazenará a quantidade em cada lote, assumido como padrão do produto.</inlineHelpText>
+    <label>Batch Quantity</label>
+    <precision>12</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

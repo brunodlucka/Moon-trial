@@ -7,7 +7,7 @@ Forma de pagamento utilizado pela conta do cliente.</description>
     <externalId>false</externalId>
     <label>Forma de Pagamento</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

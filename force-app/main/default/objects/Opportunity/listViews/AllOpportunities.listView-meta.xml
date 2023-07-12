@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllOpportunities</fullName>
+    <columns>Forma_de_Pagamento__c</columns>
+    <columns>OPPORTUNITY.CREATED_DATE</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Tipo_da_Oportunidade__c</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.PROBABILITY</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>Origem_da_Oportunidade__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Origem_da_Oportunidade__c</field>
+        <operation>notEqual</operation>
+        <value>Migração</value>
+    </filters>
+    <label>Todas as oportunidades</label>
+</ListView>

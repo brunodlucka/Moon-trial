@@ -31,6 +31,11 @@
                 <label>Contas a Receber</label>
             </value>
             <value>
+                <fullName>Gestor de Atendimento</fullName>
+                <default>false</default>
+                <label>Gestor de Atendimento</label>
+            </value>
+            <value>
                 <fullName>Ouvidoria</fullName>
                 <default>false</default>
                 <label>Ouvidoria</label>

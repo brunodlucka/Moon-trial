@@ -6,6 +6,7 @@ Campo criado para a US 2397142, onde os quartos e tarifas são filtrados para se
     <externalId>false</externalId>
     <label>Moeda corrente</label>
     <required>false</required>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

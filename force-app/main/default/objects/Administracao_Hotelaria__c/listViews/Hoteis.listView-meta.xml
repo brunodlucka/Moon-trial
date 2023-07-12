@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hoteis</fullName>
+    <columns>NAME</columns>
+    <columns>Hotel_Omnibees__c</columns>
+    <columns>Gerente_de_Contas_Usuario__c</columns>
+    <columns>Ativo__c</columns>
+    <columns>Id_do_hotel_Omnibees__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Administracao_Hotelaria__c.Hoteis</value>
+    </filters>
+    <filters>
+        <field>Ativo__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Hotéis</label>
+</ListView>

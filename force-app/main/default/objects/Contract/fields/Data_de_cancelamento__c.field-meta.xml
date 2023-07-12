@@ -7,6 +7,6 @@ Campo que será preenchido quando um contrato filho for cancelado.</description>
     <label>Data de cancelamento</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <type>DateTime</type>
 </CustomField>

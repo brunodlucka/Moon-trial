@@ -6,7 +6,7 @@
     <formula>Limite_de_Credito__c -  Limite_de_Credito_Utilizado__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <inlineHelpText>Diferença entre o valor do Limite de Crédito e o valor do Limite de Crédito Utilizado.</inlineHelpText>
-    <label>Limite de Crédito Disponivel</label>
+    <label>Limite de crédito disponível</label>
     <precision>18</precision>
     <required>false</required>
     <scale>2</scale>

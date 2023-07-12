@@ -38,6 +38,11 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <default>false</default>
                 <label>Indicações</label>
             </value>
+            <value>
+                <fullName>Legado</fullName>
+                <default>false</default>
+                <label>Legado</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

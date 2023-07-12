@@ -3,7 +3,75 @@
     <fullName>Cancelamento_de_Assinaturas</fullName>
     <active>true</active>
     <businessProcess>Geral</businessProcess>
+    <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
+    <picklistValues>
+        <picklist>Assunto_da_Solicitacao__c</picklist>
+        <values>
+            <fullName>AS-0008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0015</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0016</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0034</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0035</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0038</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0046</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0055</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0063</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0064</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0066</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0067</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0093</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0094</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0095</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
         <values>
@@ -58,13 +126,44 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Motivo_da_finalizacao__c</picklist>
+        <values>
+            <fullName>Cancelamento involuntário</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fatura cancelada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Motivo_do_cancelamento__c</picklist>
+        <values>
+            <fullName>Ajuste migração</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de Recuperação Inadimplência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cadastro sem autorização do cliente</fullName>
+            <default>false</default>
+        </values>
         <values>
             <fullName>Cliente inadimplente em 4 parcelas</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Conteção de gastos</fullName>
+            <fullName>Comunicado de óbito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contenção de gastos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Decisão judicial</fullName>
             <default>false</default>
         </values>
         <values>
@@ -72,7 +171,35 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Desempregado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência dentro 7 dias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dificuldade de contato com a central</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dificuldade de contato com a cobrança</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dificuldades financeiras</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicidade %2F Divergência de valores</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Erro no cadastramento da proposta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inadimplência indevida</fullName>
             <default>false</default>
         </values>
         <values>
@@ -84,7 +211,15 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Problema no atendimento da Montreal</fullName>
+            <fullName>Não concorda com a mudança para os novos planos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não pretende viajar nos próximos meses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não recebe boleto ou débito não efetuado</fullName>
             <default>false</default>
         </values>
         <values>
@@ -96,7 +231,15 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Sem pretensão de viajar</fullName>
+            <fullName>Quantidade de diárias superior ao contratado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quartos inferiores para clientes montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renovação com valores altos</fullName>
             <default>false</default>
         </values>
         <values>
@@ -104,11 +247,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Tarifa balcão mais vantajosa</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Óbito</fullName>
+            <fullName>Valor de balcão ou internet mais vantajoso</fullName>
             <default>false</default>
         </values>
     </picklistValues>

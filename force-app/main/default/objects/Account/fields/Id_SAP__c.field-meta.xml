@@ -3,7 +3,7 @@
     <fullName>Id_SAP__c</fullName>
     <description>28/10 - Bruno Pereira.
 Campo criado para identificar a Conta no ambiente do SAP.</description>
-    <displayFormat>SFhm{000000}</displayFormat>
+    <displayFormat>SF{000000}</displayFormat>
     <externalId>false</externalId>
     <label>Id SAP</label>
     <trackHistory>false</trackHistory>

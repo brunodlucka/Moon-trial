@@ -3,8 +3,191 @@
     <fullName>Manutencao_de_Assinatura</fullName>
     <active>true</active>
     <businessProcess>Geral</businessProcess>
+    <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <description>Utilizado para casos de manutenção de assinatura</description>
     <label>Manutenção de Assinatura</label>
+    <picklistValues>
+        <picklist>Assunto_da_Solicitacao__c</picklist>
+        <values>
+            <fullName>AS-0008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0015</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0016</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0034</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0035</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0038</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0046</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0055</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0060</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0063</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0064</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0066</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0067</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0093</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0094</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AS-0095</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Cancelamento_Parcial_ou_Total__c</picklist>
+        <values>
+            <fullName>Parcial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Total</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Categoria__c</picklist>
+        <values>
+            <fullName>Automático</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Elogio</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reclamação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Solicitação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sugestão</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forma_de_pagamento__c</picklist>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cartão de crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em conta</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_da_finalizacao__c</picklist>
+        <values>
+            <fullName>Fatura cancelada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_do_cancelamento__c</picklist>
+        <values>
+            <fullName>Cadastro sem autorização do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comunicado de óbito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contenção de gastos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desconhece a aquisição</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência dentro 7 dias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Erro no cadastramento da proposta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade de hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas na venda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não pretende viajar nos próximos meses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de saúde</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qualidade dos hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suspeita de fraude</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Valor de balcão ou internet mais vantajoso</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
     <picklistValues>
         <picklist>Origin</picklist>
         <values>
@@ -143,6 +326,75 @@
         </values>
         <values>
             <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tema__c</picklist>
+        <values>
+            <fullName>Agência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Atendimento</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cadastro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financeiro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ouvidoria</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserva</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retaguarda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retenção</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sistema</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_atendimento__c</picklist>
+        <values>
+            <fullName>Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Receptivo</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_cancelamento__c</picklist>
+        <values>
+            <fullName>Cancelamento voluntário crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário débito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento voluntário quitado</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -8,6 +8,7 @@ Campo fórmula que indica qual é a sigla do estado.</description>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Sigla do estado Omnibees</label>
     <required>false</required>
+    <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Text</type>
     <unique>false</unique>

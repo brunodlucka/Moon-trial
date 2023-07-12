@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cidades</fullName>
+    <columns>NAME</columns>
+    <columns>Cidade_Omnibees__c</columns>
+    <columns>Ativo__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Administracao_Hotelaria__c.Cidades</value>
+    </filters>
+    <label>Cidades</label>
+</ListView>
