@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <assignments>
+        <name>Define_origem_Chat</name>
+        <label>Define origem Chat</label>
+        <locationX>320</locationX>
+        <locationY>446</locationY>
+        <assignmentItems>
+            <assignToReference>Canaldeentrada</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Chat</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Caso na primeira busca não seja encontrado um registro de Transcrição de chat, então o fluxo deve buscar pelo registro no objeto de Sessões do Messaging.</description>
+        <name>Registro_encontrado</name>
+        <label>Registro encontrado?</label>
+        <locationX>584</locationX>
+        <locationY>326</locationY>
+        <defaultConnectorLabel>Não encontrado</defaultConnectorLabel>
+        <rules>
+            <name>LiveChat_Encontrado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>liveChatTranscriptId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Define_origem_Chat</targetReference>
+            </connector>
+            <label>LiveChat Encontrado</label>
+        </rules>
+        <rules>
+            <name>SessionMessaging_Encontrado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>liveChatTranscriptId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getMessagingSession</targetReference>
+            </connector>
+            <label>SessionMessaging Encontrado</label>
+        </rules>
+    </decisions>
+    <description>06/04/2022 - Iago Silva
+Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (WhatsApp/Facebook/Chat)</description>
+    <interviewLabel>Chatbot - {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Obter canal de entrada</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Busca pelo registro de Transcrição de Chat responsável por acionar o atendimento do Bot.</description>
+        <name>getLiveChatTranscript</name>
+        <label>getLiveChatTranscript</label>
+        <locationX>584</locationX>
+        <locationY>206</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Registro_encontrado</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>routableId</elementReference>
+            </value>
+        </filters>
+        <object>LiveChatTranscript</object>
+        <outputAssignments>
+            <assignToReference>liveChatTranscriptId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
+        <description>Obtém o registro de Sessão do Messager que originou o atendimento no Bot.</description>
+        <name>getMessagingSession</name>
+        <label>getMessagingSession</label>
+        <locationX>848</locationX>
+        <locationY>446</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>routableId</elementReference>
+            </value>
+        </filters>
+        <object>MessagingSession</object>
+        <outputAssignments>
+            <assignToReference>Celular</assignToReference>
+            <field>Celular__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>Canaldeentrada</assignToReference>
+            <field>ChannelType</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>messagingSessionId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <start>
+        <locationX>458</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>getLiveChatTranscript</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Indica o canal de entrada do Messager</description>
+        <name>Canaldeentrada</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Celular que iniciou o Bot no WhatsApp.</description>
+        <name>Celular</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Id da sessão de chat que iniciou o Bot.</description>
+        <name>liveChatTranscriptId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Id da sessão de messager que iniciou o Bot.</description>
+        <name>messagingSessionId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Id canal de entrada que iniciou o atendimento no Bot.</description>
+        <name>routableId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

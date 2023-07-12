@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <decisions>
+        <name>Criado_ou_Atualizado</name>
+        <label>Criado ou Atualizado</label>
+        <locationX>784</locationX>
+        <locationY>496</locationY>
+        <defaultConnector>
+            <targetReference>Verifica_Resgate</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>Criado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Verifica_Resgate</name>
+        <label>Verifica Resgate</label>
+        <locationX>1058</locationX>
+        <locationY>495</locationY>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Novo_Resgate</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Resgate__c</leftValueReference>
+                <operator>WasSet</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Resgate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Novo_valor_de_resgate</targetReference>
+            </connector>
+            <label>Novo Resgate</label>
+        </rules>
+        <rules>
+            <name>Resgate_Cancelado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Resgate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Remover_Valor_de_Resgate</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Resgate Cancelado</label>
+        </rules>
+    </decisions>
+    <description>Iago Silva - 21/02/2022: Flow para atualizar o campo de valor do resgate quando a diária é utilizada em conversão</description>
+    <interviewLabel>Ativo - Flow Depois Criar ou Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Ativo - Flow Depois Criar ou Atualizar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Atualiza o valor de resgate do Asset quando ocorre um novo relacionamento entre Asset e Resgate</description>
+        <name>Novo_valor_de_resgate</name>
+        <label>Novo valor de resgate</label>
+        <locationX>1322</locationX>
+        <locationY>493</locationY>
+        <inputAssignments>
+            <field>Valor_de_resgate__c</field>
+            <value>
+                <elementReference>$Record.Product2.Valor_Maximo__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Remover_Valor_de_Resgate</name>
+        <label>Remover Valor de Resgate</label>
+        <locationX>1066</locationX>
+        <locationY>748</locationY>
+        <inputAssignments>
+            <field>Valor_de_resgate__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>674</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Criado_ou_Atualizado</targetReference>
+        </connector>
+        <object>Asset</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

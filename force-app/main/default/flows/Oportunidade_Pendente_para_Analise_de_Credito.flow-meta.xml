@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <description>17/01/23 - Gabriel Oliveira
+
+Ajuste solicitado pelo Alex Juliano pois o vendedor não conseguia reenviar uma oportunidade para análise de crédito. O problema ocorria pois o fluxo tentava atualizar o campo Bypass_Validacao__c após a atualização do campo StageName para Análise de Crédito, porém quando atualizamos o StageName para Análise de Crédito, o processo de aprovação é criado e o registro fica bloqueado para o usuário que está executando o fluxo, no caso um vendedor. 
+
+A solução temporária foi retirar esta atualização do campo Bypass_Validacao__c ao final do processo. Necessário validar qual será a solução permanente.</description>
+    <environments>Default</environments>
+    <interviewLabel>Oportunidade - Pendente para Análise de Crédito {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Oportunidade - Pendente para Análise de Crédito</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordUpdates>
+        <name>Ativar_ByPass</name>
+        <label>Ativar ByPass</label>
+        <locationX>311</locationX>
+        <locationY>223</locationY>
+        <connector>
+            <targetReference>Atualizar_Fase_para_Analise_de_Credito</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Fase_para_Analise_de_Credito</name>
+        <label>Atualizar Fase para Análise de Crédito</label>
+        <locationX>451</locationX>
+        <locationY>223</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Análise de Crédito</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>Aviso1</name>
+        <label>Aviso1</label>
+        <locationX>177</locationX>
+        <locationY>221</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Ativar_ByPass</targetReference>
+        </connector>
+        <fields>
+            <name>Aviso</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 16px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Para reenviar a Oportunidade para Análise de Crédito, clique em &quot;Concluir&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Concluir</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Aviso1</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

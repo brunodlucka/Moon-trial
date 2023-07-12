@@ -398,6 +398,13 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                 <stringValue>Em Renovação</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>idOportunidade</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Opportunity</object>
         <sortField>CreatedDate</sortField>

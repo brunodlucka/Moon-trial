@@ -414,10 +414,10 @@
         </fields>
         <fields>
             <name>Adicao_de_diarias_concluida_label</name>
-            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens.my.site.com/comunidade/s/reservar&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;&lt;strong&gt;Fechar&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <showFooter>true</showFooter>
+        <showFooter>false</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>

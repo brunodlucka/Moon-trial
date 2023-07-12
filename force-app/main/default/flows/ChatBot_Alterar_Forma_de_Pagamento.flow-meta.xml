@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Enviar_link_para_alteracao_do_perfil_de_pagamento</name>
+        <label>Enviar link para alteração do perfil de pagamento</label>
+        <locationX>576</locationX>
+        <locationY>216</locationY>
+        <actionName>Contrato_Pai__c.Alerta_de_Email_para_Link_de_altera_o_de_perfil_de_pagamento_2</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>contratoPaiId</elementReference>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <apiVersion>54.0</apiVersion>
+    <description>06/04/22 - Gabriel Oliveira
+Fluxo responsável por enviar um link da comunidade para alteração de forma de pagamento no atendimento via ChatBot.</description>
+    <interviewLabel>Chatbot {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Alterar Forma de Pagamento</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>449</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Enviar_link_para_alteracao_do_perfil_de_pagamento</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>contratoPaiId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

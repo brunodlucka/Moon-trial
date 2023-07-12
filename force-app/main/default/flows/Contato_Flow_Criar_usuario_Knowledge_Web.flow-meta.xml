@@ -78,7 +78,7 @@
     <formulas>
         <name>varAlias</name>
         <dataType>String</dataType>
-        <expression>LEFT({!$Record.FirstName}, 5)+LEFT({!$Record.CPF__c}, 3)</expression>
+        <expression>LEFT({!$Record.FirstName}, 3)+ &quot;99999&quot;</expression>
     </formulas>
     <formulas>
         <name>varEmail</name>
@@ -292,5 +292,5 @@
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
 </Flow>

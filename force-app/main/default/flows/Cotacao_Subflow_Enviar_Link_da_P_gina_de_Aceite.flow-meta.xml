@@ -16,27 +16,9 @@
         </inputParameters>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
-    <decisions>
-        <name>cotacaoAprovada</name>
-        <label>cotacaoAprovada?</label>
-        <locationX>267</locationX>
-        <locationY>345</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>SIM</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>getCotacao.SBQQ__Status__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Approved</stringValue>
-                </rightValue>
-            </conditions>
-            <label>SIM</label>
-        </rules>
-    </decisions>
     <description>27/09/21 - Gabriel Oliveira
 Fluxo para enviar link da página de aceite ao cliente quando o status da cotação for alterado para aprovado</description>
+    <environments>Default</environments>
     <interviewLabel>Enviar Link da Página de Aceite {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Subflow - Enviar Link da Página de Aceite</label>
     <processMetadataValues>
@@ -58,24 +40,6 @@ Fluxo para enviar link da página de aceite ao cliente quando o status da cotaç
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>getCotacao</name>
-        <label>getCotacao</label>
-        <locationX>176</locationX>
-        <locationY>202</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SBQQ__Quote__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <start>
         <locationX>50</locationX>
         <locationY>50</locationY>

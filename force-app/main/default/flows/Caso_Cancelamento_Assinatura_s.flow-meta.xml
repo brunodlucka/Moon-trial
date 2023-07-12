@@ -4,7 +4,7 @@
         <name>Calcular_Valores_Cancelamento</name>
         <label>Calcular Valores Cancelamento</label>
         <locationX>1062</locationX>
-        <locationY>3638</locationY>
+        <locationY>3758</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -100,7 +100,7 @@
         <name>Efetuar_Cancelamento_da_Assinatura</name>
         <label>Efetuar Cancelamento da Assinatura</label>
         <locationX>974</locationX>
-        <locationY>4694</locationY>
+        <locationY>4814</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -123,7 +123,7 @@
         <name>Adicionar_a_lista_de_assinaturas_com_diarias_reservadas</name>
         <label>Adicionar à lista de assinaturas com diárias reservadas</label>
         <locationX>600</locationX>
-        <locationY>2030</locationY>
+        <locationY>2150</locationY>
         <assignmentItems>
             <assignToReference>Lista_de_assinaturas_com_diarias_reservadas</assignToReference>
             <operator>Add</operator>
@@ -141,7 +141,7 @@ Para cada Assinatura Retornada, adicionaremos seus Id&apos;s em uma lista para m
         <name>Adicionar_Ids_das_Assinaturas_em_Lista</name>
         <label>Adicionar Ids das Assinaturas em Lista</label>
         <locationX>1161</locationX>
-        <locationY>518</locationY>
+        <locationY>638</locationY>
         <assignmentItems>
             <assignToReference>AssinaturaRecordToId</assignToReference>
             <operator>Add</operator>
@@ -157,7 +157,7 @@ Para cada Assinatura Retornada, adicionaremos seus Id&apos;s em uma lista para m
         <name>AssinaturaAtualEmNumero</name>
         <label>AssinaturaAtualEmNumero</label>
         <locationX>1062</locationX>
-        <locationY>3398</locationY>
+        <locationY>3518</locationY>
         <assignmentItems>
             <assignToReference>ContadorAssinaturaAtualEmNumero</assignToReference>
             <operator>Add</operator>
@@ -173,7 +173,7 @@ Para cada Assinatura Retornada, adicionaremos seus Id&apos;s em uma lista para m
         <name>Atribuir_ao_Contador_para_Visibilidade_de_Atencao</name>
         <label>Atribuir ao Contador para Visibilidade de Atençao</label>
         <locationX>1634</locationX>
-        <locationY>1550</locationY>
+        <locationY>1670</locationY>
         <assignmentItems>
             <assignToReference>ContadorParaMsgmAtencaoTela1</assignToReference>
             <operator>Assign</operator>
@@ -192,7 +192,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Contador</name>
         <label>Atribuir ao Contador</label>
         <locationX>1161</locationX>
-        <locationY>1214</locationY>
+        <locationY>1334</locationY>
         <assignmentItems>
             <assignToReference>Contador</assignToReference>
             <operator>Add</operator>
@@ -208,7 +208,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Estrutura_a_uma_Lista</name>
         <label>Atribuir Estrutura a uma Lista</label>
         <locationX>1062</locationX>
-        <locationY>3998</locationY>
+        <locationY>4118</locationY>
         <assignmentItems>
             <assignToReference>EstruturaCancelamentoList</assignToReference>
             <operator>Add</operator>
@@ -224,7 +224,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Estrutura_de_Cancelamento</name>
         <label>Atribuir Estrutura de Cancelamento</label>
         <locationX>1062</locationX>
-        <locationY>3878</locationY>
+        <locationY>3998</locationY>
         <assignmentItems>
             <assignToReference>EstruturaCancelamento.subscriptionId</assignToReference>
             <operator>Assign</operator>
@@ -331,7 +331,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Negativo</name>
         <label>Atribuir Negativo</label>
         <locationX>578</locationX>
-        <locationY>5174</locationY>
+        <locationY>5294</locationY>
         <assignmentItems>
             <assignToReference>SituacaoSaldoFinal</assignToReference>
             <operator>Assign</operator>
@@ -347,7 +347,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_nomes_Assinaturas_e_Produtos</name>
         <label>Atribuir nomes Assinaturas e Produtos</label>
         <locationX>1062</locationX>
-        <locationY>4358</locationY>
+        <locationY>4478</locationY>
         <assignmentItems>
             <assignToReference>ListadeAssinaturaseProdutosCancelados</assignToReference>
             <operator>Add</operator>
@@ -363,7 +363,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Positivo</name>
         <label>Atribuir Positivo</label>
         <locationX>314</locationX>
-        <locationY>5174</locationY>
+        <locationY>5294</locationY>
         <assignmentItems>
             <assignToReference>SituacaoSaldoFinal</assignToReference>
             <operator>Assign</operator>
@@ -379,7 +379,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_Quantidade_de_Assinaturas_Ativas_do_Cliente</name>
         <label>Atribuir Quantidade de Assinaturas Ativas do Cliente</label>
         <locationX>1161</locationX>
-        <locationY>638</locationY>
+        <locationY>758</locationY>
         <assignmentItems>
             <assignToReference>ContadorAssinaturasAtivas</assignToReference>
             <operator>Add</operator>
@@ -395,7 +395,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_valor_Tipo_de_Cancelamento</name>
         <label>Atribuir valor Tipo de Cancelamento</label>
         <locationX>1106</locationX>
-        <locationY>2702</locationY>
+        <locationY>2822</locationY>
         <assignmentItems>
             <assignToReference>TipoCancelamento</assignToReference>
             <operator>Assign</operator>
@@ -411,7 +411,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Atribuir_valor_Tipo_de_Cancelamento_0</name>
         <label>Atribuir valor Tipo de Cancelamento</label>
         <locationX>842</locationX>
-        <locationY>2702</locationY>
+        <locationY>2822</locationY>
         <assignmentItems>
             <assignToReference>TipoCancelamento</assignToReference>
             <operator>Assign</operator>
@@ -427,7 +427,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>AtribuirQuitado</name>
         <label>Atribuir Quitado</label>
         <locationX>842</locationX>
-        <locationY>5174</locationY>
+        <locationY>5294</locationY>
         <assignmentItems>
             <assignToReference>SituacaoSaldoFinal</assignToReference>
             <operator>Assign</operator>
@@ -443,7 +443,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Limpar_Listas_de_Atribui_es</name>
         <label>Limpar Listas de Atribuições</label>
         <locationX>974</locationX>
-        <locationY>3158</locationY>
+        <locationY>3278</locationY>
         <assignmentItems>
             <assignToReference>EstruturaCancelamentoList</assignToReference>
             <operator>RemoveAll</operator>
@@ -524,7 +524,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Quantidade_Assinaturas_Ativas_Original</name>
         <label>Quantidade Assinaturas Ativas Original</label>
         <locationX>1073</locationX>
-        <locationY>854</locationY>
+        <locationY>974</locationY>
         <assignmentItems>
             <assignToReference>QuantidadeAssinaturasAtivasOriginal</assignToReference>
             <operator>Assign</operator>
@@ -540,7 +540,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Somar_Valores_Totais_de_Cancelamento_das_Assinaturas</name>
         <label>Somar Valores Totais de Cancelamento das Assinaturas</label>
         <locationX>1062</locationX>
-        <locationY>4238</locationY>
+        <locationY>4358</locationY>
         <assignmentItems>
             <assignToReference>MultaPermanenciaMinimaTotal</assignToReference>
             <operator>Add</operator>
@@ -598,7 +598,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Subtrair_Numero_de_Assinaturas_Ativas</name>
         <label>Subtrair Numero de Assinaturas Ativas</label>
         <locationX>1062</locationX>
-        <locationY>4118</locationY>
+        <locationY>4238</locationY>
         <assignmentItems>
             <assignToReference>ContadorAssinaturasAtivas</assignToReference>
             <operator>Subtract</operator>
@@ -621,7 +621,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Escolheu_alguma_assinatura_com_diarias_reservadas</name>
         <label>Escolheu alguma assinatura com diárias reservadas?</label>
         <locationX>512</locationX>
-        <locationY>2342</locationY>
+        <locationY>2462</locationY>
         <defaultConnector>
             <targetReference>Selecionou_todas_as_Assinaturas_Disponiveis</targetReference>
         </defaultConnector>
@@ -646,7 +646,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Escolheu_Assinatura</name>
         <label>Escolheu Assinatura?</label>
         <locationX>1073</locationX>
-        <locationY>1430</locationY>
+        <locationY>1550</locationY>
         <defaultConnector>
             <targetReference>Atribuir_ao_Contador_para_Visibilidade_de_Atencao</targetReference>
         </defaultConnector>
@@ -668,10 +668,35 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         </rules>
     </decisions>
     <decisions>
+        <name>Existem_assinaturas_elegiveis</name>
+        <label>Existem assinaturas elegíveis?</label>
+        <locationX>1485</locationX>
+        <locationY>398</locationY>
+        <defaultConnector>
+            <targetReference>Fechar_caso</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_existem_assinaturas_elegiveis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obterAssinaturas</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_nas_Assinaturas_Retornadas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Possui_diarias_reservadas</name>
         <label>Possui diárias reservadas?</label>
         <locationX>732</locationX>
-        <locationY>1790</locationY>
+        <locationY>1910</locationY>
         <defaultConnector>
             <targetReference>Loop_em_cada_assinatura_escolhida</targetReference>
         </defaultConnector>
@@ -696,7 +721,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Resultado_igual_a_Sucesso</name>
         <label>Resultado igual a Sucesso?</label>
         <locationX>974</locationX>
-        <locationY>4814</locationY>
+        <locationY>4934</locationY>
         <defaultConnector>
             <targetReference>Erro_ao_Finalizar_Cancelamento</targetReference>
         </defaultConnector>
@@ -721,7 +746,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Saldo_Final_Positivo_Negativo_ou_Quitado</name>
         <label>Saldo Final é Positivo, Negativo ou Quitado?</label>
         <locationX>578</locationX>
-        <locationY>5054</locationY>
+        <locationY>5174</locationY>
         <defaultConnector>
             <targetReference>AtribuirQuitado</targetReference>
         </defaultConnector>
@@ -761,7 +786,7 @@ Contador para verificar se o cliente avança ou não no fluxo. Não foi possíve
         <name>Selecionou_todas_as_Assinaturas_Disponiveis</name>
         <label>Selecionou todas as Assinaturas Disponiveis?</label>
         <locationX>974</locationX>
-        <locationY>2462</locationY>
+        <locationY>2582</locationY>
         <defaultConnector>
             <targetReference>Cancelamento_Parcial</targetReference>
         </defaultConnector>
@@ -842,7 +867,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Loop_em_cada_assinatura_escolhida</name>
         <label>Loop em cada assinatura escolhida</label>
         <locationX>512</locationX>
-        <locationY>1550</locationY>
+        <locationY>1670</locationY>
         <collectionReference>dataGridAssinaturas.lstSelectedIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -856,7 +881,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Loop_em_Cada_Id_de_Assinatura_Selecionada</name>
         <label>Loop em Cada Id de Assinatura Selecionada</label>
         <locationX>1073</locationX>
-        <locationY>1094</locationY>
+        <locationY>1214</locationY>
         <collectionReference>dataGridAssinaturas.lstSelectedIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -870,7 +895,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Loop_nas_Assinaturas_Retornadas</name>
         <label>Loop nas Assinaturas Retornadas</label>
         <locationX>1073</locationX>
-        <locationY>398</locationY>
+        <locationY>518</locationY>
         <collectionReference>obterAssinaturas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -884,7 +909,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Para_cada_Id_Selecionado</name>
         <label>Para cada Id Selecionado</label>
         <locationX>974</locationX>
-        <locationY>3278</locationY>
+        <locationY>3398</locationY>
         <collectionReference>dataGridAssinaturas.lstSelectedIds</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -917,7 +942,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Obter_Assinatura_Selecionada</name>
         <label>Obter Assinatura Selecionada</label>
         <locationX>1062</locationX>
-        <locationY>3518</locationY>
+        <locationY>3638</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Calcular_Valores_Cancelamento</targetReference>
@@ -938,7 +963,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Obter_Contrato_Pai_Ativo</name>
         <label>Obter Contrato Pai Ativo</label>
         <locationX>974</locationX>
-        <locationY>2918</locationY>
+        <locationY>3038</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_Motivo_e_Isencao</targetReference>
@@ -966,7 +991,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Obter_diarias_reservadas</name>
         <label>Obter diárias reservadas</label>
         <locationX>732</locationX>
-        <locationY>1670</locationY>
+        <locationY>1790</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Possui_diarias_reservadas</targetReference>
@@ -994,7 +1019,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Obter_numero_da_assinatura</name>
         <label>Obter número da assinatura</label>
         <locationX>600</locationX>
-        <locationY>1910</locationY>
+        <locationY>2030</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Adicionar_a_lista_de_assinaturas_com_diarias_reservadas</targetReference>
@@ -1015,7 +1040,7 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
         <name>Obter_RecordType_de_Caso_Cancelamento_de_Assinatura</name>
         <label>Obter RecordType de Caso Cancelamento de Assinatura</label>
         <locationX>578</locationX>
-        <locationY>4934</locationY>
+        <locationY>5054</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Saldo_Final_Positivo_Negativo_ou_Quitado</targetReference>
@@ -1044,11 +1069,11 @@ Alterado valor padrão do campo &quot;false&quot; para a opção  &quot;Isentar 
 Obter as Assinaturas do cliente, que solicitou abertura do caso, para efetuar o processo de cancelamento de uma ou mais assinaturas.</description>
         <name>obterAssinaturas</name>
         <label>obterAssinaturas</label>
-        <locationX>1073</locationX>
+        <locationX>1485</locationX>
         <locationY>278</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_nas_Assinaturas_Retornadas</targetReference>
+            <targetReference>Existem_assinaturas_elegiveis</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1072,6 +1097,20 @@ Obter as Assinaturas do cliente, que solicitou abertura do caso, para efetuar o 
                 <stringValue>Ativo</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewedDate__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -1081,7 +1120,7 @@ Obter as Assinaturas do cliente, que solicitou abertura do caso, para efetuar o 
 Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>obterCaso</name>
         <label>obterCaso</label>
-        <locationX>1073</locationX>
+        <locationX>1485</locationX>
         <locationY>158</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -1103,13 +1142,13 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Roolback</name>
         <label>Rollback</label>
         <locationX>1106</locationX>
-        <locationY>5630</locationY>
+        <locationY>5750</locationY>
     </recordRollbacks>
     <recordUpdates>
         <name>Atualizar_Caso</name>
         <label>Atualizar Caso</label>
         <locationX>578</locationX>
-        <locationY>5390</locationY>
+        <locationY>5510</locationY>
         <connector>
             <targetReference>TelaConcluido</targetReference>
         </connector>
@@ -1210,12 +1249,42 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>Fechar_caso</name>
+        <label>Fechar caso</label>
+        <locationX>1898</locationX>
+        <locationY>518</locationY>
+        <connector>
+            <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterCaso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>O caso foi finalizado, pois o cliente não possuía assinaturas elegíveis.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Cancelamento_Parcial</name>
         <label>Cancelamento Parcial</label>
         <locationX>1106</locationX>
-        <locationY>2582</locationY>
+        <locationY>2702</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1236,7 +1305,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Cancelamento_Total</name>
         <label>Cancelamento Total</label>
         <locationX>842</locationX>
-        <locationY>2582</locationY>
+        <locationY>2702</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1257,7 +1326,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Erro_ao_Finalizar_Cancelamento</name>
         <label>Erro ao Finalizar Cancelamento</label>
         <locationX>1370</locationX>
-        <locationY>4934</locationY>
+        <locationY>5054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1278,7 +1347,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Erro_ao_Finalizar_Cancelamento_0</name>
         <label>Erro ao Finalizar Cancelamento</label>
         <locationX>1106</locationX>
-        <locationY>5510</locationY>
+        <locationY>5630</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1298,7 +1367,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Existem_diarias_reservadas_nas_assinaturas</name>
         <label>Existem diárias reservadas nas assinaturas</label>
         <locationX>50</locationX>
-        <locationY>2462</locationY>
+        <locationY>2582</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1316,7 +1385,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Tela_Informacoes_de_Valores_do_Cancelamento</name>
         <label>Tela Informações de Valores do Cancelamento</label>
         <locationX>974</locationX>
-        <locationY>4574</locationY>
+        <locationY>4694</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1387,7 +1456,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
         <locationX>1073</locationX>
-        <locationY>974</locationY>
+        <locationY>1094</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1448,7 +1517,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>Tela_Motivo_e_Isencao</name>
         <label>Tela Motivo e Isenção</label>
         <locationX>974</locationX>
-        <locationY>3038</locationY>
+        <locationY>3158</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1523,10 +1592,27 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>Tela_Nao_existem_assinaturas_elegiveis</name>
+        <label>Não existem assinaturas elegíveis</label>
+        <locationX>1898</locationX>
+        <locationY>638</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_nao_existem_assinaturas_elegiveis</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Não será possível prosseguir com o caso de Cancelamento de plano, pois o cliente &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>TelaConcluido</name>
         <label>TelaConcluido</label>
         <locationX>578</locationX>
-        <locationY>5510</locationY>
+        <locationY>5630</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1543,7 +1629,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <name>TelaInformacoesAssinatura</name>
         <label>TelaInformacoesAssinatura</label>
         <locationX>1062</locationX>
-        <locationY>3758</locationY>
+        <locationY>3878</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1621,7 +1707,7 @@ Obter Dados do Caso que Iniciou esse Fluxo</description>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>947</locationX>
+        <locationX>1359</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>obterCaso</targetReference>

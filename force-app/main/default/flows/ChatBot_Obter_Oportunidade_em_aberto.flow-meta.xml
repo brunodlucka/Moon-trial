@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <description>11/03/22 - Gabriel Oliveira
+Fluxo responsável obter uma oportunidade em aberto da Conta para o atendimento via ChatBot.</description>
+    <interviewLabel>ChatBot - Obter Oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ChatBot - Obter Oportunidade em aberto</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Obter_Oportunidade</name>
+        <label>Obter Oportunidade</label>
+        <locationX>576</locationX>
+        <locationY>219</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contato.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Ganho</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <outputReference>oportunidade</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>StageName</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Tipo_da_Oportunidade__c</queriedFields>
+        <queriedFields>Tipo_de_Pendencia__c</queriedFields>
+        <queriedFields>Data_da_Analise__c</queriedFields>
+        <queriedFields>Forma_de_Pagamento__c</queriedFields>
+        <queriedFields>Carencia__c</queriedFields>
+    </recordLookups>
+    <start>
+        <locationX>449</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Obter_Oportunidade</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>contato</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>oportunidade</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+</Flow>

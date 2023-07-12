@@ -62,8 +62,8 @@ Flow agendado cuja função é atualizar os status dos resgates com tipo de regi
         <object>Resgate__c</object>
         <schedule>
             <frequency>Daily</frequency>
-            <startDate>2022-09-06</startDate>
-            <startTime>08:38:00.000Z</startTime>
+            <startDate>2023-01-10</startDate>
+            <startTime>15:00:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>

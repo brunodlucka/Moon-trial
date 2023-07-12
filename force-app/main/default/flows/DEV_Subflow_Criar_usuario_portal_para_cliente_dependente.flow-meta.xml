@@ -4,8 +4,8 @@
     <decisions>
         <name>Dependente</name>
         <label>Dependente</label>
-        <locationX>73</locationX>
-        <locationY>328</locationY>
+        <locationX>171</locationX>
+        <locationY>422</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Dependented</name>
@@ -24,7 +24,11 @@
         </rules>
     </decisions>
     <description>05/09/2022 - Gabriel Oliveira
-Incluída busca do perfil Dependente Comunidade.</description>
+Incluída busca do perfil Dependente Comunidade.
+
+25/01/2023 - Álvaro Silva
+Retirada a váriavel varnickname para preenchimento do campo apelido na criação do usuário. Alterado para o campo CommunityNickname ser preenchido com o CPF do contato. 
+Alinhado com Leonardo Araujo em 24/01/23</description>
     <environments>Default</environments>
     <formulas>
         <name>varAlias</name>
@@ -60,8 +64,8 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordCreates>
         <name>criarUsuario</name>
         <label>criarUsuario</label>
-        <locationX>450</locationX>
-        <locationY>386</locationY>
+        <locationX>487</locationX>
+        <locationY>605</locationY>
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -80,7 +84,7 @@ Incluída busca do perfil Dependente Comunidade.</description>
         <inputAssignments>
             <field>CommunityNickname</field>
             <value>
-                <elementReference>varNickname</elementReference>
+                <elementReference>$Record.CPF__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -155,8 +159,8 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordLookups>
         <name>Obter_Perfil_de_Dependente_Comunidade</name>
         <label>Obter Perfil de Dependente Comunidade</label>
-        <locationX>192</locationX>
-        <locationY>387</locationY>
+        <locationX>169</locationX>
+        <locationY>601</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarUsuario</targetReference>
@@ -184,8 +188,8 @@ Incluída busca do perfil Dependente Comunidade.</description>
     <recordUpdates>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
-        <locationX>649</locationX>
-        <locationY>386</locationY>
+        <locationX>836</locationX>
+        <locationY>576</locationY>
         <inputAssignments>
             <field>Data_Autorizacao_da_Permissao__c</field>
             <value>

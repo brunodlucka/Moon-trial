@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <description>Atualiza os campos necessário para envio do email de cotação ao cliente.</description>
+    <environments>Default</environments>
+    <interviewLabel>Subflo {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cotação - Subflow - Atualizar dados de envio</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Atualiza a cotação criada com os valores necessários para preparar o registro para envio por email ao cliente.</description>
+        <name>Atualizar_cota_o_para_envio</name>
+        <label>Atualizar cotação para envio</label>
+        <locationX>620</locationX>
+        <locationY>283</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Cotacao.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>SBQQ__DefaultTemplate__c</field>
+            <value>
+                <stringValue>a0x870000004cHvAAI</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__EmailTemplateId__c</field>
+            <value>
+                <stringValue>00X87000000LwlCEAS</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__QuoteTemplateId__c</field>
+            <value>
+                <stringValue>a0x870000004cHvAAI</stringValue>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Quote__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>494</locationX>
+        <locationY>93</locationY>
+        <connector>
+            <targetReference>Atualizar_cota_o_para_envio</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Cotação a ser atualizada.</description>
+        <name>Cotacao</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Quote__c</objectType>
+    </variables>
+</Flow>
