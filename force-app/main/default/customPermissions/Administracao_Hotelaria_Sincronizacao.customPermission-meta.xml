@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>19/09/2022 - Léo Araujo
+Apenas os usuários atribuídos a essa permissões podem, ao clicarem no botão &quot;Sincronizar Hotelaria&quot; em Administração Hotelaria, executar a sincronização de estados, cidades e hotéis na Omnibees.</description>
+    <isLicensed>false</isLicensed>
+    <label>Administração Hotelaria - Sincronização</label>
+</CustomPermission>
