@@ -1,0 +1,30 @@
+{
+  "forgotPasswordRouteId" : "ecb7162b-85ab-4553-9c30-fbdc55278845",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "eeb369c5-634f-4ee4-bb13-db9caef49958",
+  "mainAppPageId" : "1c983861-1135-4d64-89cb-88b5114fe9dd",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "02b04c7c-c3f5-4130-a96f-379378cf1c38",
+  "trustedSitesForScript" : [ {
+    "id" : "99bf1756-e6e3-42cc-8025-9872d95c4a91",
+    "isActive" : true,
+    "trustedSiteName" : "Montreal",
+    "trustedSiteUrl" : "https://beta-viagensmontreal.clubemontreal.com.br",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "ac6b1695-51b6-49da-91fc-3dc44bbb76b4",
+    "isActive" : true,
+    "trustedSiteName" : "Montreal Prod",
+    "trustedSiteUrl" : "https://www.viagensmontreal.com/",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "d34f4001-c758-4979-a07a-bf6f617f2ed5",
+    "isActive" : true,
+    "trustedSiteName" : "Montreal Faca Parte",
+    "trustedSiteUrl" : "https://www.viagensmontreal.com/faca-parte",
+    "type" : "trustedSitesForScripts"
+  } ],
+  "type" : "site"
+}

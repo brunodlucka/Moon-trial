@@ -1,0 +1,63 @@
+{
+  "appPageId" : "1c983861-1135-4d64-89cb-88b5114fe9dd",
+  "componentName" : "siteforce:sldsThreeCol363Layout",
+  "dataProviders" : [ ],
+  "id" : "c829a162-5889-4f4e-ad9a-74e90d6a28e7",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "499054d5-9d3f-4b68-afb1-d4a68e568cdc",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<div class=\"geral\">\n      <img class=\"logo\" src=\"/sfsites/c/resource/1637818265000/LogoMontrealHorizontal?\"/>\n      <img class=\"siteSeguro\" src=\"/sfsites/c/resource/1643221742000/imgSiteSeguro?\"/>\n</div>"
+      },
+      "componentName" : "forceCommunity:htmlBlock",
+      "id" : "9cbe152c-1f44-4856-8ebc-d22daa2258db",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:paginaAceite",
+      "id" : "1819ecc7-2bf7-493e-bfdf-0c5dd09b1c51",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2acb593c-822f-408e-a77b-492c5c8da289",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9945cbfa-1674-42d0-a78e-1012fe87caeb",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Pagamento"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "821c494f-daff-49a0-a4be-788ed3c7e0a8",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "30fe601e-b4f4-48bc-86f0-4aeb4a518648",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "a2ea843c-7d38-4cae-bb92-26f51c836509",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "f7decdcf-3fa7-4dc6-9164-8f190ff9043b",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

@@ -1,0 +1,63 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "cc1312df-a73c-4847-b707-77a9bfe4f88b",
+  "label" : "Contato Detalhe Dependente",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "bannerText" : "Mantenha seus dados cadastrais atualizado!",
+        "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "pageType" : "",
+        "showSubTopics" : true,
+        "title" : "Alteração de Dados de Contato",
+        "uniqueNameOrId" : ""
+      },
+      "componentName" : "forceCommunity:headline",
+      "id" : "2048dee0-a041-414b-92b2-6f0da864ede1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordDetail",
+      "id" : "cb3e3c46-f6f5-43a0-84cb-1e476ee56593",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "cb0fe21c-642c-4db5-904a-18cd5798470c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "06dfdcde-6c5e-449e-949b-57de65e086aa",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ec8588af-da89-4d7e-8698-7cda025cfd24",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "2f15ea41-1c5b-4dba-8e25-0ea3008b80ff",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8d2b0e30-3754-4286-beef-ec9abcf0d37c",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "detail-003"
+}

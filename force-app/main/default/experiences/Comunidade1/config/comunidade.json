@@ -1,0 +1,126 @@
+{
+  "forgotPasswordRouteId" : "7dabd468-2d24-4516-8928-bd630a46b420",
+  "isAvailableToGuests" : false,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "7939b438-f9c6-42be-ac17-c8267be26e9f",
+  "mainAppPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "0dbf0ad7-6aef-4d4d-b99d-63ef083e4e97",
+  "trustedSitesForScript" : [ {
+    "id" : "955dbebb-3ce7-41b6-af10-d26e19aaad5a",
+    "isActive" : true,
+    "trustedSiteName" : "d.la2-c1cs-ia4.salesforceliveagent.com",
+    "trustedSiteUrl" : "https://d.la2-c1cs-ia4.salesforceliveagent.com/chat/rest/EmbeddedService/EmbeddedServiceConfig.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "95195129-1f05-42fb-b536-619fc2fd53ef",
+    "isActive" : true,
+    "trustedSiteName" : "d.la2-c1cs-ia4.salesforceliveagent.com1",
+    "trustedSiteUrl" : "https://d.la2-c1cs-ia4.salesforceliveagent.com/chat/rest/Visitor/Settings.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "f1b3de5a-75a0-4a2c-a927-bdd0a4023b49",
+    "isActive" : true,
+    "trustedSiteName" : "Montreal Viagens",
+    "trustedSiteUrl" : "https://www.viagensmontreal.com/indique-e-ganhe",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "6699b331-1c8f-4a2f-9326-f184e1f74bc8",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia4.salesforceliveagent.com",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia4.salesforceliveagent.com/chat/rest/EmbeddedService/EmbeddedServiceConfig.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "144099b6-e8e9-440c-983d-fb9d37324ef3",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia4.salesforceliveagent.com1",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia4.salesforceliveagent.com/chat/rest/Visitor/Availability.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "d7345060-1254-4150-9c99-7ecb54381454",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia4.salesforceliveagent.com2",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia4.salesforceliveagent.com/chat/rest/Visitor/Settings.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "1b357543-e4b8-43b7-9d3d-bc7e5881bfc5",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia5.salesforceliveagent.com",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia5.salesforceliveagent.com/chat/rest/EmbeddedService/EmbeddedServiceConfig.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "ca9b2eb8-ee1e-48b8-ad80-e93a3657c3db",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia5.salesforceliveagent.com1",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia5.salesforceliveagent.com/chat/rest/Visitor/Settings.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "228c3028-b2a4-4d64-865a-f98228be03d1",
+    "isActive" : true,
+    "trustedSiteName" : "Rerservas",
+    "trustedSiteUrl" : "https://montrealviagens--hm.sandbox.my.site.com/comunidade/s/reservar",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "872fd8ab-c87f-42e4-82bf-05ae1b3b4f7c",
+    "isActive" : true,
+    "trustedSiteName" : "Minas Reservas",
+    "trustedSiteUrl" : "https://montrealviagens--hm.sandbox.my.site.com/comunidade/s/reservas/minhas-reservas",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "07d5adcd-12b0-40c3-bfdc-eeb3ceb24e42",
+    "isActive" : true,
+    "trustedSiteName" : "Montreal - Quem Somos",
+    "trustedSiteUrl" : "https://www.viagensmontreal.com/a-montreal",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "a3066575-e2b9-402b-aa91-9e1b0ab7a190",
+    "isActive" : true,
+    "trustedSiteName" : "www.google-analytics.com",
+    "trustedSiteUrl" : "https://www.google-analytics.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "daba6735-296f-4902-882b-a085c181e3b2",
+    "isActive" : true,
+    "trustedSiteName" : "stats.g.doubleclick.net",
+    "trustedSiteUrl" : "https://stats.g.doubleclick.net",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "a0df68df-49e4-4295-97b1-08e65c92f475",
+    "isActive" : true,
+    "trustedSiteName" : "www.googletagmanager.com",
+    "trustedSiteUrl" : "https://www.googletagmanager.com/gtag/js",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "7ee2e56e-f851-41dc-b77f-b10584f89fa2",
+    "isActive" : true,
+    "trustedSiteName" : "d.la2s-core1.sfdc-xwy4ub.salesforceliveagent.com",
+    "trustedSiteUrl" : "https://d.la2s-core1.sfdc-xwy4ub.salesforceliveagent.com/chat/rest/Visitor/Availability.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "03150007-fd49-437c-b25f-63ced40be7b6",
+    "isActive" : true,
+    "trustedSiteName" : "d.la5-c1cs-ia5.salesforceliveagent.com2",
+    "trustedSiteUrl" : "https://d.la5-c1cs-ia5.salesforceliveagent.com/chat/rest/Visitor/Availability.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "1ba15e4c-91a4-44fd-acc3-8d2b802c5085",
+    "isActive" : true,
+    "trustedSiteName" : "d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com",
+    "trustedSiteUrl" : "https://d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com/chat/rest/EmbeddedService/EmbeddedServiceConfig.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "9d3ae0ae-83c5-491f-ab6c-976d493118c4",
+    "isActive" : true,
+    "trustedSiteName" : "d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com1",
+    "trustedSiteUrl" : "https://d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com/chat/rest/Visitor/Settings.jsonp",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "949eb7a2-221c-4f72-aa23-ada96dbce7c6",
+    "isActive" : true,
+    "trustedSiteName" : "d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com2",
+    "trustedSiteUrl" : "https://d.la1-core1.sfdc-xwy4ub.salesforceliveagent.com/chat/rest/Visitor/Availability.jsonp",
+    "type" : "trustedSitesForScripts"
+  } ],
+  "type" : "site"
+}

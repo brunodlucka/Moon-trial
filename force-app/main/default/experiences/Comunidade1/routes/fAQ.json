@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "4aa93755-24c5-4b70-bc0b-f89c2cd12168",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "8e0ede2e-5b18-479e-b338-40a562f00b52",
+  "label" : "FAQ",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-faq",
+  "type" : "route",
+  "urlPrefix" : "faq"
+}

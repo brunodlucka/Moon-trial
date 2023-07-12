@@ -1,0 +1,71 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "4e3a9539-37be-4425-8ff9-efd5c4e092f6",
+  "label" : "Adicionar Diárias",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "8ebd954f-6cb5-4d27-b6e5-fa6dbbca709a",
+          "columns" : [ {
+            "UUID" : "ccac4738-c538-4ea2-946d-799b7bfe0e45",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "8ebd954f-6cb5-4d27-b6e5-fa6dbbca709a",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "flowArguments" : "",
+            "flowName" : "Adicao_diarias_community"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "7a500120-05bb-4361-9358-51e11358b4a9",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "ccac4738-c538-4ea2-946d-799b7bfe0e45",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d9edd42f-fe82-4a43-b6a3-fb049395d715",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Adicionar Diárias"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "49cd7d32-f0c8-4ac2-bd11-7baade8cde3e",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fd8f46ea-8351-4792-a485-4c4632355af9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-adicionar-dirias"
+}

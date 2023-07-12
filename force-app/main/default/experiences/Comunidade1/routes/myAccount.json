@@ -1,0 +1,10 @@
+{
+  "activeViewId" : "b66a7f86-4f5d-4237-a701-eaf6e31ff8db",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "3172ce9c-1975-4149-931a-fa5294ce2028",
+  "label" : "My Account",
+  "routeType" : "my-account",
+  "type" : "route",
+  "urlPrefix" : "dados-pessoais"
+}

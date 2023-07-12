@@ -1,0 +1,199 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "4ffe3ae4-354f-47f3-b74d-3478990c4c85",
+  "label" : "Home",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "bannerText" : "",
+        "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+        "pageType" : "",
+        "showSubTopics" : true,
+        "title" : "Minhas assinaturas",
+        "uniqueNameOrId" : ""
+      },
+      "componentName" : "forceCommunity:headline",
+      "id" : "002b62a7-5f6f-4af3-b24e-92d71cd787f4",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "tabsetConfig" : {
+          "UUID" : "709cd341-edff-459d-a8bc-fc4471a93079",
+          "activeTab" : "",
+          "tabs" : [ {
+            "UUID" : "ceb10542-59bc-4a8d-8ec9-94db61ecc5a7",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "1",
+            "tabName" : "Tab 1"
+          }, {
+            "UUID" : "f171d094-3639-4896-aaee-48d90d1c9f13",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "2",
+            "tabName" : "Tab 2"
+          }, {
+            "UUID" : "d7fb0215-531f-4987-b849-8ecf99e1ddb0",
+            "allowGuestUser" : false,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "3",
+            "tabName" : "Tab 3"
+          } ],
+          "useOverflowMenu" : false
+        }
+      },
+      "componentName" : "forceCommunity:tabset",
+      "id" : "709cd341-edff-459d-a8bc-fc4471a93079",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "cardColor" : "#0070D2",
+            "query" : "SELECT SUM(SBQQ__Quantity__c) FROM SBQQ__Subscription__c WHERE SBQQ__Account__c = :recordId AND Status__c = 'Ativo'",
+            "textColor" : "#FFFFFF",
+            "titulo" : "Diárias contratadas"
+          },
+          "componentName" : "c:queryParametrizada",
+          "id" : "131d9102-6b24-4395-9e4e-5dc4a9588f60",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "cardColor" : "#0070D2",
+            "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'",
+            "textColor" : "#FFFFFF",
+            "titulo" : "Diárias disponíveis"
+          },
+          "componentName" : "c:queryParametrizada",
+          "id" : "d6472796-64d2-4ee9-9fc4-dfe14a04b09e",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "cardColor" : "#0070D2",
+            "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'  AND Vigencia_da_Diaria__c > 12",
+            "textColor" : "#FFFFFF",
+            "titulo" : "Diárias renovadas"
+          },
+          "componentName" : "c:queryParametrizada",
+          "id" : "a16aa53c-2aa6-44e8-bf11-505b04713040",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "ceb10542-59bc-4a8d-8ec9-94db61ecc5a7",
+        "regionLabel" : "Tab 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "cardColor1" : "#0070D2",
+            "cardColor2" : "#0070D2",
+            "cardColor3" : "#0070D2",
+            "textColor1" : "#FFFFFF",
+            "textColor2" : "#FFFFFF",
+            "textColor3" : "#FFFFFF"
+          },
+          "componentName" : "c:queryParametrizadaPorAssinatura",
+          "id" : "f253e271-7efb-4e49-9a18-e08f3f5c8303",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "f171d094-3639-4896-aaee-48d90d1c9f13",
+        "regionLabel" : "Tab 2",
+        "regionName" : "2",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "id" : "d7fb0215-531f-4987-b849-8ecf99e1ddb0",
+        "regionLabel" : "Tab 3",
+        "regionName" : "3",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8ddf5837-fdab-4475-8f0a-54d95085a350",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<div class=\"logo_indique\">\n\t<img src=\"/sfsites/c/resource/1672117421000/img_indiqueGanhe?\">\n</div>"
+      },
+      "componentName" : "forceCommunity:htmlBlock",
+      "id" : "c662e217-6905-4a35-b828-e8daf99e9c62",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "97d019e5-fce8-4f6e-a10f-9bb8527eb618",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "deleteButtonText" : "Delete",
+        "pageSize" : 10,
+        "resumeButtonAlign" : "right",
+        "resumeButtonLabel" : "Resume",
+        "showDeleteButton" : false,
+        "showNumberInTitle" : true,
+        "showOwnerName" : false,
+        "showPauseReason" : true,
+        "showPauseStep" : true,
+        "showPauseTime" : true,
+        "title" : "Paused Flows"
+      },
+      "componentName" : "forceCommunity:pausedInterviewCard",
+      "id" : "0eaa51eb-76a9-497d-8e86-948b47efeb66",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "             <p><b style=\"font-size: 16px;\">Quick Links</b></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 1</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 2</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 3</a></p>             <p><br></p>             <p><a href=\"http://www.salesforce.com/\" target=\"_blank\">Link 4</a></p>         "
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "b88d1f56-c745-4f5d-a913-3cbf7f5f3d81",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "19aacd65-a70b-44ff-ae54-f2f2d30a1e09",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "8c56e0cc-aca5-4dda-9e11-5091e5ca0036",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "89ef1fcc-508f-4bb8-896a-e636a65c5f80",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2f76bb36-43e5-4048-9543-dfad87c541c9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

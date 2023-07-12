@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "dc1fc422-3c7b-4664-944f-e5ccd92d098b",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "7a61acf4-061c-4286-8d04-e41db40d6e4f",
+  "label" : "Consulta Diárias",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-consulta-diarias",
+  "type" : "route",
+  "urlPrefix" : "consulta-diarias"
+}

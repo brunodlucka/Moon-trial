@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "ee329e8d-1ad0-4e1f-961e-16d49b18be17",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "20ecb56d-3f96-4949-a7cf-3c42b7ea2c29",
+  "label" : "Registrar Caso",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-registrar-caso",
+  "type" : "route",
+  "urlPrefix" : "registrar-caso"
+}

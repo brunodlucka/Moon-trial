@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "2276c301-848f-4679-a6eb-a8393cd67a7b",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "b931d93a-f556-4699-bcca-58f382eb4530",
+  "label" : "Alterar senha",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-alterar-senha",
+  "type" : "route",
+  "urlPrefix" : "alterar-senha"
+}

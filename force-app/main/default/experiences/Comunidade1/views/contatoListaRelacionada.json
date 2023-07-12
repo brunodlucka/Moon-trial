@@ -1,0 +1,39 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "4e8b49cd-54e1-4258-97d9-b06dd7f981c6",
+  "label" : "Contato Lista relacionada",
+  "regions" : [ {
+    "id" : "6b4f33ed-d7b6-4491-9279-e591d6861ee5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "3ebb49e6-3293-4e3f-8ad5-30ccb3883e88",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b887d841-d5a8-4f86-bcd8-a53503658a72",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "f6389a6d-bb57-4ffe-ab71-ff5c71b18791",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "relatedlist-003"
+}

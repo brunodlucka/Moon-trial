@@ -1,0 +1,10 @@
+{
+  "activeViewId" : null,
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "8bad3aa9-773e-4a1b-8fa6-00dbc01abd9d",
+  "label" : "Contato Detalhe",
+  "routeType" : "detail-003",
+  "type" : "route",
+  "urlPrefix" : "contact"
+}

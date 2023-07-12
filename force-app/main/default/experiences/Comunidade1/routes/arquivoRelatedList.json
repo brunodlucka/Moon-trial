@@ -1,0 +1,10 @@
+{
+  "activeViewId" : "a2ed32ac-2e76-4b4e-915f-acaf8e911431",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "9d11631f-ada4-467c-b98f-84569610e93f",
+  "label" : "Arquivo Related List",
+  "routeType" : "relatedlist-069",
+  "type" : "route",
+  "urlPrefix" : "contentdocument"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "f4d5bd26-a087-4cfa-af8a-ad65f05d9acc",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "2f990a19-df24-40e6-a939-4c73b6a1beb2",
+  "label" : "Consultar Faturas",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-consultar-faturas",
+  "type" : "route",
+  "urlPrefix" : "consultar-faturas"
+}

@@ -1,0 +1,365 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "749bc570-1ba8-45a6-bca7-c53803dca690",
+  "label" : "Home Montreal",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "3a9b0b67-9bad-4a45-af97-7e4d44e77d6a",
+          "columns" : [ {
+            "UUID" : "9c90d3cd-76aa-4d33-883e-8bdcf0e2e44e",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 32
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "3a9b0b67-9bad-4a45-af97-7e4d44e77d6a",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "richTextValue" : "<!DOCTYPE html>\n<div style=\"text-align: center;\">\n<h1>Você está com dúvidas sobre como marcar a sua reserva?</h1>\n<p>Assista o vídeo para entender todo o processo de marcação.</p>\n\n<div style=\"margin-top: 20px; margin-bottom: 20px;\">\n<a href=\"https://www.youtube.com/watch?v=AdHqzV-Hdfg\" target=\"_blank\">\n<button style=\"display: block; margin: 0 auto; border-radius: 4px; background: transparent; color: red; border: 2px solid red;\">Assistir Vídeo</button>\n</a>\n<hr style=\"border-top: 2px solid #eee; margin-top: 20px; margin-bottom: 10px;\">\n</div>\n</div>"
+          },
+          "componentName" : "forceCommunity:htmlBlock",
+          "id" : "95270ab9-5d47-4b88-9145-7af3a6ebc3f1",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "expiryDate" : "2023-12-01",
+            "fieldAPI" : "",
+            "message" : "<p>Para que você possa aproveitar ao máximo os hotéis disponíveis em nossa rede, preparamos um vídeo com dicas valiosas sobre as melhores opções para Marcação de reservas.<a href=\"https://youtu.be/muhHxVNixMU\" target=\"_blank\"> Assista agora</a> e comece a planejar sua próxima viagem de forma fácil e prática.</p> <p style=\"text-align:center; margin-top:20px;\"><a href=\"https://youtu.be/muhHxVNixMU\" target=\"_blank\"><strong>ASSISTIR VÍDEO</strong></a></p>",
+            "sound" : true,
+            "title" : "Reserve seu hotel com mais flexibilidade!",
+            "toastDuration" : 30,
+            "toastMode" : "Dismissible",
+            "toastType" : "Info",
+            "type" : "Modal"
+          },
+          "componentName" : "S360_LN:PopUp",
+          "id" : "5ef59191-2748-42fe-8abe-091e989a57c5",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "bannerText" : "",
+            "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "pageType" : "",
+            "showSubTopics" : false,
+            "title" : "Minhas assinaturas",
+            "uniqueNameOrId" : ""
+          },
+          "componentName" : "forceCommunity:headline",
+          "id" : "23ff04bc-d374-4ccf-be12-2758dfebd3fc",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "9c90d3cd-76aa-4d33-883e-8bdcf0e2e44e",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "cbca3d9c-78f0-4a40-a62c-cc34a926f2c5",
+          "columns" : [ {
+            "UUID" : "c45fb9a8-e71e-4424-a344-c2ebf8747b72",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "f7631d86-ff06-4212-ac40-15682b1153bf",
+            "columnKey" : "b75ea",
+            "columnName" : "Column 2",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "331d5182-ced5-486d-b2c3-84cf1aa01198",
+            "columnKey" : "1faae",
+            "columnName" : "Column 3",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 199
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "cbca3d9c-78f0-4a40-a62c-cc34a926f2c5",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "788e3c0c-0a68-4b28-9d5f-9d3258e17732",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "278edb8b-886c-4ec6-89ef-3f5590062f54",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Saldo Geral"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "788e3c0c-0a68-4b28-9d5f-9d3258e17732",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT SUM(SBQQ__Quantity__c) FROM SBQQ__Subscription__c WHERE SBQQ__Account__c = :RecordId AND Status__c = 'Ativo' AND SBQQ__EndDate__c >= TODAY",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Contratadas"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "990e3e1c-fb74-48b8-bd3a-c6575d75cf4f",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Disponíveis"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "0077e54a-2bbd-4a06-b874-1a828a5087aa",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'  AND Vigencia_da_Diaria__c > 12",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Renovadas"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "5673989f-8f74-4254-9a84-990b30b91df1",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "278edb8b-886c-4ec6-89ef-3f5590062f54",
+            "regionLabel" : "Saldo Geral",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "c45fb9a8-e71e-4424-a344-c2ebf8747b72",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "1297fb2d-182b-48a7-8dac-8fb3b19300bd",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "c6031d6e-0ea9-4641-a949-707c1d542d07",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Diárias à Vencer"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "1297fb2d-182b-48a7-8dac-8fb3b19300bd",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c = NEXT_N_DAYS:30",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias vencendo em 1 mês"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "39813b65-7d18-446f-bf53-510df2ced52f",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "c6031d6e-0ea9-4641-a949-707c1d542d07",
+            "regionLabel" : "Diárias à Vencer",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "cardColor" : "#EF001B",
+            "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c > NEXT_N_DAYS:30 AND Data_Validade_Fim__c <= NEXT_N_DAYS:60",
+            "textColor" : "#FFFFFF",
+            "titulo" : "Diárias vencendo em 2 meses"
+          },
+          "componentName" : "c:queryParametrizada",
+          "id" : "3bd41cdc-c95b-4b29-a2ef-51bceecdc2f5",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "cardColor" : "#EF001B",
+            "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c > NEXT_N_DAYS:60 AND Data_Validade_Fim__c <= NEXT_N_DAYS:90",
+            "textColor" : "#FFFFFF",
+            "titulo" : "Diárias vencendo em 3 meses"
+          },
+          "componentName" : "c:queryParametrizada",
+          "id" : "671e8b00-c612-40f4-8b2f-3cdc2ab4615e",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "f7631d86-ff06-4212-ac40-15682b1153bf",
+        "regionLabel" : "Column 2",
+        "regionName" : "b75ea",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "d00a4c03-bc5a-479f-9187-e075c9b00d68",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "3bc2c650-e075-4aac-a6ee-dc602e72ab7d",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Por Assinatura"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "d00a4c03-bc5a-479f-9187-e075c9b00d68",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor1" : "#EF001B",
+                "cardColor2" : "#EF001B",
+                "cardColor3" : "#EF001B",
+                "textColor1" : "#FFFFFF",
+                "textColor2" : "#FFFFFF",
+                "textColor3" : "#FFFFFF"
+              },
+              "componentName" : "c:queryParametrizadaPorAssinatura",
+              "id" : "fee55835-d49f-4fa8-9cd6-d7bbca370f6b",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "3bc2c650-e075-4aac-a6ee-dc602e72ab7d",
+            "regionLabel" : "Por Assinatura",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "331d5182-ced5-486d-b2c3-84cf1aa01198",
+        "regionLabel" : "Column 3",
+        "regionName" : "1faae",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "dfe443cb-78d3-4d84-9292-019447f14261",
+          "columns" : [ {
+            "UUID" : "0f656ddf-0169-4337-b137-c570d43b3d4e",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "dfe443cb-78d3-4d84-9292-019447f14261",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "richTextValue" : "<div class=\"logo_indique\">\n    <center>\n        <a href=\"https://www.viagensmontreal.com/indique-e-ganhe\"><img src=\"/sfsites/c/resource/1672117421000/img_indiqueGanhe?\"></a>\n    </center>\n</div>"
+          },
+          "componentName" : "forceCommunity:htmlBlock",
+          "id" : "6a13f362-c105-4b9e-b258-5246fd2ff879",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "0f656ddf-0169-4337-b137-c570d43b3d4e",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c3d0f21b-ad06-4b2f-b391-99b2b7c7f1d6",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ae98f7e5-e026-4c30-9380-73f7afbe1a9c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ad066d2d-7b41-4770-9fa7-ce90b31bed66",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

@@ -1,0 +1,55 @@
+{
+  "appPageId" : "7939b438-f9c6-42be-ac17-c8267be26e9f",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "18ba07a5-e4d3-4db8-a92e-35eab83eac8b",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "salesforceIdentity:communityLogo2",
+      "id" : "f8931ff0-b510-4ef7-9de9-a4b2a3c0cc69",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "buttonColor" : "rgb(236, 30, 55)",
+        "errorTextColor" : "rgb(255, 0, 0)",
+        "esqueciMinhaSenha" : "Esqueceu sua senha?",
+        "inputsColor" : "rgb(255, 255, 255)",
+        "msgErroCpfVazio" : "Preencha o CPF!",
+        "msgErroFalhaLogin" : "Falha na sua tentativa de login. Verifique se o usuário e a senha estão corretos.",
+        "msgErroSenhaVazia" : "Informe a senha!",
+        "textButton" : "Login",
+        "textButtonColor" : "#FFFFFF"
+      },
+      "componentName" : "c:formularioLoginCustomizado",
+      "id" : "bd2fdc55-3d38-4974-a1b1-246640805e96",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4b6360c7-e711-4fff-94f9-0d4be9746d6f",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "52ee8249-7f5e-474b-b902-fbd1f2354175",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f7ce4daf-c857-406a-b779-48d94cf77c18",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-home"
+}

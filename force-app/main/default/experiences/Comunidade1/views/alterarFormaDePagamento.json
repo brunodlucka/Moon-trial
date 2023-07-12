@@ -1,0 +1,107 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "aed18f72-3228-4a12-a7e6-d959b5e1fb06",
+  "label" : "Alterar Forma de Pagamento",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "aece73e2-3221-430b-a6a7-484564805715",
+          "columns" : [ {
+            "UUID" : "3939a6e0-ce58-43fe-bfa6-a57660bc1042",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "148d9c13-a458-4e39-bef4-f2491a2b95fb",
+            "columnKey" : "e037a",
+            "columnName" : "Column 2",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "4671190f-c2a3-4e85-ad44-57c82e009460",
+            "columnKey" : "fce40",
+            "columnName" : "Column 3",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "aece73e2-3221-430b-a6a7-484564805715",
+      "regions" : [ {
+        "id" : "3939a6e0-ce58-43fe-bfa6-a57660bc1042",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "bannerText" : "Mantenha os dados de pagamento sempre atualizados",
+            "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "pageType" : "",
+            "showSubTopics" : true,
+            "title" : "Alteração de Forma de Pagamento",
+            "uniqueNameOrId" : ""
+          },
+          "componentName" : "forceCommunity:headline",
+          "id" : "6f6657d8-f545-48ed-8cae-216b976b4bc4",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : { },
+          "componentName" : "c:alteracaoPerfilPagamento",
+          "id" : "28e35044-20c5-42a4-a37a-a02787a1de7d",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "148d9c13-a458-4e39-bef4-f2491a2b95fb",
+        "regionLabel" : "Column 2",
+        "regionName" : "e037a",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "id" : "4671190f-c2a3-4e85-ad44-57c82e009460",
+        "regionLabel" : "Column 3",
+        "regionName" : "fce40",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0d0aad1b-b8d7-44af-8dee-6d25cc081543",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Alterar Forma de Pagamento"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "0c4676fc-4c49-4bb6-9827-3109a5c712e4",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "eafdbd7a-3263-4869-8de7-5b449e952993",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-alterar-forma-de-pagamento"
+}

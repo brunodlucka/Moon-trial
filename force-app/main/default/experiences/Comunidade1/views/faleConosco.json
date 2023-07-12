@@ -1,0 +1,48 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "0f0a79be-460d-48c8-bc98-cc4eb5770c11",
+  "label" : "Fale Conosco",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<!--  ----------------------------------------------------------------------  -->\n<!--  NOTA: Adicione o seguinte elemento <META> à sua página <HEAD>.  Se      -->\n<!--  necessário, modifique o parâmetro charset para especificar o conjunto   -->\n<!--  de caracteres de sua página HTML.                                       -->\n<!--  ----------------------------------------------------------------------  -->\n\n<!--  ----------------------------------------------------------------------  -->\n<!--  NOTA: Adicione o elemento <FORM> a seguir à sua página.                 -->\n<!--  ----------------------------------------------------------------------  -->\n<meta charset=UTF-8\">\n<form action=\"https://montrealviagens--hm.my.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8\">\n\n<input type=hidden name=\"orgid\" value=\"00D8B0000008fhL\">\n<input type=hidden name=\"retURL\" value=\"https://hm-montreal.cs215.force.com/portalmontreal/s/obrigado-pelo-contato\">\n\n<!--  ----------------------------------------------------------------------  -->\n<!--  NOTA: Estes campos são elementos de depuração opcionais. Remova o       -->\n<!--  comentário dessas linhas se quiser testar no modo de depuração.         -->\n<!--  <input type=\"hidden\" name=\"debug\" value=1>                              -->\n<!--  <input type=\"hidden\" name=\"debugEmail\"                                  -->\n<!--  value=\"brunopsilva@deloitte.com\">                                       -->\n<!--  ----------------------------------------------------------------------  -->\n<div style =\"justify-content: center;text-align: center;\">\n                                                         \n<span style=\"color: red;\">*</span><label for=\"name\"><b>Nome</b> </label> <br> <input  id=\"Nome_Web__c\" maxlength=\"80\" name=\"Nome_Web__c\" size=\"20\" type=\"text\"  style =\"border-radius:5px; border-width: thin;\" required/><br><br>\n<span style=\"color: red;\">*</span><label for=\"email\"><b>Email</b></label> <br> <input  id=\"email\" maxlength=\"80\" name=\"email\" size=\"20\" type=\"email\" style =\"border-radius:5px; border-width: thin;\" required/><br><br> \n\n<span style=\"color: red;\">*</span><label for=\"reason\"><b>Assunto</b><br></label><select  id=\"reason\" name=\"reason\" style =\"border-radius:5px; border-width: thin\" required>\n<option value=\"\">-- Nenhum --</option>\n<option value=\"Reembolso por cancelamento de passagem ou pacote\">Reembolso por cancelamento de passagem ou pacote</option>\n<option value=\"Cobrança indevida de valores\">Cobrança indevida de valores</option>\n<option value=\"Reembolso por indicação de amigos\">Reembolso por indicação de amigos</option>\n<option value=\"Ressarcimento de hotel não conveniado\">Ressarcimento de hotel não conveniado</option>\n<option value=\"Solicitar acessibilidade na hospedagem\">Solicitar acessibilidade na hospedagem</option>\n<option value=\"Reclamação de Indisponibilidade de Hotel\">Reclamação de Indisponibilidade de Hotel</option>\n<option value=\"Reserva cobrada e não utilizada\">Reserva cobrada e não utilizada</option>\n<option value=\"Indicar amigos (Programa de Indicação)\">Indicar amigos (Programa de Indicação)</option>\n<option value=\"Indisponibilidade do Bot / chat\">Indisponibilidade do Bot / chat</option>\n<option value=\"Indisponibilidade do aplicativo\">Indisponibilidade do aplicativo</option>\n<option value=\"Indisponibilidade do Portal do Cliente\">Indisponibilidade do Portal do Cliente</option>\n<option value=\"Indisponibilidade do site\">Indisponibilidade do site</option>\n<option value=\"Reclamação Atendimento\">Reclamação Atendimento</option>\n<option value=\"Reclamação de Cobrança de Alimentação\">Reclamação de Cobrança de Alimentação</option>\n<option value=\"Reclamação da Venda do Plano\">Reclamação da Venda do Plano</option>\n<option value=\"Solicitação de Gravação\">Solicitação de Gravação</option>\n</select><br><br>\n\n<span style=\"color: red;\">*</span><label for=\"description\"><b>Descrição</b></label><br><textarea name=\"description\" style =\"border-radius:5px; border-width: thin; rows=\"20\" cols=\"45\" required ></textarea><br>\n\n<input type=\"hidden\"  id=\"external\" name=\"external\" value=\"1\" /><br>\n\n<input type=\"submit\" name=\"enviar\" style=\"background-color: #EC1E37; border: none; color: white; padding: 15px 32px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px;\">\n</div>\n</form>"
+      },
+      "componentName" : "forceCommunity:htmlBlock",
+      "id" : "0cca6be1-eefc-4144-89b4-ccef12a28dc8",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "68065ad8-a508-4377-8abb-0579c1998672",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "4e5e0d16-a579-442e-84ab-4aa0d6ccaecf",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "a62db430-1486-4d52-85c5-f3a59b735015",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Fale Conosco"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "ebd77ebf-56d9-456a-970b-b0af70e7fe07",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e201dd74-f7a1-44ee-8548-5d3442da0102",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "fBRkj54SW7B46PMftRussQ3yYDpRnO",
+  "type" : "view",
+  "viewType" : "custom-fale-conosco"
+}

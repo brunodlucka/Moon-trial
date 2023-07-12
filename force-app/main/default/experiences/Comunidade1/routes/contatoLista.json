@@ -1,0 +1,10 @@
+{
+  "activeViewId" : "3d2ce3fd-e19c-4f1a-9dee-a3f57514965c",
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "configurationTags" : [ ],
+  "id" : "0dba89b8-c34e-4fa8-8518-5f0f9add3ba8",
+  "label" : "Contato Lista",
+  "routeType" : "list-003",
+  "type" : "route",
+  "urlPrefix" : "contact"
+}

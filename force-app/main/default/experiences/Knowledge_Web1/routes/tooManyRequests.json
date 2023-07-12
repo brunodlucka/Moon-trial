@@ -1,0 +1,10 @@
+{
+  "activeViewId" : "459fb1c2-7a40-455a-9488-ea8778ca963e",
+  "appPageId" : "1d3d249a-1265-499e-9ccb-f000b80b20ce",
+  "configurationTags" : [ "too-many-requests", "allow-in-static-site" ],
+  "id" : "60e55112-3e97-485c-b8a4-64c17fa5e794",
+  "label" : "Too Many Requests",
+  "routeType" : "too-many-requests",
+  "type" : "route",
+  "urlPrefix" : "too-many-requests"
+}

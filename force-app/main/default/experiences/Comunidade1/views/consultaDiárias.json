@@ -1,0 +1,298 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "dc1fc422-3c7b-4664-944f-e5ccd92d098b",
+  "label" : "Consulta Diárias",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "1a99611c-96c9-416f-b159-ae4aa0db7197",
+          "columns" : [ {
+            "UUID" : "8d8c0977-d499-4aee-ae40-de3e480fb477",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 71
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "1a99611c-96c9-416f-b159-ae4aa0db7197",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "bannerText" : "Visualize o saldo de suas diárias por status.",
+            "bannerTextWithKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineArticles\">articles</a> and <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "bannerTextWithoutKnowledge" : "Explore other <a href=\"javascript:void(0)\" class=\"headlineDiscussions\">discussions</a> on this topic.",
+            "pageType" : "",
+            "showSubTopics" : true,
+            "title" : "Consulta de Diárias",
+            "uniqueNameOrId" : ""
+          },
+          "componentName" : "forceCommunity:headline",
+          "id" : "ff6f4d81-d9dd-44b0-b050-a4b6e5f73eb6",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "8d8c0977-d499-4aee-ae40-de3e480fb477",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "98eb8df8-32be-4cd9-a5b0-d973316a022f",
+          "columns" : [ {
+            "UUID" : "805f9d94-5f4a-45f3-8b7b-d4f5789d84a9",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "b3ff213f-bb52-4524-9b73-03c6c1e018f9",
+            "columnKey" : "c979b",
+            "columnName" : "Column 2",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          }, {
+            "UUID" : "b2412626-58e1-42ba-af9e-349a479606ca",
+            "columnKey" : "2041f",
+            "columnName" : "Column 3",
+            "columnWidth" : "4",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "98eb8df8-32be-4cd9-a5b0-d973316a022f",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "12d1ee3f-cbb8-4d15-a256-a9eab1f02cad",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "01d3b4ea-3a20-4a94-b2d1-be9d6ef417cb",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Saldo Geral"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "12d1ee3f-cbb8-4d15-a256-a9eab1f02cad",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT SUM(SBQQ__Quantity__c) FROM SBQQ__Subscription__c WHERE SBQQ__Account__c = :RecordId AND Status__c = 'Ativo' AND SBQQ__EndDate__c >= TODAY",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Contratadas"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "f590e3bc-0809-4945-ab21-53e520b2ae48",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Disponíveis"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "5e61cb5b-85c9-4f15-b3ae-d43b12f6b256",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT COUNT() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível'  AND Vigencia_da_Diaria__c > 12",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias Renovadas"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "2b06810d-5a93-4d48-a683-984dcfc5e438",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "01d3b4ea-3a20-4a94-b2d1-be9d6ef417cb",
+            "regionLabel" : "Saldo Geral",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "805f9d94-5f4a-45f3-8b7b-d4f5789d84a9",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "30f3895d-7d88-4b77-b87f-e679aaa2be33",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "171ab731-01de-418e-87e8-1130d7e15fec",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Diárias à Vencer"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "30f3895d-7d88-4b77-b87f-e679aaa2be33",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c = NEXT_N_DAYS:30",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias vencendo em 1 mês"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "b0478b2a-fd6e-4ed9-8cea-2d12884d7cbd",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c > NEXT_N_DAYS:30 AND Data_Validade_Fim__c <= NEXT_N_DAYS:60",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias vencendo em 2 meses"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "e66e968b-de7f-4c7c-a015-258bbbbbc25b",
+              "renditionMap" : { },
+              "type" : "component"
+            }, {
+              "componentAttributes" : {
+                "cardColor" : "#EF001B",
+                "query" : "SELECT Count() FROM Asset WHERE AccountId = :RecordId AND Name LIKE 'Diária%' AND Status = 'Disponível' AND Data_Validade_Fim__c > NEXT_N_DAYS:60 AND Data_Validade_Fim__c <= NEXT_N_DAYS:90",
+                "textColor" : "#FFFFFF",
+                "titulo" : "Diárias vencendo em 3 meses"
+              },
+              "componentName" : "c:queryParametrizada",
+              "id" : "8a741d80-7920-448e-a90e-1ae4558ab4f2",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "171ab731-01de-418e-87e8-1130d7e15fec",
+            "regionLabel" : "Diárias à Vencer",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "b3ff213f-bb52-4524-9b73-03c6c1e018f9",
+        "regionLabel" : "Column 2",
+        "regionName" : "c979b",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "tabsetConfig" : {
+              "UUID" : "66cf20ea-dd7f-4883-895c-5f2645ed012b",
+              "activeTab" : "",
+              "tabs" : [ {
+                "UUID" : "657e52c2-8baf-4c0f-bba7-725b19a236ed",
+                "allowGuestUser" : false,
+                "locked" : false,
+                "seedComponents" : [ ],
+                "tabKey" : "1",
+                "tabName" : "Por Assinatura"
+              } ],
+              "useOverflowMenu" : false
+            }
+          },
+          "componentName" : "forceCommunity:tabset",
+          "id" : "66cf20ea-dd7f-4883-895c-5f2645ed012b",
+          "regions" : [ {
+            "components" : [ {
+              "componentAttributes" : {
+                "cardColor1" : "#EF001B",
+                "cardColor2" : "#EF001B",
+                "cardColor3" : "#EF001B",
+                "textColor1" : "#FFFFFF",
+                "textColor2" : "#FFFFFF",
+                "textColor3" : "#FFFFFF"
+              },
+              "componentName" : "c:queryParametrizadaPorAssinatura",
+              "id" : "7a9e7a5c-9294-4ae6-9186-f33fbe917e3e",
+              "renditionMap" : { },
+              "type" : "component"
+            } ],
+            "id" : "657e52c2-8baf-4c0f-bba7-725b19a236ed",
+            "regionLabel" : "Por Assinatura",
+            "regionName" : "1",
+            "renditionMap" : { },
+            "type" : "region"
+          } ],
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "b2412626-58e1-42ba-af9e-349a479606ca",
+        "regionLabel" : "Column 3",
+        "regionName" : "2041f",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "feaac43a-d9da-4684-af2d-e5978ad2ffe8",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Consulta Diárias"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "08143735-1b16-4101-a7f5-0cff2434547b",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dd99c7a3-a0f4-4d51-beba-029667fe0aec",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-consulta-diarias"
+}

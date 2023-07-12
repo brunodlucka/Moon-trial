@@ -1,0 +1,15 @@
+{
+  "componentVariants" : [ {
+    "id" : "cd553f8c-f743-4b44-9ec1-0bca5054ac4f",
+    "propertyOverrides" : {
+      "componentAttributes" : {
+        "navigationMenuEditorRefresh" : "Menu_Montreal"
+      }
+    },
+    "targetId" : "6ab1a153-0821-4a1e-b21d-1c1d29b5331f",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Montreal_Menu_de_navegao_de_tema_1_Component_Properties",
+  "id" : "61f532e6-ce29-4959-9e3a-d39acee16fc1",
+  "type" : "experienceVariation"
+}

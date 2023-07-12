@@ -1,0 +1,68 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "401c6279-7d09-4c38-89b1-551b63567b6b",
+  "label" : "Minhas Reservas",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "074e40bd-0769-4d62-b1b1-e0963cb10838",
+          "columns" : [ {
+            "UUID" : "ac74c885-e902-4baf-88f8-90d0f669c553",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "074e40bd-0769-4d62-b1b1-e0963cb10838",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:containerMinhasReservasOmnibees",
+          "id" : "df82f0db-81a6-42cd-b6bd-3b497bc50360",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "ac74c885-e902-4baf-88f8-90d0f669c553",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c3f01e48-da31-49a0-90c0-a156abf83131",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Minhas Reservas"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "7649d95d-1fb6-4ed1-a3ab-bddb3bbc2958",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6f27f548-2b6e-427b-808b-bf550756dbe3",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "e60LNr6qrsacGzEjmdovxGKUPWHhBL",
+  "type" : "view",
+  "viewType" : "custom-minhas-reservas"
+}

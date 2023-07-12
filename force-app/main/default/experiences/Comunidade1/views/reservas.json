@@ -1,0 +1,60 @@
+{
+  "appPageId" : "c4cd1356-e1fb-4e07-ad8e-dc3cf6722708",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "6ff5d1b9-73a7-4a75-8c9f-5ce0f817395b",
+  "label" : "Reservas",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "2c64090e-01c8-4451-b342-0aaf10cbb192",
+          "columns" : [ {
+            "UUID" : "d5d86d4e-43b7-463a-b3b9-14ce5cda4d5b",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "2c64090e-01c8-4451-b342-0aaf10cbb192",
+      "regions" : [ {
+        "id" : "d5d86d4e-43b7-463a-b3b9-14ce5cda4d5b",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "aa496f01-bfea-4a20-bbca-310d3e29998a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Reservas"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "6f36aa5a-b74a-4a2a-917c-c62e978adcc7",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d4fc9405-444e-412c-9ff0-49f8c0e13d00",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-reservas"
+}
