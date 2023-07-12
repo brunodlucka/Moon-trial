@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>alvasilva@deloitte.com</contactEmail>
+    <description>26/12/2022 - Álvaro Silva - Connected App para SSO entre Salesforce e Genesys</description>
+    <iconUrl>https://login.salesforce.com/logos/Custom/Phone_Primary/icon.svg</iconUrl>
+    <label>Genesys Cloud</label>
+    <logoUrl>https://login.salesforce.com/logos/Custom/Phone_Primary/logo.png</logoUrl>
+    <samlConfig>
+        <acsUrl>https://login.mypurecloud.com/saml</acsUrl>
+        <encryptionType>AES_128</encryptionType>
+        <entityUrl>GenesysCloud</entityUrl>
+        <issuer>https://montrealviagens.my.salesforce.com</issuer>
+        <samlIdpSLOBindingEnum>RedirectBinding</samlIdpSLOBindingEnum>
+        <samlNameIdFormat>Unspecified</samlNameIdFormat>
+        <samlSigningAlgoType>SHA1</samlSigningAlgoType>
+        <samlSloUrl>https://login.mypurecloud.com/saml/logout</samlSloUrl>
+        <samlSubjectType>Username</samlSubjectType>
+    </samlConfig>
+</ConnectedApp>
