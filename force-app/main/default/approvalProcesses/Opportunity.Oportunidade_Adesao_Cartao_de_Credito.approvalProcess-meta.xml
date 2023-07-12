@@ -13,7 +13,15 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>analistaprod@viagensmontreal.com</name>
+                <name>drielly.souza@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>raquel.miranda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>thiago.silva@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
