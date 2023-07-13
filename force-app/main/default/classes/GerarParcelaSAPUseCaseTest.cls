@@ -1,6 +1,6 @@
 @isTest 
 public class GerarParcelaSAPUseCaseTest {
-    public static final Decimal TOTAL_MULTAS = 200.00;
+	public static final Decimal TOTAL_MULTAS = 200.00;
 
     @TestSetup 
     static void setup(){
@@ -27,11 +27,11 @@ public class GerarParcelaSAPUseCaseTest {
         insert entradasPadrao;
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
-                           linhaBasico.SBQQ__Renewal__c = false;
-                           linhaBasico.SBQQ__Existing__c = false;
+        				   linhaBasico.SBQQ__Renewal__c = false;
+        				   linhaBasico.SBQQ__Existing__c = false;
         SBQQ__QuoteLine__c linhaCompleto = TestUtils.criarLinhaDeCotacao(quote, multa, bookCompleto, 10);
-                           linhaCompleto.SBQQ__Renewal__c = false;
-                           linhaCompleto.SBQQ__Existing__c = false;
+                		   linhaCompleto.SBQQ__Renewal__c = false;
+        				   linhaCompleto.SBQQ__Existing__c = false;
         List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c>{linhaBasico, linhaCompleto};
         insert linhas;
 

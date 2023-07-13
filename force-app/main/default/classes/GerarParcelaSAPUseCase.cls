@@ -66,7 +66,12 @@ public class GerarParcelaSAPUseCase {
         parcela.CardCode = conta.Id_SAP__c;
         parcela.BPL_IDAssignedToInvoice = UM;
         parcela.DocType = DOC_TYPE;
-        parcela.DocDate = String.valueOf(Date.today());
+
+        Set<Id> linhaDeCotacaoId = new Set<Id>();
+        linhaDeCotacaoId.add(linha.Id);
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
+        parcela.DocDate = !assinaturas.isEmpty() ? String.valueOf(assinaturas[0].CreatedDate) : null;
+
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
@@ -100,4 +105,5 @@ public class GerarParcelaSAPUseCase {
     private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
         return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
     }
+
 }
