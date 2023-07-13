@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Edita_Oportunidade_Analista_Cr_dito</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Compartilhamento que permite a edição 
+das oportunidades para os Analistas de Crédito.</description>
+        <label>Edita Oportunidade - Analista Crédito</label>
+        <sharedTo>
+            <group>Analista_de_Credito</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>StageName</field>
+            <operation>equals</operation>
+            <value>Análise de Crédito</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
     <sharingOwnerRules>
         <fullName>Oportunidade_Acesso_de_leitura_aos_usuarios_internos</fullName>
         <accessLevel>Read</accessLevel>
