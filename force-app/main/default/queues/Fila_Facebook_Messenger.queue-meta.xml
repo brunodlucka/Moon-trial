@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Fila Facebook Messenger</name>
+    <queueMembers>
+        <users>
+            <user>rosana.santos@viagensmontreal.com</user>
+            <user>samanta.oliveira@viagensmontreal.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Roteamento_Messenger</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+</Queue>
