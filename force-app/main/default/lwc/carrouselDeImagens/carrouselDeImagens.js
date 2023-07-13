@@ -1,6 +1,9 @@
 import { LightningElement, api } from 'lwc';
 export default class CarrouselDeImagens extends LightningElement {
     indiceDaImagemAtual = 0;
+    @api imagemhotel = [];
+    @api imagensquarto = [];
+    @api modo;
     @api
     imagens = [
         'https://i.picsum.photos/id/188/600/400.jpg?hmac=1CLel2OpoSS5--5rMF8RTsOOaGjBTEVuFDPaFa3uO3o',
@@ -30,17 +33,31 @@ export default class CarrouselDeImagens extends LightningElement {
     }
 
     get imagensAprimoradas() {
-        return this.imagens.map((imagem, indiceDaImagem) => {
-            return {
-                url: imagem,
-                atual: this.igualAoIndiceDaImagemAtual(indiceDaImagem),
-            };
-        });
+        if(this.modo==1) {
+            return this.imagensquarto.map((imagem, indiceDaImagem) => {
+                return {
+                    url: imagem,
+                    atual: this.igualAoIndiceDaImagemAtual(indiceDaImagem),
+                };
+            });
+        }
+        else {
+            return this.imagemhotel.map((imagem, indiceDaImagem) => {
+                return {
+                    url: imagem,
+                    atual: this.igualAoIndiceDaImagemAtual(indiceDaImagem),
+                };
+            });
+        }
     }
 
     get imagemAtual() {
-        
-        return `background-image: url(${this.imagens[this.indiceDaImagemAtual]})`;
+        if(this.modo==1) {
+            return `background-image: url(${this.imagensquarto[this.indiceDaImagemAtual]})`;
+        }
+        else {
+            return `background-image: url(${this.imagemhotel[this.indiceDaImagemAtual]})`;
+        }
     }
 
     get indiceDaPrimeiraImagem() {
@@ -48,7 +65,12 @@ export default class CarrouselDeImagens extends LightningElement {
     }
 
     get indiceDaUltimaImagem() {
-        return this.imagens.length - 1;
+        if(this.modo==1) {
+            return this.imagensquarto.length - 1;
+        }
+        else {
+            return this.imagemhotel.length - 1;
+        }
     }
 
     get indiceDaImagemAnterior() {

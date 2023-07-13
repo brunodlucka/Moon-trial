@@ -1,0 +1,14 @@
+lightning-button-icon.slds-button.slds-input__icon.slds-text-color--default {
+    pointer-events:all;
+}
+
+.dataEntradaSaida {
+    border-color: rgb(201, 201, 201);
+    padding-left: 12px;
+}
+
+.telaDePesquisa{
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 8px;
+}
