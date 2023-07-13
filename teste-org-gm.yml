@@ -93,9 +93,8 @@ stages:
             if [[ ${#deployment_id} -eq 15 || ${#deployment_id} -eq 18 ]]; then
               sfdx force:mdapi:deploy:report -i "$deployment_id" -u wilson.vernay@viagensmontreal.com.hm --canceled
             fi
-        displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests  $(testes)
-      - bash: echo "O deploy falhou. Verifique os logs e corrija os problemas."
-        displayName: Exibir mensagem de falha de deploy
+        displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests.
+      
         
 #sfdx force:source:deploy -p force-app -w 15 -u wilson.vernay@viagensmontreal.com.hm --checkonly -l RunSpecifiedTests -r "$(testes)"
 #displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
