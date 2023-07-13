@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Edicao_leads_nao_identificados</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Compartilhamento criado para disponibilizar o acesso a edição dos leads na fila Leads Central Receptivo</description>
+        <label>Edição leads não identificados</label>
+        <sharedTo>
+            <group>Vendedores</group>
+        </sharedTo>
+        <sharedFrom>
+            <queue>Leads_Central_Receptivo</queue>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>
