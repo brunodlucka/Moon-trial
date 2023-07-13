@@ -134,4 +134,54 @@
         <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/Email_para_casos_de_ressarcimento_de_hotal_fora_da_rede_credenciada</template>
     </alerts>
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_aprovado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>1</literalValue>
+        <name>Atualizar desconto aprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_negado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>0</literalValue>
+        <name>Atualizar desconto negado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_aprovadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status aprovadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_rejeitadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status rejeitadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ChangePriorityToHigh</fullName>
+        <field>Priority</field>
+        <literalValue>High</literalValue>
+        <name>Altera a prioridade do caso para alta.</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
 </Workflow>
