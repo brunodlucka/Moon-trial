@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>22/11/2022 - Léo Araujo
+Essa ação executa o fluxo de antecipação de renovação de assinatura e só é exibido em casos com assunto &quot;Antecipação de renovação de assinatura&quot; e com status &quot;Novo&quot;.</description>
+    <flowDefinition>Caso_Antecipacao_de_renovacao_de_assinatura</flowDefinition>
+    <label>Antecipar renovação</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

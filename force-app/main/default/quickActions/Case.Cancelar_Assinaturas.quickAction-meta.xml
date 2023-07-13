@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>04/03/2022 - Bruno Pereira
+Opção de cancelar assinatura(s), seja somente uma unica, ou como varias, ou até mesmo TODAS as assinaturas do cliente</description>
+    <flowDefinition>Caso_Cancelamento_Assinatura_s</flowDefinition>
+    <label>Cancelar Assinatura(s)</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
