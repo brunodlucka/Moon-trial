@@ -1,6 +1,77 @@
 [ {
   "picklistValues" : [ {
     "useIcon" : "true",
+    "optionValue" : "Solicitação",
+    "optionLabel" : "Solicitação",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:contact_request",
+    "description" : "Registrar uma solicitação."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Informação",
+    "optionLabel" : "Informação",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:question_feed",
+    "description" : "Registrar um repasse de um informação."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Reclamação",
+    "optionLabel" : "Reclamação",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:quip",
+    "description" : "Registrar uma reclamação."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Elogio",
+    "optionLabel" : "Elogio",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "custom:custom1",
+    "description" : "Registrar um elogio."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Sugestão",
+    "optionLabel" : "Sugestão",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:solution",
+    "description" : "Registrar uma sugestão."
+  } ],
+  "objectName" : "Administracao_de_Assuntos__c",
+  "fieldName" : "Categorias_Flow_Magic_Builder__c"
+}, {
+  "picklistValues" : [ {
+    "useIcon" : "true",
+    "optionValue" : "Agência",
+    "optionLabel" : "Agência",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "custom:custom24",
+    "description" : "Cotações, Conversão, Cancelamento de reservas, Remarcação de passagens e pacotes."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Atendimento",
+    "optionLabel" : "Atendimento",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:feedback",
+    "description" : "Analises de vendas, cancelamentos, suspeita de fraude e Solicitações de gravações."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Financeiro",
+    "optionLabel" : "Financeiro",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "custom:custom17",
+    "description" : "Emissão de boleto, Extratos, Negociações e Manutenção de dados financeiros."
+  }, {
+    "useIcon" : "true",
+    "optionValue" : "Reserva",
+    "optionLabel" : "Reserva",
+    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
+    "iconName" : "standard:event",
+    "description" : "Marcações, Remanejamentos de hospede, Revisão de No-show e demais problemas com reservas efetuadas."
+  } ],
+  "objectName" : "Administracao_de_Assuntos__c",
+  "fieldName" : "Temas_para_Informacao__c"
+}, {
+  "picklistValues" : [ {
+    "useIcon" : "true",
     "optionValue" : "Agência",
     "optionLabel" : "Agência",
     "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
@@ -72,75 +143,4 @@
   } ],
   "objectName" : "Administracao_de_Assuntos__c",
   "fieldName" : "Tema__c"
-}, {
-  "picklistValues" : [ {
-    "useIcon" : "true",
-    "optionValue" : "Solicitação",
-    "optionLabel" : "Solicitação",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:contact_request",
-    "description" : "Registrar uma solicitação."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Informação",
-    "optionLabel" : "Informação",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:question_feed",
-    "description" : "Registrar um repasse de um informação."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Reclamação",
-    "optionLabel" : "Reclamação",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:quip",
-    "description" : "Registrar uma reclamação."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Elogio",
-    "optionLabel" : "Elogio",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "custom:custom1",
-    "description" : "Registrar um elogio."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Sugestão",
-    "optionLabel" : "Sugestão",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:solution",
-    "description" : "Registrar uma sugestão."
-  } ],
-  "objectName" : "Administracao_de_Assuntos__c",
-  "fieldName" : "Categorias_Flow_Magic_Builder__c"
-}, {
-  "picklistValues" : [ {
-    "useIcon" : "true",
-    "optionValue" : "Agência",
-    "optionLabel" : "Agência",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "custom:custom24",
-    "description" : "Cotações, Conversão, Cancelamento de reservas, Remarcação de passagens e pacotes."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Atendimento",
-    "optionLabel" : "Atendimento",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:feedback",
-    "description" : "Analises de vendas, cancelamentos, suspeita de fraude e Solicitações de gravações."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Financeiro",
-    "optionLabel" : "Financeiro",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "custom:custom17",
-    "description" : "Emissão de boleto, Extratos, Negociações e Manutenção de dados financeiros."
-  }, {
-    "useIcon" : "true",
-    "optionValue" : "Reserva",
-    "optionLabel" : "Reserva",
-    "imageUrl" : "https://www.lightningdesignsystem.com/assets/images/logo.svg",
-    "iconName" : "standard:event",
-    "description" : "Marcações, Remanejamentos de hospede, Revisão de No-show e demais problemas com reservas efetuadas."
-  } ],
-  "objectName" : "Administracao_de_Assuntos__c",
-  "fieldName" : "Temas_para_Informacao__c"
 } ]
