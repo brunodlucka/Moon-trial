@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Lead</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Lead - Manual</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Motivo_do_Insucesso__c</fieldNames>
+        <info>&lt;ul&gt;&lt;li&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Favor informar o motivo do insucesso da conversão do Lead.&lt;/strong&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Fechado - Não Convertido</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Lead_Manual</recordTypeName>
+</PathAssistant>

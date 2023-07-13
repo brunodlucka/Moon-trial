@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Resgate__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Caminho de Conversão</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Confirme o status de pagamento do cliente.&lt;/p&gt;</info>
+        <picklistValueName>Aguardando pagamento</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Inclua os itens do pacote e Diárias utilizadas para prosseguir.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ao avançar de fase, será gerada uma fatura avulsa para o cliente, caso o valor do campo &amp;quot;Diferença a pagar&amp;quot; seja maior que R$ 5,00.&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Novo</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Conversao</recordTypeName>
+</PathAssistant>

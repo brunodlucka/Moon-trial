@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Resgate__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Caminho de Reserva Clube Montreal</masterLabel>
+    <recordTypeName>Reserva_Clube_Montreal</recordTypeName>
+</PathAssistant>
