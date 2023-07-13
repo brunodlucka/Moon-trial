@@ -87,6 +87,7 @@ stages:
             fi
         displayName: Verificar se os arquivos estão idênticos à org
       - bash: |
+            set -e
             sfdx force:source:deploy -x manifest/\package.xml -w 15 -u wilson.vernay@viagensmontreal.com.hm --checkonly -l RunSpecifiedTests -r "$(testes)" --verbose
             deployment_id=$(sfdx force:mdapi:deploy:list -u wilson.vernay@viagensmontreal.com.hm --json | jq -r '.result[].id' | head -n 1)
             if [[ ${#deployment_id} -eq 15 || ${#deployment_id} -eq 18 ]]; then
