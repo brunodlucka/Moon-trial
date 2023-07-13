@@ -68,7 +68,7 @@
         <label>System Information</label>
         <layoutColumns>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>CriadoNoSAP__c</field>
             </layoutItems>
             <layoutItems>
@@ -114,9 +114,8 @@
         <excludeButtons>New</excludeButtons>
         <fields>ASSET.NAME</fields>
         <fields>SBQQ__CurrentSubscription__c</fields>
-        <fields>PRODUCT2.NAME</fields>
-        <fields>Valor_de_resgate__c</fields>
         <fields>ASSET.STATUS</fields>
+        <fields>Valor_de_resgate__c</fields>
         <fields>DocEntry__c</fields>
         <relatedList>Asset.Resgate__c</relatedList>
     </relatedLists>
@@ -125,7 +124,6 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>CREATED_DATE</fields>
         <fields>Codigo_Resposta__c</fields>
         <fields>Endpoint__c</fields>
         <relatedList>Log__c.Resgate__c</relatedList>
@@ -136,7 +134,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h87000000N3hr</masterLabel>
+        <masterLabel>00h8B000001JaYu</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>2</sizeY>
         <summaryLayoutItems>

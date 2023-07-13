@@ -201,7 +201,8 @@
                                     Product2.IdSAP__c,
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
-                                    DocEntry__c
+                                    DocEntry__c,
+                                    DocEntry_PC__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -396,6 +397,30 @@
          AND Status = :AssetPickListsValues.DISPONIVEL
          AND Data_de_validade_projetada__c >= :dataDeCheckIn
          GROUP BY SBQQ__CurrentSubscription__c];
-     }
+     } 
+
+     public List<Asset> obterPorManutencaoTemporaria(String assinaturaId, List<String> status, Integer take) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Ativo_Prorrogado__c,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quantidade_de_Prorrogacoes__c,
+                                    Dias_Prorrogados__c,
+                                    SBQQ__CurrentSubscription__c, //Assinatura Atual
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE SBQQ__CurrentSubscription__c =: assinaturaId
+                            AND Status IN: status AND Manutencao_temporaria__c = false
+                            LIMIT: take];
+        return Assets;
+    }
     
 }

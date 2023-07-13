@@ -137,6 +137,7 @@
         <fields>Valor_de_resgate__c</fields>
         <fields>ASSET.STATUS</fields>
         <fields>DocEntry__c</fields>
+        <fields>DocEntry_PC__c</fields>
         <relatedList>Asset.Resgate__c</relatedList>
     </relatedLists>
     <relatedLists>
@@ -176,9 +177,8 @@
         <excludeButtons>MassChangeOwner</excludeButtons>
         <excludeButtons>New</excludeButtons>
         <fields>NAME</fields>
-        <fields>CREATED_DATE</fields>
-        <fields>Endpoint__c</fields>
         <fields>Codigo_Resposta__c</fields>
+        <fields>Endpoint__c</fields>
         <relatedList>Log__c.Resgate__c</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
@@ -187,7 +187,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h87000000MyKq</masterLabel>
+        <masterLabel>00h8B000000Ejs9</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>2</sizeY>
         <summaryLayoutItems>

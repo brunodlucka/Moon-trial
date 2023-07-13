@@ -2,13 +2,17 @@
 public without sharing class TestUtils {
 
     public static Account criarConta(Boolean persistir) {
+        return criarConta(persistir, 'email@test.com');
+    }
+
+    public static Account criarConta(Boolean persistir, String email) {
         
         Account acc = new Account();
         acc.Name = 'Test Account';
         acc.Data_de_Nascimento__c = Date.valueOf('1990-01-01');
         acc.Tipo_do_Documento__c = 'CPF';
         acc.Numero_do_Documento_1__c = '47275101033';
-        acc.Email__c = 'email@test.com';
+        acc.Email__c = email;
         acc.Phone = '1154430348';
         acc.Extensao__c = '674643';
         acc.Celular__c = '11990029002';
@@ -389,21 +393,30 @@ public without sharing class TestUtils {
         }
         return direito;
     }
-
+    
     public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito) {
-        Administracao_de_Assuntos__c assunto = new Administracao_de_Assuntos__c();
-        assunto.Ativo__c = true;
-        assunto.Fila__c = 'Cobrança';
-        assunto.Name = 'Cobrança manual';
-        assunto.Segmentacao_URA__c = 'Ouvidoria';
-        assunto.Tipo_do_Webhook__c = 'charge_rejected';
-        assunto.Status_inicial__c = 'Novo';
-        assunto.Direito__c = direito.Id;
+        return criarAssunto(persistir, direito, CasePickListsValues.ASSUNTO_COBRANCA_MANUAL, null);
+    }
+
+    public static Administracao_de_Assuntos__c criarAssunto(Boolean persistir, Entitlement direito, String assunto, String nivelAtendimento) {
+        Administracao_de_Assuntos__c admAssunto = new Administracao_de_Assuntos__c();
+        admAssunto.Ativo__c = true;
+        admAssunto.Fila__c = 'Cobrança';
+        admAssunto.Name = assunto;
+        admAssunto.Segmentacao_URA__c = 'Ouvidoria';
+        admAssunto.Tipo_do_Webhook__c = 'charge_rejected';
+        admAssunto.Status_inicial__c = 'Novo';
+        admAssunto.Direito__c = direito.Id;
+        
+        if ( nivelAtendimento != null ){
+            admAssunto.Nivel_de_atendimento__c = nivelAtendimento;
+        }
+
         if(persistir)
         {
-            insert assunto;
+            insert admAssunto;
         }
-        return assunto;
+        return admAssunto;
     }
 
     public static Administracao_de_Assuntos__c criarAssuntoRetaguarda(Boolean persistir, Entitlement direito) {
@@ -1016,7 +1029,9 @@ public without sharing class TestUtils {
                     Numero_da_reserva__c,
                     CriadoNoSAP__c,
                     Quantidade_de_ciclos_descontados__c,
-                    RecordTypeId
+                    RecordTypeId,
+                    IdSAP__c,
+                    Valor_de_reembolso__c
                 FROM Resgate__c
                 LIMIT 1];
     }

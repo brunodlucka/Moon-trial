@@ -69,10 +69,6 @@
         <label>System Information</label>
         <layoutColumns>
             <layoutItems>
-                <behavior>Edit</behavior>
-                <field>CriadoNoSAP__c</field>
-            </layoutItems>
-            <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>OwnerId</field>
             </layoutItems>
@@ -115,9 +111,8 @@
         <excludeButtons>New</excludeButtons>
         <fields>ASSET.NAME</fields>
         <fields>SBQQ__CurrentSubscription__c</fields>
-        <fields>PRODUCT2.NAME</fields>
-        <fields>Valor_de_resgate__c</fields>
         <fields>ASSET.STATUS</fields>
+        <fields>Valor_de_resgate__c</fields>
         <fields>DocEntry__c</fields>
         <relatedList>Asset.Resgate__c</relatedList>
     </relatedLists>
@@ -130,7 +125,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h87000000N3ht</masterLabel>
+        <masterLabel>00h8B000000EjsC</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>2</sizeY>
         <summaryLayoutItems>
