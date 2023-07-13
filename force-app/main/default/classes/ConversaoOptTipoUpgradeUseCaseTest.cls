@@ -22,10 +22,6 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
 
-        Opportunity oportunidadeAntiga = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
-        oportunidadeAntiga.Name = 'Opt antiga';
-        SBQQ__Quote__c cotacaoAntiga = TestUtils.criarCotacao(oportunidadeAntiga, FORMA_DE_PAGAMENTO, true);
-
         Opportunity oportunidadeUpgrade = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, false);
         oportunidadeUpgrade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
         oportunidadeUpgrade.Caso_de_Upgrade__c = caso.Id;
@@ -38,6 +34,10 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         insert pbe;
         SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
         insert quoteLine;
+
+        Opportunity oportunidadeAntiga = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
+        oportunidadeAntiga.Name = 'Opt antiga';
+        SBQQ__Quote__c cotacaoAntiga = TestUtils.criarCotacao(oportunidadeAntiga, FORMA_DE_PAGAMENTO, true);
 
         Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
         produtoAtual.IdVindi__c = '172758';
