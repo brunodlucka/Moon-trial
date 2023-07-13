@@ -13,10 +13,6 @@
 		<members>WebHookFaturaCanceladaUseCaseTest</members>
         <members>TestUtils</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.Motivo_da_finalizacao__c</members>
-		<name>CustomField</name>
 	</types>    
 	<types>
 		<members>Case-Layout de página - Caso - Cancelamento de assinatura - Padrão</members>
