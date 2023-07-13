@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Aceitar_Cliente</fullName>
+        <field>Ganhar_Opt_Cartao_Credito_via_Aprovacao__c</field>
+        <literalValue>1</literalValue>
+        <name>Aceitar Cliente</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Aceitar_Cliente_CC</fullName>
+        <field>Ganhar_Opt_Cartao_Credito_via_Aprovacao__c</field>
+        <literalValue>1</literalValue>
+        <name>Aceitar Cliente</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Fase_para_Fechado_Ganho</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Ganho</literalValue>
+        <name>Atualizar Fase para Fechado Ganho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Fase_para_Fechado_Perdido</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Perdido</literalValue>
+        <name>Atualizar Fase para Fechado Perdido</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Fase_para_Validacao_de_Dados_B</fullName>
+        <field>StageName</field>
+        <literalValue>Validação de Dados Bancários</literalValue>
+        <name>Atualizar Fase para Validação de Dados B</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Status_Reprovado</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Perdido</literalValue>
+        <name>Atualizar Status Reprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Status_Reprovado_cartao</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Perdido</literalValue>
+        <name>Atualizar Status Reprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_Status_Reprovado_pa</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Perdido</literalValue>
+        <name>Atualizar Status Reprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Bypass_Falso</fullName>
+        <field>Bypass_Validacao__c</field>
+        <literalValue>0</literalValue>
+        <name>Bypass Falso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Bypass_Falso_cartao</fullName>
+        <field>Bypass_Validacao__c</field>
+        <literalValue>0</literalValue>
+        <name>Bypass Falso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Bypass_Falso_pa</fullName>
+        <field>Bypass_Validacao__c</field>
+        <literalValue>0</literalValue>
+        <name>Bypass Falso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Desmarcar_Em_Analise_de_Credito</fullName>
+        <field>Em_Analise_de_Credito__c</field>
+        <literalValue>0</literalValue>
+        <name>Desmarcar Em Analise de Credito</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Desmarcar_Em_Analise_de_Credito_Rejeicao</fullName>
+        <field>Em_Analise_de_Credito__c</field>
+        <literalValue>0</literalValue>
+        <name>Desmarcar Em Analise de Credito</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Desmarcar_Em_Analise_de_Credito_cred</fullName>
+        <field>Em_Analise_de_Credito__c</field>
+        <literalValue>0</literalValue>
+        <name>Desmarcar Em Analise de Credito</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Desmarcar_Em_Analise_de_Credito_credito</fullName>
+        <field>Em_Analise_de_Credito__c</field>
+        <literalValue>0</literalValue>
+        <name>Desmarcar Em Analise de Credito</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Desmarcar_checkbox_Em_Analise_de_Credito</fullName>
+        <field>Em_Analise_de_Credito__c</field>
+        <literalValue>0</literalValue>
+        <name>Desmarcar checkbox Em Análise de Crédito</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Fechado_Ganho</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Ganho</literalValue>
+        <name>Fechado Ganho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Marcar_checkbox</fullName>
+        <field>Ganhar_Opt_Cartao_Credito_via_Aprovacao__c</field>
+        <literalValue>1</literalValue>
+        <name>Marcar checkbox Ganhar_Opt_Cartao_Credit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Motivo_do_Insucesso</fullName>
+        <field>Motivo_do_Insucesso__c</field>
+        <literalValue>Recusado pelo Analista de Crédito</literalValue>
+        <name>Motivo do Insucesso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Motivo_do_Insucesso_cartao</fullName>
+        <field>Motivo_do_Insucesso__c</field>
+        <literalValue>Recusado pelo Analista de Crédito</literalValue>
+        <name>Motivo do Insucesso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Motivo_do_Insucesso_pa</fullName>
+        <field>Motivo_do_Insucesso__c</field>
+        <literalValue>Recusado pelo Analista de Crédito</literalValue>
+        <name>Motivo do Insucesso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Preencher_Motivo_do_Insucesso</fullName>
+        <field>Motivo_do_Insucesso__c</field>
+        <literalValue>Recusado pelo Analista de Crédito</literalValue>
+        <name>Preencher Motivo do Insucesso</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Fechado_Ganho</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Ganho</literalValue>
+        <name>Status Fechado Ganho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Status_Fechado_Ganho_cartao</fullName>
+        <field>StageName</field>
+        <literalValue>Fechado Ganho</literalValue>
+        <name>Status Fechado Ganho</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Valida_o_de_Dados_Bancarios</fullName>
+        <field>StageName</field>
+        <literalValue>Validação de Dados Bancários</literalValue>
+        <name>Validação de Dados Bancarios</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Validacao_de_Dados_Bancarios</fullName>
+        <field>StageName</field>
+        <literalValue>Validação de Dados Bancários</literalValue>
+        <name>Validação de Dados Bancarios</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>
