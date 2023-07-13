@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>28/02/2023 - Alex - Conjunto de permissões criado para disponibilizar acesso as gravações de atendimento</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Event.Gravacao__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Task.Gravacao__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Gravações</label>
+</PermissionSet>
