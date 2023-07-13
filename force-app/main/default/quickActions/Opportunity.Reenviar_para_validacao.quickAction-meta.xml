@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>2023-06-30 - André Pereira
+botão para reenviar a oportunidade para a fase de validação de dados bancários</description>
+    <flowDefinition>Oportunidade_Screen_Flow_Reenviar_para_validacao_de_dados_bancarios</flowDefinition>
+    <label>Reenviar para validação</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
