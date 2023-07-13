@@ -5,6 +5,7 @@
 		<members>AssetRepositoryTest</members>
 		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
 		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaController</members>
 		<members>EfetuarReducaoAssinaturaUseCase</members>
 		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
 		<name>ApexClass</name>
