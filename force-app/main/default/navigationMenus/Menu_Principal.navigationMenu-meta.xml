@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Comunidade</container>
+    <containerType>Network</containerType>
+    <label>Menu Principal</label>
+    <navigationMenuItem>
+        <label>Reservas</label>
+        <position>1</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Marcar Reserva</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/reservar</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Minhas Reservas</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/reservas/minhas-reservas</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Meu Plano</label>
+        <position>2</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Minhas Assinaturas</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/consulta-diarias</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Adicionar Diárias</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/adicionar-diarias</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Financeiro</label>
+        <position>3</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Alterar Forma de Pagamento</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/alterar-forma-de-pagamento</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Minhas Faturas</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/consultar-faturas</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Meus Dados</label>
+        <position>4</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Alterar Dados Pessoais</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/dados-pessoais</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Alterar senha</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/alterar-senha</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <defaultListViewId>Todos_os_Contatos_Dependente</defaultListViewId>
+                <label>Gerenciar pessoas autorizadas</label>
+                <position>2</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>Contact</target>
+                <type>SalesforceObject</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Fale Conosco</label>
+        <position>5</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Registrar uma Solicitação</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/registrar-caso</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <defaultListViewId>MyOpenCases</defaultListViewId>
+                <label>Minhas Solicitações</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>Case</target>
+                <type>SalesforceObject</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Montreal Viagens</label>
+        <position>6</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <label>Sobre a Montreal Viagens</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>http://www.viagensmontreal.com/a-montreal</target>
+                <type>ExternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Blog</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>https://www.viagensmontreal.com/blog/</target>
+                <type>ExternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Regulamentos</label>
+                <position>2</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>https://www.viagensmontreal.com/como-funciona</target>
+                <type>ExternalLink</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Dúvidas para reservar?</label>
+        <position>7</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>https://www.youtube.com/watch?v=AdHqzV-Hdfg</target>
+        <type>ExternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Indique e Ganhe</label>
+        <position>8</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>https://www.viagensmontreal.com/indique-e-ganhe</target>
+        <type>ExternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Montreal+</label>
+        <position>9</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>https://www.montrealmais.com.br/entrar</target>
+        <targetPreference>OpenExternalLinkInSameTab</targetPreference>
+        <type>ExternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>FAQ</label>
+        <position>10</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>https://www.viagensmontreal.com/perguntas-frequentes</target>
+        <type>ExternalLink</type>
+    </navigationMenuItem>
+</NavigationMenu>
