@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Aprovado</fullName>
+        <default>false</default>
+        <label>Aprovado</label>
+    </customValue>
+    <customValue>
+        <fullName>Reprovado</fullName>
+        <default>false</default>
+        <label>Reprovado</label>
+    </customValue>
+    <customValue>
+        <fullName>Com Pendências</fullName>
+        <default>false</default>
+        <label>Com Pendências</label>
+    </customValue>
+    <description>08/09/21 - Léo Araujo
+Campo picklist para parecer do analista.</description>
+    <masterLabel>Parecer do Analista</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

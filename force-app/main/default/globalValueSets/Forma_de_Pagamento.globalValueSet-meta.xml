@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Cartão de Crédito</fullName>
+        <default>false</default>
+        <label>Cartão de Crédito</label>
+    </customValue>
+    <customValue>
+        <fullName>Débito em Conta</fullName>
+        <default>false</default>
+        <label>Débito em Conta</label>
+    </customValue>
+    <customValue>
+        <fullName>Boleto</fullName>
+        <default>false</default>
+        <label>Boleto</label>
+    </customValue>
+    <description>06/10/2021 - Fernando
+Picklist Global para inserir valores de formas de pagamento.</description>
+    <masterLabel>Forma de Pagamento</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>
