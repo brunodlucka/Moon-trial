@@ -127,8 +127,7 @@ public class CaseRepository extends AbstractRepository {
                 AND ClosedDate >=: diaFechadoRecente)))];
     }
 
-    public List<Case> obterCasosInativosAMaisDe5DiasParaFinalizacao() {
-        Date dataCorteInativos = Date.today().addDays(-ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso());
+    public List<Case> obterCasosInativosParaFinalizacao(Date dataCorteInativos) {
         return [SELECT Id,
                         CaseNumber,
                         Protocolo__r.Name,
