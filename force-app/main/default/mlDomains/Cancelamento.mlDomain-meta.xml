@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assuntos relacionados a cancelamento e/ou congelamento do Plano.</description>
+    <label>Cancelamento</label>
+    <mlIntents>
+        <description>Cancelamento/congelamento</description>
+        <developerName>Cancelamento_congelamento</developerName>
+        <label>Cancelamento/congelamento</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero cancelar o meu plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>cancelar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>cancelar o plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso cancelar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>cancelamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>suspender o plano</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Desejo canselar  por falta de responsabilidade dinheiro</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Cancelar assinatura</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Cancelar assinaram</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Fazer cancelamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Gostaria de cancelar</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

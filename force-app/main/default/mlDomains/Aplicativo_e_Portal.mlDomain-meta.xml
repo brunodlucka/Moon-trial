@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Assuntos relacionados ao App Montreal e ao Portal do Cliente.</description>
+    <label>Aplicativo e Portal</label>
+    <mlIntents>
+        <description>Acesso bloqueado</description>
+        <developerName>Acesso_bloqueado</developerName>
+        <label>Acesso bloqueado</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Minha senha não funciona</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Meu acesso não ta dando certo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>estou bloqueado</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>minha senha está bloqueada</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Mudei o email</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero entrar no meu APP</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Não consigo entrar no meu aplicativo</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Preciso entrar no meu APP</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Qdo vou abrir fala q senha está errada. Vou redefini e recebo pelo  e-mail,  só q o e mail fala da comunidade e vem tudo em código  e não consigo abrir.</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <description>Informação sobre o App. ou Portal</description>
+        <developerName>Informa_o_sobre_o_App_ou_Portal</developerName>
+        <label>Informação sobre o App. ou Portal</label>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>reservas</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>O voucher que me enviaram não abre</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Gostaria de um hotel em São Paulo, na Vila Mariana, próximo a FAPCOM</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>

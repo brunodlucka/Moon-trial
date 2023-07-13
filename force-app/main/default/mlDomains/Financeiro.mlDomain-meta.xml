@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MlDomain xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Teste para o bot montreal</description>
+    <label>Financeiro</label>
+    <mlIntents>
+        <developerName>Altera_o_da_data_de_vencimento_da_mensalidade</developerName>
+        <label>Alteração da data de vencimento da mensalidade</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero alterar o vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>alterar o vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso mudar o vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero mudar o vencimento da mensalidade</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>mudar o dia de vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>mudar o vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Vencimento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Trocar p vencimento das faturas.</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Já solicitei várias vezes a troca do vencimento para o dia primeiro de cada mês.</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>Altera_o_da_forma_de_pagamento</developerName>
+        <label>Alteração da forma de pagamento</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>mudar de cartão para débito em conta</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>mudar de débito em conta para cartão</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero mudar a forme de pagamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero mudar para pagar na conta</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero pagar no cartão</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero mudar para pagar no cartão</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero mudar para débito em conta</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>Boleto</developerName>
+        <label>Boleto</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>pagar com boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>boleto para pagamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso de outro boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso do boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>quero o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>boleto para pagamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>o boleto venceu, preciso de outro</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>me envie o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>me manda o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>pagar o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Pagar boleto do mês abril</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Preciso que envie meu boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Recebi uma mensagem de pendência de pagamento, eu que pagar, o que devo fazer?</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Me mande o boleto. Meu cartão foi clonado e eu cancelei</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero pagar a mensalidade</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Favor enviar boleto pagamento mês de abrir</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Boa noite preciso que manda o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Fatura</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Boleto.</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Sim! Mande o boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Parcela em aberto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Parcela 4</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Sim, me envia pagamento</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Parcela 04</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Pagar a parcela vencimento 03/04/2023</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Mande o boleto em PDF</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero pagar pelo aplicativo BB</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero o boleto!</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Venc 03/04/2023</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>Cobran_a_terceirizada</developerName>
+        <label>Cobrança terceirizada</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>cobre mais</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>cobrança terceirizada</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>empresa de cobrança</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>estou devendo e meu plano foi cancelado</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>C_digo_de_autoriza_o_de_d_bito</developerName>
+        <label>Código de autorização de débito</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>código que autoriza o débito na conta</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>código de autorização</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>preciso do código de autorização do débito</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>autorizar o débit na conta</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>C_digo_de_barras_inv_lido</developerName>
+        <label>Código de barras inválido</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>boleto não funciona</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>não consigo pgar com esse boleto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>não consigo com esse código de barras</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>boleto inválido</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+    <mlIntents>
+        <developerName>Negociar_d_bitos</developerName>
+        <label>Negociar débitos</label>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Tenho várias parcelas em aberto</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Preciso pagar as parcelas em atraso</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Estou com pendência e quero negociar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>en_US</language>
+            <utterance>Quero negociar meu débito</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Só devo isso</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Estou no sufoco</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Mes 2 e 3 ja forráo pago</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>Quero renegociar</utterance>
+        </mlIntentUtterances>
+        <mlIntentUtterances>
+            <language>pt_BR</language>
+            <utterance>PAGAMENTO POR CARTÃO DE CRÉDITO</utterance>
+        </mlIntentUtterances>
+    </mlIntents>
+</MlDomain>
