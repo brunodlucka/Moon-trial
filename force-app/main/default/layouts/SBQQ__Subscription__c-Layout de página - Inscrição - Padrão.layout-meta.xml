@@ -237,6 +237,20 @@
     </platformActionList>
     <quickActionList/>
     <relatedLists>
+        <excludeButtons>MassChangeOwner</excludeButtons>
+        <excludeButtons>New</excludeButtons>
+        <fields>NAME</fields>
+        <fields>RECORDTYPE</fields>
+        <fields>Caso__c</fields>
+        <fields>Valor__c</fields>
+        <fields>Valor_primario__c</fields>
+        <fields>Valor_secundario__c</fields>
+        <fields>CREATED_DATE</fields>
+        <relatedList>Item_de_manutencao__c.Assinatura__c</relatedList>
+        <sortField>NAME</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
         <excludeButtons>New</excludeButtons>
         <fields>ASSET.NAME</fields>
         <fields>ASSET.STATUS</fields>
@@ -254,7 +268,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h8B000000EfN7</masterLabel>
+        <masterLabel>00h87000000MyL5</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>
