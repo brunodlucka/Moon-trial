@@ -12,6 +12,7 @@
     </pathAssistantSteps>
     <pathAssistantSteps>
         <fieldNames>Tipo_de_Pendencia__c</fieldNames>
+        <fieldNames>Retorno_Vindi__c</fieldNames>
         <picklistValueName>Pendente</picklistValueName>
     </pathAssistantSteps>
     <recordTypeName>Padrao</recordTypeName>
