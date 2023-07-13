@@ -1,6 +1,6 @@
 public class PesquisarHoteisCalloutOmnibees implements
     SincronizarHotelariaUseCase.PesquisarHoteisCalloutOmnibees,
-    ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesCallOut
+    HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesCallOut
 {
 
     private Log log;
@@ -154,7 +154,7 @@ public class PesquisarHoteisCalloutOmnibees implements
     @TestVisible
     public class PesquisarHoteisRespostaOmnibees implements 
         SincronizarHotelariaUseCase.PesquisarHoteisRespostaOmnibees,
-        ObterDescricaoHoteisOmnibeesUseCase.IHorariosDeHoteisOmnibeesResponse
+        HorariosDeHoteisOmnibees.IHorariosDeHoteisOmnibeesResponse
     {
         private PropertiesType PropertiesType;
 
@@ -359,7 +359,7 @@ public class PesquisarHoteisCalloutOmnibees implements
     }
 
     @TestVisible
-    private class Policy implements ObterDescricaoHoteisOmnibeesUseCase.IHorariosOmnibees {
+    private class Policy implements HorariosDeHoteisOmnibees.IHorariosOmnibees {
         private String CheckInTime;
         private String CheckOutTime;
 

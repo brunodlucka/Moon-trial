@@ -4,14 +4,11 @@ global class CriarPedidoReservaSAPScheduler implements Database.Batchable<SObjec
     ResgateRepository resgateRepo = new ResgateRepository();
 
     global void execute(SchedulableContext sc) {
-        System.debug('SchedulableContext ' );
         Database.executeBatch(this,20);
     }
 
     public List<Resgate__c> start(Database.BatchableContext bc) {
-        System.debug('BatchableContext ');
         Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas();
-        System.debug('diasArmazenamento ' + diasArmazenamento);
         Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
         System.debug('dataDeValidacao ' + dataDeValidacao);
         resgates = resgateRepo.obterResgateDeReservasMontreal(dataDeValidacao);

@@ -20,7 +20,7 @@ public class CaseFactory {
     }
 
     public Case criarCasoDeAlteracaoHospede (
-        Id idDaConta, Id idDoProtocolo, Id idDoAssunto, Id idTipoRegistro, Id idContato
+        Id idDaConta, Id idDoProtocolo, Id idDoAssunto, Id idTipoRegistro, Id idContato, Id idResgate
     ) {
         Case caso = new Case();
 
@@ -30,6 +30,7 @@ public class CaseFactory {
         caso.ContactId = idContato;
         caso.Assunto__c = idDoAssunto;
         caso.Status = CasePickListsValues.FINALIZADO;
+        caso.Resgate__c = idResgate;
 
         return caso;
     }
