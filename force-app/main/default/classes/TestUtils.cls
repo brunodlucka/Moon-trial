@@ -278,6 +278,7 @@ public without sharing class TestUtils {
         contratoPai.Forma_Pagamento__c = 'Cartão de Crédito';
         contratoPai.Status__c = 'Ativo';
         contratoPai.Data_Inicio__c = Date.today();
+        contratoPai.Carencia__c = '1 Parcela';
         if(persistir)
         {
             insert contratoPai;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+<<<<<<< HEAD
 		<members>CasePickListsValues</members>
 		<members>CasePickListsValuesTest</members>
 		<members>CaseRepository</members>
@@ -31,6 +32,17 @@
 		<members>CSVAdmAssuntoMock</members>
 		<members>CSVCaseMock</members>
 		<name>StaticResource</name>
+=======
+		<members>AdicaoDiariasCommunityUseCase</members>
+		<members>AdicaoDiariasCommunityUseCaseTest</members>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Criar_Contrato_Pai</members>
+		<name>Flow</name>
+>>>>>>> homol
 	</types>
 	<version>55.0</version>
 </Package>

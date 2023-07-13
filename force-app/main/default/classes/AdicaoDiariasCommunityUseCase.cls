@@ -8,6 +8,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
     ProtocoloRepository protocoloRepo;
     AdministracaodeAssuntosRepository admRepo;
     CaseRepository caseRepo;
+    ContratoPaiRepository contratoPaiRepo;
     AdicaoDiariasCommunityCallOut adicaoDiariasCommunityCallOut;
     Log log = new Log();
     Contact contatoPrincipal;
@@ -22,14 +23,15 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         this.protocoloRepo = new ProtocoloRepository();
         this.admRepo = new AdministracaodeAssuntosRepository();
         this.caseRepo = new CaseRepository();
+        this.contratoPaiRepo = new ContratoPaiRepository();
         this.adicaoDiariasCommunityCallOut = new AdicaoDiariasCommunityCallOut(log);
     }
 
     public void continuarProcessosSalesforce() {
         Savepoint sp = Database.setSavepoint();
         try {
-            Opportunity oportunidadeAdesao = obterOportunidadeDeAdesao();
-            Opportunity oportunidadeAdicaoDiaria = criarOportunidadeDeAdicao(oportunidadeAdesao);
+            Contrato_Pai__c contratoPai = obterContratoPai();
+            Opportunity oportunidadeAdicaoDiaria = criarOportunidadeDeAdicao(contratoPai);
             SBQQ__Quote__c cotacao = criarCotacao(oportunidadeAdicaoDiaria);
             criarLinhaDeCotacao(cotacao);
             criarCaso();
@@ -87,15 +89,15 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         return (SBQQ__Quote__c)this.quoteRepo.cadastrar(cotacao);
     }
 
-    private Opportunity criarOportunidadeDeAdicao(Opportunity oportunidadeAdesao) {
+    private Opportunity criarOportunidadeDeAdicao(Contrato_Pai__c contratoPai) {
         Opportunity opp = new Opportunity();
         opp.AccountId = this.input.contaId;
         opp.ByPass_Validacao__c = true;
-        opp.Carencia__c = oportunidadeAdesao.Carencia__c;
+        opp.Carencia__c = contratoPai.Carencia__c;
         opp.CloseDate = Date.today();
         opp.ContactId = obterContatoPrincipal();
-        opp.Data_de_Vencimento__c = oportunidadeAdesao.Data_de_Vencimento__c;
-        opp.Forma_de_Pagamento__c = oportunidadeAdesao.Forma_de_Pagamento__c;
+        opp.Data_de_Vencimento__c = contratoPai.Data_Vencimento__c != null ? String.valueOf(contratoPai.Data_Vencimento__c) : null;
+        opp.Forma_de_Pagamento__c = contratoPai.Forma_Pagamento__c;
         Account conta = obterConta();
         opp.Name = '(Adicão de diárias) ' + conta.Name;
         opp.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
@@ -104,8 +106,8 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         return (Opportunity)this.oppRepo.cadastrar(opp);
     }
 
-    private Opportunity obterOportunidadeDeAdesao(){
-        return this.oppRepo.obterPorTipo(this.input.contaId, new List<String>{OpportunityPickListsValues.ADESAO}).get(0);
+    private Contrato_Pai__c obterContratoPai(){
+        return this.contratoPaiRepo.obterPor(this.input.contaId);
     }
 
     private Id obterContatoPrincipal() {
