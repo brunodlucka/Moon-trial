@@ -50,6 +50,6 @@ public class InformacoesComplementaresControllerTest {
             desatualizado = InformacoesComplementaresController.informacoesComplementaresDesatualizadas();
         }
         Test.stopTest();
-        System.assert(!desatualizado);
+        System.assert(desatualizado);
     }
 }

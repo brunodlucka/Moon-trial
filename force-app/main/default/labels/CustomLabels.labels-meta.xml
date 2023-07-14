@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgBloqueioAlteracaoFormaPgtoParaDebito</fullName>
-        <categories>Página de Aceite</categories>
+        <fullName>Atencao</fullName>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem de validação para downgrade de forma de pagamento</shortDescription>
-        <value>Não é possível alterar a forma de pagamento! Contate a central de atendimento.</value>
+        <shortDescription>Atenção</shortDescription>
+        <value>14/07/2023 - Label criada inicialmente para ser utilizada no modal de informações complementares da comunidade, mas por ser comum poderá ser utilizada em outras funcionalidades</value>
+    </labels>
+    <labels>
+        <fullName>Label_Informacoes_Complementares</fullName>
+        <categories>Comunidade</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>14/07/2023 - Label Informações Complementares</shortDescription>
+        <value>para atualizar o seu cadastro e garanta uma melhor experiência com a gente.</value>
     </labels>
 </CustomLabels>
