@@ -3,6 +3,7 @@
 	<types>
 		<members>ObterAssinaturaIdsVindiController</members>
 		<members>ObterAssinaturaIdsVindiControllerTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
