@@ -5,10 +5,9 @@
             <div class="slds-modal__container">
                 <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick}>
                     <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
-                    <span class="slds-assistive-text">Fechar e cancelar</span>
                 </button>
                 <div class="slds-modal__header">
-                   <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">Atenção</h1>
+                   <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">{labelAtencao}</h1>
                 </div>
                 <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="text-align: center;">
                     <a href={linkDadosPessoais} target="_blank">Clique aqui</a> {labelConteudo}
