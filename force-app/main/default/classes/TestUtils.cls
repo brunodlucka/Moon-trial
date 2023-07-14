@@ -1185,7 +1185,8 @@ public without sharing class TestUtils {
                         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
-                        SBQQ__Contract__r.Meses_de_congelamento__c
+                        SBQQ__Contract__r.Meses_de_congelamento__c,
+                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     
