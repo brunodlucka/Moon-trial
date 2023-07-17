@@ -16,7 +16,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__ProductName__c,
                     SBQQ__QuoteLine__r.SBQQ__Quantity__c,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -93,7 +94,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     DiariasNaoUtilizadas__c,
                     Name,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -150,7 +152,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     DiariasNaoUtilizadas__c,
                     Name,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -260,7 +263,8 @@ public class SubscriptionRepository extends AbstractRepository {
                                                         Name,
                                                         DiariasNaoUtilizadas__c,
                                                         DiariasUtilizadas__c,
-                                                        Dias_Prorrogados__c,
+                                                        Quant_total_de_prorrogacoes__c,
+                                                        Quant_total_de_meses_prorrogados__c,
                                                         SBQQ__StartDate__c,
                                                         SBQQ__EndDate__c,
                                                         SBQQ__Contract__c,
@@ -333,7 +337,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     DiariasNaoUtilizadas__c,
                     Name,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -386,11 +391,11 @@ public class SubscriptionRepository extends AbstractRepository {
                     Id, 
                     SBQQ__Contract__c,
                     SBQQ__Contract__r.EndDate, 
-                    Data_Inicio_Prorrogacao__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__Contract__r.Status 
                 FROM SBQQ__Subscription__c 
-                WHERE Data_Inicio_Prorrogacao__c = null
-                AND SBQQ__Account__c =: contaId 
+                WHERE SBQQ__Account__c =: contaId 
                 AND SBQQ__Contract__r.Status =: ContratoFilhoPickListsValues.ATIVO 
                 AND SBQQ__Contract__r.EndDate >=: Date.Today()];
     }
