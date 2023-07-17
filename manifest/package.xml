@@ -14,6 +14,7 @@
 	<types>
 		<members>Asset.Quant_de_meses_prorrogados__c</members>
 		<members>Asset.Quant_de_prorrogacoes__c</members>
+		<members>Carta_de_Credito__c.Caso__c</members>
 		<members>Case.Quant_de_meses_prorrogados__c</members>
 		<members>Case.Valor__c</members>
 		<members>SBQQ__Subscription__c.Quant_total_de_meses_prorrogados__c</members>
