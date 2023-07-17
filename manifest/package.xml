@@ -14,6 +14,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
 		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
 		<name>FlexiPage</name>
 	</types>
