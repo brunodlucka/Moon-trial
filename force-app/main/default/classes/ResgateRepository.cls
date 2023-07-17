@@ -297,4 +297,15 @@ public class ResgateRepository extends AbstractRepository {
                 ORDER BY CreatedDate DESC
                 LIMIT : limite];
     }
+
+    public List<Resgate__c> obterPorNomeDoResgate(Set<String> setNomesResgate) {
+        return [SELECT Id,
+                        Name,
+                        IdSAP__c,
+                        CriadoNoSAP__c,
+                        Valor_de_reembolso__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE Name IN: setNomesResgate];        
+    }
 }

@@ -46,6 +46,23 @@ public class ContratoPaiRepositoryTest {
     }
 
     @isTest
+    static void obterPorIdTodosOsStatus() {
+
+        Account contaId = [SELECT ID FROM Account LIMIT 1];
+        System.debug('Conta criada: ' + contaId);
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(contaId, true);
+        System.debug('Contrato pai criado: ' + contratoPai);
+
+        Test.startTest();
+        Contrato_Pai__c obterContratoPai = new ContratoPaiRepository().obterPorIdTodosOsStatus(contratoPai.Id);
+        System.debug('Contrato pai encontrado: ' + obterContratoPai);
+        Test.stopTest();
+
+        System.assert(obterContratoPai != null);
+    }
+
+    @isTest
     static void obterPorId() {
 
         Account contaId = [SELECT ID FROM Account LIMIT 1];

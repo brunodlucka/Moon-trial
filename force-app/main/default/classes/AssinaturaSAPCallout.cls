@@ -53,7 +53,6 @@ public class AssinaturaSAPCallout extends BaseCallOut{
 
             SubscriptionResponse assinaturaResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
             this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
-            this.log.salvar();
             return assinaturaResponse;
     }
 
@@ -70,7 +69,6 @@ public class AssinaturaSAPCallout extends BaseCallOut{
                 .send();
         
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_SAP);
-        this.log.salvar();
         return response.getStatusCode();
     }
 

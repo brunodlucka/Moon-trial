@@ -79,8 +79,9 @@ public class ProrrogacaoContratoUseCase {
         }
 
         private void atualizarAssinaturaProrrogada(){
-            assinaturaProrrogacao.Dias_Prorrogados__c = assinaturaProrrogacao.Dias_Prorrogados__c == null ? 30 * mesesProrrogados : 
-                                                        assinaturaProrrogacao.Dias_Prorrogados__c + 30 * mesesProrrogados;                                                    
+            assinaturaProrrogacao.Quant_total_de_prorrogacoes__c = assinaturaProrrogacao.Quant_total_de_prorrogacoes__c == null ? 1 : assinaturaProrrogacao.Quant_total_de_prorrogacoes__c + 1;
+            assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c = assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c == null ? 
+                                                                        mesesProrrogados : assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c + mesesProrrogados; 
             subRepo.atualizar(assinaturaProrrogacao);
         }
 
@@ -88,12 +89,8 @@ public class ProrrogacaoContratoUseCase {
             for(Asset itemAsset : assetsProrrogacao){
                 if(itemAsset.Name.startsWith('Diária')){
                     itemAsset.Data_Validade_Fim__c = itemAsset.Data_Validade_Fim__c.addMonths(mesesProrrogados);
-                    itemAsset.Quantidade_de_Prorrogacoes__c = itemAsset.Quantidade_de_Prorrogacoes__c == null ? 1 : 
-                                                              itemAsset.Quantidade_de_Prorrogacoes__c + 1;
-
-                    itemAsset.Dias_Prorrogados__c = itemAsset.Dias_Prorrogados__c == null ? 30 * mesesProrrogados : 
-                                                    itemAsset.Dias_Prorrogados__c + 30 * mesesProrrogados;
-                    itemAsset.Ativo_Prorrogado__c = true;
+                    itemAsset.Quant_de_prorrogacoes__c = itemAsset.Quant_de_prorrogacoes__c == null ? 1 : itemAsset.Quant_de_prorrogacoes__c + 1;
+                    itemAsset.Quant_de_meses_prorrogados__c = itemAsset.Quant_de_meses_prorrogados__c == null ? mesesProrrogados : itemAsset.Quant_de_meses_prorrogados__c + mesesProrrogados;
                 }
             }
             assetRepo.atualizar(assetsProrrogacao);
@@ -122,6 +119,9 @@ public class ProrrogacaoContratoUseCase {
 
         private void finalizarCaso(){
             this.casoProrrogacao.Status = CasePickListsValues.FINALIZADO; 
+            this.casoProrrogacao.Valor__c = this.valor;
+            this.casoProrrogacao.Quant_de_meses_prorrogados__c = this.mesesProrrogados;
+            this.casoProrrogacao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.caseRepo.atualizar(this.casoProrrogacao);
         }
     }

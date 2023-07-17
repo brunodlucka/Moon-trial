@@ -46,7 +46,9 @@ public class CaseRepository extends AbstractRepository {
                 Saldo_Final__c,
                 Motivo_do_cancelamento__c,
                 Tipo_de_cancelamento__c,
-                Valor_pago_da_assinatura__c
+                Valor_pago_da_assinatura__c,
+                Valor__c,
+                Quant_de_meses_prorrogados__c
             FROM Case 
             WHERE Id = :idDoCaso
         ];
@@ -127,8 +129,7 @@ public class CaseRepository extends AbstractRepository {
                 AND ClosedDate >=: diaFechadoRecente)))];
     }
 
-    public List<Case> obterCasosInativosAMaisDe5DiasParaFinalizacao() {
-        Date dataCorteInativos = Date.today().addDays(-ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso());
+    public List<Case> obterCasosInativosParaFinalizacao(Date dataCorteInativos) {
         return [SELECT Id,
                         CaseNumber,
                         Protocolo__r.Name,
