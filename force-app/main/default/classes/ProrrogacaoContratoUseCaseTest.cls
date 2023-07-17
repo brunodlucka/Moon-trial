@@ -42,6 +42,8 @@ public class ProrrogacaoContratoUseCaseTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
         Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
         
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+
         Request_Parameters__c request = new Request_Parameters__c();
         request.name = 'AdicionarProdutoNaAssinaturaVindi';
         request.Endpoint__c = '/product_items';
@@ -49,30 +51,56 @@ public class ProrrogacaoContratoUseCaseTest {
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
-        insert request;
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'LoginSAP';
+        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.UserName_Login_SAP__c = 'SBOMONTREAL';
+        request.Password_Login_SAP__c = 'Jarvis';
+        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        insert requests;
     }
     @isTest
     static void ProrrogacaoContratoTeste(){
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('PostProductItemsResource');
-        Test.setMock(HttpCalloutMock.class, mock);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
-        Date hoje = Date.today();
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        StaticResourceCalloutMock mockProductItemVindi = new StaticResourceCalloutMock();
+        mockProductItemVindi.setStaticResource('PostProductItemsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items', mockProductItemVindi);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         Product2 produto = TestUtils.criarProdutoCompletoDuplo();
         insert produto;
-        Asset ativo = TestUtils.criarAtivo(true, acc, produto, assinaturaAtual);
-
-        List<Asset> mudanca = [Select Id, Status From Asset Where Name = 'Diária Completo Duplo'];
-
-        For(Asset item : mudanca){
-            item.Status = 'Disponível';
-            item.Data_Validade_Inicio__c = hoje.addMonths(-23);
-            item.Data_Validade_Fim__c = assinaturaAtual.SBQQ__SubscriptionStartDate__c.addMonths(12);
-        }
-        update mudanca;
+        
+        Asset ativo = TestUtils.criarAtivo(false, acc, produto, assinaturaAtual);
+        ativo.Data_Validade_Fim__c = assinaturaAtual.SBQQ__SubscriptionEndDate__c;
+        insert ativo;
 
         Case caso = [SELECT Id, CaseNumber, Status FROM Case LIMIT 1];
 
@@ -83,13 +111,27 @@ public class ProrrogacaoContratoUseCaseTest {
         parametros.idAssinatura = assinaturaAtual.Id;
         parametros.casoId = caso.Id; 
 
-        test.startTest();
+        Test.startTest();
         new ProrrogacaoContratoUseCase(parametros).executar();
-        test.stopTest();
+        Test.stopTest();
 
-        Asset assetTeste = [Select Id, Name, SBQQ__SubscriptionEndDate__c, Data_Validade_Fim__c From Asset Where SBQQ__CurrentSubscription__c =: assinaturaAtual.Id limit 1];
-        System.debug(assetTeste);
+        System.debug('LOG GERADO: ' + [SELECT Excecao__c FROM Log__c]);
 
-        System.assertEquals(assinaturaAtual.SBQQ__SubscriptionEndDate__c.addMonths(CICLOS), assetTeste.Data_Validade_Fim__c);
+        SBQQ__Subscription__c assinaturaAtualizada = [SELECT Id, Quant_total_de_prorrogacoes__c, Quant_total_de_meses_prorrogados__c FROM SBQQ__Subscription__c LIMIT 1];
+        List<Asset> ativosAtualizados = [SELECT Id, Quant_de_prorrogacoes__c, Quant_de_meses_prorrogados__c FROM Asset];
+        Item_de_manutencao__c itemDeManutencaoInserido = [SELECT Id, DocEntry__c, DocNum__c, TransNum__c FROM Item_de_manutencao__c WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO LIMIT 1];
+
+        Assert.areEqual(1, assinaturaAtualizada.Quant_total_de_prorrogacoes__c);
+        Assert.areEqual(CICLOS, assinaturaAtualizada.Quant_total_de_meses_prorrogados__c);
+
+        for (Asset ativoAtualizado : ativosAtualizados) {
+            Assert.areEqual(1, ativoAtualizado.Quant_de_prorrogacoes__c);
+            Assert.areEqual(CICLOS, ativoAtualizado.Quant_de_meses_prorrogados__c);
+        }
+
+        Assert.areNotEqual(null, itemDeManutencaoInserido);
+        Assert.areNotEqual(null, itemDeManutencaoInserido.DocEntry__c);
+        Assert.areNotEqual(null, itemDeManutencaoInserido.DocNum__c);
+        Assert.areNotEqual(null, itemDeManutencaoInserido.TransNum__c);
     }
 }
