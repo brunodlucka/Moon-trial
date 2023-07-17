@@ -13,9 +13,7 @@ export default class ModalInformacoesComplementaresComunidade extends LightningE
     @api recordId;
 
     async connectedCallback() {
-        console.log('------- ModalInformacoesComplementaresComunidade - connectedCallback');
         this.informacoesComplementaresDesatualizadas = await informacoesComplementaresDesatualizadas();
-        console.log('------- informacoesComplementaresDesatualizadas '+ this.informacoesComplementaresDesatualizadas);
     }
 
     
