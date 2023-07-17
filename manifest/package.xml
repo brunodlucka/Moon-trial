@@ -8,6 +8,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>MontrealController</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
 		<members>Account.Estado_civil__c</members>
 		<members>Account.Faixa_de_renda__c</members>
 		<members>Account.Informacoes_complemt_desatualizadas__c</members>

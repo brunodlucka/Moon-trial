@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Sexo__c</fullName>
+    <description>17/07/2023 - André Pereira
+Field para determinar o sexo da pessoa.</description>
     <externalId>false</externalId>
     <label>Sexo</label>
     <length>50</length>

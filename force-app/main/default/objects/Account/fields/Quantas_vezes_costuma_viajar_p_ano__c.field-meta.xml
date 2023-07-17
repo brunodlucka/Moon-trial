@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Quantas_vezes_costuma_viajar_p_ano__c</fullName>
+    <description>17/07/2023 - André Pereira
+Field para determinar quantas vezes costuma viajar por ano.</description>
     <externalId>false</externalId>
     <label>Quantas vezes você costuma viajar por an</label>
     <precision>18</precision>
