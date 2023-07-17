@@ -159,6 +159,7 @@ export default class PaginaAceite extends LightningElement {
                 this.inserirMascaras();
                 this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
                 this.carregouDados = true;
+                this.tratarFormaDePagamento();
             })
             .catch(error => {
                 toastErro(ERRO_INESPERADO_MSG, this, error);
@@ -361,6 +362,14 @@ export default class PaginaAceite extends LightningElement {
         this.dadosPagina.dadosCadastrais.celular = mascaraTelefone(this.dadosPagina.dadosCadastrais.celular);
         this.dadosPagina.dadosCadastrais.cpf = mascaraCpf(this.dadosPagina.dadosCadastrais.cpf);
         this.dadosPagina.dadosCadastrais.cep = mascaraCep(this.dadosPagina.dadosCadastrais.cep);
+    }
+
+    tratarFormaDePagamento(){
+        if ( this.dadosPagina.planoPagamentoEscolhido === CARTAO_CREDITO){
+            this.tiposPagamento = [
+                { label: CARTAO_CREDITO, value: CARTAO_CREDITO }
+            ]
+        }
     }
 
     retirarMascaras() {
