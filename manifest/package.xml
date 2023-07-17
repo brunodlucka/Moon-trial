@@ -28,9 +28,5 @@
 		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
 		<name>Flow</name>
 	</types>
-	<types>
-		<members>Case.Prorrogacao_de_assinatura</members>
-		<name>QuickAction</name>
-	</types>
 	<version>55.0</version>
 </Package>
