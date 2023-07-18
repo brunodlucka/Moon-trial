@@ -2,7 +2,7 @@ import { api, LightningElement, track } from "lwc";
 
 export default class SelecionarQuartosOmnibees extends LightningElement {
     @api camposParaPreenchimentoAutomaticoPesquisa;
-    counterAdulto = 1;
+    counterAdulto = 0;
     counterCrianca = 0;
     counterQuarto = 1;
     arrayCriancas = [];

@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ConverterDiariasUseCase</members>
-		<members>ConverterDiariasUseCaseTest</members>		
-		<name>ApexClass</name>
-	</types>	
+		<members>msgInformeQtdHospedesFiltroPesquisaOmnibees</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>formularioDePesquisaOmnibees</members>
+		<members>selecionarQuartosOmnibees</members>
+		<name>LightningComponentBundle</name>
+	</types>
 	<version>55.0</version>
 </Package>
