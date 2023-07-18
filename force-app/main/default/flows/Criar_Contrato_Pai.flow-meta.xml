@@ -4,8 +4,8 @@
     <assignments>
         <name>Atribuir_ID_Contrato_Pai_Criado</name>
         <label>Atribuir ID Contrato Pai Criado</label>
-        <locationX>230</locationX>
-        <locationY>218</locationY>
+        <locationX>309</locationX>
+        <locationY>275</locationY>
         <assignmentItems>
             <assignToReference>IdContratoPaiCriado</assignToReference>
             <operator>Assign</operator>
@@ -18,10 +18,11 @@
         </connector>
     </assignments>
     <decisions>
+        <description>Verifica se a oportunidade passou por análise de crédito. Em caso de ex-cliente com limite disponível que deseja voltar a ser cliente, ele não passa por análise de crédito.</description>
         <name>AnaliseDeCreditoRealizada</name>
         <label>Análise de crédito realizada?</label>
-        <locationX>647</locationX>
-        <locationY>216</locationY>
+        <locationX>674</locationX>
+        <locationY>274</locationY>
         <defaultConnector>
             <targetReference>ObterUltimaCarencia</targetReference>
         </defaultConnector>
@@ -46,7 +47,7 @@
         <name>Contrato_Pai_Ativo_e_Existente</name>
         <label>Contrato Pai Ativo e Existente?</label>
         <locationX>998</locationX>
-        <locationY>160</locationY>
+        <locationY>253</locationY>
         <defaultConnector>
             <targetReference>AnaliseDeCreditoRealizada</targetReference>
         </defaultConnector>
@@ -67,10 +68,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Alteração - 30/03/2022 - Gabriel Oliveira
-Incluído preenchimento do campo Dia_Vencimento__c na criação do Contrato Pai
-Alteração - 23/05/2022 - Gabriel Oliveira
-Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai</description>
+    <description>13/07/2023 - Leonardo Barão
+
+* Atualização do filtro da caixa Obter Contrato Pai
+* Remoção da caixa que atualizava a data de vencimento e a forma de pagamento do Contrato Pai</description>
     <environments>Default</environments>
     <formulas>
         <name>DataHoje</name>
@@ -101,8 +102,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordCreates>
         <name>Criar_Contrato_Pai</name>
         <label>Criar Contrato Pai</label>
-        <locationX>403</locationX>
-        <locationY>218</locationY>
+        <locationX>487</locationX>
+        <locationY>277</locationY>
         <connector>
             <targetReference>Atribuir_ID_Contrato_Pai_Criado</targetReference>
         </connector>
@@ -178,8 +179,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordCreates>
         <name>CriarContratoPaiExClienteComLimite</name>
         <label>Criar Contrato Pai Ex Cliente com Limite</label>
-        <locationX>420</locationX>
-        <locationY>434</locationY>
+        <locationX>415</locationX>
+        <locationY>491</locationY>
         <inputAssignments>
             <field>Banco__c</field>
             <value>
@@ -252,8 +253,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
-        <locationX>678</locationX>
-        <locationY>64</locationY>
+        <locationX>718</locationX>
+        <locationY>107</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Oportunidade</targetReference>
@@ -273,8 +274,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordLookups>
         <name>Obter_Contrato_Filho</name>
         <label>Obter Contrato Filho</label>
-        <locationX>397</locationX>
-        <locationY>63</locationY>
+        <locationX>479</locationX>
+        <locationY>107</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Contrato_Pai_existente</targetReference>
@@ -294,8 +295,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordLookups>
         <name>Obter_Contrato_Pai_existente</name>
         <label>Obter Contrato Pai existente</label>
-        <locationX>532</locationX>
-        <locationY>64</locationY>
+        <locationX>599</locationX>
+        <locationY>107</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Conta</targetReference>
@@ -309,10 +310,10 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
             </value>
         </filters>
         <filters>
-            <field>Data_Encerramento__c</field>
-            <operator>IsNull</operator>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <booleanValue>true</booleanValue>
+                <stringValue>Ativo</stringValue>
             </value>
         </filters>
         <object>Contrato_Pai__c</object>
@@ -340,8 +341,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordLookups>
         <name>Obter_Oportunidade</name>
         <label>Obter Oportunidade</label>
-        <locationX>818</locationX>
-        <locationY>64</locationY>
+        <locationX>860</locationX>
+        <locationY>108</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Contrato_Pai_Ativo_e_Existente</targetReference>
@@ -376,8 +377,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
         <description>Obtém carência do último contrato pai ativo.</description>
         <name>ObterUltimaCarencia</name>
         <label>Obter Última Carência</label>
-        <locationX>653</locationX>
-        <locationY>434</locationY>
+        <locationX>680</locationX>
+        <locationY>492</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CriarContratoPaiExClienteComLimite</targetReference>
@@ -399,11 +400,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordUpdates>
         <name>Atualiza_Contrato_Filho_Trigger</name>
         <label>Atualiza Contrato Filho Trigger</label>
-        <locationX>1004</locationX>
-        <locationY>371</locationY>
-        <connector>
-            <targetReference>Atualizar_Contrato_Pai</targetReference>
-        </connector>
+        <locationX>1019</locationX>
+        <locationY>443</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -423,8 +421,8 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
     <recordUpdates>
         <name>Atualizar_Contrato_Filho</name>
         <label>Atualizar Contrato Filho</label>
-        <locationX>84</locationX>
-        <locationY>218</locationY>
+        <locationX>131</locationX>
+        <locationY>276</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -441,36 +439,9 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
         </inputAssignments>
         <object>Contract</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Contrato_Pai</name>
-        <label>Atualizar Contrato Pai</label>
-        <locationX>863</locationX>
-        <locationY>371</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>IdContratoPaiExistente</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Data_Vencimento__c</field>
-            <value>
-                <elementReference>Obter_Contrato_Filho.StartDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Forma_Pagamento__c</field>
-            <value>
-                <elementReference>Obter_Contrato_Filho.SBQQ__Opportunity__r.Forma_de_Pagamento__c</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Contrato_Pai__c</object>
-    </recordUpdates>
     <start>
-        <locationX>29</locationX>
-        <locationY>45</locationY>
+        <locationX>118</locationX>
+        <locationY>87</locationY>
         <connector>
             <targetReference>Obter_Contrato_Filho</targetReference>
         </connector>
