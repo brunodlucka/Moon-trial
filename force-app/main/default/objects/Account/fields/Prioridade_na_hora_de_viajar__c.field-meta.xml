@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prioridade_na_hora_de_viajar__c</fullName>
+    <description>17/07/2023 - André Pereira
+Field para determinar qual a prioridade da pessoa na hora de viajar.</description>
+    <externalId>false</externalId>
+    <label>Prioridade na hora de viajar</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Preço</fullName>
+                <default>false</default>
+                <label>Preço</label>
+            </value>
+            <value>
+                <fullName>Atendimento</fullName>
+                <default>false</default>
+                <label>Atendimento</label>
+            </value>
+            <value>
+                <fullName>Hotel de qualidade</fullName>
+                <default>false</default>
+                <label>Hotel de qualidade</label>
+            </value>
+            <value>
+                <fullName>Assistência durante a viagem</fullName>
+                <default>false</default>
+                <label>Assistência durante a viagem</label>
+            </value>
+            <value>
+                <fullName>Destino</fullName>
+                <default>false</default>
+                <label>Destino</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

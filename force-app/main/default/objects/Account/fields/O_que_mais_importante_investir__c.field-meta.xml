@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>O_que_mais_importante_investir__c</fullName>
+    <description>17/07/2023 - André Pereira
+Field para determinar o que a pessoa acredita ser mais importante investir.</description>
+    <externalId>false</externalId>
+    <label>O que é mais importante investir?</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Estudos</fullName>
+                <default>false</default>
+                <label>Estudos</label>
+            </value>
+            <value>
+                <fullName>Viagem</fullName>
+                <default>false</default>
+                <label>Viagem</label>
+            </value>
+            <value>
+                <fullName>Lazer</fullName>
+                <default>false</default>
+                <label>Lazer</label>
+            </value>
+            <value>
+                <fullName>Bens</fullName>
+                <default>false</default>
+                <label>Bens</label>
+            </value>
+            <value>
+                <fullName>Futuro</fullName>
+                <default>false</default>
+                <label>Futuro</label>
+            </value>
+            <value>
+                <fullName>Capacitação profissional</fullName>
+                <default>false</default>
+                <label>Capacitação profissional</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
