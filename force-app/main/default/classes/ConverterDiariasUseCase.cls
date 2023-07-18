@@ -37,7 +37,7 @@ public class ConverterDiariasUseCase {
 
     public void vincularAssetsEscolhidosAoResgate(List<AssinaturaDTO> assinaturasDTO, String resgateId) {
         List<String> assinaturasIds = obterAssinaturasIds(assinaturasDTO);
-        List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.EM_CONVERSAO};
+        List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL};
         List<Asset> assets = this.assetRepo.obterPor(assinaturasIds, assetStatus);
         Map<AssinaturaDTO, List<Asset>> assetsPorAssinaturaDTOMap = preencherMapaDeAssetsPorAssinatura(assinaturasDTO, assets);
         List<Asset> assetsAAtualizar = new List<Asset>();
@@ -208,7 +208,7 @@ public class ConverterDiariasUseCase {
 
         public void converterDa(List<SBQQ__Subscription__c> assinaturas) {
             List<String> assinaturasIds = obterAssinaturasIds(assinaturas);
-            List<Asset> assets = this.assetRepo.obterPor(assinaturasIds, new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.EM_CONVERSAO});
+            List<Asset> assets = this.assetRepo.obterPor(assinaturasIds, new List<String>{AssetPickListsValues.DISPONIVEL});
             if(assets.isEmpty()) {
                 this.naoPossuiDiariasDisponiveis = true;
                 return;
