@@ -2,13 +2,17 @@
 public without sharing class TestUtils {
 
     public static Account criarConta(Boolean persistir) {
+        return criarConta(persistir, 'email@test.com');
+    }
+
+    public static Account criarConta(Boolean persistir, String email) {
         
         Account acc = new Account();
         acc.Name = 'Test Account';
         acc.Data_de_Nascimento__c = Date.valueOf('1990-01-01');
         acc.Tipo_do_Documento__c = 'CPF';
         acc.Numero_do_Documento_1__c = '47275101033';
-        acc.Email__c = 'email@test.com';
+        acc.Email__c = email;
         acc.Phone = '1154430348';
         acc.Extensao__c = '674643';
         acc.Celular__c = '11990029002';
@@ -274,6 +278,7 @@ public without sharing class TestUtils {
         contratoPai.Forma_Pagamento__c = 'Cartão de Crédito';
         contratoPai.Status__c = 'Ativo';
         contratoPai.Data_Inicio__c = Date.today();
+        contratoPai.Carencia__c = '1 Parcela';
         if(persistir)
         {
             insert contratoPai;
@@ -1025,7 +1030,9 @@ public without sharing class TestUtils {
                     Numero_da_reserva__c,
                     CriadoNoSAP__c,
                     Quantidade_de_ciclos_descontados__c,
-                    RecordTypeId
+                    RecordTypeId,
+                    IdSAP__c,
+                    Valor_de_reembolso__c
                 FROM Resgate__c
                 LIMIT 1];
     }
@@ -1155,6 +1162,7 @@ public without sharing class TestUtils {
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
+                        SBQQ__Product__r.Control_Account__c,
                         Status__c,
                 		Multa__c,
                         SBQQ__ListPrice__c,
@@ -1169,8 +1177,10 @@ public without sharing class TestUtils {
                         SBQQ__Product__r.IdVindi__c,
                         Motivo_do_cancelamento__c,
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                        SBQQ__Account__r.Id_SAP__c,
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                        SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
                         IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
@@ -1178,7 +1188,10 @@ public without sharing class TestUtils {
                         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
-                        SBQQ__Contract__r.Meses_de_congelamento__c
+                        SBQQ__Contract__r.Meses_de_congelamento__c,
+                        SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+                        SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                        SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
     

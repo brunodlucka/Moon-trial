@@ -65,7 +65,7 @@
                     throw new GenericException('A conta ' + conta.Id + ' não consta como inserida no SAP.');
                 }
     
-                new CriarAssinaturaSAPUseCase(this.log, this.token, contrato, conta, cotacao, linhasCotacao).iniciar();
+                new CriarAssinaturaSAPUseCase(this.log, this.token, contrato, conta, cotacao, linhasCotacao).iniciar(); 
     
                 /*Ajustar a classe CriarAssinaturaSAPScheduler para que a criação dos Parcelões não esteja condicionada à 
                 criação prévia dos Contratos Guarda-chuva, ou seja, mesmo que um Contrato Filho (Contract) já possua um 

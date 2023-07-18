@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>Oportunidade - Padrão</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Motivo_do_Insucesso__c</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Favor informar o Motivo do Insucesso da Oportunidade e, caso desejado, uma breve descrição.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Fechado Perdido</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Tipo_de_Pendencia__c</fieldNames>
+        <fieldNames>Retorno_Vindi__c</fieldNames>
+        <picklistValueName>Pendente</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Padrao</recordTypeName>
+</PathAssistant>

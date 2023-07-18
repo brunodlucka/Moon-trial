@@ -311,6 +311,19 @@
         <relatedList>Carta_de_Credito__c.Caso__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <excludeButtons>MassChangeOwner</excludeButtons>
+        <excludeButtons>New</excludeButtons>
+        <fields>NAME</fields>
+        <fields>RECORDTYPE</fields>
+        <fields>Assinatura__c</fields>
+        <fields>Valor__c</fields>
+        <fields>Valor_primario__c</fields>
+        <fields>Valor_secundario__c</fields>
+        <relatedList>Item_de_manutencao__c.Caso__c</relatedList>
+        <sortField>NAME</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
         <fields>NAME</fields>
         <fields>RECORDTYPE</fields>
         <fields>Status__c</fields>

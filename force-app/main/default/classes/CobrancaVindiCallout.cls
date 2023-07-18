@@ -1,5 +1,5 @@
 public class CobrancaVindiCallout extends BaseCallOut {
-    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+status!=paid';
+    private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+due_at%20%3E%3D%20{1}';
     public static final String BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO = 'bank_slip';
 
     private Log log;
@@ -8,8 +8,13 @@ public class CobrancaVindiCallout extends BaseCallOut {
         this.log = new Log();
     }
 
-    public ChargeResponse consultarCobrancaPor(String CustomerIdVindi) {
-        String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi});
+    public CobrancaVindiCallout(Log log) {
+        this.log = log;
+    }
+
+    public ChargeResponse consultarCobrancaPor(String CustomerIdVindi, Date dataVencimento) {
+        String paramDataVencimento = formatarData(dataVencimento);
+        String parametro1 = String.format(URL_CONSULTA_COBRANCAS_NAO_PAGAS, new String[]{CustomerIdVindi, paramDataVencimento});
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', parametro1);
 
@@ -67,6 +72,14 @@ public class CobrancaVindiCallout extends BaseCallOut {
         return chargeResponse;
     }
 
+    public static String formatarData(Date data) {
+        String dia = String.valueOf(data.day()).leftPad(2, '0');
+        String mes = String.valueOf(data.month()).leftPad(2, '0');
+        String ano = String.valueOf(data.year());
+
+        return ano + '-' + mes + '-' + dia;
+    }
+
     private static String escaparParametroDaRequisicao (String parametro) {
         return EncodingUtil.urlEncode(parametro, 'UTF-8');
     }
@@ -119,6 +132,16 @@ public class CobrancaVindiCallout extends BaseCallOut {
 
         public Boolean naoTemCobrancas () {
             return charges.size() == 0;
+        }
+
+        public Integer quantidadeDeFaturasEmAberto() {
+            Integer qtd = 0;
+            for (Charge fatura : charges) {
+                if (fatura.status != 'paid') {
+                    qtd++;
+                }
+            }
+            return qtd;
         }
     }
 

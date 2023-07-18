@@ -9,7 +9,6 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
     <trackFeedHistory>false</trackFeedHistory>
     <type>Picklist</type>
     <valueSet>
-        <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
@@ -101,6 +100,11 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
                 <fullName>Teste Marketing</fullName>
                 <default>false</default>
                 <label>Teste Marketing</label>
+            </value>
+            <value>
+                <fullName>Oportunidade criada pelo site</fullName>
+                <default>false</default>
+                <label>Oportunidade criada pelo site</label>
             </value>
             <value>
                 <fullName>Busca outros serviços de viagem</fullName>

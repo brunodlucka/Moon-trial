@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor__c</fullName>
+    <description>14/07/2023 - Leonardo Barão
+
+Campo utilizado para armazenar o valor da manutenção realizada de forma genérica</description>
+    <externalId>false</externalId>
+    <label>Valor</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

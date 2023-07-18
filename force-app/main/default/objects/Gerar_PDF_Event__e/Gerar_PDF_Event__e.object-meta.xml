@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Evento disparado para geração de PDF da carta de crédito</description>
+    <eventType>HighVolume</eventType>
+    <label>Gerar PDF Event</label>
+    <pluralLabel>Gerar PDF Event</pluralLabel>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+</CustomObject>

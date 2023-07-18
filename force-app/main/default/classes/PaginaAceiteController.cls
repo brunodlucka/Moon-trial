@@ -70,6 +70,7 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String status {get; set;}
         @AuraEnabled public String mensagem {get; set;}
         @AuraEnabled public Boolean dadosDePagamentoEnviado {get; set;}
+        @AuraEnabled public String planoPagamentoEscolhido {get; set;}
 
 
         public PaginaAceiteDTO(){}
@@ -80,6 +81,7 @@ public without sharing class PaginaAceiteController {
             montarDetalhesDaAssinatura(assinaturas);
             montarDadosCadastrais(conta);
             this.dadosDePagamentoEnviado = cotacao.Dados_Pagamento_Enviado_a_Vindi__c;
+            this.planoPagamentoEscolhido = cotacao.Forma_de_Pagamento__c;
             this.dadosPagamento = new DadosPagamentoDTO();
         }
 

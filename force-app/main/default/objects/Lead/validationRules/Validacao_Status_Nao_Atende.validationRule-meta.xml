@@ -8,7 +8,8 @@ Essa regra impede que um Lead tenha seu status alterado quando estiver há 7 dia
     ISCHANGED(Status) = true,
     ISPICKVAL(PRIORVALUE(Status), &quot;Não atende&quot;) = true,
     TODAY() - Data_da_ultima_mudanca_de_status__c &lt; 7,
-    ISPICKVAL(Status, &quot;Fechado - Convertido&quot;) = false
+    ISPICKVAL(Status, &quot;Fechado - Convertido&quot;) = false,
+    ISPICKVAL(Motivo_do_Insucesso__c , &quot;Oportunidade criada pelo site&quot;) = false
     )</errorConditionFormula>
     <errorMessage>Um Lead com status &quot;Não atende&quot; só pode ter seu status alterado para &quot;Convertido&quot;.</errorMessage>
 </ValidationRule>

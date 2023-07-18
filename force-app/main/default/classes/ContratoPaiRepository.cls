@@ -21,7 +21,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Isento_Taxa_Adesao__c,
                                                 Em_Carencia_Contratual__c,
                                                 Previsao_Liberacao_Carencia__c,
-                                                Conta__r.Id_Vindi__c
+                                                Conta__r.Id_Vindi__c,
+                                                Carencia__c
                                             FROM Contrato_Pai__c
                                             WHERE Conta__c =: accountId
                                             AND Status__c =: ContratoPaiPickListsValues.ATIVO];
@@ -80,6 +81,32 @@ public class ContratoPaiRepository extends AbstractRepository {
         return null;
     }
 
+    public Contrato_Pai__c obterPorIdTodosOsStatus(Id id) {
+        List<Contrato_Pai__c> contratosPai = [SELECT Id,
+                                                Name,
+                                                Conta__c,
+                                                Banco__c,
+                                                Data_Ultima_Alteracao_Forma_Pagamento__c,
+                                                Forma_Pagamento__c,
+                                                Status__c,
+                                                Data_Vencimento__c,
+                                                Data_Encerramento__c,
+                                                Id_Assinatura_Vindi__c,
+                                                Dia_Vencimento__c,
+                                                Conta__r.Email__c,
+                                                Conta__r.Id_Vindi__c,
+                                                Carencia__c,
+                                                Em_Carencia_Contratual__c,
+                                                Isento_Taxa_Adesao__c
+                                            FROM Contrato_Pai__c
+                                            WHERE Id =: id];
+
+        if (contratosPai.size() > 0) {
+            return contratosPai[0];
+        }
+        return null;
+    }
+
     public List<Contrato_Pai__c> obterContratosQueExcederamLimiteDeCobranca(Integer limiteDeCobranca) {
         return [SELECT Id,
                     Name,
@@ -100,6 +127,5 @@ public class ContratoPaiRepository extends AbstractRepository {
                 FROM Contrato_Pai__c
                 WHERE  Contador_de_casos_de_inadimplencia__c =: limiteDeCobranca
                 AND Status__c !=: ContratoPaiPickListsValues.CANCELADO];
-
     }
 }

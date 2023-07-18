@@ -59,10 +59,12 @@
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
+    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
-    <testClassName>GerarPedidosSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
@@ -88,4 +90,5 @@
     <testClassName>WebHookFaturaPagaUseCaseTest</testClassName>
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
     <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
+    <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
 </ApexTestSuite>

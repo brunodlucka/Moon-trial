@@ -38,7 +38,7 @@ public class GerenciaFaturaVindiUseCase {
     }
 
     public DetalhesFaturaDTO consultarFaturas (String idContratoPai) {
-        Contrato_Pai__c contratoPai = contratoPaiRepo.obterPorId(idContratoPai);
+        Contrato_Pai__c contratoPai = contratoPaiRepo.obterPorIdTodosOsStatus(idContratoPai);
 
         return consultarFaturas(contratoPai, true);
     }
