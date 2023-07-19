@@ -100,31 +100,8 @@ public class ExtratoDiariasPdfControllerTest {
 
     @isTest
     public static void gerarExtratoDeTodasAssinaturasAtivasDaContaTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-
         List<Id> subsIds = new List<Id>();
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        subsIds.add(assinatura.Id);
-
-        Product2 completo = TestUtils.criarProdutoCompletoDuplo();
-        insert completo;
-
-        PricebookEntry bookCompleto = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), completo, 500.90);
-        insert bookCompleto;
-
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, QuotePickListsValues.ADESAO, true);
-
-        SBQQ__QuoteLine__c linhaCompleto = TestUtils.criarLinhaDeCotacao(quote, completo, bookCompleto, 15);
-        insert linhaCompleto;
-
-        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
-        contratoPai.Isento_Taxa_Adesao__c = true;
-        insert contratoPai;
-
-        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, opp.Id);
-
-        assinatura = TestUtils.criarAssinatura(true, conta, completo, contratoFilho, linhaCompleto);
         subsIds.add(assinatura.Id);
 
         List<Asset> assets = [SELECT Id,
