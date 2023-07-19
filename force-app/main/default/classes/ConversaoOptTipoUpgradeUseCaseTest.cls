@@ -11,59 +11,66 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         tf.Resgate_de_Credito_Trigger__c = true;
         tf.Carta_de_Credito_Trigger__c = true;
         insert tf;
-        
-        Account conta = TestUtils.criarConta(false);
-        conta.Id_Assinatura_Vindi__c = '1234';
-        insert conta;
 
-        Contact contato = TestUtils.criarContato(conta, true);
+        User currentUser = [SELECT Id, Ignorar_regras_de_validacao__c FROM User WHERE Id = :UserInfo.getUserId()];
+        currentUser.Ignorar_regras_de_validacao__c = true;
+        update currentUser;
 
-        Entitlement direito = testUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
-
-        Opportunity oportunidadeUpgrade = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, false);
-        oportunidadeUpgrade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
-        oportunidadeUpgrade.Caso_de_Upgrade__c = caso.Id;
-        insert oportunidadeUpgrade;
-
-        SBQQ__Quote__c cotacao = TestUtils.criarCotacao(oportunidadeUpgrade, FORMA_DE_PAGAMENTO, true);
-        Product2 produto = TestUtils.criarProdutoCompletoDuplo();
-        insert produto;
-        PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 361.68);
-        insert pbe;
-        SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
-        insert quoteLine;
-
-        Opportunity oportunidadeAntiga = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
-        oportunidadeAntiga.Name = 'Opt antiga';
-        SBQQ__Quote__c cotacaoAntiga = TestUtils.criarCotacao(oportunidadeAntiga, FORMA_DE_PAGAMENTO, true);
-
-        Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
-        produtoAtual.IdVindi__c = '172758';
-        insert produtoAtual;
-        
-        PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
-        insert pbeAntigo;
-        SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacaoAntiga, produtoAtual, pbeAntigo, DIARIAS);
-        quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
-        insert quoteLineAntigo;
-
-        Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
-        insert pricebook;
-
-        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, pricebook.Id);
-        contratoFilho.Id_Assinatura_SAP__c =  '999999';
-        insert contratoFilho;
-
-        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
-        assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
-        assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
-        insert assinaturaAtual;
-
-        oportunidadeUpgrade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
-        update oportunidadeUpgrade;
+        System.runAs(currentUser) {
+            Account conta = TestUtils.criarConta(false);
+            conta.Id_Assinatura_Vindi__c = '1234';
+            insert conta;
+    
+            Contact contato = TestUtils.criarContato(conta, true);
+    
+            Entitlement direito = testUtils.criarDireito(true, conta);
+            Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+            Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+    
+            Opportunity oportunidadeAntiga = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
+            oportunidadeAntiga.Name = 'Opt antiga';
+            SBQQ__Quote__c cotacaoAntiga = TestUtils.criarCotacao(oportunidadeAntiga, FORMA_DE_PAGAMENTO, true);
+    
+            Opportunity oportunidadeUpgrade = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, false);
+            oportunidadeUpgrade.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
+            oportunidadeUpgrade.Caso_de_Upgrade__c = caso.Id;
+            insert oportunidadeUpgrade;
+    
+            SBQQ__Quote__c cotacao = TestUtils.criarCotacao(oportunidadeUpgrade, FORMA_DE_PAGAMENTO, true);
+            Product2 produto = TestUtils.criarProdutoCompletoDuplo();
+            insert produto;
+            PricebookEntry pbe = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 361.68);
+            insert pbe;
+            SBQQ__QuoteLine__c quoteLine = TestUtils.criarLinhaDeCotacao(cotacao, produto, pbe, DIARIAS);
+            insert quoteLine;
+    
+            Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
+            produtoAtual.IdVindi__c = '172758';
+            insert produtoAtual;
+            
+            PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
+            insert pbeAntigo;
+            SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacaoAntiga, produtoAtual, pbeAntigo, DIARIAS);
+            quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
+            insert quoteLineAntigo;
+    
+            Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
+            insert pricebook;
+    
+            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+            Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, pricebook.Id);
+            contratoFilho.Id_Assinatura_SAP__c =  '999999';
+            insert contratoFilho;
+    
+            SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
+            assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
+            assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
+            insert assinaturaAtual;
+    
+            oportunidadeUpgrade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
+            update oportunidadeUpgrade;
+        }      
+       
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         
