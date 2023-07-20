@@ -242,7 +242,6 @@ export default class SelecionarQuartosOmnibees extends LightningElement {
 
     handleAdicionarQuarto() {
         this.counterQuarto++;
-        this.counterAdulto++;
 
         let reserva = {};
         reserva.adulto = 0;
