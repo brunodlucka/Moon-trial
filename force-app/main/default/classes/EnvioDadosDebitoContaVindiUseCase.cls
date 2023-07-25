@@ -39,7 +39,28 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
      }
 
      public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
-        opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+        Date dateVencimento = Date.valueOf(this.parametrosProcesso.dataVencimentoDebitoConta);
+        Date DatavencimentoComDiferenca;
+        if(this.parametrosProcesso.banco.equals('itau')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-6);
+        } else if(this.parametrosProcesso.banco.equals('banco_do_brasil')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
+        } else if(this.parametrosProcesso.banco.equals('santander')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+        } else if(this.parametrosProcesso.banco.equals('bradesco')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
+        } else if(this.parametrosProcesso.banco.equals('caixa')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+        } else if(this.parametrosProcesso.banco.equals('banco_de_brasilia')){
+            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+        } else {
+            opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+        }
+
+        if(DatavencimentoComDiferenca != null){
+            opportunity.Data_de_Vencimento__c = String.valueOf(DatavencimentoComDiferenca);
+        }
+        
         opportunity.Banco__c = this.parametrosProcesso.banco;
         super.atualizarInformacoesDePagamento(formaPagamento, IdVindiPerfilPagamento);
      }

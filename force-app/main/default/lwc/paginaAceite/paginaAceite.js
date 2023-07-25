@@ -194,9 +194,9 @@ export default class PaginaAceite extends LightningElement {
 
         let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
 
-        if (dataEscolhida) {
-            this.exibirMensagemDePrevisaoDeDebito();
-        }
+        // if (dataEscolhida) {
+        //     this.exibirMensagemDePrevisaoDeDebito();
+        // }
     }
 
     alterarDiaVencimentoHandle(event) {
@@ -255,7 +255,7 @@ export default class PaginaAceite extends LightningElement {
         } else if (name == "dataVencimentoDebitoConta") {
             this.dataVencimentoDebConta = value;
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
-            this.exibirMensagemDePrevisaoDeDebito();
+            //this.exibirMensagemDePrevisaoDeDebito();
         } else if (name == "codigoOperacao") {
             this.dadosPagina.dadosPagamento.codigoOperacao = event.target.value;
         }
