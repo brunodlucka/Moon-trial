@@ -16,6 +16,7 @@
     <testClassName>EntitlementRepositoryTest</testClassName>
     <testClassName>HospedeRepositoryTest</testClassName>
     <testClassName>ItemDeResgateRepositoryTest</testClassName>
+    <testClassName>LeadRepositoryTest</testClassName>
     <testClassName>OpportunityRepositoryTest</testClassName>
     <testClassName>PricebookEntryRepositoryTest</testClassName>
     <testClassName>PricebookRepositoryTest</testClassName>

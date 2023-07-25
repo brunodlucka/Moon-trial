@@ -12,4 +12,16 @@
             <queue>Leads_Central_Receptivo</queue>
         </sharedFrom>
     </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Lead_Usuario_Integracao</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>07/07/2023 - André Pereira - Regra criada para ser utilizada na perda automática de leads</description>
+        <label>Lead Usuario Integração</label>
+        <sharedTo>
+            <role>Admin</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Admin</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
 </SharingRules>
