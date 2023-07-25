@@ -249,8 +249,15 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
         System.assertEquals(OpportunityPickListsValues.DEBITO_CONTA, opp.Forma_de_Pagamento__c);
         System.assertEquals('754324', opp.IdVindiPerfilPagamento__c);
-        System.assertEquals('2021-12-31', opp.Data_de_Vencimento__c);
-        System.assertEquals('itau', opp.Banco__c);
+
+        if(opp.Banco__c.equals('itau')){ 
+            System.assertEquals('itau', opp.Banco__c);      
+            System.assertEquals('2021-12-25', opp.Data_de_Vencimento__c);   
+        } else {
+            System.assertEquals('2021-12-31', opp.Data_de_Vencimento__c);
+            System.assertEquals('itau', opp.Banco__c);
+        }
+        
         acc = TestUtils.obterPrimeiraContaEncontrada();
 
         quote = TestUtils.obterPrimeiraCotacaoEncontrada();

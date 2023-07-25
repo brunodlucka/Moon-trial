@@ -40,19 +40,19 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
 
      public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
         Date dateVencimento = Date.valueOf(this.parametrosProcesso.dataVencimentoDebitoConta);
-        Date DatavencimentoComDiferenca;
+        Date dataVencimentoComDiferenca;
         if(this.parametrosProcesso.banco.equals('itau')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-6);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-6);
         } else if(this.parametrosProcesso.banco.equals('banco_do_brasil')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
         } else if(this.parametrosProcesso.banco.equals('santander')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
         } else if(this.parametrosProcesso.banco.equals('bradesco')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-4);
         } else if(this.parametrosProcesso.banco.equals('caixa')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
         } else if(this.parametrosProcesso.banco.equals('banco_de_brasilia')){
-            DatavencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
+            dataVencimentoComDiferenca = Date.valueOf(dateVencimento).addDays(-3);
         } else {
             opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
         }
@@ -60,7 +60,7 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
         if(DatavencimentoComDiferenca != null){
             opportunity.Data_de_Vencimento__c = String.valueOf(DatavencimentoComDiferenca);
         }
-        
+
         opportunity.Banco__c = this.parametrosProcesso.banco;
         super.atualizarInformacoesDePagamento(formaPagamento, IdVindiPerfilPagamento);
      }
