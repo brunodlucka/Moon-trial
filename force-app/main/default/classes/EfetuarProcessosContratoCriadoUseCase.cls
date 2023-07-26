@@ -7,11 +7,13 @@ public class EfetuarProcessosContratoCriadoUseCase {
     List<Contract> contratos;
 
     public EfetuarProcessosContratoCriadoUseCase(List<Contract> contratosTrigger) {
+        System.debug('ANDREPEREIRA EfetuarProcessosContratoCriadoUseCase new');
         this.contratos = contratosTrigger;
     }
 
     public void executar() {
         try{
+            System.debug('ANDREPEREIRA EfetuarProcessosContratoCriadoUseCase executar');
             List<Subscription_Integration_Event__e> events = new List<Subscription_Integration_Event__e>();
              for(Contract contrato : contratos) {
                 events.add(new Subscription_Integration_Event__e(ContractId__c = contrato.Id));
@@ -28,6 +30,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
     @future(callout=true)
     public static void iniciar(String contractId) {
         try{
+            System.debug('----------------------------------------ANDREPEREIRA:EfetuarProcessosContratoCriadoUseCase:iniciar ');
              Contract contrato = new ContractRepository().obterPor(contractId); 
             if(adesaoOuReativacao(contrato)) {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
@@ -60,6 +63,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
         public void iniciar() {
             try{
+                System.debug('----------------------------------------ANDREPEREIRA:EfetuarProcessosAssinatura:iniciar ');
                 Account conta = this.accountRepository.obterPorId(contrato.AccountId);
                 SBQQ__Quote__c cotacao = this.quoteRepository.obterPorId(contrato.SBQQ__Quote__c);
                 List<SBQQ__QuoteLine__c> linhasCotacao = this.quoteLineRepository.obterPorCotacao(new List<String>{cotacao.Id});
@@ -78,7 +82,8 @@ public class EfetuarProcessosContratoCriadoUseCase {
                     
                     if(assinaturaCriadaNoSAP(contrato)) {
                     	System.debug('conta: '+ conta.Id_Assinatura_Vindi__c);
-                        new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
+                        new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();
+                        new GerarTaxaDeVerificacaoSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
                     }
 
                     assinaturaVindiUseCase.vincularItemAssinaturaVindiALinhaCotacao();

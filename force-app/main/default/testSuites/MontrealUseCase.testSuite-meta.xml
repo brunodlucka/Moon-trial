@@ -90,4 +90,5 @@
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
     <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
     <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
+    <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
 </ApexTestSuite>

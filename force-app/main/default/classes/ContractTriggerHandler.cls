@@ -13,10 +13,12 @@ public class ContractTriggerHandler {
     }
 
     public void onAfterInsert() {
+        System.debug('ANDREPEREIRA ContractTriggerHandler onAfterInsert');
     	new EfetuarProcessosContratoCriadoUseCase(newRecordList).executar();
     }
 
     public void onAfterUpdate() {
+        System.debug('ANDREPEREIRA ContractTriggerHandler onAfterUpdate');
         new EfetuarProcessosContratoUpdateUseCase(newRecordList, oldRecordMap).executar();
     }
 }

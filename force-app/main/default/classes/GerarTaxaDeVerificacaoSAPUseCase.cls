@@ -3,11 +3,12 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     private static final String UM = '1';
     private static final String DOC_TYPE = 'I';
     private static final String SEQUENCECODE = '-2';
-    private static final String ITEMCODE = '000000';
+    private static final String ITEMCODE = '000018';
     private static final String USAGE = '21';
     private static final String COSTING_CODE = '11212200';
 
     AssetRepository diariaRepo;
+    ContratoPaiRepository contratoPaiRepo;
     ParcelaSAPCallout parcelaSAPCallout;
     Log log;
     Account conta;
@@ -25,38 +26,36 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         this.contrato = contrato;
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+        this.contratoPaiRepo = new ContratoPaiRepository();
     }
 
     public void iniciar() {
         try {
+            Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(this.conta.Id);
+            if( contratoPai.Forma_Pagamento__c != ContratoPaiPickListsValues.DEBITO_CONTA ){
+                return;
+            }
 
-            
+            ParcelaSAPCallout.Parcela parcelaUnica = null;
 
             for(SBQQ__QuoteLine__c linha : linhas) {
-                ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+                
 
                 if(!linhaDeRecorrencia(linha)) 
                     continue;
 
-                parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaQuoteLine(linha, conta, contrato));
+                if ( parcelaUnica == null )
+                    parcelaUnica = this.parcelaSAPCallout.criarParcela(montarParcelaParaQuoteLine(linha, conta, contrato));
 
-                System.debug('Parcela' +  parcela);
-                if(parcela.criada()){
-                    linha.DocEntry__c = parcela.DocEntry;
-                    linha.DocNum__c = parcela.DocNum;
-                    linha.TransNum__c = parcela.TransNum;
+                System.debug('Parcela' +  parcelaUnica);
+                if(parcelaUnica.criada()){
+                    linha.DocEntry_taxa_verif__c = parcelaUnica.DocEntry;
+                    linha.DocNum_taxa_verif__c = parcelaUnica.DocNum;
+                    linha.TransNum_taxa_verif__c = parcelaUnica.TransNum;
                 }
             }
         } catch (Exception ex) {
             new Log().excecao(ex);
-        }
-    }
-
-    private void vincularLogsAoCaso(Case casoCancelamento) {
-        for(Log__c log : this.log.logs) {
-            if(log.Tipo__c == LogTipo.INTEGRACAO_PARCELA_SAP) {
-                log.Caso__c = casoCancelamento.Id;
-            }
         }
     }
 
@@ -85,7 +84,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = linha.SBQQ__NetTotal__c;
+        item.UnitPrice = 1.0;
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
@@ -102,6 +101,6 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     }
     
     private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
-        return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
+        return 'Taxa de verificação do contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
     }
 }
