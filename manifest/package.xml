@@ -6,13 +6,7 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>msgInformeQtdHospedesFiltroPesquisaOmnibees</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>formularioDePesquisaOmnibees</members>
 		<members>paginaAceite</members>
-		<members>selecionarQuartosOmnibees</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>
