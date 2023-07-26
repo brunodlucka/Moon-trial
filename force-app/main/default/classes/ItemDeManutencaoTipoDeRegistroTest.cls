@@ -26,4 +26,11 @@ public class ItemDeManutencaoTipoDeRegistroTest {
 
         System.assertEquals(ItemDeManutencaoTipoDeRegistro.DIARIAS_UTILIZADAS, diariasUtilizadas.Id);
     }
+    
+    @isTest
+    public static void deveRetornarRecordTypeIdTaxaProrrogacaoTest() {
+        RecordType diariasUtilizadas = obterTipoDeRegistro('Taxa_de_prorrogacao');
+
+        System.assertEquals(ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO, diariasUtilizadas.Id);
+    }
 }

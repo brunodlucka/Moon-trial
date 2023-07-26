@@ -59,6 +59,7 @@
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
+    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>

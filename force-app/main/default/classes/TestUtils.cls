@@ -1162,6 +1162,7 @@ public without sharing class TestUtils {
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
+                        SBQQ__Product__r.Control_Account__c,
                         Status__c,
                 		Multa__c,
                         SBQQ__ListPrice__c,
@@ -1176,8 +1177,10 @@ public without sharing class TestUtils {
                         SBQQ__Product__r.IdVindi__c,
                         Motivo_do_cancelamento__c,
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                        SBQQ__Account__r.Id_SAP__c,
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                        SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
                         IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
@@ -1186,6 +1189,8 @@ public without sharing class TestUtils {
                         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
                         SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
                         SBQQ__Contract__r.Meses_de_congelamento__c,
+                        SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+                        SBQQ__Contract__r.ID_Assinatura_SAP__c,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
