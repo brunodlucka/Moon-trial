@@ -30,6 +30,14 @@
 		<name>Flow</name>
 	</types>
 	<types>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Backoffice atendimento</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
 		<members>Case.Prorrogacao_de_assinatura</members>
 		<name>QuickAction</name>
 	</types>

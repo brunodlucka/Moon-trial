@@ -46,9 +46,7 @@ public class CaseRepository extends AbstractRepository {
                 Saldo_Final__c,
                 Motivo_do_cancelamento__c,
                 Tipo_de_cancelamento__c,
-                Valor_pago_da_assinatura__c,
-                Valor__c,
-                Quant_de_meses_prorrogados__c
+                Valor_pago_da_assinatura__c
             FROM Case 
             WHERE Id = :idDoCaso
         ];
