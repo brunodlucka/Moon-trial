@@ -145,9 +145,15 @@ export default class PaginaAceite extends LightningElement {
     }
 
     obterInformacoesDoProcessoDeAssinaturaDoCliente() {
+        console.log('inicio quoteId obterInformacoesDoProcessoDeAssinaturaDoCliente');
+        console.log(this.quoteId);
+
         this.spinner.mostrarSpinner = true;
         obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
             .then(result => {
+                console.log('result obterInformacoesDoProcessoDeAssinaturaDoCliente');
+                console.log(result);
+
                 this.dadosPagina = result;
                 if (this.ocorreuExcecao(this.dadosPagina.status)) {
                     toastErro(this.dadosPagina.mensagem, this, null);
@@ -162,6 +168,10 @@ export default class PaginaAceite extends LightningElement {
                 this.tratarFormaDePagamento();
             })
             .catch(error => {
+                console.log('error obterInformacoesDoProcessoDeAssinaturaDoCliente');
+                console.error(error);
+                console.error(JSON.stringify(error));
+
                 toastErro(ERRO_INESPERADO_MSG, this, error);
             }).finally(() => {
                 this.spinner.mostrarSpinner = false;
