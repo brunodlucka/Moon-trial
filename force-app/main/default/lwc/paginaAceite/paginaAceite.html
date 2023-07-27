@@ -166,7 +166,7 @@
                         <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
                     </div>
                     <lightning-input class="dados-pagamento-iten-small" type="date" name="dataVencimentoDebitoConta"
-                        label="Data do provável vencimento" min={dataVencimentoMinima} max={dataVencimentoMaxima}
+                        label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
                         onchange={alteracaoDadosHandle} value={dataVencimentoDebConta} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
@@ -174,7 +174,6 @@
                             label="Código de Operação" onchange={alteracaoDadosHandle} minlength=3 maxlength=3 required>
                         </lightning-input>
                     </div>
-                    <!-- <div class="mensagemDiaDoDebito"> </div> -->
                 </div>
             </lightning-accordion-section>
         </lightning-accordion>
