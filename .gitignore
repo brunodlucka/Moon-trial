@@ -40,11 +40,11 @@ $RECYCLE.BIN/
 .env
 
 # Componentes não versionados Montreal
-
+tabs/
 notificationtypes/
 objectTranslations/
 roles/
-
+profiles/
 components/
 
 .idea/

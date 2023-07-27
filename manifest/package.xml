@@ -26,17 +26,6 @@
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>Knowledge_LSF_Permission_Set</members>
-		<name>PermissionSet</name>
-	</types>
-	<types>
-		<members>Diretoria</members>
-		<members>Gestão Atendimento</members>
-		<members>Gestão Financeiro</members>
-		<members>Gestão de Vendas</members>
-		<name>Profile</name>
-	</types>
-	<types>
 		<members>Desempenho__c</members>
 		<name>SharingRules</name>
 	</types>
