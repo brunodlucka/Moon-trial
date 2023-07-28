@@ -61,7 +61,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
 
     public String montarComentario() {
         Date dataInicio = this.parametros.assinatura.SBQQ__SubscriptionStartDate__c;
-        Date dataFim = this.parametros.assinatura.SBQQ__SubscriptionEndDate__c;
+        Date dataFim = this.parametros.assinatura.SBQQ__EndDate__c.addMonths(this.parametros.mesesProrrogados);
 
         return String.format('Taxa de prorrogação da assinatura {0}. Validade de {1} à {2}', new String[] { 
             this.parametros.assinatura.Name,
@@ -74,5 +74,6 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         public Log log;
         public SBQQ__Subscription__c assinatura;
         public Item_de_manutencao__c itemDeManutencao;
+        public Integer mesesProrrogados;
     }
 }
