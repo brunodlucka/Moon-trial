@@ -38,6 +38,7 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>labelAlterarReservaBotaoCancelarQuarto</members>
 		<members>labelModalCancelarQuartoBotaoPrincipal</members>
 		<members>labelModalCancelarQuartoCheckBoxSelecionarQuarto</members>
 		<members>labelModalCancelarQuartoModalMontrealBotaoCancelar</members>
