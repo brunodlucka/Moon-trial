@@ -1,64 +1,45 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarQuartoOmnibeesController</members>
-		<members>CancelarQuartoOmnibeesControllerTest</members>
-		<members>CancelarQuartoOmnibeesUseCase</members>
-		<members>CancelarQuartoOmnibeesUseCaseTest</members>
-		<members>CancelarReservaOmnibeesCallout</members>
-		<members>CancelarReservaOmnibeesCalloutTest</members>
-		<members>CancelarReservaOmnibeesUseCase</members>
-		<members>CancelarReservaOmnibeesUseCaseTest</members>
-		<members>DetalhesConsultaReservaController</members>
-		<members>DetalhesConsultaReservaControllerTest</members>
-		<members>ItemDeResgatePickListsValues</members>
-		<members>ItemDeResgatePickListsValuesTest</members>
-		<members>ItemDeResgateRepositoryTest</members>
-		<members>ItemdeResgateRepository</members>
-		<members>MarcarReservaOmnibeesCallout</members>
-		<members>MarcarReservaOmnibeesCalloutTest</members>
-		<members>MarcarReservaOmnibeesFacade</members>
-		<members>MarcarReservaOmnibeesFacadeTest</members>
-		<members>MarcarReservaOmnibeesUseCase</members>
-		<members>MarcarReservaOmnibeesUseCaseTest</members>
-		<members>OmnibeesData</members>
-		<members>OmnibeesDataTest</members>
-		<members>ProtocoloRepository</members>
-		<members>ProtocoloRepositoryTest</members>
-		<members>ResgateFactory</members>
-		<members>ResgateFactoryTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Item_de_resgate__c.IndexNumber__c</members>
-		<members>Item_de_resgate__c.Status__c</members>
-		<members>Resgate__c.Quartos_confirmados__c</members>
+		<members>Asset.Quant_de_meses_prorrogados__c</members>
+		<members>Asset.Quant_de_prorrogacoes__c</members>
+		<members>Carta_de_Credito__c.Caso__c</members>
+		<members>Case.Quant_de_meses_prorrogados__c</members>
+		<members>Case.Valor__c</members>
+		<members>SBQQ__Subscription__c.Quant_total_de_meses_prorrogados__c</members>
+		<members>SBQQ__Subscription__c.Quant_total_de_prorrogacoes__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>labelAlterarReservaBotaoCancelarQuarto</members>
-		<members>labelModalCancelarQuartoBotaoPrincipal</members>
-		<members>labelModalCancelarQuartoCheckBoxSelecionarQuarto</members>
-		<members>labelModalCancelarQuartoModalMontrealBotaoCancelar</members>
-		<members>labelModalCancelarQuartoModalMontrealBotaoOK</members>
-		<members>labelModalCancelarQuartoModalMontrealCabecalho</members>
-		<members>labelModalCancelarQuartoTituloSelecionar</members>
-		<members>msgModalCancelarQuartoAguardarCancelamento</members>
-		<members>msgModalCancelarQuartoConfirmarCancelamento</members>
-		<members>msgModalCancelarQuartoErroDataCancelamento</members>
-		<members>msgModalCancelarQuartoErroNoCancelamento</members>
-		<members>msgModalCancelarQuartoSelecionarPeloMenosUmQuarto</members>
-		<members>msgModalCancelarQuartoSucessoNoCancelamento</members>
-		<name>CustomLabel</name>
+		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>modalAlterarReserva</members>
-		<members>modalCancelarQuarto</members>
-		<members>modalMontreal</members>
-		<members>telaConsultaDetalhesReserva</members>
-		<name>LightningComponentBundle</name>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Backoffice atendimento</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Case.Prorrogacao_de_assinatura</members>
+		<name>QuickAction</name>
 	</types>
 	<version>55.0</version>
 </Package>

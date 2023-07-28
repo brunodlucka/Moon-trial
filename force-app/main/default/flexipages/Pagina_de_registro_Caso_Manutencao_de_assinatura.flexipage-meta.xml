@@ -103,7 +103,7 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.UtilizarCartaCredito</value>
+                            <value>Case.Utilizar_carta_de_credito</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
