@@ -1,0 +1,181 @@
+<template>
+    <!-- MODAL DE CANCELAMENTO DE QUARTO -->
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_large">
+        <div class="slds-modal__container">
+            <template if:true={showCloseButton}>
+                <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModalOnclick} label="Fechar" >
+                    <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" label="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+                    <span class="slds-assistive-text" label="Fechar">Fechar e cancelar</span>
+                </button> 
+            </template>
+            <!-- SPINNER -->
+            <template if:true={showSpinner}>
+                <div class="slds-spinner_container">
+                    <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative">
+                        <span class="slds-assistive-text">Loading</span>
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                        <p class="slds-spinner-text">{mensagens.msgModalCancelarQuartoAguardarCancelamento}</p>
+                    </div>
+                </div>                
+            </template>
+            <div class="slds-modal__content slds-var-p-around_medium slds-modal__content_headless margemModal" id="modal-content-id-1" >
+                <lightning-layout multiple-rows class="slds-m-around_large marginTela">
+                    <!-- Body - Lista quartos --> 
+                    <lightning-layout-item size="12" style="padding-top: 20px;">
+                        <div class="containerHead slds-p-bottom_x-small">
+                            <div class="nomeHotel">
+                                {labels.labelModalCancelarQuartoTituloSelecionar}
+                            </div>
+                            <div class="botaoConfirmarCancelamento">
+                                <button class="slds-button slds-button_destructive" onclick={confirmarCancelamentoClick}>{labels.labelModalCancelarQuartoBotaoPrincipal}</button>
+                            </div>
+                        </div>
+                        <ul style="padding-top: 20px;">
+                            <template for:each={quartosSelecionadosUpdate} for:item="quarto">
+                                <li key={quarto} class="divisao-quartos">
+                                    <lightning-layout class="divListagemQuartos slds-grid slds-wrap">
+                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3"
+                                            class="slds-p-horizontal_small slds-grid slds-wrap">
+                                            <lightning-layout-item size="12" class="descriptiveText">
+                                                {quarto.nomeDoQuarto}
+                                            </lightning-layout-item>
+                                            <br>
+                                            <lightning-layout-item style="padding-top: 10px;" size="12">
+                                                <c-mosaico-imagens modo={modo} imagensquarto={quarto.urlsDasImagensDoQuarto}></c-mosaico-imagens>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="9" large-device-size="9"
+                                            class="slds-wrap bordaNaEsquerda">
+                                            <ul class="ultimo-elemento"> 
+                                                <template for:each={quarto.tarifas} for:item="tarifa" for:index="index">
+                                                    <li key={tarifa}>
+                                                    <lightning-layout class="divTarifas list-firt slds-grid slds-wrap">
+                                                            <lightning-layout-item class="divHospedes" size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                                    <div if:false={quarto.TemCrianca} class="slds-grid slds-wrap">
+                                                                        <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                            <div class="slds-col iconeHospedes">
+                                                                                <template for:each={quarto.listaDeAdultos} for:item="pessoa">
+                                                                                    <lightning-icon key={pessoa}
+                                                                                        class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                        icon-name="utility:user" size="x-small">
+                                                                                    </lightning-icon>
+                                                                                </template>
+                                                                            </div>
+                                                                            <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                                <span class="espacamento-icones">Acomoda {quarto.Adulto} adulto(s)</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div if:true={quarto.TemCrianca} class="slds-grid slds-wrap">
+                                                                        <div class="slds-grid slds-wrap slds-col slds-size_12-of-12">
+                                                                            <div class="slds-col iconeHospedes">
+                                                                                <template for:each={quarto.listaDeAdultos} for:item="pessoa">
+                                                                                    <lightning-icon key={pessoa}
+                                                                                        class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                        icon-name="utility:user" size="x-small">
+                                                                                    </lightning-icon>
+                                                                                </template>
+                                                                            </div>
+                                                                            <div class="slds-col slds-align-bottom iconeAdd">
+                                                                                <lightning-icon
+                                                                                    class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                    icon-name="utility:add" size="xx-small">
+                                                                                </lightning-icon>
+                                                                            </div>
+                                                                            <div class="slds-col slds-align-bottom iconeHospedesCrianca">
+                                                                                <template for:each={quarto.listaDeCriancas} for:item="pessoa">
+                                                                                    <lightning-icon key={pessoa}
+                                                                                        class="iconeSelecionarQuartos left slds-p-bottom_xx-small"
+                                                                                        icon-name="utility:user" size="x-small">
+                                                                                    </lightning-icon>
+                                                                                </template>
+                                                                            </div>
+                                                                            <div class="slds-col slds-align-bottom" style="padding-bottom: 4px; padding-left: 5px;">
+                                                                                <span class="espacamento-iconesFamilia">Acomoda {quarto.Adulto} adulto(s) e {quarto.Crianca} crianças(s)</span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                            </lightning-layout-item>
+                                                            <lightning-layout-item  size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
+                                                                class="slds-p-horizontal_medium alinharEsquerda">
+                                                                <template if:true={tarifa.reembolsavel}>
+                                                                        <span class="mensagemReembolsavel">● {tarifa.politicaDeCancelamento}</span>
+                                                                </template>
+                                                                <template if:true={tarifa.naoReembolsavel}>
+                                                                        <span class="mensagemNaoReembolsavel">● {tarifa.politicaDeCancelamento}</span>
+                                                                </template>
+                                                                <br><br>
+                                                                <span>● {tarifa.regimeDeAlimentacao}</span>
+                                                                <template if:true={tarifa.extrasIncluidos}>
+                                                                    <br><br>
+                                                                    <span>● {tarifa.extrasIncluidos}</span> 
+                                                                </template>
+                                                            </lightning-layout-item>
+                                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4">
+                                                                <div class="slds-grid slds-wrap slds-col slds-size_12-of-12 colunaCheckBoxCancelar">
+                                                                    <div>
+                                                                        <label style="font-weight: bold;">{labels.labelModalCancelarQuartoCheckBoxSelecionarQuarto}</label>
+                                                                    </div>
+                                                                    <div class="hospedes">
+                                                                        <lightning-input 
+                                                                            id={quarto.Item_de_resgate__c}
+                                                                            data-id={quarto.Item_de_resgate__c}
+                                                                            type="checkbox"
+                                                                            class="cbCancelQuarto"
+                                                                            onchange={handleCheckBoxCancelarQuartoChange}>
+                                                                        </lightning-input>
+                                                                    </div>
+                                                                </div>
+                                                            </lightning-layout-item>
+                                                        </lightning-layout>
+                                                    </li>
+                                                </template>
+                                            </ul> 
+                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+                                                class="slds-grid slds-wrap">
+                                                <lightning-layout-item size="12" class="hospedes nomeHotel slds-p-bottom_x-small">
+                                                    {labels.telaDeDetalhesDaReservaHospedes}
+                                                </lightning-layout-item>
+                                                <template for:each={quarto.hospedes} for:item="hospede">
+                                                    <li key={hospede} class="slds-size_12-of-12 slds-grid slds-wrap" >
+                                                        <lightning-layout-item size="11" class="inputNome slds-p-bottom_x-small">
+                                                            {labels.telaDeDetalhesDaReservaNome}
+                                                            <div class="borda">
+                                                                <span class="ajustar">{hospede.Name}</span>
+                                                            </div>
+                                                        </lightning-layout-item>
+                                                    </li>
+                                                </template>
+                                            </lightning-layout-item>
+                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                                <div class="slds-grid slds-wrap slds-col slds-size_12-of-12 divCheckCancelarQuartoMobile">
+                                                    <div>
+                                                        <label style="font-weight: bold;">{labels.labelModalCancelarQuartoCheckBoxSelecionarQuarto}</label>
+                                                    </div>
+                                                    <div class="hospedes">
+                                                        <lightning-input 
+                                                            id={quarto.Item_de_resgate__c}
+                                                            data-id={quarto.Item_de_resgate__c}
+                                                            type="checkbox"
+                                                            class="cbCancelQuarto"
+                                                            onchange={handleCheckBoxCancelarQuartoChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+                                            </lightning-layout-item>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </li>
+                            </template>
+                        </ul>
+                    </lightning-layout-item>
+                </lightning-layout>                    
+            </div>
+            <div class="slds-modal__footer containerFooter">
+                <button class="slds-button slds-button_destructive" onclick={confirmarCancelamentoClick}>{labels.labelModalCancelarQuartoBotaoPrincipal}</button>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>              
+</template>
