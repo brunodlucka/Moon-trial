@@ -54,7 +54,6 @@ public class ProrrogacaoContratoUseCase {
 
         private void obterObjetos(){
             this.assinaturaProrrogacao = subRepo.obterPorId(idAssinatura);
-            this.assinaturaProrrogacao.SBQQ__SubscriptionEndDate__c = assinaturaProrrogacao.SBQQ__SubscriptionEndDate__c.addMonths(mesesProrrogados);
 
             List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL};
             this.assetsProrrogacao = assetRepo.obterPor(new List<String>{idAssinatura}, assetStatus);
@@ -88,7 +87,13 @@ public class ProrrogacaoContratoUseCase {
             parametros.log = this.log;
             parametros.assinatura = this.assinaturaProrrogacao;
             parametros.itemDeManutencao = this.itemDeManutencao;
+            parametros.mesesProrrogados = obterQuantidadeDeMesesProrrogados();
             new GerarParcelaTaxaProrrogacaoSAPUseCase(parametros).iniciar();
+        }
+
+        private Integer obterQuantidadeDeMesesProrrogados() {
+            return Integer.valueOf(this.assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c == null ? 
+            this.mesesProrrogados : this.assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c + this.mesesProrrogados); 
         }
 
         private void realizarOperacoesVindi(){
@@ -104,8 +109,7 @@ public class ProrrogacaoContratoUseCase {
 
         private void atualizarAssinaturaProrrogada(){
             assinaturaProrrogacao.Quant_total_de_prorrogacoes__c = assinaturaProrrogacao.Quant_total_de_prorrogacoes__c == null ? 1 : assinaturaProrrogacao.Quant_total_de_prorrogacoes__c + 1;
-            assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c = assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c == null ? 
-                                                                        mesesProrrogados : assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c + mesesProrrogados; 
+            assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c = obterQuantidadeDeMesesProrrogados();
             subRepo.atualizar(assinaturaProrrogacao);
         }
 
