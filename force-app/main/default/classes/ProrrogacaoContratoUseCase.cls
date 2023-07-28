@@ -28,15 +28,12 @@ public class ProrrogacaoContratoUseCase {
         private AssetRepository assetRepo;
         private ProductRepository productRepo;
         private CaseRepository caseRepo; 
-        private ItemDeManutencaoRepository itemDeManutRepo;
         private List<Asset> assetsProrrogacao;
         private SBQQ__Subscription__c assinaturaProrrogacao;
         private Contract contratoFilhoProrrogacao;
         private Product2 produtoProrrogacao;
         private Id casoId;
         private Case casoProrrogacao; 
-        private Item_de_manutencao__c itemDeManutencao;
-        private Log log;
 
         public RealizarProrrogacao(ParametrosProcesso parametros) {
             this.assinaturaIdVindi = parametros.assinaturaIdVindi;
@@ -48,47 +45,27 @@ public class ProrrogacaoContratoUseCase {
             this.assetRepo = new AssetRepository();
             this.productRepo = new ProductRepository();
             this.caseRepo = new CaseRepository();
-            this.itemDeManutRepo = new ItemDeManutencaoRepository();
-            this.log = new Log();
+            
         }
 
         private void obterObjetos(){
-            this.assinaturaProrrogacao = subRepo.obterPorId(idAssinatura);
-            this.assinaturaProrrogacao.SBQQ__SubscriptionEndDate__c = assinaturaProrrogacao.SBQQ__SubscriptionEndDate__c.addMonths(mesesProrrogados);
-
             List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL};
+            this.assinaturaProrrogacao = subRepo.obterPorId(idAssinatura);
             this.assetsProrrogacao = assetRepo.obterPor(new List<String>{idAssinatura}, assetStatus);
             this.produtoProrrogacao = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_PRORROGACAO);
             this.casoProrrogacao = caseRepo.obterPorId(casoId);
-            
-            popularItemDeManutencaoTaxaDeProrrogacao();
         }
 
         public void execute(QueueableContext context) {
             try{
                 obterObjetos();
                 realizarOperacoesVindi();
-                realizarOperacoesSAP();
                 realizarOperacoesSalesforce();
-            } catch (Exception e) {
-                this.log.excecaoSemSalvar(e);
-            } finally {
-                this.log.setContaId(this.casoProrrogacao.AccountId);
-                this.log.setCasoId(this.casoProrrogacao.Id);
-                this.log.salvar();
             }
-        }
-
-        private void realizarOperacoesSAP() {
-            gerarParcelaTaxaDeProrrogacaoSAP();
-        }
-
-        private void gerarParcelaTaxaDeProrrogacaoSAP() {
-            GerarParcelaTaxaProrrogacaoSAPUseCase.ParametrosEntrada parametros = new GerarParcelaTaxaProrrogacaoSAPUseCase.ParametrosEntrada();
-            parametros.log = this.log;
-            parametros.assinatura = this.assinaturaProrrogacao;
-            parametros.itemDeManutencao = this.itemDeManutencao;
-            new GerarParcelaTaxaProrrogacaoSAPUseCase(parametros).iniciar();
+            catch (Exception e) {
+                System.debug(e);
+                new Log().excecao(e);
+            }
         }
 
         private void realizarOperacoesVindi(){
@@ -98,7 +75,6 @@ public class ProrrogacaoContratoUseCase {
         private void realizarOperacoesSalesforce(){
             atualizarAssinaturaProrrogada();
             atualizarAtivosProrrogados();
-            salvarItemDeManutencaoTaxaDeProrrogacao();
             finalizarCaso();
         }
 
@@ -122,7 +98,7 @@ public class ProrrogacaoContratoUseCase {
 
         private void inserirProdutoTaxaProrrogacaoNaVindi(){
             ProdutoAssinaturaVindiCallout.ProductItem productItem = montarProductItem(this.assinaturaIdVindi, this.mesesProrrogados, this.valor);
-            ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout(this.log);
+            ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout();
             produtoAssinaturaVindCallout.adicionarProdutoNaAssinatura(productItem);
         }
 
@@ -147,19 +123,6 @@ public class ProrrogacaoContratoUseCase {
             this.casoProrrogacao.Quant_de_meses_prorrogados__c = this.mesesProrrogados;
             this.casoProrrogacao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.caseRepo.atualizar(this.casoProrrogacao);
-        }
-
-        private void popularItemDeManutencaoTaxaDeProrrogacao() {
-            this.itemDeManutencao = new Item_de_manutencao__c();
-            this.itemDeManutencao.Caso__c = this.casoProrrogacao.Id;
-            this.itemDeManutencao.Conta__c = this.casoProrrogacao.AccountId;
-            this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
-            this.itemDeManutencao.Valor__c = this.valor;
-            this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-        }
-
-        private void salvarItemDeManutencaoTaxaDeProrrogacao() {
-            this.itemDeManutRepo.cadastrar(this.itemDeManutencao);
         }
     }
 }
