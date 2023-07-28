@@ -63,7 +63,6 @@ public class ItemdeResgateRepository extends AbstractRepository{
                     Resgate__r.Check_out__c,
                     Resgate__r.Numero_da_reserva__c,
                     Resgate__r.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
-                    Resgate__r.Itens_de_resgate_vinculados__c,
                     Resgate__r.Status__c,
                     Valor__c, 
                     Tipo_da_Viagem__c,
