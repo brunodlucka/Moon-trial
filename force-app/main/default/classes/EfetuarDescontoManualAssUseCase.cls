@@ -124,7 +124,6 @@ public class EfetuarDescontoManualAssUseCase {
     }
 
     private void definirStatusDoCaso() {
-        this.caso.RecordTypeId = CasoTipoDeRegistro.GERAL;
         this.caso.Status = CasePickListsValues.FINALIZADO;
         this.caso.Assinatura__c = this.parametros.idAssinatura;
         this.caso.Ciclos_descontados__c	= this.parametros.ciclosDescontados;

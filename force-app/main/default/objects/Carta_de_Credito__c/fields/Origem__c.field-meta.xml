@@ -39,8 +39,14 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <label>Indicações</label>
             </value>
             <value>
+                <fullName>Promoção - Mês do consumidor</fullName>
+                <default>false</default>
+                <label>Promoção - Mês do consumidor</label>
+            </value>
+            <value>
                 <fullName>Legado</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Legado</label>
             </value>
         </valueSetDefinition>

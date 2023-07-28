@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Botão para acionar o fluxo de tela do Resgate</description>
-    <flowDefinition>Resgate_Flow_Botao_Nova_Conversao</flowDefinition>
+    <description>24/07/2023 - Léo Araujo
+Essa ação é disposta em casos de utilização de carta de crédito e é responsável por acionar os processos de utilização de carta de crédito, sendo em desconto de assinatura ou na agência de viagens.</description>
+    <flowDefinition>Caso_Screen_Flow_Utilizacao_de_carta_de_credito</flowDefinition>
     <label>Utilizar carta de crédito</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <type>Flow</type>

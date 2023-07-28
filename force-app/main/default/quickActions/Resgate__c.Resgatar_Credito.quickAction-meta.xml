@@ -11,7 +11,7 @@
             <quickActionLayoutItems>
                 <emptySpace>false</emptySpace>
                 <field>Conta__c</field>
-                <uiBehavior>Required</uiBehavior>
+                <uiBehavior>Readonly</uiBehavior>
             </quickActionLayoutItems>
             <quickActionLayoutItems>
                 <emptySpace>false</emptySpace>
