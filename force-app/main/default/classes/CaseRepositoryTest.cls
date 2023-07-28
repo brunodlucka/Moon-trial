@@ -165,6 +165,25 @@ public class CaseRepositoryTest {
     }
 
     @isTest
+    static void obterCasoDeCobrancaManualViaIdFaturaTest() {
+        Case caso = [SELECT ID,
+                        Status,
+                        Id_Fatura_Vindi__c,
+                		OwnerId,
+                        RecordTypeId
+                        FROM Case LIMIT 1];
+        caso.Id_Fatura_Vindi__c = '12345';
+        caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
+        update caso;
+        
+        Test.startTest();
+        Case caso2 = new CaseRepository().obterCasoDeCobrancaManualViaIdFatura('12345');
+        Test.stopTest();
+        
+        System.assertEquals(caso2.Id_Fatura_Vindi__c, caso.Id_Fatura_Vindi__c);
+    }
+
+    @isTest
     static void obterCasoNaoFinalizadoCobrancaManualPor() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 

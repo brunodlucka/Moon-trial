@@ -21,7 +21,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Isento_Taxa_Adesao__c,
                                                 Em_Carencia_Contratual__c,
                                                 Previsao_Liberacao_Carencia__c,
-                                                Conta__r.Id_Vindi__c
+                                                Conta__r.Id_Vindi__c,
+                                                Carencia__c
                                             FROM Contrato_Pai__c
                                             WHERE Conta__c =: accountId
                                             AND Status__c =: ContratoPaiPickListsValues.ATIVO];

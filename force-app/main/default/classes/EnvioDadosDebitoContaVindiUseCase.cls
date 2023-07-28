@@ -39,10 +39,25 @@ public class EnvioDadosDebitoContaVindiUseCase extends EnvioDadosBancarioVindiUs
      }
 
      public override void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
-        opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+        Date dateVencimento = Date.valueOf(this.parametrosProcesso.dataVencimentoDebitoConta);
+    
+        switch on this.parametrosProcesso.banco {
+            when 'santander', 'caixa', 'banco_de_brasilia' {		
+                opportunity.Data_de_Vencimento__c = String.valueOf(Date.valueOf(dateVencimento).addDays(-3));
+            }	
+            when 'banco_do_brasil', 'bradesco' {		
+                opportunity.Data_de_Vencimento__c = String.valueOf(Date.valueOf(dateVencimento).addDays(-4));
+            }
+            when 'itau' {
+                opportunity.Data_de_Vencimento__c = String.valueOf(Date.valueOf(dateVencimento).addDays(-6));
+            }
+            when else {		  
+                opportunity.Data_de_Vencimento__c = this.parametrosProcesso.dataVencimentoDebitoConta;
+            }
+        }
         opportunity.Banco__c = this.parametrosProcesso.banco;
         super.atualizarInformacoesDePagamento(formaPagamento, IdVindiPerfilPagamento);
-     }
+    }
 
      public override void atualizarObjetosObrigatorios() {
          super.atualizarObjetosObrigatorios();

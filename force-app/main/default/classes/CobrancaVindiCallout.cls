@@ -1,5 +1,6 @@
 public class CobrancaVindiCallout extends BaseCallOut {
     private static final String URL_CONSULTA_COBRANCAS_NAO_PAGAS = 'customer_id={0}+AND+due_at%20%3E%3D%20{1}';
+    public static final String BOLETO_CODIGO_DE_METODO_DE_PAGAMENTO = 'bank_slip';
 
     private Log log;
 

@@ -1,35 +1,32 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelamentoInvoluntarioScheduler</members>
-		<members>CancelamentoInvoluntarioTest</members>
-		<members>CancelamentoInvoluntarioUseCase</members>
-		<members>CartaCreditoPdfController</members>
-		<members>CartaCreditoPdfControllerTest</members>
-		<members>CobrancaVindiCallout</members>
-		<members>CobrancaVindiCalloutTest</members>
-		<members>ContratoPaiRepository</members>
-		<members>ContratoPaiRepositoryTest</members>
-		<members>GerenciaFaturaVindiUseCase</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
-        <members>GerarPDFCartaDeCreditoEventHandlerTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>ItemDeManutencaoTipoDeRegistro</members>
+		<members>ItemDeManutencaoTipoDeRegistroTest</members>
+		<members>ProrrogacaoContratoControllerTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CartaCreditoPdf</members>
-		<name>ApexPage</name>
+        <members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>GerarPDFCartaDeCreditoEventHandler</members>
-		<name>ApexTrigger</name>
+		<members>Case-Layout de página - Caso - Manutenção de assinatura - Padrão</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Taxa de prorrogação - Admin</members>
+		<members>Item_de_manutencao__c-Layout de página - Item de manutenção - Taxa de prorrogação - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<types>
-		<members>Gerar_PDF_Event__e.Carta_de_credito_ID__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Gerar_PDF_Event__e</members>
-		<name>CustomObject</name>
+		<members>Item_de_manutencao__c.Taxa_de_prorrogacao</members>
+		<name>RecordType</name>
 	</types>
 	<version>55.0</version>
 </Package>

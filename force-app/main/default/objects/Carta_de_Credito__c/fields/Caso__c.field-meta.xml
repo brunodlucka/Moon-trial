@@ -8,8 +8,8 @@ Campo criado para relacionar o caso aberto durante o processo de manutenção ou
     <inlineHelpText>Caso relacionado ou processo de manutenção ou cancelamento de uma assinatura.</inlineHelpText>
     <label>Caso</label>
     <referenceTo>Case</referenceTo>
-    <relationshipLabel>Cartas de Crédito</relationshipLabel>
-    <relationshipName>Cartas_de_Credito</relationshipName>
+    <relationshipLabel>Cartas de crédito</relationshipLabel>
+    <relationshipName>Cartas_de_credito</relationshipName>
     <required>false</required>
     <trackTrending>false</trackTrending>
     <type>Lookup</type>

@@ -105,17 +105,13 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Ativo_Prorrogado__c</field>
+                <field>Quant_de_prorrogacoes__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Dias_Prorrogados__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Quantidade_de_Prorrogacoes__c</field>
+                <field>Quant_de_meses_prorrogados__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>

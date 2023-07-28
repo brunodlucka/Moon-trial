@@ -172,7 +172,7 @@ public class CancelarReservaOmnibeesUseCase {
             this.staticResourceRepo = new StaticResourceRepository();
         }
 
-        private void enviar() {
+        public void enviar() {
             try {
                 // buscando o resgate atualizado no repositório
                 this.reserva = new ResgateWrapper(this.resgateRepo.obterPorId(this.resgateId));
@@ -233,7 +233,7 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     public interface ICancelarReservaOmnibeesCallout {
-        ICancelarReservaOmnibeesResponse cancelar(ParametrosCancelamento parametrosCancelamento);
+        ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros parametrosCancelamento);
         void salvarLog(Id resgateId);
     }
 
@@ -241,7 +241,7 @@ public class CancelarReservaOmnibeesUseCase {
         Boolean cancelouReservaComSucesso();
     }
 
-    public class ParametrosCancelamento {
+    public class ParametrosCancelamento implements CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros {
         IDetalhesDaReserva detalhesDaReserva;
         String numeroDaReserva;
 
@@ -264,6 +264,10 @@ public class CancelarReservaOmnibeesUseCase {
 
         public Datetime obterDataDeCheckOut() {
             return this.detalhesDaReserva.obterDataDeCheckOut();
+        }
+
+        public List<String> obterIndexNumbers() {
+            return null;
         }
     }
 

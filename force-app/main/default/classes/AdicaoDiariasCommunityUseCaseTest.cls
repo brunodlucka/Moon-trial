@@ -5,6 +5,7 @@ public class AdicaoDiariasCommunityUseCaseTest {
     static void makeData() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, false);
         opp.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
         insert opp;
@@ -31,7 +32,7 @@ public class AdicaoDiariasCommunityUseCaseTest {
         parametros.contaId = conta.Id;
         parametros.pricebookId = Test.getStandardPricebookId();
         parametros.produtoId = produto.Id;
-        parametros.quantidadeDiariasContratadas = '1';
+        parametros.quantidadeDiariasContratadas = '4';
 
         Case caso = obterPrimeiroCasoEncontrado();
         System.assertEquals(null, caso);
