@@ -19,6 +19,7 @@ import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeA
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
+import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
 
 import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -70,6 +71,7 @@ export default class PaginaAceite extends LightningElement {
     @track _validadecaoAssinatura = validadecaoAssinatura;
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
+    @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -191,12 +193,6 @@ export default class PaginaAceite extends LightningElement {
         let digitos = this.quantidadeDigitosPorBancoMap.get(banco);
         this.definirLengthAgenciaEConta(digitos);
         this.insereMascaraAgenciaConta();
-
-        let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
-
-        if (dataEscolhida) {
-            this.exibirMensagemDePrevisaoDeDebito();
-        }
     }
 
     alterarDiaVencimentoHandle(event) {
@@ -255,7 +251,6 @@ export default class PaginaAceite extends LightningElement {
         } else if (name == "dataVencimentoDebitoConta") {
             this.dataVencimentoDebConta = value;
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
-            this.exibirMensagemDePrevisaoDeDebito();
         } else if (name == "codigoOperacao") {
             this.dadosPagina.dadosPagamento.codigoOperacao = event.target.value;
         }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IndexNumber__c</fullName>
+    <description>19/07/2023 - Leonardo Barão
+
+Campo utilizado para armazenar o IndexNumber da resposta da marcação de reserva no Omnibees (HotelReservationsType &gt; HotelReservations &gt; RoomStaysType &gt; RoomStays &gt; IndexNumber retornado da API Omnibees [POST] SendHotelRes)</description>
+    <externalId>false</externalId>
+    <label>IndexNumber</label>
+    <length>100</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

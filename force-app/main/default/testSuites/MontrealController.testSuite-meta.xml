@@ -67,4 +67,5 @@
     <testClassName>VerificaCarenciaConfirmaQuartoCTest</testClassName>
     <testClassName>VerificaHorarioComercialControllerTest</testClassName>
     <testClassName>VoucherReservaPdfControllerTest</testClassName>
+    <testClassName>InformacoesComplementaresControllerTest</testClassName>
 </ApexTestSuite>
