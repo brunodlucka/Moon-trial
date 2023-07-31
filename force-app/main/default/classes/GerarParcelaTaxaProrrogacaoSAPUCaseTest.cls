@@ -68,6 +68,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUCaseTest {
         parametros.log = new Log();
         parametros.itemDeManutencao = new Item_de_manutencao__c();
         parametros.assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        parametros.mesesProrrogados = 1;
 
         Test.startTest();
         new GerarParcelaTaxaProrrogacaoSAPUseCase(parametros).iniciar();

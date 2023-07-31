@@ -4,6 +4,7 @@
     <testClassName>AlterarPerfilPagamentoCartaoVindiTest</testClassName>
     <testClassName>AlterarPerfilPagamentoDebitoVindiTest</testClassName>
     <testClassName>AlterarReservaOmnibeesUseCaseTest</testClassName>
+    <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
@@ -56,15 +57,16 @@
     <testClassName>EnvioDeBoletosUseCaseTest</testClassName>
     <testClassName>ExtratoDiariasUseCaseTest</testClassName>
     <testClassName>FaturaVindiConversaoUseCaseTest</testClassName>
+    <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
-    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
+    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
-    <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
