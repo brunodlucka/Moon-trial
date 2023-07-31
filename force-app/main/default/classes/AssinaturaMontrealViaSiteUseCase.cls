@@ -4,27 +4,27 @@
  * @Data: 08/10/2021
  */
 
-global class AssinaturaMontrealViaSiteUseCase {
+ global class AssinaturaMontrealViaSiteUseCase {
 
     Log log;
     public static final String MENSAGEM_SUCESSO = 'Informações inseridas com sucesso';
     public static final String MENSAGEM_ANALISE_DE_CREDITO = 'Já existe uma oportunidade em análise de crédito para esta conta';
 
+    CupomRepository cupomRepo;
     ContactRepository contactRepo;
     AccountRepository accountRepo;
     OpportunityRepository opportunityRepo;
     QuoteRepository quoteRepo;
     QuoteLineRepository quoteLineRepo;
-    ProductRepository produtoRepo;
     Response assinaturaResponse;
 
     public AssinaturaMontrealViaSiteUseCase() {
+        this.cupomRepo = new CupomRepository();
         this.contactRepo = new ContactRepository();
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.quoteRepo = new QuoteRepository();
         this.quoteLineRepo = new QuoteLineRepository();
-        this.produtoRepo = new ProductRepository();
         this.log = new Log();
         this.assinaturaResponse = new Response();
     }
@@ -70,12 +70,8 @@ global class AssinaturaMontrealViaSiteUseCase {
         }
 
         Opportunity oportunidade = criarOportunidade(assinaturaRequest, conta, contato);
-
         SBQQ__Quote__c cotacao = criarCotacao(assinaturaRequest, oportunidade);
-        SBQQ.TriggerControl.disable();
         inserirLinhasCotacao(assinaturaRequest, cotacao);
-        SBQQ.TriggerControl.enable();
-
         assinaturaResponse.sucesso = true;
         assinaturaResponse.mensagem = MENSAGEM_SUCESSO;
         assinaturaResponse.idConta = conta.Id;
@@ -195,68 +191,34 @@ global class AssinaturaMontrealViaSiteUseCase {
         SBQQ__Quote__c cotacaoRetorno = new SBQQ__Quote__c();
         cotacao.SBQQ__Account__c = opp.AccountId;
         cotacao.SBQQ__Opportunity2__c = opp.Id;
-        //cotacao.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
         cotacao.SBQQ__StartDate__c = Date.today();
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__SubscriptionTerm__c = 12;
         cotacao.SBQQ__PricebookId__c = assinaturaRequest.dadosProduto.idPriceBook;
-        //cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
-        //cotacao.SBQQ__Status__c = 'Approved';
+        cotacao.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
+        cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
+        cotacao.SBQQ__Status__c = 'Approved';
         quoteRepo.cadastrar(cotacao);
         return cotacao;
     }
 
     private void inserirLinhasCotacao(Request assinaturaRequest, SBQQ__Quote__c cotacao) {
-        Product2 produtoTaxaAdesao = this.produtoRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO);
-        
-        QuoteReader quoteReader = new QuoteReader();
-        ProductReader productReader = new ProductReader();
+        Cupom__c cupomDesconto = obterCupomDeDescontoAplicado(assinaturaRequest);
+        SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
+        linha.SBQQ__Product__c = assinaturaRequest.dadosProduto.idProduto;
+        linha.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
+        linha.SBQQ__Quote__c = cotacao.Id;
+        linha.Desconto_do_cupom__c = cupomDesconto != null ? cupomDesconto.Qntde_desconto__c : null;
+        linha.SBQQ__Discount__c = cupomDesconto != null ? cupomDesconto.Qntde_desconto__c : null;
+        this.quoteLineRepo.cadastrar(linha);
+    }
 
-        QuoteModel quoteModel = quoteReader.read(cotacao.Id);
+    private Cupom__c obterCupomDeDescontoAplicado(Request assinaturaRequest) {
+        if (assinaturaRequest?.dadosProduto?.idCupom != null) {
+            return this.cupomRepo.obterCupomPorId(assinaturaRequest.dadosProduto.idCupom);
+        }
 
-        ProductModel productModel = productReader.read(assinaturaRequest.dadosProduto.idProduto, assinaturaRequest.dadosProduto.idPriceBook, 'BRL');
-        ProductModel productModelTaxaAdesao = productReader.read(produtoTaxaAdesao.Id, assinaturaRequest.dadosProduto.idPriceBook, 'BRL');
-        
-        List<ProductModel> productModels = new List<ProductModel>();
-        productModels.add(productModel);
-        productModels.add(productModelTaxaAdesao);
-
-        ProductAdder productAdder = new ProductAdder();
-
-        QuoteModel cotacaoComProdutos = productAdder.add(quoteModel, productModels, 0);
-
-        cotacaoComProdutos.lineItems[0].record.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
-        cotacaoComProdutos.lineItems[1].record.SBQQ__Quantity__c = 1;
-        cotacaoComProdutos.lineItems[1].record.SBQQ__Discount__c = 100;
-
-        cotacaoComProdutos.record.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
-        cotacaoComProdutos.record.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
-        cotacaoComProdutos.record.SBQQ__Status__c = 'Approved';
-        
-        QuoteCalculator quoteCalculator = new QuoteCalculator();
-        quoteCalculator.calculate(cotacaoComProdutos, 'MyCallback');
-        // List<SBQQ__QuoteLine__c> linhas = new List<SBQQ__QuoteLine__c>();
-
-        // SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
-        // linha.SBQQ__Product__c = assinaturaRequest.dadosProduto.idProduto;
-        // linha.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
-        // linha.SBQQ__Quote__c = cotacao.Id;
-        // linhas.add(linha);
-
-        // // teste pra ser feito no site cadastrando a taxa de adesao com 100pct de desconto
-        // Product2 produtoTaxaAdesao = this.produtoRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO);
-        // SBQQ__QuoteLine__c linhaTaxaAdesao = new SBQQ__QuoteLine__c();
-        // linhaTaxaAdesao.SBQQ__Product__c = produtoTaxaAdesao.Id;
-        // linhaTaxaAdesao.SBQQ__Quantity__c = 1;
-        // linhaTaxaAdesao.SBQQ__Quote__c = cotacao.Id;
-        // linhaTaxaAdesao.SBQQ__Discount__c = 100;
-        // linhas.add(linhaTaxaAdesao);
-        
-        // this.quoteLineRepo.cadastrar(linhas);
-        
-        // // aprova cotação depois de inserir a linha 
-        // cotacao.SBQQ__Status__c = 'Approved';
-        // quoteRepo.atualizar(cotacao);
+        return null;
     }
 
     global class Request {
