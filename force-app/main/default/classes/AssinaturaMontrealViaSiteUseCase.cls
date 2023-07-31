@@ -4,12 +4,13 @@
  * @Data: 08/10/2021
  */
 
-global class AssinaturaMontrealViaSiteUseCase {
+ global class AssinaturaMontrealViaSiteUseCase {
 
     Log log;
     public static final String MENSAGEM_SUCESSO = 'Informações inseridas com sucesso';
     public static final String MENSAGEM_ANALISE_DE_CREDITO = 'Já existe uma oportunidade em análise de crédito para esta conta';
 
+    CupomRepository cupomRepo;
     ContactRepository contactRepo;
     AccountRepository accountRepo;
     OpportunityRepository opportunityRepo;
@@ -18,6 +19,7 @@ global class AssinaturaMontrealViaSiteUseCase {
     Response assinaturaResponse;
 
     public AssinaturaMontrealViaSiteUseCase() {
+        this.cupomRepo = new CupomRepository();
         this.contactRepo = new ContactRepository();
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
@@ -189,11 +191,11 @@ global class AssinaturaMontrealViaSiteUseCase {
         SBQQ__Quote__c cotacaoRetorno = new SBQQ__Quote__c();
         cotacao.SBQQ__Account__c = opp.AccountId;
         cotacao.SBQQ__Opportunity2__c = opp.Id;
-        cotacao.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
         cotacao.SBQQ__StartDate__c = Date.today();
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__SubscriptionTerm__c = 12;
         cotacao.SBQQ__PricebookId__c = assinaturaRequest.dadosProduto.idPriceBook;
+        cotacao.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
         quoteRepo.cadastrar(cotacao);
@@ -201,11 +203,22 @@ global class AssinaturaMontrealViaSiteUseCase {
     }
 
     private void inserirLinhasCotacao(Request assinaturaRequest, SBQQ__Quote__c cotacao) {
+        Cupom__c cupomDesconto = obterCupomDeDescontoAplicado(assinaturaRequest);
         SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
         linha.SBQQ__Product__c = assinaturaRequest.dadosProduto.idProduto;
         linha.SBQQ__Quantity__c = assinaturaRequest.dadosProduto.quantidadeDiarias;
         linha.SBQQ__Quote__c = cotacao.Id;
+        linha.Desconto_do_cupom__c = cupomDesconto != null ? cupomDesconto.Qntde_desconto__c : null;
+        linha.SBQQ__Discount__c = cupomDesconto != null ? cupomDesconto.Qntde_desconto__c : null;
         this.quoteLineRepo.cadastrar(linha);
+    }
+
+    private Cupom__c obterCupomDeDescontoAplicado(Request assinaturaRequest) {
+        if (assinaturaRequest?.dadosProduto?.idCupom != null) {
+            return this.cupomRepo.obterCupomPorId(assinaturaRequest.dadosProduto.idCupom);
+        }
+
+        return null;
     }
 
     global class Request {
