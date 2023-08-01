@@ -114,6 +114,7 @@
         <fields>SBQQ__CurrentSubscription__c</fields>
         <fields>ASSET.STATUS</fields>
         <fields>Valor_de_resgate__c</fields>
+        <fields>DocEntry__c</fields>
         <relatedList>Asset.Resgate__c</relatedList>
     </relatedLists>
     <relatedLists>

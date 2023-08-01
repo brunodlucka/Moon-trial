@@ -12,8 +12,8 @@ global without sharing class ObterAssinaturaIdsVindiController {
             Set<Id> assinaturaIds = new Set<Id>();
 
             for (List<SBQQ__Subscription__c> subs : subscriptions) {
-                for (SBQQ__Subscription__c sub : subs) {
-                    assinaturaIds.add(sub.Id);
+                for (SBQQ__Subscription__c sub : subs) {                   
+                    assinaturaIds.add(sub.Id);                    
                 }
             }
 
@@ -21,16 +21,18 @@ global without sharing class ObterAssinaturaIdsVindiController {
             AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturas[0].SBQQ__Account__r.Id_Assinatura_Vindi__c);
 
             for (SBQQ__Subscription__c assinatura : assinaturas) {
-                String produtoVindiId = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
-    
-                AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
+                String produtoVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
 
-                Integer cycles = isAssinaturaLegada(assinatura) ? TOTAL_CICLOS_PADRAO : productItem.cycles;
-                Integer uses = productItem.uses;
+                if(String.isNotEmpty(produtoVindiId)){
+                    AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
 
-                if (cycles != uses) {
-                    listAssinaturaIds.add(assinatura.Id);
-                }
+                    Integer cycles = isAssinaturaLegada(assinatura) ? TOTAL_CICLOS_PADRAO : productItem.cycles;
+                    Integer uses = productItem.uses;
+
+                    if (cycles != uses) {
+                        listAssinaturaIds.add(assinatura.Id);
+                    }
+                }                 
             }
 
             assinaturaCallout.salvarLogs(null);

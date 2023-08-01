@@ -55,11 +55,10 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Data_Validade_Fim__c,
                                     Data_Validade_Inicio__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c, //Assinatura Atual
                                     Price,
                                     Status,
@@ -79,11 +78,10 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Data_Validade_Fim__c,
                                     Data_Validade_Inicio__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     Price,
                                     Status,
@@ -102,11 +100,10 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Data_Validade_Fim__c,
                                     Data_Validade_Inicio__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     SBQQ__CurrentSubscription__r.SBQQ__Contract__c,
                                     Price,
@@ -161,10 +158,9 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Resgate__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     Price,
                                     Status,
@@ -183,11 +179,10 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Data_Validade_Fim__c,
                                     Data_Validade_Inicio__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     Price,
                                     Status,
@@ -201,7 +196,8 @@
                                     Product2.IdSAP__c,
                                     Product2.Categoria_SAP__c,
                                     Product2.Control_Account__c,
-                                    DocEntry__c
+                                    DocEntry__c,
+                                    DocEntry_PC__c
                             FROM Asset
                             WHERE Resgate__c IN: resgatesIds
                             AND Status IN: status];
@@ -328,11 +324,10 @@
                                     Id,
                                     Name,
                                     AccountId,
-                                    Ativo_Prorrogado__c,
                                     Data_Validade_Fim__c,
                                     Data_Validade_Inicio__c,
-                                    Quantidade_de_Prorrogacoes__c,
-                                    Dias_Prorrogados__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
                                     Price,
                                     Status,
@@ -363,7 +358,7 @@
         return [SELECT COUNT() 
                 FROM Asset 
                 WHERE SBQQ__CurrentSubscription__c IN :lstAssinaturasId 
-                AND Ativo_Prorrogado__c = true];
+                AND Quant_de_prorrogacoes__c > 0];
     }
 
     public List<Asset> obterResgatesParaGerarPedidoDeVenda(Date dataMinimaDeValidacao) {
@@ -396,6 +391,29 @@
          AND Status = :AssetPickListsValues.DISPONIVEL
          AND Data_de_validade_projetada__c >= :dataDeCheckIn
          GROUP BY SBQQ__CurrentSubscription__c];
-     }
+     } 
+
+     public List<Asset> obterPorManutencaoTemporaria(String assinaturaId, List<String> status, Integer take) {
+        List<Asset> Assets = [SELECT 
+                                    Id,
+                                    Name,
+                                    AccountId,
+                                    Data_Validade_Fim__c,
+                                    Data_Validade_Inicio__c,
+                                    Quant_de_prorrogacoes__c,
+                                    Quant_de_meses_prorrogados__c,
+                                    SBQQ__CurrentSubscription__c, //Assinatura Atual
+                                    Price,
+                                    Status,
+                                    SBQQ__SubscriptionStartDate__c,
+                                    SBQQ__SubscriptionEndDate__c,
+                                    Assinatura_Renovada__c,
+                                    Data_de_Utilizacao__c
+                            FROM Asset
+                            WHERE SBQQ__CurrentSubscription__c =: assinaturaId
+                            AND Status IN: status AND Manutencao_temporaria__c = false
+                            LIMIT: take];
+        return Assets;
+    }
     
 }

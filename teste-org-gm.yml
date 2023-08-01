@@ -1,0 +1,103 @@
+pr:
+  autoCancel: "true"
+  branches: 
+    include:
+    - homol
+  paths:
+    exclude:
+    - README.md
+    - azure-pipelines.yml
+stages:
+- stage: TestSalesforceOrg
+  jobs:
+  - job: DeployTestOrg
+    steps:
+      - task: NodeTool@0
+        inputs:
+          versionSpec: '16.x'
+          checkLatest: true
+      - bash: 
+          npm install sfdx-cli --global
+        displayName: Install Salesforce CLI
+      - bash:
+            sfdx config:set restDeploy=false --global
+        displayName: Use SOAP API for Deployment
+      - bash:
+            $(sfdxdeploy)
+        displayName: Authorize Salesforce DeployTestOrg Org
+      - bash: |
+            python - <<EOF
+            import xml.etree.ElementTree as ET
+
+            # Caminho para o arquivo package.xml
+            caminho_arquivo = 'manifest/package.xml'
+
+            # Lista para armazenar os nomes dos testes encontrados
+            testes = []
+
+            # Faz o parsing do arquivo XML
+            tree = ET.parse(caminho_arquivo)
+            root = tree.getroot()
+
+            # Imprime todo o conteúdo do XML
+            ET.dump(root)
+
+            # Define o namespace padrão
+            namespace = {'ns': 'http://soap.sforce.com/2006/04/metadata'}
+
+            print("1")
+            # Procura por elementos <members> no arquivo XML usando XPath
+            for i, members in enumerate(root.findall('.//ns:members', namespace)):
+                print("2")
+                # Obtém o texto do elemento
+                members_text = members.text
+                
+                # Verifica se o valor do elemento termina com "Test"
+                if members_text and members_text.endswith('Test'):
+                    # Adiciona o valor encontrado à lista de testes
+                    testes.append(members_text)
+
+                    # Imprime o valor do elemento <members> e o índice da linha
+                    print(f"Valor do elemento <members> na linha {i + 1}: {members_text}")
+
+
+
+            # Monta a string separada por vírgulas
+            string_testes = ",".join(testes)
+
+            # Imprime o valor da variável testes
+            print("Valor da variável testes:", string_testes)
+
+            # Define a variável de ambiente com a string de testes
+            print(f"##vso[task.setvariable variable=testes]{string_testes}")
+            EOF
+        displayName: Read package.xml and set testes variable $(testes)
+      - bash: echo "Valor da variável testes $(testes)"
+        displayName: Exibir valor da variável testes
+      - bash: |
+            status_output=$(sfdx force:source:status -x manifest/package.xml -u wilson.vernay@viagensmontreal.com.hm --json)
+            diff_output=$(echo $status_output | jq -r '.result | .diff | .[].location')
+
+            if [[ -n "$diff_output" ]]; then
+              echo "Os seguintes arquivos estão desatualizados:"
+              echo "$diff_output"
+              exit 1
+            else
+              echo "Os arquivos listados no package.xml estão idênticos à org de destino. Procedendo com o deploy..."
+            fi
+        displayName: Verificar se os arquivos estão idênticos à org
+      - bash: |
+            set -e
+            sfdx force:source:deploy -x manifest/\package.xml -w 15 -u wilson.vernay@viagensmontreal.com.hm --checkonly -l RunSpecifiedTests -r "$(testes)" --verbose
+            deployment_id=$(sfdx force:mdapi:deploy:list -u wilson.vernay@viagensmontreal.com.hm --json | jq -r '.result[].id' | head -n 1)
+            if [[ ${#deployment_id} -eq 15 || ${#deployment_id} -eq 18 ]]; then
+              sfdx force:mdapi:deploy:report -i "$deployment_id" -u wilson.vernay@viagensmontreal.com.hm --canceled
+            fi
+        displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests.
+      
+        
+#sfdx force:source:deploy -p force-app -w 15 -u wilson.vernay@viagensmontreal.com.hm --checkonly -l RunSpecifiedTests -r "$(testes)"
+#displayName: Deploy source code to DeployTestOrg Org (Check Only) with specified tests
+#
+#sfdx force:source:deploy -x manifest/\package.xml -u MontrealPROD -l RunSpecifiedTests -r "$(testes)" -w 45 --verbose
+#sfdx force:source:deploy -p force-app -w 15 -u wilson.vernay@viagensmontreal.com.hm -l RunSpecifiedTests -r "$(testes)"

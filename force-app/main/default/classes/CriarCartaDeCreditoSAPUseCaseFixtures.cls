@@ -95,6 +95,10 @@ public class CriarCartaDeCreditoSAPUseCaseFixtures {
             return 645193;
         }
 
+        public Integer obterDocNum () {
+            return 218054;
+        }
+
         public Integer obterTransNum () {
             return 4860660;
         }
@@ -111,5 +115,6 @@ public class CriarCartaDeCreditoSAPUseCaseFixtures {
 
     public class ReconciliacaoSAPCallotStub implements ReconciliacaoSAPCallOut.CalloutInterface {
         public void criar (ReconciliacaoSAPCallOut.ComandoInterface comando) {}
+        public Boolean criarComRetorno (ReconciliacaoSAPCallOut.ComandoInterface comando) { return false; }
     }
 }

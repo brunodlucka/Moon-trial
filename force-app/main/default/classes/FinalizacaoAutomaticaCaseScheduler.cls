@@ -9,7 +9,15 @@ public class FinalizacaoAutomaticaCaseScheduler implements Schedulable, Database
     public List<Case> start(Database.BatchableContext bc) {
         System.debug('start FinalizacaoAutomaticaCaseScheduler.');
         
-        return this.caseRepository.obterCasosInativosInativosAMaisDe5DiasParaFinalizacao();
+        Integer qtd = ConfiguracaoEmpresaUtils.obterDiasInatividadeFinalizacaoAutomaticaCaso();
+        Date dataCorteInativos = null;
+        if ( qtd == 0 ){
+            dataCorteInativos = Date.today();
+        } else {
+            dataCorteInativos = Date.today().addDays(-qtd);
+        }
+
+        return this.caseRepository.obterCasosInativosParaFinalizacao(dataCorteInativos);
     }
 
     public void execute(Database.BatchableContext bc, List<Case> cases) {
@@ -19,7 +27,7 @@ public class FinalizacaoAutomaticaCaseScheduler implements Schedulable, Database
         
         for ( Case caseForUpdate : cases ) {
             caseForUpdate.Status = CasePickListsValues.FINALIZADO;
-            caseForUpdate.Motivo_da_Finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_INATIVIDADE;   
+            caseForUpdate.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_INATIVIDADE;   
         }
         
         Database.update(cases, false);

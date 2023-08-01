@@ -4,6 +4,7 @@
     <testClassName>AlterarPerfilPagamentoCartaoVindiTest</testClassName>
     <testClassName>AlterarPerfilPagamentoDebitoVindiTest</testClassName>
     <testClassName>AlterarReservaOmnibeesUseCaseTest</testClassName>
+    <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
@@ -56,13 +57,16 @@
     <testClassName>EnvioDeBoletosUseCaseTest</testClassName>
     <testClassName>ExtratoDiariasUseCaseTest</testClassName>
     <testClassName>FaturaVindiConversaoUseCaseTest</testClassName>
+    <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
+    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
+    <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
-    <testClassName>GerarPedidosSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
@@ -87,5 +91,4 @@
     <testClassName>WebHookFaturaEmitidaUseCaseTest</testClassName>
     <testClassName>WebHookFaturaPagaUseCaseTest</testClassName>
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
-    <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
 </ApexTestSuite>

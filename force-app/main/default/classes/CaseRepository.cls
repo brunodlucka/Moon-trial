@@ -46,7 +46,9 @@ public class CaseRepository extends AbstractRepository {
                 Saldo_Final__c,
                 Motivo_do_cancelamento__c,
                 Tipo_de_cancelamento__c,
-                Valor_pago_da_assinatura__c
+                Valor_pago_da_assinatura__c,
+                Valor__c,
+                Quant_de_meses_prorrogados__c
             FROM Case 
             WHERE Id = :idDoCaso
         ];
@@ -127,7 +129,7 @@ public class CaseRepository extends AbstractRepository {
                 AND ClosedDate >=: diaFechadoRecente)))];
     }
 
-    public List<Case> obterCasosInativosInativosAMaisDe5DiasParaFinalizacao() {
+    public List<Case> obterCasosInativosParaFinalizacao(Date dataCorteInativos) {
         return [SELECT Id,
                         CaseNumber,
                         Protocolo__r.Name,
@@ -139,10 +141,10 @@ public class CaseRepository extends AbstractRepository {
                         isClosed,
                         Data_destino__c,
                         Nivel_de_atendimento__c,
-                        Motivo_da_Finalizacao__c,
+                        Motivo_da_finalizacao__c,
                         LastModifiedDate 
                 FROM Case
-                WHERE LastModifiedDate <= LAST_N_DAYS:5
+                WHERE LastModifiedDate <=: dataCorteInativos
                     AND Status !=: CasePickListsValues.FINALIZADO 
                     AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
                     AND Assunto__r.Name !=: CasePickListsValues.ASSUNTO_COBRANCA_MANUAL];

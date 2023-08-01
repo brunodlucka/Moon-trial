@@ -29,7 +29,7 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
         casoAberto.Status = CasePickListsValues.FINALIZADO;
         casoAberto.Caso_finalizado_pelo_webhook__c = true;
         casoAberto.OwnerId = usuario.id;
-        casoAberto.Motivo_da_Finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_FATURA_CANCELADA;
+        casoAberto.Motivo_da_finalizacao__c = CasePickListsValues.MOTIVO_FINALIZACAO_FATURA_CANCELADA;
 
         this.log.add(LogTipo.WEBHOOK_FATURA_CANCELADA, JSON.serialize(data), '');
         this.log.setCasoId(casoAberto.Id);

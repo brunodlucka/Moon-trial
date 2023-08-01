@@ -68,10 +68,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Alteração - 30/03/2022 - Gabriel Oliveira
-Incluído preenchimento do campo Dia_Vencimento__c na criação do Contrato Pai
-Alteração - 23/05/2022 - Gabriel Oliveira
-Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai</description>
+    <description>13/07/2023 - Leonardo Barão
+
+* Atualização do filtro da caixa Obter Contrato Pai
+* Remoção da caixa que atualizava a data de vencimento e a forma de pagamento do Contrato Pai</description>
     <environments>Default</environments>
     <formulas>
         <name>DataHoje</name>
@@ -310,10 +310,10 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
             </value>
         </filters>
         <filters>
-            <field>Data_Encerramento__c</field>
-            <operator>IsNull</operator>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
             <value>
-                <booleanValue>true</booleanValue>
+                <stringValue>Ativo</stringValue>
             </value>
         </filters>
         <object>Contrato_Pai__c</object>
@@ -402,9 +402,6 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
         <label>Atualiza Contrato Filho Trigger</label>
         <locationX>1019</locationX>
         <locationY>443</locationY>
-        <connector>
-            <targetReference>Atualizar_Contrato_Pai</targetReference>
-        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -441,33 +438,6 @@ Incluído preenchimento do campo Forma_Pagamento__c na criação do Contrato Pai
             </value>
         </inputAssignments>
         <object>Contract</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Contrato_Pai</name>
-        <label>Atualizar Contrato Pai</label>
-        <locationX>884</locationX>
-        <locationY>445</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>IdContratoPaiExistente</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Data_Vencimento__c</field>
-            <value>
-                <elementReference>Obter_Contrato_Filho.StartDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Forma_Pagamento__c</field>
-            <value>
-                <elementReference>Obter_Contrato_Filho.SBQQ__Opportunity__r.Forma_de_Pagamento__c</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Contrato_Pai__c</object>
     </recordUpdates>
     <start>
         <locationX>118</locationX>

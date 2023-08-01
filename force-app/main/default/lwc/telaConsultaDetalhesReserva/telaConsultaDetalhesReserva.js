@@ -80,6 +80,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     informacoesQuarto;
     modalAlterarReservaIsOpen = false;
     modalEditarHospedesIsOpen = false;
+    modalCancelarQuartoIsOpen = false;
     modalEditarCheckinCheckout = false;
     editarCheckinCheckout = false;
     telaConsulta = true;
@@ -458,12 +459,14 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     fechaModais(event) {
         this.modalAlterarReservaIsOpen = event.detail.modalAlterarReservaIsOpen;
         this.modalEditarHospedesIsOpen = event.detail.modalEditarHospedesIsOpen;
+        this.modalCancelarQuartoIsOpen = event.detail.modalCancelarQuartoIsOpen;
         this.editarCheckinCheckout = event.detail.modalEditarData;
     }
 
     fecharModalDeCancelamento(event) {
         event.stopPropagation();
         this.exibirModalDeCancelamento = event.detail.showModalCancelarReserva;
+        this.modalCancelarQuartoIsOpen = event.detail.modalCancelarQuartoIsOpen;
 
         if(event.detail.cancelamentoConfirmado) {
             this.obterInformacoesResgate();

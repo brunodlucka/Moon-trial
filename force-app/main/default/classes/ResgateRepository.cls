@@ -35,7 +35,9 @@ public class ResgateRepository extends AbstractRepository {
                                             Conta__r.Email__c,
                                             Pontuacao_da_reserva__c,
                                             Legado__c,
-                                            RecordTypeId
+                                            RecordTypeId,
+                                            Quartos_confirmados__c,
+                                            Valor__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -296,5 +298,16 @@ public class ResgateRepository extends AbstractRepository {
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 ORDER BY CreatedDate DESC
                 LIMIT : limite];
+    }
+
+    public List<Resgate__c> obterPorNomeDoResgate(Set<String> setNomesResgate) {
+        return [SELECT Id,
+                        Name,
+                        IdSAP__c,
+                        CriadoNoSAP__c,
+                        Valor_de_reembolso__c,
+                        RecordTypeId
+                FROM Resgate__c 
+                WHERE Name IN: setNomesResgate];        
     }
 }

@@ -16,7 +16,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__ProductName__c,
                     SBQQ__QuoteLine__r.SBQQ__Quantity__c,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -40,10 +41,10 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__Contract__r.Id,
                     SBQQ__Contract__r.ContractNumber,
                     SBQQ__Contract__r.ID_Assinatura_SAP__c,
-                    // SBQQ__Contract__r.Congelamento_realizado__c,
                     SBQQ__Contract__r.EndDate,
                     SBQQ__Contract__r.Meses_de_congelamento__c,
                     SBQQ__Contract__r.Data_inicio_congelamento__c,
+					SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                     SBQQ__SubscriptionType__c,
                     SBQQ__RenewalQuantity__c,
                     SBQQ__SubscriptionEndDate__c,
@@ -67,6 +68,7 @@ public class SubscriptionRepository extends AbstractRepository {
                     SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                     SBQQ__QuoteLine__r.SBQQ__Quote__c,
                     SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+					SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
                 	SBQQ__OriginalQuoteLine__r.DocEntry__c,
                 	SBQQ__OriginalQuoteLine__r.TransNum__c,
                     CreatedDate,
@@ -93,7 +95,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     DiariasNaoUtilizadas__c,
                     Name,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -141,6 +144,66 @@ public class SubscriptionRepository extends AbstractRepository {
                     CreatedDate
                 FROM SBQQ__Subscription__c WHERE SBQQ__Account__c IN: accountIds
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasParaCancelamentoPor(List<Id> accountIds) {
+        return [SELECT
+                    Id,
+                    Id_Multa_Vindi__c,
+                    DiariasNaoUtilizadas__c,
+                    Name,
+                    DiariasUtilizadas__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
+                    SBQQ__StartDate__c,
+                    SBQQ__EndDate__c,
+                    SBQQ__Contract__c,
+                    SBQQ__QuoteLine__c,
+                    Valor_do_desconto_por_diaria__c,
+                    Status__c,
+                    SBQQ__Product__c,
+                    SBQQ__ProductId__c,
+                	SBQQ__ProductName__c,
+                    SBQQ__Product__r.IdVindi__c,
+                    SBQQ__Product__r.Name,
+                    SBQQ__Product__r.Control_Account__c,
+                    SBQQ__Product__r.IdSAP__c,
+                    SBQQ__Product__r.Valor_Maximo__c,
+                    SBQQ__Account__c,
+                    SBQQ__Account__r.Name,
+                    SBQQ__Account__r.Email__c,
+                    SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                    SBQQ__Account__r.Id_Vindi__c,
+                    SBQQ__Account__r.Id_SAP__c,
+                    SBQQ__ProductSubscriptionType__c ,
+                    SBQQ__Contract__r.Id,
+                    SBQQ__Contract__r.ContractNumber,
+                    SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__SubscriptionEndDate__c,
+                    SBQQ__SubscriptionStartDate__c,
+                    SBQQ__Quantity__c,
+                    SBQQ__ListPrice__c,
+                    SBQQ__NetPrice__c,
+                    Valor_Total_Liquido_da_Assinatura__c,
+                    Valor_Total_Bruto_da_Assinatura__c,
+                    Valor_Mensal_da_Assinatura__c,
+                    Multa__c,
+                    SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
+                    SBQQ__QuoteLine__r.SBQQ__DefaultSubscriptionTerm__c,
+                    SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
+                    SBQQ__QuoteLine__r.Id,
+                    SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
+                    SBQQ__QuoteLine__r.SBQQ__Quote__c,
+                    SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Type__c,
+                    SBQQ__QuoteLine__r.IdVindiItemAssinaturaDesconto__c,
+                    SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+                    SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c,
+                    CreatedDate
+                FROM SBQQ__Subscription__c WHERE SBQQ__Account__c IN: accountIds
+                AND Status__c =: SubscriptionPickListsValues.ATIVO
+                AND SBQQ__EndDate__c >= TODAY];
     }
 
     public List<SBQQ__Subscription__c> obterPorAccountId(String accountId) {
@@ -201,7 +264,8 @@ public class SubscriptionRepository extends AbstractRepository {
                                                         Name,
                                                         DiariasNaoUtilizadas__c,
                                                         DiariasUtilizadas__c,
-                                                        Dias_Prorrogados__c,
+                                                        Quant_total_de_prorrogacoes__c,
+                                                        Quant_total_de_meses_prorrogados__c,
                                                         SBQQ__StartDate__c,
                                                         SBQQ__EndDate__c,
                                                         SBQQ__Contract__c,
@@ -274,7 +338,8 @@ public class SubscriptionRepository extends AbstractRepository {
                     DiariasNaoUtilizadas__c,
                     Name,
                     DiariasUtilizadas__c,
-                    Dias_Prorrogados__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__StartDate__c,
                     SBQQ__EndDate__c,
                     SBQQ__Contract__c,
@@ -327,11 +392,11 @@ public class SubscriptionRepository extends AbstractRepository {
                     Id, 
                     SBQQ__Contract__c,
                     SBQQ__Contract__r.EndDate, 
-                    Data_Inicio_Prorrogacao__c,
+                    Quant_total_de_prorrogacoes__c,
+                    Quant_total_de_meses_prorrogados__c,
                     SBQQ__Contract__r.Status 
                 FROM SBQQ__Subscription__c 
-                WHERE Data_Inicio_Prorrogacao__c = null
-                AND SBQQ__Account__c =: contaId 
+                WHERE SBQQ__Account__c =: contaId 
                 AND SBQQ__Contract__r.Status =: ContratoFilhoPickListsValues.ATIVO 
                 AND SBQQ__Contract__r.EndDate >=: Date.Today()];
     }
@@ -356,7 +421,8 @@ public class SubscriptionRepository extends AbstractRepository {
                         Name,
                         SBQQ__Account__c,
                         SBQQ__QuoteLine__r.SBQQ__Quote__c,
-                        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c
+                        SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Account__c,
+                        CreatedDate
                 FROM SBQQ__Subscription__c
                 WHERE SBQQ__QuoteLine__c IN: linhasDeCotacaoIds
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
