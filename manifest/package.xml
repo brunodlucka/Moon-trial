@@ -22,6 +22,7 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
 		<name>FlexiPage</name>
 	</types>
