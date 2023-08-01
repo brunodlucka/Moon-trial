@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>labelPaginaAceiteDataProvavelVencimento</fullName>
+        <fullName>txtRegulamentoMesDosPais</fullName>
         <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Rótulo da Data provável do vencimento</shortDescription>
-        <value>Data do provável vencimento</value>
+        <shortDescription>Texto do link do regulamento do mês dos pais</shortDescription>
+        <value>Li e concordo com o &lt;a href=&quot;https://drive.google.com/file/d/1wMQ5DRXHtP6BozRXbuvFLRNmqtbTKhME/view&quot; target=&quot;_blank&quot;&gt;Regulamento da promoção Mês dos Pais&lt;/a&gt;</value>
     </labels>
 </CustomLabels>
