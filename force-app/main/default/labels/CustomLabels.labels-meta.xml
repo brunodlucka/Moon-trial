@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgInformeQtdHospedesFiltroPesquisaOmnibees</fullName>
-        <categories>Omnibees</categories>
+        <fullName>labelPaginaAceiteDataProvavelVencimento</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Informar quantidade de hóspedes na pesquisa de hotéis</shortDescription>
-        <value>É obrigatório indicar pelo menos 1 hóspede adulto para pesquisar hotéis</value>
+        <shortDescription>Rótulo da Data provável do vencimento</shortDescription>
+        <value>Data do provável vencimento</value>
     </labels>
 </CustomLabels>
