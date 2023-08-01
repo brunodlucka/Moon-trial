@@ -7,6 +7,8 @@ import { subscribe, unsubscribe, MessageContext } from 'lightning/messageService
 import scrollInfinitoMC from '@salesforce/messageChannel/ScrollInfinitoMessageChannel__c';
 import filtrosHoteisMC from '@salesforce/messageChannel/FiltrosHoteisMessageChannel__c';
 
+import msgInformeQtdHospedesFiltroPesquisaOmnibees from '@salesforce/label/c.msgInformeQtdHospedesFiltroPesquisaOmnibees';
+
 const INICIAR = 'iniciar';
 const SCROLL = 'scroll';
 
@@ -18,6 +20,7 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     mensagemDeDataDeCheckOutValidoObrigatoria = 'Por favor, selecione valor de check-out válido.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro ao carregar os hotéis.';
     mensagemDeErroDeIdadeDaCriancaObrigatoria = 'Por favor, indique a idade das crianças.';
+    mensagemDeErroDeQuantidadeDeHospedesObrigatoria = msgInformeQtdHospedesFiltroPesquisaOmnibees;
     @api estruturaVertical = false;
     @api recordId;
     @api camposParaPreenchimentoAutomaticoPesquisa;
@@ -135,6 +138,11 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
             return false;
         }
         for(let hospede of this.quartos){
+            if (hospede.adultos == 0) {
+                this.exibirMensagemDeQuantidadeDeHospedesObrigatoria();
+                return false;
+            }
+
             for(let crianca of hospede.criancas) {
                 if(!crianca.idade) {
                     this.exibirMensagemDeIdadeDaCriancaObrigatoria();
@@ -179,6 +187,10 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
 
     exibirMensagemDeIdadeDaCriancaObrigatoria(){
         toastAviso(this.mensagemDeErroDeIdadeDaCriancaObrigatoria, this);
+    }
+
+    exibirMensagemDeQuantidadeDeHospedesObrigatoria(){
+        toastAviso(this.mensagemDeErroDeQuantidadeDeHospedesObrigatoria, this);
     }
 
     obterClassificacaoMinimaHotel(hoteis){
