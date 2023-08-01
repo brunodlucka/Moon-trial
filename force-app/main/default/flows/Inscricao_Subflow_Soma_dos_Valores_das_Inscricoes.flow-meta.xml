@@ -4,8 +4,8 @@
     <assignments>
         <name>Atribuicao_dos_Totais_das_Assinatura</name>
         <label>Atribuição dos Totais das Assinatura</label>
-        <locationX>547</locationX>
-        <locationY>230</locationY>
+        <locationX>138</locationX>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>somaDosTotaisAssinaturas</assignToReference>
             <operator>Add</operator>
@@ -17,13 +17,60 @@
             <targetReference>Soma_dos_Valores_Totais_das_Inscricoes</targetReference>
         </connector>
     </assignments>
+    <constants>
+        <name>CONS_nomeFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Inscrição - Subflow - Soma dos Valores das Inscrições</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>E_uma_nova_assinatura_ou_o_status_foi_atualizado</name>
+        <label>É uma nova assinatura ou o status foi atualizado?</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>1 OR (2 AND 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>VAR_assinaturaRecordPrior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>VAR_assinaturaRecordPrior.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Ativo</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>VAR_assinaturaRecord.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Ativo</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_Inscricoes_da_Conta_Ativas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>18/07/2023 - Leonardo Barão
+
+Inclusão de decisão no começo do processamento para recalcular o limite de crédito utilizado pela conta somente quando for uma nova assinatura ou o status da assinatura for modificada de Ativo para qualquer status diferente de Ativo.</description>
+    <environments>Default</environments>
     <interviewLabel>Inscrição - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Inscrição - Subflow - Soma dos Valores das Inscrições</label>
     <loops>
         <name>Soma_dos_Valores_Totais_das_Inscricoes</name>
         <label>Soma dos Valores Totais das Inscrições</label>
-        <locationX>387</locationX>
-        <locationY>229</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <collectionReference>Obter_Inscricoes_da_Conta_Ativas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -42,7 +89,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -55,8 +102,8 @@
     <recordLookups>
         <name>Obter_Inscricoes_da_Conta_Ativas</name>
         <label>Obter Inscrições da Conta Ativas</label>
-        <locationX>175</locationX>
-        <locationY>223</locationY>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Soma_dos_Valores_Totais_das_Inscricoes</targetReference>
@@ -66,7 +113,7 @@
             <field>SBQQ__Account__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>idConta</elementReference>
+                <elementReference>VAR_assinaturaRecord.SBQQ__Account__c</elementReference>
             </value>
         </filters>
         <filters>
@@ -76,6 +123,13 @@
                 <stringValue>Ativo</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__EndDate__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -83,14 +137,17 @@
     <recordUpdates>
         <name>Atualizar_Conta</name>
         <label>Atualizar Conta</label>
-        <locationX>390</locationX>
-        <locationY>461</locationY>
+        <locationX>50</locationX>
+        <locationY>650</locationY>
+        <faultConnector>
+            <targetReference>Criar_log</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>idConta</elementReference>
+                <elementReference>VAR_assinaturaRecord.SBQQ__Account__c</elementReference>
             </value>
         </filters>
         <inputAssignments>
@@ -101,21 +158,41 @@
         </inputAssignments>
         <object>Account</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>50</locationX>
-        <locationY>50</locationY>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_Inscricoes_da_Conta_Ativas</targetReference>
+            <targetReference>E_uma_nova_assinatura_ou_o_status_foi_atualizado</targetReference>
         </connector>
     </start>
     <status>Active</status>
-    <variables>
-        <name>idConta</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
+    <subflows>
+        <description>Criar um log caso a atualização na conta tenha ocorrido falha</description>
+        <name>Criar_log</name>
+        <label>Criar log</label>
+        <locationX>314</locationX>
+        <locationY>758</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>VAR_assinaturaRecord.SBQQ__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>CONS_nomeFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>somaDosTotaisAssinaturas</name>
         <dataType>Currency</dataType>
@@ -123,5 +200,30 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <description>18/07/2023 - Leonardo Barão
+
+Variável utilizada para receber do flow pai (Inscrição - Flow - Depois Criar e Atualizar) a assinatura com seu novo estado após salvamento</description>
+        <name>VAR_assinaturaRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
+    <variables>
+        <description>18/07/2023 - Leonardo Barão
+
+Variável utilizada para receber do flow pai (Inscrição - Flow - Depois Criar e Atualizar) a assinatura com seu estado antes do salvamento</description>
+        <name>VAR_assinaturaRecordPrior</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
     </variables>
 </Flow>
