@@ -6,6 +6,6 @@
         <language>pt_BR</language>
         <protected>false</protected>
         <shortDescription>Informar quantidade de hóspedes na pesquisa de hotéis</shortDescription>
-        <value>Para que seja possível pesquisar por hotéis, informe a quantidade de hóspedes.</value>
+        <value>É obrigatório indicar pelo menos 1 hóspede adulto para pesquisar hotéis</value>
     </labels>
 </CustomLabels>
