@@ -1,0 +1,370 @@
+.nomeHotel {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #000000;
+}
+
+.textoQuantidadeQuartos {
+    text-align: left !important;
+}
+
+.marginTela{
+    margin-top: 0px;
+}
+
+.marginBotaoFechar{
+    margin-top: 0px;
+    margin-bottom: 0px;;
+    margin-right: 24px;
+}
+
+.confiraDadosTexto {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #000000;
+}
+
+.iconeHospedes {
+    flex: initial;
+    zoom: 120%;
+}
+
+.listaAmenidades {
+    width: -webkit-fill-available;
+}
+
+.divTarifas {
+    border-bottom: 1px solid #BF0000;
+    padding-top: 5px;
+    padding-bottom: 10px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.divCheckCancelarQuartoMobile {
+    padding-top: 30px;
+    display: none;
+}
+
+.hospedes {
+    margin-left: 15px;
+}
+
+.iconeHospedesMobile {
+    padding-left: 16px;
+    padding-bottom: 16px;
+    zoom: 120%;
+}
+
+.inputNome {
+    padding-left: 15px;
+    padding-right: 5px;
+}
+
+.botoesAlterarCancelarVoucher {
+    padding-bottom: 70px;
+}
+
+.roomAmenities {
+    font-size: 13px;
+    color: #BF0000;
+}
+
+.inputNascimento {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.InputCPF {
+    padding-left: 5px;
+    padding-right: 15px;
+}
+
+hr.vertical {
+    width: 0px;
+    height: 100%;
+    /* or height in PX */
+  }
+
+.botaoAlterarReserva, .botaoCancelarReserva, .botaoVisualizarVoucher {
+    width: -webkit-fill-available;
+    background-color: white;
+    color: #BF0000;
+    border-color: #BF0000;
+    padding-right: 0px;
+    padding-left: 0px;
+    line-height: normal;
+    min-height: 35px;
+}
+
+.botaoAlterarReservaMobile, .botaoCancelarReservaMobile, .botaoVisualizarVoucherMobile {
+    width: -webkit-fill-available;
+    background-color: #BF0000;
+    color:white;
+    border-color: white;
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+.defaultStatusClass {
+    background-color: rgb(255, 255, 255);
+    margin-left: 2px solid rgb(192, 192, 192);
+}
+
+.utilizadoStatusClass {
+    color: rgb(65, 65, 255);
+}
+
+.ultimo-elemento li:last-child{
+    border: none !important;
+    padding-bottom: 5px !important;
+}
+.elemento {
+    border-bottom: 1px solid #BF0000;
+    padding-top: 5px;
+    padding-bottom: 10px;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+.confirmadoStatusClass{
+    color: rgb(77, 214, 77);
+}
+
+.canceladoStatusClass {
+    color: rgb(255, 107, 107);
+}
+
+.mensagemNaoReembolsavel
+{
+    color: #BF0000;
+}
+.mensagemReembolsavel
+{
+    color: #00bf10;
+}
+
+.botaoAlterarReserva:hover, .botaoCancelarReserva:hover, .botaoVisualizarVoucher:hover {
+    background-color: rgb(238 238 238);
+    padding-right: 0px;
+    padding-left: 0px;
+}
+
+.tabelaDadosDiarias {
+    border-bottom: 2px solid #BF0000;
+    padding-bottom: 16px;
+}
+
+.localHotel {
+    font-style: normal;
+    font-weight: 400;
+    padding-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.horariosHotel {
+    font-style: normal;
+    font-weight: 400;
+    padding-bottom: 10px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.hospedesHotel {
+    font-style: normal;
+    font-weight: 400;
+    padding-bottom: 15px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000000;
+}
+
+.porntuacaoTotal {
+    padding-top: 15px;
+}
+
+.cabecalhoTabela {
+    color: black;
+    font-size: initial;
+}
+
+.cabecalhoTabelaMobile {
+    color: black;
+}
+
+.iconeDestino {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeSelecionarQuartos{
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeSelecionarQuartosMobile {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.iconeAdd {
+    flex:initial;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+.iconeHospedesCrianca {
+    flex: initial;
+    zoom: 90%;
+}
+
+.iconeListaHospedes {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.espacamento-icones {
+    margin-left: 10px;
+}
+
+.colunaTarifa {
+    margin-top: 50px;
+}
+
+.divListagemQuartos {
+    border: 1px solid #BF0000;
+    margin-left: 0px;
+    margin-right: 0px;
+    text-align: justify;
+}
+
+.descriptiveText {
+    font-size: 24px;
+    text-align: left;
+}
+
+.descriptionRoom {
+    font-size: 13px;
+    text-align: justify;
+}
+
+.divListaColunaEsquerda {
+    border-right: 1px solid #BF0000;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+.bordaNaEsquerda {
+    border-left: 1px solid #BF0000;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+  /* .THIS {
+} */
+
+.borda {
+    margin: auto;
+    border-color: #BF0000;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+span.ajustar {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+li.divisao-quartos {
+    margin-bottom: 10px;
+}
+
+.botao-width {
+    width: 220px !important;
+}
+
+.text-align-right {
+    text-align: right;
+}
+
+.alinharEsquerda {
+    text-align: left;
+}
+
+.containerHead {
+    display: flex;
+    justify-content: space-between;    
+    flex-wrap: wrap;
+}
+
+.containerContent {
+    display: flex;
+    justify-content: space-between; 
+}
+
+.botaoConfirmarCancelamento {
+    display: block;
+}
+
+.colunaCheckBoxCancelar {
+    display: flex; 
+    justify-content: end;
+}
+
+.containerFooter {
+    display: none;
+}
+
+.slds-spinner_container {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.slds-spinner-text {
+    width: 295px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.slds-spinner--small .slds-spinner-text {
+    transform: translate(-36%, -50%) rotate(-90deg);
+}
+
+.slds-spinner--medium .slds-spinner-text {
+    transform: translate(-32%, -50%) rotate(-90deg);
+}
+
+.slds-spinner--large .slds-spinner-text {
+    transform: translate(-26%, -50%) rotate(-90deg);
+}
+
+
+/* Estilo para tamanhos de tela menores (celulares) */
+@media screen and (max-width: 768px) {
+    .botaoConfirmarCancelamento {
+        display: none; /* Alterando para layout de coluna em telas menores */
+    }
+
+    .colunaCheckBoxCancelar {
+        display: none;
+    }
+
+    .containerFooter {
+        display: block;
+    }
+
+    .bordaNaEsquerda {
+        border: none;
+    }
+
+    .divCheckCancelarQuartoMobile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

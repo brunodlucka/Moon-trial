@@ -1,0 +1,33 @@
+.flexContent, .flexRodape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flexHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-item-1 {
+	flex: 1;
+}
+
+.backGroundFooter {
+    --slds-c-modal-footer-color-background: #f3f3f3;
+}
+
+.backGroundHeader {
+    --slds-c-modal-header-color-background: #ba0517;
+    --slds-c-modal-header-text-color: white;
+}
+
+.h1Content {
+    font-weight: bold;
+}
+
+.tituloModal {
+    font-weight: bold;
+    font-size: 2em;
+}
