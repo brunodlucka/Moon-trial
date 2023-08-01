@@ -1,107 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>labelAlterarReservaBotaoCancelarQuarto</fullName>
-        <categories>Alterar reserva</categories>
+        <fullName>msgInformeQtdHospedesFiltroPesquisaOmnibees</fullName>
+        <categories>Omnibees</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label do botão Cancelar Quarto na alteração da reserva</shortDescription>
-        <value>Cancelar Quarto</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoBotaoPrincipal</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Rótulo do botão da ação principal de cancelar quarto</shortDescription>
-        <value>Confirmar cancelamento</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoCheckBoxSelecionarQuarto</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Rótulo do checkbox de seleção de quartos para cancelamento</shortDescription>
-        <value>Cancelar esse quarto:</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoModalMontrealBotaoCancelar</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Rótulo do botão de fechar o modal custom da Montreal</shortDescription>
-        <value>Fechar</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoModalMontrealBotaoOK</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Rótulo do botão de confirmar do modal custom da Montreal</shortDescription>
-        <value>Cancelar</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoModalMontrealCabecalho</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Título do modal custom da Montreal</shortDescription>
-        <value>Cancelar quarto</value>
-    </labels>
-    <labels>
-        <fullName>labelModalCancelarQuartoTituloSelecionar</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Título de seleção de quartos para cancelamento</shortDescription>
-        <value>Selecione os quartos que deseja cancelar:</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoAguardarCancelamento</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem mostrada no spinner de loading do processo de cancelamento de quarto</shortDescription>
-        <value>Aguarde, cancelamento de quarto em andamento...</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoConfirmarCancelamento</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem de confirmação de cancelamento de quarto</shortDescription>
-        <value>Tem certeza de que deseja cancelar seu(s) quarto(s)?</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoErroDataCancelamento</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem de erro prévia antes de iniciar o cancelamento do quarto</shortDescription>
-        <value>Não será possível prosseguir, pois a reserva encontra-se fora do prazo de alteração.</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoErroNoCancelamento</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem caso aconteça erro no processo de cancelamento de quarto</shortDescription>
-        <value>Não foi possível realizar o cancelamento do(s) quarto(s). Por favor, tente novamente.</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoSelecionarPeloMenosUmQuarto</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem de aviso para selecionar um quarto para cancelamento</shortDescription>
-        <value>Você precisa selecionar pelo menos um quarto para realizar o cancelamento.</value>
-    </labels>
-    <labels>
-        <fullName>msgModalCancelarQuartoSucessoNoCancelamento</fullName>
-        <categories>Cancelar quarto</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem caso o cancelamento de quarto ocorra com sucesso</shortDescription>
-        <value>Reserva {0} alterada com sucesso.</value>
+        <shortDescription>Informar quantidade de hóspedes na pesquisa de hotéis</shortDescription>
+        <value>É obrigatório indicar pelo menos 1 hóspede adulto para pesquisar hotéis</value>
     </labels>
 </CustomLabels>
