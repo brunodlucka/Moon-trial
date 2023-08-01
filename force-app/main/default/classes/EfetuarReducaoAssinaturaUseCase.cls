@@ -161,9 +161,10 @@ public class EfetuarReducaoAssinaturaUseCase {
         List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
 
         for(Asset asset : assets) {
-            asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;   
-            asset.Manutencao_temporaria__c = true;
-       
+            asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
+            if(parametros.tipoReducao == 'Reducao_temporaria'){
+                asset.Manutencao_temporaria__c = true;       
+            }
         }
 
         this.assetRepo.atualizar(assets);
@@ -230,6 +231,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         linhaMulta.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
         linhaMulta.SBQQ__Quantity__c = 1;
         linhaMulta.SBQQ__Number__c = 2;
+        linhaMulta.IdVindiItemAssinatura__c = linha.IdVindiItemAssinatura__c;
 
         quoteLineRepo.cadastrar(linhaMulta);
 
