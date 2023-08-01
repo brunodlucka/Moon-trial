@@ -165,7 +165,6 @@ export default class PaginaAceite extends LightningElement {
         obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
             .then(result => {
                 this.dadosPagina = result;
-                console.log(JSON.stringify(this.dadosPagina));
                 if (this.ocorreuExcecao(this.dadosPagina.status)) {
                     toastErro(this.dadosPagina.mensagem, this, null);
                     return;
