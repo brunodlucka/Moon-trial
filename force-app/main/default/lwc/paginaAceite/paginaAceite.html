@@ -213,20 +213,20 @@
                     </div>
                 </div>
 
-                <!-- <div class="slds-form-element">
-                    <div class="slds-form-element__control">
-                        <div class="slds-checkbox">
-                            <abbr class="slds-required" title="required">*</abbr>
-                            <input type="checkbox" id="custom-check-regulamento-mesdasmaes" class="custom-check" name="options" />
-                            <label class="slds-checkbox__label" for="custom-check-regulamento-mesdasmaes">
-                                <span class="slds-checkbox_faux"></span>
-                                <span class="slds-form-element__label">Li e concordo com o <a
-                                        href="https://drive.google.com/file/d/1RXOVjOLhlIEwuw-BgIEEcDdWw0jXkliI/view"
-                                        target="_blank">Regulamento do Mês das Mães</a></span>
-                            </label>
+                <template if:true={possuiMaisDe7Diarias}>
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                            <div class="slds-checkbox">
+                                <abbr class="slds-required" title="required">*</abbr>
+                                <input type="checkbox" id="custom-check-reg-mes-pais" class="custom-check" name="options" />
+                                <label class="slds-checkbox__label" for="custom-check-reg-mes-pais">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <lightning-formatted-rich-text class="slds-form-element__label" value={_txtRegulamentoMesDosPais}></lightning-formatted-rich-text>
+                                </label>
+                            </div>
                         </div>
-                    </div>
-                </div> -->
+                    </div>                     
+                </template>
 
                 <br>
 
