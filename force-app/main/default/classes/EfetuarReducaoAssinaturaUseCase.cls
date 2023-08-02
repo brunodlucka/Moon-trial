@@ -162,7 +162,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         for(Asset asset : assets) {
             asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
-            if(parametros.tipoReducao == 'Reducao_temporaria'){
+            if(parametros.tipoReducao == REDUCAO_TEMPORARIA){
                 asset.Manutencao_temporaria__c = true;       
             }
         }
