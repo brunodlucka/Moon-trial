@@ -85,7 +85,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             List<Asset> assetsUpgrade =  this.assetRepo.obterPorManutencaoTemporaria((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
             for(Asset assetParaUpgrade : assetsUpgrade){
                 assetParaUpgrade.Status = AssetPickListsValues.CANCELADO_POR_UPGRADE;
-                if(this.opportunityUpgrade.Assinatura_Para_Renovacao_Escolhida__c == 'Assinatura Atual'){
+                if(this.opportunityUpgrade.Assinatura_Para_Renovacao_Escolhida__c == OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL){
                     assetParaUpgrade.Manutencao_temporaria__c = true;
                 }
             }
