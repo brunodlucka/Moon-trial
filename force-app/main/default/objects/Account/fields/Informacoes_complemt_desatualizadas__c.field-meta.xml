@@ -4,7 +4,7 @@
     <description>17/07/2023 - André Pereira
 Field calcular se as informações complementares da conta estão desatualizadas.</description>
     <externalId>false</externalId>
-    <formula>OR(OR(OR(OR(OR(OR(OR(OR(OR(OR(ISBLANK(Sexo__c), ISBLANK(Profissao__c)), ISBLANK(Faixa_de_renda__c)), ISBLANK(Estado_civil__c)), ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c))), ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c))), ISBLANK(TEXT(Quantas_vezes_costuma_viajar_p_ano__c))), ISBLANK(TEXT(Qual_o_mes_que_voce_mais_viaja__c))), ISBLANK(Quem_normalmente_decide_e_planeja_viagen__c)), ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c))), ISBLANK(TEXT(O_que_mais_importante_investir__c)))</formula>
+    <formula>OR(OR(OR(OR(OR(OR(OR(OR(OR(OR(ISBLANK(Sexo__c), ISBLANK(Profissao__c)), ISBLANK(Faixa_de_renda__c)), ISBLANK(Estado_civil__c)), ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c))), ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c))), ISBLANK(TEXT(Quantas_vezes_viaja_anualmente__c))), ISBLANK(TEXT(Qual_o_mes_que_voce_mais_viaja__c))), ISBLANK(Quem_normalmente_planeja_viagens__c)), ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c))), ISBLANK(TEXT(O_que_mais_importante_investir__c)))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Informações complemt. desatualizadas</label>
     <trackHistory>false</trackHistory>
