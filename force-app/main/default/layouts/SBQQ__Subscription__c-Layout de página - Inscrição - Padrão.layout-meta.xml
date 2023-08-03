@@ -141,17 +141,13 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Data_Inicio_Prorrogacao__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Data_Fim_Prorrogacao__c</field>
+                <field>Quant_total_de_prorrogacoes__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Dias_Prorrogados__c</field>
+                <field>Quant_total_de_meses_prorrogados__c</field>
             </layoutItems>
         </layoutColumns>
         <style>TwoColumnsLeftToRight</style>
@@ -237,26 +233,11 @@
     </platformActionList>
     <quickActionList/>
     <relatedLists>
-        <excludeButtons>MassChangeOwner</excludeButtons>
-        <excludeButtons>New</excludeButtons>
-        <fields>NAME</fields>
-        <fields>RECORDTYPE</fields>
-        <fields>Caso__c</fields>
-        <fields>Valor__c</fields>
-        <fields>Valor_primario__c</fields>
-        <fields>Valor_secundario__c</fields>
-        <fields>CREATED_DATE</fields>
-        <relatedList>Item_de_manutencao__c.Assinatura__c</relatedList>
-        <sortField>NAME</sortField>
-        <sortOrder>Desc</sortOrder>
-    </relatedLists>
-    <relatedLists>
         <excludeButtons>New</excludeButtons>
         <fields>ASSET.NAME</fields>
         <fields>ASSET.STATUS</fields>
         <fields>Data_Validade_Inicio__c</fields>
         <fields>Data_Validade_Fim__c</fields>
-        <fields>Ativo_Prorrogado__c</fields>
         <relatedList>Asset.SBQQ__CurrentSubscription__c</relatedList>
     </relatedLists>
     <relatedLists>
@@ -268,7 +249,7 @@
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h87000000MyL5</masterLabel>
+        <masterLabel>00h8B000000EfN7</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>

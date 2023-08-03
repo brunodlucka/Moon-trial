@@ -95,7 +95,7 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
-                            <value>Case.Prorrogacao_de_Contrato</value>
+                            <value>Case.Prorrogacao_de_assinatura</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>

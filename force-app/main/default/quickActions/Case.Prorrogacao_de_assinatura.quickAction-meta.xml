@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>14/07/2023 - Leonardo Barão
+
+Ação rápida que executa o flow &quot;Caso - Screen Flow - Prorrogação de assinatura&quot;</description>
+    <flowDefinition>Caso_Screen_Flow_Prorrogacao_de_assinatura</flowDefinition>
+    <label>Prorrogação de assinatura</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>
