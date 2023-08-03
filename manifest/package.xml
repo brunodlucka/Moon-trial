@@ -1,46 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>InformacoesComplementaresController</members>
-		<members>InformacoesComplementaresControllerTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>MontrealController</members>
-		<name>ApexTestSuite</name>
-	</types>
-	<types>
-		<members>Account.Estado_civil__c</members>
-		<members>Account.Faixa_de_renda__c</members>
-		<members>Account.Informacoes_complemt_desatualizadas__c</members>
-		<members>Account.O_que_mais_importante_investir__c</members>
-		<members>Account.Prioridade_na_hora_de_viajar__c</members>
-		<members>Account.Profissao__c</members>
-		<members>Account.Qual_o_mes_que_voce_mais_viaja__c</members>
-		<members>Account.Qual_tipo_de_destino_prefere__c</members>
-		<members>Account.Qual_tipo_de_hotel_prefere__c</members>
-		<members>Account.Quantas_vezes_viaja_anualmente__c</members>
-		<members>Account.Quem_normalmente_planeja_viagens__c</members>
-		<members>Account.Sexo__c</members>
+		<members>Asset.Quant_de_meses_prorrogados__c</members>
+		<members>Asset.Quant_de_prorrogacoes__c</members>
+		<members>Carta_de_Credito__c.Caso__c</members>
+		<members>Case.Quant_de_meses_prorrogados__c</members>
+		<members>Case.Valor__c</members>
+		<members>SBQQ__Subscription__c.Quant_total_de_meses_prorrogados__c</members>
+		<members>SBQQ__Subscription__c.Quant_total_de_prorrogacoes__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Atencao</members>
-		<members>Label_Informacoes_Complementares</members>
-		<name>CustomLabel</name>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Account-Layout de página - Conta - Administrador</members>
-		<members>Account-Layout de página - Conta - Padrão</members>
-		<members>Account-Layout de página - Conta - Parceiro</members>
-		<members>Account-Layout de página - Conta - Titular</members>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Backoffice atendimento</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>modalInformacoesComplementaresComunidade</members>
-		<name>LightningComponentBundle</name>
+		<members>Case.Prorrogacao_de_assinatura</members>
+		<name>QuickAction</name>
 	</types>
 	<version>55.0</version>
 </Package>

@@ -111,7 +111,12 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
     <formulas>
         <name>Data_final_apos_prorrogacao</name>
         <dataType>Date</dataType>
-        <expression>ADDMONTHS({!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__EndDate__c},{!Quant_meses_da_prorrogacao})</expression>
+        <expression>ADDMONTHS({!Data_final_atual},{!Quant_meses_da_prorrogacao})</expression>
+    </formulas>
+    <formulas>
+        <name>Data_final_atual</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__EndDate__c},12+IF(ISBLANK({!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.Quant_total_de_meses_prorrogados__c}),0,{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.Quant_total_de_meses_prorrogados__c}))</expression>
     </formulas>
     <formulas>
         <name>Id_assinatura_Vindi</name>
@@ -302,7 +307,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txt_Detalhes1_tela_Conferencia_de_detalhes</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Data final atual:&lt;/strong&gt; {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__EndDate__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data final após prorrogação:&lt;/strong&gt; {!Data_final_apos_prorrogacao}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Data final atual:&lt;/strong&gt; {!Data_final_atual}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Data final após prorrogação:&lt;/strong&gt; {!Data_final_apos_prorrogacao}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
