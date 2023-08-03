@@ -46,7 +46,9 @@ public class CaseRepository extends AbstractRepository {
                 Saldo_Final__c,
                 Motivo_do_cancelamento__c,
                 Tipo_de_cancelamento__c,
-                Valor_pago_da_assinatura__c
+                Valor_pago_da_assinatura__c,
+                Valor__c,
+                Quant_de_meses_prorrogados__c
             FROM Case 
             WHERE Id = :idDoCaso
         ];
@@ -125,6 +127,27 @@ public class CaseRepository extends AbstractRepository {
                 AND ((IsClosed = false 
                 OR (IsClosed = true
                 AND ClosedDate >=: diaFechadoRecente)))];
+    }
+
+    public List<Case> obterCasosInativosParaFinalizacao(Date dataCorteInativos) {
+        return [SELECT Id,
+                        CaseNumber,
+                        Protocolo__r.Name,
+                        Categoria__c,
+                        Status,
+                        Assunto__r.Name,
+                        CreatedDate,
+                        ClosedDate,
+                        isClosed,
+                        Data_destino__c,
+                        Nivel_de_atendimento__c,
+                        Motivo_da_finalizacao__c,
+                        LastModifiedDate 
+                FROM Case
+                WHERE LastModifiedDate <=: dataCorteInativos
+                    AND Status !=: CasePickListsValues.FINALIZADO 
+                    AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
+                    AND Assunto__r.Id_externo__c !=: 'AS-0083'];
     }
 
     public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){

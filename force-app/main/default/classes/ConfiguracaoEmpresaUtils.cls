@@ -8,6 +8,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String CHAVE_PUBLICA_VINDI = 'ChavePublicaVindi';
     private static final String ENDPOINT_TOKENIZACAO = 'EnpointTokenizacaoVindi';
     private static final String DIAS_ARMAZENAMENTO_LOG = 'DiasArmazenamentoLog';
+    private static final String DIAS_INATIVIDADE_FINALIZACAO_AUTOMATICA_CASO = 'DiasInatividadeParaFinalizacaoAutCaso';
     private static final String DIFERENCA_CONVERSAO = 'DiferencaValorConversaoDiarias';
     private static final String MINUTOS_VALIDADE_TOKEN = 'MinutosValidadeToken';
     private static final String LIMITE_CASOS_DE_COBRANCA_ABERTO = 'LimiteDeCasosDeCobrancaAberto';
@@ -48,6 +49,14 @@ public class ConfiguracaoEmpresaUtils {
             return Integer.valueOf(diasArmazenamento);
         }
         return UM_ANO;
+    }
+
+    public static Integer obterDiasInatividadeFinalizacaoAutomaticaCaso(){
+        String dias = Empresa__c.getInstance(DIAS_INATIVIDADE_FINALIZACAO_AUTOMATICA_CASO)?.Valor__c;
+        if(dias != null) {
+            return Integer.valueOf(dias);
+        }
+        return 5;
     }
 
     public static Integer obterDiasParaVerificarAsReservas(){
