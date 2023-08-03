@@ -90,7 +90,7 @@ public class MarcarReservaOmnibeesFacade {
                 dataDeCheckOut = roomRate.ExpireDate.dateGmt();
 
                 if(cancelPenalty.isNonRefundable()) {
-                    dataCancelamentoGratis = Date.today();
+                    dataCancelamentoGratis = Date.today().addDays(-1);
                 }
                 else {
                     menorDataCancelamento = obterMenorDataCancelamento(dataDeCheckIn, deadLine);
