@@ -1,12 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Lead_Padrao</members>
-		<name>FlexiPage</name>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>InformacoesComplementaresController</members>
+		<members>InformacoesComplementaresControllerTest</members>
+		<name>ApexClass</name>
 	</types>
-    <types>
-        <members>LeadSource</members>
-        <name>StandardValueSet</name>
-    </types>
+	<types>
+		<members>MontrealController</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>Account.Estado_civil__c</members>
+		<members>Account.Faixa_de_renda__c</members>
+		<members>Account.Informacoes_complemt_desatualizadas__c</members>
+		<members>Account.O_que_mais_importante_investir__c</members>
+		<members>Account.Prioridade_na_hora_de_viajar__c</members>
+		<members>Account.Profissao__c</members>
+		<members>Account.Qual_o_mes_que_voce_mais_viaja__c</members>
+		<members>Account.Qual_tipo_de_destino_prefere__c</members>
+		<members>Account.Qual_tipo_de_hotel_prefere__c</members>
+		<members>Account.Quantas_vezes_viaja_anualmente__c</members>
+		<members>Account.Quem_normalmente_planeja_viagens__c</members>
+		<members>Account.Sexo__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Atencao</members>
+		<members>Label_Informacoes_Complementares</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>modalInformacoesComplementaresComunidade</members>
+		<name>LightningComponentBundle</name>
+	</types>
 	<version>55.0</version>
 </Package>
