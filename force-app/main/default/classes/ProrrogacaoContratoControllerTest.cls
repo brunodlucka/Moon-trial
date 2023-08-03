@@ -38,6 +38,12 @@ public class ProrrogacaoContratoControllerTest {
         assinaturaAtual.SBQQ__RenewedDate__c = hoje;
         insert assinaturaAtual;
         
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+        
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+
         Request_Parameters__c request = new Request_Parameters__c();
         request.name = 'AdicionarProdutoNaAssinaturaVindi';
         request.Endpoint__c = '/product_items';
@@ -45,15 +51,51 @@ public class ProrrogacaoContratoControllerTest {
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
-        insert request;
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'LoginSAP';
+        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.UserName_Login_SAP__c = 'SBOMONTREAL';
+        request.Password_Login_SAP__c = 'Jarvis';
+        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'CriarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
+        insert requests;
     }
     @isTest
     static void ProrrogacaoContratoTeste(){
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('PostProductItemsResource');
-        Test.setMock(HttpCalloutMock.class, mock);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        StaticResourceCalloutMock mockProductItemVindi = new StaticResourceCalloutMock();
+        mockProductItemVindi.setStaticResource('PostProductItemsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items', mockProductItemVindi);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Date hoje = Date.today();
+
+        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
 
         SBQQ__Subscription__c assinaturaAtual = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -75,6 +117,7 @@ public class ProrrogacaoContratoControllerTest {
         input.ciclos = CICLOS;
         input.idAssinatura = assinaturaAtual.Id;
         input.valor = 2000.00;
+        input.casoId = caso.Id;
         listInput.add(input);
 
         test.startTest();

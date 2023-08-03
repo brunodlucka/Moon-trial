@@ -28,12 +28,15 @@ public class ProrrogacaoContratoUseCase {
         private AssetRepository assetRepo;
         private ProductRepository productRepo;
         private CaseRepository caseRepo; 
+        private ItemDeManutencaoRepository itemDeManutRepo;
         private List<Asset> assetsProrrogacao;
         private SBQQ__Subscription__c assinaturaProrrogacao;
         private Contract contratoFilhoProrrogacao;
         private Product2 produtoProrrogacao;
         private Id casoId;
         private Case casoProrrogacao; 
+        private Item_de_manutencao__c itemDeManutencao;
+        private Log log;
 
         public RealizarProrrogacao(ParametrosProcesso parametros) {
             this.assinaturaIdVindi = parametros.assinaturaIdVindi;
@@ -45,27 +48,52 @@ public class ProrrogacaoContratoUseCase {
             this.assetRepo = new AssetRepository();
             this.productRepo = new ProductRepository();
             this.caseRepo = new CaseRepository();
-            
+            this.itemDeManutRepo = new ItemDeManutencaoRepository();
+            this.log = new Log();
         }
 
         private void obterObjetos(){
-            List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL};
             this.assinaturaProrrogacao = subRepo.obterPorId(idAssinatura);
+
+            List<String> assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL };
             this.assetsProrrogacao = assetRepo.obterPor(new List<String>{idAssinatura}, assetStatus);
             this.produtoProrrogacao = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_PRORROGACAO);
             this.casoProrrogacao = caseRepo.obterPorId(casoId);
+            
+            popularItemDeManutencaoTaxaDeProrrogacao();
         }
 
         public void execute(QueueableContext context) {
             try{
                 obterObjetos();
                 realizarOperacoesVindi();
+                realizarOperacoesSAP();
                 realizarOperacoesSalesforce();
+            } catch (Exception e) {
+                this.log.excecaoSemSalvar(e);
+            } finally {
+                this.log.setContaId(this.casoProrrogacao.AccountId);
+                this.log.setCasoId(this.casoProrrogacao.Id);
+                this.log.salvar();
             }
-            catch (Exception e) {
-                System.debug(e);
-                new Log().excecao(e);
-            }
+        }
+
+        private void realizarOperacoesSAP() {
+            gerarParcelaTaxaDeProrrogacaoSAP();
+        }
+
+        private void gerarParcelaTaxaDeProrrogacaoSAP() {
+            GerarParcelaTaxaProrrogacaoSAPUseCase.ParametrosEntrada parametros = new GerarParcelaTaxaProrrogacaoSAPUseCase.ParametrosEntrada();
+            parametros.log = this.log;
+            parametros.assinatura = this.assinaturaProrrogacao;
+            parametros.itemDeManutencao = this.itemDeManutencao;
+            parametros.mesesProrrogados = obterQuantidadeDeMesesProrrogados();
+            new GerarParcelaTaxaProrrogacaoSAPUseCase(parametros).iniciar();
+        }
+
+        private Integer obterQuantidadeDeMesesProrrogados() {
+            return Integer.valueOf(this.assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c == null ? 
+            this.mesesProrrogados : this.assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c + this.mesesProrrogados); 
         }
 
         private void realizarOperacoesVindi(){
@@ -75,13 +103,13 @@ public class ProrrogacaoContratoUseCase {
         private void realizarOperacoesSalesforce(){
             atualizarAssinaturaProrrogada();
             atualizarAtivosProrrogados();
+            salvarItemDeManutencaoTaxaDeProrrogacao();
             finalizarCaso();
         }
 
         private void atualizarAssinaturaProrrogada(){
             assinaturaProrrogacao.Quant_total_de_prorrogacoes__c = assinaturaProrrogacao.Quant_total_de_prorrogacoes__c == null ? 1 : assinaturaProrrogacao.Quant_total_de_prorrogacoes__c + 1;
-            assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c = assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c == null ? 
-                                                                        mesesProrrogados : assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c + mesesProrrogados; 
+            assinaturaProrrogacao.Quant_total_de_meses_prorrogados__c = obterQuantidadeDeMesesProrrogados();
             subRepo.atualizar(assinaturaProrrogacao);
         }
 
@@ -98,7 +126,7 @@ public class ProrrogacaoContratoUseCase {
 
         private void inserirProdutoTaxaProrrogacaoNaVindi(){
             ProdutoAssinaturaVindiCallout.ProductItem productItem = montarProductItem(this.assinaturaIdVindi, this.mesesProrrogados, this.valor);
-            ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout();
+            ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout(this.log);
             produtoAssinaturaVindCallout.adicionarProdutoNaAssinatura(productItem);
         }
 
@@ -123,6 +151,19 @@ public class ProrrogacaoContratoUseCase {
             this.casoProrrogacao.Quant_de_meses_prorrogados__c = this.mesesProrrogados;
             this.casoProrrogacao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.caseRepo.atualizar(this.casoProrrogacao);
+        }
+
+        private void popularItemDeManutencaoTaxaDeProrrogacao() {
+            this.itemDeManutencao = new Item_de_manutencao__c();
+            this.itemDeManutencao.Caso__c = this.casoProrrogacao.Id;
+            this.itemDeManutencao.Conta__c = this.casoProrrogacao.AccountId;
+            this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
+            this.itemDeManutencao.Valor__c = this.valor;
+            this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
+        }
+
+        private void salvarItemDeManutencaoTaxaDeProrrogacao() {
+            this.itemDeManutRepo.cadastrar(this.itemDeManutencao);
         }
     }
 }
