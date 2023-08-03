@@ -22,12 +22,21 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
 		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>Asset-Layout de página - Ativo - Administrador</members>
+		<members>Asset-Layout de página - Ativo - Backoffice atendimento</members>
+		<members>Asset-Layout de página - Ativo - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<types>
 		<members>Case.Prorrogacao_de_assinatura</members>
