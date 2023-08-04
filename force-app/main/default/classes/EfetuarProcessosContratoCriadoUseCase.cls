@@ -28,7 +28,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
     @future(callout=true)
     public static void iniciar(String contractId) {
         try{
-             Contract contrato = new ContractRepository().obterPor(contractId); 
+            Contract contrato = new ContractRepository().obterPor(contractId); 
             if(adesaoOuReativacao(contrato)) {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
             }else if(adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
@@ -78,7 +78,8 @@ public class EfetuarProcessosContratoCriadoUseCase {
                     
                     if(assinaturaCriadaNoSAP(contrato)) {
                     	System.debug('conta: '+ conta.Id_Assinatura_Vindi__c);
-                        new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
+                        new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();
+                        new GerarTaxaDeVerificacaoSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
                     }
 
                     assinaturaVindiUseCase.vincularItemAssinaturaVindiALinhaCotacao();

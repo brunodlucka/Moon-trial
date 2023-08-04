@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgInformeQtdHospedesFiltroPesquisaOmnibees</fullName>
-        <categories>Omnibees</categories>
+        <fullName>Atencao</fullName>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Informar quantidade de hóspedes na pesquisa de hotéis</shortDescription>
-        <value>É obrigatório indicar pelo menos 1 hóspede adulto para pesquisar hotéis</value>
+        <shortDescription>Atenção</shortDescription>
+        <value>Atenção</value>
+    </labels>
+    <labels>
+        <fullName>Label_Informacoes_Complementares</fullName>
+        <categories>Comunidade</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>14/07/2023 - Label Informações Complementares</shortDescription>
+        <value>para atualizar o seu cadastro e garanta uma melhor experiência com a gente.</value>
     </labels>
 </CustomLabels>

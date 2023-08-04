@@ -13,7 +13,7 @@ public class ContractTriggerHandler {
     }
 
     public void onAfterInsert() {
-    	new EfetuarProcessosContratoCriadoUseCase(newRecordList).executar();
+        new EfetuarProcessosContratoCriadoUseCase(newRecordList).executar();
     }
 
     public void onAfterUpdate() {

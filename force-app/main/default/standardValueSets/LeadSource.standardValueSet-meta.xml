@@ -41,4 +41,34 @@
         <default>false</default>
         <label>Outras Campanhas</label>
     </standardValue>
+    <standardValue>
+        <fullName>Lead Manual RD</fullName>
+        <default>false</default>
+        <label>Lead Manual RD</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual Prospecção Externa</fullName>
+        <default>false</default>
+        <label>Lead Manual Prospecção Externa</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual ERRO</fullName>
+        <default>false</default>
+        <label>Lead Manual ERRO</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual CHAT</fullName>
+        <default>false</default>
+        <label>Lead Manual CHAT</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead Manual Receptivo</fullName>
+        <default>false</default>
+        <label>Lead Manual Receptivo</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Lead manual Indicação</fullName>
+        <default>false</default>
+        <label>Lead manual Indicação</label>
+    </standardValue>
 </StandardValueSet>

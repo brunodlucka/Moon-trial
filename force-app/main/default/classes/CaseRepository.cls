@@ -147,7 +147,7 @@ public class CaseRepository extends AbstractRepository {
                 WHERE LastModifiedDate <=: dataCorteInativos
                     AND Status !=: CasePickListsValues.FINALIZADO 
                     AND Nivel_de_atendimento__c =: CasePickListsValues.PRIMEIRO_NIVEL
-                    AND Assunto__r.Name !=: CasePickListsValues.ASSUNTO_COBRANCA_MANUAL];
+                    AND Assunto__r.Id_externo__c !=: 'AS-0083'];
     }
 
     public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){

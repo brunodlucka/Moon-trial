@@ -91,4 +91,6 @@
     <testClassName>WebHookFaturaEmitidaUseCaseTest</testClassName>
     <testClassName>WebHookFaturaPagaUseCaseTest</testClassName>
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
+    <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
+    <testClassName>EfetuarProcessosContratoCriadoUCTest</testClassName>
 </ApexTestSuite>

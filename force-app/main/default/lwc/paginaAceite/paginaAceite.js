@@ -20,6 +20,7 @@ import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisp
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
+import txtRegulamentoMesDosPais from '@salesforce/label/c.txtRegulamentoMesDosPais';
 
 import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -72,6 +73,7 @@ export default class PaginaAceite extends LightningElement {
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
     @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
+    @track _txtRegulamentoMesDosPais = txtRegulamentoMesDosPais;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -98,6 +100,18 @@ export default class PaginaAceite extends LightningElement {
         } else {
             return true;
         }
+    }
+
+    get possuiMaisDe7Diarias() {
+        let diariasContratadas = 0;
+
+        for (let assinatura of this.dadosPagina.detalhesAssinatura) {
+            if (assinatura.planoContratado.endsWith('Duplo') || assinatura.planoContratado.endsWith('Triplo')) {
+                diariasContratadas += assinatura.numeroDiariasContratadas;
+            }
+        }
+
+        return diariasContratadas >= 7;
     }
 
     connectedCallback() {
@@ -147,15 +161,9 @@ export default class PaginaAceite extends LightningElement {
     }
 
     obterInformacoesDoProcessoDeAssinaturaDoCliente() {
-        console.log('inicio quoteId obterInformacoesDoProcessoDeAssinaturaDoCliente');
-        console.log(this.quoteId);
-
         this.spinner.mostrarSpinner = true;
         obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
             .then(result => {
-                console.log('result obterInformacoesDoProcessoDeAssinaturaDoCliente');
-                console.log(result);
-
                 this.dadosPagina = result;
                 if (this.ocorreuExcecao(this.dadosPagina.status)) {
                     toastErro(this.dadosPagina.mensagem, this, null);
@@ -170,7 +178,6 @@ export default class PaginaAceite extends LightningElement {
                 this.tratarFormaDePagamento();
             })
             .catch(error => {
-                console.log('error obterInformacoesDoProcessoDeAssinaturaDoCliente');
                 console.error(error);
                 console.error(JSON.stringify(error));
 
