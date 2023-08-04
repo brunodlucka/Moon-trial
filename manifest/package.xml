@@ -1,8 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Caso_Manutencao_de_assinatura</members>
-		<name>FlexiPage</name>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>SBQQ__QuoteLine__c.DocEntry_taxa_verif__c</members>
+		<members>SBQQ__QuoteLine__c.DocNum_taxa_verif__c</members>
+		<members>SBQQ__QuoteLine__c.TransNum_taxa_verif__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>SBQQ__QuoteLine__c-Layout de página - Linha de cotação - Administrador</members>
+		<members>SBQQ__QuoteLine__c-Layout de página - Linha de cotação - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
