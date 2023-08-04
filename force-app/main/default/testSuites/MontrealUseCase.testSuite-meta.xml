@@ -91,7 +91,6 @@
     <testClassName>WebHookFaturaEmitidaUseCaseTest</testClassName>
     <testClassName>WebHookFaturaPagaUseCaseTest</testClassName>
     <testClassName>WebHookFVerificacaoRejeitadaUseCaseTest</testClassName>
-    <testClassName>AnaliseCreditoClearSaleUseCaseTest</testClassName>
-    <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
     <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
+    <testClassName>EfetuarProcessosContratoCriadoUCTest</testClassName>
 </ApexTestSuite>
