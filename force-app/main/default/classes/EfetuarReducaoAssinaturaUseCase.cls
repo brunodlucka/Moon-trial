@@ -230,7 +230,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         linhaMulta.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
         linhaMulta.SBQQ__Quantity__c = 1;
         linhaMulta.SBQQ__Number__c = 2;
-        linhaMulta.IdVindiItemAssinatura__c = linha.IdVindiItemAssinatura__c;
+        linhaMulta.IdVindiItemAssinatura__c = assinatura.Id_Multa_Vindi__c;
 
         quoteLineRepo.cadastrar(linhaMulta);
 
