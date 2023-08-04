@@ -292,6 +292,12 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             </value>
         </filters>
         <inputAssignments>
+            <field>SBQQ__Quantity__c</field>
+            <value>
+                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>SBQQ__RenewalQuantity__c</field>
             <value>
                 <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
@@ -666,7 +672,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <targetReference>Obter_assinatura</targetReference>
         </connector>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
     <variables>
         <name>AssinaturaRegistro</name>
         <dataType>SObject</dataType>

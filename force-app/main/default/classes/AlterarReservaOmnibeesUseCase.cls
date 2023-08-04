@@ -97,7 +97,7 @@ public class AlterarReservaOmnibeesUseCase
             for(OmnibeesData.CancelPenalty cancelPenalty : ratePlan.obterPoliticasDeCancelamento()) {
                 Date dataCalculada;
                 if(cancelPenalty.isNonRefundable()) {
-                    dataCalculada = Date.today();
+                    dataCalculada = Date.today().addDays(-1);
                 } else {
                     OmnibeesData.DeadLine deadLine = cancelPenalty.DeadLine;
 

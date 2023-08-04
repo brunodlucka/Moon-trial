@@ -55,7 +55,7 @@ public class ProrrogacaoContratoUseCase {
         private void obterObjetos(){
             this.assinaturaProrrogacao = subRepo.obterPorId(idAssinatura);
 
-            List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL};
+            List<String> assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL };
             this.assetsProrrogacao = assetRepo.obterPor(new List<String>{idAssinatura}, assetStatus);
             this.produtoProrrogacao = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_PRORROGACAO);
             this.casoProrrogacao = caseRepo.obterPorId(casoId);
