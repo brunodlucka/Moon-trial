@@ -245,15 +245,15 @@ public class EfetuarCancelamentoAssinaturaUseCase {
 
         criarCartaDeCredito(caso, parametros, assinatura, linhaParcela, linhaMulta);
 
-        definirValoresNaLinhaDeMulta(cotacao, parametros, linhaMulta, linhaParcela);
+        definirValoresNaLinhaDeMulta(cotacao, parametros, linhaMulta, linhaParcela, assinatura);
     }
 
-    private void definirValoresNaLinhaDeMulta(SBQQ__Quote__c cotacao, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela ) {
+    private void definirValoresNaLinhaDeMulta(SBQQ__Quote__c cotacao, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaMulta, SBQQ__QuoteLine__c linhaParcela, SBQQ__Subscription__c assinatura ) {
         linhaMulta.SBQQ__NetPrice__c = parametros.totalMultas();
         linhaMulta.SBQQ__Quote__c = cotacao.Id;
         linhaMulta.SBQQ__Quantity__c = 1;
         linhaMulta.SBQQ__Number__c = 2;
-        linhaMulta.IdVindiItemAssinatura__c = linhaParcela.IdVindiItemAssinatura__c;
+        linhaMulta.IdVindiItemAssinatura__c = assinatura.Id_Multa_Vindi__c;
 
         this.listaAtualizacoesSalesforce.add(linhaMulta);
     }
