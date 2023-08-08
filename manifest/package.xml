@@ -9,6 +9,7 @@
 	</types>
 	<types>
 		<members>Cupom__c.Price_Rule__c</members>
+		<members>SBQQ__PriceCondition__c.SBQQ__Field__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>55.0</version>
