@@ -13,6 +13,7 @@
     <testClassName>ContentVersionRepositoryTest</testClassName>
     <testClassName>ContractRepositoryTest</testClassName>
     <testClassName>ContratoPaiRepositoryTest</testClassName>
+    <testClassName>CupomRepositoryTest</testClassName>
     <testClassName>EntitlementRepositoryTest</testClassName>
     <testClassName>HospedeRepositoryTest</testClassName>
     <testClassName>ItemDeResgateRepositoryTest</testClassName>
