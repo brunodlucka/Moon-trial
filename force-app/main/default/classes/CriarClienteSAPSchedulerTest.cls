@@ -10,14 +10,6 @@ public class CriarClienteSAPSchedulerTest {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c ();
-        request.Name = 'CriarAssinaturaSAP';
-        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        requests.add(request);
-
-        request = new Request_Parameters__c();
         request.Name = 'LoginSAP';
         request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
         request.Content_Type__c = 'Application/json';
@@ -46,11 +38,6 @@ public class CriarClienteSAPSchedulerTest {
         requests.add(request);
 
         insert requests;
-
-        Empresa__c empresa = new Empresa__c();
-        empresa.Name = 'PlanId';
-        empresa.Valor__c = '63984';
-        insert empresa;
 
         Account conta = TestUtils.criarConta(false);
         conta.Type = 'Cliente';
