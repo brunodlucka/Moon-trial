@@ -5,8 +5,14 @@ public with sharing class QuoteRepositoryTest {
 
     @TestSetup
     static void criarDados() {
-        Account conta = TestUtils.criarConta(true);
-        Opportunity op = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
+        Account conta = TestUtils.criarConta(false);
+        conta.Type = 'Cliente';
+        insert conta;
+
+        Opportunity op = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, false);
+        op.Tipo_da_Oportunidade__c = 'Adesão';
+        insert op;
+
         SBQQ__Quote__c quotacao = TestUtils.criarCotacao(op, FORMA_DE_PAGAMENTO, true);
     }
 
@@ -86,5 +92,15 @@ public with sharing class QuoteRepositoryTest {
         Test.StopTest();
         
         System.assert(quote != null);
+    }    
+
+    @isTest
+    static void obterCotacoesSemClienteSapTest() {
+        
+        Test.startTest();
+        List<SBQQ__Quote__c> quotes = new QuoteRepository().obterCotacoesSemClienteSap();
+        Test.StopTest();
+        
+        Assert.isFalse(quotes.isEmpty());
     }    
 }
