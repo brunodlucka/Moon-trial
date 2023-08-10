@@ -48,7 +48,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
-        if(this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
+        if(this.grupoDeFiltrosSelecionados && this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
             this.filtroCategoria = this.grupoDeFiltrosSelecionados.categoriasSelecionadas;
             this.exibirQuantidadeTotalDeHoteis = false;
         }
@@ -211,6 +211,10 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.loadSpinner = true;
         let hotelIndex = event.target.dataset.indiceDoHotel;
         let hotel = this.hoteis[hotelIndex];
+
+        console.log('handleClick...');
+        console.log(hotelIndex);
+        console.log(hotel);
 
         this.obterDescricaoDeHoteis(hotel);
     }

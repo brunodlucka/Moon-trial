@@ -19,10 +19,18 @@
                     <template if:true={clienteComunidade}>
                         <div class="slds-grid slds-grid_align-end navbarComunidade">
                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2">
-                                <button name="verQuartos" title="CONFIRMAR QUARTOS" onclick={botaoConfirmarQuartosClick}
-                                    class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
-                                    CONFIRMAR QUARTOS
-                                </button>
+                                <template if:false={paginaAbertaPeloSite}>
+                                    <button name="verQuartos" title="CONFIRMAR QUARTOS" onclick={botaoConfirmarQuartosClick}
+                                        class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
+                                        CONFIRMAR QUARTOS
+                                    </button>
+                                </template>
+                                <template if:true={paginaAbertaPeloSite}>
+                                    <button name="facaSuaAssinatura" title="FAÇA SUA ASSINATURA" onclick={botaoFacaSuaAssinaturaClick}
+                                        class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
+                                        FAÇA SUA ASSINATURA
+                                    </button>
+                                </template>
                             </lightning-layout-item>
                         </div>
                         <div style="padding-bottom: 24px;"></div>
@@ -31,10 +39,18 @@
                         <div class="slds-grid slds-grid_align-end navbar">
                             <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2"
                                 class="slds-p-bottom_large">
-                                <button name="verQuartos" title="CONFIRMAR QUARTOS" onclick={botaoConfirmarQuartosClick}
-                                    class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
-                                    CONFIRMAR QUARTOS
-                                </button>
+                                <template if:false={paginaAbertaPeloSite}>
+                                    <button name="verQuartos" title="CONFIRMAR QUARTOS" onclick={botaoConfirmarQuartosClick}
+                                        class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
+                                        CONFIRMAR QUARTOS
+                                    </button>
+                                </template>
+                                <template if:true={paginaAbertaPeloSite}>
+                                    <button name="facaSuaAssinatura" title="FAÇA SUA ASSINATURA" onclick={botaoFacaSuaAssinaturaClick}
+                                        class="slds-button slds-button_destructive botaoConfirmarQuartos slds-p-around_xx-small">
+                                        FAÇA SUA ASSINATURA
+                                    </button>
+                                </template>
                             </lightning-layout-item>
                         </div>
                         <div style="padding-bottom: 24px;"></div>
@@ -181,30 +197,32 @@
                                                                     <span>● {tarifa.ratePlan.extrasIncluidos}</span>
                                                                 </template>
                                                             </lightning-layout-item>
-                                                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
-                                                                class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
-                                                                <div class="slds-grid slds-gutters">
-                                                                    <div class="slds-col alinharEsquerdaMobile">
-                                                                        <br>
-                                                                        <span class="alinharDireita">Selecione o quarto: </span>
+                                                            <template if:false={paginaAbertaPeloSite}>
+                                                                <lightning-layout-item size="12" small-device-size="12" medium-device-size="4" large-device-size="4"
+                                                                    class="slds-p-horizontal_medium slds-float_right alinhar-esquerda">
+                                                                    <div class="slds-grid slds-gutters">
+                                                                        <div class="slds-col alinharEsquerdaMobile">
+                                                                            <br>
+                                                                            <span class="alinharDireita">Selecione o quarto: </span>
+                                                                        </div>
+                                                                        <div class="slds-col">
+                                                                            <span>
+                                                                                <lightning-input class="selecionar-numero-quartos" name="progress" type="checkbox"
+                                                                                    placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
+                                                                                    dropdown-alignment="auto" data-record-amountincludingmarkup={tarifa.amountIncludingMarkup}
+                                                                                    data-record-amountispackage={tarifa.amountIsPackage} data-record-childs={tarifa.Childs}
+                                                                                    data-record-adults={tarifa.Adults} 
+                                                                                    data-record-rph={tarifa.RoomStayCandidateRPH}
+                                                                                    data-record-rateplanid={tarifa.RatePlanID} value="1"
+                                                                                    data-record-pontuacao={tarifa.pontuacao} data-record-alimentacao={tarifa.ratePlan.regimeAlimentacao}
+                                                                                    data-record-politica={tarifa.ratePlan.CancelPenalties}
+                                                                                    onchange={quartoSelecionadoHandler}>
+                                                                                </lightning-input>
+                                                                            </span>
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="slds-col">
-                                                                        <span>
-                                                                            <lightning-input class="selecionar-numero-quartos" name="progress" type="checkbox"
-                                                                                placeholder="0" data-record-index={index} data-record-roomid={quarto.RoomID}
-                                                                                dropdown-alignment="auto" data-record-amountincludingmarkup={tarifa.amountIncludingMarkup}
-                                                                                data-record-amountispackage={tarifa.amountIsPackage} data-record-childs={tarifa.Childs}
-                                                                                data-record-adults={tarifa.Adults} 
-                                                                                data-record-rph={tarifa.RoomStayCandidateRPH}
-                                                                                data-record-rateplanid={tarifa.RatePlanID} value="1"
-                                                                                data-record-pontuacao={tarifa.pontuacao} data-record-alimentacao={tarifa.ratePlan.regimeAlimentacao}
-                                                                                data-record-politica={tarifa.ratePlan.CancelPenalties}
-                                                                                onchange={quartoSelecionadoHandler}>
-                                                                            </lightning-input>
-                                                                        </span>
-                                                                    </div>
-                                                                </div>
-                                                            </lightning-layout-item>
+                                                                </lightning-layout-item>
+                                                            </template>
                                                         </div>
                                                     </li>
                                                 </template>

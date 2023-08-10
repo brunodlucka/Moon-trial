@@ -9,6 +9,13 @@ const MESSAGE_CARENCIA = 'Cliente em período de carência. Para liberar a marca
 const MESSAGE_ERRO = 'Erro, entre em contato com o Administrador do Sistema.';
 
 export default class ListagemDeQuartosOmnibees extends LightningElement {
+
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+
+    get paginaAbertaPeloSite() {
+        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
+    }
+
     mensagemDeDestinoObrigatorio = 'Por favor, selecione um quarto.';
     mensagemDeErroAoCarregarHoteis = 'Desculpe, ocorreu um erro.';
     @api idDoCaso;
@@ -470,4 +477,9 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             this.marcandoReserva = false;
         });
      }
+
+     botaoFacaSuaAssinaturaClick() {
+        const novaAbaUrl = 'https://www.viagensmontreal.com/faca-parte';
+        window.open(novaAbaUrl, '_blank');        
+    }
 }

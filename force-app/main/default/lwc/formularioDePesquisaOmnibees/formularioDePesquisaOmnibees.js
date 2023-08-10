@@ -61,6 +61,12 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagemDoScrollInifito();
         this.inscreverNoCanalDeMensagemDeFiltros();
+
+        if (this.camposParaPreenchimentoAutomaticoPesquisa && 
+            this.camposParaPreenchimentoAutomaticoPesquisa.site && 
+            !this.camposParaPreenchimentoAutomaticoPesquisa.renderizou) {
+                this.botaoPesquisarFoiClicado();
+        }
     }
 
     get codigoDaCidade() {
