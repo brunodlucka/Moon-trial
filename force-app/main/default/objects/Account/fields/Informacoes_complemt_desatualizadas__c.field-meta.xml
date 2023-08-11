@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Informacoes_complemt_desatualizadas__c</fullName>
     <description>17/07/2023 - André Pereira
-Field calcular se as informações complementares da conta estão desatualizadas.</description>
+Indica se as informações complementares do titular da conta estão desatualizadas.É preenchido automaticamente pelo sistema com base nos dados do titular da conta.</description>
     <externalId>false</externalId>
     <formula>ISBLANK(Sexo__c) || ISBLANK(Profissao__c) || ISBLANK(Faixa_de_renda__c) || ISBLANK(Estado_civil__c) || ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c)) || ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c)) || OR(ISNULL(Quantas_vezes_viaja_anualmente__c), Quantas_vezes_viaja_anualmente__c&lt;=0) || ISBLANK(TEXT(O_que_mais_importante_investir__c)) || ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c)) || ISBLANK(Quem_normalmente_planeja_viagens__c) || ISBLANK(TEXT(Qual_o_mes_que_voce_mais_viaja__c))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>

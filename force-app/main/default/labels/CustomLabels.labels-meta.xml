@@ -4,7 +4,7 @@
         <fullName>Atencao</fullName>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Atenção</shortDescription>
+        <shortDescription>Label utilizado como titulo de modal de informações complementares da comunidade</shortDescription>
         <value>Atenção</value>
     </labels>
     <labels>
@@ -12,7 +12,7 @@
         <categories>Comunidade</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>14/07/2023 - Label Informações Complementares</shortDescription>
+        <shortDescription>Label explicativo do modal de informações complementares da comunidade</shortDescription>
         <value>para atualizar o seu cadastro e garanta uma melhor experiência com a gente.</value>
     </labels>
 </CustomLabels>
