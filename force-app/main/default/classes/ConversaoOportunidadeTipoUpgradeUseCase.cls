@@ -82,9 +82,12 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
 
         private void cancelarAssetsAssinaturaAntiga(){
             List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
-            List<Asset> assetsUpgrade =  this.assetRepo.obterPor((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
+            List<Asset> assetsUpgrade =  this.assetRepo.obterPorManutencaoTemporaria((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
             for(Asset assetParaUpgrade : assetsUpgrade){
                 assetParaUpgrade.Status = AssetPickListsValues.CANCELADO_POR_UPGRADE;
+                if(this.opportunityUpgrade.Assinatura_Para_Renovacao_Escolhida__c == OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL){
+                    assetParaUpgrade.Manutencao_temporaria__c = true;
+                }
             }
             this.assetRepo.atualizar(assetsUpgrade);
         }

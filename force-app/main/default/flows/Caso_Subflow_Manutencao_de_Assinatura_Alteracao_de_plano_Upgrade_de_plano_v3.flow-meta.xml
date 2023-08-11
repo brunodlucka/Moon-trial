@@ -4,7 +4,7 @@
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
         <locationX>446</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -93,7 +93,7 @@
         <name>Adicionar_Id_da_assinatura_a_colecao</name>
         <label>Adicionar Id da assinatura à coleção</label>
         <locationX>446</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>Colecao_de_Ids_de_assinaturas</assignToReference>
             <operator>Add</operator>
@@ -109,7 +109,7 @@
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
         <locationX>314</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
@@ -125,7 +125,7 @@
         <name>Atribuir_Assinatura_upgrade</name>
         <label>Atribuir &quot;Assinatura upgrade&quot;</label>
         <locationX>578</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
@@ -163,7 +163,7 @@
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
         <locationX>446</locationX>
-        <locationY>1238</locationY>
+        <locationY>1106</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_upgrade</targetReference>
         </defaultConnector>
@@ -188,7 +188,7 @@
         <name>Existe_oportunidade_de_upgrade_em_aberto</name>
         <label>Existe oportunidade de upgrade em aberto?</label>
         <locationX>248</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Obter_assinatura</targetReference>
         </defaultConnector>
@@ -213,7 +213,7 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>446</locationX>
-        <locationY>2774</locationY>
+        <locationY>2486</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_upgrade_criada_com_sucesso</targetReference>
         </defaultConnector>
@@ -234,7 +234,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>30/03/2023 - Leonardo Barão - Interceptação de upgrade caso a assinatura escolhida possua oportunidade de upgrade em aberto.</description>
+    <description>29/05/2023 - Rafaela Silva
+Manutenção de assinaturas - Identificação de ativos cancelados temporariamente</description>
     <environments>Default</environments>
     <formulas>
         <name>creditoDesconto</name>
@@ -336,7 +337,7 @@
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
         <locationX>446</locationX>
-        <locationY>2294</locationY>
+        <locationY>2054</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_linha_de_cotacao</targetReference>
@@ -404,7 +405,7 @@
         <name>Criar_linha_de_cotacao</name>
         <label>Criar linha de cotação</label>
         <locationX>446</locationX>
-        <locationY>2414</locationY>
+        <locationY>2162</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Atualizar_cotacao</targetReference>
@@ -472,7 +473,7 @@
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
         <locationX>446</locationX>
-        <locationY>2174</locationY>
+        <locationY>1946</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_cotacao</targetReference>
@@ -564,7 +565,7 @@
         <name>Excluir_cotacao</name>
         <label>Excluir cotação</label>
         <locationX>842</locationX>
-        <locationY>2774</locationY>
+        <locationY>2486</locationY>
         <connector>
             <targetReference>Excluir_oportunidade_1</targetReference>
         </connector>
@@ -582,7 +583,7 @@
         <name>Excluir_Cotacao_1</name>
         <label>Excluir Cotação</label>
         <locationX>1106</locationX>
-        <locationY>2654</locationY>
+        <locationY>2378</locationY>
         <connector>
             <targetReference>Excluir_Oportunidade_0</targetReference>
         </connector>
@@ -600,7 +601,7 @@
         <name>Excluir_Oportunidade</name>
         <label>Excluir Oportunidade</label>
         <locationX>1370</locationX>
-        <locationY>2534</locationY>
+        <locationY>2270</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -615,7 +616,7 @@
         <name>Excluir_Oportunidade_0</name>
         <label>Excluir Oportunidade</label>
         <locationX>1106</locationX>
-        <locationY>2774</locationY>
+        <locationY>2486</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -630,7 +631,7 @@
         <name>Excluir_oportunidade_1</name>
         <label>Excluir oportunidade</label>
         <locationX>842</locationX>
-        <locationY>2894</locationY>
+        <locationY>2594</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -645,7 +646,7 @@
         <name>Obter_assinatura</name>
         <label>Obter assinatura</label>
         <locationX>446</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Adicionar_Id_da_assinatura_a_colecao</targetReference>
@@ -666,7 +667,7 @@
         <name>Obter_conta</name>
         <label>Obter conta</label>
         <locationX>446</locationX>
-        <locationY>1694</locationY>
+        <locationY>1514</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_contato_principal</targetReference>
@@ -687,7 +688,7 @@
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
         <locationX>446</locationX>
-        <locationY>1814</locationY>
+        <locationY>1622</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_oportunidade_de_adesao</targetReference>
@@ -715,7 +716,7 @@
         <name>Obter_oportunidade_de_adesao</name>
         <label>Obter oportunidade de adesão</label>
         <locationX>446</locationX>
-        <locationY>1934</locationY>
+        <locationY>1730</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook</targetReference>
@@ -743,7 +744,7 @@
         <name>Obter_oportunidade_de_upgrade_em_aberto</name>
         <label>Obter oportunidade de upgrade em aberto</label>
         <locationX>248</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existe_oportunidade_de_upgrade_em_aberto</targetReference>
@@ -786,7 +787,7 @@
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
         <locationX>446</locationX>
-        <locationY>2054</locationY>
+        <locationY>1838</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Criar_oportunidade</targetReference>
@@ -817,7 +818,7 @@
         <name>Obter_pricebook_entry_do_plano_selecionado</name>
         <label>Obter pricebook entry do plano selecionado</label>
         <locationX>446</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_upgrade</targetReference>
@@ -838,7 +839,7 @@
         <name>Atualizar_caso_para_finalizado</name>
         <label>Atualizar caso para finalizado</label>
         <locationX>50</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -865,7 +866,7 @@
         <name>Atualizar_cotacao</name>
         <label>Atualizar cotação</label>
         <locationX>446</locationX>
-        <locationY>2534</locationY>
+        <locationY>2270</locationY>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
         </connector>
@@ -892,7 +893,7 @@
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
         <locationX>446</locationX>
-        <locationY>2654</locationY>
+        <locationY>2378</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </connector>
@@ -916,7 +917,7 @@
         <name>Confirmar_upgrade</name>
         <label>Confirmar upgrade</label>
         <locationX>446</locationX>
-        <locationY>1574</locationY>
+        <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -937,7 +938,7 @@
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
         <locationX>446</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1088,7 +1089,7 @@
         <name>Tela_Erro_ao_adicionar_produtos</name>
         <label>Erro ao adicionar produtos</label>
         <locationX>1106</locationX>
-        <locationY>2534</locationY>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1108,7 +1109,7 @@
         <name>Tela_Erro_ao_atualizar_cotacao</name>
         <label>Erro ao atualizar cotação</label>
         <locationX>842</locationX>
-        <locationY>2654</locationY>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1128,7 +1129,7 @@
         <name>Tela_Erro_ao_criar_cotacao</name>
         <label>Erro ao criar cotação</label>
         <locationX>1370</locationX>
-        <locationY>2414</locationY>
+        <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1148,7 +1149,7 @@
         <name>Tela_Erro_ao_criar_oportunidade</name>
         <label>Erro ao criar oportunidade</label>
         <locationX>1634</locationX>
-        <locationY>2294</locationY>
+        <locationY>2054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1165,7 +1166,7 @@
         <name>Tela_Erro_ao_obter_catalogo_de_precos</name>
         <label>Erro ao obter catálogo de preços</label>
         <locationX>1898</locationX>
-        <locationY>2174</locationY>
+        <locationY>1946</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1182,7 +1183,7 @@
         <name>Tela_Erro_oportunidade_de_upgrade_em_aberto</name>
         <label>Erro oportunidade de upgrade em aberto</label>
         <locationX>50</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1202,7 +1203,7 @@
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
         <locationX>446</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1229,7 +1230,7 @@
         <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_upgrade</name>
         <label>Indique a quantidade de diárias que sofrerão upgrade</label>
         <locationX>446</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1295,7 +1296,7 @@
         <name>Tela_Solicitacao_de_upgrade_criada_com_sucesso</name>
         <label>Solicitação de upgrade criada com sucesso</label>
         <locationX>578</locationX>
-        <locationY>2894</locationY>
+        <locationY>2594</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1312,7 +1313,7 @@
         <name>Tela_Upgrade_concluido_com_sucesso</name>
         <label>Upgrade concluído com sucesso</label>
         <locationX>314</locationX>
-        <locationY>2894</locationY>
+        <locationY>2594</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>

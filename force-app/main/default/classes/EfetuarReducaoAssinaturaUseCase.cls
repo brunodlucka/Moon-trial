@@ -1,6 +1,7 @@
 public class EfetuarReducaoAssinaturaUseCase {
     public static final String CREDITO = 'Crédito';
     public static final String REDUCAO = 'Redução';
+    public static final String REDUCAO_TEMPORARIA = 'Redução temporária';
 
     SubscriptionRepository subscriptionRepo;
     AccountRepository accRepo;
@@ -157,10 +158,13 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     private void cancelarAssets() {
         List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
-        List<Asset> assets = this.assetRepo.obterPor(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
+        List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
 
         for(Asset asset : assets) {
             asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
+            if(parametros.tipoReducao == REDUCAO_TEMPORARIA){
+                asset.Manutencao_temporaria__c = true;       
+            }
         }
 
         this.assetRepo.atualizar(assets);
@@ -227,6 +231,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         linhaMulta.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
         linhaMulta.SBQQ__Quantity__c = 1;
         linhaMulta.SBQQ__Number__c = 2;
+        linhaMulta.IdVindiItemAssinatura__c = linha.IdVindiItemAssinatura__c;
 
         quoteLineRepo.cadastrar(linhaMulta);
 
@@ -294,6 +299,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         public Decimal novoValorTotal;
         public Decimal novaMensalidade;
         public String casoId;
+        public String tipoReducao;
 
         public Integer novaQuantidadeDiarias(){
             return diariasContratadas - diariasAlteradas;
