@@ -138,4 +138,12 @@ public class QuoteRepository extends AbstractRepository {
                 AND SBQQ__Primary__c = true
                 ORDER BY CreatedDate desc LIMIT 1];
     }
+    public List<SBQQ__Quote__c> obterCotacoesSemClienteSap() {
+        return [SELECT Id, 
+                       SBQQ__Account__c
+                FROM SBQQ__Quote__c 
+                WHERE SBQQ__Account__r.Cliente_Inserido_no_SAP__c = false
+                and SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c = 'Adesão'
+                and SBQQ__Account__r.Type in ('Cliente', 'Ex-Cliente')];
+    }
 }
