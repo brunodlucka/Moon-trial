@@ -4,5 +4,9 @@
 		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
+	<types>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<name>Layout</name>
+	</types>
 	<version>55.0</version>
 </Package>
