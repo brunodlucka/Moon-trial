@@ -5,6 +5,8 @@
 		<members>EfetuarProcessosContratoCriadoUCTest</members>
 		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
 		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
