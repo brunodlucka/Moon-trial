@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Prioridade_na_hora_de_viajar__c</fullName>
     <description>17/07/2023 - André Pereira
-Field para determinar qual a prioridade da pessoa na hora de viajar.</description>
+Indica o que o  titular da conta acredita ser prioridade na hora de viajar. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.</description>
     <externalId>false</externalId>
     <label>Prioridade na hora de viajar</label>
     <required>false</required>
