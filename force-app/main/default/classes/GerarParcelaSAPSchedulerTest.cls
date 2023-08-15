@@ -86,7 +86,7 @@ public class GerarParcelaSAPSchedulerTest {
         Assert.isNull(linha.TransNum__c);
 
         Test.startTest();
-        new GerarParcelaSAPScheduler().execute(null);
+        GerarParcelaSAPScheduler.autoExecute();
         Test.stopTest();
 
 

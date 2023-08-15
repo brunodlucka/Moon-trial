@@ -24,6 +24,15 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
         this.accountRepo = new AccountRepository();
     }
 
+    public static void autoExecute() {
+
+        GerarParcelaSAPScheduler schedule = new GerarParcelaSAPScheduler();
+
+        GerarParcelaSAPScheduler.execute(null);
+
+
+    }
+
     public void execute(SchedulableContext ctx) {
         Database.executeBatch(this, 1); // não alterar o BatchSize
     }

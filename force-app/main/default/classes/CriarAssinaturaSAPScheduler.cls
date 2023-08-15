@@ -87,7 +87,8 @@
 
             System.debug('Encadeando o batch de criar Parcelas no SAP.');
 
-            new CriarParcelasSapSchreduler().execute(bc);
+            GerarParcelaSAPScheduler.autoExecute();
+            
         }
     
         private Boolean clienteCriadoNoSAP(Account conta) {
