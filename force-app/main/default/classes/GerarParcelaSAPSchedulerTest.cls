@@ -1,108 +1,120 @@
 @isTest
 public class GerarParcelaSAPSchedulerTest {
-    
-    public static final String FORMA_DE_PAGAMENTO = 'Débito em Conta';
-    public static final Decimal PRECO = 30.0;
-    public static final Integer DIARIAS = 7;
-    
-    @TestSetup
-    static void criarDados(){
-        //deixei isso pois não tenho a ideia do que se trata
-        TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
-        checkBoxTrigger.Contrato_Trigger__c = true;
-        checkBoxTrigger.Contrato_Flow__c = false;
-        checkBoxTrigger.Oportunidade_Trigger__c = true;
-        insert checkBoxTrigger;
-        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+  public static final String FORMA_DE_PAGAMENTO = 'Débito em Conta';
+  public static final Decimal PRECO = 30.0;
+  public static final Integer DIARIAS = 7;
 
+  @TestSetup
+  static void criarDados() {
+    //deixei isso pois não tenho a ideia do que se trata
+    TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
+    checkBoxTrigger.Contrato_Trigger__c = true;
+    checkBoxTrigger.Contrato_Flow__c = false;
+    checkBoxTrigger.Oportunidade_Trigger__c = true;
+    insert checkBoxTrigger;
+    List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
-        Request_Parameters__c request = new Request_Parameters__c ();
-        request.Name = 'LoginSAP';
-        request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.UserName_Login_SAP__c = 'SBOMONTREAL';
-        request.Password_Login_SAP__c = 'Jarvis';
-        request.Company_DB_Login_SAP__c = 'J@rv15@GM';
-        requests.add(request);
+    Request_Parameters__c request = new Request_Parameters__c();
+    request.Name = 'LoginSAP';
+    request.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
+    request.Content_Type__c = 'Application/json';
+    request.Method__c = 'POST';
+    request.TimeOut__c = 20000;
+    request.UserName_Login_SAP__c = 'SBOMONTREAL';
+    request.Password_Login_SAP__c = 'Jarvis';
+    request.Company_DB_Login_SAP__c = 'J@rv15@GM';
+    requests.add(request);
 
+    request = new Request_Parameters__c();
+    request.Name = 'CriarParcelaSAP';
+    request.Endpoint__c = '/Invoices';
+    request.Method__c = 'POST';
+    request.TimeOut__c = 20000;
+    request.Named_Credential__c = 'SAP';
+    request.Content_Type__c = 'application/json';
+    requests.add(request);
 
-        request = new Request_Parameters__c();
-        request.Name = 'CriarParcelaSAP';
-        request.Endpoint__c = '/Invoices';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        request.Content_Type__c = 'application/json';
-        requests.add(request);
+    insert requests;
 
-        insert requests;
+    Empresa__c empresa = new Empresa__c();
+    empresa.Name = 'PlanId';
+    empresa.Valor__c = '63984';
+    insert empresa;
 
-        Empresa__c empresa = new Empresa__c();
-        empresa.Name = 'PlanId';
-        empresa.Valor__c = '63984';
-        insert empresa;
+    Account conta = TestUtils.criarConta(true);
+    Id priceBookId = Test.getStandardPricebookId();
+    Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+    PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(
+      priceBookId,
+      produto,
+      200
+    );
+    insert produto;
 
-        Account conta = TestUtils.criarConta(true);
-        Id priceBookId = Test.getStandardPricebookId();
-        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
-        PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(priceBookId, produto, 200);
-        insert produto;
+    Product2 taxaAdesao = TestUtils.criarProdutoTaxaDeAdesao();
 
-        Product2 taxaAdesao = TestUtils.criarProdutoTaxaDeAdesao();
+    SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(
+      conta,
+      OpportunityPickListsValues.DEBITO_CONTA,
+      true
+    );
+    SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(
+      cotacao,
+      produto,
+      entradaProduto,
+      7
+    );
+    insert linha;
 
-        
-        SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
-        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(cotacao, produto, entradaProduto, 7);
-		insert linha;
-        
-        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, priceBookId);
-        TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+    Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+    Contract contratoFilho = TestUtils.criarContratoFilho(
+      true,
+      conta,
+      contratoPai,
+      priceBookId
+    );
+    TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+  }
 
-    }
+  @isTest
+  public static void deveGerarParcelaNoSAPCorretamenteTest() {
+    MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
-    @isTest
-    public static void deveGerarParcelaNoSAPCorretamenteTest() {
-        
+    StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+    mockLogin.setStaticResource('LoginSapSucesso');
+    multiStaticMock.addRequestMock(
+      'https://hana.clubemontreal.com.br:50000/b1s/v1/Login',
+      mockLogin
+    );
 
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+    StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+    mockParcela.setStaticResource('PostParcelaSAPResource');
+    multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+    Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        mockParcela.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+    SBQQ__QuoteLine__c linha = obterLinhaDeCotacao();
 
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
-        SBQQ__QuoteLine__c linha = obterLinhaDeCotacao();
+    Assert.isNull(linha.DocEntry__c);
+    Assert.isNull(linha.DocNum__c);
+    Assert.isNull(linha.TransNum__c);
 
-        Assert.isNull(linha.DocEntry__c);
-        Assert.isNull(linha.DocNum__c);
-        Assert.isNull(linha.TransNum__c);
+    Test.startTest();
+    GerarParcelaSAPScheduler.autoExecute();
+    Test.stopTest();
 
-        Test.startTest();
-        GerarParcelaSAPScheduler.autoExecute();
-        Test.stopTest();
+    linha = obterLinhaDeCotacao();
 
+    Assert.isNotNull(linha.DocEntry__c);
+    Assert.isNotNull(linha.DocNum__c);
+    Assert.isNotNull(linha.TransNum__c);
+  }
 
-        linha = obterLinhaDeCotacao();
-
-        Assert.isNotNull(linha.DocEntry__c);
-        Assert.isNotNull(linha.DocNum__c);
-        Assert.isNotNull(linha.TransNum__c);
-
-    }
-
-
-
-    private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {
-        return [SELECT Id, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c LIMIT 1];
-    }
-
-
+  private static SBQQ__QuoteLine__c obterLinhaDeCotacao() {
+    return [
+      SELECT Id, DocEntry__c, DocNum__c, TransNum__c
+      FROM SBQQ__QuoteLine__c
+      LIMIT 1
+    ];
+  }
 }

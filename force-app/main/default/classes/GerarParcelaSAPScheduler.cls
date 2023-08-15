@@ -10,7 +10,6 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
   TokenSAP token;
   ContractRepository contractRepo;
   QuoteLineRepository quoteLineRepo;
-  QuoteRepository quoteRepo;
   AccountRepository accountRepo;
 
   public GerarParcelaSAPScheduler() {
@@ -18,7 +17,6 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
     this.token = new TokenSAP(this.log);
     this.contractRepo = new ContractRepository();
     this.quoteLineRepo = new QuoteLineRepository();
-    this.quoteRepo = new QuoteRepository();
     this.accountRepo = new AccountRepository();
   }
 
@@ -48,25 +46,9 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
       assinatura = assinaturas.get(0);
       Account conta = this.accountRepo.obterPorId(assinatura.SBQQ__Account__c);
 
-      if (String.isBlank(assinatura.SBQQ__Contract__c)) {
-        throw new GenericException(
-          'A assinatura ' +
-          assinatura.Id +
-          ' não possui o campo SBQQ__Contract__c preenchido.'
-        );
-      }
-
       Contract contrato = this.contractRepo.obterPor(
         assinatura.SBQQ__Contract__c
       );
-
-      if (String.isBlank(assinatura.SBQQ__OriginalQuoteLine__c)) {
-        throw new GenericException(
-          'A assinatura ' +
-          assinatura.Id +
-          ' não possui o campo SBQQ__OriginalQuoteLine__c preenchido.'
-        );
-      }
 
       SBQQ__QuoteLine__c linhaCotacao = this.quoteLineRepo.obterPorId(
         assinatura.SBQQ__OriginalQuoteLine__c
