@@ -85,7 +85,8 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         taxExtension.MainUsage = USAGE;
         parcela.TaxExtension = taxExtension;        
 
-        PricebookEntry priceBookTaxaVerificacao = this.pricebookEntryRepository.obterPor(ConfiguracaoEmpresaUtils.obterStandardPricebookId(), ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
+        Product2 produtoTaxaVerificacao = new ProductRepository().obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
+        PricebookEntry priceBookTaxaVerificacao = this.pricebookEntryRepository.obterPorPriceBookIdAndProduct2Id(ConfiguracaoEmpresaUtils.obterStandardPricebookId(), produtoTaxaVerificacao.Id);
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
