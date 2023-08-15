@@ -28,8 +28,7 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
 
         GerarParcelaSAPScheduler schedule = new GerarParcelaSAPScheduler();
 
-        GerarParcelaSAPScheduler.execute(null);
-
+        schedule.execute(null);
 
     }
 
