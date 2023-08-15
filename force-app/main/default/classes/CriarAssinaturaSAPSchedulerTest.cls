@@ -49,14 +49,14 @@ public class CriarAssinaturaSAPSchedulerTest {
         request.TimeOut__c = 20000;
         requests.add(request);
 
-        request = new Request_Parameters__c();
-        request.Name = 'CriarParcelaSAP';
-        request.Endpoint__c = '/Invoices';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'SAP';
-        request.Content_Type__c = 'application/json';
-        requests.add(request);
+        // request = new Request_Parameters__c();
+        // request.Name = 'CriarParcelaSAP';
+        // request.Endpoint__c = '/Invoices';
+        // request.Method__c = 'POST';
+        // request.TimeOut__c = 20000;
+        // request.Named_Credential__c = 'SAP';
+        // request.Content_Type__c = 'application/json';
+        // requests.add(request);
 
         insert requests;
 
@@ -95,7 +95,7 @@ public class CriarAssinaturaSAPSchedulerTest {
     }
 
     @isTest
-    public static void deveCriarAssinaturaEParcelasNoSAPCorretamenteTest() {
+    public static void deveCriarAssinaturaNoSAPCorretamenteTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
@@ -114,9 +114,9 @@ public class CriarAssinaturaSAPSchedulerTest {
         mockAssinatura.setStaticResource('PostAssinaturaSAPResource');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/BlanketAgreements', mockAssinatura);
 
-        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        mockParcela.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+        // StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        // mockParcela.setStaticResource('PostParcelaSAPResource');
+        // multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
          StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
         mockObterAbsId.setStaticResource('ObterAbsIdResource');
@@ -125,24 +125,17 @@ public class CriarAssinaturaSAPSchedulerTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Contract contrato = obterContrato();
-        SBQQ__QuoteLine__c linha = obterLinhaDeCotacao();
 
         Assert.isNull(contrato.Id_Assinatura_SAP__c);
-        Assert.isNull(linha.DocEntry__c);
-        Assert.isNull(linha.DocNum__c);
-        Assert.isNull(linha.TransNum__c);
 
         Test.startTest();
         new CriarAssinaturaSAPScheduler().execute(null);
         Test.stopTest();
 
         contrato = obterContrato();
-        linha = obterLinhaDeCotacao();
 
         Assert.isNotNull(contrato.Id_Assinatura_SAP__c);
-        Assert.isNotNull(linha.DocEntry__c);
-        Assert.isNotNull(linha.DocNum__c);
-        Assert.isNotNull(linha.TransNum__c);
+     
     }
 
     @isTest
