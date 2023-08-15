@@ -427,4 +427,24 @@ public class SubscriptionRepository extends AbstractRepository {
                 WHERE SBQQ__QuoteLine__c IN: linhasDeCotacaoIds
                 AND Status__c =: SubscriptionPickListsValues.ATIVO];
     }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasSemParcelasSap() {
+        return [SELECT Id,
+        Name,
+        SBQQ__Account__c,
+        SBQQ__OriginalQuoteLine__r.SBQQ__Quote__c,
+        SBQQ__OriginalQuoteLine__c,
+        SBQQ__StartDate__c,
+       SBQQ__EndDate__c,
+       SBQQ__Contract__c
+    FROM SBQQ__Subscription__c
+    WHERE   SBQQ__OriginalQuoteLine__r.DocEntry__c = null
+and SBQQ__EndDate__c >= 2023-01-15 
+and SBQQ__ListPrice__c <> null
+and SBQQ__ListPrice__c > 0
+and SBQQ__StartDate__c > 2022-02-01
+and SBQQ__Contract__r.ID_Assinatura_SAP__c <> null
+and (SBQQ__Product__r.name like '%duplo%' or SBQQ__Product__r.name like '%triplo%')
+order by SBQQ__StartDate__c];
+    }
 }

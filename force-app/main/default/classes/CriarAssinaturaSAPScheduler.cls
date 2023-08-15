@@ -67,20 +67,12 @@
     
                 new CriarAssinaturaSAPUseCase(this.log, this.token, contrato, conta, cotacao, linhasCotacao).iniciar(); 
     
-                /*Ajustar a classe CriarAssinaturaSAPScheduler para que a criação dos Parcelões não esteja condicionada à 
-                criação prévia dos Contratos Guarda-chuva, ou seja, mesmo que um Contrato Filho (Contract) já possua um 
-                Contrato Guarda-chuva criado, se a Linha de Cotação vinculada a esse Contrato Filho (Contract) não possuir 
-                Parcelão, um Parcelão deverá ser criado.*/
-    
-                new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, this.log, this.token).iniciar();
-    
                 this.log.setCotacao(contrato.SBQQ__Quote__c);
                 this.log.setContaId(conta.Id);
     
                 this.log.salvar();
     
-                this.contractRepo.atualizar(contrato);
-                this.quoteLineRepo.atualizar(linhasCotacao);
+                this.contractRepo.atualizar(contrato);               
     
             } catch (Exception ex) {
                 Log logExcecao = new Log();
@@ -92,6 +84,10 @@
     
         public void finish(Database.BatchableContext bc) {
             System.debug('Finalizou batch de criar assinatura no SAP.');
+
+            System.debug('Encadeando o batch de criar Parcelas no SAP.');
+
+            new CriarParcelasSapSchreduler().execute(bc);
         }
     
         private Boolean clienteCriadoNoSAP(Account conta) {
