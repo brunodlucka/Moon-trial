@@ -45,13 +45,14 @@ public class GerarParcelaSAPSchedulerTest {
         insert empresa;
 
         Account conta = TestUtils.criarConta(true);
+        Id priceBookId = Test.getStandardPricebookId();
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
         PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(priceBookId, produto, 200);
         insert produto;
 
         Product2 taxaAdesao = TestUtils.criarProdutoTaxaDeAdesao();
 
-        Id priceBookId = Test.getStandardPricebookId();
+        
         SBQQ__Quote__c cotacao = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
         SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(cotacao, produto, entradaProduto, 7);
 		insert linha;
