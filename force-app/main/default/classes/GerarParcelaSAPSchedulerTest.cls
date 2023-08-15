@@ -64,7 +64,7 @@ public class GerarParcelaSAPSchedulerTest {
     }
 
     @isTest
-    public static void deveGerarParcelNoSAPCorretamenteTest() {
+    public static void deveGerarParcelaNoSAPCorretamenteTest() {
         
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();

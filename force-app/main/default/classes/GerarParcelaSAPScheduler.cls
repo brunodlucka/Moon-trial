@@ -59,9 +59,7 @@ public class GerarParcelaSAPScheduler implements Schedulable, Database.Batchable
                 throw new GenericException('A assinatura ' + assinatura.Id + ' não possui o campo SBQQ__OriginalQuoteLine__c preenchido.');
             }
 
-            SBQQ__Quote__c cotacao = this.quoteRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__c);
-
-            SBQQ__QuoteLine__c linhaCotacao = this.quoteLineRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__c);
+            SBQQ__QuoteLine__c linhaCotacao = this.quoteLineRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__c);
 
             List<SBQQ__QuoteLine__c> linhasCotacao =  new List<SBQQ__QuoteLine__c>{linhaCotacao};
 
