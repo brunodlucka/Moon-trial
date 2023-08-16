@@ -48,3 +48,5 @@ profiles/
 components/
 
 .idea/
+
+yarn.lock

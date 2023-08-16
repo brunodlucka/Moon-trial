@@ -7,7 +7,5 @@ public class SBQQSubscriptionTriggerHandler {
         this.newRecordList = new List<SBQQ__Subscription__c>();
     }
 
-    public void onBeforeUpdate(){
-        new AtualizarAtivosEmRenovacaoUseCase(oldRecordMap, newRecordList).executar();
-    }
+    public void onBeforeUpdate() { }
 }

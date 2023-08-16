@@ -105,4 +105,34 @@ public class SubscriptionRepositoryTest {
 
         System.assert(!assinaturasResposta.isEmpty());
     }
+
+    @isTest
+    public static void obterAssinaturasSemParcelasSapNaLinhaDeCotacaoOriginalTest() {
+
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterAssinaturasSemParcelasSap();
+
+        System.assert(!assinaturasResposta.isEmpty());
+    }
+
+    @isTest
+    public static void obterListaVaziaDeAssinaturaTest() {
+
+        //prepare
+        SBQQ__QuoteLine__c quote = [SELECT Id from SBQQ__QuoteLine__c LIMIT 1];
+
+        quote.DocEntry__c = '12345';
+        quote.DocNum__c = '23456';
+        quote.TransNum__c = '34567';
+
+        update quote;
+
+        //act
+        List<SBQQ__Subscription__c> assinaturasResposta = new SubscriptionRepository().obterAssinaturasSemParcelasSap();
+
+        //assert
+        
+        System.assert(assinaturasResposta.isEmpty());
+    }
+
+    
 }

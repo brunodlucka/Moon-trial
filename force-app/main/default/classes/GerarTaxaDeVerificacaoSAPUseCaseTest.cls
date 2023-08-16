@@ -14,16 +14,24 @@ public class GerarTaxaDeVerificacaoSAPUseCaseTest {
         basico.Valor_Maximo__c = 161.37;
         
         Product2 multa = TestUtils.criarProdutoMulta();
+        Product2 taxaVerificProduto = TestUtils.criarProdutoTaxaDeVerificacao();
 
-        List<Product2> listaProdutos = new List<Product2>{basico, multa};
+        List<Product2> listaProdutos = new List<Product2>{basico, multa, taxaVerificProduto};
         insert listaProdutos;
 
-        List<PricebookEntry> entradasPadrao = new List<PricebookEntry>();
         Id catalogoPadraoId = Test.getStandardPricebookId();
+
+        Pricebook2 standardPricebook = new Pricebook2(Id = catalogoPadraoId, IsActive = true);
+        update standardPricebook;
+
+        List<PricebookEntry> entradasPadrao = new List<PricebookEntry>();
+        
         PricebookEntry bookBasico = TestUtils.criarPricebookEntry(catalogoPadraoId, basico, 300.90);
         entradasPadrao.add(bookBasico);
         PricebookEntry bookCompleto = TestUtils.criarPricebookEntry(catalogoPadraoId, multa, 500.90);
         entradasPadrao.add(bookCompleto);
+        PricebookEntry bookTaxa = TestUtils.criarPricebookEntry(catalogoPadraoId, taxaVerificProduto, 1.0);
+        entradasPadrao.add(bookTaxa);
         insert entradasPadrao;
 
         SBQQ__QuoteLine__c linhaBasico = TestUtils.criarLinhaDeCotacao(quote, basico, bookBasico, 7);
