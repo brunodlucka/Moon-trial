@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>DowngradeAssinaturaVindiUseCaseTest</members>
-		<members>SBQQSubscriptionTriggerHandler</members>
+		<members>DeletaClienteVindiUseCase</members>
+		<members>DeletaClienteVindiUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Inscricao_Subflow_Criacao_de_ativos</members>
-		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
