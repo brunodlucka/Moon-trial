@@ -10,6 +10,11 @@ public class DowngradeAssinaturaVindiUseCaseTest {
     @testSetup
     public static void criarDadosTesteConsulta() {
 
+        TriggerFlow__c assinaturaTrigger = new TriggerFlow__c();
+        assinaturaTrigger.SBQQ_Subscription_Trigger__c = true;
+        assinaturaTrigger.Assinatura_Flow__c = false;
+        insert assinaturaTrigger;
+
         Account conta = TestUtils.criarConta(false);
         conta.Id_Assinatura_Vindi__c = '585009';
         insert conta;

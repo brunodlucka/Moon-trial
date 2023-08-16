@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>57.0</apiVersion>
+    <apiVersion>58.0</apiVersion>
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado?</label>
@@ -124,8 +124,10 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>18/07/2023 - Leonardo Barão
+    <description>15/08/2023 - Léo Araujo
+O antigo subflow de criação de ativos foi substituído por &quot;Inscrição - Subflow - Criação de ativos&quot;.
 
+18/07/2023 - Leonardo Barão
 Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] está ocorrendo antes da decisão de criado ou atualizado, e seus parâmetros de entrada foram atualizados para informar o record atualizado e o record antes de sua atualização.</description>
     <environments>Default</environments>
     <interviewLabel>Inscrição - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -216,7 +218,7 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         <locationX>182</locationX>
         <locationY>755</locationY>
         <connector>
-            <targetReference>Inscricao_Subflow_Criar_Ativos</targetReference>
+            <targetReference>Inscricao_Subflow_Criacao_de_ativos</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</flowName>
         <inputAssignments>
@@ -245,16 +247,18 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>Inscricao_Subflow_Criar_Ativos</name>
-        <label>Inscrição - Subflow - Criar Ativos</label>
+        <description>15/08/2023 - Léo Araujo
+Este fluxo tem a função de criar ativos sempre que uma assinatura for criada. Caso o cliente já tenha cumprido a carência, os ativos são criados com status &quot;Disponível&quot;. Caso contrário, os ativos são criados com status &quot;Indisponível&quot;. Além disso, caso a assinatura acionadora refira-se a uma renovação, os ativos renovados são prorrogados por mais 12 meses.</description>
+        <name>Inscricao_Subflow_Criacao_de_ativos</name>
+        <label>Inscrição - Subflow - Criação de ativos</label>
         <locationX>182</locationX>
         <locationY>863</locationY>
         <connector>
             <targetReference>Id_Multa_foi_alterado</targetReference>
         </connector>
-        <flowName>Inscricao_Subflow_Criar_Ativos</flowName>
+        <flowName>Inscricao_Subflow_Criacao_de_ativos</flowName>
         <inputAssignments>
-            <name>assinatura</name>
+            <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
             </value>
