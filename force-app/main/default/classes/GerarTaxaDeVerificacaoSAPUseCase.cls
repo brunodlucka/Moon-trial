@@ -7,8 +7,11 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     private static final String USAGE = '21';
     private static final String COSTING_CODE = '11212200';
 
+    public static final String FORMATO_DA_DATA = 'dd/MM/yyyy';
+
     AssetRepository diariaRepo;
     ContratoPaiRepository contratoPaiRepo;
+    PricebookEntryRepository pricebookEntryRepository;
     ParcelaSAPCallout parcelaSAPCallout;
     Log log;
     Account conta;
@@ -27,6 +30,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
         this.contratoPaiRepo = new ContratoPaiRepository();
+        this.pricebookEntryRepository = new PricebookEntryRepository();
     }
 
     public void iniciar() {
@@ -68,7 +72,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
         List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
-        parcela.DocDate = !assinaturas.isEmpty() ? String.valueOf(assinaturas[0].CreatedDate) : null;
+        parcela.DocDate = !assinaturas.isEmpty() ? CSUtils.formatDate(assinaturas[0].SBQQ__StartDate__c, FORMATO_DA_DATA) : null;
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
@@ -81,10 +85,13 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         taxExtension.MainUsage = USAGE;
         parcela.TaxExtension = taxExtension;        
 
+        Product2 produtoTaxaVerificacao = new ProductRepository().obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
+        PricebookEntry priceBookTaxaVerificacao = this.pricebookEntryRepository.obterPorPriceBookIdAndProduct2Id(ConfiguracaoEmpresaUtils.obterStandardPricebookId(), produtoTaxaVerificacao.Id);
+
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = 1.0;
+        item.UnitPrice = priceBookTaxaVerificacao.UnitPrice;
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
@@ -101,6 +108,6 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     }
     
     private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
-        return 'Taxa de verificação do contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
+        return 'Taxa de verificação do contrato filho ' +  numeroContrato + '. Validade de ' + CSUtils.formatDate(startDate, FORMATO_DA_DATA) + ' à ' + CSUtils.formatDate(endDate, FORMATO_DA_DATA);
     }
 }

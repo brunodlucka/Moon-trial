@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>O_que_mais_importante_investir__c</fullName>
     <description>17/07/2023 - André Pereira
-Field para determinar o que a pessoa acredita ser mais importante investir.</description>
+Indica o que o titular da conta acredita ser mais importante investir. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.</description>
     <externalId>false</externalId>
     <label>O que é mais importante investir?</label>
     <required>false</required>

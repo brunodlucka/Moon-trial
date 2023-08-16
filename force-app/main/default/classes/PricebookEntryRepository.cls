@@ -40,4 +40,19 @@ public class PricebookEntryRepository extends AbstractRepository {
             return produtos.get(0);
         return null;
     }
+    
+    public PricebookEntry obterPorPriceBookIdAndProduct2Id(Id pricebookId, String product2Id ) {
+        List<PricebookEntry> produtos = [SELECT 
+                                            Id,
+                                            Product2.IdVindi__c,
+                                            UnitPrice
+                                        FROM PricebookEntry
+                                        WHERE IsActive = true 
+                                        AND Pricebook2Id =: pricebookId
+                                        AND Product2Id  =: product2Id];
+
+        if(produtos.size() > 0)
+            return produtos.get(0);
+        return null;
+    }
 }
