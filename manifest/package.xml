@@ -8,6 +8,7 @@
 		<members>listarHoteisOmnibees</members>
 		<members>mosaicoImagens</members>
 		<members>paginaDeListagemDeHoteisOmnibees</members>
+		<members>selecionarQuartosOmnibees</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
