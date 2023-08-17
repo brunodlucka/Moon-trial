@@ -1,9 +1,19 @@
 <template>
+    <lightning-breadcrumbs class="slds-var-p-bottom_medium slds-var-p-left_small fonte-bread-crumb">
+        <template for:each={crumbNavigation} for:item="crumb">
+            <lightning-breadcrumb
+                key={crumb.index}
+                label={crumb.label}
+                name={crumb.name}
+                onclick={handleCrumbNavigationClicado}>
+            </lightning-breadcrumb>
+        </template>
+    </lightning-breadcrumbs>
     <template if:false={isMobile}>
-        <lightning-card>
+        <lightning-card class="desktopLayout">
             <lightning-layout multiple-rows>
                 <div class="slds-grid">
-                    <lightning-layout-item size="5" small-device-size="4" medium-device-size="2" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+                    <lightning-layout-item size="12" small-device-size="4" medium-device-size="4" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
                         <div class="formulario" style="margin-left: 5px;">
                             <p class="pesquisarHotel">Pesquisar:</p>
                             <br>
@@ -17,7 +27,30 @@
                                 estrutura-vertical='true'>
                             </c-formulario-de-pesquisa-omnibees>
                         </div>
-                        <template if:true={exibirDetalhesDoHotel}>
+                        <template if:true={exibirTelaDeListagemDeHoteis}>
+                            <hr>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
+                                <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                            onclick={limparFiltros}>
+                                    <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                    <p class="ytp-button-title right">Limpar Filtros</p>
+                                </button>
+                            </lightning-layout-item>
+                            <div style="margin-left: 5px;">
+                                <c-filtro-listagem-de-hoteis 
+                                    grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                                    id-do-caso={idDoCaso}
+                                    amenidades-dos-hoteis={amenidadesDosHoteis}
+                                    amenidades-dos-quartos={amenidadesDosQuartos}
+                                    hoteis={hoteis}
+                                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                    >
+                                </c-filtro-listagem-de-hoteis>
+                            </div>
+                            <hr/>
+                            <br/>
+                        </template>
+                        <template if:true={exibirTelaDeDetalhesDoHotel}>
                             <hr>
 
                             <div style="margin-left: 5px;">
@@ -41,26 +74,17 @@
                             </lightning-accordion>
                         </template>
                     </lightning-layout-item>
-                    <lightning-layout-item size="7" small-device-size="8" medium-device-size="10" large-device-size="10" class="slds-p-around_x-large" style="padding-top: 0px;">
-                        <div if:true={exibirBotoesDeVoltarEAvancar} class="container-botoes">
-                            <div class="circle botaoVoltar" onclick={handleVoltarClick}>
-                                <lightning-icon icon-name="utility:left" size="small"></lightning-icon>
-                            </div>
-                            <div class="circle botaoAvancar circle-disabled" onclick={handleAvancarClick}>
-                                <lightning-icon icon-name="utility:right" size="small"></lightning-icon>
-                            </div>
-                        </div>
-
-                        <template if:true={exibirListagemDeHoteis}>
+                    <lightning-layout-item size="7" small-device-size="8" medium-device-size="9" large-device-size="10" class="slds-p-around_x-large" style="padding-top: 0px;">
+                        <template if:true={exibirTelaDeListagemDeHoteis}>
                             <c-listar-hoteis-omnibees 
                             hoteis={hoteis}
                             informacoes-de-paginacao={informacoesDePaginacao}
                             ondetalhesdohotel={verQuartosDoHotelHandler}
                             grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
-                            > 
-                        </c-listar-hoteis-omnibees>
+                            onhoteisemexibicao={hoteisemexibicaoListener}> 
+                            </c-listar-hoteis-omnibees>
                         </template>
-                        <template if:true={exibirDetalhesDoHotel}>
+                        <template if:true={exibirTelaDeDetalhesDoHotel}>
                             <c-detalhes-do-hotel-omnibees hotel={hotel} 
                                 informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}
                                 campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
@@ -89,25 +113,6 @@
 
     <!-- Versao Mobile -->
     <template if:true={isMobile}>
-        <!-- <div if:true={exibirListagem} class="slds-p-bottom_small">
-            <lightning-card onclick={exibirListagemClick}>
-                <lightning-layout multiple-rows class="slds-p-horizontal_small">
-                    <lightning-layout-item size="12" class="slds-p-bottom_small">
-                        <h2>
-                            <lightning-icon size="small" class="iconeDestino" icon-name="utility:checkin"></lightning-icon>&nbsp;
-                            <b>{nomeLocal}</b>
-                        </h2>
-                    </lightning-layout-item>
-                    <lightning-layout-item size="12">
-                        <lightning-icon size="small" class="iconeData" icon-name="utility:event"></lightning-icon>&nbsp;
-                        {checkin}&nbsp;&nbsp;-&nbsp;&nbsp;{checkout}
-                    </lightning-layout-item>
-                </lightning-layout>
-            </lightning-card>
-        </div> -->
-        <!-- <template if:false={exibirListagem}>
-
-        </template> -->
         <lightning-card>
             <div class="slds-p-around_x-large">
                 <c-formulario-de-pesquisa-omnibees 
@@ -121,20 +126,33 @@
                 </c-formulario-de-pesquisa-omnibees>
             </div>
         </lightning-card>
-        <div if:true={exibirBotoesDeVoltarEAvancar} class="slds-p-around_small container-botoes-cel">
-            <div class="container-botoes">
-                <div class="circle botaoVoltar" onclick={handleVoltarClick}>
-                    <lightning-icon icon-name="utility:left" size="small"></lightning-icon>
-                </div>
-                <div class="circle botaoAvancar circle-disabled" onclick={handleAvancarClick}>
-                    <lightning-icon icon-name="utility:right" size="small"></lightning-icon>
-                </div>
-            </div>
-        </div>
-        <template if:true={exibirListagemDeHoteis}>
+        <template if:true={exibirTelaDeListagemDeHoteis}>
             <div class="slds-p-top_small">
                 <lightning-card>
                     <lightning-layout multiple-rows>
+                        <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center slds-p-bottom_small">
+                            <button class="slds-button filtro" title="filtros"
+                                    onclick={filtrosOnClick}>
+                                    <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
+                                    <p class="ytp-button-title right">Filtrar</p>
+                            </button>
+                            <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                        onclick={limparFiltros}>
+                                <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                <p class="ytp-button-title right">Limpar Filtros</p>
+                            </button>
+                        </div>
+                        <div style="margin-left: 5px;" class="slds-p-bottom_small">
+                            <c-filtro-listagem-de-hoteis 
+                                id-do-caso={idDoCaso}
+                                amenidades-dos-hoteis={amenidadesDosHoteis}
+                                amenidades-dos-quartos={amenidadesDosQuartos}
+                                hoteis={hoteis}
+                                grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                mostrarfiltros={mostrarFiltros}>
+                            </c-filtro-listagem-de-hoteis>
+                        </div>
                         <div class="slds-grid slds-wrap">
                             <lightning-layout-item size="12" class="slds-col slds-var-p-around_small slds-grid slds-wrap listagemHoteis">
                                 <c-listar-hoteis-omnibees 
@@ -142,7 +160,8 @@
                                     hoteis={hoteis} 
                                     informacoes-de-paginacao={informacoesDePaginacao}
                                     grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
-                                    ondetalhesdohotel={verQuartosDoHotelHandler}> 
+                                    ondetalhesdohotel={verQuartosDoHotelHandler}
+                                    onhoteisemexibicao={hoteisemexibicaoListener}> 
                                 </c-listar-hoteis-omnibees>
                             </lightning-layout-item>
                         </div>
@@ -150,7 +169,7 @@
                 </lightning-card>
             </div>
         </template>
-        <template if:true={exibirDetalhesDoHotel}>
+        <template if:true={exibirTelaDeDetalhesDoHotel}>
             <div class="slds-p-top_small">
                 <lightning-card>
                     <lightning-layout multiple-rows>

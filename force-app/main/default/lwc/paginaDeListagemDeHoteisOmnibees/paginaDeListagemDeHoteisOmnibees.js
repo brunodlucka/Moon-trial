@@ -1,10 +1,20 @@
-import { api, LightningElement  } from 'lwc';
+import { api, LightningElement, track  } from 'lwc';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import { converterParaFormatoBrasileiro } from 'c/utils';
 
 import CarecteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
 
+const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
+const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
+
+const CRUMB_SELECAO_QUARTOS_LABEL = 'Seleção de quartos';
+const CRUMB_SELECAO_QUARTOS_NAME = 'SELECIONAR_QUARTOS';
+const CRUMB_LISTAGEM_HOTEIS_LABEL = 'Lista de hotéis';
+const CRUMB_LISTAGEM_HOTEIS_NAME = 'LISTAGEM_HOTEL';
 export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
+    tela = null;
+
+    @track crumbNavigation = [];
 
     @api idDoCaso;
     @api mostrarFiltros = false;
@@ -14,10 +24,12 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
     @api acao;
     @api amenidadesDosHoteis;
     @api amenidadesDosQuartos;
-    @api grupoDeFiltrosSelecionados;
+    
+    grupoDeFiltrosSelecionados = {};
 
     carregandoQuartos
     quartos = [];
+    hoteis = [];
     hotel = {};
     informacoesAdicionaisDoHotel = {};
     exibirListagem = false;
@@ -29,21 +41,9 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
     label = {
         CarecteristicasHotel
     };
-
-    _hoteis;
-    _camposParaPreenchimentoAutomaticoPesquisa;
-
+    
     @api
     camposParaPreenchimentoAutomaticoPesquisa;
-
-    @api
-    get hoteis() {
-        return this._hoteis;
-    }
-
-    set hoteis(value) {
-        this._hoteis = value;
-    }
 
     get checkin() {
         return converterParaFormatoBrasileiro(this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente);
@@ -61,45 +61,131 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
         return FORM_FACTOR === 'Small';
     }
 
-    get exibirListagemDeHoteis() {
-        return this.informacoesDePaginacao && !this.exibirDetalhesDoHotel;
+    get exibirTelaDeListagemDeHoteis() {
+        return this.tela === TELA_LISTAGEM_DE_HOTEIS;
     }
 
-    get exibirBotoesDeVoltarEAvancar() {
-        return this.hotel.hotelCode;
+    get exibirTelaDeDetalhesDoHotel() {
+        return this.tela === TELA_DETALHES_DO_HOTEL;
     }
 
     connectedCallback() {
-        try {
-            let dataDeCheckInAutomaticamente = new Date(new Date().getTime()+(30*24*60*60*1000));
-            let dataDeCheckOutAutomaticamente = new Date(new Date().getTime()+(37*24*60*60*1000));
-            let limiteDeCheckInMinAutomaticamente = new Date();
+        this.preencherFiltroPesquisaInicial();
+        this.breadCrumbHome();
+        this.grupoDeFiltrosSelecionados.hoteis = [];
+    }
+
+    definirAcao(acao) {
+        this.acao = acao;
+    }
+
+    definirInformacoesDePaginacao(informacoesDePaginacao) {
+        this.informacoesDePaginacao = informacoesDePaginacao;
+    }
+
+    definirNumeroDaPaginaAtual(numeroDaPagina) {
+        this.numeroDaPagina = numeroDaPagina;
+    }
+
+    definirAmenidadesDosHoteis(amenidadesDosHoteis) {
+        this.amenidadesDosHoteis = amenidadesDosHoteis;
+    }
+
+    definirAmenidadesDosQuartos(amenidadesDosQuartos) {
+        this.amenidadesDosQuartos = amenidadesDosQuartos;
+    }
+
+    definirCategoriasSelecionadas(categoriasSelecionadas){
+        this.grupoDeFiltrosSelecionados.categoriasSelecionadas = categoriasSelecionadas
+    }
+
+    definirAmenidadesDosHoteisSelecionadas(amenidadesHotelSelecionadas){
+        this.grupoDeFiltrosSelecionados.amenidadesHotelSelecionadas = amenidadesHotelSelecionadas
+    }
+
+    definirAmenidadesDosQuartosSelecionadas(amenidadesQuartoSelecionadas) {
+        this.grupoDeFiltrosSelecionados.amenidadesQuartoSelecionadas = amenidadesQuartoSelecionadas
+    }
+
+    definirRegimesDeAlimentacaoSelecionados(regimesDeAlimentacaoSelecionados){
+        this.grupoDeFiltrosSelecionados.regimesDeAlimentacaoSelecionados = regimesDeAlimentacaoSelecionados
+    }
+
+    definirTela(tela) {
+        this.tela = tela;
+    }
+
+    breadCrumbHome(){
+        this.adicionarCrumbNavigation(CRUMB_LISTAGEM_HOTEIS_LABEL, CRUMB_LISTAGEM_HOTEIS_NAME);
+    }
+
+    adicionarCrumbNavigation(label, name){
+        this.crumbNavigation.push({label:label, name:name, index:this.crumbNavigation.length});
+    }
+
+    adicionarCrumb(){
+        if(this.crumbNavigation.length === 1){
+            this.adicionarCrumbNavigation(CRUMB_SELECAO_QUARTOS_LABEL, CRUMB_SELECAO_QUARTOS_NAME);
+        }
+    }
+
+    removeCrumb(indiceInicial) {
+        if(indiceInicial != -1){
+            this.crumbNavigation.splice(indiceInicial);
+        }
+    }
+
+    mostrarCrumbSelecionado(event){
+        const name = event.currentTarget.name;
+        event.preventDefault();
+
+        let crumbEncontrado = this.crumbNavigation.find(crumb => crumb.name == name);
+        this.crumbNavigation = [...this.crumbNavigation.filter(crumb => crumb.index <= crumbEncontrado.index)];
+    }
+
+    handleCrumbNavigationClicado(event){
+        const name = event.target.name;
+        event.preventDefault();
+
+        this.mostrarCrumbSelecionado(event);
+        this.navegarPara(name);
+    }
+
+    navegarPara(crumbSelecionado) {
+        if (crumbSelecionado === CRUMB_LISTAGEM_HOTEIS_NAME) {
+            this.hoteis = this.grupoDeFiltrosSelecionados.hoteis;
+            this.definirTela(TELA_LISTAGEM_DE_HOTEIS);
+            this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_SELECAO_QUARTOS_NAME));
+        }
+    }
     
-            this.camposParaPreenchimentoAutomaticoPesquisa = {
-                hotelPreenchidoAutomaticamente: {
-                    cidadeId: '6712713',
-                    estadoId: '5906543',
-                    paisId: '40',
-                    tipoRegistro: 'Cidades',
-                    nome: 'Rio De Janeiro'
-                },
-                hospedesAutomaticamente: [
-                    {
-                        adulto: 2,  
-                        adultos: 2,
-                        number: 1,
-                        crianca: 0,
-                        criancas: []
-                    }
-                ],
-                dataDeCheckInAutomaticamente,
-                dataDeCheckOutAutomaticamente,
-                limiteDeCheckInMinAutomaticamente,
-                site: true,
-                renderizou: false
-            }
-        } catch (erro) {
-            toastErro("Erro innesperado", this, erro);
+    preencherFiltroPesquisaInicial() {
+        let dataDeCheckInAutomaticamente = new Date(new Date().getTime()+(30*24*60*60*1000));
+        let dataDeCheckOutAutomaticamente = new Date(new Date().getTime()+(37*24*60*60*1000));
+        let limiteDeCheckInMinAutomaticamente = new Date();
+
+        this.camposParaPreenchimentoAutomaticoPesquisa = {
+            hotelPreenchidoAutomaticamente: {
+                cidadeId: '6712713',
+                estadoId: '5906543',
+                paisId: '40',
+                tipoRegistro: 'Cidades',
+                nome: 'Rio De Janeiro'
+            },
+            hospedesAutomaticamente: [
+                {
+                    adulto: 2,  
+                    adultos: 2,
+                    number: 1,
+                    crianca: 0,
+                    criancas: []
+                }
+            ],
+            dataDeCheckInAutomaticamente,
+            dataDeCheckOutAutomaticamente,
+            limiteDeCheckInMinAutomaticamente,
+            site: true,
+            renderizou: false
         }
     }
 
@@ -112,42 +198,37 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
     }
 
     hoteisencontrados(event) {
-        this.hoteis = event.detail.hoteis;
-        this.acao = event.detail.acao;
-        this.informacoesDePaginacao = event.detail.informacoesDePaginacao;
+        const detalhesDoEvento = event.detail;
+
+        this.definirHoteis(detalhesDoEvento.hoteis);
+        this.definirAcao(detalhesDoEvento.acao);
+        this.definirAmenidadesDosHoteis(detalhesDoEvento.amenidadesDosHoteis);
+        this.definirAmenidadesDosQuartos(detalhesDoEvento.amenidadesDosQuartos);
+        this.definirInformacoesDePaginacao(detalhesDoEvento.informacoesDePaginacao);
+        this.definirNumeroDaPaginaAtual(detalhesDoEvento.numeroDaPagina);
+
+        /* FILTROS */
+        this.definirCategoriasSelecionadas(detalhesDoEvento.categoriasSelecionadas);
+        this.definirAmenidadesDosHoteisSelecionadas(detalhesDoEvento.amenidadesHotelSelecionadas);
+        this.definirAmenidadesDosQuartosSelecionadas(detalhesDoEvento.amenidadesQuartoSelecionadas);
+        this.definirRegimesDeAlimentacaoSelecionados(detalhesDoEvento.regimesDeAlimentacaoSelecionados);
+
         this.hotel = {};
-        this.exibirDetalhesDoHotel = false;
-        // this.exibirListagem = true;
-        // this.camposParaPreenchimentoAutomaticoPesquisa.renderizou = true;
-        // this.camposParaPreenchimentoAutomaticoPesquisa.hotelPreenchidoAutomaticamente = event.detail.destino;
-        // this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckInAutomaticamente = event.detail.dataDeCheckIn;
-        // this.camposParaPreenchimentoAutomaticoPesquisa.dataDeCheckOutAutomaticamente = event.detail.dataDeCheckOut;
-
-        // let hospedesAux = [];
-
-        // event.detail.quartos.forEach((reserva, index) => {
-        //     let reservaAux = {
-        //         adulto: reserva.adultos,
-        //         adultos: reserva.adultos,
-        //         number: index + 1,
-        //         crianca: reserva.criancas.length,
-        //         criancas: []
-        //     };
-            
-        //     reserva.criancas.forEach((crianca, index) => {
-        //         let criancaAux = {};
-        //         criancaAux.numero = crianca.numero;
-        //         criancaAux.idade = crianca.idade;
-        //         reservaAux.criancas.push(criancaAux);
-        //     });
-
-        //     hospedesAux.push(reservaAux);
-        // });
-
-        // this.camposParaPreenchimentoAutomaticoPesquisa.hospedesAutomaticamente = hospedesAux;
-        
+        this.definirTela(TELA_LISTAGEM_DE_HOTEIS);        
 
         this.template.querySelector('c-listar-hoteis-omnibees').redefinirAcao(this.acao);
+    }
+
+    definirHoteis(hoteis) {
+        this.hoteis = hoteis;
+
+        if(this.grupoDeFiltrosSelecionados.hoteis.length == 0) {
+            this.grupoDeFiltrosSelecionados.hoteis = hoteis;
+        }
+    }
+
+    hoteisemexibicaoListener(event) {
+        this.grupoDeFiltrosSelecionados.hoteis = event.detail;
     }
 
     eventoDeUltimaPaginaHandler(event) {
@@ -165,7 +246,8 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
     }
 
     lancarEventoDeDetalhesDoHotel() {
-        this.exibirDetalhesDoHotel = true;
+        this.definirTela(TELA_DETALHES_DO_HOTEL);
+        this.adicionarCrumb();
 
         const hotel = this.hotel;
         const informacoesAdicionaisDoHotel = this.informacoesAdicionaisDoHotel;
@@ -176,10 +258,6 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
                 informacoesAdicionaisDoHotel,
             },
         }));
-
-        if (this.hotel.hotelCode) {
-            this.habilitaBotaoVoltar();
-        }
     }
 
     limparFiltros() {
@@ -198,46 +276,5 @@ export default class PaginaDeListagemDeHoteisOmnibees extends LightningElement {
             this.activeSectionsMessage =
                 'Open sections: ' + openSections.join(', ');
         }
-    }
-
-    handleVoltarClick(event) {
-        this.checkBotaoDesabilitado(event);
-        this.habilitaBotaoAvancar();
-        this.exibirDetalhesDoHotel = false;
-    }
-
-    handleAvancarClick(event) {
-        this.checkBotaoDesabilitado(event);
-        this.habilitaBotaoVoltar();
-        this.exibirDetalhesDoHotel = true;
-    }
-
-    checkBotaoDesabilitado(event) {
-        const botaoClicado = event.target;
-        const possuiClasseDisabled = botaoClicado.classList.contains('circle-disabled');
-
-        if (possuiClasseDisabled) {
-            return;
-        }
-    }
-
-    habilitaBotaoVoltar() {
-        this.template.querySelectorAll('.botaoVoltar').forEach((botao) => {
-            botao.classList.remove('circle-disabled');
-        });
-        
-        this.template.querySelectorAll('.botaoAvancar').forEach((botao) => {
-            botao.classList.add('circle-disabled');
-        });
-    }
-
-    habilitaBotaoAvancar() {
-        this.template.querySelectorAll('.botaoVoltar').forEach((botao) => {
-            botao.classList.add('circle-disabled');
-        });
-        
-        this.template.querySelectorAll('.botaoAvancar').forEach((botao) => {
-            botao.classList.remove('circle-disabled');
-        });
     }
 }

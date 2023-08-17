@@ -82,10 +82,14 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             //     });
             // });
         } catch (erro) {
+            console.error(erro);
+            console.error(JSON.stringify(erro));
             toastErro("Erro innesperado", this, erro);
         }
     }
     renderedCallback() {
+        this.definirBordaEntreColunas();
+
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
@@ -478,8 +482,23 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         });
      }
 
-     botaoFacaSuaAssinaturaClick() {
+    botaoFacaSuaAssinaturaClick() {
         const novaAbaUrl = 'https://www.viagensmontreal.com/faca-parte';
         window.open(novaAbaUrl, '_blank');        
+    }
+
+    definirBordaEntreColunas() {
+        this.template.querySelectorAll('.colunaEsquerda').forEach((colunaEsquerda, index) => {
+            const colunaDireita = this.template.querySelectorAll('.colunaDireita')[index];
+
+            const alturaColunaEsquerda = colunaEsquerda.clientHeight;
+            const alturaColunaDireita = colunaDireita.clientHeight;
+
+            if (alturaColunaEsquerda >= alturaColunaDireita) {
+                colunaEsquerda.classList.add('divListaColunaEsquerda');
+            } else {
+                colunaDireita.classList.add('divListaColunaDireita');
+            }
+        });
     }
 }

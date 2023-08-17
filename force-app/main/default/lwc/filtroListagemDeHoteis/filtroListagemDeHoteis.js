@@ -30,6 +30,8 @@ export default class FiltroListagemDeHoteis extends LightningElement {
     amenidadesDosHoteisAExibir;
     amenidadesDosQuartosAExibir;
 
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+
     @api grupoDeFiltrosSelecionados;
     marcouFiltrosSelecionados = false;
 
@@ -64,6 +66,10 @@ export default class FiltroListagemDeHoteis extends LightningElement {
 
     @wire(MessageContext)
     messageContext;
+
+    get paginaAbertaPeloSite() {
+        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
+    }
 
     connectedCallback() {
         try {

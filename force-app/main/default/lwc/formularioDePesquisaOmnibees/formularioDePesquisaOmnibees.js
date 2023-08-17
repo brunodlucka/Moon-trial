@@ -56,6 +56,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     @wire(MessageContext)
     messageContext;
 
+    get paginaAbertaPeloSite() {
+        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
+    }
 
     connectedCallback() {
         this.camposAutomatico();

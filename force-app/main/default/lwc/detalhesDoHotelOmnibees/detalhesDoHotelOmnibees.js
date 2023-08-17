@@ -15,10 +15,6 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
 
     @api camposParaPreenchimentoAutomaticoPesquisa;
 
-    get obterStyleDoTopoDaPagina() {
-        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site ? 'padding-top: 20px;' : '';
-    }
-
     get paginaAbertaPeloSite() {
         return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
     }

@@ -1,3 +1,7 @@
+.fonte-bread-crumb {
+    font-size: 16px;
+}
+
 .pesquisarHotel{
     font-weight: 700;
     font-size: 20px;
@@ -73,8 +77,15 @@
     }
 }
 
-@media (min-width: 64em) {
-    .menuLateral {
-        width: 216px;
+.menuLateral {
+    width: 216px;
+}
+
+@media screen and (max-width: 775px){
+    .divSelecionarQuartos{
+        padding-left: 0px;
+    }
+    .fonte-bread-crumb {
+        font-size: 14px;
     }
 }
