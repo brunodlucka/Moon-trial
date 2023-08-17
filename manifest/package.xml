@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CriarAssinaturaSAPScheduler</members>
-		<members>CriarAssinaturaSAPSchedulerTest</members>
-		<members>GerarParcelaSAPScheduler</members>
-		<members>GerarParcelaSAPSchedulerTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<name>ApexClass</name>
+		<members>detalhesDoHotelOmnibees</members>
+		<members>filtroListagemDeHoteis</members>
+		<members>formularioDePesquisaOmnibees</members>
+		<members>listagemDeQuartosOmnibees</members>
+		<members>listarHoteisOmnibees</members>
+		<members>mosaicoImagens</members>
+		<members>paginaDeListagemDeHoteisOmnibees</members>
+		<members>selecionarQuartosOmnibees</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>LightningCalendarOmnibeesOverride</members>
+		<members>LogoMontrealTranspVermelho</members>
+		<name>StaticResource</name>
 	</types>
 	<version>55.0</version>
 </Package>

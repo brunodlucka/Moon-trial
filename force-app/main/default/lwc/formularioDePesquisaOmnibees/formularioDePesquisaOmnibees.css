@@ -1,5 +1,13 @@
-:host {
+/* :host {
     position: relative;
+} */
+.spinnerHolder{
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+    width: 55px;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 .assinaturasReservas {
@@ -68,6 +76,20 @@
 .inputDestino {
     border-radius: 3px;
     border-color: #BF0000;
+}
+
+/* Define um estilo para a div container */
+.containerFiltro {
+    display: flex; /* Torna os elementos filhos flexíveis */
+    flex-direction: column; /* Os elementos ficarão em coluna (um embaixo do outro) */
+    justify-content: center; /* Espaço entre os elementos */
+    align-items: center;
+}
+  
+/* Estilo para os elementos */
+.elementoFiltro {
+    flex: 1; /* Ocupa espaço igualmente dentro da div container */
+    width: 40vh;
 }
 
 @media screen and (max-width: 1200px) and (min-width: 1000px) {
