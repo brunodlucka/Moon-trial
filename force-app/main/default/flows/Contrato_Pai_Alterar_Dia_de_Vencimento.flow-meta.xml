@@ -138,7 +138,7 @@
     <assignments>
         <name>X6_Dias_de_processamento</name>
         <label>6 Dias de processamento</label>
-        <locationX>1375</locationX>
+        <locationX>1437</locationX>
         <locationY>833</locationY>
         <assignmentItems>
             <assignToReference>Dias_de_processamento</assignToReference>
@@ -347,6 +347,8 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>Alteração - 17/08/23 - André Pereira
+Alteração realizada no fluxo para modificar o comportamento do fluxo de alteração de dia de vencimento para atenuar as eventuais dúvidas dos usuários quanto à diferença entre dia de envio ao banco e dia de cobrança. A partir dessa alteração, quando se tratar de Débito Bancário, será adicionado ao dia de vencimento os dias de processamento de cada banco.</description>
     <environments>Default</environments>
     <formulas>
         <name>checaPrazoDeAlteracao</name>
