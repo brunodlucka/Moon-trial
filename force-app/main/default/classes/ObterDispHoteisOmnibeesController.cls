@@ -8,20 +8,22 @@ public without sharing class ObterDispHoteisOmnibeesController {
     public static DisponibilidadeDeHoteisDTO executar (Requisicao requisicao, String idCaso) {
         try {
             DisponibilidadeHoteisMapper mapeador = new DisponibilidadeHoteisMapper();
+            requisicao.temPlanoDuplo = false;
 
             Id contaId = obterIdDaConta(idCaso);
 
-            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
-            if(contratoPai == null) {
-                return mapeador.definirErro(CONTRATO_INATIVO_OU_CANCELADO);
-            }
-
-            requisicao.temPlanoDuplo = false;
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
-            for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas) {
-                if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo')) {
-                    requisicao.temPlanoDuplo = true;
-                    break;
+            if (contaId != null) {
+                Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(contaId);
+                if(contratoPai == null) {
+                    return mapeador.definirErro(CONTRATO_INATIVO_OU_CANCELADO);
+                }
+                
+                List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountId(contaId);
+                for(SBQQ__Subscription__c assinatura: listaAssinaturasAtivas) {
+                    if(assinatura.SBQQ__ProductName__c.containsIgnoreCase('Duplo')) {
+                        requisicao.temPlanoDuplo = true;
+                        break;
+                    }
                 }
             }
 
