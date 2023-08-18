@@ -19,5 +19,9 @@
 		<members>Pagina_de_registro_Administracao_de_assuntos_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c-Layout de página - Administração de assuntos - Padrão</members>
+		<name>Layout</name>
+	</types>
 	<version>55.0</version>
 </Package>
