@@ -1,25 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Administracao_de_Assuntos__c.Ativo__c</members>
-		<members>Administracao_de_Assuntos__c.Categoria__c</members>
-		<members>Administracao_de_Assuntos__c.Direito__c</members>
-		<members>Administracao_de_Assuntos__c.Envio_de_email__c</members>
-		<members>Administracao_de_Assuntos__c.Fila__c</members>
-		<members>Administracao_de_Assuntos__c.Id_externo__c</members>
-		<members>Administracao_de_Assuntos__c.Nivel_de_atendimento__c</members>
-		<members>Administracao_de_Assuntos__c.Segmentacao_URA__c</members>
-		<members>Administracao_de_Assuntos__c.Status_inicial__c</members>
-		<members>Administracao_de_Assuntos__c.Tema__c</members>
-		<members>Administracao_de_Assuntos__c.Tipo_de_registro__c</members>
-		<members>Administracao_de_Assuntos__c.Tipo_do_Webhook__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_de_assuntos_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
 		<members>Administracao_de_Assuntos__c-Layout de página - Administração de assuntos - Padrão</members>
 		<name>Layout</name>
 	</types>
