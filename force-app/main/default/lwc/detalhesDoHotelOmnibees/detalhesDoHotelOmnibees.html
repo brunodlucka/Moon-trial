@@ -1,7 +1,7 @@
 <template>
     <lightning-layout multiple-rows>
 
-        <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10" 
+        <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="10" 
         class="slds-p-bottom_x-small">
 
             <lightning-layout multiple-rows>
@@ -24,17 +24,38 @@
                     <span>Entrada a partir das {horarioCheckInFormatado} e saída até às {horarioCheckOutFormatado}</span>
                 </lightning-layout-item>
 
+                
+                <lightning-layout-item size="12" class="slds-p-bottom_xx-small slds-p-top_xx-small">
+                    <template if:true={paginaAbertaPeloSite}>
+                        <div>
+                            <button name="facaSuaAssinatura" title="FAÇA SUA ASSINATURA"
+                                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small slds-show_medium slds-hide_large"
+                                onclick={handleFacaSuaAssinaturaClick}>
+                                FAÇA SUA ASSINATURA
+                            </button>
+                        </div>
+                    </template>
+                </lightning-layout-item>    
             </lightning-layout>
-
         </lightning-layout-item>
 
         <lightning-layout-item size="12" small-device-size="12" medium-device-size="2" large-device-size="2" 
         class="slds-align_absolute-center slds-show_medium">
+        <template if:false={paginaAbertaPeloSite}>
             <button name="selecionarQuartos" title="SELECIONAR QUARTOS"
-                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small slds-show_medium"
+                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small slds-show_large"
                 onclick={handleSelecionarQuartosClick}>
                 SELECIONAR QUARTOS
             </button>
+        </template>
+        <template if:true={paginaAbertaPeloSite}>
+            <button name="facaSuaAssinatura" title="FAÇA SUA ASSINATURA"
+                class="botao-selecionar-quartos slds-button slds-button_destructive slds-p-around_xx-small slds-show_large"
+                onclick={handleFacaSuaAssinaturaClick}>
+                FAÇA SUA ASSINATURA
+            </button>
+        </template>
+
         </lightning-layout-item>
 
         <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12">

@@ -56,11 +56,20 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     @wire(MessageContext)
     messageContext;
 
+    get paginaAbertaPeloSite() {
+        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
+    }
 
     connectedCallback() {
         this.camposAutomatico();
         this.inscreverNoCanalDeMensagemDoScrollInifito();
         this.inscreverNoCanalDeMensagemDeFiltros();
+
+        if (this.camposParaPreenchimentoAutomaticoPesquisa && 
+            this.camposParaPreenchimentoAutomaticoPesquisa.site && 
+            !this.camposParaPreenchimentoAutomaticoPesquisa.renderizou) {
+                this.botaoPesquisarFoiClicado();
+        }
     }
 
     get codigoDaCidade() {

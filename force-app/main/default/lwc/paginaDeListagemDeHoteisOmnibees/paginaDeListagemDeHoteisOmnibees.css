@@ -1,0 +1,91 @@
+.fonte-bread-crumb {
+    font-size: 16px;
+}
+
+.pesquisarHotel{
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.botaoLimpaFiltro, .filtro {
+    /* width: 65%; */
+    /* width: -webkit-fill-available;
+    background-color: #BF0000; */
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #BF0000;
+}
+
+.listagemHoteis {
+    padding-top: 0px;
+}
+
+/* .botaoLimpaFiltro:hover {
+    background-color: #9b0101;
+} */
+
+.buttonIconLimpaFiltro, .buttonFiltro {
+    --sds-c-icon-color-foreground-default: #BF0000;
+    padding-right: 5px;
+}
+
+.iconeDestino, .iconeData {
+    --sds-c-icon-color-foreground-default: #BF0000;
+}
+
+.listaAmenidadesHotel {
+    color:#BF0000;
+}
+
+.labelAccordion {
+    zoom: 90%;
+}
+
+.container-botoes-cel {
+    display: flex;
+    justify-content: center;
+}
+
+.container-botoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100px;
+}
+
+.circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #BF0000;
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: white;
+}
+
+.circle-disabled {
+    background-color: lightgray;
+    --sds-c-icon-color-foreground-default: #808080;
+    cursor: not-allowed;
+}
+
+@media (min-width: 1031px) and (max-width: 1220px) {
+    .labelAccordion {
+        zoom: 75%;
+    }
+}
+
+.menuLateral {
+    width: 216px;
+}
+
+@media screen and (max-width: 775px){
+    .divSelecionarQuartos{
+        padding-left: 0px;
+    }
+    .fonte-bread-crumb {
+        font-size: 14px;
+    }
+}
