@@ -5,10 +5,10 @@
 Indica a faixa de renda do titular da conta. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.</description>
     <externalId>false</externalId>
     <label>Faixa de renda</label>
-    <length>255</length>
+    <precision>18</precision>
     <required>false</required>
+    <scale>2</scale>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
-    <type>Text</type>
-    <unique>false</unique>
+    <type>Currency</type>
 </CustomField>
