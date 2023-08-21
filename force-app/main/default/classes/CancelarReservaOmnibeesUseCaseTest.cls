@@ -307,7 +307,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
     public class CancelarReservaOmnibeesCalloutStub implements CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesCallout {
 
-        public CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros parametrosCancelamento) {
+        public CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametrosCancelamento) {
             return new CancelarReservaOmnibeesResponseStub();
         }
 
@@ -321,7 +321,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
     public class ErroAoCancelarReservaOmnibeesCalloutStub implements CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesCallout {
 
-        public CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesCallout.ICancelarReservaOmnibeesParametros parametrosCancelamento) {
+        public CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse cancelar(CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametrosCancelamento) {
             return new ErroAoCancelarReservaOmnibeesResponseStub();
         }
 

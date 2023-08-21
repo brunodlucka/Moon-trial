@@ -8,7 +8,7 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
         this.log = log;
     }
 
-    public SendHotelResCancelResponse cancelar(ICancelarReservaOmnibeesParametros parametros) {
+    public SendHotelResCancelResponse cancelar(CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros) {
 
         SendHotelResCancelRequest requisicao = new CancelarReservaRequestConverter(parametros).converter();
 
@@ -31,8 +31,6 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
     public class SendHotelResCancelRequest extends RequisicaoOmnibees {
         public List<UniqueID> UniqueID { get; set; }
         public Verification Verification { get; set; }
-        public String CancelType { get;set; }
-        public List<Segment> Segment { get;set; }
     }
 
     public class UniqueID {
@@ -54,15 +52,10 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
         public Datetime End_x { get; set; }
     }
 
-    public class Segment {
-        public String ItinSegNbr { get;set; }
-        public String Status { get;set; }
-    }
-
     private class CancelarReservaRequestConverter {
-        ICancelarReservaOmnibeesParametros parametros;
+        CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros;
 
-        public CancelarReservaRequestConverter(ICancelarReservaOmnibeesParametros parametros) {
+        public CancelarReservaRequestConverter(CancelarReservaOmnibeesUseCase.ParametrosCancelamento parametros) {
             this.parametros = parametros;
         }
 
@@ -82,12 +75,6 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
             sendHotelResCancelRequest.Verification = verification;
 
             sendHotelResCancelRequest.UniqueID = uniqueIDs;
-
-            // utilizado pelo processo de cancelamento de quarto
-            if (this.parametros instanceof CancelarQuartoOmnibeesUseCase.ParametrosProcesso) {
-                sendHotelResCancelRequest.CancelType = 'CancelRoom';
-                sendHotelResCancelRequest.Segment = criarListaDeSegmentos();
-            }
 
             return sendHotelResCancelRequest;
         }
@@ -112,19 +99,6 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
             reservationTimeSpan.End_x = this.parametros.obterDataDeCheckOut();
 
             return reservationTimeSpan;
-        }
-
-        private List<Segment> criarListaDeSegmentos() {
-            List<Segment> segments = new List<Segment>();
-
-            for (String indexNumber : this.parametros.obterIndexNumbers()) {
-                Segment segment = new Segment();
-                segment.ItinSegNbr = indexNumber;
-                segment.Status = 'Cancelled';
-                segments.add(segment);
-            }
-
-            return segments;
         }
     }
 
@@ -164,13 +138,5 @@ public class CancelarReservaOmnibeesCallout extends BaseCallOut implements Cance
 
     public class Warning {
         public String ShortText { get; set; }
-    }
-
-    public interface ICancelarReservaOmnibeesParametros {
-        String obterNumeroDaReserva();
-        Integer obterCodigoDoHotel();
-        Datetime obterDataDeCheckIn();
-        Datetime obterDataDeCheckOut();
-        List<String> obterIndexNumbers();
     }
 }

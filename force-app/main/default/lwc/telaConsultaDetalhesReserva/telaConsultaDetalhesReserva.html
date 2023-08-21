@@ -590,7 +590,7 @@
 
     <!-- Modais -->
     <template if:true={modalAlterarReservaIsOpen}>
-         <c-modal-alterar-reserva onmodalevt={fechaModais} erro={erroAlteracao} resgate={resgate}></c-modal-alterar-reserva>
+         <c-modal-alterar-reserva onmodalevt={fechaModais} erro={erroAlteracao}></c-modal-alterar-reserva>
     </template>
 
     <template if:true={modalEditarHospedesIsOpen}>
@@ -617,13 +617,4 @@
         </c-modal-cancelar-reserva>
     </template>
 
-    <template if:true={modalCancelarQuartoIsOpen}>
-        <c-modal-cancelar-quarto 
-            onbotaocancelarquartoevent={fechaModais}
-            onbotaofecharcancelarquartoevent={fecharModalDeCancelamento}
-            resgate={resgate} 
-            informacoes-da-reserva={parametrosEntradaAlterarReservas} 
-            quartos-selecionados={quartosSelecionados}>
-        </c-modal-cancelar-quarto>
-    </template>
 </template>
