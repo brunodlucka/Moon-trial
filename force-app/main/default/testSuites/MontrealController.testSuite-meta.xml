@@ -49,6 +49,7 @@
     <testClassName>GerenciaFaturaVindiControllerTest</testClassName>
     <testClassName>GerenciaTokenBotControllerTest</testClassName>
     <testClassName>HoteisOmnibeesControllerTest</testClassName>
+    <testClassName>InformacoesComplementaresControllerTest</testClassName>
     <testClassName>InformacoesTelaInicialControllerTest</testClassName>
     <testClassName>ObterAssCongelamentoControllerTest</testClassName>
     <testClassName>ObterAssinaturaIdsVindiControllerTest</testClassName>
@@ -67,5 +68,4 @@
     <testClassName>VerificaCarenciaConfirmaQuartoCTest</testClassName>
     <testClassName>VerificaHorarioComercialControllerTest</testClassName>
     <testClassName>VoucherReservaPdfControllerTest</testClassName>
-    <testClassName>InformacoesComplementaresControllerTest</testClassName>
 </ApexTestSuite>
