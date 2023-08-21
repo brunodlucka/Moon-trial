@@ -376,8 +376,6 @@ public class MarcarReservaOmnibeesUseCase
             entradaCriarItemDeResgate.definirPoliticaDeCancelamento(itemDeResgate.obterPoliticaDeCancelamento());	//DEFEITO 2431555 - Kaiser - 30/08/2022
             entradaCriarItemDeResgate.definirRegimeDeAlimentacao(itemDeResgate.obterRegimeDeAlimentacao());	//DEFEITO 2431555 - Kaiser - 30/08/2022
             entradaCriarItemDeResgate.definirExtrasIncluidos(itemDeResgate.obterExtrasIncluidos());
-            entradaCriarItemDeResgate.definirIndexNumber(itemDeResgate.obterIndexNumber());
-            entradaCriarItemDeResgate.definirValorConvertido(itemDeResgate.obterValorConvertido());
             
             lstItemDeResgate.add(entradaCriarItemDeResgate);
 

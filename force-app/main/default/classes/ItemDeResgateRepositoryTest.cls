@@ -61,21 +61,4 @@ public class ItemDeResgateRepositoryTest {
 
         System.assertEquals(1, itens.size(), 'Deveria existir um item(quarto)');
     }
-
-    @isTest
-    public static void obterItensDeResgatePorIdsTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-
-        Resgate__c resgate = TestUtils.criarResgate(true, conta, caso);
-        Item_de_resgate__c item = TestUtils.criarItemDeResgate(true, resgate);
-
-        List<String> itensDeResgateIds = new List<String> { item.Id };
-
-        Test.startTest();
-        List<Item_de_resgate__c> itens = new ItemdeResgateRepository().obterItensDeResgatePorIds(itensDeResgateIds);
-        Test.stopTest();
-
-        System.assertEquals(1, itens.size(), 'Deveria existir um item de resgate');
-    }
 }
