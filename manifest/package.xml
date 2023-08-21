@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Item_de_resgate__c.CNPJ__c</members>
-		<members>Item_de_resgate__c.Cidade__c</members>
-		<members>Item_de_resgate__c.Razao_Social__c</members>
-		<members>Item_de_resgate__c.UF__c</members>
-		<name>CustomField</name>
+		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
