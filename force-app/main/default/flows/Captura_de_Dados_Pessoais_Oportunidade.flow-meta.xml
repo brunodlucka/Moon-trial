@@ -395,6 +395,11 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
+        <name>URL_Contrato_Pai</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; {!Obter_Contrato_Pai.Id}</expression>
+    </formulas>
+    <formulas>
         <name>URL_Lista_de_oportunidades_relacionadas_a_conta</name>
         <dataType>String</dataType>
         <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340})) &amp; &quot;lightning/r/Account/&quot; &amp; {!obterConta.Id} &amp; &quot;/related/Opportunities/view&quot;</expression>
@@ -988,7 +993,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <allowPause>false</allowPause>
         <fields>
             <name>Cliente_Inadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(244, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;O cliente possui cobranças em aberto. Por esse motivo, a Oportunidade será perdida. Para visualizar o extrato de faturas, acesse a aba “Extrato de faturas” do&amp;nbsp;&lt;a href=&quot;https://montrealviagens--devalex.sandbox.lightning.force.com/lightning/r/Contrato_Pai__c/{!Obter_Contrato_Pai.Id}/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Contrato Pai&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(244, 0, 0); font-size: 16px;&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;O cliente possui cobranças em aberto. Por esse motivo, a Oportunidade será perdida. Para visualizar o extrato de faturas, acesse a aba “Consultar faturas” do&amp;nbsp;&lt;a href=&quot;{!URL_Contrato_Pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Contrato Pai&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
