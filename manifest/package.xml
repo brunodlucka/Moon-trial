@@ -4,5 +4,9 @@
 		<members>Administracao_de_Assuntos__c-Layout de página - Administração de assuntos - Padrão</members>
 		<name>Layout</name>
 	</types>
+	<types>
+		<members>Administracao_de_Assuntos__c</members>
+		<name>SharingRules</name>
+	</types>
 	<version>55.0</version>
 </Package>
