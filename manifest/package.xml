@@ -16,5 +16,10 @@
 		<members>Subscription_Integration_Event__e.SubscriptionId__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
+	</types>
 	<version>55.0</version>
 </Package>
