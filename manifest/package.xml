@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Item_de_resgate__c.CNPJ__c</members>
-		<members>Item_de_resgate__c.Cidade__c</members>
-		<members>Item_de_resgate__c.Razao_Social__c</members>
-		<members>Item_de_resgate__c.UF__c</members>
+		<members>InsereValorLiquidoContabilUseCase</members>
+		<members>InsereValorLiquidoContabilUseCaseTest</members>
+		<members>SBQQSubscriptionTriggerHandler</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>SBQQSubscriptionTrigger</members>
+		<members>Subscription_Integration_Handler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>SBQQ__Subscription__c.Valor_liquido_contabil__c</members>
+		<members>Subscription_Integration_Event__e.SubscriptionId__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>55.0</version>
