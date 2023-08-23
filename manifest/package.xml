@@ -1,24 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>VisitasTecnicas__c.LayoutCompactoVisitaTecnicaGeral</members>
-		<name>CompactLayout</name>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>PricebookEntryRepository</members>
+		<members>PricebookEntryRepositoryTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>VisitasTecnicas__c.DataDaVisita__c</members>
-		<members>VisitasTecnicas__c.GerenteDeContas__c</members>
-		<members>VisitasTecnicas__c.Hotel__c</members>
-		<members>VisitasTecnicas__c.Observacoes__c</members>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>SBQQ__QuoteLine__c.DocEntry_taxa_verif__c</members>
+		<members>SBQQ__QuoteLine__c.DocNum_taxa_verif__c</members>
+		<members>SBQQ__QuoteLine__c.TransNum_taxa_verif__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>VisitasTecnicas__c</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
-		<name>FlexiPage</name>
+		<members>SBQQ__QuoteLine__c-Layout de página - Linha de cotação - Administrador</members>
+		<members>SBQQ__QuoteLine__c-Layout de página - Linha de cotação - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
