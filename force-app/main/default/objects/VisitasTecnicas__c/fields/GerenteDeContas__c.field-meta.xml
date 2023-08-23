@@ -2,6 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>GerenteDeContas__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
+    <description>21/08/2023 - Alex Juliano.
+Campo para pesquisar o usuário com perfil Hotelaria e atribuir como gerente de contas que realizou a visita ao hotel.</description>
     <externalId>false</externalId>
     <label>Gerente de contas</label>
     <lookupFilter>
