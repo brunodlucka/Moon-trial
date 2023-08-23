@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Item_de_resgate__c.CNPJ__c</members>
-		<members>Item_de_resgate__c.Cidade__c</members>
-		<members>Item_de_resgate__c.Razao_Social__c</members>
-		<members>Item_de_resgate__c.UF__c</members>
+		<members>VisitasTecnicas__c.LayoutCompactoVisitaTecnicaGeral</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
+		<members>VisitasTecnicas__c.DataDaVisita__c</members>
+		<members>VisitasTecnicas__c.GerenteDeContas__c</members>
+		<members>VisitasTecnicas__c.Hotel__c</members>
+		<members>VisitasTecnicas__c.Observacoes__c</members>
 		<name>CustomField</name>
+	</types>
+	<types>
+		<members>VisitasTecnicas__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
+		<name>FlexiPage</name>
 	</types>
 	<version>55.0</version>
 </Package>
