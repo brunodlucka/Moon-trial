@@ -267,7 +267,7 @@ public class SubscriptionRepository extends AbstractRepository {
             Data_de_validade_projetada__c
           FROM SBQQ__CoveredAssets__r
           WHERE
-            Status = :AssetPickListsValues.DISPONIVEL
+            (Status = :AssetPickListsValues.DISPONIVEL OR Status = :AssetPickListsValues.INDISPONIVEL)
             AND Data_de_validade_projetada__c >= :checkin
           ORDER BY Data_de_validade_projetada__c DESC
         )
