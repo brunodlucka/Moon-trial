@@ -7,6 +7,7 @@
 	</types>
 	<types>
 		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Inscricao_Subflow_Criacao_de_ativos</members>
 		<name>Flow</name>
 	</types>
 	<version>55.0</version>
