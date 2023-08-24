@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <description>24/08/2023 - André Pereira
+Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subscription no momento da criação.</description>
+    <environments>Default</environments>
+    <interviewLabel>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot; {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot;</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Atualizar_Assinatura</name>
+        <label>Atualizar Assinatura</label>
+        <locationX>284</locationX>
+        <locationY>228</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>IdInscricao</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Valor_liquido_contabil__c</field>
+            <value>
+                <elementReference>Valor_Total_Liquido_da_Assinatura</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Subscription__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>160</locationX>
+        <locationY>51</locationY>
+        <connector>
+            <targetReference>Atualizar_Assinatura</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>IdInscricao</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>24/08/2023 André Pereira
+Valor total líquido da assinatura.</description>
+        <name>Valor_Total_Liquido_da_Assinatura</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+</Flow>

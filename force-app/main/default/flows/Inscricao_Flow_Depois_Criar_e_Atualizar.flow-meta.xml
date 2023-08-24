@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>58.0</apiVersion>
+    <apiVersion>57.0</apiVersion>
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado?</label>
@@ -21,7 +21,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Inscricao_Subflow_Criacao_de_ativos</targetReference>
+                <targetReference>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -84,7 +84,7 @@
         <name>Id_Multa_foi_alterado</name>
         <label>Id Multa foi alterado?</label>
         <locationX>182</locationX>
-        <locationY>971</locationY>
+        <locationY>1079</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Id_Multa_foi_alterado_SIM</name>
@@ -124,10 +124,8 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>15/08/2023 - Léo Araujo
-O antigo subflow de criação de ativos foi substituído por &quot;Inscrição - Subflow - Criação de ativos&quot;.
+    <description>18/07/2023 - Leonardo Barão
 
-18/07/2023 - Leonardo Barão
 Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] está ocorrendo antes da decisão de criado ou atualizado, e seus parâmetros de entrada foram atualizados para informar o record atualizado e o record antes de sua atualização.</description>
     <environments>Default</environments>
     <interviewLabel>Inscrição - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -163,6 +161,30 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
     </start>
     <status>Active</status>
     <subflows>
+        <description>24/08/2023 André Pereira
+Subflow utilizado para atualizar o campo &quot;Valor líquido contábil&quot;</description>
+        <name>Atualizar_campo_Valor_liquido_contabil</name>
+        <label>Atualizar campo &quot;Valor líquido contábil&quot;</label>
+        <locationX>182</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</targetReference>
+        </connector>
+        <flowName>Inscricao_Subflow_Atualizar_campo_Valor_liquido_contabil</flowName>
+        <inputAssignments>
+            <name>IdInscricao</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Valor_Total_Liquido_da_Assinatura</name>
+            <value>
+                <elementReference>$Record.Valor_Total_Liquido_da_Assinatura__c</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Inscricao_Subflow_Atualizar_campo_Identificador_Multa</name>
         <label>Inscrição - Subflow - Atualizar campo Identificador Multa</label>
         <locationX>578</locationX>
@@ -191,7 +213,7 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         <name>Inscricao_Subflow_Atualizar_campo_Identificador_Multa_0</name>
         <label>Inscrição - Subflow - Atualizar campo Identificador Multa</label>
         <locationX>50</locationX>
-        <locationY>1079</locationY>
+        <locationY>1187</locationY>
         <flowName>Inscricao_Subflow_Atualizar_campo_Identificador_Multa</flowName>
         <inputAssignments>
             <name>IdInscricao</name>
@@ -216,9 +238,9 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         <name>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</name>
         <label>Inscrição - Subflow - Atualizar campo &quot;Valor do desconto por diária&quot;</label>
         <locationX>182</locationX>
-        <locationY>755</locationY>
+        <locationY>863</locationY>
         <connector>
-            <targetReference>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</targetReference>
+            <targetReference>Inscricao_Subflow_Criar_Ativos</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</flowName>
         <inputAssignments>
@@ -247,18 +269,16 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         </inputAssignments>
     </subflows>
     <subflows>
-        <description>15/08/2023 - Léo Araujo
-Este fluxo tem a função de criar ativos sempre que uma assinatura for criada. Caso o cliente já tenha cumprido a carência, os ativos são criados com status &quot;Disponível&quot;. Caso contrário, os ativos são criados com status &quot;Indisponível&quot;. Além disso, caso a assinatura acionadora refira-se a uma renovação, os ativos renovados são prorrogados por mais 12 meses.</description>
-        <name>Inscricao_Subflow_Criacao_de_ativos</name>
-        <label>Inscrição - Subflow - Criação de ativos</label>
+        <name>Inscricao_Subflow_Criar_Ativos</name>
+        <label>Inscrição - Subflow - Criar Ativos</label>
         <locationX>182</locationX>
-        <locationY>647</locationY>
+        <locationY>971</locationY>
         <connector>
-            <targetReference>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</targetReference>
+            <targetReference>Id_Multa_foi_alterado</targetReference>
         </connector>
-        <flowName>Inscricao_Subflow_Criacao_de_ativos</flowName>
+        <flowName>Inscricao_Subflow_Criar_Ativos</flowName>
         <inputAssignments>
-            <name>Record</name>
+            <name>assinatura</name>
             <value>
                 <elementReference>$Record</elementReference>
             </value>
@@ -270,9 +290,9 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         <name>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</name>
         <label>Inscrição - Subflow - Quantidade de diárias não utilizadas</label>
         <locationX>182</locationX>
-        <locationY>863</locationY>
+        <locationY>647</locationY>
         <connector>
-            <targetReference>Id_Multa_foi_alterado</targetReference>
+            <targetReference>Atualizar_campo_Valor_liquido_contabil</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</flowName>
         <inputAssignments>
