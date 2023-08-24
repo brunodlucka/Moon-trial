@@ -9,7 +9,5 @@ public class SBQQSubscriptionTriggerHandler {
 
     public void onBeforeUpdate() { }
 
-    public void onAfterInsert() {
-        new InsereValorLiquidoContabilUseCase(this.newRecordList).executar();
-    }
+    public void onAfterInsert() { }
 }
