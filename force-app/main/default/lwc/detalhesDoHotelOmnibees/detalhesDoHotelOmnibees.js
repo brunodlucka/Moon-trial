@@ -13,6 +13,12 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
     @api moverParaSelecaoDeQuartos = false;
     modo=1;
 
+    @api camposParaPreenchimentoAutomaticoPesquisa;
+
+    get paginaAbertaPeloSite() {
+        return this.camposParaPreenchimentoAutomaticoPesquisa && this.camposParaPreenchimentoAutomaticoPesquisa.site;
+    }
+
     connectedCallback() {
         try {
             this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);
@@ -77,5 +83,10 @@ export default class DetalhesDoHotelOmnibees extends LightningElement {
 
     get hotelLink() {
         return 'https://www.google.com/maps/search/?api=1&query=' + this.hotel.latitude + '%2C' + this.hotel.longitude;        
+    }
+
+    handleFacaSuaAssinaturaClick() {
+        const novaAbaUrl = 'https://www.viagensmontreal.com/faca-parte';
+        window.open(novaAbaUrl, '_blank');        
     }
 }

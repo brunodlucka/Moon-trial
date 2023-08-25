@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>UF__c</fullName>
-    <description>15/03/2022 - Léo AraujoCampo criado para armazenar a UF do hotel fora da rede credenciada.</description>
+    <defaultValue>IF($RecordType.DeveloperName = &quot;Hotel&quot;, &quot;DF&quot;, &quot;&quot;)</defaultValue>
+    <description>21/08/2023 - Alex Juliano.
+Adicionado um valor padrão para ao criar um Item de resgate, hotel, na conversão de diárias, o campo vir preenchido com a UF do Ponto Guru.
+
+15/03/2022 - Léo AraujoCampo criado para armazenar a UF do hotel fora da rede credenciada.</description>
     <externalId>false</externalId>
     <label>UF</label>
     <required>false</required>
@@ -10,7 +14,7 @@
     <type>Picklist</type>
     <valueSet>
         <valueSetDefinition>
-            <sorted>true</sorted>
+            <sorted>false</sorted>
             <value>
                 <fullName>AC</fullName>
                 <default>false</default>

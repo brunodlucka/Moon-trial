@@ -178,7 +178,6 @@ public class MarcarReservaOmnibeesFacade {
 
             saida.definirCodigoHotel(entrada.obterCodigoDoHotel());
 
-            saida.atualizarListaItemResgate(lstItemResgate, respostaDeMarcacaoDeReserva.obterRoomStays());
             saida.definirListaItemResgate(lstItemResgate);
 
             /***********************************************/
@@ -501,14 +500,6 @@ public class MarcarReservaOmnibeesFacade {
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
         /***********************************************/
 
-        // método para atualizar o IndexNumber e o Valor convertido com base na resposta da marcação da reserva
-        private void atualizarListaItemResgate(List<ItemDeResgateOutput> listaItemResgate, List<OmnibeesData.RoomStay> roomStays) {
-            for (Integer indice = 0; indice < listaItemResgate.size(); indice++) {
-                listaItemResgate[indice].definirIndexNumber(roomStays[indice].obterIndexNumber());
-                listaItemResgate[indice].definirValorConvertido(roomStays[indice].RoomRates[0].Total.obterValorConvertido());
-            }
-        }
-
         private void definirListaItemResgate(List<ItemDeResgateOutput> listaItemResgate) {
             this.listaItemResgate = listaItemResgate;
         }
@@ -596,8 +587,6 @@ public class MarcarReservaOmnibeesFacade {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
-        private String indexNumber;
-        private Decimal valorConvertido;
         
         private void definirQuantidadeQuartos(Integer quantidadeQuartos) {
             this.quantidadeQuartos = quantidadeQuartos;
@@ -627,13 +616,6 @@ public class MarcarReservaOmnibeesFacade {
             this.extrasIncluidos = extrasIncluidos;
         }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final
-        private void definirIndexNumber(String indexNumber) {
-            this.indexNumber = indexNumber;
-        }
-
-        private void definirValorConvertido(Decimal valorConvertido) {
-            this.valorConvertido = valorConvertido;
-        }
 
         public String obterNomeDoQuarto(){
             return nomeDoQuarto;
@@ -663,13 +645,6 @@ public class MarcarReservaOmnibeesFacade {
             return extrasIncluidos;
         }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final        
-        public String obterIndexNumber() {
-            return indexNumber;
-        }
-
-        public Decimal obterValorConvertido() {
-            return valorConvertido;
-        }
     }
 
     /***********************************************/

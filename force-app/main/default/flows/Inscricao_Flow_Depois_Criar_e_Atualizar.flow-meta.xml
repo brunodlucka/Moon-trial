@@ -21,7 +21,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</targetReference>
+                <targetReference>Inscricao_Subflow_Criacao_de_ativos</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -218,7 +218,7 @@ Chamada do Subflow [Inscrição - Subflow - Soma dos Valores das Inscrições] e
         <locationX>182</locationX>
         <locationY>755</locationY>
         <connector>
-            <targetReference>Inscricao_Subflow_Criacao_de_ativos</targetReference>
+            <targetReference>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</flowName>
         <inputAssignments>
@@ -252,9 +252,9 @@ Este fluxo tem a função de criar ativos sempre que uma assinatura for criada. 
         <name>Inscricao_Subflow_Criacao_de_ativos</name>
         <label>Inscrição - Subflow - Criação de ativos</label>
         <locationX>182</locationX>
-        <locationY>863</locationY>
+        <locationY>647</locationY>
         <connector>
-            <targetReference>Id_Multa_foi_alterado</targetReference>
+            <targetReference>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Criacao_de_ativos</flowName>
         <inputAssignments>
@@ -270,9 +270,9 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         <name>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas_1</name>
         <label>Inscrição - Subflow - Quantidade de diárias não utilizadas</label>
         <locationX>182</locationX>
-        <locationY>647</locationY>
+        <locationY>863</locationY>
         <connector>
-            <targetReference>Inscricao_Subflow_Atualizar_campo_Valor_do_desconto_por_diaria</targetReference>
+            <targetReference>Id_Multa_foi_alterado</targetReference>
         </connector>
         <flowName>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</flowName>
         <inputAssignments>
