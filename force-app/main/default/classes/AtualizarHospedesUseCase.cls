@@ -2,6 +2,7 @@ public without sharing class AtualizarHospedesUseCase {
 
     public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
     public static final string MSG_FALHA = 'Erro ao atualizar Hóspede(s)';
+    public static final string MSG_ALTERACAO_TARDIA = 'Devido à alteração tardia da sua reserva, que ocorreu após a data limite permitida, não conseguiremos comunicar essa mudança ao hotel. Portanto, é indispensável que você apresente o voucher no momento do check-in para a hospedagem.';
 
     private ResgateRepository resgateRepo;
     private HospedeRepository hospedeRepository;
@@ -35,8 +36,13 @@ public without sharing class AtualizarHospedesUseCase {
     }
 
     public String atualizar() {
-        try{
+        try{           
             AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
+            List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
+            Resgate__c resgate = resgateRepo.obterPorId(this.entrada.idResgate);
+
+
+            if(Date.today() >= resgate.Data_Cancelamento_Gratis__c){
 
             AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = this.alterarReservaOmnibeesUseCase.obterReserva(entradaDaUseCase);
 
@@ -56,8 +62,6 @@ public without sharing class AtualizarHospedesUseCase {
 
             Boolean confirmarAlteracao = true;
             alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
-
-            List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
 
             Id contaId;
             if(this.entrada.isCommunity) {
@@ -96,6 +100,25 @@ public without sharing class AtualizarHospedesUseCase {
             enviarVoucher(this.entrada.idResgate);
 
             return MSG_SUCESSO;
+        } else {
+
+            List<Hospede__c> hospedesAtualizados = new List<Hospede__c>();
+            for(Hospede__c hospede : hospedesParaAtualizar){
+                hospede.Name = entrada.nomesAlterados.get(hospede.Name);
+                hospedesAtualizados.add(hospede);
+            }
+
+            if(!hospedesAtualizados.isEmpty()){
+                this.hospedeRepository.atualizar(hospedesAtualizados);
+            }
+
+            this.logIntegracoes.salvar();
+
+            enviarVoucher(this.entrada.idResgate);
+
+            return MSG_ALTERACAO_TARDIA;
+
+            }
         }
         catch(Exception ex) {
             this.logIntegracoes.salvar();
