@@ -4,7 +4,7 @@
         <name>EfetuarCongelamentoAssinatura</name>
         <label>Efetuar Congelamento Assinatura</label>
         <locationX>578</locationX>
-        <locationY>2390</locationY>
+        <locationY>2354</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -31,7 +31,7 @@
         <name>EfetuarCongelamentoAssinatura_0</name>
         <label>Efetuar Congelamento Assinatura</label>
         <locationX>842</locationX>
-        <locationY>2390</locationY>
+        <locationY>2354</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -58,7 +58,7 @@
         <name>ObterAssinaturasParaCongelamento</name>
         <label>Obter Assinaturas Para Congelamento</label>
         <locationX>512</locationX>
-        <locationY>1550</locationY>
+        <locationY>1382</locationY>
         <actionName>ObterAssinaturasCongelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -77,7 +77,7 @@
         <name>ObterContratosParaCongelamento</name>
         <label>ObterContratosParaCongelamento</label>
         <locationX>693</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <actionName>ObterContratosParaCongelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -97,7 +97,7 @@
         <name>AdicionarIdContratoNaLista</name>
         <label>AdicionarIdContratoNaLista</label>
         <locationX>369</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>idsDeContratos</assignToReference>
             <operator>Add</operator>
@@ -113,7 +113,7 @@
         <name>ConverterRegistroAssinutaraParaId</name>
         <label>ConverterRegistroAssinutaraParaId</label>
         <locationX>600</locationX>
-        <locationY>1334</locationY>
+        <locationY>1190</locationY>
         <assignmentItems>
             <assignToReference>idsDaAssinatura</assignToReference>
             <operator>Add</operator>
@@ -129,7 +129,7 @@
         <name>Escolheu_contrato</name>
         <label>Escolheu contrato?</label>
         <locationX>281</locationX>
-        <locationY>974</locationY>
+        <locationY>866</locationY>
         <defaultConnector>
             <targetReference>ObterAssinaturas</targetReference>
         </defaultConnector>
@@ -154,7 +154,7 @@
         <name>Falha_ao_obter_a_Assinatura</name>
         <label>Falha ao obter a Assinatura?</label>
         <locationX>512</locationX>
-        <locationY>1670</locationY>
+        <locationY>1490</locationY>
         <defaultConnector>
             <targetReference>Informacoes_das_assinaturas</targetReference>
         </defaultConnector>
@@ -179,7 +179,7 @@
         <name>Parcelas_restantes_maior_que_limite</name>
         <label>Parcelas restantes é maior que limite?</label>
         <locationX>710</locationX>
-        <locationY>2030</locationY>
+        <locationY>1922</locationY>
         <defaultConnector>
             <targetReference>TelaMensagemQuantidadeMesesCongelamento_0</targetReference>
         </defaultConnector>
@@ -204,7 +204,7 @@
         <name>Validacao_do_contrato_finalizada_com_sucesso</name>
         <label>Validação do contrato finalizada com sucesso?</label>
         <locationX>693</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Mensagem_Retornada_da_Validacao</targetReference>
         </defaultConnector>
@@ -225,13 +225,47 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/02/2023 - Rafaela Silva
+    <description>23/08/2023 - Alex Juliano.
+Adição de tela de confirmação antes do congelamento de contrato.
+
+28/02/2023 - Rafaela Silva
 Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção</description>
     <environments>Default</environments>
+    <formulas>
+        <name>DataCongelamentoFormatado</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DAY({!VencimentoPosCongelamento})) + &apos;/&apos; + TEXT(MONTH({!VencimentoPosCongelamento})) + &apos;/&apos; + TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
+    </formulas>
     <formulas>
         <name>formula_Toggle</name>
         <dataType>Boolean</dataType>
         <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
+    </formulas>
+    <formulas>
+        <name>NumeroContratoFilho</name>
+        <dataType>String</dataType>
+        <expression>{!obterContratoFilho.ContractNumber}</expression>
+    </formulas>
+    <formulas>
+        <name>QuantidadeMeses</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!Quantos_Meses_Deseja_Congelar} = 1,
+    TEXT({!Quantos_Meses_Deseja_Congelar}) + &apos; mês&apos;,
+    TEXT({!Quantos_Meses_Deseja_Congelar}) + &apos; meses&apos;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>VencimentoDeContrato</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DAY({!ObterAssinaturasParaCongelamento.dataVencimento})) + &apos;/&apos; +
+TEXT(MONTH({!ObterAssinaturasParaCongelamento.dataVencimento})) + &apos;/&apos; +
+TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
+    </formulas>
+    <formulas>
+        <name>VencimentoPosCongelamento</name>
+        <dataType>Date</dataType>
+        <expression>ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Deseja_Congelar} )</expression>
     </formulas>
     <interviewLabel>Caso - Sub {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Congelamento de Contrato</label>
@@ -239,7 +273,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>LoopAssinaturas</name>
         <label>LoopAssinaturas</label>
         <locationX>512</locationX>
-        <locationY>1214</locationY>
+        <locationY>1082</locationY>
         <collectionReference>ObterAssinaturas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -253,7 +287,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>LoopListaDeContratos</name>
         <label>LoopListaDeContratos</label>
         <locationX>281</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <collectionReference>ObterContratosParaCongelamento.contratos</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -286,7 +320,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>ObterAssinaturas</name>
         <label>ObterAssinaturas</label>
         <locationX>512</locationX>
-        <locationY>1094</locationY>
+        <locationY>974</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>LoopAssinaturas</targetReference>
@@ -314,7 +348,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>obterCaso</name>
         <label>obterCaso</label>
         <locationX>693</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>ObterContratosParaCongelamento</targetReference>
@@ -332,10 +366,31 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>obterContratoFilho</name>
+        <label>obterContratoFilho</label>
+        <locationX>710</locationX>
+        <locationY>1706</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ObterLimiteCongelamento</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>DatagridContratos.firstSelectedId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contract</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>ObterLimiteCongelamento</name>
         <label>ObterLimiteCongelamento</label>
         <locationX>710</locationX>
-        <locationY>1910</locationY>
+        <locationY>1814</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Parcelas_restantes_maior_que_limite</targetReference>
@@ -349,7 +404,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>Falha_ao_obter_as_assinaturas_de_congelamento</name>
         <label>Falha ao obter as assinaturas de congelamento</label>
         <locationX>314</locationX>
-        <locationY>1790</locationY>
+        <locationY>1598</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -366,12 +421,12 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>Informacoes_das_assinaturas</name>
         <label>Informações das assinaturas</label>
         <locationX>710</locationX>
-        <locationY>1790</locationY>
+        <locationY>1598</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>ObterLimiteCongelamento</targetReference>
+            <targetReference>obterContratoFilho</targetReference>
         </connector>
         <fields>
             <name>informacoesAssinaturasLwc</name>
@@ -395,7 +450,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>Mensagem_Retornada_da_Validacao</name>
         <label>Mensagem Retornada da Validação</label>
         <locationX>1106</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -412,7 +467,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>Tela_de_Escolha_de_Contrato</name>
         <label>Tela de Escolha de Contrato</label>
         <locationX>281</locationX>
-        <locationY>854</locationY>
+        <locationY>758</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -460,7 +515,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>Tela_escolha_um_contrato</name>
         <label>Tela escolha um contrato</label>
         <locationX>50</locationX>
-        <locationY>1094</locationY>
+        <locationY>974</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -477,10 +532,48 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>TelaConfirma_oCongelamento</name>
+        <label>TelaConfirmaçãoCongelamento</label>
+        <locationX>842</locationX>
+        <locationY>2138</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>TelaFinalAtualizarInformacoes_0</targetReference>
+        </connector>
+        <fields>
+            <name>MsgTelaConfirmacaoCongelamento_0</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2); background-color: rgb(255, 255, 255);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>TelaConfirmacaoCongelamento</name>
+        <label>TelaConfirmaçãoCongelamento</label>
+        <locationX>578</locationX>
+        <locationY>2138</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>TelaFinalAtualizarInformacoes</targetReference>
+        </connector>
+        <fields>
+            <name>MsgTelaConfirmacaoCongelamento</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2); background-color: rgb(255, 255, 255);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>TelaFinalAtualizarInformacoes</name>
         <label>TelaFinalAtualizarInformacoes</label>
         <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationY>2246</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -501,7 +594,7 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>TelaFinalAtualizarInformacoes_0</name>
         <label>TelaFinalAtualizarInformacoes</label>
         <locationX>842</locationX>
-        <locationY>2270</locationY>
+        <locationY>2246</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -522,12 +615,12 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>TelaMensagemQuantidadeMesesCongelamento</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
         <locationX>578</locationX>
-        <locationY>2150</locationY>
+        <locationY>2030</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>TelaFinalAtualizarInformacoes</targetReference>
+            <targetReference>TelaConfirmacaoCongelamento</targetReference>
         </connector>
         <fields>
             <name>MsgSelecionarQuantMesesCongelamento</name>
@@ -561,12 +654,12 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
         <name>TelaMensagemQuantidadeMesesCongelamento_0</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
         <locationX>842</locationX>
-        <locationY>2150</locationY>
+        <locationY>2030</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>TelaFinalAtualizarInformacoes_0</targetReference>
+            <targetReference>TelaConfirma_oCongelamento</targetReference>
         </connector>
         <fields>
             <name>MsgSelecionarQuantMesesCongelamento_0</name>
