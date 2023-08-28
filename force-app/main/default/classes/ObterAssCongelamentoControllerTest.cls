@@ -15,6 +15,15 @@ public class ObterAssCongelamentoControllerTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
+        Request_Parameters__c requestConsultaAssinatura = new Request_Parameters__c();
+        requestConsultaAssinatura.name = 'ConsultaAssinaturaVindi';
+        requestConsultaAssinatura.Endpoint__c = '/subscriptions/';
+        requestConsultaAssinatura.Content_Type__c = 'Application/json';
+        requestConsultaAssinatura.Method__c = 'GET';
+        requestConsultaAssinatura.TimeOut__c = 20000;
+        requestConsultaAssinatura.Named_Credential__c = 'Vindi';
+        insert requestConsultaAssinatura;
+
         Account conta = TestUtils.criarConta(true);
 
         Contact contato = TestUtils.criarContato(conta, true);
@@ -40,6 +49,14 @@ public class ObterAssCongelamentoControllerTest {
         Contract contrato = TestUtils.criarContratoFilho(true, conta, contratoPai, catalogoId);
 
         TestUtils.criarAssinatura(true, conta, produto, contrato, linhaCotacao);
+
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetAssinaturaResource');
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }
 
     @isTest
@@ -47,6 +64,10 @@ public class ObterAssCongelamentoControllerTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetProductItemResource'); 
         Test.setMock(HttpCalloutMock.class, mock);
+
+        StaticResourceCalloutMock novoMock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetAssinaturaResource');
+        Test.setMock(HttpCalloutMock.class, novoMock);
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         System.debug('assinatura ' + assinatura);

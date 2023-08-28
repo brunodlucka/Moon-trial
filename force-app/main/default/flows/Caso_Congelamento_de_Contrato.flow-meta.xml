@@ -234,7 +234,9 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
     <formulas>
         <name>DataCongelamentoFormatado</name>
         <dataType>String</dataType>
-        <expression>TEXT(DAY({!VencimentoPosCongelamento})) + &apos;/&apos; + TEXT(MONTH({!VencimentoPosCongelamento})) + &apos;/&apos; + TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
+        <expression>LPAD(TEXT(DAY({!VencimentoPosCongelamento})), 2, &apos;0&apos;) + &apos;/&apos; + 
+LPAD(TEXT(MONTH({!VencimentoPosCongelamento})), 2, &apos;0&apos;) + &apos;/&apos; + 
+TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
     </formulas>
     <formulas>
         <name>formula_Toggle</name>
@@ -258,8 +260,8 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
     <formulas>
         <name>VencimentoDeContrato</name>
         <dataType>String</dataType>
-        <expression>TEXT(DAY({!ObterAssinaturasParaCongelamento.dataVencimento})) + &apos;/&apos; +
-TEXT(MONTH({!ObterAssinaturasParaCongelamento.dataVencimento})) + &apos;/&apos; +
+        <expression>LPAD(TEXT(DAY({!ObterAssinaturasParaCongelamento.dataVencimento})), 2, &apos;0&apos;) + &apos;/&apos; +
+LPAD(TEXT(MONTH({!ObterAssinaturasParaCongelamento.dataVencimento})), 2, &apos;0&apos;) + &apos;/&apos; +
 TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
     </formulas>
     <formulas>

@@ -3,6 +3,7 @@
 	<types>
 		<members>AssinaturaVindiCallout</members>
 		<members>AssinaturaVindiCalloutTest</members>
+		<members>ObterAssCongelamentoControllerTest</members>
 		<members>ObterAssinaturasCongelamentoController</members>
 		<name>ApexClass</name>
 	</types>
