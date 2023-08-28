@@ -11,7 +11,7 @@ public class DeletaClienteVindiUseCase {
         for(Opportunity op : newRecordList) {
             AccountRepository repo = new AccountRepository();
             Account conta = repo.obterPorId(op.AccountId);
-            if(alterouStageNameParaFechadoPerdido(oldRecordMap.get(op.Id), op) && !clientePossuiAssinaturaVigente(conta) && oportunidadeDiferenteDeRenovacao(op)) {
+            if(alterouStageNameParaFechadoPerdido(oldRecordMap.get(op.Id), op) && !clientePossuiAssinaturaVigente(conta) && oportunidadeDiferenteDeRenovacao(op) && oportunidadeDiferenteDeReativacao(op)) {
                 chamarIntegracao(op.AccountId);
             }
         }
@@ -50,6 +50,10 @@ public class DeletaClienteVindiUseCase {
 
     public static Boolean alterarTipoDaContaParaProspect(Account conta, ClienteVindiCallout.CustomerResponse resposta){
         return resposta.customer != null && conta.Type != AccountPickListsValues.EX_CLIENTE;
+    }
+    
+    public Boolean oportunidadeDiferenteDeReativacao(Opportunity op){
+        return op.Tipo_da_Oportunidade__c != 'Reativação';
     }
 
 }
