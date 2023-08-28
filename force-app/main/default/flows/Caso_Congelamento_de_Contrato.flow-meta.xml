@@ -4,7 +4,7 @@
         <name>EfetuarCongelamentoAssinatura</name>
         <label>Efetuar Congelamento Assinatura</label>
         <locationX>578</locationX>
-        <locationY>2354</locationY>
+        <locationY>2246</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -31,7 +31,7 @@
         <name>EfetuarCongelamentoAssinatura_0</name>
         <label>Efetuar Congelamento Assinatura</label>
         <locationX>842</locationX>
-        <locationY>2354</locationY>
+        <locationY>2246</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -226,7 +226,7 @@
         </rules>
     </decisions>
     <description>23/08/2023 - Alex Juliano.
-Adição de tela de confirmação antes do congelamento de contrato.
+Adição de tela de double-check antes de efetuar o congelamento das assinaturas.
 
 28/02/2023 - Rafaela Silva
 Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção</description>
@@ -542,7 +542,7 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>TelaFinalAtualizarInformacoes_0</targetReference>
+            <targetReference>EfetuarCongelamentoAssinatura_0</targetReference>
         </connector>
         <fields>
             <name>MsgTelaConfirmacaoCongelamento_0</name>
@@ -561,55 +561,13 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>TelaFinalAtualizarInformacoes</targetReference>
+            <targetReference>EfetuarCongelamentoAssinatura</targetReference>
         </connector>
         <fields>
             <name>MsgTelaConfirmacaoCongelamento</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2); background-color: rgb(255, 255, 255);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>TelaFinalAtualizarInformacoes</name>
-        <label>TelaFinalAtualizarInformacoes</label>
-        <locationX>578</locationX>
-        <locationY>2246</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>EfetuarCongelamentoAssinatura</targetReference>
-        </connector>
-        <fields>
-            <name>MsgTelaFinalAtualizarInformacoes</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>TelaFinalAtualizarInformacoes_0</name>
-        <label>TelaFinalAtualizarInformacoes</label>
-        <locationX>842</locationX>
-        <locationY>2246</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>EfetuarCongelamentoAssinatura_0</targetReference>
-        </connector>
-        <fields>
-            <name>MsgTelaFinalAtualizarInformacoes_0</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>

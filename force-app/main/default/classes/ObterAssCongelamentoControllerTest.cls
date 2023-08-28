@@ -6,6 +6,8 @@ public class ObterAssCongelamentoControllerTest {
 
     @testSetup
     public static void criarDadosTesteConsulta() {
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+       
         Request_Parameters__c request = new Request_Parameters__c();
         request.name = 'ConsultaItemAssinaturaVindi';
         request.Endpoint__c = '/product_items';
@@ -13,16 +15,18 @@ public class ObterAssCongelamentoControllerTest {
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
-        insert request;
+        requests.add(request);
 
-        Request_Parameters__c requestConsultaAssinatura = new Request_Parameters__c();
-        requestConsultaAssinatura.name = 'ConsultaAssinaturaVindi';
-        requestConsultaAssinatura.Endpoint__c = '/subscriptions/';
-        requestConsultaAssinatura.Content_Type__c = 'Application/json';
-        requestConsultaAssinatura.Method__c = 'GET';
-        requestConsultaAssinatura.TimeOut__c = 20000;
-        requestConsultaAssinatura.Named_Credential__c = 'Vindi';
-        insert requestConsultaAssinatura;
+        request = new Request_Parameters__c();
+        request.name = 'ConsultaAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        insert requests;
 
         Account conta = TestUtils.criarConta(true);
 
@@ -52,24 +56,24 @@ public class ObterAssCongelamentoControllerTest {
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
     }
 
     @isTest
     static void deveRetornarInformacoesDeAssinaturasVindiTest() {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetProductItemResource'); 
-        Test.setMock(HttpCalloutMock.class, mock);
-
-        StaticResourceCalloutMock novoMock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        Test.setMock(HttpCalloutMock.class, novoMock);
-        
+        MultiHttpCalloutMock multiMock = new MultiHttpCalloutMock();
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        StaticResourceCalloutMock mockProductItem = new StaticResourceCalloutMock();
+        mockProductItem.setStaticResource('GetProductItemResource');
+        multiMock.addRequestMock('callout:Vindi/product_items/872082', mockProductItem);
+
+        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
+        mockAssinatura.setStaticResource('GetAssinaturaResource');
+        multiMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mockAssinatura);
+        
+        Test.setMock(HttpCalloutMock.class, multiMock);
+
         System.debug('assinatura ' + assinatura);
         List<List<String>> ids = new List<List<String>>();
         ids.add(new List<String>{assinatura.Id});
