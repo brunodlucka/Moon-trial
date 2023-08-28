@@ -47,16 +47,18 @@ public class AplicarDescontoAssinaturaVindiUseCase {
                 consumirCreditoParaAbatimentoDeFaturas();
                 cancelarFaturasAbatidasVindi();
                 aplicarDescontoNasFaturasAbatidas();
-                reemitirFaturasAbatidasVindi();
             }
             
             // aplicar desconto nas parcelas futuras caso ainda tenha crédito
             if (possuiCredito()) {
                 String productItemId = this.assinatura.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
 
-                if (String.isEmpty(productItemId)) { throw new GenericException('A linha de cotação original da assinatura não possui o Id Vindi'); }
+                if (String.isEmpty(productItemId)) { 
+                    String exceptionMessage = 'A linha de cotação original da assinatura [{0}] não possui o Id Vindi';
+                    throw new GenericException(String.format(exceptionMessage, new List<String> { this.assinatura.Name }));
+                }
 
-                Decimal amount = this.credito / this.ciclosRestantes;
+                Decimal amount = calcularValorDesconto();
                 aplicarDescontoVindi(productItemId, amount, this.ciclosRestantes);
             }
         } catch (Exception ex) {
@@ -104,10 +106,8 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
     }
 
-    private void reemitirFaturasAbatidasVindi() { 
-        for (String periodId : this.mapFaturasCanceladas.values()) {
-            this.faturaVindiCallout.emitirFaturaNoPeriodo(periodId);
-        }
+    private void reemitirFaturasAbatidasVindi(String periodId) { 
+        this.faturaVindiCallout.emitirFaturaNoPeriodo(periodId);
     }
 
     private void consumirCreditoParaAbatimentoDeFaturas() {
@@ -124,30 +124,39 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     }
 
     private void aplicarDescontoNasFaturasAbatidas() { 
+        Boolean existeAlgumaFaturaAbatidaParcial = existeAlgumaFaturaAbatidaParcialmente();
+
         for (String billId : this.mapFaturasValoresAbatidos.keySet()) {
-            Set<String> productItemIds = obterProductItemIds(billId);
+            String faturaCancelada = this.mapFaturasCanceladas.get(billId); // bill period id retornado do cancelamento da fatura da Vindi, precisa desse valor para realizar a aplicação do desconto e reemitir a fatura.
+            Set<String> productItemIds = obterProductItemIds(billId); // product item ids retornados da fatura na consulta de faturas em aberto da Vindi
             Boolean faturaLiquidada = faturaSeraLiquidada(billId);
 
             System.debug('aplicando desconto no bill id: ' + billId);
             System.debug('productItemIds: ' + productItemIds);
             System.debug('valor real da fatura: ' + this.mapFaturasValoresReais.get(billId));
             System.debug('valor abatimento fatura: ' + this.mapFaturasValoresAbatidos.get(billId));
+            System.debug('bill period id da fatura cancelada: ' + faturaCancelada);
 
-            // abatimento total - desconto de 100%
-            if (faturaLiquidada) {
-                for (String productItemId : productItemIds) {
-                    Integer ciclos = this.credito >= 0 ? this.mapFaturasValoresAbatidos.size() : this.mapFaturasValoresAbatidos.size() - 1;
-                    aplicarDescontoVindi(productItemId, null, ciclos);
+            if (String.isNotEmpty(faturaCancelada)) {
+                // abatimento total - desconto de 100%
+                if (faturaLiquidada) {
+                    for (String productItemId : productItemIds) {
+                        Integer ciclos = !existeAlgumaFaturaAbatidaParcial ? this.mapFaturasValoresAbatidos.size() : this.mapFaturasValoresAbatidos.size() - 1;
+                        aplicarDescontoVindi(productItemId, null, ciclos);
+                    }
+                    
+                    reemitirFaturasAbatidasVindi(faturaCancelada);
+                    continue;
                 }
-                continue;
-            }
 
-            // abatimento parcial - desconto monetário
-            for (String productItemId : productItemIds) {
-                Integer ciclos = 1;
-                //Decimal amount = possuiCredito() ? this.mapFaturasValoresReais.get(billId) / productItemIds.size() : this.credito / productItemIds.size();
-                Decimal amount = this.mapFaturasValoresAbatidos.get(billId) / productItemIds.size();
-                if (amount > 0) { aplicarDescontoVindi(productItemId, amount, ciclos); }
+                // abatimento parcial - desconto monetário
+                for (String productItemId : productItemIds) {
+                    Integer ciclos = 1;
+                    Decimal amount = this.mapFaturasValoresAbatidos.get(billId) / productItemIds.size();
+                    aplicarDescontoVindi(productItemId, amount, ciclos);
+                }
+
+                reemitirFaturasAbatidasVindi(faturaCancelada);
             }
         }
     }
@@ -164,6 +173,16 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         return this.mapFaturasValoresReais.get(billId) == this.mapFaturasValoresAbatidos.get(billId);
     }
 
+    private Boolean existeAlgumaFaturaAbatidaParcialmente() {
+        for (String billId : this.mapFaturasValoresAbatidos.keySet()) {
+            if (!faturaSeraLiquidada(billId)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private Set<String> obterProductItemIds(String billId) {
         Set<String> productItemIds = new Set<String>();
         for (FaturaVindiCallout.BillItem billItem : this.mapFaturasEmAberto.get(billId).bill_items) {
@@ -172,15 +191,17 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         return productItemIds;
     }
 
-    public Decimal obterValorCredito() {
+    @TestVisible
+    private Decimal obterValorCredito() {
         return this.credito;
     }
 
-    // private Decimal calcularValorDesconto() {
-    //     if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.credito / this.ciclosRestantes)) {
-    //         return this.credito / this.ciclosRestantes;
-    //     }
+    // valor de desconto para as faturas futuras (caso sobre crédito para abatimento das faturas em aberto)
+    private Decimal calcularValorDesconto() {
+        if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.credito / this.ciclosRestantes)) {
+            return this.credito / this.ciclosRestantes;
+        }
 
-    //     return (this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * this.novaQuantidadeDiarias;
-    // }
+        return (this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * this.novaQuantidadeDiarias;
+    }
 }
