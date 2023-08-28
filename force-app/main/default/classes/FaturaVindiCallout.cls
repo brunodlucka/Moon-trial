@@ -138,6 +138,48 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return billResponse;
     }
 
+    public BillResponse consultarFaturasEmAberto(String customerVindiId) {
+        String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc';
+
+        String parametro = String.format(url, new String[] { customerVindiId });
+
+        Map<String, String> paramsUrl = new Map<String, String>();
+        paramsUrl.put('query', parametro);
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+        .setCustomSettings('ConsultaFaturaVindi')
+        .setParams(paramsUrl)
+        .send();
+
+        if (erroServico())
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+
+        return billResponse;
+    }
+
+    public BillResponse excluirFatura(String faturaId) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('DeletaFaturaVindi')
+            .addPath('/')
+            .addPath(faturaId)
+            .send();
+
+        if (erroServico())
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        BillResponse faturaResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+
+        return faturaResponse;
+    }
+
     public BillResponse emitirFaturaNoPeriodo (String idDoPeriodoVindi) {
         HttpRestBuilder builder = new HttpRestBuilder();
 
@@ -210,6 +252,16 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
             return null;
         }
+
+        public Decimal obterValorRealFatura() {
+            Decimal valorRealFatura = 0;
+            for (Charge charge : this.charges) {
+                if (charge.status != 'paid' && charge.status != 'canceled' && String.isNotEmpty(charge.amount)) {
+                    valorRealFatura += Decimal.valueOf(charge.amount);
+                }
+            }
+            return valorRealFatura;
+        }
     }
 
     public class Period {
@@ -241,6 +293,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
     public virtual class Charge {
         public string status { get; set; } 
+        public String amount { get; set; }
         public DateTime due_at { get; set; }
         public DateTime paid_at { get; set; } 
         public String print_url { get; set; } 
