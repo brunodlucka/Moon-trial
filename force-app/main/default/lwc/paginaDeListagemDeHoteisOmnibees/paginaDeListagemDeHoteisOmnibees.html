@@ -1,0 +1,212 @@
+<template>
+    <lightning-breadcrumbs class="slds-var-p-bottom_medium slds-var-p-left_small fonte-bread-crumb">
+        <template for:each={crumbNavigation} for:item="crumb">
+            <lightning-breadcrumb
+                key={crumb.index}
+                label={crumb.label}
+                name={crumb.name}
+                onclick={handleCrumbNavigationClicado}>
+            </lightning-breadcrumb>
+        </template>
+    </lightning-breadcrumbs>
+    <template if:false={isMobile}>
+        <lightning-card class="desktopLayout">
+            <lightning-layout multiple-rows>
+                <div class="slds-grid">
+                    <lightning-layout-item size="12" small-device-size="4" medium-device-size="4" large-device-size="2" class="slds-grid slds-grid_vertical menuLateral">
+                        <div class="formulario" style="margin-left: 5px;">
+                            <p class="pesquisarHotel">Pesquisar:</p>
+                            <br>
+                            <c-formulario-de-pesquisa-omnibees 
+                                onhoteisencontrados={hoteisencontrados}
+                                onultimapagina={eventoDeUltimaPaginaHandler}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                informacoes-de-paginacao={informacoesDePaginacao}
+                                numero-da-pagina={numeroDaPagina}
+                                record-id={idDoCaso}
+                                estrutura-vertical='true'>
+                            </c-formulario-de-pesquisa-omnibees>
+                        </div>
+                        <template if:true={exibirTelaDeListagemDeHoteis}>
+                            <hr>
+                            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="8">
+                                <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                            onclick={limparFiltros}>
+                                    <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                    <p class="ytp-button-title right">Limpar Filtros</p>
+                                </button>
+                            </lightning-layout-item>
+                            <div style="margin-left: 5px;">
+                                <c-filtro-listagem-de-hoteis 
+                                    grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                                    id-do-caso={idDoCaso}
+                                    amenidades-dos-hoteis={amenidadesDosHoteis}
+                                    amenidades-dos-quartos={amenidadesDosQuartos}
+                                    hoteis={hoteis}
+                                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                    >
+                                </c-filtro-listagem-de-hoteis>
+                            </div>
+                            <hr/>
+                            <br/>
+                        </template>
+                        <template if:true={exibirTelaDeDetalhesDoHotel}>
+                            <hr>
+
+                            <div style="margin-left: 5px;">
+                                <c-mapa-hotel latitude={hotel.latitude} longitude={hotel.longitude}></c-mapa-hotel>
+                            </div>
+
+                            <hr>
+            
+                            <lightning-accordion allow-multiple-sections-open 
+                                                onsectiontoggle={handleSectionToggle}
+                                                    active-section-name={activeSections}>
+                                <lightning-accordion-section name="A" label={label.CarecteristicasHotel} class="labelAccordion">
+                                    <ul>
+                                        <template for:each={hotel.amenidadesHotel} for:item="amenidadesHotel">
+                                                <li key={amenidadesHotel} class="listaAmenidadesHotel">
+                                                    ● {amenidadesHotel.HotelAmenity}
+                                                </li>
+                                        </template>
+                                    </ul>
+                                </lightning-accordion-section>
+                            </lightning-accordion>
+                        </template>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="7" small-device-size="8" medium-device-size="8" large-device-size="10" class="slds-p-around_x-large" style="padding-top: 0px;">
+                        <template if:true={exibirTelaDeListagemDeHoteis}>
+                            <c-listar-hoteis-omnibees 
+                            hoteis={hoteis}
+                            informacoes-de-paginacao={informacoesDePaginacao}
+                            ondetalhesdohotel={verQuartosDoHotelHandler}
+                            grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                            onhoteisemexibicao={hoteisemexibicaoListener}> 
+                            </c-listar-hoteis-omnibees>
+                        </template>
+                        <template if:true={exibirTelaDeDetalhesDoHotel}>
+                            <c-detalhes-do-hotel-omnibees hotel={hotel} 
+                                informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                onmoverparaselecaodequartos={botaoMoverParaSelecaoDeQuartosFoiClicado}>
+                            </c-detalhes-do-hotel-omnibees>
+            
+                            <div class="listagem-quartos" data-id="listagemQuartos">
+                                <c-listagem-de-quartos-omnibees 
+                                    id-do-caso={idDoCaso} 
+                                    hotel={hotel} 
+                                    checkin={checkin}
+                                    checkout={checkout} 
+                                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                    informacoesadicionaisdohotel={informacoesAdicionaisDoHotel} 
+                                    hospedes={hospedes} 
+                                    onexibirtelaresgatediarias={exibirTelaResgateDiariasHandler}>
+                                </c-listagem-de-quartos-omnibees>
+                            </div>                            
+                        </template>
+                    </lightning-layout-item>
+                </div>
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+
+    <!-- Versao Mobile -->
+    <template if:true={isMobile}>
+        <lightning-card>
+            <div class="slds-p-around_x-large">
+                <c-formulario-de-pesquisa-omnibees 
+                    onhoteisencontrados={hoteisencontrados}
+                    onultimapagina={eventoDeUltimaPaginaHandler}
+                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                    informacoes-de-paginacao={informacoesDePaginacao}
+                    numero-da-pagina={numeroDaPagina}
+                    record-id={idDoCaso}
+                    estrutura-vertical='true'>
+                </c-formulario-de-pesquisa-omnibees>
+            </div>
+        </lightning-card>
+        <template if:true={exibirTelaDeListagemDeHoteis}>
+            <div class="slds-p-top_small">
+                <lightning-card>
+                    <lightning-layout multiple-rows>
+                        <div class="slds-col slds-grid slds-size_12-of-12 slds-grid_align-center slds-p-bottom_small">
+                            <button class="slds-button filtro" title="filtros"
+                                    onclick={filtrosOnClick}>
+                                    <lightning-icon class="buttonFiltro left" icon-name="utility:filterList" size="x-small"></lightning-icon>
+                                    <p class="ytp-button-title right">Filtrar</p>
+                            </button>
+                            <button class="slds-button botaoLimpaFiltro" title="Limpar Filtros"
+                                        onclick={limparFiltros}>
+                                <lightning-icon class="buttonIconLimpaFiltro left" icon-name="utility:delete" size="x-small"></lightning-icon>
+                                <p class="ytp-button-title right">Limpar Filtros</p>
+                            </button>
+                        </div>
+                        <div style="margin-left: 5px;" class="slds-p-bottom_small">
+                            <c-filtro-listagem-de-hoteis 
+                                id-do-caso={idDoCaso}
+                                amenidades-dos-hoteis={amenidadesDosHoteis}
+                                amenidades-dos-quartos={amenidadesDosQuartos}
+                                hoteis={hoteis}
+                                grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                                campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                mostrarfiltros={mostrarFiltros}>
+                            </c-filtro-listagem-de-hoteis>
+                        </div>
+                        <div class="slds-grid slds-wrap">
+                            <lightning-layout-item size="12" class="slds-col slds-var-p-around_small slds-grid slds-wrap listagemHoteis">
+                                <c-listar-hoteis-omnibees 
+                                    class="slds-size_12-of-12"
+                                    hoteis={hoteis} 
+                                    informacoes-de-paginacao={informacoesDePaginacao}
+                                    grupo-de-filtros-selecionados={grupoDeFiltrosSelecionados}
+                                    ondetalhesdohotel={verQuartosDoHotelHandler}
+                                    onhoteisemexibicao={hoteisemexibicaoListener}> 
+                                </c-listar-hoteis-omnibees>
+                            </lightning-layout-item>
+                        </div>
+                    </lightning-layout>
+                </lightning-card>
+            </div>
+        </template>
+        <template if:true={exibirTelaDeDetalhesDoHotel}>
+            <div class="slds-p-top_small">
+                <lightning-card>
+                    <lightning-layout multiple-rows>
+                        <div class="slds-grid slds-wrap">
+                            <lightning-layout-item size="12" class="slds-col slds-var-p-around_small slds-grid slds-wrap listagemHoteis">
+                                <c-detalhes-do-hotel-omnibees hotel={hotel} 
+                                    informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}
+                                    campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                    onmoverparaselecaodequartos={botaoMoverParaSelecaoDeQuartosFoiClicado}>
+                                </c-detalhes-do-hotel-omnibees>
+                            </lightning-layout-item>
+                        </div>
+                    </lightning-layout>
+                </lightning-card>
+                <div class="slds-p-top_small">
+                    <lightning-card>
+                        <lightning-layout multiple-rows>
+                            <div class="slds-grid slds-wrap">
+                                <lightning-layout-item size="12" class="slds-col slds-var-p-around_small slds-grid slds-wrap listagemHoteis">
+                                    <div class="listagem-quartos" data-id="listagemQuartos">
+                                        <c-listagem-de-quartos-omnibees 
+                                            id-do-caso={idDoCaso} 
+                                            hotel={hotel} 
+                                            checkin={checkin}
+                                            checkout={checkout} 
+                                            campos-para-preenchimento-automatico-pesquisa={camposParaPreenchimentoAutomaticoPesquisa}
+                                            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel} 
+                                            hospedes={hospedes} 
+                                            onexibirtelaresgatediarias={exibirTelaResgateDiariasHandler}>
+                                        </c-listagem-de-quartos-omnibees>
+                                    </div> 
+                                </lightning-layout-item>
+                            </div>
+                        </lightning-layout>
+                    </lightning-card>
+                </div>
+            </div>
+        </template>            
+    </template>
+</template>
