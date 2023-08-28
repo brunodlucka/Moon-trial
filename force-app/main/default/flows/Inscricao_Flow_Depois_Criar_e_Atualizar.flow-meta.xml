@@ -315,15 +315,9 @@ Subflow criado para atualizar o campo Valor líquido contábil da Inscrição.</
         </connector>
         <flowName>Inscricao_Subflow_Atualizar_campo_Valor_liquido_contabil</flowName>
         <inputAssignments>
-            <name>IdInscricao</name>
+            <name>assinatura</name>
             <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Valor_Total_Liquido_da_Assinatura</name>
-            <value>
-                <elementReference>$Record.Valor_Total_Liquido_da_Assinatura__c</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
