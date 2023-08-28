@@ -112,6 +112,10 @@
                 <behavior>Readonly</behavior>
                 <field>Valor_Total_Liquido_da_Assinatura__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Valor_liquido_contabil__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <assignments>
+        <name>Atribuir_valores_assinatura</name>
+        <label>Atribuir valores assinatura</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>assinatura.Valor_liquido_contabil__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>assinatura.Valor_Total_Liquido_da_Assinatura__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atualizar_assinatura</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>Nome_do_flow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot;</stringValue>
+        </value>
+    </constants>
+    <description>24/08/2023 - André Pereira
+Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subscription no momento da criação.</description>
+    <environments>Default</environments>
+    <interviewLabel>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot; {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot;</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Atualizar_assinatura</name>
+        <label>Atualizar assinatura</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <faultConnector>
+            <targetReference>Criar_log</targetReference>
+        </faultConnector>
+        <inputReference>assinatura</inputReference>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Atribuir_valores_assinatura</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <description>Log de erro gerado para rota de falha de atualização</description>
+        <name>Criar_log</name>
+        <label>Criar log</label>
+        <locationX>440</locationX>
+        <locationY>350</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>assinatura.SBQQ__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <description>Variável utilizada para receber a assinatura como parâmetro de entrada do SubFlow.</description>
+        <name>assinatura</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
+</Flow>
