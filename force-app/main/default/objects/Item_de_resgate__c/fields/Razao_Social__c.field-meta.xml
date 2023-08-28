@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Razao_Social__c</fullName>
-    <description>30/03/2022 - Léo Araujo
+    <defaultValue>IF($RecordType.DeveloperName = &quot;Hotel&quot;, &quot;PONTO GURU INTERMEDIACAO EM SERVICOS TURISTICOS LTDA&quot;, &quot;&quot;)</defaultValue>
+    <description>21/08/2023 - Alex Juliano.
+Adicionado um valor padrão para ao criar um Item de resgate, hotel, na conversão de diárias, o campo vir preenchido com a razão social do Ponto Guru.
+
+30/03/2022 - Léo Araujo
 Campo utilizado no processo de ressarcimento de hotel fora da rede credenciada. É preenchido com a razão social do hotel.</description>
     <externalId>false</externalId>
     <label>Razão Social</label>
