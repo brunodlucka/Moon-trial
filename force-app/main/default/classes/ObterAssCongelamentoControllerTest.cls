@@ -54,8 +54,6 @@ public class ObterAssCongelamentoControllerTest {
 
         TestUtils.criarAssinatura(true, conta, produto, contrato, linhaCotacao);
 
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-
         
     }
 
