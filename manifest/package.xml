@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AplicarDescontoAssinaturaVindiUCaseTest</members>
-		<members>AplicarDescontoAssinaturaVindiUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>TestUtils</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>DeleteBillResource</members>
-		<members>GetBillsResource</members>
-		<name>StaticResource</name>
+		<members>Task-Layout de página - Tarefa - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>
