@@ -56,7 +56,7 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
             </value>
             <value>
                 <fullName>Inadimplência</fullName>
-                <default>true</default>
+                <default>false</default>
                 <label>Inadimplência</label>
             </value>
             <value>
