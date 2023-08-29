@@ -20,7 +20,6 @@ import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisp
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
-import txtRegulamentoMesDosPais from '@salesforce/label/c.txtRegulamentoMesDosPais';
 
 import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -73,7 +72,6 @@ export default class PaginaAceite extends LightningElement {
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
     @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
-    @track _txtRegulamentoMesDosPais = txtRegulamentoMesDosPais;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -100,18 +98,6 @@ export default class PaginaAceite extends LightningElement {
         } else {
             return true;
         }
-    }
-
-    get possuiMaisDe7Diarias() {
-        let diariasContratadas = 0;
-
-        for (let assinatura of this.dadosPagina.detalhesAssinatura) {
-            if (assinatura.planoContratado.endsWith('Duplo') || assinatura.planoContratado.endsWith('Triplo')) {
-                diariasContratadas += assinatura.numeroDiariasContratadas;
-            }
-        }
-
-        return diariasContratadas >= 7;
     }
 
     connectedCallback() {
