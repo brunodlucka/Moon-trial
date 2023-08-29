@@ -1194,6 +1194,7 @@ public without sharing class TestUtils {
                         Motivo_do_cancelamento__c,
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
                         SBQQ__Account__r.Id_SAP__c,
+                        SBQQ__Account__r.Id_Vindi__c,
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,

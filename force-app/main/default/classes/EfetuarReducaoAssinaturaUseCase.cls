@@ -160,11 +160,9 @@ public class EfetuarReducaoAssinaturaUseCase {
         List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
         List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
 
-        for(Asset asset : assets) {
+        for (Asset asset : assets) {
             asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
-            if(parametros.tipoReducao == REDUCAO_TEMPORARIA){
-                asset.Manutencao_temporaria__c = true;       
-            }
+            if (parametros.tipoReducao == REDUCAO_TEMPORARIA) { asset.Manutencao_temporaria__c = true; }
         }
 
         this.assetRepo.atualizar(assets);
@@ -247,7 +245,8 @@ public class EfetuarReducaoAssinaturaUseCase {
     private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura) {
         atualizarQuantidadeDeProdutos(assinatura);
         inserirProdutoMultaNaAssinatura(assinatura);
-        inserirDescontoDeCredito(assinatura);
+
+        new AplicarDescontoAssinaturaVindiUseCase(assinatura, this.log, this.parametros.credito, this.parametros.novaQuantidadeDiarias(), this.parametros.ciclosRestantes()).executar();
     }
 
     private void atualizarQuantidadeDeProdutos(SBQQ__Subscription__c assinatura) {
@@ -273,18 +272,6 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         ProdutoAssinaturaVindiCallout.ProductItemResponse productItemResponse = this.produtoAssinaturaVindiCallout.adicionarProdutoNaAssinatura(productItem);
         assinatura.Id_Multa_Vindi__c = productItemResponse.product_item.id;
-    }
-
-    private void inserirDescontoDeCredito(SBQQ__Subscription__c assinatura) {
-        DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
-        desconto.product_item_id = integer.valueOf(assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c);
-        desconto.discount_type = 'amount';
-        desconto.amount = this.parametros.calcularValorDesconto(assinatura);
-        desconto.cycles = this.parametros.ciclosRestantes();
-
-        if(desconto.amount > 0) {
-            this.descontoAssinaturaVindiCallOut.adicionarDescontoNaAssinatura(desconto);
-        }
     }
 
     public class ParametroProcesso {
@@ -315,14 +302,6 @@ public class EfetuarReducaoAssinaturaUseCase {
 
         public Decimal precoMultas(){
             return this.multa()/this.ciclosRestantes();
-        }
-
-        public Decimal calcularValorDesconto(SBQQ__Subscription__c assinatura) {
-            if((assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c/12) * (novaQuantidadeDiarias()) > (credito/ciclosRestantes())) {
-                return credito/ciclosRestantes();
-            }else{
-                return (assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c/12) * novaQuantidadeDiarias();
-            }
         }
     }
 }

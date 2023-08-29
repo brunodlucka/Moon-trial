@@ -7,8 +7,6 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     private static final String USAGE = '21';
     private static final String COSTING_CODE = '11212200';
 
-    public static final String FORMATO_DA_DATA = 'dd/MM/yyyy';
-
     AssetRepository diariaRepo;
     ContratoPaiRepository contratoPaiRepo;
     PricebookEntryRepository pricebookEntryRepository;
@@ -72,7 +70,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
         List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
-        parcela.DocDate = !assinaturas.isEmpty() ? CSUtils.formatDate(assinaturas[0].SBQQ__StartDate__c, FORMATO_DA_DATA) : null;
+        parcela.DocDate = !assinaturas.isEmpty() ? CSUtils.formatDate(assinaturas[0].SBQQ__StartDate__c, 'yyyy-MM-dd') : null;
 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
@@ -108,6 +106,6 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     }
     
     private String montarComentario(String numeroContrato, Date startDate, Date endDate) {
-        return 'Taxa de verificação do contrato filho ' +  numeroContrato + '. Validade de ' + CSUtils.formatDate(startDate, FORMATO_DA_DATA) + ' à ' + CSUtils.formatDate(endDate, FORMATO_DA_DATA);
+        return 'Taxa de verificação do contrato filho ' +  numeroContrato + '. Validade de ' + CSUtils.formatDate(startDate, 'dd/MM/yyyy') + ' à ' + CSUtils.formatDate(endDate, 'dd/MM/yyyy');
     }
 }

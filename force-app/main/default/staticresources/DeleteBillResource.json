@@ -1,0 +1,147 @@
+{
+	"bill": {
+		"id": 10466137,
+		"code": null,
+		"amount": "0.0",
+		"installments": 1,
+		"status": "canceled",
+		"seen_at": null,
+		"billing_at": null,
+		"due_at": "2023-06-27T23:59:59.000-03:00",
+		"url": "https://sandbox-app.vindi.com.br/customer/bills/10466137?token=b07bd7e1-810e-4223-8fe4-ac488274fd7d",
+		"created_at": "2023-06-27T18:14:43.000-03:00",
+		"updated_at": "2023-06-27T18:14:50.000-03:00",
+		"bill_items": [
+			{
+				"id": 18038794,
+				"amount": "143.44",
+				"quantity": 8,
+				"pricing_range_id": null,
+				"description": null,
+				"pricing_schema": {
+					"id": 568765,
+					"short_format": "R$ 17,93 / unidade",
+					"price": "17.93",
+					"minimum_price": null,
+					"schema_type": "per_unit",
+					"pricing_ranges": [],
+					"created_at": "2022-04-12T17:31:12.000-03:00"
+				},
+				"product": {
+					"id": 159907,
+					"name": "Básico Duplo",
+					"code": "BASICODUPLO"
+				},
+				"product_item": {
+					"id": 880332,
+					"product": {
+						"id": 159907,
+						"name": "Básico Duplo",
+						"code": "BASICODUPLO"
+					}
+				},
+				"discount": null
+			}
+		],
+		"charges": [
+			{
+				"id": 10140603,
+				"amount": "143.44",
+				"status": "canceled",
+				"due_at": "2023-06-27T23:59:59.000-03:00",
+				"paid_at": null,
+				"installments": 1,
+				"attempt_count": 1,
+				"next_attempt": null,
+				"print_url": null,
+				"created_at": "2023-06-27T18:14:43.000-03:00",
+				"updated_at": "2023-06-27T18:14:49.000-03:00",
+				"last_transaction": {
+					"id": 11213051,
+					"transaction_type": "charge",
+					"status": "rejected",
+					"amount": "143.44",
+					"installments": 1,
+					"gateway_message": "Saldo insuficiente",
+					"gateway_response_code": "51",
+					"gateway_authorization": "",
+					"gateway_transaction_id": "7f85053d-d026-4acc-b93b-ac2f6beefe2f",
+					"gateway_response_fields": {
+						"nsu": "333E87544E1021EF1080DE26BCA54607"
+					},
+					"fraud_detector_score": null,
+					"fraud_detector_status": null,
+					"fraud_detector_id": null,
+					"created_at": "2023-06-27T18:14:43.000-03:00",
+					"gateway": {
+						"id": 3130,
+						"connector": "fake"
+					},
+					"payment_profile": {
+						"id": 990129,
+						"holder_name": "SALDO INSUFICIENTE",
+						"registry_code": null,
+						"bank_branch": null,
+						"bank_account": null,
+						"card_expiration": "2030-12-31T23:59:59.000-03:00",
+						"allow_as_fallback": true,
+						"card_number_first_six": "453213",
+						"card_number_last_four": "9267",
+						"renewed_card": {
+							"card_number_last_four": null,
+							"card_expiration": null
+						},
+						"card_renewed_at": null,
+						"token": "28e3c8a3-304a-442c-bedb-3c036c2c799a",
+						"created_at": "2022-04-27T17:28:51.000-03:00",
+						"payment_company": {
+							"id": 13,
+							"name": "Visa",
+							"code": "visa"
+						}
+					}
+				},
+				"payment_method": {
+					"id": 6182,
+					"public_name": "Cartão de crédito",
+					"name": "Cartão de crédito",
+					"code": "credit_card",
+					"type": "PaymentMethod::CreditCard"
+				}
+			}
+		],
+		"bill_affiliates": [],
+		"customer": {
+			"id": 1393487,
+			"name": "1204 2022",
+			"email": "120402@gmail.com",
+			"code": null
+		},
+		"period": {
+			"id": 9916507,
+			"billing_at": "2023-03-12T00:00:00.000-03:00",
+			"cycle": 12,
+			"start_at": "2023-03-12T00:00:00.000-03:00",
+			"end_at": "2023-04-11T23:59:59.000-03:00",
+			"duration": 2678399
+		},
+		"subscription": {
+			"id": 636837,
+			"code": null,
+			"plan": {
+				"id": 63984,
+				"name": "Montreal Viagens",
+				"code": null
+			},
+			"customer": {
+				"id": 1393487,
+				"name": "1204 2022",
+				"email": "120402@gmail.com",
+				"code": null
+			}
+		},
+		"metadata": {},
+		"payment_profile": null,
+		"payment_condition": null
+	}
+}
