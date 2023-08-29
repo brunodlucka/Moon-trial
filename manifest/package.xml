@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-<<<<<<< HEAD
 		<members>Opportunity.Motivo_do_Insucesso__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Captura_de_Dados_Pessoais_Oportunidade</members>
 		<name>Flow</name>
-=======
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
->>>>>>> 2c931fb8b1803716daea5262527c003cbc61c250
 	</types>
 	<version>55.0</version>
 </Package>
