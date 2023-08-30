@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Administracao_Hotelaria__c.LocalizacaoCidade__c</members>
-		<members>Administracao_Hotelaria__c.LocalizacaoEstado__c</members>
-		<name>CustomField</name>
+		<members>Caso_Cancelamento_de_assinaturas</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>

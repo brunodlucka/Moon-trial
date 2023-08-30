@@ -245,6 +245,20 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+  public List<SBQQ__Subscription__c> obterAssinaturasComDiariasReservadas(Set<Id> assinaturaIds) {
+    return [
+        SELECT
+            Name,
+            (
+                SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
+                FROM SBQQ__CoveredAssets__r
+                WHERE Status = :AssetPickListsValues.RESERVADO
+            )
+        FROM SBQQ__Subscription__c
+        WHERE Id IN: assinaturaIds
+        ORDER BY Name];
+  }
+
   public List<SBQQ__Subscription__c> obterPorAccountIdECheckin(
     String accountId,
     Date checkin
