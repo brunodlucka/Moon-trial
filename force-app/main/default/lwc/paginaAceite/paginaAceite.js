@@ -100,6 +100,13 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
+    get validadeCartaoMin() {
+        const date = new Date();
+        const year = date.toLocaleString('default', { year: 'numeric' });
+        const month = date.toLocaleString('default', { month: '2-digit' });
+        return year + '-' + month;
+    }
+
     connectedCallback() {
         this.preecherMapaDeValidacoesPorBanco();
         this.obterInformacoesDoProcessoDeAssinaturaDoCliente();
@@ -513,6 +520,43 @@ export default class PaginaAceite extends LightningElement {
             $(agencia).mask('0000') 
             $(conta).mask('0000999-0')
         }
+    }
+
+    validaValidadeCartao(event) {
+        const validadeCartao = event.target.value;
+        const divValidadeCartao = this.template.querySelector('.divValidadeCartao');
+        const erroValidadeCartao = this.template.querySelector('.erroValidadeCartao');
+
+        if (!validadeCartao) {
+            $(divValidadeCartao).addClass('slds-has-error');
+            $(erroValidadeCartao).html('Preencha esse campo.');
+            $(erroValidadeCartao).show();
+        } else {
+            if (this.validadeCartaoMenorQueInicioMesAtual(validadeCartao)) {
+                $(divValidadeCartao).addClass('slds-has-error');
+                $(erroValidadeCartao).html('Insira um valor válido.');
+                $(erroValidadeCartao).show();
+            } else {
+                $(divValidadeCartao).removeClass('slds-has-error');
+                $(erroValidadeCartao).hide();
+            }
+        }
+    }
+
+    validadeCartaoMenorQueInicioMesAtual(mesSelecionado) {
+        const dataValidadeSelecionada = new Date(mesSelecionado + '-01');
+
+        const dataAtual = new Date();
+        const anoAtual = dataAtual.toLocaleString('default', { year: 'numeric' });
+        const mesAtual = dataAtual.toLocaleString('default', { month: '2-digit' });
+        const diaInicioMesAtual = '01';
+        const dataInicioMesAtual = new Date(anoAtual + '-' + mesAtual + '-' + diaInicioMesAtual);
+
+        if (dataValidadeSelecionada.getTime() < dataInicioMesAtual.getTime()) {
+            return true;
+        }
+
+        return false;
     }
 
     validaAgencia(event) {
