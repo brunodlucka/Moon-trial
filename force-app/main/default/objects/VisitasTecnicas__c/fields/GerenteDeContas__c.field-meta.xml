@@ -3,7 +3,7 @@
     <fullName>GerenteDeContas__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>21/08/2023 - Alex Juliano.
-Campo para pesquisar o usuário com perfil Hotelaria e atribuir como gerente de contas que realizou a visita ao hotel.</description>
+Campo utilizado para pesquisar o usuário com perfil Hotelaria e atribuir como gerente de contas que realizou a visita técnica ao hotel. É preenchido pelo usuário ao criar uma visita técnica em Administração de hotelaria.</description>
     <externalId>false</externalId>
     <label>Gerente de contas</label>
     <lookupFilter>
