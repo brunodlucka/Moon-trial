@@ -6,7 +6,9 @@
                 <template for:each={categoriasDisponiveis} for:item="categoria">
                     <li key={categoria}>
                         <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" label={categoria.nome} value={categoria.codigo} onchange={alterouCategoria}> </lightning-input>
-                        <span class="assinaturasAtivas">{categoria.assinatura}</span>
+                        <template if:false={paginaAbertaPeloSite}>
+                            <span class="assinaturasAtivas">{categoria.assinatura}</span>
+                        </template>
                     </li>
                 </template>
             </ul>
@@ -45,7 +47,9 @@
                     <template for:each={categoriasDisponiveis} for:item="categoria">
                         <li key={categoria}>
                             <lightning-input class="redBorder" name="CategoriaHotel" type="checkbox" label={categoria.nome} value={categoria.codigo} onchange={alterouCategoria}> </lightning-input>
-                            <span class="assinaturasAtivas">{categoria.assinatura}</span>
+                            <template if:false={paginaAbertaPeloSite}>
+                                <span class="assinaturasAtivas">{categoria.assinatura}</span>
+                            </template>
                         </li>
                     </template>
                 </ul>

@@ -48,7 +48,7 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.inscreverNoCanalDeMensagemDeFiltros();
         this.redefinirQuantidadeDeHoteis(this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos);
         this.adicionarEventoDeScroll();
-        if(this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
+        if(this.grupoDeFiltrosSelecionados && this.grupoDeFiltrosSelecionados.categoriasSelecionadas && this.grupoDeFiltrosSelecionados.categoriasSelecionadas.length > 0) {
             this.filtroCategoria = this.grupoDeFiltrosSelecionados.categoriasSelecionadas;
             this.exibirQuantidadeTotalDeHoteis = false;
         }
@@ -59,6 +59,8 @@ export default class ListarHoteisOmnibees extends LightningElement {
     }
 
     renderedCallback() {
+        this.truncarTextoDescricaoHotel();
+
         let quantidade;
         if(this.contemFiltrosDeCategoria(this.filtroCategoria)) {
             // quantidade = 0
@@ -67,6 +69,12 @@ export default class ListarHoteisOmnibees extends LightningElement {
         
         quantidade = this.informacoesDePaginacao.quantidadeTotalDeEstadiaEmQuartos
         this.redefinirQuantidadeDeHoteis(quantidade);
+    }
+
+    truncarTextoDescricaoHotel() {
+        for (let h of this.hoteisAExibir) {
+            this.showMoreText(h.hotelCode, h.descricaoDoHotel, 200);
+        }
     }
 
     @api
@@ -100,10 +108,12 @@ export default class ListarHoteisOmnibees extends LightningElement {
             copiaHoteis = this.executarOperacoesDaPrimeiraPagina(hoteisFiltrados);
         }
 
+        const setHoteis = new Set(copiaHoteis);
+
         this.definirAguardoDeResposta(false);
 
         this.loadSpinner = false;
-        this.definirHoteisAExibir(copiaHoteis);
+        this.definirHoteisAExibir(Array.from(setHoteis));        
 
         if(this.hoteisAExibir.length === 0) {
             this.redefinirQuantidadeDeHoteis(0);
@@ -165,6 +175,11 @@ export default class ListarHoteisOmnibees extends LightningElement {
         return FORM_FACTOR === 'Small';
     }
 
+    /* resize da imagem do hotel quando for desktop/tablet */
+    get resizeImagemHotel() {
+        return FORM_FACTOR != 'Small' ? 'width: 267px; height: 181px;' : '';
+    }
+
     rolarTela() {
         if (this.isMobile) {
             this.rolarParaAPrimeiraDiv();
@@ -211,7 +226,6 @@ export default class ListarHoteisOmnibees extends LightningElement {
         this.loadSpinner = true;
         let hotelIndex = event.target.dataset.indiceDoHotel;
         let hotel = this.hoteis[hotelIndex];
-
         this.obterDescricaoDeHoteis(hotel);
     }
 
@@ -339,5 +353,85 @@ export default class ListarHoteisOmnibees extends LightningElement {
     desinscreverNoCanalDeMensagemDeFiltros() {
         unsubscribe(this.inscricaoFiltrosHoteis);
         this.inscricaoFiltrosHoteis = null;
+    }
+
+    showMoreText(hotelCode, descHotel, stop) {
+        const p = this.template.querySelector(`.descriptionHotel[data-id="${hotelCode}"]`);
+
+        p.innerText = descHotel;
+
+        new ShowMore(p, stop);    
+    }
+}
+
+class ShowMore {
+    constructor(p, stop) {
+        this.p = p;
+        this.anchorMais;
+        this.anchorMenos;
+        this.stop = stop;
+        this.originalTxt = this.p.innerText;
+
+        this.criarElementoLinkVerMenos = () => {
+            let link = document.createElement("a");
+            link.href = '';
+            link.textContent = 'VER MENOS';
+            link.style.display = 'inline';
+
+            this.anchorMenos = link;
+
+            this.anchorMenos.addEventListener('click', (e) => {
+                this.hide_text();
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        };
+
+        this.criarElementoLinkVerMais = () => {
+            let link = document.createElement("a");
+            link.href = '';
+            link.textContent = 'VER MAIS';
+            link.style.display = 'inline';
+
+            this.anchorMais = link;
+
+            this.anchorMais.addEventListener('click', (e) => {
+                this.expand_text();
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        }
+
+        this.get_length = () => {
+            return this.originalTxt.length;
+        };
+
+        this.hide_text = () => {
+            this.p.innerText = this.originalTxt.substr(0, this.stop) + '\u2026';
+            this.p.appendChild(this.anchorMais);
+
+            if (this.p.contains(this.anchorMenos)) {
+                this.p.removeChild(this.anchorMenos);
+            }
+        }
+
+        this.expand_text = () => {
+            this.p.innerText = this.originalTxt;
+            this.anchorMenos.style.display = (this.get_length() > this.stop) ? 'inline' : 'none';
+            this.p.appendChild(this.anchorMenos);
+
+            if (this.p.contains(this.anchorMais)) {
+                this.p.removeChild(this.anchorMais);
+            }
+        }
+      
+        this.show = () => {
+            this.criarElementoLinkVerMenos();
+            this.criarElementoLinkVerMais();
+
+            return (this.get_length() > this.stop) ? this.hide_text() : this.expand_text();
+        };
+      
+        this.show();
     }
 }

@@ -8,4 +8,6 @@ public class SBQQSubscriptionTriggerHandler {
     }
 
     public void onBeforeUpdate() { }
+
+    public void onAfterInsert() { }
 }

@@ -279,6 +279,7 @@ public without sharing class TestUtils {
         contratoPai.Status__c = 'Ativo';
         contratoPai.Data_Inicio__c = Date.today();
         contratoPai.Carencia__c = '1 Parcela';
+        contratoPai.Em_Carencia_Contratual__c = false;
         if(persistir)
         {
             insert contratoPai;
@@ -310,6 +311,21 @@ public without sharing class TestUtils {
         contratoFilho.StartDate = System.today();
         contratoFilho.ContractTerm = 12;
         contratoFilho.SBQQ__Opportunity__c = idOpportunity;
+        contratoFilho.SBQQ__Quote__c = idQuote;
+        if(persistir)
+        {
+            insert contratoFilho;
+        } 
+        return contratoFilho;
+    }
+
+    public static Contract criarContratoFilho(Boolean persistir, Account conta, Contrato_Pai__c contratoPai, Id pricebookId, String idQuote) {
+        Contract contratoFilho = new Contract();
+        contratoFilho.AccountId = conta.Id;
+        contratoFilho.Contrato_Pai__c = contratoPai.Id;
+        contratoFilho.Pricebook2Id = pricebookId;
+        contratoFilho.StartDate = System.today();
+        contratoFilho.ContractTerm = 12;
         contratoFilho.SBQQ__Quote__c = idQuote;
         if(persistir)
         {
@@ -1178,6 +1194,7 @@ public without sharing class TestUtils {
                         Motivo_do_cancelamento__c,
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
                         SBQQ__Account__r.Id_SAP__c,
+                        SBQQ__Account__r.Id_Vindi__c,
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,

@@ -11,7 +11,9 @@ public class GerarParcelaSAPSchedulerTest {
     checkBoxTrigger.Contrato_Trigger__c = true;
     checkBoxTrigger.Contrato_Flow__c = false;
     checkBoxTrigger.Oportunidade_Trigger__c = true;
+    checkBoxTrigger.Assinatura_Flow__c = false;
     insert checkBoxTrigger;
+
     List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
     Request_Parameters__c request = new Request_Parameters__c();

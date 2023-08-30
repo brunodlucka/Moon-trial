@@ -55,8 +55,6 @@ public class ResgateFactory {
             itemDeResgate.Politica_de_cancelamento__c = itemInput.obterPoliticaDeCancelamento();
             itemDeResgate.Regime_de_alimentacao__c = itemInput.obterRegimeDeAlimentacao();
             itemDeResgate.Extras_incluidos__c = itemInput.obterExtrasIncluidos();
-            itemDeResgate.IndexNumber__c = itemInput.obterIndexNumber();
-            itemDeResgate.Valor__c = itemInput.obterValorConvertido();
 
             lstItemDeResgate.add(itemDeResgate);
         }
@@ -249,8 +247,6 @@ public class ResgateFactory {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
-        private String indexNumber;
-        private Decimal valorConvertido;
         
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
@@ -303,14 +299,6 @@ public class ResgateFactory {
             this.roomId = roomId;
         }
 
-        public void definirIndexNumber(String indexNumber) {
-            this.indexNumber = indexNumber;
-        }
-
-        public void definirValorConvertido(Decimal valorConvertido) {
-            this.valorConvertido = valorConvertido;
-        }
-
         /***********************************************/
         /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
         /***********************************************/   
@@ -358,14 +346,6 @@ public class ResgateFactory {
 
         private String obterExtrasIncluidos() {
             return extrasIncluidos;
-        }
-
-        private String obterIndexNumber() {
-            return indexNumber;
-        }
-
-        private Decimal obterValorConvertido() {
-            return valorConvertido;
         }
 
         /***********************************************/

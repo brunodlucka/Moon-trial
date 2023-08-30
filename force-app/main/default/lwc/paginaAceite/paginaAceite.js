@@ -20,7 +20,6 @@ import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisp
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
-import txtRegulamentoMesDosPais from '@salesforce/label/c.txtRegulamentoMesDosPais';
 
 import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -73,7 +72,6 @@ export default class PaginaAceite extends LightningElement {
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
     @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
-    @track _txtRegulamentoMesDosPais = txtRegulamentoMesDosPais;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -102,16 +100,11 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
-    get possuiMaisDe7Diarias() {
-        let diariasContratadas = 0;
-
-        for (let assinatura of this.dadosPagina.detalhesAssinatura) {
-            if (assinatura.planoContratado.endsWith('Duplo') || assinatura.planoContratado.endsWith('Triplo')) {
-                diariasContratadas += assinatura.numeroDiariasContratadas;
-            }
-        }
-
-        return diariasContratadas >= 7;
+    get validadeCartaoMin() {
+        const date = new Date();
+        const year = date.toLocaleString('default', { year: 'numeric' });
+        const month = date.toLocaleString('default', { month: '2-digit' });
+        return year + '-' + month;
     }
 
     connectedCallback() {
@@ -527,6 +520,43 @@ export default class PaginaAceite extends LightningElement {
             $(agencia).mask('0000') 
             $(conta).mask('0000999-0')
         }
+    }
+
+    validaValidadeCartao(event) {
+        const validadeCartao = event.target.value;
+        const divValidadeCartao = this.template.querySelector('.divValidadeCartao');
+        const erroValidadeCartao = this.template.querySelector('.erroValidadeCartao');
+
+        if (!validadeCartao) {
+            $(divValidadeCartao).addClass('slds-has-error');
+            $(erroValidadeCartao).html('Preencha esse campo.');
+            $(erroValidadeCartao).show();
+        } else {
+            if (this.validadeCartaoMenorQueInicioMesAtual(validadeCartao)) {
+                $(divValidadeCartao).addClass('slds-has-error');
+                $(erroValidadeCartao).html('Insira um valor válido.');
+                $(erroValidadeCartao).show();
+            } else {
+                $(divValidadeCartao).removeClass('slds-has-error');
+                $(erroValidadeCartao).hide();
+            }
+        }
+    }
+
+    validadeCartaoMenorQueInicioMesAtual(mesSelecionado) {
+        const dataValidadeSelecionada = new Date(mesSelecionado + '-01');
+
+        const dataAtual = new Date();
+        const anoAtual = dataAtual.toLocaleString('default', { year: 'numeric' });
+        const mesAtual = dataAtual.toLocaleString('default', { month: '2-digit' });
+        const diaInicioMesAtual = '01';
+        const dataInicioMesAtual = new Date(anoAtual + '-' + mesAtual + '-' + diaInicioMesAtual);
+
+        if (dataValidadeSelecionada.getTime() < dataInicioMesAtual.getTime()) {
+            return true;
+        }
+
+        return false;
     }
 
     validaAgencia(event) {
