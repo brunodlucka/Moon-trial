@@ -175,7 +175,6 @@
     </relatedLists>
     <relatedLists>
         <fields>NAME</fields>
-        <fields>GerenteDeContas__c</fields>
         <fields>DataDaVisita__c</fields>
         <fields>Observacoes__c</fields>
         <relatedList>VisitasTecnicas__c.Hotel__c</relatedList>
