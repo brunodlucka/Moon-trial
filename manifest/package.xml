@@ -16,6 +16,10 @@
 		<name>CustomObject</name>
 	</types>
 	<types>
+		<members>VisitasTecnicas__c</members>
+		<name>CustomTab</name>
+	</types>
+	<types>
 		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
 		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
 		<name>FlexiPage</name>
@@ -24,6 +28,7 @@
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<members>VisitasTecnicas__c-Layout de página - Visitas técnicas - Padrão</members>
 		<name>Layout</name>
 	</types>
 	<version>55.0</version>
