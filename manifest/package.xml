@@ -16,10 +16,6 @@
 		<name>CustomObject</name>
 	</types>
 	<types>
-		<members>VisitasTecnicas__c</members>
-		<name>CustomTab</name>
-	</types>
-	<types>
 		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
 		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
 		<name>FlexiPage</name>
