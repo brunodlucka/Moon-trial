@@ -120,3 +120,7 @@
 .erroConta {
     display: none;
 }
+
+.erroValidadeCartao {
+    display: none;
+}
