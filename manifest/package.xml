@@ -27,5 +27,9 @@
 		<members>VisitasTecnicas__c-Layout de página - Visitas técnicas - Padrão</members>
 		<name>Layout</name>
 	</types>
+	<types>
+		<members>VisitasTecnicas__c.All</members>
+		<name>ListView</name>
+	</types>
 	<version>55.0</version>
 </Package>
