@@ -21,6 +21,11 @@
                 <default>false</default>
                 <label>3 Parcelas</label>
             </value>
+            <value>
+                <fullName>6 Parcelas</fullName>
+                <default>false</default>
+                <label>6 Parcelas</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
