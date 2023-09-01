@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contrato_Pai__c.Carencia__c</members>
-		<members>Contrato_Pai__c.Previsao_Liberacao_Carencia__c</members>
-		<members>Opportunity.Carencia__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
+		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
+		<name>Flow</name>
 	</types>
 	<version>55.0</version>
 </Package>
