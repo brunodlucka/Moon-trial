@@ -67,6 +67,7 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     @track usuarioComunidade;
     botaoVoltarVisivel;
     botaoCancelarAlterarVisivel;
+    botaoEmitirVoucher = true;
 
     @api recordId;
 
@@ -273,15 +274,18 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         if(this.resgate.Status__c.includes("Confirmado")){
             this.StatusClass = 'confirmadoStatusClass';
             this.botaoCancelarAlterarVisivel = true;
+            this.botaoEmitirVoucher; 
         }
         else if(this.resgate.Status__c.includes("Cancelado")) {
             this.StatusClass = 'canceladoStatusClass';
             this.botaoCancelarAlterarVisivel = false;
             this.listaDeAssinaturasVisivel = false;
+            this.botaoEmitirVoucher;
         }
         else if(this.resgate.Status__c.includes("Utilizado")) {
             this.StatusClass = 'utilizadoStatusClass';
             this.botaoCancelarAlterarVisivel = false;
+            this.botaoEmitirVoucher;
         }
     }
 
