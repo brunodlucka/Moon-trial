@@ -239,9 +239,36 @@ LPAD(TEXT(MONTH({!VencimentoPosCongelamento})), 2, &apos;0&apos;) + &apos;/&apos
 TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
     </formulas>
     <formulas>
+        <name>DataCongelamentoFormatado_0</name>
+        <dataType>String</dataType>
+        <expression>
+LPAD(TEXT(DAY({!VencimentoPosCongelamento_0})), 2, &apos;0&apos;) + &apos;/&apos; + 
+LPAD(TEXT(MONTH({!VencimentoPosCongelamento_0})), 2, &apos;0&apos;) + &apos;/&apos; + 
+TEXT(YEAR({!VencimentoPosCongelamento_0}))</expression>
+    </formulas>
+    <formulas>
         <name>formula_Toggle</name>
         <dataType>Boolean</dataType>
         <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
+    </formulas>
+    <formulas>
+        <name>limiteCongelamentoMesesMinimos</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} = 1,
+    TEXT({!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}) + &apos; mês&apos;,
+    TEXT({!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}) + &apos; meses&apos;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>limiteCongelamentoParcelasRestante</name>
+        <dataType>String</dataType>
+        <expression>
+IF(
+    {!ObterAssinaturasParaCongelamento.parcelasRestantes} = 1,
+    TEXT({!ObterAssinaturasParaCongelamento.parcelasRestantes}) + &apos; mês&apos;,
+    TEXT({!ObterAssinaturasParaCongelamento.parcelasRestantes}) + &apos; meses&apos;
+)</expression>
     </formulas>
     <formulas>
         <name>NumeroContratoFilho</name>
@@ -258,6 +285,15 @@ TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
 )</expression>
     </formulas>
     <formulas>
+        <name>QuantidadeMeses_0</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!Quantos_Meses_Deseja_Congelar_0} = 1,
+    TEXT({!Quantos_Meses_Deseja_Congelar_0}) + &apos; mês&apos;,
+    TEXT({!Quantos_Meses_Deseja_Congelar_0}) + &apos; meses&apos;
+)</expression>
+    </formulas>
+    <formulas>
         <name>VencimentoDeContrato</name>
         <dataType>String</dataType>
         <expression>LPAD(TEXT(DAY({!ObterAssinaturasParaCongelamento.dataVencimento})), 2, &apos;0&apos;) + &apos;/&apos; +
@@ -268,6 +304,12 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         <name>VencimentoPosCongelamento</name>
         <dataType>Date</dataType>
         <expression>ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Deseja_Congelar} )</expression>
+    </formulas>
+    <formulas>
+        <name>VencimentoPosCongelamento_0</name>
+        <dataType>Date</dataType>
+        <expression>
+ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Deseja_Congelar_0} )</expression>
     </formulas>
     <interviewLabel>Caso - Sub {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Congelamento de Contrato</label>
@@ -546,7 +588,7 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         </connector>
         <fields>
             <name>MsgTelaConfirmacaoCongelamento_0</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2); background-color: rgb(255, 255, 255);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2); background-color: rgb(255, 255, 255);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses_0}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado_0}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -589,7 +631,7 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         </fields>
         <fields>
             <name>lblLimiteCongelamento</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 14px;&quot;&gt;A quantidade maxima de meses disponíveis para o congelamento é &lt;/span&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;O período máximo de congelamento disponível é de  {!limiteCongelamentoMesesMinimos}.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -603,8 +645,9 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
             <isRequired>true</isRequired>
             <scale>0</scale>
             <validationRule>
-                <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Quantos_Meses_Deseja_Congelar} &lt;= {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} &amp;&amp;{!Quantos_Meses_Deseja_Congelar} &gt; 0</formulaExpression>
+                <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Quantos_Meses_Deseja_Congelar} &lt;= {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} &amp;&amp; {!Quantos_Meses_Deseja_Congelar} &gt;= 1 &amp;&amp;
+{!Quantos_Meses_Deseja_Congelar} == FLOOR({!Quantos_Meses_Deseja_Congelar})</formulaExpression>
             </validationRule>
         </fields>
         <showFooter>true</showFooter>
@@ -628,7 +671,7 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
         </fields>
         <fields>
             <name>lblLimiteCongelamento_0</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;A quantidade máxima de meses disponíveis para o congelamento é {!ObterAssinaturasParaCongelamento.parcelasRestantes}.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;O período máximo de congelamento disponível é de {!limiteCongelamentoParcelasRestante}.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -640,7 +683,9 @@ TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
             <scale>0</scale>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Quantos_Meses_Deseja_Congelar_0} &lt;= {!ObterAssinaturasParaCongelamento.parcelasRestantes} &amp;&amp;{!Quantos_Meses_Deseja_Congelar_0} &gt; 0</formulaExpression>
+                <formulaExpression>{!Quantos_Meses_Deseja_Congelar_0} &lt;= {!ObterAssinaturasParaCongelamento.parcelasRestantes} &amp;&amp;
+{!Quantos_Meses_Deseja_Congelar_0} &gt;= 1 &amp;&amp;
+{!Quantos_Meses_Deseja_Congelar_0} == FLOOR({!Quantos_Meses_Deseja_Congelar_0})</formulaExpression>
             </validationRule>
         </fields>
         <showFooter>true</showFooter>
