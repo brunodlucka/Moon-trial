@@ -124,7 +124,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     }
 
     private void aplicarDescontoNasFaturasAbatidas() { 
-        Boolean existeAlgumaFaturaAbatidaParcial = existeAlgumaFaturaAbatidaParcialmente();
+        Integer ciclos = 1; // ciclos padrão utilizado para abatimento full e parcial de faturas
 
         for (String billId : this.mapFaturasValoresAbatidos.keySet()) {
             String faturaCancelada = this.mapFaturasCanceladas.get(billId); // bill period id retornado do cancelamento da fatura da Vindi, precisa desse valor para realizar a aplicação do desconto e reemitir a fatura.
@@ -141,7 +141,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
                 // abatimento total - desconto de 100%
                 if (faturaLiquidada) {
                     for (String productItemId : productItemIds) {
-                        Integer ciclos = !existeAlgumaFaturaAbatidaParcial ? this.mapFaturasValoresAbatidos.size() : this.mapFaturasValoresAbatidos.size() - 1;
                         aplicarDescontoVindi(productItemId, null, ciclos);
                     }
                     
@@ -151,7 +150,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
                 // abatimento parcial - desconto monetário
                 for (String productItemId : productItemIds) {
-                    Integer ciclos = 1;
                     Decimal amount = this.mapFaturasValoresAbatidos.get(billId) / productItemIds.size();
                     aplicarDescontoVindi(productItemId, amount, ciclos);
                 }
