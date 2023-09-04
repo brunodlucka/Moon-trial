@@ -8,7 +8,7 @@ public class AssetRepositoryTest {
         insert tf;
         
         Account conta = TestUtils.criarConta(true);
-		
+        
         TestUtils.criarContato(conta, true);
         
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
@@ -17,7 +17,9 @@ public class AssetRepositoryTest {
         Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
         insert pricebook;
         
-        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
+        quote.SBQQ__Type__c = 'Renewal';
+        insert quote;
         
         PricebookEntry entradaTabelaPreco2 = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
         insert entradaTabelaPreco2;
@@ -26,11 +28,9 @@ public class AssetRepositoryTest {
         insert linha;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
-        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id);
+        Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, pricebook.Id, quote.Id);
         
-        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(false, conta, produto, contratoFilho);
-        assinatura.SBQQ__QuoteLine__c = linha.Id;
-        insert assinatura;
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
     }
     
      @isTest 
@@ -54,7 +54,7 @@ public class AssetRepositoryTest {
         List<Asset> listaAssets = new AssetRepository().obterDisponiveisPorContaComLimite(conta.Id, 1);
         Test.stopTest();
 
-        System.assert(listaAssets.size() == 0);        
+        System.assert(listaAssets.size() == 1);        
     }
     
     @isTest 
@@ -74,7 +74,7 @@ public class AssetRepositoryTest {
         Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
 
         Test.startTest();
-        List<Asset> listaAssets = new AssetRepository().obterPorContrato(new Set<Id>{contrato.Id}, new List<String>{AssetPickListsValues.INDISPONIVEL});
+        List<Asset> listaAssets = new AssetRepository().obterPorContrato(new Set<Id>{contrato.Id}, new List<String>{AssetPickListsValues.DISPONIVEL});
         Test.stopTest();
 
         System.assert(listaAssets.size() > 0);
@@ -101,7 +101,7 @@ public class AssetRepositoryTest {
         listaIdTeste.add(assinatura.Id);
 
         Test.startTest();
-        List<Asset> listaAssets = new AssetRepository().obterPor(listaIdTeste, new List<String>{AssetPickListsValues.INDISPONIVEL});
+        List<Asset> listaAssets = new AssetRepository().obterPor(listaIdTeste, new List<String>{AssetPickListsValues.DISPONIVEL});
         System.debug(listaAssets);
         Test.stopTest();
 
@@ -110,7 +110,7 @@ public class AssetRepositoryTest {
 
     @isTest 
     public static void obterPorStatusEAssinaturaIdTest() {
-        List<String> listaStatusTeste = new List<String>{AssetPickListsValues.INDISPONIVEL};
+        List<String> listaStatusTeste = new List<String>{AssetPickListsValues.DISPONIVEL};
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         Test.startTest();
@@ -122,7 +122,7 @@ public class AssetRepositoryTest {
 
     @isTest 
     public static void obterPorContaEStatusTest() {
-        List<String> listaStatusTeste = new List<String>{AssetPickListsValues.INDISPONIVEL};
+        List<String> listaStatusTeste = new List<String>{AssetPickListsValues.DISPONIVEL};
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
         Test.startTest();
@@ -244,8 +244,8 @@ public class AssetRepositoryTest {
 
         Test.stopTest();
 
-        System.assert(assets.size() == 0, String.valueOf(assets.size()));
-        System.assert(assetsDate.size() == 0, String.valueOf(assetsDate.size()));
+        System.assert(assets.size() > 0, String.valueOf(assets.size()));
+        System.assert(assetsDate.size() > 0, String.valueOf(assetsDate.size()));
     }
 
     @isTest
