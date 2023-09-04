@@ -3,9 +3,9 @@
     <fullName>Valor_liquido_contabil__c</fullName>
     <defaultValue>0</defaultValue>
     <description>21/08/2023 André Pereira
-Campo criado para registrar o valor líquido contábil da assitnatura para permitir o cálculo de receitas operacionais.</description>
+        Este campo é preenchido com o valor total líquido da assinatura no momento de sua criação é utilizado para cálculos de receitas operacionais.</description>
     <externalId>false</externalId>
-    <inlineHelpText>Valor líquido contábil da assitnatura utilizado para permitir o cálculo de receitas operacionais.</inlineHelpText>
+    <inlineHelpText>Este campo é preenchido com o valor total líquido da assinatura no momento de sua criação é utilizado para cálculos de receitas operacionais.</inlineHelpText>
     <label>Valor líquido contábil</label>
     <precision>18</precision>
     <required>false</required>
