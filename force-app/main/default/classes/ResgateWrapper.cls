@@ -121,20 +121,9 @@ public without sharing class ResgateWrapper {
     public String obterStatusDaReservaParaVoucher() { 
         String status = obterStatusDaReserva();
         Map<String, String> statusMap = obterMapaDeStatus();
-        if(statusMap.containsKey(status)) {
-            return getStatusComPrimeiraLetraMaiuscula(statusMap.get(status));
-        }
-
-        return getStatusComPrimeiraLetraMaiuscula(status);
+        return statusMap.containsKey(status) ? statusMap.get(status).capitalize() : status.capitalize();
     }
-
-    public String getStatusComPrimeiraLetraMaiuscula(String status) { 
-        if (String.isNotBlank(status)) {
-            status = status.substring(0, 1).toUpperCase() + status.substring(1).toLowerCase();
-        }
-        return status;
-    }
-
+    
     private Map<String, String> obterMapaDeStatus() {
         return new Map<String, String> {
             'Cancelado' => 'cancelada',
