@@ -8,5 +8,9 @@
 		<members>Captura_de_Dados_Pessoais_Oportunidade</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<name>RecordType</name>
+	</types>
 	<version>55.0</version>
 </Package>

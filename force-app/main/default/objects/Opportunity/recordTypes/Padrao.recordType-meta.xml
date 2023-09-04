@@ -49,29 +49,33 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Tipo_da_Oportunidade__c</picklist>
+        <picklist>Motivo_do_Insucesso__c</picklist>
         <values>
-            <fullName>Adesão</fullName>
+            <fullName>Achou caro</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Adição de Diárias</fullName>
+            <fullName>Desistência da compra</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Antecipação de renovação</fullName>
+            <fullName>Inadimplência</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Reativação</fullName>
+            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Renovação</fullName>
+            <fullName>Não possui forma de pagamento válida</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Upgrade de Plano</fullName>
+            <fullName>Recusado pelo Analista de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem sucesso na sequência de contatos</fullName>
             <default>false</default>
         </values>
     </picklistValues>
