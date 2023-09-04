@@ -11,6 +11,6 @@
 	<types>
 		<members>Opportunity.Padrao</members>
 		<name>RecordType</name>
-2
-ersion>55.0</version>
+	</types>
+	<version>55.0</version>
 </Package>
