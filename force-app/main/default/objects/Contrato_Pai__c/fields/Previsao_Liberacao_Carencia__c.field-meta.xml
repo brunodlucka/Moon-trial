@@ -3,8 +3,7 @@
     <fullName>Previsao_Liberacao_Carencia__c</fullName>
     <description>Campo com a previsão de liberação da carência</description>
     <externalId>false</externalId>
-    <formula>IF( ISPICKVAL( Carencia__c , &quot;1 Parcela&quot;) ,  Data_Inicio__c + 10,  Data_Inicio__c + 100)</formula>
-    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <formula>CASE(TEXT(Carencia__c),&quot;1 Parcela&quot;, Data_Inicio__c + 10, &quot;3 Parcelas&quot;, Data_Inicio__c + 100, &quot;6 Parcelas&quot;, Data_Inicio__c + 190, null)</formula>
     <label>Previsão de liberação da carência</label>
     <required>false</required>
     <trackHistory>false</trackHistory>

@@ -7,6 +7,21 @@
     <description>Processo de Renovação de Contratos Filhos</description>
     <label>Renovação</label>
     <picklistValues>
+        <picklist>Carencia__c</picklist>
+        <values>
+            <fullName>1 parcela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 parcelas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 parcelas</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
@@ -45,33 +60,6 @@
         </values>
         <values>
             <fullName>Whatsapp</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Tipo_da_Oportunidade__c</picklist>
-        <values>
-            <fullName>Adesão</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Adição de Diárias</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Antecipação de renovação</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Reativação</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Renovação</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Upgrade de Plano</fullName>
             <default>false</default>
         </values>
     </picklistValues>

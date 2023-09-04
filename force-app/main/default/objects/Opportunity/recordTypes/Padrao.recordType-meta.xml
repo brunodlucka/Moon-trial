@@ -7,6 +7,21 @@
     <description>Processo padrão de Oportunidade.</description>
     <label>Padrão</label>
     <picklistValues>
+        <picklist>Carencia__c</picklist>
+        <values>
+            <fullName>1 parcela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 parcelas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 parcelas</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
