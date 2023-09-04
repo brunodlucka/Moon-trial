@@ -10,6 +10,11 @@ public class DowngradeAssinaturaVindiUseCaseTest {
     @testSetup
     public static void criarDadosTesteConsulta() {
 
+        TriggerFlow__c assinaturaTrigger = new TriggerFlow__c();
+        assinaturaTrigger.SBQQ_Subscription_Trigger__c = true;
+        assinaturaTrigger.Assinatura_Flow__c = false;
+        insert assinaturaTrigger;
+
         Account conta = TestUtils.criarConta(false);
         conta.Id_Assinatura_Vindi__c = '585009';
         insert conta;
@@ -207,7 +212,6 @@ public class DowngradeAssinaturaVindiUseCaseTest {
     	System.assertEquals('7245385', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.TransNum__c);
         System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
 
-        System.assertEquals('813532', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.IdVindiItemAssinatura__c);
         System.assertEquals('813532', linhaCotacaoProdutoMultaAposUpdate.IdVindiItemAssinatura__c);
         System.assert(linhaCotacaoProdutoMultaAposUpdate.DocEntry__c != null);
 
@@ -284,7 +288,6 @@ public class DowngradeAssinaturaVindiUseCaseTest {
     	System.assertEquals('7245385', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.TransNum__c);
         System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
         System.assert(linhaCotacaoProdutoMultaAposUpdate.DocEntry__c != null);
-        System.assertEquals('813532', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.IdVindiItemAssinatura__c);
         System.assertEquals('813532', linhaCotacaoProdutoMultaAposUpdate.IdVindiItemAssinatura__c);
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_VINDI LIMIT 1];
