@@ -1,10 +1,15 @@
 @isTest
 public class ObterTokenSalesforceServiceTest {
 
+    private static final String OBTER_TOKEN_ORG = 'ObterTokenOrg';
+    private static final String INTROSPECTAR_TOKEN_ORG = 'IntrospectarTokenOrg';
+
     @TestSetup
     static void makeData() {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ObterTokenOrg';
+        List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
+
+        Request_Parameters__c request = new Request_Parameters__c ();
+        request.Name = OBTER_TOKEN_ORG;
         request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
@@ -12,7 +17,18 @@ public class ObterTokenSalesforceServiceTest {
         request.Client_Secret__c = 'secret';
         request.Username__c = 'username';
         request.Password__c = 'password';
-        insert request;
+        requests.add(request);
+
+        request = new Request_Parameters__c ();
+        request.Name = INTROSPECTAR_TOKEN_ORG;
+        request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/introspect';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Client_ID__c = 'id';
+        request.Client_Secret__c = 'secret';
+        requests.add(request);
+
+        insert requests;
     }
     
     @isTest
@@ -23,14 +39,25 @@ public class ObterTokenSalesforceServiceTest {
         tokenMock.setStaticResource('TokenResource');
         multiStaticMock.addRequestMock('https://test.salesforce.com/services/oauth2/token?grant_type=password&client_id=id&client_secret=secret&username=username&password=password', tokenMock);
 
+        StaticResourceCalloutMock introspectTokenMock = new StaticResourceCalloutMock();
+        introspectTokenMock.setStaticResource('IntrospectTokenResource');
+        multiStaticMock.addRequestMock('https://test.salesforce.com/services/oauth2/introspect', introspectTokenMock);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        Test.startTest();
-        String access_token = ObterTokenSalesforceService.getToken();
-        Test.stopTest();
+        RestRequest req = new RestRequest();
+        RestResponse res = new RestResponse();
+        req.requestURI = '/services/apexrest/obterToken/';
+        req.httpMethod = 'POST';
 
-        System.debug('token retornado: ' + access_token);
+        RestContext.request = req;
+        RestContext.response = res;
+
+        Test.startTest();
+        ObterTokenSalesforceService.getToken();
+        Test.stopTest();
         
-        Assert.isNotNull(access_token);
+        System.assertEquals(StatusCode.OK, RestContext.response.statusCode);
+        System.assertNotEquals(null, RestContext.response.responseBody);
     }
 }

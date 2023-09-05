@@ -9,6 +9,7 @@ public class ObterAssinaturasCongelamentoController {
         Log log = new Log();  
 
         ProdutoAssinaturaVindiCallout produtoCallout = new ProdutoAssinaturaVindiCallout(log);
+        AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout(log);
         SubscriptionRepository subRepo = new SubscriptionRepository();
         
         try{
@@ -23,6 +24,13 @@ public class ObterAssinaturasCongelamentoController {
             //FIM DEFEITO 2464279 - Daniel Fehnle - 19/10/2022
 
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(idsAssinaturas);
+            String customerVindiID = assinaturas[0].SBQQ__Account__r?.Id_Assinatura_Vindi__c;
+            if(String.isNotEmpty(customerVindiID)){
+                AssinaturaVindiCallout.SubscriptionResponse subResponse = assinaturaCallout.obterAssinatura(customerVindiID);
+                if(subResponse?.subscription?.obterDataVencimentoFormatada() != null){
+                    output.dataVencimento = subResponse.subscription.obterDataVencimentoFormatada();
+                }
+            }
             System.debug('assinaturas ' +assinaturas);
             List<InformacaoAssinatura> informacoesAssinaturas = new List<InformacaoAssinatura>();
             
@@ -64,6 +72,9 @@ public class ObterAssinaturasCongelamentoController {
 
         @InvocableVariable
         public string falha;
+      
+        @InvocableVariable
+        public Date dataVencimento;
     }
     
     public class InformacaoAssinatura {

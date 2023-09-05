@@ -1,0 +1,12 @@
+{
+    "active": true,
+    "scope": null,
+    "client_id": null,
+    "username": "integracao@viagensmontreal.com.devbarao",
+    "sub": "https://test.salesforce.com/id/00D88000000XHzlEAG/0058B000000DfxBQAS",
+    "token_type": "sid",
+    "session_type": "Oauth2",
+    "exp": 1693593111,
+    "iat": 1693585911,
+    "nbf": 1693585911
+}

@@ -144,7 +144,10 @@
         <label>Cliente Adimplente</label>
         <locationX>656</locationX>
         <locationY>726</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <defaultConnector>
+            <targetReference>Obter_Contrato_Pai</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inadimplente</defaultConnectorLabel>
         <rules>
             <name>Adimplente</name>
             <conditionLogic>and</conditionLogic>
@@ -159,21 +162,6 @@
                 <targetReference>obter_Oportunidades_em_aberto</targetReference>
             </connector>
             <label>Adimplente</label>
-        </rules>
-        <rules>
-            <name>Inadimplente</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>ClienteAdimplente</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Obter_Contrato_Pai</targetReference>
-            </connector>
-            <label>Inadimplente</label>
         </rules>
     </decisions>
     <decisions>
@@ -374,7 +362,7 @@
         </rules>
     </decisions>
     <description>17/08/2023 - Alex Juliano
-Incluído controle de Adimplência. Caso a Oportunidade de adição de diárias ou reativação via conversão de Lead, a Conta esteja inadimplente, a Oportunidade de será automaticamente perdida.
+Incluído controle de Adimplência. No caso de uma Oportunidade que envolva a adição de diárias ou reativação através da conversão de Lead, se a Conta estiver inadimplente, a Oportunidade será automaticamente perdida.
 
 15/06/2023 - Léo Araujo
 Incluída uma verificação de Oportunidades em aberto. Caso uma Conta seja encontrada para o CPF informado, é verificado se existem Oportunidades em aberto relacionadas à essa Conta. Se sim, o usuário é impedido de avançar.
@@ -432,7 +420,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <locationY>859</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Ativar_ByPass</targetReference>
+            <targetReference>Atualizar_Fase_para_Fechado_Perdido</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -440,6 +428,13 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>obterConta.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -587,12 +582,12 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>Ativar_ByPass</name>
-        <label>Ativar ByPass</label>
-        <locationX>827</locationX>
-        <locationY>859</locationY>
+        <name>Atualizar_Fase_para_Fechado_Perdido</name>
+        <label>Atualizar Fase para Fechado Perdido</label>
+        <locationX>878</locationX>
+        <locationY>886</locationY>
         <connector>
-            <targetReference>Atualizar_Fase_para_Fechado_Perdido</targetReference>
+            <targetReference>Desativar_ByPass</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -608,24 +603,6 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                 <booleanValue>true</booleanValue>
             </value>
         </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_Fase_para_Fechado_Perdido</name>
-        <label>Atualizar Fase para Fechado Perdido</label>
-        <locationX>950</locationX>
-        <locationY>934</locationY>
-        <connector>
-            <targetReference>Desativar_ByPass</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>obterOportunidade.Id</elementReference>
-            </value>
-        </filters>
         <inputAssignments>
             <field>Motivo_do_Insucesso__c</field>
             <value>
@@ -961,8 +938,8 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <recordUpdates>
         <name>Desativar_ByPass</name>
         <label>Desativar ByPass</label>
-        <locationX>1076</locationX>
-        <locationY>877</locationY>
+        <locationX>1039</locationX>
+        <locationY>883</locationY>
         <connector>
             <targetReference>ClienteInadimplente</targetReference>
         </connector>
@@ -986,16 +963,17 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <screens>
         <name>ClienteInadimplente</name>
         <label>ClienteInadimplente</label>
-        <locationX>1206</locationX>
-        <locationY>877</locationY>
+        <locationX>1202</locationX>
+        <locationY>883</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
             <name>Cliente_Inadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(244, 0, 0); font-size: 16px;&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;O cliente possui cobranças em aberto. Por esse motivo, a Oportunidade será perdida. Para visualizar o extrato de faturas, acesse a aba “Consultar faturas” do&amp;nbsp;&lt;a href=&quot;{!URL_Contrato_Pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Contrato Pai&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(244, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;O cliente possui cobranças em aberto. Por esse motivo, a Oportunidade será perdida. Para visualizar o extrato de faturas, acesse a aba “Consultar faturas” do&amp;nbsp;&lt;a href=&quot;{!URL_Contrato_Pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Contrato Pai&lt;/a&gt;.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
