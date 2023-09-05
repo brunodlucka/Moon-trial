@@ -8,6 +8,7 @@ public without sharing class AtualizarHospedesController {
         @AuraEnabled public String numeroDeQuartos {get; set;}
         @AuraEnabled public Boolean isCommunity {get; set;}
         @AuraEnabled public Id idResgate {get; set;}
+        @AuraEnabled public Date dataCancelamentoGratis  {get; set;}
     }
 
     @AuraEnabled
