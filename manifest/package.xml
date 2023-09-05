@@ -6,7 +6,7 @@
 		<members>EfetuarCancelamentoAssinaturaUseCase</members>
 		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
 		<members>EfetuarReducaoAssinaturaUseCase</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>		
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
