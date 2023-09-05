@@ -121,7 +121,7 @@ public without sharing class ResgateWrapper {
     public String obterStatusDaReservaParaVoucher() { 
         String status = obterStatusDaReserva();
         Map<String, String> statusMap = obterMapaDeStatus();
-        return statusMap.containsKey(status) ? statusMap.get(status).capitalize() : status.capitalize();
+        return statusMap.containsKey(status) ? statusMap.get(status).capitalize() : status;
     }
     
     private Map<String, String> obterMapaDeStatus() {
