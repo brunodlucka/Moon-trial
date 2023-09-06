@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SBQQ__Subscription__c.Valor_liquido_contabil__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Inscricao_Subflow_Atualizar_campo_Valor_liquido_contabil</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
-		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
-		<name>Layout</name>
+		<members>DowngradeAssinaturaVindiUseCase</members>
+		<members>DowngradeAssinaturaVindiUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
 </Package>

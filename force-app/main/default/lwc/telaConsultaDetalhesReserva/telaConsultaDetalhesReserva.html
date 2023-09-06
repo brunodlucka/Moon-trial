@@ -49,7 +49,7 @@
                             <span> {quantidadeAdultos} {labels.telaDeResgateDiariasPalavraAdultos} - {quantidadeCriancas} {labels.telaDeResgateDiariasPalavraCriancas} - {quantidadeQuartos} {labels.telaDeResgateDiariasPalavraQuartos}</span>
                         </lightning-layout-item>
                     </lightning-layout-item>
-
+                    
                     <!-- Header - Botoes (Alterar, Cancelar, Baixar) --> 
                     <template if:true={telaConsulta}>
                         <lightning-layout-item size="2" small-device-size="2" medium-device-size="2" large-device-size="2"
@@ -82,14 +82,14 @@
                                         {labels.telaDeDetalhesDaReservaBotaoCancelarReserva}
                                     </button>
                                 </lightning-layout-item>
-                                <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                    <button class="slds-button slds-button_brand slds-m-around_xx-small botaoVisualizarVoucher" 
-                                    title={txtVoucher}
-                                    onclick={visualizarVoucher}>
-                                    {txtVoucher}
-                                    </button>
-                                </lightning-layout-item>
-                            </template>
+                            </template> 
+                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoVisualizarVoucher" 
+                                title={txtVoucher}
+                                onclick={visualizarVoucher}>
+                                {txtVoucher}
+                                </button>
+                            </lightning-layout-item>
                         </lightning-layout-item>
                     </template>
 
@@ -573,14 +573,14 @@
                                         <b>{labels.telaDeDetalhesDaReservaBotaoCancelarReserva}</b>
                                     </button>
                                 </lightning-layout-item>
-                                <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
-                                    <button class="slds-button slds-button_brand slds-m-around_xx-small botaoVisualizarVoucherMobile" 
-                                    title={txtVoucher}
-                                    onclick={visualizarVoucher}>
-                                    <b>{txtVoucher}</b>
-                                    </button>
-                                </lightning-layout-item>
                             </template>
+                            <lightning-layout-item class="slds-col" size="12" small-device-size="12" medium-device-size="12" large-device-size="12">
+                                <button class="slds-button slds-button_brand slds-m-around_xx-small botaoVisualizarVoucherMobile" 
+                                title={txtVoucher}
+                                onclick={visualizarVoucher}>
+                                <b>{txtVoucher}</b>
+                                </button>
+                            </lightning-layout-item>
                         </lightning-layout-item>
                     </template>
                 </lightning-layout>
