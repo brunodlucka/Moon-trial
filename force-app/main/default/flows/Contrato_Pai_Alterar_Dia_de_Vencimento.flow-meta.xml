@@ -76,6 +76,13 @@
                 <elementReference>diaVencimentoTexto</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Obter_Contrato_Pai.Ultima_Atualizacao_Dia_Vencimento__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Atualizar_Contrato_Pai</targetReference>
         </connector>
@@ -84,19 +91,19 @@
         <name>Atribuir_Novo_Dia_Vencimento_Debito_em_Conta</name>
         <label>Atribuir Novo Dia Vencimento Débito em Conta</label>
         <locationX>1017</locationX>
-        <locationY>1011</locationY>
+        <locationY>1012</locationY>
         <assignmentItems>
-            <assignToReference>Dias_de_processamento</assignToReference>
-            <operator>Add</operator>
+            <assignToReference>Obter_Contrato_Pai.Dia_Vencimento__c</assignToReference>
+            <operator>Assign</operator>
             <value>
-                <elementReference>Dia_de_Vencimento</elementReference>
+                <elementReference>CalculaNovoDiaVencimento</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Obter_Contrato_Pai.Dia_Vencimento__c</assignToReference>
-            <operator>Add</operator>
+            <assignToReference>Obter_Contrato_Pai.Ultima_Atualizacao_Dia_Vencimento__c</assignToReference>
+            <operator>Assign</operator>
             <value>
-                <elementReference>Dias_de_processamento</elementReference>
+                <elementReference>$Flow.CurrentDate</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -351,6 +358,15 @@
 Alteração realizada no fluxo para modificar o comportamento do fluxo de alteração de dia de vencimento para atenuar as eventuais dúvidas dos usuários quanto à diferença entre dia de envio ao banco e dia de cobrança. A partir dessa alteração, quando se tratar de Débito Bancário, será adicionado ao dia de vencimento os dias de processamento de cada banco.</description>
     <environments>Default</environments>
     <formulas>
+        <name>CalculaNovoDiaVencimento</name>
+        <dataType>Number</dataType>
+        <expression>IF(  ( {!Dia_de_Vencimento} - {!Dias_de_processamento} ) &lt; 1,
+30-ABS({!Dia_de_Vencimento} - {!Dias_de_processamento}),
+{!Dia_de_Vencimento} - {!Dias_de_processamento}
+)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
         <name>checaPrazoDeAlteracao</name>
         <dataType>Boolean</dataType>
         <expression>AND(NOT(ISNULL({!Obter_Contrato_Pai.Ultima_Atualizacao_Dia_Vencimento__c})),TODAY() &lt; ADDMONTHS({!Obter_Contrato_Pai.Ultima_Atualizacao_Dia_Vencimento__c},3))</expression>
@@ -367,6 +383,7 @@ Alteração realizada no fluxo para modificar o comportamento do fluxo de altera
         <expression>TEXT({!Dia_de_Vencimento})</expression>
     </formulas>
     <interviewLabel>Contrato Pai - {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Contrato Pai - Alterar Dia de Vencimento</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -412,7 +429,7 @@ Alteração realizada no fluxo para modificar o comportamento do fluxo de altera
         <name>Atualizar_Contrato_Pai</name>
         <label>Atualizar Contrato Pai</label>
         <locationX>659</locationX>
-        <locationY>1010</locationY>
+        <locationY>1011</locationY>
         <connector>
             <targetReference>Aviso_sobre_mudanca_no_dia_de_vencimento</targetReference>
         </connector>
@@ -538,7 +555,7 @@ CEILING({!Dia_de_Vencimento}) - {!Dia_de_Vencimento} = 0)</formulaExpression>
         <name>Dias_de_processamento</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
-        <isInput>true</isInput>
+        <isInput>false</isInput>
         <isOutput>true</isOutput>
         <scale>0</scale>
         <value>

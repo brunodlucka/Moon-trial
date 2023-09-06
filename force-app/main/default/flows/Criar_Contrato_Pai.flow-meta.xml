@@ -4,8 +4,8 @@
     <assignments>
         <name>Atribuir_ID_Contrato_Pai_Criado</name>
         <label>Atribuir ID Contrato Pai Criado</label>
-        <locationX>309</locationX>
-        <locationY>275</locationY>
+        <locationX>314</locationX>
+        <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>IdContratoPaiCriado</assignToReference>
             <operator>Assign</operator>
@@ -17,12 +17,28 @@
             <targetReference>Atualizar_Contrato_Filho</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Atribuir_ID_Contrato_Pai_Criado_Ex_Cliente</name>
+        <label>Atribuir ID Contrato Pai Criado</label>
+        <locationX>578</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>IdContratoPaiCriado</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CriarContratoPaiExClienteComLimite</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atualizar_Contrato_Filho_Ex_Cliente</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <description>Verifica se a oportunidade passou por análise de crédito. Em caso de ex-cliente com limite disponível que deseja voltar a ser cliente, ele não passa por análise de crédito.</description>
         <name>AnaliseDeCreditoRealizada</name>
         <label>Análise de crédito realizada?</label>
-        <locationX>674</locationX>
-        <locationY>274</locationY>
+        <locationX>446</locationX>
+        <locationY>674</locationY>
         <defaultConnector>
             <targetReference>ObterUltimaCarencia</targetReference>
         </defaultConnector>
@@ -46,8 +62,8 @@
     <decisions>
         <name>Contrato_Pai_Ativo_e_Existente</name>
         <label>Contrato Pai Ativo e Existente?</label>
-        <locationX>998</locationX>
-        <locationY>253</locationY>
+        <locationX>248</locationX>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>AnaliseDeCreditoRealizada</targetReference>
         </defaultConnector>
@@ -68,7 +84,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>13/07/2023 - Leonardo Barão
+    <description>01/09/2023 - André Pereira
+
+* Atualizar o contrato filho no caso de reativação associando o id do contrato pai.
+
+13/07/2023 - Leonardo Barão
 
 * Atualização do filtro da caixa Obter Contrato Pai
 * Remoção da caixa que atualizava a data de vencimento e a forma de pagamento do Contrato Pai</description>
@@ -89,7 +109,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -102,8 +122,8 @@
     <recordCreates>
         <name>Criar_Contrato_Pai</name>
         <label>Criar Contrato Pai</label>
-        <locationX>487</locationX>
-        <locationY>277</locationY>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
         <connector>
             <targetReference>Atribuir_ID_Contrato_Pai_Criado</targetReference>
         </connector>
@@ -179,8 +199,11 @@
     <recordCreates>
         <name>CriarContratoPaiExClienteComLimite</name>
         <label>Criar Contrato Pai Ex Cliente com Limite</label>
-        <locationX>415</locationX>
-        <locationY>491</locationY>
+        <locationX>578</locationX>
+        <locationY>890</locationY>
+        <connector>
+            <targetReference>Atribuir_ID_Contrato_Pai_Criado_Ex_Cliente</targetReference>
+        </connector>
         <inputAssignments>
             <field>Banco__c</field>
             <value>
@@ -253,8 +276,8 @@
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
-        <locationX>718</locationX>
-        <locationY>107</locationY>
+        <locationX>248</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Oportunidade</targetReference>
@@ -274,8 +297,8 @@
     <recordLookups>
         <name>Obter_Contrato_Filho</name>
         <label>Obter Contrato Filho</label>
-        <locationX>479</locationX>
-        <locationY>107</locationY>
+        <locationX>248</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Contrato_Pai_existente</targetReference>
@@ -295,8 +318,8 @@
     <recordLookups>
         <name>Obter_Contrato_Pai_existente</name>
         <label>Obter Contrato Pai existente</label>
-        <locationX>599</locationX>
-        <locationY>107</locationY>
+        <locationX>248</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Conta</targetReference>
@@ -341,8 +364,8 @@
     <recordLookups>
         <name>Obter_Oportunidade</name>
         <label>Obter Oportunidade</label>
-        <locationX>860</locationX>
-        <locationY>108</locationY>
+        <locationX>248</locationX>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Contrato_Pai_Ativo_e_Existente</targetReference>
@@ -377,8 +400,8 @@
         <description>Obtém carência do último contrato pai ativo.</description>
         <name>ObterUltimaCarencia</name>
         <label>Obter Última Carência</label>
-        <locationX>680</locationX>
-        <locationY>492</locationY>
+        <locationX>578</locationX>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CriarContratoPaiExClienteComLimite</targetReference>
@@ -400,8 +423,8 @@
     <recordUpdates>
         <name>Atualiza_Contrato_Filho_Trigger</name>
         <label>Atualiza Contrato Filho Trigger</label>
-        <locationX>1019</locationX>
-        <locationY>443</locationY>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -421,8 +444,29 @@
     <recordUpdates>
         <name>Atualizar_Contrato_Filho</name>
         <label>Atualizar Contrato Filho</label>
-        <locationX>131</locationX>
-        <locationY>276</locationY>
+        <locationX>314</locationX>
+        <locationY>998</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>IdContratoFilho</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Contrato_Pai__c</field>
+            <value>
+                <elementReference>IdContratoPaiCriado</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contract</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Contrato_Filho_Ex_Cliente</name>
+        <label>Atualizar Contrato Filho</label>
+        <locationX>578</locationX>
+        <locationY>1106</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -440,8 +484,8 @@
         <object>Contract</object>
     </recordUpdates>
     <start>
-        <locationX>118</locationX>
-        <locationY>87</locationY>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Contrato_Filho</targetReference>
         </connector>

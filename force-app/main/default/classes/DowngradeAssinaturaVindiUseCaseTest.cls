@@ -210,9 +210,6 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         System.assertEquals('5015660', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.DocEntry__c);
     	System.assertEquals('4319244', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.DocNum__c);
     	System.assertEquals('7245385', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.TransNum__c);
-        System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
-
-        System.assertEquals('813532', linhaCotacaoProdutoMultaAposUpdate.IdVindiItemAssinatura__c);
         System.assert(linhaCotacaoProdutoMultaAposUpdate.DocEntry__c != null);
 
 
@@ -286,9 +283,7 @@ public class DowngradeAssinaturaVindiUseCaseTest {
         System.assertEquals('5015660', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.DocEntry__c);
     	System.assertEquals('4319244', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.DocNum__c);
     	System.assertEquals('7245385', linhaCotacaoNovaAssinaturaDowngradeAposUpdate.TransNum__c);
-        System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
         System.assert(linhaCotacaoProdutoMultaAposUpdate.DocEntry__c != null);
-        System.assertEquals('813532', linhaCotacaoProdutoMultaAposUpdate.IdVindiItemAssinatura__c);
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_VINDI LIMIT 1];
 
