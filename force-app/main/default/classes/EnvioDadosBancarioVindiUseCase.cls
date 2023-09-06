@@ -86,7 +86,6 @@ public virtual class EnvioDadosBancarioVindiUseCase {
                     Log log = new Log();
                     Opportunity oppPayload = new Opportunity(StageName = OpportunityPickListsValues.FECHADOGANHO,
                                                              SBQQ__Contracted__c = true,
-                                                             Bypass_Validacao__c = true,
                                                              Forma_de_Pagamento__c = opportunity.Forma_de_Pagamento__c,
                                                              IdVindiPerfilPagamento__c = opportunity.IdVindiPerfilPagamento__c 
                                                             );
@@ -95,13 +94,11 @@ public virtual class EnvioDadosBancarioVindiUseCase {
                 }
                 else if(opportunity.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA){                    
                     opportunity.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
-                    opportunity.Bypass_Validacao__c = true;
                     opportunityRepo.atualizar(opportunity);
                 }
             }
             else{
                     opportunity.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
-                    opportunity.Bypass_Validacao__c = true;
                 	opportunityRepo.atualizar(opportunity);
             }            
         } catch (Exception ex) {
