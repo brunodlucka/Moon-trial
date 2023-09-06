@@ -113,7 +113,6 @@ public class AtualizarHospedesUseCaseTest {
         entrada.numeroDoQuarto = '2';
         entrada.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedeNomeado};
         entrada.hospedesDosQuartos = new List<HospedesOmnibees>{quarto, quarto2};
-        entrada.dataCancelamentoGratis = Date.newInstance(2023, 09, 05);
         entrada.nomesAlterados = new Map<String, String> {
             'Joãozinho Souza' => 'Joãozinho Souza alterado',
             'Mariazinha Souza' => 'Mariazinha Souza alterado',
@@ -156,6 +155,7 @@ public class AtualizarHospedesUseCaseTest {
     static void deveAlterarNomeDosHospedesPelaComunidadeTest() {
         multiStaticMockResource();
         AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
+        entrada.dataCancelamentoGratis = Date.today();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         entrada.idResgate = resgate.Id;
         entrada.isCommunity = true;
@@ -185,6 +185,8 @@ public class AtualizarHospedesUseCaseTest {
     static void deveAlterarNomeDosHospedesPeloConsoleDeAtendimentoTest() {
         multiStaticMockResource();
         AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
+        entrada.dataCancelamentoGratis = Date.newInstance(2023, 04, 04);
+
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         entrada.idResgate = resgate.Id;
         entrada.isCommunity = false;
