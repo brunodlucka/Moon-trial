@@ -112,7 +112,8 @@ public class OpportunityRepository extends AbstractRepository {
                                                 Forma_de_Pagamento__c,
                                                 Em_Analise_de_Credito__c,
                                                 Bypass_Validacao__c,
-                                                Data_de_Vencimento__c
+                                                Data_de_Vencimento__c,
+                                                Tipo_da_Oportunidade__c
                                             FROM Opportunity
                                             WHERE IdVindiFatura__c =: idVindiFatura
                                             AND Epoch_Vindi_Fatura__c =: identificador];
