@@ -361,7 +361,7 @@ Alteração realizada no fluxo para modificar o comportamento do fluxo de altera
         <name>CalculaNovoDiaVencimento</name>
         <dataType>Number</dataType>
         <expression>IF(  ( {!Dia_de_Vencimento} - {!Dias_de_processamento} ) &lt; 1,
-30-ABS({!Dia_de_Vencimento} - {!Dias_de_processamento}),
+DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!Dia_de_Vencimento}) - {!Dias_de_processamento}),
 {!Dia_de_Vencimento} - {!Dias_de_processamento}
 )</expression>
         <scale>0</scale>
