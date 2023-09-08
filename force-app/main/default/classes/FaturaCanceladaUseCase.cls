@@ -1,26 +1,24 @@
-public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
+public class FaturaCanceladaUseCase extends FaturaCanceladaUseCaseAbstract {
     
     private UserRepository useRepo;
     private CaseRepository caseRepo;
-    private Data data;
     Log log;
     
-    public WebHookFaturaCanceladaUseCase() {
+    public FaturaCanceladaUseCase() {
         this.log = new Log();
         this.caseRepo = new CaseRepository();
         this.useRepo = new UserRepository();
     }
 
-    public void execute(WebHookData webhookData) {
-        System.debug('WebHookFaturaCanceladaUseCase: execute');
-        data = (Data)Json.deserialize(webhookData.event.data, Data.class);
-        System.debug('WebHookFaturaCanceladaUseCase: faturaId = ' + data.bill.id);
+    public override void execute(Data data) {
+        System.debug('FaturaCanceladaUseCase: execute');
+        System.debug('FaturaCanceladaUseCase: faturaId = ' + data.bill.id);
         
         Case casoAberto = caseRepo.obterCasoDeCobrancaManualViaIdFatura(data.bill.id);
         
         if(casoAberto == null){return;}
 
-        System.debug('WebHookFaturaCanceladaUseCase: casoAberto = ' + casoAberto.Id);
+        System.debug('FaturaCanceladaUseCase: casoAberto = ' + casoAberto.Id);
 
         User usuario = casoPossuiUmUsuarioDeProprietario(casoAberto);
         if(usuario == null){
@@ -47,17 +45,6 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
         }else{
             return usuarios[0];
         }
-    }
-    
-
-    public class Data {
-        public Bill bill;
-    }
-
-    public class Bill {
-        public String id { get; set; }
-        public String code { get; set; }
-        public String status { get; set; }
     }
 
 }

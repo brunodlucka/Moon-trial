@@ -1,35 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>VisitasTecnicas__c.LayoutCompactoVisitaTecnicaGeral</members>
-		<name>CompactLayout</name>
+		<members>FaturaCanceladaTaxaVerificUseCaseTest</members>
+		<members>FaturaCanceladaTaxaVerificacaoUseCase</members>
+		<members>FaturaCanceladaUseCase</members>
+		<members>FaturaCanceladaUseCaseAbstract</members>
+		<members>FaturaCanceladaUseCaseTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
+		<members>WebHookActionFactory</members>
+		<members>WebHookFaturaCanceladaFactoryUseCase</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>VisitasTecnicas__c.DataDaVisita__c</members>
-		<members>VisitasTecnicas__c.GerenteDeContas__c</members>
-		<members>VisitasTecnicas__c.Hotel__c</members>
-		<members>VisitasTecnicas__c.Observacoes__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>VisitasTecnicas__c</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
-		<members>Pagina_de_registro_Visita_tecnica_Geral</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
-		<members>VisitasTecnicas__c-Layout de página - Visitas técnicas - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>VisitasTecnicas__c.All</members>
-		<name>ListView</name>
+		<members>MontrealUseCase</members>
+		<name>ApexTestSuite</name>
 	</types>
 	<version>55.0</version>
 </Package>
