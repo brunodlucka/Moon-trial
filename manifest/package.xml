@@ -3,6 +3,8 @@
 	<types>
 		<members>AtualizarHospedesUseCase</members>
 		<members>AtualizarHospedesUseCaseTest</members>
+		<members>AtualizarHospedesController</members>
+		<members>AtualizarHospedesControllerTest</members>		
 		<name>ApexClass</name>
 	</types>
 	<types>
