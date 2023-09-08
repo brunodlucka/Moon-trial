@@ -14,10 +14,6 @@
 		<name>CustomLabel</name>
 	</types>
 	<types>
-		<members>*</members>
-		<name>CustomLabels</name>
-	</types>
-	<types>
 		<members>modalAlterarReservaEditarHospede</members>
 		<name>LightningComponentBundle</name>
 	</types>
