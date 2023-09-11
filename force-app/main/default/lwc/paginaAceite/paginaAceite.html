@@ -133,16 +133,8 @@
                         label="Número do Cartão" minlength="19" onchange={alteracaoDadosHandle} required>
                     </lightning-input>
                     <div class="dados-pagamento-medium-medium dados-cartao">
-                        <div class="slds-form-element divValidadeCartao">
-                            <label class="slds-form-element__label" for="validadeCartao">
-                                <abbr class="slds-required" title="required">* </abbr>Validade</label>
-                            <div class="slds-form-element__control">
-                                <input type="month" id="validadeCartao" name="validadeCartao" aria-invalid="true" required="" 
-                                        aria-describedby="formErrorValidadeCartao" min={validadeCartaoMin} onchange={alteracaoDadosHandle} 
-                                        class="slds-input dados-pagamento-iten-small" onblur={validaValidadeCartao} />
-                            </div>
-                            <div class="slds-form-element__help erroValidadeCartao" id="formErrorValidadeCartao"></div>
-                        </div>                            
+                        <lightning-input class="dados-pagamento-iten-small" type="month" name="validadeCartao"
+                            label="Validade" onchange={alteracaoDadosHandle} required></lightning-input>
                         <lightning-input class="dados-pagamento-iten-small" type="text" name="codigoSegurancaCartao"
                             label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alteracaoDadosHandle}
                             required></lightning-input>
