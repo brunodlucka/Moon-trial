@@ -8,7 +8,6 @@
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
-    <testClassName>AtualizarAtivosEmRenovacaoUseCaseTest</testClassName>
     <testClassName>AtualizarDadosClienteUseCaseTest</testClassName>
     <testClassName>AtualizarDiaVencimentoVindiUseCaseTest</testClassName>
     <testClassName>AtualizarHospedesUseCaseTest</testClassName>
@@ -43,6 +42,7 @@
     <testClassName>EfetuarCongelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarDescontoRetencaoUseCaseTest</testClassName>
     <testClassName>EfetuarProcessosAdesaoAssinaturaTest</testClassName>
+    <testClassName>EfetuarProcessosContratoCriadoUCTest</testClassName>
     <testClassName>EfetuarProcessosContratoUpdateUCTest</testClassName>
     <testClassName>EfetuarProcessosResgateCancelUseCaseTest</testClassName>
     <testClassName>EfetuarReducaoAssinaturaUseCaseTest</testClassName>
@@ -61,10 +61,12 @@
     <testClassName>GerarParcelaDiariasUtilizadasUseCaseTest</testClassName>
     <testClassName>GerarParcelaMultaSAPUseCaseTest</testClassName>
     <testClassName>GerarParcelaSAPUseCaseTest</testClassName>
+    <testClassName>GerarParcelaTaxaProrrogacaoSAPUCaseTest</testClassName>
     <testClassName>GerarPedidoCompraReservaSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosConversaoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidosRessarcimentoSAPUseCaseTest</testClassName>
     <testClassName>GerarPedidoVendaReservaSAPUseCaseTest</testClassName>
+    <testClassName>GerarTaxaDeVerificacaoSAPUseCaseTest</testClassName>
     <testClassName>GerenciaFaturaVindiUseCaseTest</testClassName>
     <testClassName>GerenciaTokenBotUseCaseTest</testClassName>
     <testClassName>MarcarReservaOmnibeesFacadeFixtures</testClassName>
