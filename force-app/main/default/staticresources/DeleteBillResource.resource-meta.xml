@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>application/json</contentType>
+    <description>24/08/2023 - Leonardo Barão
+
+Payload de resposta bem-sucedida da exclusão de uma fatura na Vindi.</description>
+</StaticResource>
