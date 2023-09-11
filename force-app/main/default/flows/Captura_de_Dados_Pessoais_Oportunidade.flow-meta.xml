@@ -4,7 +4,7 @@
         <name>actionBuscaCEP</name>
         <label>buscaCEP</label>
         <locationX>1920</locationX>
-        <locationY>890</locationY>
+        <locationY>938</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -46,7 +46,7 @@
         <name>actionBuscaCEP_0</name>
         <label>buscaCEP</label>
         <locationX>974</locationX>
-        <locationY>1322</locationY>
+        <locationY>1370</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -84,12 +84,34 @@
             <name>logradouro</name>
         </outputParameters>
     </actionCalls>
+    <actionCalls>
+        <name>Controle_Adimpl_ncia</name>
+        <label>Controle Adimplência</label>
+        <locationX>850</locationX>
+        <locationY>723</locationY>
+        <actionName>ControleAdimplenciaVindiController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Cliente_Adimplente</targetReference>
+        </connector>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CustomerIdVindi</name>
+            <value>
+                <elementReference>obterConta.Id_Vindi__c</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>ClienteAdimplente</assignToReference>
+            <name>isAdimplente</name>
+        </outputParameters>
+    </actionCalls>
     <apiVersion>58.0</apiVersion>
     <assignments>
         <name>Alterar_Cep</name>
         <label>Alterar Cep</label>
         <locationX>578</locationX>
-        <locationY>1754</locationY>
+        <locationY>1802</locationY>
         <assignmentItems>
             <assignToReference>varCep</assignToReference>
             <operator>Assign</operator>
@@ -98,7 +120,6 @@
             </value>
         </assignmentItems>
         <connector>
-            <isGoTo>true</isGoTo>
             <targetReference>actionBuscaCEP_0</targetReference>
         </connector>
     </assignments>
@@ -119,10 +140,35 @@
         </value>
     </choices>
     <decisions>
+        <name>Cliente_Adimplente</name>
+        <label>Cliente Adimplente</label>
+        <locationX>656</locationX>
+        <locationY>726</locationY>
+        <defaultConnector>
+            <targetReference>Obter_Contrato_Pai</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inadimplente</defaultConnectorLabel>
+        <rules>
+            <name>Adimplente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClienteAdimplente</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_Oportunidades_em_aberto</targetReference>
+            </connector>
+            <label>Adimplente</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Cliente_Existe</name>
         <label>Cliente Existe?</label>
         <locationX>1133</locationX>
-        <locationY>674</locationY>
+        <locationY>722</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais</targetReference>
         </defaultConnector>
@@ -138,7 +184,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_Oportunidades_em_aberto</targetReference>
+                <targetReference>Controle_Adimpl_ncia</targetReference>
             </connector>
             <label>Cliente Ja Existe</label>
         </rules>
@@ -147,7 +193,7 @@
         <name>Cliente_Existe_0</name>
         <label>Cliente Existe?</label>
         <locationX>1238</locationX>
-        <locationY>1754</locationY>
+        <locationY>1802</locationY>
         <defaultConnector>
             <targetReference>TelaClienteJaExiste_0</targetReference>
         </defaultConnector>
@@ -172,7 +218,7 @@
         <name>Dados_estao_Corretos</name>
         <label>Dados estao Corretos?</label>
         <locationX>644</locationX>
-        <locationY>1106</locationY>
+        <locationY>1154</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_0</targetReference>
         </defaultConnector>
@@ -197,7 +243,7 @@
         <name>decisao_Alguma_oportunidade_encontrada</name>
         <label>Alguma oportunidade encontrada?</label>
         <locationX>347</locationX>
-        <locationY>890</locationY>
+        <locationY>938</locationY>
         <defaultConnector>
             <targetReference>TelaClienteJaExiste</targetReference>
         </defaultConnector>
@@ -222,7 +268,7 @@
         <name>decisaoRetornoAPI</name>
         <label>Retorno da API</label>
         <locationX>1920</locationX>
-        <locationY>998</locationY>
+        <locationY>1046</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho</targetReference>
         </defaultConnector>
@@ -247,7 +293,7 @@
         <name>decisaoRetornoAPI_0</name>
         <label>Retorno da API</label>
         <locationX>974</locationX>
-        <locationY>1430</locationY>
+        <locationY>1478</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho_0</targetReference>
         </defaultConnector>
@@ -272,7 +318,7 @@
         <name>decisaoUsuario</name>
         <label>Decisão do Usuário</label>
         <locationX>1766</locationX>
-        <locationY>1214</locationY>
+        <locationY>1262</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho</targetReference>
         </defaultConnector>
@@ -288,7 +334,6 @@
                 </rightValue>
             </conditions>
             <connector>
-                <isGoTo>true</isGoTo>
                 <targetReference>Tela_Obter_Dados_Pessoais</targetReference>
             </connector>
             <label>Pesquisar um Novo</label>
@@ -298,7 +343,7 @@
         <name>decisaoUsuario_0</name>
         <label>Decisão do Usuário</label>
         <locationX>710</locationX>
-        <locationY>1646</locationY>
+        <locationY>1694</locationY>
         <defaultConnectorLabel>Cadastrar Manual</defaultConnectorLabel>
         <rules>
             <name>Pesquisar_um_Novo_0</name>
@@ -316,7 +361,10 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>15/06/2023 - Léo Araujo
+    <description>17/08/2023 - Alex Juliano
+Incluído controle de Adimplência. No caso de uma Oportunidade que envolva a adição de diárias ou reativação através da conversão de Lead, se a Conta estiver inadimplente, a Oportunidade será automaticamente perdida.
+
+15/06/2023 - Léo Araujo
 Incluída uma verificação de Oportunidades em aberto. Caso uma Conta seja encontrada para o CPF informado, é verificado se existem Oportunidades em aberto relacionadas à essa Conta. Se sim, o usuário é impedido de avançar.
 
 08/06/2023 - Rafaela Silva
@@ -335,6 +383,11 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
+        <name>URL_Contrato_Pai</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; {!Obter_Contrato_Pai.Id}</expression>
+    </formulas>
+    <formulas>
         <name>URL_Lista_de_oportunidades_relacionadas_a_conta</name>
         <dataType>String</dataType>
         <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340})) &amp; &quot;lightning/r/Account/&quot; &amp; {!obterConta.Id} &amp; &quot;/related/Opportunities/view&quot;</expression>
@@ -350,7 +403,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -361,10 +414,38 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
+        <name>Obter_Contrato_Pai</name>
+        <label>Obter Contrato Pai</label>
+        <locationX>666</locationX>
+        <locationY>859</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Atualizar_Fase_para_Fechado_Perdido</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterConta.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>347</locationX>
-        <locationY>782</locationY>
+        <locationY>830</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Alguma_oportunidade_encontrada</targetReference>
@@ -415,7 +496,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterConta</name>
         <label>obterConta</label>
         <locationX>1133</locationX>
-        <locationY>566</locationY>
+        <locationY>614</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_Existe</targetReference>
@@ -436,7 +517,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterContato</name>
         <label>obterContato</label>
         <locationX>1133</locationX>
-        <locationY>350</locationY>
+        <locationY>398</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tela_Obter_Documento</targetReference>
@@ -459,7 +540,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterEmailExistenteConta</name>
         <label>obterEmailExistenteConta</label>
         <locationX>1238</locationX>
-        <locationY>1646</locationY>
+        <locationY>1694</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_Existe_0</targetReference>
@@ -480,7 +561,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterOportunidade</name>
         <label>obterOportunidade</label>
         <locationX>1133</locationX>
-        <locationY>242</locationY>
+        <locationY>290</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterContato</targetReference>
@@ -501,10 +582,46 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Atualizar_Fase_para_Fechado_Perdido</name>
+        <label>Atualizar Fase para Fechado Perdido</label>
+        <locationX>878</locationX>
+        <locationY>886</locationY>
+        <connector>
+            <targetReference>Desativar_ByPass</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterOportunidade.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Motivo_do_Insucesso__c</field>
+            <value>
+                <stringValue>Inadimplência</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>atualizarConta</name>
         <label>atualizarConta</label>
         <locationX>1920</locationX>
-        <locationY>1664</locationY>
+        <locationY>1712</locationY>
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -600,7 +717,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarConta_0</name>
         <label>atualizarConta</label>
         <locationX>1106</locationX>
-        <locationY>1970</locationY>
+        <locationY>2018</locationY>
         <connector>
             <targetReference>atualizarContato_0</targetReference>
         </connector>
@@ -684,7 +801,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
         <locationX>1920</locationX>
-        <locationY>1772</locationY>
+        <locationY>1820</locationY>
         <connector>
             <targetReference>atualizarOportunidade_0</targetReference>
         </connector>
@@ -714,7 +831,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarContato_0</name>
         <label>atualizarContato</label>
         <locationX>1106</locationX>
-        <locationY>2078</locationY>
+        <locationY>2126</locationY>
         <connector>
             <targetReference>atualizarOportunidade_0_0</targetReference>
         </connector>
@@ -744,7 +861,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade</name>
         <label>atualizarOportunidade</label>
         <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationY>1370</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -777,7 +894,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade_0</name>
         <label>atualizarOportunidade</label>
         <locationX>1920</locationX>
-        <locationY>1880</locationY>
+        <locationY>1928</locationY>
         <connector>
             <targetReference>Tela_FInal</targetReference>
         </connector>
@@ -801,7 +918,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade_0_0</name>
         <label>atualizarOportunidade</label>
         <locationX>1106</locationX>
-        <locationY>2186</locationY>
+        <locationY>2234</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -818,12 +935,53 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>Desativar_ByPass</name>
+        <label>Desativar ByPass</label>
+        <locationX>1039</locationX>
+        <locationY>883</locationY>
+        <connector>
+            <targetReference>ClienteInadimplente</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterOportunidade.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>ClienteInadimplente</name>
+        <label>ClienteInadimplente</label>
+        <locationX>1202</locationX>
+        <locationY>883</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Cliente_Inadimplente</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(244, 0, 0);&quot;&gt;Atenção!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;O cliente possui cobranças em aberto. Por esse motivo, a Oportunidade será perdida. Para visualizar o extrato de faturas, acesse a aba “Consultar faturas” do&amp;nbsp;&lt;a href=&quot;{!URL_Contrato_Pai}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Contrato Pai&lt;/a&gt;.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>Tela_de_Erro_Busca_CEP</name>
         <label>Tela de Erro Busca CEP</label>
         <locationX>1766</locationX>
-        <locationY>1106</locationY>
+        <locationY>1154</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -851,7 +1009,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_de_Erro_Busca_CEP_0</name>
         <label>Tela de Erro Busca CEP</label>
         <locationX>710</locationX>
-        <locationY>1538</locationY>
+        <locationY>1586</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -939,7 +1097,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_FInal</name>
         <label>Tela FInal</label>
         <locationX>1920</locationX>
-        <locationY>1988</locationY>
+        <locationY>2036</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -956,7 +1114,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
         <locationX>1133</locationX>
-        <locationY>134</locationY>
+        <locationY>182</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -978,7 +1136,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_Obter_Dados_Pessoais</name>
         <label>Tela Obter Dados Pessoais</label>
         <locationX>1920</locationX>
-        <locationY>782</locationY>
+        <locationY>830</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1281,7 +1439,7 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_0</name>
         <label>Tela Obter Dados Pessoais</label>
         <locationX>974</locationX>
-        <locationY>1214</locationY>
+        <locationY>1262</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1586,7 +1744,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_Espelho</name>
         <label>Tela Obter Dados Pessoais Espelho</label>
         <locationX>1920</locationX>
-        <locationY>1556</locationY>
+        <locationY>1604</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1931,7 +2089,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_Espelho_0</name>
         <label>Tela Obter Dados Pessoais Espelho</label>
         <locationX>1238</locationX>
-        <locationY>1538</locationY>
+        <locationY>1586</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2276,7 +2434,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Documento</name>
         <label>Tela Obter Documento</label>
         <locationX>1133</locationX>
-        <locationY>458</locationY>
+        <locationY>506</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2392,7 +2550,7 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
         <name>tela_Oportunidade_encontrada</name>
         <label>Tela - Oportunidade encontrada</label>
         <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationY>1046</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
@@ -2409,7 +2567,7 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
         <name>TelaClienteJaExiste</name>
         <label>TelaClienteJaExiste</label>
         <locationX>644</locationX>
-        <locationY>998</locationY>
+        <locationY>1046</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2458,7 +2616,7 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
         <name>TelaClienteJaExiste_0</name>
         <label>TelaClienteJaExiste</label>
         <locationX>1370</locationX>
-        <locationY>1862</locationY>
+        <locationY>1910</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2504,7 +2662,7 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
         <name>TelaConfirmacao</name>
         <label>TelaConfirmacao</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1262</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2523,7 +2681,7 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
         <name>TelaConfirmacao_0</name>
         <label>TelaConfirmacao</label>
         <locationX>1106</locationX>
-        <locationY>1862</locationY>
+        <locationY>1910</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2540,12 +2698,19 @@ VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
     </screens>
     <start>
         <locationX>1007</locationX>
-        <locationY>0</locationY>
+        <locationY>48</locationY>
         <connector>
             <targetReference>Tela_Inicial</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <variables>
+        <name>ClienteAdimplente</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <variables>
         <name>idConta</name>
         <dataType>String</dataType>
