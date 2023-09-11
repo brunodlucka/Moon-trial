@@ -643,6 +643,10 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <nextValueConnector>
             <targetReference>Contador_e_menor_que_as_diarias_selecionadas_para_alteracao</targetReference>
         </nextValueConnector>
+        <noMoreValuesConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Atualizar_diarias</targetReference>
+        </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
         <name>BuilderType</name>
