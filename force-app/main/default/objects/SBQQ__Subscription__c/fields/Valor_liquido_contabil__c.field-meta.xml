@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_liquido_contabil__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>21/08/2023 André Pereira
+        Este campo é preenchido com o valor total líquido da assinatura no momento de sua criação é utilizado para cálculos de receitas operacionais.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Este campo é preenchido com o valor total líquido da assinatura no momento de sua criação é utilizado para cálculos de receitas operacionais.</inlineHelpText>
+    <label>Valor líquido contábil</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
