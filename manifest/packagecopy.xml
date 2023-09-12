@@ -1,9 +1,0 @@
-  <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>Case.Validacao_status_caso_hotel_nao_convenia</members>
-		<members>Resgate__c.Validacao_Resgate_Ressarcimento_Qtd_iten</members>
-		<name>ValidationRule</name>
-	</types>
-  <version>52.0</version>
-</Package>
