@@ -1,5 +1,5 @@
 @isTest
-public class WebHookFaturaCanceladaUseCaseTest {
+public class FaturaCanceladaUseCaseTest {
 
     
     @TestSetup
@@ -27,7 +27,7 @@ public class WebHookFaturaCanceladaUseCaseTest {
         casoAberto.Id_Fatura_Vindi__c = '3821392';
         update casoAberto;
 
-        String payload = '{"event":{"type": "bill_canceled","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id": 3821392,"code": "1.637.083.956.628","status": "canceled","subscription": {"id": null,"code": "1.637.083.956.628","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}}';
+        String payload = '{"event":{"type": "bill_canceled","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id": 3821392,"code": "1.637.083.956.628","status": "canceled","subscription": {"id": "1234","code": "1.637.083.956.628","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}}';
 
         RestRequest request = new RestRequest();
         RestResponse response = new RestResponse();

@@ -82,6 +82,14 @@
                 color: green;
             }
 
+            .fonte-vermelho {
+                color: red; 
+            }
+
+            .fonte-azul {
+                color: #4141FF; 
+            }
+
             .w-20 {
                 width: 20%;
             }
@@ -163,7 +171,8 @@
 
                 <tr>
                     <td><b>&#8226;</b>&nbsp;{!$Label.txtNumeroDaReservaVoucherReserva}&nbsp;<b>{!reserva.numero}</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <span class="fonte-verde negrito">&#8226;&nbsp;{!$Label.txtConfirmadaVoucherReserva}</span></td>
+                         <apex:outputText value="• {!reserva.status}" styleClass="{!IF(reserva.status = 'Confirmada', 'fonte-verde negrito', IF(reserva.status = 'Cancelada', 'fonte-vermelho negrito', IF(reserva.status = 'Utilizada', 'fonte-azul negrito', '')))}" />
+                    </td>
                 </tr>
 
                 <tr class="h-15"><td></td></tr>
