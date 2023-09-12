@@ -21,5 +21,6 @@ public class LogTipoTest {
         System.assertEquals('Tarefas Agendadas', LogTipo.TAREFAS_AGENDADAS);
         System.assertEquals('Erro ao Enviar E-mail', LogTipo.ERRO_AO_ENVIAR_EMAIL);
         System.assertEquals('Adição diária comunidade', LogTipo.ADICAO_DIARIA_COMUNIDADE);
+        System.assertEquals('Pontuação da reserva Omnibees', LogTipo.PONTUACAO_RESERVA_OMNIBEES);
     }
 }

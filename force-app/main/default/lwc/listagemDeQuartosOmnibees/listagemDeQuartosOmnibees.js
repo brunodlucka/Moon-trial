@@ -469,7 +469,8 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         calcularPontuacaoTarifas({
             quartosEscolhidos: this.quartosEscolhidos,
             dataCheckIn: this.checkin,
-            dataCheckOut: this.checkout
+            dataCheckOut: this.checkout,
+            idCaso: this.idDoCaso
         }
         ).then((response) => {
             this.pontostotaisquartosselecionados = response;
