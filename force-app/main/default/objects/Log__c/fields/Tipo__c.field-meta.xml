@@ -120,6 +120,11 @@
                 <default>false</default>
                 <label>WebHook Fatura Cancelada</label>
             </value>
+            <value>
+                <fullName>Pontuação da reserva Omnibees</fullName>
+                <default>false</default>
+                <label>Pontuação da reserva Omnibees</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

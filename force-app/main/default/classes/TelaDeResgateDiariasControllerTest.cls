@@ -92,7 +92,7 @@ public class TelaDeResgateDiariasControllerTest
         Integer pontuacao = 0;
 
         Test.startTest();
-        pontuacao = TelaDeResgateDiariasController.calcularPontuacaoTarifas(quartosEscolhidos, Datetime.now().addDays(7), Datetime.now().addDays(10));
+        pontuacao = TelaDeResgateDiariasController.calcularPontuacaoTarifas(quartosEscolhidos, Datetime.now().addDays(7), Datetime.now().addDays(10), null);
 
         Test.stopTest();
 

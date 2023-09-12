@@ -25,7 +25,7 @@ public without sharing class TelaDeResgateDiariasController {
     private static Boolean estaNaComunidade(String idCaso) {return String.isBlank(idCaso);}
 
     @AuraEnabled
-    public static Integer calcularPontuacaoTarifas(List<QuartoDTO> quartosEscolhidos, Datetime dataCheckIn, Datetime dataCheckOut)
+    public static Integer calcularPontuacaoTarifas(List<QuartoDTO> quartosEscolhidos, Datetime dataCheckIn, Datetime dataCheckOut, String idCaso)
     {
         Integer qtdDias = obterQuantidadeDeDias(dataCheckIn, dataCheckOut);
         Integer pontuacaoQuartos = 0;
@@ -42,18 +42,18 @@ public without sharing class TelaDeResgateDiariasController {
                     {
                         tipoProduto = 'TRIPLO';
                     }
-                    pontuacaoQuartos += calcularPontuacao(tarifa, qtdDias, mapProdutos.get(tipoProduto));
+
+                    pontuacaoQuartos += calcularPontuacao(tarifa, qtdDias, mapProdutos.get(tipoProduto), idCaso);
                 }
             }
 
             return pontuacaoQuartos;
-
         } catch (Exception e) {
             throw new AuraHandledException(e.getMessage());
         }
     }
 
-    private static Integer calcularPontuacao(TarifaDTO tarifa, Integer qtdDias, List<Product2> lstProduto)
+    private static Integer calcularPontuacao(TarifaDTO tarifa, Integer qtdDias, List<Product2> lstProduto, String idCaso)
     {
         Decimal valorPontuacao = 0;
 
@@ -64,10 +64,12 @@ public without sharing class TelaDeResgateDiariasController {
             if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c)
             {
                 valorPontuacao = (valorMaximoProduto*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
+                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso);
                 break;
             }
             if ((produto.productCode.equalsIgnoreCase('BLACKTRIPLO')||produto.productCode.equalsIgnoreCase('BLACKDUPLO')) && valorMinimoDiario > produto.Valor_Maximo__c) {
                 valorPontuacao = (tarifa.TotalAfterTax*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
+                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso);
             }
         }
         return Integer.valueOf(valorPontuacao);
@@ -105,6 +107,21 @@ public without sharing class TelaDeResgateDiariasController {
     private static Date dateTimeForDate(Datetime datahora)
     {
         return date.newInstance(datahora.year(), datahora.month(), datahora.day());
+    }
+
+    private static void registrarLogPontuacaoReserva(TarifaDTO tarifa, Integer qtdDias, List<Product2> produtosFiltrados, Decimal valorMinimoDiario, Decimal valorMaximoProduto, Integer pontuacao, String idCaso) {
+        try {
+            PontuacaoRequest pontuacaoRequest = new PontuacaoRequest();
+            pontuacaoRequest.tarifa = tarifa;
+            pontuacaoRequest.qtdDias = qtdDias;
+            pontuacaoRequest.produtosFiltrados = produtosFiltrados;
+            pontuacaoRequest.valorMinimoDiario = valorMinimoDiario;
+            pontuacaoRequest.valorMaximoProduto = valorMaximoProduto;
+
+            new Log().adicionaLog(LogTipo.PONTUACAO_RESERVA_OMNIBEES, JSON.serializePretty(pontuacaoRequest), String.valueOf(pontuacao), idCaso, obterIdDaConta(idCaso));
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+        }
     }
 
     public class Output {
@@ -166,5 +183,13 @@ public without sharing class TelaDeResgateDiariasController {
         @AuraEnabled public Integer quantidade {get; set;}
         @AuraEnabled public String classificacao {get; set;}
         @AuraEnabled public Decimal TotalAfterTax {get; set;}
+    }
+
+    public class PontuacaoRequest {
+        TarifaDTO tarifa { get; set; }
+        Integer qtdDias { get; set; }
+        Decimal valorMinimoDiario { get; set; }
+        Decimal valorMaximoProduto { get; set; }
+        List<Product2> produtosFiltrados { get; set; }
     }
 }
