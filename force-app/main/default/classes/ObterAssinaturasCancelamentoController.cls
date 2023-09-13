@@ -1,0 +1,52 @@
+/**
+ * Controller utilizada para retornar as assinaturas elegíveis para cancelamento. 
+ * Utilizado pelo flow (Caso - Cancelamento de assinaturas).
+ * Finalidade: Retorna uma lista de assinaturas que atendam os requisitos para realizar o cancelamento voluntário.
+ *             Essa controller foi criada para que seja realizado um filtro na lista relacionada SBQQ__CoveredAssets__r.
+ * Autor: Leonardo Barão
+ * Data: 05/09/2023
+ */
+global without sharing class ObterAssinaturasCancelamentoController {
+
+    @InvocableMethod
+    public static List<FlowOutputs> executar(List<FlowInputs> inputs) {
+        FlowOutputs output = new FlowOutputs();
+        FlowInputs input = inputs.get(0);
+        Log log = new Log();
+        List<SBQQ__Subscription__c> assinaturasReturn = new List<SBQQ__Subscription__c>();
+
+        try {
+            SubscriptionRepository subRepo = new SubscriptionRepository();
+            List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasValidasParaCancelamento(input.accountId);
+            output.qtdAssinaturasAtivas = assinaturas.size();
+
+            for (SBQQ__Subscription__c assinatura : assinaturas) {
+                Integer diariasReservadas = assinatura.SBQQ__CoveredAssets__r?.size();
+                if (diariasReservadas == null || diariasReservadas == 0) {
+                    assinaturasReturn.add(assinatura);
+                }
+            }
+        } catch (Exception ex) {
+            log.excecaoSemSalvar(ex);
+            log.setContaId(input.accountId);
+            log.salvar();
+        }
+
+        output.assinaturas = assinaturasReturn.size() > 0 ? assinaturasReturn : null;
+
+        return new List<FlowOutputs> { output };
+    }
+
+    public class FlowInputs {
+        @InvocableVariable
+        public Id accountId;
+    }
+
+    public class FlowOutputs {
+        @InvocableVariable
+        public List<SBQQ__Subscription__c> assinaturas;
+
+        @InvocableVariable
+        public Integer qtdAssinaturasAtivas;
+    }
+}

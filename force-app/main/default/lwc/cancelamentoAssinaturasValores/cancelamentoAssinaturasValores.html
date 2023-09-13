@@ -1,0 +1,110 @@
+<template>
+    <ul>
+        <template for:each={listModelCancelamento} for:item="calcModel">
+            <li key={calcModel.assinatura.Id} class="linhaCard">
+                <div class="my-card">
+                    <lightning-card title={calcModel.tituloCard} icon-name="standard:contract">
+                        <div class="slds-card__body slds-card__body_inner">
+                            <div class="slds-form" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Nome do produto</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-text value={calcModel.assinatura.SBQQ__ProductName__c}></lightning-formatted-text>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Valor da multa não compensatória</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number class="valorDebito" format-style="currency" currency-code="BRL" value={calcModel.multaNaoCompensatoria}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Diárias contratadas</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number value={calcModel.assinatura.SBQQ__Quantity__c}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Valor dos débitos pendentes</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number class="valorDebito" format-style="currency" currency-code="BRL" value={calcModel.debitosPendentes}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Diárias utilizadas</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number value={calcModel.assinatura.DiariasUtilizadas__c}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Valor das diárias utilizadas</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number class="valorDebito" format-style="currency" currency-code="BRL" value={calcModel.valorDiariasUtilizadas}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Ciclos pagos</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-text value={calcModel.ciclos}></lightning-formatted-text>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Valor pago</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <lightning-formatted-number class="valorCredito" format-style="currency" currency-code="BRL" value={calcModel.valorPago}></lightning-formatted-number>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div slot="footer">
+                            <div>
+                                <span class="labelSaldo">Saldo da assinatura: </span>
+                                <lightning-formatted-number class={calcModel.estiloSaldo} format-style="currency" currency-code="BRL" value={calcModel.saldoFinal}></lightning-formatted-number>                            
+                            </div>
+                        </div>
+                    </lightning-card>
+                </div>
+            </li>
+        </template>
+    </ul>
+</template>

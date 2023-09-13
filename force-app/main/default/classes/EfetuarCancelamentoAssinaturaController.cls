@@ -7,30 +7,64 @@
 global class EfetuarCancelamentoAssinaturaController {
 	public static final String SUCESSO = 'Sucesso';
 	public static final String FALHA = 'Falha';
-    public static List<String> resultado = new List<String>();
     
     @InvocableMethod
     public static List<String> iniciar(List<FlowInputs> inputs) {
-        try{
-            List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso> parametros = new List<EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso>();
-        	for(EstruturaCancelamento estrutura : inputs[0].estruturaCancelamentoList){
-            	EfetuarCancelamentoAssinaturaUseCase.ParametrosProcesso parametro =  estrutura.converterPara();
-            	parametros.add(parametro);
-        	}	
-            System.debug('Estou na Controller e chamo a EfetuarCancelamento UseCase');
-        	new EfetuarCancelamentoAssinaturaUseCase(parametros).iniciar();
+        Log log = new Log();
+        FlowInputs input = inputs.get(0);
+        List<String> resultado = new List<String>();
+
+        try {
+            List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametros = input.converterParametrosProcesso();
+
+            if (parametros == null || parametros.size() == 0) { throw new GenericException('Não foi possível converter a lista de assinaturas em parametros de processo de cancelamento.'); }
+            if (input.casoCancelamento == null) { throw new GenericException('Não foi possível prosseguir o cancelamento. Caso de cancelamento não informado.'); }
+            if (obterIdDaConta(input) == null) { throw new GenericException('Não foi possível obter o ID da conta para realizar o cancelamento.'); }
+
+            new CancelamentoVoluntarioUseCase(parametros, input.casoCancelamento, obterIdDaConta(input), log).iniciar();
+            
             resultado.add(SUCESSO);
-            return resultado;
-        }catch(Exception ex) {
-            new Log().excecao(ex);
+        } catch(Exception ex) {
+            log.excecaoSemSalvar(ex);
             resultado.add(FALHA);
-			return resultado;
+        } finally {
+            log.setContaId(obterIdDaConta(input));
+            log.salvar();
         }
 
+        return resultado;
+    }
+
+    private static Id obterIdDaConta(FlowInputs input) {
+        return input?.calculadoraCancelamentoListModel[0]?.assinatura?.SBQQ__Account__c;
     }
 
     global class FlowInputs {
         @InvocableVariable
-        public List<EstruturaCancelamento> estruturaCancelamentoList;
+        public List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel;
+
+        @InvocableVariable
+        public Case casoCancelamento;
+
+        @InvocableVariable
+        public String motivoCancelamento;
+
+        public List<CancelamentoAssinaturasAbstract.ParametrosProcesso> converterParametrosProcesso() {
+            List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosProcessoList = new List<CancelamentoAssinaturasAbstract.ParametrosProcesso>();
+
+            for (CalculadoraCancelamentoModel calcModel : calculadoraCancelamentoListModel) {
+                CancelamentoAssinaturasAbstract.ParametrosProcesso parametros = new CancelamentoAssinaturasAbstract.ParametrosProcesso();
+                parametros.subscriptionId = calcModel.assinatura.Id;
+                parametros.multaNaoCompensatoria = calcModel.multaNaoCompensatoria;
+                parametros.valorPago = calcModel.valorPago;
+                parametros.motivoCancelamento = motivoCancelamento;
+                parametros.saldoFinal = calcModel.saldoFinal;
+                parametros.debitosPendentes = calcModel.debitosPendentes;
+                parametros.idsMultasEmAberto = calcModel.idsMultasEmAberto;
+                parametrosProcessoList.add(parametros);
+            }
+
+            return parametrosProcessoList;
         }
+    }
 }

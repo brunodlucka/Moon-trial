@@ -1,0 +1,144 @@
+/**
+ * Controller utilizada para receber as assinaturas que serão canceladas pelo flow [Caso - Cancelamento de assinaturas] 
+ * Finalidade: Repassar essa lista de assinaturas para a CalculadoraCancelamentoUseCase realizar os cálculos 
+ *             e no final totalizar todos os valores para devolver ao flow.
+ * Autor: Leonardo Barão
+ * Data: 04/09/2023
+ */
+public with sharing class CalculadoraCancelamentoController {
+
+    @InvocableMethod
+    public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
+        Log log = new Log();
+
+        SubscriptionRepository subRepo = new SubscriptionRepository();
+        AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout(log);
+
+        List<FlowOutputs> listOutput = new List<FlowOutputs>();
+        List<SBQQ__Subscription__c> listAssinaturas = new List<SBQQ__Subscription__c>();
+        Set<Id> assinaturaIds = new Set<Id>();
+        Map<Id, SBQQ__Subscription__c> mapAssinaturas = new Map<Id, SBQQ__Subscription__c>();
+        Map<Id, Integer> mapAssinaturasCiclos = new Map<Id, Integer>();
+
+        FlowInputs input = inputs.get(0);
+
+        try {
+            for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
+                assinaturaIds.add(calcModel.assinatura.Id);
+            }
+
+            listAssinaturas = subRepo.obterPorId(assinaturaIds);
+
+            for (SBQQ__Subscription__c assinaturaEnriquecida : listAssinaturas) {
+                if (String.IsEmpty(obterProductItemVindiId(assinaturaEnriquecida))) { 
+                    throw new GenericException(String.format('Não foi possível obter o Id Vindi Item da assinatura [{0}].', 
+                                                new List<String> { assinaturaEnriquecida.Name })); 
+                }
+
+                mapAssinaturas.put(assinaturaEnriquecida.Id, assinaturaEnriquecida);
+            }
+
+            String assinaturaVindiId = obterAssinaturaVindiId(listAssinaturas[0]);
+
+            if (String.IsEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
+
+            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
+
+            for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
+                SBQQ__Subscription__c assinatura = mapAssinaturas.get(calcModel.assinatura.Id);
+                String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
+                AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
+
+                if (productItem == null) { 
+                    throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.', 
+                                                new List<String> { productItemVindiId, assinatura.Name }));
+                }
+
+                calcModel.assinatura = assinatura; // enriquece o objeto de assinatura que foi recebido do flow.
+                mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
+            }
+
+            CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoUseCase(log, input.calculadoraCancelamentoListModel, mapAssinaturasCiclos, input.isentarMultaNaoCompensatoria, assinaturaVindiId);
+            calculadora.calcularCancelamento();
+
+            FlowOutputs flowOutputs = preencheTotaisDaCalculadoraDeCancelamento(input.calculadoraCancelamentoListModel);
+            listOutput.add(flowOutputs);
+        } catch (Exception ex) {
+            FlowOutputs flowOutputs = new FlowOutputs();
+            flowOutputs.mensagemDeErro = ex.getMessage();
+            listOutput.add(flowOutputs);
+            log.excecaoSemSalvar(ex);
+        } finally {
+            log.setContaId(obterIdDaConta(input));
+            log.salvar();
+        }
+
+        return listOutput;
+    }
+
+    private static Id obterIdDaConta(FlowInputs input) {
+        return input?.calculadoraCancelamentoListModel[0]?.assinatura?.SBQQ__Account__c;
+    }
+
+    private static String obterAssinaturaVindiId(SBQQ__Subscription__c assinatura) {
+        return assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
+    }
+
+    private static String obterProductItemVindiId(SBQQ__Subscription__c assinatura) {
+        return assinatura?.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
+    }
+
+    private static FlowOutputs preencheTotaisDaCalculadoraDeCancelamento(List<CalculadoraCancelamentoModel> listModelCalculadora) {
+        FlowOutputs outPut = new FlowOutputs();
+        outPut.calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
+
+        outPut.debitosPendentesTotal = 0;
+        outPut.multaNaoCompensatoriaTotal = 0;
+        outPut.valorDiariasUtilizadasTotal = 0;
+        outPut.valorPagoTotal = 0;
+        outPut.saldoFinalTotal = 0;
+
+        for (CalculadoraCancelamentoModel calcModel : listModelCalculadora) {
+            outPut.calculadoraCancelamentoListModel.add(calcModel);
+
+            outPut.debitosPendentesTotal += calcModel.debitosPendentes;
+            outPut.multaNaoCompensatoriaTotal += calcModel.multaNaoCompensatoria;
+            outPut.valorDiariasUtilizadasTotal += calcModel.valorDiariasUtilizadas;
+            outPut.valorPagoTotal += calcModel.valorPago;
+            outPut.saldoFinalTotal += calcModel.saldoFinal;
+        }
+
+        return outPut;
+    }
+
+    public class FlowInputs {
+        @InvocableVariable
+        public List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel;
+
+        @InvocableVariable
+        public Boolean isentarMultaNaoCompensatoria;
+    }
+
+    public class FlowOutputs {
+        @InvocableVariable
+        public List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel;
+
+        @InvocableVariable
+        public Decimal debitosPendentesTotal;
+
+        @InvocableVariable
+        public Decimal multaNaoCompensatoriaTotal;
+
+        @InvocableVariable
+        public Decimal valorDiariasUtilizadasTotal;
+
+        @InvocableVariable
+        public Decimal valorPagoTotal;
+
+        @InvocableVariable
+        public Decimal saldoFinalTotal;
+
+        @InvocableVariable
+        public String mensagemDeErro;
+    }
+}

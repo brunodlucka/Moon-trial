@@ -115,12 +115,11 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasPagas(String assinaturaId, String data) {
-        String url = 'status=paid+AND+created_at%3E={0}+AND+subscription_id={1}';
-
-        String parametro = String.format(url, new String[]{data, assinaturaId});
+        String url = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaId });
+        if (String.isNotEmpty(data)) { url += String.format('+AND+created_at%3E={0}', new String[] { data }); }
 
         Map<String, String> paramsUrl = new Map<String, String>();
-        paramsUrl.put('query', parametro);
+        paramsUrl.put('query', url);
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -134,6 +133,34 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+
+        // incluindo pesquisa paginada na API
+        Integer totalRegistros = Integer.valueOf(response.getHeader('Total'));
+        Integer totalPorPagina = Integer.valueOf(response.getHeader('Per-Page'));
+
+        if (totalRegistros > totalPorPagina) {
+            Integer qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
+
+            // começa na pagina 2, pois a pagina 1 já foi requisitada
+            for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
+                Map<String, String> paramsUrlOriginal = paramsUrl;
+                paramsUrlOriginal.put('page', String.valueOf(pagina));
+
+                response = builder.setParams(paramsUrlOriginal).send();
+
+                if (erroServico()) {
+                    throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+                }
+
+                this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+                BillResponse billResponsePaginado = (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
+
+                if (billResponsePaginado != null && !billResponsePaginado.bills.isEmpty()) {
+                    billResponse.bills.addAll(billResponsePaginado.bills);
+                }
+            }
+        }
 
         return billResponse;
     }
