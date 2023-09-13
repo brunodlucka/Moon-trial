@@ -155,6 +155,7 @@ public class AtualizarHospedesUseCaseTest {
     static void deveAlterarNomeDosHospedesPelaComunidadeTest() {
         multiStaticMockResource();
         AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
+        entrada.dataCancelamentoGratis = Date.today();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         entrada.idResgate = resgate.Id;
         entrada.isCommunity = true;
@@ -184,6 +185,8 @@ public class AtualizarHospedesUseCaseTest {
     static void deveAlterarNomeDosHospedesPeloConsoleDeAtendimentoTest() {
         multiStaticMockResource();
         AtualizarHospedesUseCase.Entrada entrada = configurarEntrada();
+        entrada.dataCancelamentoGratis = Date.newInstance(2023, 04, 04);
+
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         entrada.idResgate = resgate.Id;
         entrada.isCommunity = false;

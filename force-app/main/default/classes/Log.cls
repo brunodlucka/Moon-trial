@@ -34,6 +34,17 @@ public class Log {
         this.logs.add(this.log);
     }
 
+    public void adicionaLog(String tipo, String requestBody, String responseBody, String idCaso, String idConta){
+        this.log = new Log__c();
+        setBody(requestBody);
+        setTipo(tipo);
+        setResposta(responseBody);
+        this.logs.add(this.log);
+        setContaId(idConta);
+        setCasoId(idCaso);
+        salvar();
+    }
+
     public void add(String tipo, String requestBody, Id quote, String responseBody){
         this.log = new Log__c();
         setBody(requestBody);

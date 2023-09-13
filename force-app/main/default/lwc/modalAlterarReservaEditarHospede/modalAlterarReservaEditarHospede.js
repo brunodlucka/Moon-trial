@@ -1,12 +1,19 @@
 import { api, LightningElement, track } from 'lwc';
 import { toastErro, toastSucesso, toastAviso } from 'c/showToast';
-import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar';
+import alterarHospedes from '@salesforce/apex/AtualizarHospedesController.atualizar'
+import labelModalAlterarHospedesModalMontrealCabecalho from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealCabecalho';
+import labelModalAlterarHospedesModalMontrealConteudo from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealConteudo';
+import labelModalAlterarHospedesModalMontrealBotaoOK from'@salesforce/label/c.labelModalAlterarHospedesModalMontrealBotaoOK';
+
+
+
+import ModalMontreal from "c/modalMontreal";
 
 export default class ModalAlterarReservaEditarHospede extends LightningElement {
     modalIsOpen = {
         modalAlterarReservaIsOpen : true,
         modalEditarHospedesIsOpen : false,
-        modalEditarData : false,
+        modalEditarData : false
     }
 
     @track loadSpinner = false;
@@ -25,6 +32,12 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
     @track hospedes = [];
     @track StatusClass = 'defaultStatusClass';
     @track resgate;
+
+    labels = {
+        labelModalAlterarHospedesModalMontrealCabecalho,
+        labelModalAlterarHospedesModalMontrealConteudo,
+        labelModalAlterarHospedesModalMontrealBotaoOK      
+    };
 
     modo=1;
 
@@ -130,7 +143,8 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
             "dataDeCheckOut" : this.informacoesDaReserva.dataDeCheckOut,
             "numeroDaReserva" : this.obterNumeroDaReserva(),
             "isCommunity" : this.isCommunity(),
-            "numeroDeQuartos" : this.quantidadeQuartos
+            "numeroDeQuartos" : this.quantidadeQuartos,
+            "dataCancelamentoGratis" : this.resgate.Data_Cancelamento_Gratis__c
         };
         this.alterarReserva(entrada);
     }
@@ -144,14 +158,10 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
         alterarHospedes({entrada:entrada})
         .then((response) => {
             if (response.includes('Erro')) {
-                toastErro(response, this);
+                this.exibirMensagemAlteracaoHospedes(response, 'error');
             } else {
-                toastSucesso(response, this);
+                this.exibirMensagemAlteracaoHospedes(response, 'success');
             }
-        }).finally(() => {
-            setTimeout(() => {
-                document.location.reload();
-            }, 2000);
         })
     }
 
@@ -197,5 +207,19 @@ export default class ModalAlterarReservaEditarHospede extends LightningElement {
                 quarto.labelVerMais = 'MOSTRAR MENOS';
             }
         }
+    }
+
+
+    async exibirMensagemAlteracaoHospedes(msgConteudo, variantIcone) {
+        await ModalMontreal.open({
+            title: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
+            label: this.labels.labelModalAlterarHospedesModalMontrealCabecalho, 
+            content: msgConteudo,
+            okLabel: this.labels.labelModalAlterarHospedesModalMontrealBotaoOK, 
+            variant: variantIcone,
+            size: 'small'
+        }).then(() => {
+            document.location.reload();
+        });
     }
 }

@@ -1,18 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>Atencao</fullName>
+        <fullName>labelModalAlterarHospedesModalMontrealBotaoOK</fullName>
+        <categories>Atualizar Hóspedes</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label utilizado como titulo de modal de informações complementares da comunidade</shortDescription>
-        <value>Atenção</value>
+        <shortDescription>Rótulo do botão Ok da modal custom da Montreal de atualizar hóspedes</shortDescription>
+        <value>Ok</value>
     </labels>
     <labels>
-        <fullName>Label_Informacoes_Complementares</fullName>
-        <categories>Comunidade</categories>
+        <fullName>labelModalAlterarHospedesModalMontrealCabecalho</fullName>
+        <categories>Atualizar Hóspedes</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label explicativo do modal de informações complementares da comunidade</shortDescription>
-        <value>para atualizar o seu cadastro e garanta uma melhor experiência com a gente.</value>
+        <shortDescription>Título do modal custom da Montreal de atualizar hóspedes</shortDescription>
+        <value>Atualizar Hóspedes</value>
+    </labels>
+    <labels>
+        <fullName>labelModalAlterarHospedesModalMontrealConteudo</fullName>
+        <categories>Atualizar Hóspedes</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do conteúdo da modal custom da Montreal de atualizar hóspedes</shortDescription>
+        <value>Devido à alteração tardia da sua reserva, que ocorreu após a data limite permitida, não conseguiremos comunicar essa mudança ao hotel. Portanto, é indispensável que você apresente o voucher no momento do check-in para a hospedagem.</value>
     </labels>
 </CustomLabels>

@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
-		<name>Flow</name>
+		<members>AtualizarHospedesUseCase</members>
+		<members>AtualizarHospedesUseCaseTest</members>
+		<members>AtualizarHospedesController</members>
+		<members>AtualizarHospedesControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>labelModalAlterarHospedesModalMontrealBotaoOK</members>
+		<members>labelModalAlterarHospedesModalMontrealCabecalho</members>
+		<members>labelModalAlterarHospedesModalMontrealConteudo</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>modalAlterarReservaEditarHospede</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>
 </Package>
