@@ -193,7 +193,7 @@ public class AccountRepository extends AbstractRepository {
                                 Extensao__c,
                                 Id_Assinatura_Vindi__c
         FROM Account
-        WHERE Id_Vindi__c =: idVindi];
+        WHERE Type !=: AccountPickListsValues.EX_CLIENTE AND Id_Vindi__c =: idVindi];
 
         if(contas.size() > 0)
             return contas[0];
