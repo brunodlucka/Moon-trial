@@ -3,8 +3,6 @@
 	<types>
 		<members>AccountRepository</members>
 		<members>AccountRepositoryTest</members>
-		<members>WebHookCobrancaInadimplenciaUseCase</members>
-		<members>WebHookCobrancaInadimplenciaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
