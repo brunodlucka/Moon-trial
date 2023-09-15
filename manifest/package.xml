@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-	<types>
-		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
-		<members>AlterarPerfilPagamentoDebitoVindiTest</members>
-		<members>EnvioDadosBancarioVindiUseCase</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<version>55.0</version>
+   <types>
+      <members>ResgateWrapper</members>
+      <members>ResgateWrapperTest</members>
+      <members>VoucherReservaPdfController</members>
+      <members>VoucherReservaPdfControllerTest</members>
+      <name>ApexClass</name>
+   </types>
+   <types>
+      <members>VoucherReservaPdf</members>
+      <name>ApexPage</name>
+   </types>
+   <types>
+      <members>telaConsultaDetalhesReserva</members>
+      <name>LightningComponentBundle</name>
+   </types>
+   <version>55.0</version>
 </Package>

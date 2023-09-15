@@ -118,12 +118,6 @@ public without sharing class ResgateWrapper {
         return status;
     }
 
-    public String obterStatusDaReservaParaVoucher() { 
-        String status = obterStatusDaReserva();
-        Map<String, String> statusMap = obterMapaDeStatus();
-        return statusMap.containsKey(status) ? statusMap.get(status).capitalize() : status;
-    }
-    
     private Map<String, String> obterMapaDeStatus() {
         return new Map<String, String> {
             'Cancelado' => 'cancelada',
