@@ -8,6 +8,7 @@
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
+    <testClassName>AtualizarAtivosEmRenovacaoUseCaseTest</testClassName>
     <testClassName>AtualizarDadosClienteUseCaseTest</testClassName>
     <testClassName>AtualizarDiaVencimentoVindiUseCaseTest</testClassName>
     <testClassName>AtualizarHospedesUseCaseTest</testClassName>
@@ -55,6 +56,7 @@
     <testClassName>EnvioDadosDebitoContaVindiUseCaseTest</testClassName>
     <testClassName>EnvioDeBoletosUseCaseTest</testClassName>
     <testClassName>ExtratoDiariasUseCaseTest</testClassName>
+    <testClassName>FaturaCanceladaTaxaVerificUseCaseTest</testClassName>
     <testClassName>FaturaVindiConversaoUseCaseTest</testClassName>
     <testClassName>FinalizarLeadsDuplicadosUseCaseTest</testClassName>
     <testClassName>FinalizarProcessoConversaoUseCaseTest</testClassName>
