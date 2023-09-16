@@ -617,7 +617,6 @@ public abstract class CancelamentoAssinaturasAbstract {
         public Decimal valorPago;
         public String motivoCancelamento;
         public Decimal saldoFinal;
-        public String tipoCancelamento;
         public Decimal debitosPendentes;
         public List<String> idsMultasEmAberto;
         public Item_de_manutencao__c itemDeManutencaoParcelaDiariasUtilizadas;

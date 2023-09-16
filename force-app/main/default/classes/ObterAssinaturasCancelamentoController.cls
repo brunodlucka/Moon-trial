@@ -1,6 +1,6 @@
 /**
  * Controller utilizada para retornar as assinaturas elegíveis para cancelamento. 
- * Utilizado pelo flow (Caso - Cancelamento de assinaturas).
+ * Utilizado pelo flow (Caso - Screen Flow - Cancelamento de assinaturas).
  * Finalidade: Retorna uma lista de assinaturas que atendam os requisitos para realizar o cancelamento voluntário.
  *             Essa controller foi criada para que seja realizado um filtro na lista relacionada SBQQ__CoveredAssets__r.
  * Autor: Leonardo Barão
@@ -16,6 +16,8 @@ global without sharing class ObterAssinaturasCancelamentoController {
         List<SBQQ__Subscription__c> assinaturasReturn = new List<SBQQ__Subscription__c>();
 
         try {
+            if (input == null || input.accountId == null) { throw new GenericException('Não foi informado um ID de conta para recuperar as assinaturas elegíveis'); } 
+
             SubscriptionRepository subRepo = new SubscriptionRepository();
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterAssinaturasValidasParaCancelamento(input.accountId);
             output.qtdAssinaturasAtivas = assinaturas.size();

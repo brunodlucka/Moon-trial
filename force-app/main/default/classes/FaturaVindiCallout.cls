@@ -135,8 +135,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
         // incluindo pesquisa paginada na API
-        Integer totalRegistros = Integer.valueOf(response.getHeader('Total'));
-        Integer totalPorPagina = Integer.valueOf(response.getHeader('Per-Page'));
+        Integer totalRegistros = response.getHeader('Total') != null ? Integer.valueOf(response.getHeader('Total')) : 0;
+        Integer totalPorPagina = response.getHeader('Per-Page') != null ? Integer.valueOf(response.getHeader('Per-Page')) : 0;
 
         if (totalRegistros > totalPorPagina) {
             Integer qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
@@ -203,6 +203,9 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse faturaResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
+
+        System.debug('faturaResponse...');
+        System.debug(faturaResponse);
 
         return faturaResponse;
     }

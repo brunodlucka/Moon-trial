@@ -1,5 +1,5 @@
 /**
- * Controller utilizada para receber as assinaturas que serão canceladas pelo flow [Caso - Cancelamento de assinaturas] 
+ * Controller utilizada para receber as assinaturas que serão canceladas pelo flow [Caso - Screen Flow - Cancelamento de assinaturas] 
  * Finalidade: Repassar essa lista de assinaturas para a CalculadoraCancelamentoUseCase realizar os cálculos 
  *             e no final totalizar todos os valores para devolver ao flow.
  * Autor: Leonardo Barão
@@ -64,6 +64,7 @@ public with sharing class CalculadoraCancelamentoController {
             FlowOutputs flowOutputs = preencheTotaisDaCalculadoraDeCancelamento(input.calculadoraCancelamentoListModel);
             listOutput.add(flowOutputs);
         } catch (Exception ex) {
+            System.debug(ex.getStackTraceString());
             FlowOutputs flowOutputs = new FlowOutputs();
             flowOutputs.mensagemDeErro = ex.getMessage();
             listOutput.add(flowOutputs);

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>05/09/2023 - Leonardo Barão
+
+Ação utilizada para realizar o cancelamento voluntário de assinaturas do cliente. Utilizado o fluxo de tela [Caso - Screen Flow - Cancelamento de assinaturas]</description>
+    <flowDefinition>Caso_Screen_Flow_Cancelamento_de_assinaturas</flowDefinition>
+    <label>Cancelar assinaturas</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

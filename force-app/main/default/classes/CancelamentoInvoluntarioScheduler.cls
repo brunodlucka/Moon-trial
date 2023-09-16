@@ -84,7 +84,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
     private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
         List<SBQQ__Subscription__c> assinaturasPorConta = this.assinaturasPorContaMap.get(conta.Id);
-        List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta, casoCancelamento);
+        List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta);
         
         System.debug('cancelar contaCancelamentoInvol: ' + conta);
         System.debug('cancelar parametrosDeCancelamento: ' + parametrosDeCancelamento);
@@ -106,7 +106,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         SBQQ.TriggerControl.enable();
     }
 
-    private List<CancelamentoAssinaturasAbstract.ParametrosProcesso> montarEstruturaDeCalculoDeValoresDeCancelamento(List<SBQQ__Subscription__c> assinaturas, Case casoCancelemento) {
+    private List<CancelamentoAssinaturasAbstract.ParametrosProcesso> montarEstruturaDeCalculoDeValoresDeCancelamento(List<SBQQ__Subscription__c> assinaturas) {
         List<CancelamentoAssinaturasAbstract.ParametrosProcesso> listaCancelamentoValores = new List<CancelamentoAssinaturasAbstract.ParametrosProcesso>();
         Map<Id, Integer> mapAssinaturasCiclos = new Map<Id, Integer>();
         String assinaturaVindiId = obterAssinaturaVindiId(assinaturas[0]);

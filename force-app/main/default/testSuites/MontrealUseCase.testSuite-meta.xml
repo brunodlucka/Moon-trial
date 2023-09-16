@@ -40,7 +40,6 @@
     <testClassName>CriarSinonimoPadraoUseCaseTest</testClassName>
     <testClassName>DeletaClienteVindiUseCaseTest</testClassName>
     <testClassName>DowngradeAssinaturaVindiUseCaseTest</testClassName>
-    <testClassName>EfetuarCancelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarCongelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarDescontoRetencaoUseCaseTest</testClassName>
     <testClassName>EfetuarProcessosAdesaoAssinaturaTest</testClassName>

@@ -1080,7 +1080,10 @@ public without sharing class TestUtils {
                 OwnerId,
                 Protocolo__c,
                 Id_Fatura_Vindi__c,
-                Assunto__r.Name
+                Assunto__r.Name,
+                Vencimento_da_fatura__c,
+                Valor_da_Fatura__c,
+                Forma_de_pagamento__c
                 FROM Case 
                 LIMIT 1];
     }
