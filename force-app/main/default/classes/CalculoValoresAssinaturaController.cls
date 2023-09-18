@@ -9,7 +9,6 @@ global without sharing class CalculoValoresAssinaturaController {
     private static final String REDUCAO = 'REDUCAO';
     private static final String DOWNGRADE = 'DOWNGRADE';
     private static final String UPGRADE = 'UPGRADE';
-    private static final String CANCELAMENTO = 'CANCELAMENTO';
 
     @InvocableMethod
     public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
@@ -36,8 +35,6 @@ global without sharing class CalculoValoresAssinaturaController {
                 calculadora = new CalculadoraDowngradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoDowngrade);
             }else if(UPGRADE.equalsIgnoreCase(input.tipoOperacao)) {
                 calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoUpgrade);
-            }else if(CANCELAMENTO.equalsIgnoreCase(input.tipoOperacao)) {
-                calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, input.numAssinaturasAtivas, input.dataAtivacaoContratoPai);
             }
 
             if (input.isentarMultaPermanenciaMinima) {

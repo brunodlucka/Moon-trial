@@ -39,6 +39,19 @@ public class FaturaVindiCalloutFixtures {
         return request;
     }
 
+    public static Request_Parameters__c criarParametroDeDeletarFatura () {
+        Request_Parameters__c request = new Request_Parameters__c();
+
+        request.Name = 'DeletaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'DELETE';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+
+        return request;
+    }
+
     public static StaticResourceCalloutMock criarMockEmitirFaturaNoPeriodo () {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
 

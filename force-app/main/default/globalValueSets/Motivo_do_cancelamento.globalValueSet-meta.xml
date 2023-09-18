@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Contenção de gastos</fullName>
+        <default>false</default>
+        <label>Contenção de gastos</label>
+    </customValue>
+    <customValue>
+        <fullName>Desconhece a aquisição</fullName>
+        <default>false</default>
+        <label>Desconhece a aquisição</label>
+    </customValue>
+    <customValue>
+        <fullName>Erro no cadastramento da proposta</fullName>
+        <default>false</default>
+        <label>Erro no cadastramento da proposta</label>
+    </customValue>
+    <customValue>
+        <fullName>Indisponibilidade de hotéis</fullName>
+        <default>false</default>
+        <label>Indisponibilidade de hotéis</label>
+    </customValue>
+    <customValue>
+        <fullName>Informações incorretas na venda</fullName>
+        <default>false</default>
+        <label>Informações incorretas na venda</label>
+    </customValue>
+    <customValue>
+        <fullName>Óbito</fullName>
+        <default>false</default>
+        <label>Óbito</label>
+    </customValue>
+    <customValue>
+        <fullName>Problema no atendimento da Montreal</fullName>
+        <default>false</default>
+        <label>Problema no atendimento da Montreal</label>
+    </customValue>
+    <customValue>
+        <fullName>Problemas de saúde</fullName>
+        <default>false</default>
+        <label>Problemas de saúde</label>
+    </customValue>
+    <customValue>
+        <fullName>Qualidade dos hotéis</fullName>
+        <default>false</default>
+        <label>Qualidade dos hotéis</label>
+    </customValue>
+    <customValue>
+        <fullName>Sem pretensão de viajar</fullName>
+        <default>false</default>
+        <label>Sem pretensão de viajar</label>
+    </customValue>
+    <customValue>
+        <fullName>Suspeita de fraude</fullName>
+        <default>false</default>
+        <label>Suspeita de fraude</label>
+    </customValue>
+    <customValue>
+        <fullName>Tarifa balcão mais vantajosa</fullName>
+        <default>false</default>
+        <label>Tarifa balcão mais vantajosa</label>
+    </customValue>
+    <customValue>
+        <fullName>Cliente inadimplente em 4 parcelas</fullName>
+        <default>false</default>
+        <label>Cliente inadimplente em 4 parcelas</label>
+    </customValue>
+    <description>08/02 - Fernando
+Picklist global com valores de motivo de cancelamento.</description>
+    <masterLabel>Motivo do cancelamento</masterLabel>
+    <sorted>true</sorted>
+</GlobalValueSet>

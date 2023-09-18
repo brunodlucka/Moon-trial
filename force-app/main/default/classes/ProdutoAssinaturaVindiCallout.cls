@@ -73,6 +73,22 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
         return produtoResponse;
     }
 
+    public ProductItemResponse inativarProdutoNaAssinatura(String idVindi) {
+        Map<String, String> body = new Map<String, String>();
+        body.put('status', 'inactive');
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+          .setCustomSettings('InativarProdutoNaAssinaturaVindi')
+          .setBody(JSON.serialize(body))
+          .addPath('/'+idVindi)
+          .send();
+
+        ProductItemResponse produtoResponse = ((ProductItemResponse) JSON.deserialize(response.getBody(), ProductItemResponse.class));
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+        return produtoResponse;
+    }
+
     public ProductItemsResponse obterPorAssinatura(String assinaturaVindiId) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder

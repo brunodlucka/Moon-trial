@@ -111,11 +111,9 @@ public class GerarParcelaDiariasUtilizadasUseCaseTest {
 
         Test.startTest();
         new GerarParcelaDiariasUtilizadasUseCase(parametros).iniciar();
-        update linhas;
         Test.stopTest();
         
-        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, TransNum_Parcela_Unica_Diaria_Utilizada__c, DocEntry_Parcela_Unica_Diaria_Utilizada__c, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
-        System.assertEquals('7245385', linhaComParcela[0].TransNum_Parcela_Unica_Diaria_Utilizada__c);
-        System.assertEquals('5015660', linhaComParcela[0].DocEntry_Parcela_Unica_Diaria_Utilizada__c);
+        System.assertEquals('7245385', parametros.itemDeManutencao.TransNum__c);
+        System.assertEquals('5015660', parametros.itemDeManutencao.DocEntry__c);
     }
 }
