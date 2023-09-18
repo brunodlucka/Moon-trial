@@ -43,7 +43,6 @@ public class AnaliseCreditoClearSaleUseCase {
         public void iniciar() {
             Opportunity oportunidadeParaAtualizar = new OpportunityRepository().obterPorId(this.idOportunidade);
             try {
-                
                 ClearSaleAPICallout.CorpoDaResposta respostaClearSale = consultarApiClearSale(oportunidadeParaAtualizar.CPF__c, oportunidadeParaAtualizar.AccountId);
                 
                 System.debug('AnaliseCreditoClearSaleUseCase:respostaClearSale ' + respostaClearSale);
@@ -54,10 +53,10 @@ public class AnaliseCreditoClearSaleUseCase {
             }
             catch (Exception e) {
                 System.debug(e);
-                new Log().excecao(e);
+                this.log.excecaoSemSalvar(e);
             } finally{
                 System.debug('AnaliseCreditoClearSaleUseCase:log ' + this.log);
-                this.log.setContaId(oportunidadeParaAtualizar.id);
+                this.log.setContaId(oportunidadeParaAtualizar.AccountId);
                 this.log.salvar();
             }
         }
