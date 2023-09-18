@@ -41,8 +41,8 @@ public class AnaliseCreditoClearSaleUseCase {
         }
 
         public void iniciar() {
+            Opportunity oportunidadeParaAtualizar = new OpportunityRepository().obterPorId(this.idOportunidade);
             try {
-                Opportunity oportunidadeParaAtualizar = new OpportunityRepository().obterPorId(this.idOportunidade);
                 
                 ClearSaleAPICallout.CorpoDaResposta respostaClearSale = consultarApiClearSale(oportunidadeParaAtualizar.CPF__c, oportunidadeParaAtualizar.AccountId);
                 
@@ -57,6 +57,7 @@ public class AnaliseCreditoClearSaleUseCase {
                 new Log().excecao(e);
             } finally{
                 System.debug('AnaliseCreditoClearSaleUseCase:log ' + this.log);
+                this.log.setContaId(oportunidadeParaAtualizar.id);
                 this.log.salvar();
             }
         }
