@@ -23,6 +23,8 @@
 		<members>CaseRepositoryTest</members>
 		<members>EfetuarCancelamentoAssControllerTest</members>
 		<members>EfetuarCancelamentoAssinaturaController</members>
+		<members>EfetuarCancelamentoAssinaturaUseCase</members>
+		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutFixtures</members>
 		<members>FaturaVindiCalloutTest</members>
@@ -40,6 +42,10 @@
 	<types>
 		<members>MontrealUseCase</members>
 		<name>ApexTestSuite</name>
+	</types>
+	<types>
+		<members>Case.Motivo_do_cancelamento__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>

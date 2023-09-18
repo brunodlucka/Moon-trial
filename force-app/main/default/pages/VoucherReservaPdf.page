@@ -171,7 +171,7 @@
 
                 <tr>
                     <td><b>&#8226;</b>&nbsp;{!$Label.txtNumeroDaReservaVoucherReserva}&nbsp;<b>{!reserva.numero}</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <apex:outputText value="• {!reserva.status}" styleClass="{!IF(reserva.status = 'Confirmada', 'fonte-verde negrito', IF(reserva.status = 'Cancelada', 'fonte-vermelho negrito', IF(reserva.status = 'Utilizada', 'fonte-azul negrito', '')))}" />
+                         <apex:outputText value="• {!reserva.status}" styleClass="{!IF(reserva.status = 'Confirmado', 'fonte-verde negrito', IF(reserva.status = 'Cancelado', 'fonte-vermelho negrito', IF(reserva.status = 'Utilizado', 'fonte-azul negrito', '')))}" />
                     </td>
                 </tr>
 

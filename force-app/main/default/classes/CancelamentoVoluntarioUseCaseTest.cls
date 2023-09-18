@@ -125,7 +125,7 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.subscriptionId = TestUtils.obterPrimeiraAssinaturaEncontrada().Id;
         parametro.multaNaoCompensatoria = 1;
         parametro.valorPago = 1;
-        parametro.motivoCancelamento = 'Contenção de gastos';
+        parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = 1;
         parametro.debitosPendentes = 0;
         parametro.idsMultasEmAberto = new List<String>();
@@ -188,7 +188,7 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.subscriptionId = TestUtils.obterPrimeiraAssinaturaEncontrada().Id;
         parametro.multaNaoCompensatoria = 1;
         parametro.valorPago = 1;
-        parametro.motivoCancelamento = 'Contenção de gastos';
+        parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = -1;
         parametro.debitosPendentes = 0;
         parametro.idsMultasEmAberto = new List<String>();
@@ -257,7 +257,7 @@ public class CancelamentoVoluntarioUseCaseTest {
         parametro.subscriptionId = sub1.Id;
         parametro.multaNaoCompensatoria = 1;
         parametro.valorPago = 1;
-        parametro.motivoCancelamento = 'Contenção de gastos';
+        parametro.motivoCancelamento = 'Desconhece a aquisição';
         parametro.saldoFinal = -1;
         parametro.debitosPendentes = 0;
         parametro.idsMultasEmAberto = new List<String> { '808080' };

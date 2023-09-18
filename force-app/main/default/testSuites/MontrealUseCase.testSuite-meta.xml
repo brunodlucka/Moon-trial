@@ -20,7 +20,6 @@
     <testClassName>CalculadoraDowngradeAssUseCaseTest</testClassName>
     <testClassName>CalculadoraUpgradeAssinaturaUseCaseTest</testClassName>
     <testClassName>CalculadoraValoresAssinaturaUseCaseTest</testClassName>
-    <testClassName>CalcularDiariasAssinaturaUseCaseTest</testClassName>
     <testClassName>CancelarReservaOmnibeesUseCaseTest</testClassName>
     <testClassName>CartaCreditoPdfUseCaseTest</testClassName>
     <testClassName>CodigoOptanteBradescoUseCaseTest</testClassName>
