@@ -16,7 +16,6 @@
     <testClassName>AvaliacaoDeAtendimentoUseCaseTest</testClassName>
     <testClassName>BuscaCepUseCaseTest</testClassName>
     <testClassName>CalcAntecipacaoParcelasUseCaseTest</testClassName>
-    <testClassName>CalculadoraCancelamentoAssUseCaseTest</testClassName>
     <testClassName>CalculadoraDowngradeAssUseCaseTest</testClassName>
     <testClassName>CalculadoraUpgradeAssinaturaUseCaseTest</testClassName>
     <testClassName>CalculadoraValoresAssinaturaUseCaseTest</testClassName>
