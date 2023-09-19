@@ -71,6 +71,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
         SBQQ__OriginalQuoteLine__r.DocEntry__c,
         SBQQ__OriginalQuoteLine__r.TransNum__c,
+        SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
         CreatedDate,
         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,

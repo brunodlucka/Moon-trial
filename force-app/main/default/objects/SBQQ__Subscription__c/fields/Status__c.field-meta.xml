@@ -64,6 +64,11 @@ Este campo define o status da Assinatura. Pode ser Ativo, Inativo, Cancelado por
                 <default>false</default>
                 <label>Cancelamento involuntário quitado</label>
             </value>
+            <value>
+                <fullName>Expirado</fullName>
+                <default>false</default>
+                <label>Expirado</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
