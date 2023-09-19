@@ -1,75 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CalculadoraCancelamentoController</members>
-		<members>CalculadoraCancelamentoControllerTest</members>
-		<members>CalculadoraCancelamentoModel</members>
-		<members>CalculadoraCancelamentoModelTest</members>
-		<members>CalculadoraCancelamentoUseCase</members>
-		<members>CalculadoraCancelamentoUseCaseTest</members>
-		<members>CalculadoraValoresAssinaturaUseCase</members>
-		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
-		<members>CalculoValoresAssinaturaController</members>
-		<members>CalculoValoresAssinaturaControllerTest</members>
 		<members>CancelamentoAssinaturasAbstract</members>
-		<members>CancelamentoInvoluntarioScheduler</members>
-		<members>CancelamentoInvoluntarioTest</members>
-		<members>CancelamentoInvoluntarioUseCase</members>
-		<members>CancelamentoVoluntarioUseCase</members>
 		<members>CancelamentoVoluntarioUseCaseTest</members>
-		<members>CartaDeCreditoTriggerHandler</members>
-		<members>CartaDeCreditoTriggerHandlerTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>EfetuarCancelamentoAssControllerTest</members>
-		<members>EfetuarCancelamentoAssinaturaController</members>
-		<members>EfetuarCancelamentoAssinaturaUseCase</members>
-		<members>EfetuarCancelamentoAssinaturaUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutFixtures</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GerarParcelaDiariasUtilizadasUseCase</members>
-		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
-		<members>ObterAssinaturasCancelControllerTest</members>
-		<members>ObterAssinaturasCancelamentoController</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
+		<members>SubscriptionPickListsValues</members>
+		<members>SubscriptionPickListsValuesTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
-		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>MontrealUseCase</members>
-		<name>ApexTestSuite</name>
-	</types>
-	<types>
-		<members>Case.Motivo_do_cancelamento__c</members>
+		<members>SBQQ__Subscription__c.Status__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Motivo_do_cancelamento</members>
-		<name>GlobalValueSet</name>
-	</types>
-	<types>
-		<members>cancelamentoAssinaturasValores</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Case.Cancelar_Assinaturas</members>
-		<name>QuickAction</name>
-	</types>
-	<types>
-		<members>PutProductItemResource</members>
-		<name>StaticResource</name>
-	</types>
-    <types>
-		<members>Case.Cancelamento_de_Assinaturas</members>
-		<name>RecordType</name>
 	</types>
 	<version>55.0</version>
 </Package>
