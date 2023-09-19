@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelamentoAssinaturasAbstract</members>
-		<members>CancelamentoVoluntarioUseCaseTest</members>
-		<members>SubscriptionPickListsValues</members>
-		<members>SubscriptionPickListsValuesTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
