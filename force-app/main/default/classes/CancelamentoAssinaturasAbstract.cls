@@ -314,8 +314,7 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void expirarAssinaturaProrrogada (SBQQ__Subscription__c assinatura){
-        SBQQ__Subscription__c assinaturaProrrogada = subscriptionRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c);
-        assinaturaProrrogada.Status__c = SubscriptionPickListsValues.EXPIRADO;
+        SBQQ__Subscription__c assinaturaProrrogada = new SBQQ__Subscription__c(Id = assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c, Status__c = SubscriptionPickListsValues.EXPIRADO);
         this.listaAtualizacoesSalesforce.add(assinaturaProrrogada);
         expirarAtivos(assinaturaProrrogada);
     }
