@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
-		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>SBQQ__Subscription__c.Status__c</members>
+		<members>Item_de_manutencao__c.IdProductItemVindi__c</members>
 		<name>CustomField</name>
 	</types>
 	<version>55.0</version>
