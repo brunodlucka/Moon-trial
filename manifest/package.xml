@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>EnvioDadosBancarioVindiUseCase</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
 		<members>PaginaAceiteController</members>
 		<members>PaginaAceiteControllerTest</members>
 		<name>ApexClass</name>
