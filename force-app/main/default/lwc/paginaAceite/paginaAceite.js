@@ -547,10 +547,6 @@ export default class PaginaAceite extends LightningElement {
         const erroNumeroDocumento = this.template.querySelector('.erroNumeroDocumento');
 
         if (this.tipoContaPJ) {
-            console.log('é CNPJ...');
-            console.log(numeroDocumento);
-            console.log('cnpjvalido? ' + cnpjValido(numeroDocumento));
-
             if (!cnpjValido(numeroDocumento)) {
                 $(divNumeroDocumento).addClass('slds-has-error');
                 $(erroNumeroDocumento).html('Informe um CNPJ válido.');
@@ -560,10 +556,6 @@ export default class PaginaAceite extends LightningElement {
                 $(erroNumeroDocumento).hide();
             }
         } else {
-            console.log('é CPF...');
-            console.log(numeroDocumento);
-            console.log('cpfValido? ' + cpfValido(numeroDocumento));
-
             if (!cpfValido(numeroDocumento)) {
                 $(divNumeroDocumento).addClass('slds-has-error');
                 $(erroNumeroDocumento).html('Informe um CPF válido.');
