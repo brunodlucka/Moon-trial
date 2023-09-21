@@ -1,7 +1,7 @@
 ({
 	init : function(component, event, helper) {
 		var flow = component.find("flowData");
-        flow.startFlow("Oportunidade_Flow_Nova_Oportunidade");
+        flow.startFlow("Oportunidade_Screen_Flow_Criacao_de_Oportunidades");
 	},
   
     cancelDialog : function(component, event, helper) {

@@ -71,39 +71,11 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         quoteRepo.atualizar(quote);
      }
     
-    private boolean isOportunidadeReativacaoValida(){
-        return  account.Limite_Credito_Disponivel__c != null && 
-            	account.Validade_da_Analise_de_Credito__c != null &&
-            	opportunity.Tipo_da_Oportunidade__c == OpportunityPickListsValues.REATIVACAO &&
-            	account.Limite_Credito_Disponivel__c >= quote.SBQQ__NetAmount__c &&
-            	System.today() <= account.Validade_da_Analise_de_Credito__c;
-    }
-
     private void alterarFaseOportunidade() {
         try {
-            if(isOportunidadeReativacaoValida()){ 
-                if(opportunity.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO){
-                    Log log = new Log();
-                    Opportunity oppPayload = new Opportunity(StageName = OpportunityPickListsValues.FECHADOGANHO,
-                                                             SBQQ__Contracted__c = true,
-                                                             Bypass_Validacao__c = true,
-                                                             Forma_de_Pagamento__c = opportunity.Forma_de_Pagamento__c,
-                                                             IdVindiPerfilPagamento__c = opportunity.IdVindiPerfilPagamento__c 
-                                                            );
-                    new OpportunityCallOut(log).atualizar(oppPayload, opportunity.Id);
-                    log.salvar();
-                }
-                else if(opportunity.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA){                    
-                    opportunity.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
-                    opportunity.Bypass_Validacao__c = true;
-                    opportunityRepo.atualizar(opportunity);
-                }
-            }
-            else{
-                    opportunity.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
-                    opportunity.Bypass_Validacao__c = true;
-                	opportunityRepo.atualizar(opportunity);
-            }            
+            opportunity.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
+            opportunity.Bypass_Validacao__c = true;
+            opportunityRepo.atualizar(opportunity);           
         } catch (Exception ex) {
             new Log().excecao(ex, quote);
         }
@@ -205,7 +177,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
             acc.Numero_do_Documento_1__c = cpf;
             acc.Email__c = email;
             acc.Celular__c = celular;
-            acc.Data_de_Nascimento__c = Date.valueOf(dataNascimento);
+            acc.Data_de_Nascimento__c = dataNascimento != null ? Date.valueOf(dataNascimento) : null;
             acc.BillingPostalCode = cep;
             acc.BillingStreet = logradouro;
             acc.Numero_Local__c = numero;
@@ -223,7 +195,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
             contact.LastName = sobreNome;
             contact.Email = email;
             contact.MobilePhone = celular;
-            contact.Birthdate = Date.valueOf(dataNascimento);
+            contact.Birthdate = dataNascimento != null ? Date.valueOf(dataNascimento) : null;
             contact.MailingPostalCode = cep;
             contact.MailingStreet = logradouro;
             contact.MailingCity = cidade;
