@@ -6,15 +6,11 @@
 Valida se o número de CPF informado é válido.</description>
     <errorConditionFormula>AND
 (
-	NOT(
-		ISBLANK(CPF__c)
-		),
+	!Principal__c,
+	NOT(ISBLANK(CPF__c)),
 	OR(
-		NOT(
-			ISNUMBER(CPF__c)
-			),
-		NOT(
-			OR(
+		NOT(ISNUMBER(CPF__c)),
+		NOT(OR(
 				LEN(CPF__c)=0,AND(MOD(MOD(11-MOD(
 				VALUE(MID(CPF__c,1,1))*10+
 				VALUE(MID(CPF__c,2,1))*9+
