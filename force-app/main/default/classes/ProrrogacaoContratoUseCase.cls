@@ -36,7 +36,6 @@ public class ProrrogacaoContratoUseCase {
         private Id casoId;
         private Case casoProrrogacao; 
         private Item_de_manutencao__c itemDeManutencao;
-        private String idProductItemVindi;
         private Log log;
 
         public RealizarProrrogacao(ParametrosProcesso parametros) {
@@ -60,6 +59,8 @@ public class ProrrogacaoContratoUseCase {
             this.assetsProrrogacao = assetRepo.obterPor(new List<String>{idAssinatura}, assetStatus);
             this.produtoProrrogacao = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_PRORROGACAO);
             this.casoProrrogacao = caseRepo.obterPorId(casoId);
+            
+            popularItemDeManutencaoTaxaDeProrrogacao();
         }
 
         public void execute(QueueableContext context) {
@@ -126,10 +127,7 @@ public class ProrrogacaoContratoUseCase {
         private void inserirProdutoTaxaProrrogacaoNaVindi(){
             ProdutoAssinaturaVindiCallout.ProductItem productItem = montarProductItem(this.assinaturaIdVindi, this.mesesProrrogados, this.valor);
             ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout(this.log);
-            ProdutoAssinaturaVindiCallout.ProductItemResponse response = produtoAssinaturaVindCallout.adicionarProdutoNaAssinatura(productItem);
-            this.idProductItemVindi = response.product_item.id;
-
-            popularItemDeManutencaoTaxaDeProrrogacao();
+            produtoAssinaturaVindCallout.adicionarProdutoNaAssinatura(productItem);
         }
 
         private ProdutoAssinaturaVindiCallout.ProductItem montarProductItem(Integer assinaturaIdVindi, Integer mesesProrrogados, Decimal valor){
@@ -162,7 +160,6 @@ public class ProrrogacaoContratoUseCase {
             this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.itemDeManutencao.Valor__c = this.valor;
             this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
-            this.itemDeManutencao.IdProductItemVindi__c = this.idProductItemVindi;
         }
 
         private void salvarItemDeManutencaoTaxaDeProrrogacao() {
