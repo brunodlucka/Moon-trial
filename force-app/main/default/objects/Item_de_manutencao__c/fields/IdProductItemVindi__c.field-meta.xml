@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>IdProductItemVindi__c</fullName>
-    <description>Deverá estar preenchido com o Id do produto “Taxa de prorrogação” inserido na Vindi.</description>
+    <description>20/09/2023 - Helder Júnior
+O campo deverá estar preenchido com o Id do produto “Taxa de prorrogação” inserido na Vindi.</description>
     <externalId>false</externalId>
     <label>Id product item Vindi</label>
     <length>20</length>
