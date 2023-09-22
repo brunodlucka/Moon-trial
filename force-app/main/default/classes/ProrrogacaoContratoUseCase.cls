@@ -88,6 +88,7 @@ public class ProrrogacaoContratoUseCase {
             parametros.assinatura = this.assinaturaProrrogacao;
             parametros.itemDeManutencao = this.itemDeManutencao;
             parametros.mesesProrrogados = obterQuantidadeDeMesesProrrogados();
+            parametros.casoProrrogacao = this.casoProrrogacao;
             new GerarParcelaTaxaProrrogacaoSAPUseCase(parametros).iniciar();
         }
 

@@ -5,6 +5,8 @@
 		<members>CaseRepositoryTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
