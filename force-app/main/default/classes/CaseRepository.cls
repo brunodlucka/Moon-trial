@@ -20,6 +20,7 @@ public class CaseRepository extends AbstractRepository {
                 Assinatura__c,
                 Assinatura_Gerada__c,
                 Ciclos_descontados__c,
+                CreatedDate,
                 ContactId,
                 Credito__c,
                 Protocolo__c,
