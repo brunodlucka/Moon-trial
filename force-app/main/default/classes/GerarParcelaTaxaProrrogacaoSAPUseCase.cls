@@ -32,7 +32,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         parcela.DocType = 'I';
         parcela.BPL_IDAssignedToInvoice = '1';
         parcela.NumAtCard = this.parametros.assinatura.Name;
-        parcela.DocDate = String.valueOf(this.parametros.casoProrrogacao.CreatedDate.date());
+        parcela.DocDate = String.valueOf(this.parametros.casoProrrogacao.CreatedDate);
         parcela.DocDueDate = String.valueOf(this.parametros.assinatura.SBQQ__Contract__r.Data_do_ultimo_vencimento__c);
         parcela.ControlAccount = String.valueOf(this.parametros.assinatura.SBQQ__Product__r.Control_Account__c);
         parcela.SequenceSerial = this.parametros.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
