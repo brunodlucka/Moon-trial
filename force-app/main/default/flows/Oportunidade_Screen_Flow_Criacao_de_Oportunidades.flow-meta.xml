@@ -379,6 +379,13 @@
                     <stringValue>Gestão de Vendas</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Parceiro de negócio</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>telaSelecioneOTipoDoCliente</targetReference>
             </connector>
@@ -507,6 +514,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Data_de_Nascimento__c</field>
+            <value>
+                <elementReference>varDataNascimento_telaInformeOsDadosDoCliente</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Email__c</field>
             <value>
                 <elementReference>txtEmail_telaConfiraOsDadosDoCliente.value</elementReference>
@@ -596,6 +609,12 @@
             <field>Codigo_IBGE__c</field>
             <value>
                 <stringValue>5300108</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_de_Nascimento__c</field>
+            <value>
+                <elementReference>varDataNascimento_telaInformeOsDadosDoCliente</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -747,6 +766,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Birthdate</field>
+            <value>
+                <elementReference>varDataNascimento_telaInformeOsDadosDoCliente</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>CPF__c</field>
             <value>
                 <elementReference>formulaNumeroDocumento_telaInformeNumeroDocumento</elementReference>
@@ -794,6 +819,12 @@
             <field>AccountId</field>
             <value>
                 <elementReference>criarContaCEPNaoConsultado</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Birthdate</field>
+            <value>
+                <elementReference>varDataNascimento_telaInformeOsDadosDoCliente</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
