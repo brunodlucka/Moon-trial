@@ -8,15 +8,34 @@
             acc.Limite_de_Credito__c = 300;
             insert acc;
             
-            Product2 prod = TestUtils.criarProdutoBasicoDuplo();
-            insert prod;
+            Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+            insert produto;
             
-            Contrato_Pai__c pai = TestUtils.criarContratoPai(acc, true);
-            Contract filho = TestUtils.criarContratoFilho(true, acc, pai, Test.getStandardPricebookId());
+            Pricebook2 pricebook = TestUtils.criarPriceBookVazio();
+            insert pricebook;
             
-            SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, acc, prod, filho);
+            SBQQ__Quote__c quote = TestUtils.criarCotacaoSemOpp(acc, OpportunityPickListsValues.CARTAO_CREDITO, false);
+            quote.SBQQ__Type__c = 'Renewal';
+            insert quote;
             
-            Asset asset = TestUtils.criarAtivo(false, acc, prod, assinatura);
+            PricebookEntry entradaTabelaPreco2 = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
+            insert entradaTabelaPreco2;
+    
+            SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaTabelaPreco2, 7);
+            linha.IdVindiItemAssinatura__c = '799523';
+            insert linha;
+    
+            Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(acc, true);
+            Contract contratoFilho = TestUtils.criarContratoFilho(true, acc, contratoPai, pricebook.Id, quote.Id);
+            
+            SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, acc, produto, contratoFilho, linha);
+
+            SBQQ__Subscription__c assinaturaProrrogada = TestUtils.criarAssinatura(true, acc, produto, contratoFilho);
+
+            linha.SBQQ__RenewedSubscription__c = assinaturaProrrogada.Id;
+            update linha;
+            
+            Asset asset = TestUtils.criarAtivo(false, acc, produto, assinatura);
             asset.Data_Validade_Fim__c = Date.today();
             insert asset;
             
@@ -90,6 +109,14 @@
     static void getSubscriptionsTest(){
         Test.startTest();
         List<SBQQ__Subscription__c> subs = QueryParametrizadaController.getSubscriptions();
+        Test.stopTest();
+        System.assert(subs != null);
+    }
+
+    @isTest
+    static void deveObterFonteDeDadosDaTabelaDeAssinaturasComSucessoTest() {
+        Test.startTest();
+        List<SBQQ__Subscription__c> subs = QueryParametrizadaController.obterFonteDeDadosDaTabelaDeAssinaturasLWC();
         Test.stopTest();
         System.assert(subs != null);
     }
