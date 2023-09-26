@@ -35,4 +35,30 @@ public without sharing class QueryParametrizadaController {
         String accountId = new UserRepository().obterUsuarioLogado().AccountId;
         return new SubscriptionRepository().obterPor(accountId);
     }
+
+    @AuraEnabled(cacheable=true)
+    public static List<SBQQ__Subscription__c> obterFonteDeDadosDaTabelaDeAssinaturasLWC(){
+        UserRepository userRepo = new UserRepository();
+        SubscriptionRepository subRepo = new SubscriptionRepository();
+
+        String idConta = userRepo.obterUsuarioLogado().AccountId;
+
+        Map<Id, SBQQ__Subscription__c> mapAssinaturas = new Map<Id, SBQQ__Subscription__c> (subRepo.obterAssinaturasVigentesPorConta(idConta));
+        
+        Map<Id, SBQQ__Subscription__c> mapAssinaturasProrrogadas = new Map<Id, SBQQ__Subscription__c> (subRepo.obterIdsAssinaturasProrrogadasPorConta(idConta));
+        Set<Id> assinaturasIds = new Set<Id>();
+        for (SBQQ__Subscription__c assinaturaProrrogada : mapAssinaturasProrrogadas.values()) {
+            assinaturasIds.add(assinaturaProrrogada.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c);
+        }
+
+        Map<Id, SBQQ__Subscription__c> mapAssinaturasProrrogadasEnriquecidas = new Map<Id, SBQQ__Subscription__c> (subRepo.obterAssinaturasComDiariasVigentes(assinaturasIds));
+        for (SBQQ__Subscription__c assinaturaProrrogada : mapAssinaturasProrrogadasEnriquecidas.values()) {
+            Integer ativosAssinatura = assinaturaProrrogada.SBQQ__CoveredAssets__r?.size();
+            if (ativosAssinatura != null && ativosAssinatura > 0 && !mapAssinaturas.containsKey(assinaturaProrrogada.Id)) {
+                mapAssinaturas.put(assinaturaProrrogada.Id, assinaturaProrrogada);
+            }
+        }
+
+        return mapAssinaturas.values();
+    } 
 }
