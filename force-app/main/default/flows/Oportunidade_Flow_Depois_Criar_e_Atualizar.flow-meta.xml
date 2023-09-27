@@ -97,7 +97,10 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>07/06/2023 - Léo Araujo
+    <description>07/06/2023 - Flávio Branco
+Adicionado o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
+
+07/06/2023 - Léo Araujo
 Adicionado o subflow Oportunidade - Subflow - Perda automática de oportunidades em aberto.
 
 08/05/2023 - Léo Araujo
@@ -160,7 +163,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <subflows>
         <name>Atualizar_Data_Inicial_da_Cotacao</name>
         <label>Atualizar Data Inicial da Cotação</label>
