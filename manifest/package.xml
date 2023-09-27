@@ -16,6 +16,7 @@
 	<types>
 		<members>modalAlterarReserva</members>
 		<members>modalAlterarReservaEditarHospede</members>
+		<members>modalMontreal</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>
