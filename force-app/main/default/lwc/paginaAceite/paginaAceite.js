@@ -3,8 +3,8 @@ import { loadStyle } from 'lightning/platformResourceLoader';
 import { CurrentPageReference } from 'lightning/navigation';
 import { getCardFlag } from 'c/bandeirasCartaoCredito';
 import { toastAviso, toastErro } from 'c/showToast';
-import { cpfValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
-import { mascaraTelefone, mascaraCpf, mascaraCep, mascaraCartaoCredito, retirarMascara } from 'c/mascaras';
+import { cpfValido, cnpjValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
+import { mascaraTelefone, mascaraCep, mascaraCartaoCredito, retirarMascara } from 'c/mascaras';
 
 import obterInformacoesDoProcessoDeAssinaturaDoCliente from '@salesforce/apex/PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente';
 import enviarDadosBancarios from '@salesforce/apex/PaginaAceiteController.enviarDadosBancarios';
@@ -87,6 +87,7 @@ export default class PaginaAceite extends LightningElement {
     @track dataVencimentoMaxima;
     @track respostaDosProcessosSalesforce = {};
     @track dataVencimentoDebConta;
+    @track tipoContaPJ = false;
 
     get isBancoDevePreencherOperacao() {
         return this.dadosPagina.dadosPagamento.banco == CAIXA_VALUE;
@@ -128,6 +129,8 @@ export default class PaginaAceite extends LightningElement {
         Promise.all([
             loadStyle(this, lightningCalendarCss)
         ])
+
+        this.inserirMascaraNumeroDocumento();
     }
 
     currentPageReference = null;
@@ -163,6 +166,7 @@ export default class PaginaAceite extends LightningElement {
                     return;
                 }
 
+                this.tipoContaPJ = this.dadosPagina.dadosCadastrais.tipoDocumento == 'CNPJ';
                 this.dadosPagina.quoteId = this.quoteId;
                 this.calcularIntervaloVencimentoDebito();
                 this.inserirMascaras();
@@ -217,9 +221,8 @@ export default class PaginaAceite extends LightningElement {
             this.dadosPagina.dadosCadastrais.nome = value;
         } else if (name == "sobreNome") {
             this.dadosPagina.dadosCadastrais.sobreNome = value;
-        } else if (name == "cpf") {
-            event.target.value = mascaraCpf(value);
-            this.dadosPagina.dadosCadastrais.cpf = event.target.value;
+        } else if (name == "numeroDocumento") {
+            this.dadosPagina.dadosCadastrais.numeroDocumento = value;
         } else if (name == "email") {
             this.dadosPagina.dadosCadastrais.email = value;
         } else if (name == "celular") {
@@ -279,9 +282,16 @@ export default class PaginaAceite extends LightningElement {
             return;
         }
 
-        if (!cpfValido(this.dadosPagina.dadosCadastrais.cpf)) {
-            toastAviso('O CPF digitado é inválido!.', this);
-            return;
+        if (this.tipoContaPJ) {
+            if (!cnpjValido(this.dadosPagina.dadosCadastrais.numeroDocumento)) {
+                toastAviso('O CNPJ digitado é inválido!.', this);
+                return;
+            }
+        } else {
+            if (!cpfValido(this.dadosPagina.dadosCadastrais.numeroDocumento)) {
+                toastAviso('O CPF digitado é inválido!.', this);
+                return;
+            }
         }
 
         this.setarPlanoPagamentoEscolhido();
@@ -365,8 +375,17 @@ export default class PaginaAceite extends LightningElement {
 
     inserirMascaras() {
         this.dadosPagina.dadosCadastrais.celular = mascaraTelefone(this.dadosPagina.dadosCadastrais.celular);
-        this.dadosPagina.dadosCadastrais.cpf = mascaraCpf(this.dadosPagina.dadosCadastrais.cpf);
         this.dadosPagina.dadosCadastrais.cep = mascaraCep(this.dadosPagina.dadosCadastrais.cep);
+    }
+
+    inserirMascaraNumeroDocumento() {
+        const numDoc = this.template.querySelector('.numeroDocumento');
+
+        if (this.tipoContaPJ) {       
+            $(numDoc).mask('00.000.000/0000-00'); // mask cnpj
+        } else {
+            $(numDoc).mask('000.000.000-00'); // mask cpf
+        }
     }
 
     tratarFormaDePagamento(){
@@ -378,7 +397,7 @@ export default class PaginaAceite extends LightningElement {
     }
 
     retirarMascaras() {
-        this.dadosPagina.dadosCadastrais.cpf = retirarMascara(this.dadosPagina.dadosCadastrais.cpf);
+        this.dadosPagina.dadosCadastrais.numeroDocumento = retirarMascara(this.dadosPagina.dadosCadastrais.numeroDocumento);
         this.dadosPagina.dadosCadastrais.celular = retirarMascara(this.dadosPagina.dadosCadastrais.celular);
         this.dadosPagina.dadosCadastrais.cep = retirarMascara(this.dadosPagina.dadosCadastrais.cep);
         this.dadosPagina.dadosPagamento.numeroCartao = retirarMascara(this.dadosPagina.dadosPagamento.numeroCartao);
@@ -519,6 +538,32 @@ export default class PaginaAceite extends LightningElement {
         } else if (banco == 'banco_de_brasilia') {
             $(agencia).mask('0000') 
             $(conta).mask('0000999-0')
+        }
+    }
+
+    validaNumeroDocumento(event) {
+        const numeroDocumento = event.target.value;
+        const divNumeroDocumento = this.template.querySelector('.divNumeroDocumento');
+        const erroNumeroDocumento = this.template.querySelector('.erroNumeroDocumento');
+
+        if (this.tipoContaPJ) {
+            if (!cnpjValido(numeroDocumento)) {
+                $(divNumeroDocumento).addClass('slds-has-error');
+                $(erroNumeroDocumento).html('Informe um CNPJ válido.');
+                $(erroNumeroDocumento).show();
+            } else {
+                $(divNumeroDocumento).removeClass('slds-has-error');
+                $(erroNumeroDocumento).hide();
+            }
+        } else {
+            if (!cpfValido(numeroDocumento)) {
+                $(divNumeroDocumento).addClass('slds-has-error');
+                $(erroNumeroDocumento).html('Informe um CPF válido.');
+                $(erroNumeroDocumento).show();
+            } else {
+                $(divNumeroDocumento).removeClass('slds-has-error');
+                $(erroNumeroDocumento).hide();
+            }
         }
     }
 
