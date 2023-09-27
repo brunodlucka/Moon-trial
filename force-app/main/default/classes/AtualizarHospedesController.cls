@@ -39,6 +39,7 @@ public without sharing class AtualizarHospedesController {
         entradaUseCase.hospedesDosQuartos = hospedesOmnibees;
         entradaUseCase.idResgate = entrada.idResgate;
         entradaUseCase.isCommunity = entrada.isCommunity;
+        entradaUseCase.dataCancelamentoGratis = entrada.dataCancelamentoGratis;
         entradaUseCase.hospedesNomeados = new List<HospedesNomeadosOmnibees>{hospedesNomeadosOmnibees};
         return entradaUseCase;
     }
