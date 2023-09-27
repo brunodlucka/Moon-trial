@@ -74,7 +74,6 @@ public virtual class EnvioDadosBancarioVindiUseCase {
     private void alterarFaseOportunidade() {
         try {
             opportunity.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
-            opportunity.Bypass_Validacao__c = true;
             opportunityRepo.atualizar(opportunity);           
         } catch (Exception ex) {
             new Log().excecao(ex, quote);
