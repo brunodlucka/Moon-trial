@@ -1080,7 +1080,10 @@ public without sharing class TestUtils {
                 OwnerId,
                 Protocolo__c,
                 Id_Fatura_Vindi__c,
-                Assunto__r.Name
+                Assunto__r.Name,
+                Vencimento_da_fatura__c,
+                Valor_da_Fatura__c,
+                Forma_de_pagamento__c
                 FROM Case 
                 LIMIT 1];
     }
@@ -1198,7 +1201,6 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
                         SBQQ__QuoteLine__r.SBQQ__NetTotal__c,
-                        IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c,
                         SBQQ__Discount__c,
@@ -1240,7 +1242,6 @@ public without sharing class TestUtils {
                         SBQQ__Account__r.Id_Assinatura_Vindi__c,
                 		SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c,
                         SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c,
-                        IdVindiFatura__c,
                 		Valor_do_desconto_por_diaria__c,
                         Id_Multa_Vindi__c
                 FROM SBQQ__Subscription__c];

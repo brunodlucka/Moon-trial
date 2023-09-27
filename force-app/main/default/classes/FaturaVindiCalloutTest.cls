@@ -50,6 +50,7 @@ public class FaturaVindiCalloutTest {
         insert FaturaVindiCalloutFixtures.criarParametroDeConsultaDeFatura();
         insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFatura();
         insert FaturaVindiCalloutFixtures.criarParametroDeCriacaoDeFaturaNoPeriodo();
+        insert FaturaVindiCalloutFixtures.criarParametroDeDeletarFatura();
     }
 
     @isTest
@@ -286,5 +287,37 @@ public class FaturaVindiCalloutTest {
         } catch (Exception e) {
             System.assert(e.getMessage().contains('"id":"invalid_parameter"'));
         }
+    }
+
+    @isTest
+    public static void consultaFaturasEmAbertoTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasEmAberto('1319106');
+        faturaVindiCallOut.salvarLogs();
+        Test.stopTest();
+
+        System.assert(!billResponse.bills.isEmpty(), 'Deveria existir ao menos uma fatura');
+    }
+
+    @isTest
+    public static void excluirFaturaTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('DeleteBillResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(new Log());
+        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.excluirFatura('6061715');
+        faturaVindiCallOut.salvarLogs();
+        Test.stopTest();
+
+        System.assert(billResponse.bill != null, 'Deveria retornar a fatura excluída');
     }
 }

@@ -22,9 +22,12 @@ public class GerarParcelaDiariasUtilizadasUseCase {
                 ParcelaSAPCallout.Parcela parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaDiariaUtilizadaEmCancelamento(linha));
                 System.debug('Gabriel >>>> Parcela criada para diarias utilizadas >>>> ' +  parcela);
                 if(parcela.criada()){
-                    linha.DocEntry_Parcela_Unica_Diaria_Utilizada__c = parcela.DocEntry;
-                    linha.TransNum_Parcela_Unica_Diaria_Utilizada__c = parcela.TransNum;
-                    entrada.DocNum_Parcela_Unica_Diaria_Utilizada = parcela.DocNum;
+                    Item_de_manutencao__c item = new Item_de_manutencao__c();
+                    item.DocEntry__c = parcela.DocEntry;
+                    item.DocNum__c = parcela.DocNum;
+                    item.TransNum__c = parcela.TransNum;
+
+                    this.entrada.itemDeManutencao = item;
                 }
             }
 
@@ -48,7 +51,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
             parcela.SequenceSerial = entrada.conta.Id_Assinatura_Vindi__c;
         }
         else {
-            parcela.SequenceSerial = entrada.assinatura.IdVindiFatura__c;
+            parcela.SequenceSerial = entrada.casoCancelamento.Id_Fatura_Vindi__c;
         }
         parcela.Comments = montarComentario();
         parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
@@ -100,6 +103,6 @@ public class GerarParcelaDiariasUtilizadasUseCase {
         public List<SBQQ__QuoteLine__c> linhas;
         public SBQQ__Subscription__c assinatura;
         public Case casoCancelamento;
-        public String DocNum_Parcela_Unica_Diaria_Utilizada; // utilizado para alimentar o Item de manutenção de diárias utilizadas
+        public Item_de_manutencao__c itemDeManutencao;
     }
 }

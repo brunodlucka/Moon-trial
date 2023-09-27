@@ -20,6 +20,17 @@ public  class LogTest {
     }
 
     @isTest
+    public static void deveAdicionarLogSalvandoTest() {
+        Test.startTest();
+        Log log = new Log();
+        log.adicionaLog(LogTipo.PONTUACAO_RESERVA_OMNIBEES, 'request', 'response', null, null);
+        Test.stopTest();
+
+        List<Log__c> logs = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.PONTUACAO_RESERVA_OMNIBEES];
+        System.assert(!logs.isEmpty());
+    }
+
+    @isTest
     public static void gerarLogsRequisicaoTest() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);

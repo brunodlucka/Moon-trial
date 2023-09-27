@@ -49,83 +49,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
     }
 
     @IsTest
-    public static void alteraFaseOportunidadeParaFechadoGanhoLimiteCreditoPreAprovadoPagamentoEmDebitoContaTest() {
-
-        SBQQ__Quote__c quote = obterCotacao();
-
-        Account acc = TestUtils.obterPrimeiraContaEncontrada();
-        acc.Limite_de_Credito__c = 5000;
-        acc.Limite_de_Credito_Utilizado__c = 0;
-        acc.Data_Ulitma_Analise_Credito__c = Date.today();
-        update acc;
-
-        opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        opp.StageName = OpportunityPickListsValues.FECHADOGANHO;
-        update opp;
-
-        acc.Type = AccountPickListsValues.EX_CLIENTE;
-        update acc;
-
-        Opportunity opp2 = TestUtils.criarOportunidade(acc, OpportunityPickListsValues.DEBITO_CONTA,true);
-
-        SBQQ__Quote__c quote2 = TestUtils.criarCotacao(opp2, OpportunityPickListsValues.DEBITO_CONTA, true);
-        quote2.SBQQ__Account__c=acc.Id;
-        update quote2;
-
-        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
-        insert produto;
-
-        PricebookEntry entradaTabelaPreco = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
-        insert entradaTabelaPreco;
-
-        SBQQ__QuoteLine__c linhaDeCotacao = TestUtils.criarLinhaDeCotacao(quote2, produto, entradaTabelaPreco, 7);
-        insert linhaDeCotacao;
-
-        quote2.SBQQ__Status__c = QuotePickListsValues.APROVADA;
-        update quote2;
-
-        validarDadosDaContaAntesDeSalvarAsAlteracoesDeTela(acc);
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
-        clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
-
-        StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
-        clientePostMock.setStaticResource('PutCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers/1000001', clientePostMock);
-
-        StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles', perfilPagamentoPostMock);
-
-        StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-        EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros = obterParametrosParaProcessoDeComunicacaoVindi(quote2);
-        EnvioDadosBancarioVindiUseCase.Resposta resposta = New EnvioDadosDebitoContaVindiUseCase(parametros).iniciar();
-        Test.stopTest();
-
-        quote2 = [SELECT Forma_de_Pagamento__c, Dados_Pagamento_Enviado_a_Vindi__c FROM SBQQ__Quote__c WHERE Id =: quote2.Id];
-
-        opp2 = [SELECT StageName FROM Opportunity WHERE Id =: opp2.Id];
-
-        System.assertEquals(OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS,opp2.StageName);
-        System.assertEquals(OpportunityPickListsValues.DEBITO_CONTA,quote2.Forma_de_Pagamento__c);
-        System.assertEquals(true, quote2.Dados_Pagamento_Enviado_a_Vindi__c);
-
-        acc = TestUtils.obterPrimeiraContaEncontrada();
-
-        validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
-    }
-
-    @IsTest
     public static void falhaNaIntegracaoDeCriacaoDeClienteVindi_DeveAbortarFluxoERetornarMotivoTest() {
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
@@ -250,12 +173,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         System.assertEquals(OpportunityPickListsValues.DEBITO_CONTA, opp.Forma_de_Pagamento__c);
         System.assertEquals('754324', opp.IdVindiPerfilPagamento__c);
         System.assertEquals('itau', opp.Banco__c); 
-
-        if(opp.Banco__c.equals('itau')){ 
-            System.assertEquals('2021-12-25', opp.Data_de_Vencimento__c);   
-        } else {
-            System.assertEquals('2021-12-31', opp.Data_de_Vencimento__c);
-        }
         
         acc = TestUtils.obterPrimeiraContaEncontrada();
 

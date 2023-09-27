@@ -102,7 +102,7 @@ public without sharing class PaginaAceiteController {
 
             parametrosProcesso.nome = this.dadosCadastrais.nome;
             parametrosProcesso.sobreNome = this.dadosCadastrais.sobreNome;
-            parametrosProcesso.cpf = this.dadosCadastrais.cpf;
+            parametrosProcesso.cpf = this.dadosCadastrais.numeroDocumento;
             parametrosProcesso.email = this.dadosCadastrais.email;
             parametrosProcesso.celular = this.dadosCadastrais.celular;
             parametrosProcesso.dataNascimento = this.dadosCadastrais.dataNascimento;
@@ -136,7 +136,7 @@ public without sharing class PaginaAceiteController {
             parametrosProcesso.quoteId = this.quoteId;
             parametrosProcesso.nome = this.dadosCadastrais.nome;
             parametrosProcesso.sobreNome = this.dadosCadastrais.sobreNome;
-            parametrosProcesso.cpf = this.dadosCadastrais.cpf;
+            parametrosProcesso.cpf = this.dadosCadastrais.numeroDocumento;
             parametrosProcesso.email = this.dadosCadastrais.email;
             parametrosProcesso.celular = this.dadosCadastrais.celular;
             parametrosProcesso.dataNascimento = this.dadosCadastrais.dataNascimento;
@@ -168,7 +168,8 @@ public without sharing class PaginaAceiteController {
     public class DadosCadastraisDTO {
         @AuraEnabled public String nome {get; set;}
         @AuraEnabled public String sobreNome {get; set;}
-        @AuraEnabled public String cpf {get; set;}
+        @AuraEnabled public String numeroDocumento {get; set;}
+        @AuraEnabled public String tipoDocumento {get; set;}
         @AuraEnabled public String email {get; set;}
         @AuraEnabled public String celular {get; set;}
         @AuraEnabled public String dataNascimento {get; set;}
@@ -189,7 +190,8 @@ public without sharing class PaginaAceiteController {
         public void converterDaConta(Account acc) {
             nome = acc.Name.substringBefore(' ');
             sobreNome = acc.Name.substringAfter(' ');
-            cpf = acc.Numero_do_Documento_1__c;
+            numeroDocumento = acc.Numero_do_Documento_2__c;
+            tipoDocumento = acc.Tipo_do_Documento__c;
             email = acc.Email__c;
             celular = acc.Celular__c;
             dataNascimento = String.valueOf(acc.Data_de_Nascimento__c);

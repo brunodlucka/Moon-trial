@@ -33,7 +33,7 @@ public without sharing class VoucherReservaPdfController {
         this.reserva = new ReservaDTO();
         this.reserva.numero = resgateEncapsulado.obterNumeroDaReserva();
         this.reserva.nomeDoHotel = resgateEncapsulado.obterNomeDoHotel();
-        this.reserva.status = resgateEncapsulado.obterStatusDaReservaParaVoucher();
+        this.reserva.status = resgateEncapsulado.obterStatusDaReserva();
         this.reserva.enderecoDoHotel = resgateEncapsulado.obterEnderecoDoHotel(); 
         this.reserva.cidadeDoHotel = resgateEncapsulado.obterCidadeDoHotel();
         this.reserva.estadoDoHotel = resgateEncapsulado.obterEstadoDoHotel();

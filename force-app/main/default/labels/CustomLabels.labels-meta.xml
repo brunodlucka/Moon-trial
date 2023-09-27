@@ -1,18 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>Atencao</fullName>
+        <fullName>txtTabelaDeAssinaturasCabecalhoAssinatura</fullName>
+        <categories>Tabela de Assinaturas</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label utilizado como titulo de modal de informações complementares da comunidade</shortDescription>
-        <value>Atenção</value>
+        <shortDescription>Rótulo do cabeçalho da coluna Assinatura</shortDescription>
+        <value>Assinatura</value>
     </labels>
     <labels>
-        <fullName>Label_Informacoes_Complementares</fullName>
-        <categories>Comunidade</categories>
+        <fullName>txtTabelaDeAssinaturasCabecalhoDiariasContratadas</fullName>
+        <categories>Tabela de Assinaturas</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label explicativo do modal de informações complementares da comunidade</shortDescription>
-        <value>para atualizar o seu cadastro e garanta uma melhor experiência com a gente.</value>
+        <shortDescription>Rótulo do cabeçalho da coluna Diárias contratadas</shortDescription>
+        <value>Diárias contratadas</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasCabecalhoDiariasDisponiveis</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do cabeçalho da coluna Diárias disponíveis</shortDescription>
+        <value>Diárias disponíveis</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasCabecalhoPlano</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do cabeçalho da coluna Plano</shortDescription>
+        <value>Plano</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do cabeçalho da coluna Tipo de assinatura</shortDescription>
+        <value>Tipo de assinatura</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasCabecalhoValidade</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do cabeçalho da coluna Validade</shortDescription>
+        <value>Validade</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasCabecalhoValidadeDiarias</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Rótulo do cabeçalho da coluna Validade das diárias</shortDescription>
+        <value>Validade das diárias</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasToolTipDiariasDisponiveis</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tooltip da coluna Diárias disponíveis</shortDescription>
+        <value>Quantidade de diárias da sua assinatura disponíveis para uso.</value>
+    </labels>
+    <labels>
+        <fullName>txtTabelaDeAssinaturasToolTipTipoDeAssinatura</fullName>
+        <categories>Tabela de Assinaturas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Tooltip da coluna Tipo de assinatura</shortDescription>
+        <value>Renovada: Plano que já passou por renovação automática por mais 12 meses. Ao final da validade, as diárias não utilizadas serão expiradas. Não Renovável: Plano sem renovação. Diárias não utilizadas expiram ao final da validade. Assinatura Renovável: Planos que se renovam automaticamente por mais 12 meses após o término da validade. Diárias não utilizadas são prorrogadas por 12 meses, gerando uma nova assinatura com as diárias do próximo período, caso a renovação for concluída.</value>
     </labels>
 </CustomLabels>

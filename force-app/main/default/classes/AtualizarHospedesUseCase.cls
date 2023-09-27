@@ -2,6 +2,7 @@ public without sharing class AtualizarHospedesUseCase {
 
     public static final string MSG_SUCESSO = 'Hóspede(s) atualizado(s) com Sucesso';
     public static final string MSG_FALHA = 'Erro ao atualizar Hóspede(s)';
+    public static final string MSG_ALTERACAO_TARDIA = Label.labelModalAlterarHospedesModalMontrealConteudo;
 
     private ResgateRepository resgateRepo;
     private HospedeRepository hospedeRepository;
@@ -35,8 +36,12 @@ public without sharing class AtualizarHospedesUseCase {
     }
 
     public String atualizar() {
-        try{
+        try{           
             AlterarReservaOmnibeesUseCase.Entrada entradaDaUseCase = obterEntradaParaAlteracao();
+
+            Boolean dataCancelamentoGratisMaiorIgualQueHoje = this.entrada.dataCancelamentoGratis >= Date.today();
+
+            if(dataCancelamentoGratisMaiorIgualQueHoje){
 
             AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse = this.alterarReservaOmnibeesUseCase.obterReserva(entradaDaUseCase);
 
@@ -57,7 +62,10 @@ public without sharing class AtualizarHospedesUseCase {
             Boolean confirmarAlteracao = true;
             alterarReservaOmnibeesUseCase.confirmarOuCancelarAlteracao(entradaParaEfetivacaoDaAlteracao, confirmarAlteracao);
 
-            List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
+        }
+
+        List<Hospede__c> hospedesParaAtualizar = hospedeRepository.obterPor(this.entrada.idResgate, entrada.nomesAlterados.keyset());
+
 
             Id contaId;
             if(this.entrada.isCommunity) {
@@ -95,7 +103,8 @@ public without sharing class AtualizarHospedesUseCase {
 
             enviarVoucher(this.entrada.idResgate);
 
-            return MSG_SUCESSO;
+            return dataCancelamentoGratisMaiorIgualQueHoje ? MSG_SUCESSO : MSG_ALTERACAO_TARDIA;            
+            
         }
         catch(Exception ex) {
             this.logIntegracoes.salvar();
@@ -190,5 +199,7 @@ public without sharing class AtualizarHospedesUseCase {
         public List<HospedesNomeadosOmnibees> hospedesNomeados  {get; set;}
         public List<HospedesOmnibees> hospedesDosQuartos        {get; set;}
         public Map<String,String> nomesAlterados                {get; set;}
+        public Date dataCancelamentoGratis                      {get; set;}
+
     }
 }

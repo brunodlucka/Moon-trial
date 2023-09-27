@@ -26,6 +26,8 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
 
     public virtual Resultado calcular() { return null;}
 
+    public virtual void calcularCancelamento() { }
+
     protected void calcularMultaNaoCompensatoria() {
         this.resultado.multaNaoCompensatoria = valorDiaria() * this.diariasAlteradas * this.percentualMultaNaoCompensatoria;
     }
@@ -58,7 +60,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
         for(FaturaVindiCallout.Bill bill : billResponse.bills) {
             for(FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                if(produtoExistente(billItem, this.assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c)) {
+                if(produtoExistente(billItem, this.assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c)) {
                     incrementarCiclosPagos(billItem);
                     this.fatura.valorPago += Decimal.valueOf(billItem.amount);
                 }

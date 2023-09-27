@@ -360,7 +360,7 @@ public class EfetuarCancelamentoAssinaturaUseCase {
             bill.bill_items.add(billItem);
 
             FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.cadastrar(bill);
-            assinatura.IdVindiFatura__c = billResponse.bill.id;
+            //assinatura.IdVindiFatura__c = billResponse.bill.id;
         }
 
         if(isUltimaAssinaturaDoCliente(parametros)){

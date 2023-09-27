@@ -4,7 +4,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     private static final String DOC_TYPE = 'I';
     private static final String SEQUENCECODE = '-2';
     private static final String ITEMCODE = '000018';
-    private static final String USAGE = '21';
+    private static final String USAGE = '22';
     private static final String COSTING_CODE = '11212200';
 
     AssetRepository diariaRepo;
