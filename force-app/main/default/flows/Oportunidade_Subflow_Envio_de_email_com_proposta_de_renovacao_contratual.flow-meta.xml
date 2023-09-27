@@ -292,6 +292,7 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>
@@ -299,7 +300,7 @@
             <targetReference>Oportunidade_do_tipo_renovacao</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <textTemplates>
         <name>corpoEmail</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
