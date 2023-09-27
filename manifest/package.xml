@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-<<<<<<< HEAD
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
 		<members>Oportunidade_Subflow_Envio_de_email_com_proposta_de_renovacao_contratual</members>
 		<name>Flow</name>
-=======
-		<members>EnvioDadosBancarioVindiUseCase</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<name>ApexClass</name>
->>>>>>> 46e1eda727f9d565285bfdccccf7d84ee42a4d82
 	</types>
 	<version>55.0</version>
 </Package>
