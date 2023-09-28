@@ -2,7 +2,7 @@
  * Classe de teste única para cobrir o processo completo de cancelamento involuntário (batch e useCase).
  * Essa classe deve ser executada para cobertura das classes: 
  * CancelamentoInvoluntarioScheduler 
- * CancelamentoInvoluntarioUseCase 
+ * CancelamentoInvoluntarioUseCase -> CancelamentoAssinaturasAbstract
  * Autor: Leonardo Barão
  * Data: 19/06/2023
  */
@@ -239,7 +239,7 @@ public class CancelamentoInvoluntarioTest {
         StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
         mock3.setStaticResource('GetBillsResource');
 		mock3.setStatusCode(200); 
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+Date.today().format()+'+AND+subscription_id=566857', mock3);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id=566857', mock3);
 
 		StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
         mock4.setStaticResource('PostBillsResource');
@@ -282,55 +282,6 @@ public class CancelamentoInvoluntarioTest {
         System.assertEquals('Cancelado', contratoEncontrado.Status__c);
         System.assertEquals('Cancelamento involuntário débito', assinaturaEncontrada.Status__c);
 	}
-
-    // @isTest
-    // public static void chamaCancelamentoInvoluntarioSchedulerParaFinalizarCasosDeCobrancaComFaturaPagaTest() {
-    //     Account conta = TestUtils.obterPrimeiraContaEncontrada();
-    //     Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
-    //     Administracao_de_Assuntos__c assunto = obterAssuntoParaCriarCaso();
-        
-    //     Empresa__c config = obterLimiteDeCasosDeCobrancaAberto();
-    //     config.Valor__c = '5';
-    //     update config;
-
-    //     Contrato_Pai__c contratoPai = obterContratoPai();
-    //     contratoPai.Contador_de_casos_de_inadimplencia__c = 5;
-    //     update contratoPai;
-
-    //     Case caso = TestUtils.criarCaso(false, conta, contato, assunto);
-    //     caso.Vencimento_da_fatura__c = Date.newInstance(2021, 8, 10);
-    //     caso.Status = 'Novo';
-    //     caso.Assunto__c = assunto.Id;
-    //     insert caso;
-
-    //     MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-    //     StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-    //     mock.setStaticResource('GetCobrancaInadimplentesResource');
-    //     mock.setStatusCode(200);
-    //     multiStaticMock.addRequestMock('callout:Vindi/charges?query=customer_id='+ conta.Id_Vindi__c +'+AND+due_at%20%3E%3D%202021-01-01', mock);
-
-    //     StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-    //     mock2.setStaticResource('GetAssinaturaResource');
-	// 	mock2.setStatusCode(200); 
-    //     multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock2);
-
-    //     StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
-    //     mock3.setStaticResource('GetBillsResource');
-	// 	mock3.setStatusCode(200); 
-    //     multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+Date.today().format()+'+AND+subscription_id=566857', mock3);
-
-    //     Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-    //     Test.startTest();
-	// 	SchedulableContext sc = null;
-	// 	CancelamentoInvoluntarioScheduler cancelamentoVoluntario = new CancelamentoInvoluntarioScheduler();
-	// 	cancelamentoVoluntario.execute(sc);
-	// 	Test.stopTest();
-
-    //     Case casoFinalizado = [SELECT Id, Status FROM Case WHERE Assunto__c =: assunto.Id LIMIT 1];
-    //     System.assertEquals(CasePickListsValues.FINALIZADO, casoFinalizado.Status);
-    // }
 
     private static Empresa__c obterLimiteDeCasosDeCobrancaAberto() {
         return [SELECT Name, Valor__c FROM Empresa__c WHERE Name = 'LimiteDeCasosDeCobrancaAberto' LIMIT 1];

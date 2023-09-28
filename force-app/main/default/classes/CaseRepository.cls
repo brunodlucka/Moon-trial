@@ -74,7 +74,8 @@ public class CaseRepository extends AbstractRepository {
                         Assunto__c,
                         Status,
                 		Assunto__r.Id_externo__c,
-                        Categoria__c
+                        Categoria__c,
+                        RecordTypeId
         FROM Case 
         WHERE Id IN: casosIds];
     }

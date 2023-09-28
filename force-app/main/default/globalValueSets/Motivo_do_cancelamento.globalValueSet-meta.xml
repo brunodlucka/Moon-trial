@@ -1,39 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <customValue>
-        <fullName>Ação de Recuperação Inadimplência</fullName>
-        <default>false</default>
-        <label>Ação de Recuperação Inadimplência</label>
-    </customValue>
-    <customValue>
-        <fullName>Ajuste migração</fullName>
-        <default>false</default>
-        <label>Ajuste migração</label>
-    </customValue>
-    <customValue>
-        <fullName>Cadastro sem autorização do cliente</fullName>
-        <default>false</default>
-        <label>Cadastro sem autorização do cliente</label>
-    </customValue>
-    <customValue>
-        <fullName>Cliente inadimplente em 4 parcelas</fullName>
-        <default>false</default>
-        <label>Cliente inadimplente em 4 parcelas</label>
-    </customValue>
-    <customValue>
-        <fullName>Comunicado de óbito</fullName>
-        <default>false</default>
-        <label>Comunicado de óbito</label>
-    </customValue>
-    <customValue>
         <fullName>Contenção de gastos</fullName>
         <default>false</default>
         <label>Contenção de gastos</label>
-    </customValue>
-    <customValue>
-        <fullName>Decisão judicial</fullName>
-        <default>false</default>
-        <label>Decisão judicial</label>
     </customValue>
     <customValue>
         <fullName>Desconhece a aquisição</fullName>
@@ -41,44 +11,9 @@
         <label>Desconhece a aquisição</label>
     </customValue>
     <customValue>
-        <fullName>Desempregado</fullName>
-        <default>false</default>
-        <label>Desempregado</label>
-    </customValue>
-    <customValue>
-        <fullName>Desistência dentro 7 dias</fullName>
-        <default>false</default>
-        <label>Desistência dentro 7 dias</label>
-    </customValue>
-    <customValue>
-        <fullName>Dificuldade de contato com a central</fullName>
-        <default>false</default>
-        <label>Dificuldade de contato com a central</label>
-    </customValue>
-    <customValue>
-        <fullName>Dificuldade de contato com a cobrança</fullName>
-        <default>false</default>
-        <label>Dificuldade de contato com a cobrança</label>
-    </customValue>
-    <customValue>
-        <fullName>Dificuldades financeiras</fullName>
-        <default>false</default>
-        <label>Dificuldades financeiras</label>
-    </customValue>
-    <customValue>
-        <fullName>Duplicidade / Divergência de valores</fullName>
-        <default>false</default>
-        <label>Duplicidade / Divergência de valores</label>
-    </customValue>
-    <customValue>
         <fullName>Erro no cadastramento da proposta</fullName>
         <default>false</default>
         <label>Erro no cadastramento da proposta</label>
-    </customValue>
-    <customValue>
-        <fullName>Inadimplência indevida</fullName>
-        <default>false</default>
-        <label>Inadimplência indevida</label>
     </customValue>
     <customValue>
         <fullName>Indisponibilidade de hotéis</fullName>
@@ -91,19 +26,14 @@
         <label>Informações incorretas na venda</label>
     </customValue>
     <customValue>
-        <fullName>Não concorda com a mudança para os novos planos</fullName>
+        <fullName>Óbito</fullName>
         <default>false</default>
-        <label>Não concorda com a mudança para os novos planos</label>
+        <label>Óbito</label>
     </customValue>
     <customValue>
-        <fullName>Não pretende viajar nos próximos meses</fullName>
+        <fullName>Problema no atendimento da Montreal</fullName>
         <default>false</default>
-        <label>Não pretende viajar nos próximos meses</label>
-    </customValue>
-    <customValue>
-        <fullName>Não recebe boleto ou débito não efetuado</fullName>
-        <default>false</default>
-        <label>Não recebe boleto ou débito não efetuado</label>
+        <label>Problema no atendimento da Montreal</label>
     </customValue>
     <customValue>
         <fullName>Problemas de saúde</fullName>
@@ -116,19 +46,9 @@
         <label>Qualidade dos hotéis</label>
     </customValue>
     <customValue>
-        <fullName>Quantidade de diárias superior ao contratado</fullName>
+        <fullName>Sem pretensão de viajar</fullName>
         <default>false</default>
-        <label>Quantidade de diárias superior ao contratado</label>
-    </customValue>
-    <customValue>
-        <fullName>Quartos inferiores para clientes montreal</fullName>
-        <default>false</default>
-        <label>Quartos inferiores para clientes montreal</label>
-    </customValue>
-    <customValue>
-        <fullName>Renovação com valores altos</fullName>
-        <default>false</default>
-        <label>Renovação com valores altos</label>
+        <label>Sem pretensão de viajar</label>
     </customValue>
     <customValue>
         <fullName>Suspeita de fraude</fullName>
@@ -136,21 +56,134 @@
         <label>Suspeita de fraude</label>
     </customValue>
     <customValue>
+        <fullName>Tarifa balcão mais vantajosa</fullName>
+        <default>false</default>
+        <label>Tarifa balcão mais vantajosa</label>
+    </customValue>
+    <customValue>
+        <fullName>Cliente inadimplente em 4 parcelas</fullName>
+        <default>false</default>
+        <label>Cliente inadimplente em 4 parcelas</label>
+    </customValue>
+    <customValue>
+        <fullName>Não concorda com a mudança para os novos planos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Não concorda com a mudança para os novos planos</label>
+    </customValue>
+    <customValue>
+        <fullName>Não recebe boleto ou débito não efetuado</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Não recebe boleto ou débito não efetuado</label>
+    </customValue>
+    <customValue>
+        <fullName>Quantidade de diárias superior ao contratado</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Quantidade de diárias superior ao contratado</label>
+    </customValue>
+    <customValue>
+        <fullName>Comunicado de óbito</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Comunicado de óbito</label>
+    </customValue>
+    <customValue>
+        <fullName>Renovação com valores altos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Renovação com valores altos</label>
+    </customValue>
+    <customValue>
+        <fullName>Ajuste migração</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ajuste migração</label>
+    </customValue>
+    <customValue>
+        <fullName>Ação de Recuperação Inadimplência</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Ação de Recuperação Inadimplência</label>
+    </customValue>
+    <customValue>
+        <fullName>Quartos inferiores para clientes montreal</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Quartos inferiores para clientes montreal</label>
+    </customValue>
+    <customValue>
+        <fullName>Não pretende viajar nos próximos meses</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Não pretende viajar nos próximos meses</label>
+    </customValue>
+    <customValue>
         <fullName>Valor de balcão ou internet mais vantajoso</fullName>
         <default>false</default>
+        <isActive>false</isActive>
         <label>Valor de balcão ou internet mais vantajoso</label>
     </customValue>
     <customValue>
-        <fullName>Problema no atendimento da Montreal</fullName>
+        <fullName>Desistência dentro 7 dias</fullName>
         <default>false</default>
         <isActive>false</isActive>
-        <label>Problema no atendimento da Montreal</label>
+        <label>Desistência dentro 7 dias</label>
+    </customValue>
+    <customValue>
+        <fullName>Cadastro sem autorização do cliente</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Cadastro sem autorização do cliente</label>
     </customValue>
     <customValue>
         <fullName>Cancelamento já solicitado e não realizado</fullName>
         <default>false</default>
         <isActive>false</isActive>
         <label>Cancelamento já solicitado e não realizado</label>
+    </customValue>
+    <customValue>
+        <fullName>Decisão judicial</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Decisão judicial</label>
+    </customValue>
+    <customValue>
+        <fullName>Desempregado</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Desempregado</label>
+    </customValue>
+    <customValue>
+        <fullName>Dificuldade de contato com a central</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Dificuldade de contato com a central</label>
+    </customValue>
+    <customValue>
+        <fullName>Dificuldade de contato com a cobrança</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Dificuldade de contato com a cobrança</label>
+    </customValue>
+    <customValue>
+        <fullName>Dificuldades financeiras</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Dificuldades financeiras</label>
+    </customValue>
+    <customValue>
+        <fullName>Duplicidade / Divergência de valores</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Duplicidade / Divergência de valores</label>
+    </customValue>
+    <customValue>
+        <fullName>Inadimplência indevida</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Inadimplência indevida</label>
     </customValue>
     <description>08/02 - Fernando
 Picklist global com valores de motivo de cancelamento.</description>
