@@ -5,7 +5,7 @@
         <name>Assunto_vazio</name>
         <label>Assunto vazio</label>
         <locationX>501</locationX>
-        <locationY>2186</locationY>
+        <locationY>1964</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
         <connector>
@@ -25,7 +25,7 @@
         <name>Redireciona_para_caso</name>
         <label>Redireciona_para_caso</label>
         <locationX>1293</locationX>
-        <locationY>2546</locationY>
+        <locationY>2288</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -42,7 +42,7 @@
         <name>redirecionaCaso</name>
         <label>Redireciona para o Caso</label>
         <locationX>1029</locationX>
-        <locationY>2666</locationY>
+        <locationY>2396</locationY>
         <actionName>c:FimFlowIrParaRegistro</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -58,7 +58,7 @@
         <name>Tema_nao_definido</name>
         <label>Tema não definido</label>
         <locationX>710</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
         <connector>
@@ -77,7 +77,7 @@
         <name>Toast_Caso_criado</name>
         <label>Toast Caso criado</label>
         <locationX>765</locationX>
-        <locationY>2666</locationY>
+        <locationY>2396</locationY>
         <actionName>c:mensagemToastParaFlow</actionName>
         <actionType>component</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -100,7 +100,7 @@
         <name>Define_Tema_escolhido_para_Infomacao</name>
         <label>Define Tema escolhido para Infomação</label>
         <locationX>908</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>temaEscolhido</assignToReference>
             <operator>Assign</operator>
@@ -117,7 +117,7 @@
         <name>Define_Tema_escolhido_Solicitacao</name>
         <label>Define Tema escolhido para Solicitação</label>
         <locationX>842</locationX>
-        <locationY>1478</locationY>
+        <locationY>1322</locationY>
         <assignmentItems>
             <assignToReference>temaEscolhido</assignToReference>
             <operator>Assign</operator>
@@ -135,7 +135,7 @@
         <name>DefineTema</name>
         <label>Define tema como atendimento</label>
         <locationX>314</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>temaEscolhido</assignToReference>
             <operator>Assign</operator>
@@ -168,7 +168,7 @@
         <name>Reprocessamento_Vindi</name>
         <label>Reprocessamento Vindi</label>
         <locationX>424</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <defaultConnector>
             <targetReference>telaCategoria</targetReference>
         </defaultConnector>
@@ -193,7 +193,7 @@
         <name>Toggle_sigilioso_verdadeiro</name>
         <label>Toggle sigilioso é verdadeiro?</label>
         <locationX>897</locationX>
-        <locationY>2546</locationY>
+        <locationY>2288</locationY>
         <defaultConnector>
             <targetReference>redirecionaCaso</targetReference>
         </defaultConnector>
@@ -218,7 +218,7 @@
         <name>Toggle_sigiloso_definido</name>
         <label>Toggle sigiloso é definido?</label>
         <locationX>1095</locationX>
-        <locationY>2306</locationY>
+        <locationY>2072</locationY>
         <defaultConnector>
             <targetReference>criarCaso_0_0_0</targetReference>
         </defaultConnector>
@@ -244,7 +244,7 @@
         <name>Verifica_Assunto</name>
         <label>Verifica Assunto</label>
         <locationX>798</locationX>
-        <locationY>2066</locationY>
+        <locationY>1856</locationY>
         <defaultConnector>
             <targetReference>obterAssunto</targetReference>
         </defaultConnector>
@@ -269,7 +269,7 @@
         <name>Verifica_Categoria</name>
         <label>Verifica Categoria</label>
         <locationX>710</locationX>
-        <locationY>1238</locationY>
+        <locationY>1106</locationY>
         <defaultConnector>
             <targetReference>telaTema</targetReference>
         </defaultConnector>
@@ -296,7 +296,7 @@
         <name>Verifica_Tema</name>
         <label>Verifica Tema</label>
         <locationX>908</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>telaAssunto</targetReference>
         </defaultConnector>
@@ -322,7 +322,7 @@
         <name>verificaCategoria</name>
         <label>Verifica a Categoria escolhida</label>
         <locationX>798</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
             <targetReference>telaTema</targetReference>
@@ -373,9 +373,11 @@
             <label>Informação</label>
         </rules>
     </decisions>
-    <description>11/05/2022 - Iago Silva
-Fluxo de tela para criação de casos utilizando o Flow Magic Picklist.
+    <description>25/09/23 - Alex Juliano
+Alteração no fluxo para permitir que os casos com tema Retaguarda sejam criados como &quot;sigilosos&quot;.  
 
+11/05/2022 - Iago Silva
+Fluxo de tela para criação de casos utilizando o Flow Magic Picklist.
 
 16/01/23 - Alvaro Silva
 Atualizado para validar na criação clientes de migração legado em reprocessamento financeiro na Vindi. 
@@ -444,7 +446,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>criarCaso</name>
         <label>criarCaso com campo sigiloso preenchido</label>
         <locationX>897</locationX>
-        <locationY>2426</locationY>
+        <locationY>2180</locationY>
         <connector>
             <targetReference>Toggle_sigilioso_verdadeiro</targetReference>
         </connector>
@@ -522,7 +524,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>criarCaso_0_0_0</name>
         <label>criarCaso sem campo sigiloso preenchido</label>
         <locationX>1293</locationX>
-        <locationY>2426</locationY>
+        <locationY>2180</locationY>
         <connector>
             <targetReference>Redireciona_para_caso</targetReference>
         </connector>
@@ -593,7 +595,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
         <locationX>424</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Reprocessamento_Vindi</targetReference>
@@ -614,7 +616,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>Obter_Protocolo_2</name>
         <label>Obter Protocolo 2</label>
         <locationX>424</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_Conta</targetReference>
@@ -636,7 +638,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>obterAssunto</name>
         <label>obterAssunto</label>
         <locationX>1095</locationX>
-        <locationY>2186</locationY>
+        <locationY>1964</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Toggle_sigiloso_definido</targetReference>
@@ -657,7 +659,7 @@ Variável criada para armazenar o assunto escolhido pelo usuário durante abertu
         <name>Bloqueio_Reprocessamento_Vindi_Caso</name>
         <label>Bloqueio Reprocessamento Vindi Caso</label>
         <locationX>50</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -675,7 +677,7 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
         <name>telaAssunto</name>
         <label>Tela para escolha do Assunto</label>
         <locationX>798</locationX>
-        <locationY>1946</locationY>
+        <locationY>1748</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -722,12 +724,19 @@ Tela para seleção do assunto durante abertura do caso através do Flow Magic P
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
             <visibilityRule>
-                <conditionLogic>and</conditionLogic>
+                <conditionLogic>or</conditionLogic>
                 <conditions>
                     <leftValueReference>temaEscolhido</leftValueReference>
                     <operator>EqualTo</operator>
                     <rightValue>
                         <stringValue>Ouvidoria</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>temaEscolhido</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Retaguarda</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -762,7 +771,7 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
         <name>telaCategoria</name>
         <label>Tela para escolha da Categoria</label>
         <locationX>798</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -827,7 +836,7 @@ Tela para seleção da categoria durante abertura do caso através do Flow Magic
         <name>telaEscolhaTemaInformacao</name>
         <label>Tela Escolha Tema Informação</label>
         <locationX>908</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -893,7 +902,7 @@ Tela para seleção do tema durante abertura do caso através do Flow Magic Pick
         <name>telaTema</name>
         <label>Tela para escolha do Tema</label>
         <locationX>842</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -967,7 +976,7 @@ Tela para seleção do tema durante abertura do caso através do Flow Magic Pick
             <targetReference>Obter_Protocolo_2</targetReference>
         </connector>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
     <variables>
         <description>11/05/2022 - Iago Silva
 Variável criada para armazenar o assunto escolhido pelo Usuário durante abertura do caso.</description>
