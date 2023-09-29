@@ -177,7 +177,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
             acc.Numero_do_Documento_1__c = cpf;
             acc.Email__c = email;
             acc.Celular__c = celular;
-            acc.Data_de_Nascimento__c = dataNascimento != null ? Date.valueOf(dataNascimento) : null;
+            acc.Data_de_Nascimento__c = Date.valueOf(dataNascimento);
             acc.BillingPostalCode = cep;
             acc.BillingStreet = logradouro;
             acc.Numero_Local__c = numero;
@@ -195,7 +195,7 @@ public virtual class EnvioDadosBancarioVindiUseCase {
             contact.LastName = sobreNome;
             contact.Email = email;
             contact.MobilePhone = celular;
-            contact.Birthdate = dataNascimento != null ? Date.valueOf(dataNascimento) : null;
+            contact.Birthdate = Date.valueOf(dataNascimento);
             contact.MailingPostalCode = cep;
             contact.MailingStreet = logradouro;
             contact.MailingCity = cidade;
