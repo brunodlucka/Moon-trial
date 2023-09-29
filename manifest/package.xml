@@ -1,23 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AtualizarHospedesController</members>
-		<members>AtualizarHospedesControllerTest</members>
-		<members>AtualizarHospedesUseCase</members>
-		<members>AtualizarHospedesUseCaseTest</members>
+		<members>CalculoValoresAssinaturaController</members>
+		<members>CalculoValoresAssinaturaControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>labelModalAlterarHospedesModalMontrealBotaoOK</members>
-		<members>labelModalAlterarHospedesModalMontrealCabecalho</members>
-		<members>labelModalAlterarHospedesModalMontrealConteudo</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>modalAlterarReserva</members>
-		<members>modalAlterarReservaEditarHospede</members>
-		<members>modalMontreal</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>55.0</version>
 </Package>
