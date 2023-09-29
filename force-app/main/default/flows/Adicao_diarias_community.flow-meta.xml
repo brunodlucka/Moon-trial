@@ -4,7 +4,7 @@
         <name>AdicaoDiariasCommunityControllerAction</name>
         <label>AdicaoDiariasCommunityControllerAction</label>
         <locationX>512</locationX>
-        <locationY>1838</locationY>
+        <locationY>1646</locationY>
         <actionName>AdicaoDiariasCommunityController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -50,7 +50,7 @@
         <name>Consultar_inadimplencia_action</name>
         <label>Consultar inadimplência action</label>
         <locationX>693</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -73,7 +73,7 @@
         <name>Cliente_esta_adimplente</name>
         <label>Cliente está adimplente?</label>
         <locationX>693</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Cliente_inadimplente_screen</targetReference>
         </defaultConnector>
@@ -98,7 +98,7 @@
         <name>Limite_de_credito_atingido</name>
         <label>Limite de crédito atingido?</label>
         <locationX>710</locationX>
-        <locationY>2078</locationY>
+        <locationY>1862</locationY>
         <defaultConnector>
             <targetReference>Adicao_de_diarias_concluida_screen</targetReference>
         </defaultConnector>
@@ -123,7 +123,7 @@
         <name>Ocorreu_falha_apex</name>
         <label>Ocorreu falha apex?</label>
         <locationX>512</locationX>
-        <locationY>1958</locationY>
+        <locationY>1754</locationY>
         <defaultConnector>
             <targetReference>Limite_de_credito_atingido</targetReference>
         </defaultConnector>
@@ -148,7 +148,7 @@
         <name>Possui_oportunidade_em_Analise_de_Credito</name>
         <label>Possui oportunidade em Análise de Crédito?</label>
         <locationX>281</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <defaultConnector>
             <targetReference>Obter_assinaturas_ativas</targetReference>
         </defaultConnector>
@@ -208,7 +208,7 @@
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
         <locationX>512</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Lista_de_Assinaturas_Screen</targetReference>
@@ -243,7 +243,7 @@
         <name>Obter_conta</name>
         <label>Obter conta</label>
         <locationX>693</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Consultar_inadimplencia_action</targetReference>
@@ -268,7 +268,7 @@
         <name>Obter_oportunidade_em_Analise_de_Credito</name>
         <label>Obter oportunidade em Análise de Crédito</label>
         <locationX>281</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Possui_oportunidade_em_Analise_de_Credito</targetReference>
@@ -296,7 +296,7 @@
         <name>Obter_preco_do_produto</name>
         <label>Obter preço do produto</label>
         <locationX>512</locationX>
-        <locationY>1478</locationY>
+        <locationY>1322</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Dados_nova_contratacao_screen</targetReference>
@@ -333,7 +333,7 @@
         <name>Obter_Price_Book</name>
         <label>Obter Price Book</label>
         <locationX>512</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_preco_do_produto</targetReference>
@@ -354,7 +354,7 @@
         <name>Obter_usuario</name>
         <label>Obter usuário</label>
         <locationX>693</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_conta</targetReference>
@@ -378,7 +378,7 @@
         <name>Adicao_de_Diarias</name>
         <label>Adição de Diárias</label>
         <locationX>693</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -403,7 +403,7 @@
         <name>Adicao_de_diarias_concluida_screen</name>
         <label>Adição de diárias concluída</label>
         <locationX>842</locationX>
-        <locationY>2198</locationY>
+        <locationY>1970</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -414,17 +414,17 @@
         </fields>
         <fields>
             <name>Adicao_de_diarias_concluida_label</name>
-            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://montrealviagens.my.site.com/comunidade/s/reservar&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: arial, helvetica, sans-serif; font-size: 12px;&quot;&gt;&lt;strong&gt;Fechar&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;Adição de diárias&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt; realizada com &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;sucesso&lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;! Suas diárias já estão &lt;/span&gt;&lt;strong style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;disponíveis &lt;/strong&gt;&lt;span style=&quot;font-size: 12px; font-family: arial, helvetica, sans-serif;&quot;&gt;para serem utilizadas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <showFooter>false</showFooter>
+        <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
         <name>Cliente_inadimplente_screen</name>
         <label>Cliente inadimplente screen</label>
         <locationX>1106</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -445,7 +445,7 @@
         <name>Confimar_adicao_screen</name>
         <label>Confimar adição</label>
         <locationX>512</locationX>
-        <locationY>1718</locationY>
+        <locationY>1538</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -459,7 +459,7 @@
         </fields>
         <fields>
             <name>confirmarAlteracaoLabel</name>
-            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Para confirmar sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&quot;Avançar&quot;.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Ao adicionar diárias, você estará criando uma nova assinatura.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Essa assinatura seguirá as condições e regras do regulamento Montreal, incluindo a renovação automática.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Para confirmar sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&quot;Avançar&quot;.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -470,7 +470,7 @@
         <name>Dados_nova_contratacao_screen</name>
         <label>Dados nova contratação</label>
         <locationX>512</locationX>
-        <locationY>1598</locationY>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -598,7 +598,7 @@
         <name>Falha_Apex_screen</name>
         <label>Falha Apex</label>
         <locationX>314</locationX>
-        <locationY>2078</locationY>
+        <locationY>1862</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -619,7 +619,7 @@
         <name>Lista_de_Assinaturas_Screen</name>
         <label>Lista de Assinaturas</label>
         <locationX>512</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -692,7 +692,7 @@
         <name>Oportunidade_em_Analide_de_Credito_screen</name>
         <label>Oportunidade em Análide de Crédito</label>
         <locationX>50</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -713,7 +713,7 @@
         <name>Quantidade_de_diarias_screen</name>
         <label>Quantidade de diárias</label>
         <locationX>512</locationX>
-        <locationY>1238</locationY>
+        <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -853,7 +853,7 @@
         <name>Solicitacao_de_analise_de_credito_screen</name>
         <label>Solicitação de análise de crédito</label>
         <locationX>578</locationX>
-        <locationY>2198</locationY>
+        <locationY>1970</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
