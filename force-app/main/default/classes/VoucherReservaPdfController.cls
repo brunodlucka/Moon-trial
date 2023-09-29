@@ -33,7 +33,8 @@ public without sharing class VoucherReservaPdfController {
         this.reserva = new ReservaDTO();
         this.reserva.numero = resgateEncapsulado.obterNumeroDaReserva();
         this.reserva.nomeDoHotel = resgateEncapsulado.obterNomeDoHotel();
-        this.reserva.enderecoDoHotel = resgateEncapsulado.obterEnderecoDoHotel();
+        this.reserva.status = resgateEncapsulado.obterStatusDaReserva();
+        this.reserva.enderecoDoHotel = resgateEncapsulado.obterEnderecoDoHotel(); 
         this.reserva.cidadeDoHotel = resgateEncapsulado.obterCidadeDoHotel();
         this.reserva.estadoDoHotel = resgateEncapsulado.obterEstadoDoHotel();
         this.reserva.dataDeCheckIn = resgateEncapsulado.obterDataDeCheckIn();
@@ -141,6 +142,7 @@ public without sharing class VoucherReservaPdfController {
     private class ReservaDTO {
         public String numero {get; set;}
         public String nomeDoHotel {get; set;}
+        public String status { get; set;}
         public String enderecoDoHotel {get; set;}
         public String cidadeDoHotel {get; set;}
         public String estadoDoHotel {get; set;}
