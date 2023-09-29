@@ -294,6 +294,10 @@ public abstract class CancelamentoAssinaturasAbstract {
         cancelarAssinatura(assinatura, parametros);
         cancelarAtivos(assinatura);
 
+        if(assinaturaOriundaDeRenovacao(assinatura)){
+            expirarAssinaturaProrrogada(assinatura);
+        }
+
         if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
             cancelarContratoFilho(contratoFilho);
         }
@@ -302,6 +306,25 @@ public abstract class CancelamentoAssinaturasAbstract {
             this.cancelouContratoPai = true;
             cancelarContratoPai(contratoPai);
             cancelarConta(conta);
+        }
+    }
+    
+    private Boolean assinaturaOriundaDeRenovacao(SBQQ__Subscription__c assinatura ){
+        return assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c  != null; 
+    }
+
+    private void expirarAssinaturaProrrogada (SBQQ__Subscription__c assinatura){
+        SBQQ__Subscription__c assinaturaProrrogada = new SBQQ__Subscription__c(Id = assinatura.SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c, Status__c = SubscriptionPickListsValues.EXPIRADO);
+        this.listaAtualizacoesSalesforce.add(assinaturaProrrogada);
+        expirarAtivos(assinaturaProrrogada);
+    }
+
+    private void expirarAtivos(SBQQ__Subscription__c assinatura) {
+        String[] assetsStatus = new String[] {AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
+        List<Asset> assets = this.assetRepo.obterPor(new String[]{assinatura.Id}, assetsStatus);
+        for (Asset asset : assets) {
+            asset.Status = AssetPickListsValues.EXPIRADO;
+            this.listaAtualizacoesSalesforce.add(asset);
         }
     }
 
