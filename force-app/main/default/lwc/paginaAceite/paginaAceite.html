@@ -23,12 +23,20 @@
                         value={dadosPagina.dadosCadastrais.celular} label="Celular" minlength="15" maxlength="15"
                         onblur={validarQuantidadeDigitosTelefone} onchange={alteracaoDadosHandle} required>
                     </lightning-input>
-                    <lightning-input class="dados-pessoais-itens" type="text" name="cpf"
-                        value={dadosPagina.dadosCadastrais.cpf} label="CPF" minlength="14"
-                        onchange={alteracaoDadosHandle} required></lightning-input>
-                    <lightning-input class="dados-pessoais-itens" type="date" name="dataNascimento"
-                        value={dadosPagina.dadosCadastrais.dataNascimento} label="Data de Nascimento"
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                    <div class="slds-form-element dados-pessoais-itens divNumeroDocumento">
+                        <label class="slds-form-element__label" for="txtNumeroDocumento">
+                            <abbr class="slds-required" title="required">*</abbr>Número do documento</label>
+                        <div class="slds-form-element__control">
+                            <input type="text" id="txtNumeroDocumento" name="numeroDocumento" required="" aria-describedby="formErrorNumeroDocumento" class="numeroDocumento slds-input"
+                                aria-invalid="true" onblur={validaNumeroDocumento} onchange={alteracaoDadosHandle} value={dadosPagina.dadosCadastrais.numeroDocumento} />
+                        </div>
+                        <div class="slds-form-element__help erroNumeroDocumento" id="formErrorNumeroDocumento"></div>
+                    </div>                        
+                    <template if:false={tipoContaPJ}>
+                        <lightning-input class="dados-pessoais-itens" type="date" name="dataNascimento"
+                            value={dadosPagina.dadosCadastrais.dataNascimento} label="Data de Nascimento"
+                            onchange={alteracaoDadosHandle} required></lightning-input>
+                    </template>
                     <hr class="newhr">
                     <lightning-input class="dados-endereco-iten-small" type="text" name="cep" disabled
                         value={dadosPagina.dadosCadastrais.cep} label="CEP" minlength="9" maxlength="9"
@@ -133,8 +141,16 @@
                         label="Número do Cartão" minlength="19" onchange={alteracaoDadosHandle} required>
                     </lightning-input>
                     <div class="dados-pagamento-medium-medium dados-cartao">
-                        <lightning-input class="dados-pagamento-iten-small" type="month" name="validadeCartao"
-                            label="Validade" onchange={alteracaoDadosHandle} required></lightning-input>
+                        <div class="slds-form-element divValidadeCartao">
+                            <label class="slds-form-element__label" for="validadeCartao">
+                                <abbr class="slds-required" title="required">* </abbr>Validade</label>
+                            <div class="slds-form-element__control">
+                                <input type="month" id="validadeCartao" name="validadeCartao" aria-invalid="true" required="" 
+                                        aria-describedby="formErrorValidadeCartao" min={validadeCartaoMin} onchange={alteracaoDadosHandle} 
+                                        class="slds-input dados-pagamento-iten-small" onblur={validaValidadeCartao} />
+                            </div>
+                            <div class="slds-form-element__help erroValidadeCartao" id="formErrorValidadeCartao"></div>
+                        </div>                            
                         <lightning-input class="dados-pagamento-iten-small" type="text" name="codigoSegurancaCartao"
                             label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alteracaoDadosHandle}
                             required></lightning-input>

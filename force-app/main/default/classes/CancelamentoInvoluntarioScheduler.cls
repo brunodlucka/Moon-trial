@@ -7,6 +7,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
     SubscriptionRepository assinaturaRepo;
     AdministracaodeAssuntosRepository assuntoRepo;
     CobrancaVindiCallout cobrancaVindiCallOut;
+    AssinaturaVindiCallout assinaturaVindiCallout;
     
     Map<Id, Account> contaPorIdMap = new Map<Id, Account>();
     Map<Id, List<SBQQ__Subscription__c>> assinaturasPorContaMap = new Map<Id, List<SBQQ__Subscription__c>>();
@@ -21,6 +22,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         this.assinaturaRepo = new SubscriptionRepository();
         this.assuntoRepo = new AdministracaodeAssuntosRepository();
         this.cobrancaVindiCallOut = new CobrancaVindiCallout(log);
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout(log);
     }
 
     public List<Contrato_Pai__c> start(Database.BatchableContext bc) {        
@@ -82,7 +84,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
     private void cancelar(Account conta, Contrato_Pai__c contratoPai, Case casoCancelamento) {
         List<SBQQ__Subscription__c> assinaturasPorConta = this.assinaturasPorContaMap.get(conta.Id);
-        List<CancelamentoInvoluntarioUseCase.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta, contratoPai, casoCancelamento);
+        List<CancelamentoAssinaturasAbstract.ParametrosProcesso> parametrosDeCancelamento = montarEstruturaDeCalculoDeValoresDeCancelamento(assinaturasPorConta);
         
         System.debug('cancelar contaCancelamentoInvol: ' + conta);
         System.debug('cancelar parametrosDeCancelamento: ' + parametrosDeCancelamento);
@@ -104,45 +106,64 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
         SBQQ.TriggerControl.enable();
     }
 
-    private List<CancelamentoInvoluntarioUseCase.ParametrosProcesso> montarEstruturaDeCalculoDeValoresDeCancelamento(List<SBQQ__Subscription__c> assinaturas, Contrato_Pai__c contratoPai, Case casoCancelemento){
-        List<CalculoValoresAssinaturaController.FlowInputs> listaDeValoreCalculados = new List<CalculoValoresAssinaturaController.FlowInputs>();
-        List<CancelamentoInvoluntarioUseCase.ParametrosProcesso> listaDeEstruturaCancelemnto = new List<CancelamentoInvoluntarioUseCase.ParametrosProcesso>();
-        Integer contadorDeAssinaturaAtiva = assinaturas.size();
+    private List<CancelamentoAssinaturasAbstract.ParametrosProcesso> montarEstruturaDeCalculoDeValoresDeCancelamento(List<SBQQ__Subscription__c> assinaturas) {
+        List<CancelamentoAssinaturasAbstract.ParametrosProcesso> listaCancelamentoValores = new List<CancelamentoAssinaturasAbstract.ParametrosProcesso>();
+        Map<Id, Integer> mapAssinaturasCiclos = new Map<Id, Integer>();
+        String assinaturaVindiId = obterAssinaturaVindiId(assinaturas[0]);
 
-        for(SBQQ__Subscription__c assinatura : assinaturas){
-            CalculadoraValoresAssinaturaUseCase.Resultado resultado = calcularMultas(assinatura, (Integer)assinatura.DiariasNaoUtilizadas__c, contadorDeAssinaturaAtiva, contratoPai.Data_Inicio__c );
-            CancelamentoInvoluntarioUseCase.ParametrosProcesso param = new CancelamentoInvoluntarioUseCase.ParametrosProcesso();
+        if (String.IsEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
 
-            param.subscriptionId = assinatura.id;
-            param.casoId = casoCancelemento.Id;
-            param.diariasUtilizadas = (Integer)assinatura.DiariasUtilizadas__c;
-            param.multaNaoCompensatoria = resultado.multaNaoCompensatoria.setScale(2);
-            param.valorPago = resultado.valorPago.setScale(2);
-            param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
-            param.saldoFinal = resultado.saldoFinal.setScale(2);
-            param.numAssinaturasAtivas = contadorDeAssinaturaAtiva;
-            param.debitosPendentes = resultado.debitosPendentes.setScale(2);
-            param.idsMultasEmAberto = resultado.idsMultasEmAberto;
+        AssinaturaVindiCallout.SubscriptionResponse response = this.assinaturaVindiCallout.obterAssinatura(assinaturaVindiId);
 
-            listaDeEstruturaCancelemnto.add(param);
+        List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
+        for (SBQQ__Subscription__c assinatura : assinaturas) {
+            if (String.IsEmpty(obterProductItemVindiId(assinatura))) { 
+                throw new GenericException(String.format('Não foi possível obter o Id Vindi Item da assinatura [{0}]', 
+                                            new List<String> { assinatura.Name })); 
+            }
+
+            String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
+            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
+
+            if (productItem == null) { 
+                throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi', 
+                                            new List<String> { productItemVindiId, assinatura.Name }));
+            }
+
+            CalculadoraCancelamentoModel calcModel = new CalculadoraCancelamentoModel();
+            calcModel.assinatura = assinatura;
+            mapAssinaturasCiclos.put(assinatura.Id, productItem.cycles);
+            calculadoraCancelamentoListModel.add(calcModel);
         }
-        return listaDeEstruturaCancelemnto;
+
+        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoUseCase(this.log, calculadoraCancelamentoListModel, mapAssinaturasCiclos, false, assinaturaVindiId);
+        calculadora.calcularCancelamento();
+
+        for (CalculadoraCancelamentoModel calcModelCalculado : calculadoraCancelamentoListModel) {
+            CancelamentoAssinaturasAbstract.ParametrosProcesso param = new CancelamentoAssinaturasAbstract.ParametrosProcesso();
+
+            param.subscriptionId = calcModelCalculado.assinatura.Id;
+            param.multaNaoCompensatoria = calcModelCalculado.multaNaoCompensatoria.setScale(2);
+            param.valorPago = calcModelCalculado.valorPago.setScale(2);
+            param.motivoCancelamento = CasePickListsValues.CLIENTE_INADIMPLENTE_EM_4_PARCELAS;
+            param.saldoFinal = calcModelCalculado.saldoFinal.setScale(2);
+            param.debitosPendentes = calcModelCalculado.debitosPendentes.setScale(2);
+            param.idsMultasEmAberto = calcModelCalculado.idsMultasEmAberto;
+
+            listaCancelamentoValores.add(param);
+        }
+
+        return listaCancelamentoValores;
+    }
+
+    private String obterAssinaturaVindiId(SBQQ__Subscription__c assinatura) {
+        return assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
+    }
+
+    private String obterProductItemVindiId(SBQQ__Subscription__c assinatura) {
+        return assinatura?.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
     }
     
-    private CalculadoraValoresAssinaturaUseCase.Resultado calcularMultas(SBQQ__Subscription__c assinatura, Integer diasAlterados, Integer numAssinaturasAtivas, Date dataAtivacaoContratoPai){
-
-        System.debug('calcularMultas assinaturaId: ' + assinatura.Id);
-        String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-        String produtoVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
-        AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
-        AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-        AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
-        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraCancelamentoAssinaturaUseCase(assinatura, diasAlterados, productItem.cycles, numAssinaturasAtivas, dataAtivacaoContratoPai);
-        CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
-        System.debug('calcularMultas resultado: ' + resultado);
-        return resultado;
-    }        
-
     private Case criarCasoInvoluntario(Account conta){
         ContactRepository contatoRepo = new ContactRepository();
 

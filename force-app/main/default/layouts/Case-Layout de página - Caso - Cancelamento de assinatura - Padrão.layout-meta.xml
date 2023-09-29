@@ -140,10 +140,6 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Assinaturas_Canceladas__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
                 <field>Motivo_do_cancelamento__c</field>
             </layoutItems>
         </layoutColumns>
@@ -157,15 +153,7 @@
         <layoutColumns>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>Multa_por_permanencia_minima__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
                 <field>Multa_nao_compensatoria__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Multa_de_Adesao__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>

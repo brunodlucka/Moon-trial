@@ -20,8 +20,7 @@ public class CartaDeCreditoTriggerHandler {
 
         for(Carta_de_Credito__c carta : cartasDeCredito) {
             Case caso = casoPorCarta.get(carta.Caso__c);
-            System.debug('caso.Assunto__r.Id_externo__c' + caso.Assunto__r.Id_externo__c);
-            if(caso.Assunto__r.Id_externo__c != 'AS-0089') {
+            if(caso.RecordTypeId != CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA) {
                 cartas.add(carta);
                 novoMapaCartas.put(carta.Id, carta);
             }

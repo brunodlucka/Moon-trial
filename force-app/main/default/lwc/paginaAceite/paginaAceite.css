@@ -120,3 +120,11 @@
 .erroConta {
     display: none;
 }
+
+.erroValidadeCartao {
+    display: none;
+}
+
+.erroNumeroDocumento { 
+    display: none;
+}

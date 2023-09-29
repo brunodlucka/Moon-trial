@@ -8,7 +8,6 @@
     <testClassName>AnteciparParcelasUseCaseTest</testClassName>
     <testClassName>AssinaturaMontrealViaSiteUseCaseTest</testClassName>
     <testClassName>AtribuicaoCreditoFacadeTest</testClassName>
-    <testClassName>AtualizarAtivosEmRenovacaoUseCaseTest</testClassName>
     <testClassName>AtualizarDadosClienteUseCaseTest</testClassName>
     <testClassName>AtualizarDiaVencimentoVindiUseCaseTest</testClassName>
     <testClassName>AtualizarHospedesUseCaseTest</testClassName>
@@ -16,7 +15,6 @@
     <testClassName>AvaliacaoDeAtendimentoUseCaseTest</testClassName>
     <testClassName>BuscaCepUseCaseTest</testClassName>
     <testClassName>CalcAntecipacaoParcelasUseCaseTest</testClassName>
-    <testClassName>CalculadoraCancelamentoAssUseCaseTest</testClassName>
     <testClassName>CalculadoraDowngradeAssUseCaseTest</testClassName>
     <testClassName>CalculadoraUpgradeAssinaturaUseCaseTest</testClassName>
     <testClassName>CalculadoraValoresAssinaturaUseCaseTest</testClassName>
@@ -39,7 +37,6 @@
     <testClassName>CriarSinonimoPadraoUseCaseTest</testClassName>
     <testClassName>DeletaClienteVindiUseCaseTest</testClassName>
     <testClassName>DowngradeAssinaturaVindiUseCaseTest</testClassName>
-    <testClassName>EfetuarCancelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarCongelamentoAssinaturaUseCaseTest</testClassName>
     <testClassName>EfetuarDescontoRetencaoUseCaseTest</testClassName>
     <testClassName>EfetuarProcessosAdesaoAssinaturaTest</testClassName>

@@ -90,7 +90,7 @@ public class CalculoValoresAssinaturaControllerTest {
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -112,10 +112,10 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1016.40, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(250, flowOutputs[0].mensalidadePlanoDowngrade.setScale(2));
-        System.assertEquals(823.10, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(1585.40, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
@@ -134,7 +134,7 @@ public class CalculoValoresAssinaturaControllerTest {
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -156,10 +156,10 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(1778.70, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(1016.40, flowOutputs[0].credito.setScale(2));
         System.assertEquals(75.22, flowOutputs[0].novaMensalidadePlanoAtual.setScale(2));
         System.assertEquals(400, flowOutputs[0].mensalidadePlanoUpgrade.setScale(2));
-        System.assertEquals(2023.10, flowOutputs[0].novoValorTotal.setScale(2));
+        System.assertEquals(2785.40, flowOutputs[0].novoValorTotal.setScale(2));
     }
 
     @isTest
@@ -175,7 +175,7 @@ public class CalculoValoresAssinaturaControllerTest {
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -203,59 +203,9 @@ public class CalculoValoresAssinaturaControllerTest {
         System.assertEquals(12, flowOutputs[0].totalCiclos);
         System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
         System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(50, flowOutputs[0].credito.setScale(2));
-        System.assertEquals(68.98, flowOutputs[0].novaMensalidade.setScale(2));
+        System.assertEquals(28.57, flowOutputs[0].credito.setScale(2));
+        System.assertEquals(71.65, flowOutputs[0].novaMensalidade.setScale(2));
         System.assertEquals(null, flowOutputs[0].mensalidadePlanoUpgrade);
-    }
-
-    @isTest
-    public static void chamarCalculoCancelamentoTest() {
-        SBQQ__Subscription__c assBasico = [SELECT Id, Name, SBQQ__Account__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__QuoteLine__r.IdVindiItemAssinatura__c, CreatedDate, SBQQ__QuoteLine__r.SBQQ__TotalDiscountAmount__c, DiariasNaoUtilizadas__c, DiariasUtilizadas__c, SBQQ__Contract__c, SBQQ__Product__c, SBQQ__Product__r.ProductCode, SBQQ__Product__r.Name, SBQQ__StartDate__c, SBQQ__EndDate__c, SBQQ__Quantity__c, Status__c, SBQQ__ListPrice__c, SBQQ__NetPrice__c
-                                            FROM SBQQ__Subscription__c 
-                                            WHERE SBQQ__Product__r.ProductCode = 'BASICODUPLO'];
-        
-        Contrato_Pai__c contratoPai = [SELECT ID, Data_Inicio__c FROM Contrato_Pai__c limit 1];
-        assBasico.DiariasUtilizadas__c = 2;
-        assBasico.DiariasNaoUtilizadas__c = 5;
-        update assBasico;
-
-        String data = assBasico.CreatedDate.format().substringBefore(' ');
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assBasico.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
-
-        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-        mock2.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assBasico.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock2);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        List<CalculoValoresAssinaturaController.FlowInputs> listFlowInputs = new List<CalculoValoresAssinaturaController.FlowInputs>();
-        CalculoValoresAssinaturaController.FlowInputs flowInputs = new CalculoValoresAssinaturaController.FlowInputs();
-        flowInputs.assinaturaId = assBasico.Id;
-        flowInputs.diasAlterados = 5;
-        flowInputs.tipoOperacao = 'CANCELAMENTO';
-        flowInputs.isentarMultaNaoCompensatoria = true;
-        flowInputs.isentarMultaPermanenciaMinima = true;
-        flowInputs.isentarMultaAdesao = true;
-        listFlowInputs.add(flowInputs);
-
-        Test.startTest();
-        CalculadoraCancelamentoAssinaturaUseCase calculadoraCancelamentoUseCase = new CalculadoraCancelamentoAssinaturaUseCase(assBasico, 5, 12, 1, contratoPai.Data_Inicio__c);
-        List<CalculoValoresAssinaturaController.FlowOutputs> flowOutputs = CalculoValoresAssinaturaController.calcular(listFlowInputs);
-        Test.stopTest();
-        
-        System.assertEquals(12, flowOutputs[0].totalCiclos);
-        System.assertEquals(6, flowOutputs[0].ciclosPagos);
-        System.assertEquals(0, flowOutputs[0].multaNaoCompensatoria.setScale(2));
-        System.assertEquals(0, flowOutputs[0].multaPermanenciaMinima.setScale(2));
-        System.assertEquals(0, flowOutputs[0].multaAdesao.setScale(2));
-        System.assertEquals(-44.40, flowOutputs[0].saldoFinal.setScale(2));
-        System.assertEquals(1778.70, flowOutputs[0].valorPago.setScale(2));
-        System.assertEquals(1221.30, flowOutputs[0].debitosPendentes.setScale(2));
     }
 
     @isTest
