@@ -44,6 +44,8 @@ export default class TabelaDeAssinaturas extends LightningElement {
 
     updateAssinaturas() {
         this.assinaturas = this.assinaturas.map((assinatura) => {
+            let diariasDisponiveis = [...assinatura.SBQQ__CoveredAssets__r].filter(ativo => ativo.Status == 'Disponível').length;
+
             let ativosOrdenados = [...assinatura.SBQQ__CoveredAssets__r].sort((a, b) => {
                 return new Date(b.Data_Validade_Fim__c) - new Date(a.Data_Validade_Fim__c)
             });
@@ -65,7 +67,8 @@ export default class TabelaDeAssinaturas extends LightningElement {
             return {
                 ...assinatura,
                 vigenciaDiarias: `${dataInicioFormatada} a ${dataFimFormatada}`,
-                tipoAssinatura
+                tipoAssinatura,
+                diariasDisponiveis
             }
         });
     }
