@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <name>Calculadora_de_cancelamento_de_assinaturas</name>
         <label>Calculadora de cancelamento de assinaturas</label>
         <locationX>248</locationX>
-        <locationY>1082</locationY>
+        <locationY>1190</locationY>
         <actionName>CalculadoraCancelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Ocorreu_erro_no_c_lculo_de_cancelamento_de_assinaturas</targetReference>
         </connector>
-        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <flowTransactionModel>Automatic</flowTransactionModel>
         <inputParameters>
             <name>calculadoraCancelamentoListModel</name>
             <value>
@@ -56,7 +56,7 @@
         <name>Efetuar_cancelamento_de_assinaturas</name>
         <label>Efetuar cancelamento de assinaturas</label>
         <locationX>446</locationX>
-        <locationY>1514</locationY>
+        <locationY>1622</locationY>
         <actionName>EfetuarCancelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -117,7 +117,7 @@
         <name>Atribuir_assinatura_ao_modelo_de_calculadora_de_cancelamento</name>
         <label>Atribuir assinatura ao modelo de calculadora de cancelamento</label>
         <locationX>336</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>calculadoraCancelamentoModel.assinatura.Id</assignToReference>
             <operator>Assign</operator>
@@ -164,7 +164,7 @@
         <name>Atribuir_valores_para_fechamento_do_caso</name>
         <label>Atribuir valores para fechamento do caso</label>
         <locationX>50</locationX>
-        <locationY>1298</locationY>
+        <locationY>1406</locationY>
         <assignmentItems>
             <assignToReference>recordId.Status</assignToReference>
             <operator>Assign</operator>
@@ -207,12 +207,65 @@
             <targetReference>Fechar_Caso</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Limpar_colecao_de_model</name>
+        <label>Limpar coleção de model</label>
+        <locationX>248</locationX>
+        <locationY>782</locationY>
+        <assignmentItems>
+            <assignToReference>calculadoraCancelamentoListModel</assignToReference>
+            <operator>RemoveAll</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_nas_assinaturas_selecionadas</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>optionAcaoRecuperacaoInadimplencia</name>
+        <choiceText>Ação de Recuperação Inadimplência</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ação de Recuperação Inadimplência</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionCadastroSemAutorizacaoDoCliente</name>
+        <choiceText>Cadastro sem autorização do cliente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cadastro sem autorização do cliente</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionCancelamentoJaSolicitadoENaoRealizado</name>
+        <choiceText>Cancelamento já solicitado e não realizado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cancelamento já solicitado e não realizado</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionComunicadoDeObito</name>
+        <choiceText>Comunicado de óbito</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Comunicado de óbito</stringValue>
+        </value>
+    </choices>
     <choices>
         <name>optionContencaoDeGastos</name>
         <choiceText>Contenção de gastos</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Contenção de gastos</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDecisaoJudicial</name>
+        <choiceText>Decisão judicial</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Decisão judicial</stringValue>
         </value>
     </choices>
     <choices>
@@ -224,11 +277,59 @@
         </value>
     </choices>
     <choices>
-        <name>optionErroCadastramentoProposta</name>
+        <name>optionDesempregado</name>
+        <choiceText>Desempregado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Desempregado</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDesistenciaDentro7Dias</name>
+        <choiceText>Desistência dentro 7 dias</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Desistência dentro 7 dias</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDificuldadeDeContatoComACentral</name>
+        <choiceText>Dificuldade de contato com a central</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Dificuldade de contato com a central</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDificuldadesFinanceiras</name>
+        <choiceText>Dificuldades financeiras</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Dificuldades financeiras</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDuplicidadeDivergenciaDeValores</name>
+        <choiceText>Duplicidade / Divergência de valores</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Duplicidade / Divergência de valores</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionErroNoCadastramentoDaProposta</name>
         <choiceText>Erro no cadastramento da proposta</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Erro no cadastramento da proposta</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionInadimplenciaIndevida</name>
+        <choiceText>Inadimplência indevida</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Inadimplência indevida</stringValue>
         </value>
     </choices>
     <choices>
@@ -248,19 +349,27 @@
         </value>
     </choices>
     <choices>
-        <name>optionObito</name>
-        <choiceText>Óbito</choiceText>
+        <name>optionNaoConcordaComAMudancaParaOsNovosPlanos</name>
+        <choiceText>Não concorda com a mudança para os novos planos</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>Óbito</stringValue>
+            <stringValue>Não concorda com a mudança para os novos planos</stringValue>
         </value>
     </choices>
     <choices>
-        <name>optionProblemaDeSaude</name>
-        <choiceText>Problemas de saúde</choiceText>
+        <name>optionNaoPretendeViajarNosProximosMeses</name>
+        <choiceText>Não pretende viajar nos próximos meses</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>Problemas de saúde</stringValue>
+            <stringValue>Não pretende viajar nos próximos meses</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionNaoRecebeBoletoOuDebitoNaoEfetuado</name>
+        <choiceText>Não recebe boleto ou débito não efetuado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Não recebe boleto ou débito não efetuado</stringValue>
         </value>
     </choices>
     <choices>
@@ -272,6 +381,14 @@
         </value>
     </choices>
     <choices>
+        <name>optionProblemasDeSaude</name>
+        <choiceText>Problemas de saúde</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Problemas de saúde</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>optionQualidadeDosHoteis</name>
         <choiceText>Qualidade dos hotéis</choiceText>
         <dataType>String</dataType>
@@ -280,18 +397,42 @@
         </value>
     </choices>
     <choices>
-        <name>optionSemPretensaoDeViajar</name>
-        <choiceText>Sem pretensão de viajar</choiceText>
+        <name>optionQuartosInferioresParaClientesMontreal</name>
+        <choiceText>Quartos inferiores para clientes montreal</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>Sem pretensão de viajar</stringValue>
+            <stringValue>Quartos inferiores para clientes montreal</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionRenovacaoComValoresAltos</name>
+        <choiceText>Renovação com valores altos</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Renovação com valores altos</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionSuspeitaDeFraude</name>
+        <choiceText>Suspeita de fraude</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Suspeita de fraude</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionTarifaBalcaoMaisVantajosa</name>
+        <choiceText>Tarifa balcão mais vantajosa</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Tarifa balcão mais vantajosa</stringValue>
         </value>
     </choices>
     <decisions>
         <name>Cancelamento_foi_bem_sucedido</name>
         <label>Cancelamento foi bem-sucedido?</label>
         <locationX>446</locationX>
-        <locationY>1622</locationY>
+        <locationY>1730</locationY>
         <defaultConnector>
             <targetReference>Tela_mensagem_de_erro_no_cancelamento</targetReference>
         </defaultConnector>
@@ -342,7 +483,7 @@
         <name>Ocorreu_erro_no_c_lculo_de_cancelamento_de_assinaturas</name>
         <label>Ocorreu erro no cálculo de cancelamento de assinaturas?</label>
         <locationX>248</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <defaultConnector>
             <targetReference>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</targetReference>
         </defaultConnector>
@@ -363,15 +504,17 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <dynamicChoiceSets>
-        <description>Motivo do cancelamento da assinatura.</description>
-        <name>MotivodoCancelamento</name>
-        <dataType>Picklist</dataType>
-        <displayField xsi:nil="true"/>
-        <object xsi:nil="true"/>
-        <picklistField>Motivo_do_cancelamento__c</picklistField>
-        <picklistObject>Case</picklistObject>
-    </dynamicChoiceSets>
+    <description>02/10/2023 - Leonardo Barão
+
+Atualização dos valores do motivo de cancelamento, baseado na lista global de motivos de cancelamento parametrizados em Produção.
+
+22/09/2023 - Leonardo Barão
+
+Limpando ListModel da calculadora antes do loop e alterando a forma da chamada da ação Apex (CalculadoraCancelamentoController).
+
+13/09/2023 - Leonardo Barão
+
+Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas de uma conta. Utilizado pela ação &quot;Cancelar_Assinaturas&quot; do objeto Caso.</description>
     <environments>Default</environments>
     <formulas>
         <description>Formula utilizada para armazenar o texto do tipo de cancelamento (cancelamento parcial ou cancelamento total).</description>
@@ -385,7 +528,7 @@
         <name>Loop_nas_assinaturas_selecionadas</name>
         <label>Loop nas assinaturas selecionadas</label>
         <locationX>248</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <collectionReference>dataTableAssinaturas.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -429,7 +572,7 @@
         <name>Fechar_Caso_com_Erro</name>
         <label>Fechar Caso com Erro</label>
         <locationX>50</locationX>
-        <locationY>1406</locationY>
+        <locationY>1514</locationY>
         <connector>
             <targetReference>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</targetReference>
         </connector>
@@ -440,7 +583,7 @@
         <name>Tela_de_erro_no_calculo_de_cancelamento_das_assinaturas</name>
         <label>Tela de erro no calculo de cancelamento das assinaturas</label>
         <locationX>50</locationX>
-        <locationY>1514</locationY>
+        <locationY>1622</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -457,7 +600,7 @@
         <name>Tela_de_Informacoes_de_valores_de_cancelamento_das_assinaturas</name>
         <label>Tela de Informações de valores de cancelamento das assinaturas</label>
         <locationX>446</locationX>
-        <locationY>1298</locationY>
+        <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -491,7 +634,7 @@
         <name>Tela_dos_valores_totais_de_cancelamento</name>
         <label>Tela de resumo dos valores totais de cancelamento</label>
         <locationX>446</locationX>
-        <locationY>1406</locationY>
+        <locationY>1514</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -649,7 +792,7 @@
         <name>Tela_mensagem_de_erro_no_cancelamento</name>
         <label>Tela mensagem de erro no cancelamento</label>
         <locationX>578</locationX>
-        <locationY>1730</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -666,7 +809,7 @@
         <name>Tela_Mensagem_Sucesso_Cancelamento</name>
         <label>Tela mensagem de sucesso no cancelamento</label>
         <locationX>314</locationX>
-        <locationY>1730</locationY>
+        <locationY>1838</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -688,7 +831,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Loop_nas_assinaturas_selecionadas</targetReference>
+            <targetReference>Limpar_colecao_de_model</targetReference>
         </connector>
         <fields>
             <name>Texto_Exibicao_Titulo_Cancelamento_Assinatura_Motivo</name>
@@ -714,16 +857,32 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>Motivo_do_cancelamento_custom</name>
+                    <choiceReferences>optionAcaoRecuperacaoInadimplencia</choiceReferences>
+                    <choiceReferences>optionCadastroSemAutorizacaoDoCliente</choiceReferences>
+                    <choiceReferences>optionCancelamentoJaSolicitadoENaoRealizado</choiceReferences>
+                    <choiceReferences>optionComunicadoDeObito</choiceReferences>
                     <choiceReferences>optionContencaoDeGastos</choiceReferences>
+                    <choiceReferences>optionDecisaoJudicial</choiceReferences>
                     <choiceReferences>optionDesconheceAquisicao</choiceReferences>
-                    <choiceReferences>optionErroCadastramentoProposta</choiceReferences>
+                    <choiceReferences>optionDesempregado</choiceReferences>
+                    <choiceReferences>optionDesistenciaDentro7Dias</choiceReferences>
+                    <choiceReferences>optionDificuldadeDeContatoComACentral</choiceReferences>
+                    <choiceReferences>optionDificuldadesFinanceiras</choiceReferences>
+                    <choiceReferences>optionDuplicidadeDivergenciaDeValores</choiceReferences>
+                    <choiceReferences>optionErroNoCadastramentoDaProposta</choiceReferences>
+                    <choiceReferences>optionInadimplenciaIndevida</choiceReferences>
                     <choiceReferences>optionIndisponibilidadeDeHoteis</choiceReferences>
                     <choiceReferences>optionInformacoesIncorretasNaVenda</choiceReferences>
-                    <choiceReferences>optionObito</choiceReferences>
-                    <choiceReferences>optionProblemaDeSaude</choiceReferences>
+                    <choiceReferences>optionNaoConcordaComAMudancaParaOsNovosPlanos</choiceReferences>
+                    <choiceReferences>optionNaoPretendeViajarNosProximosMeses</choiceReferences>
+                    <choiceReferences>optionNaoRecebeBoletoOuDebitoNaoEfetuado</choiceReferences>
                     <choiceReferences>optionProblemaNoAtendimentoDaMontreal</choiceReferences>
+                    <choiceReferences>optionProblemasDeSaude</choiceReferences>
                     <choiceReferences>optionQualidadeDosHoteis</choiceReferences>
-                    <choiceReferences>optionSemPretensaoDeViajar</choiceReferences>
+                    <choiceReferences>optionQuartosInferioresParaClientesMontreal</choiceReferences>
+                    <choiceReferences>optionRenovacaoComValoresAltos</choiceReferences>
+                    <choiceReferences>optionSuspeitaDeFraude</choiceReferences>
+                    <choiceReferences>optionTarifaBalcaoMaisVantajosa</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Motivo do cancelamento</fieldText>
                     <fieldType>DropdownBox</fieldType>
