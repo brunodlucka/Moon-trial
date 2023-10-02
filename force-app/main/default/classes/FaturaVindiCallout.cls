@@ -114,12 +114,12 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return faturaResponse;
     }
 
-    public BillResponse consultarFaturasPagas(String assinaturaId, String data) {
-        String url = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaId });
-        if (String.isNotEmpty(data)) { url += String.format('+AND+created_at%3E={0}', new String[] { data }); }
+    public BillResponse consultarFaturasVindi(String consultaUrl) {
+        /* String url = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaId });
+        if (String.isNotEmpty(data)) { url += String.format('+AND+created_at%3E={0}', new String[] { data }); } */
 
         Map<String, String> paramsUrl = new Map<String, String>();
-        paramsUrl.put('query', url);
+        paramsUrl.put('query', consultaUrl);
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
