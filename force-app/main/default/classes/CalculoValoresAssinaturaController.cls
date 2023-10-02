@@ -37,17 +37,9 @@ global without sharing class CalculoValoresAssinaturaController {
                 calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoUpgrade);
             }
 
-            if (input.isentarMultaPermanenciaMinima) {
-                calculadora.isentarMultaPermanenciaMinima();
-            }
-
-            if (input.isentarMultaNaoCompensatoria) {
-                calculadora.isentarMultaNaoCompensatoria();
-            }
-
-            if(input.isentarMultaAdesao != null && input.isentarMultaAdesao) {
-                calculadora.isentarMultaAdesao();
-            }
+            if (input.isentarMultaPermanenciaMinima) { calculadora.isentarMultaPermanenciaMinima(); }
+            if (input.isentarMultaNaoCompensatoria) { calculadora.isentarMultaNaoCompensatoria(); }
+            if (input.isentarMultaAdesao != null && input.isentarMultaAdesao) { calculadora.isentarMultaAdesao(); }
 
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
             flowOutput.converterDo(resultado);
