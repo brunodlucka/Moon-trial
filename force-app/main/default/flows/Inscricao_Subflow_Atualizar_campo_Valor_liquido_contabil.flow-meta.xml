@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>54.0</apiVersion>
-    <assignments>
-        <name>Atribuir_valores_assinatura</name>
-        <label>Atribuir valores assinatura</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
-        <assignmentItems>
-            <assignToReference>assinatura.Valor_liquido_contabil__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>assinatura.Valor_Total_Liquido_da_Assinatura__c</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Atualizar_assinatura</targetReference>
-        </connector>
-    </assignments>
+    <apiVersion>58.0</apiVersion>
     <constants>
         <name>Nome_do_flow</name>
         <dataType>String</dataType>
@@ -24,9 +8,18 @@
             <stringValue>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot;</stringValue>
         </value>
     </constants>
-    <description>24/08/2023 - André Pereira
+    <description>02/10/2023 - Léo Araujo
+Este subfluxo é chamado por meio do fluxo &quot;Inscrição - Flow - Depois Criar e Atualizar&quot; e é acionado sempre que uma Assinatura é criada. É responsável por atualizar o campo &quot;Valor líquido contábil&quot; na Assinaturas e em seus Ativos relacionados.
+
+24/08/2023 - André Pereira
 Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subscription no momento da criação.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formula_ValorLiquidoContabilAtivo</name>
+        <dataType>Currency</dataType>
+        <expression>{!Record.Valor_Total_Liquido_da_Assinatura__c}/{!Record.SBQQ__Quantity__c}</expression>
+        <scale>2</scale>
+    </formulas>
     <interviewLabel>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot; {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Inscrição - Subflow - Atualizar campo &quot;Valor líquido contábil&quot;</label>
     <processMetadataValues>
@@ -49,27 +42,92 @@ Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subsc
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>Atualizar_assinatura</name>
+        <name>atualizar_Assinatura</name>
         <label>Atualizar assinatura</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <connector>
+            <targetReference>atualizar_Ativos</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>subflow_CriarLog1</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Valor_liquido_contabil__c</field>
+            <value>
+                <elementReference>Record.Valor_Total_Liquido_da_Assinatura__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Subscription__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>atualizar_Ativos</name>
+        <label>Atualizar ativos</label>
         <locationX>176</locationX>
         <locationY>242</locationY>
         <faultConnector>
-            <targetReference>Criar_log</targetReference>
+            <targetReference>subflow_CriarLog2</targetReference>
         </faultConnector>
-        <inputReference>assinatura</inputReference>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__CurrentSubscription__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Valor_liquido_contabil__c</field>
+            <value>
+                <elementReference>formula_ValorLiquidoContabilAtivo</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Asset</object>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Atribuir_valores_assinatura</targetReference>
+            <targetReference>atualizar_Assinatura</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
-        <description>Log de erro gerado para rota de falha de atualização</description>
-        <name>Criar_log</name>
+        <name>subflow_CriarLog1</name>
+        <label>Criar log</label>
+        <locationX>704</locationX>
+        <locationY>242</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>Nome_do_flow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subflow_CriarLog2</name>
         <label>Criar log</label>
         <locationX>440</locationX>
         <locationY>350</locationY>
@@ -77,7 +135,7 @@ Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subsc
         <inputAssignments>
             <name>Id_da_conta</name>
             <value>
-                <elementReference>assinatura.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -94,8 +152,7 @@ Flow criado para atualizar o campo &quot;Valor líquido contábil&quot; da Subsc
         </inputAssignments>
     </subflows>
     <variables>
-        <description>Variável utilizada para receber a assinatura como parâmetro de entrada do SubFlow.</description>
-        <name>assinatura</name>
+        <name>Record</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
