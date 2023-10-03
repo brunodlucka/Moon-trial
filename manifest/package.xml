@@ -8,5 +8,9 @@
 		<members>ItemDeResgatePickListsValues</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>Resgate__c.Multa_cancelamento__c</members>
+		<name>CustomField</name>
+	</types>
 	<version>55.0</version>
 </Package>
