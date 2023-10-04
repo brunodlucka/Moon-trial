@@ -15,6 +15,7 @@ public class CancelarReservaOmnibeesUseCase {
     AccountRepository accountRepo;
     ContactRepository contactRepo;
     private Boolean semMulta;
+    private Decimal valorMultaDeCancelamento;
 
     public CancelarReservaOmnibeesUseCase (
         IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
@@ -66,6 +67,7 @@ public class CancelarReservaOmnibeesUseCase {
             );
 
             ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
+            this.valorMultaDeCancelamento = cancelarReservaResponse.obterCustoDoCancelamento();
 
             this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
 
@@ -106,6 +108,7 @@ public class CancelarReservaOmnibeesUseCase {
     private void atualizarResgate() {
         this.resgate.Status__c = ResgatePickListsValues.CANCELADO;
         this.resgate.CancelamentoComMulta__c = !this.semMulta;
+        this.resgate.Multa_cancelamento__c = this.valorMultaDeCancelamento;
         this.resgateRepo.atualizar(this.resgate);
     }
 
@@ -239,6 +242,7 @@ public class CancelarReservaOmnibeesUseCase {
 
     public interface ICancelarReservaOmnibeesResponse {
         Boolean cancelouReservaComSucesso();
+        Decimal obterCustoDoCancelamento();
     }
 
     public class ParametrosCancelamento {

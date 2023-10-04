@@ -317,6 +317,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
     public class CancelarReservaOmnibeesResponseStub implements CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse {
 
         public Boolean cancelouReservaComSucesso() {return true;}
+        public Decimal obterCustoDoCancelamento() {return 10.0;}
     }
 
     public class ErroAoCancelarReservaOmnibeesCalloutStub implements CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesCallout {
@@ -331,6 +332,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
     public class ErroAoCancelarReservaOmnibeesResponseStub implements CancelarReservaOmnibeesUseCase.ICancelarReservaOmnibeesResponse {
 
         public Boolean cancelouReservaComSucesso() {return false;}
+        public Decimal obterCustoDoCancelamento() {return 10.0;}
     }
 
     public class ReservaNaoEncontradaOmnibeesCalloutStub implements CancelarReservaOmnibeesUseCase.IObterReservaOmnibeesCallout {

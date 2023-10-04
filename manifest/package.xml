@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Case.Motivo_do_cancelamento__c</members>
+		<members>CancelarReservaOmnibeesController</members>
+		<members>CancelarReservaOmnibeesControllerTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>ItemDeResgatePickListsValues</members>
+		<members>ItemDeResgatePickListsValuesTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Resgate__c.Multa_cancelamento__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Motivo_do_cancelamento</members>
-		<name>GlobalValueSet</name>
 	</types>
 	<version>55.0</version>
 </Package>
