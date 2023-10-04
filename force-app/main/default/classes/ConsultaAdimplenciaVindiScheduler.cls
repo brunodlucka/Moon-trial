@@ -1,4 +1,4 @@
-global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
+global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
     global void execute(SchedulableContext sc) {
         executeAsync();
@@ -23,8 +23,8 @@ global class ConsultaAdimplenciaBoletoVindiScheduler implements Schedulable {
             
             List<String> idClienteVindiList = obterIdsClienteVindi(resposta.bills);
             List<String> idFaturaVindiList = obterIdsFaturaVindi(resposta.bills);
-            List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList];
-            List<Case> casoList = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :idFaturaVindiList];
+            List<Account> contaList = [SELECT Id_Vindi__c, Name, Id, (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1) FROM Account WHERE Id_Vindi__c IN :idClienteVindiList WITH SECURITY_ENFORCED];
+            List<Case> casoList = [SELECT AccountId, Origem__c, Id_Fatura_Vindi__c FROM Case WHERE Id_Fatura_Vindi__c IN :idFaturaVindiList WITH SECURITY_ENFORCED];
             Map<String, Account> contaPorCustomerIdVindiMap = obterContaPorCustomerIdVindi(contaList);
             AdministracaodeAssuntosRepository AdministracaodeAssuntosRepository = new AdministracaodeAssuntosRepository();
             Administracao_de_Assuntos__c administracaoDeAssuntos = AdministracaodeAssuntosRepository.obterPorIdExterno('AS-0083');

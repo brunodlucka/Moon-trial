@@ -73,29 +73,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return billResponse;
     }
 
-    public BillResponse consultarInadimplencia() {
-        String URL_API_CONSULTA_ADIMPLENCIA_VINDI = 'due_at={0}+AND+payment_method_id={1}+AND+status=pending';
-        Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto();
-        Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
-        String dataFormatada = dataDeValidacao.format();
-        String metodoPagamentoId = String.valueOf(ConfiguracaoEmpresaUtils.obterIdMetodoPagamento());
-
-        String parametroURL = String.format(URL_API_CONSULTA_ADIMPLENCIA_VINDI, new String[]{dataFormatada, metodoPagamentoId});
-        Map<String, String> params = new Map<String, String>();
-        params.put('query', parametroURL);
-
-        HttpRestBuilder builder = new HttpRestBuilder();
-        response = builder
-            .setCustomSettings('ConsultaFaturaVindi')
-            .setParams(params)
-            .send();
-
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-
-        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-        return billResponse;
-    }
-
     public FaturaAvulsaResponse consultarFatura(String faturaId) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -115,11 +92,11 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasVindi(String consultaUrl) {
-        /* String url = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaId });
-        if (String.isNotEmpty(data)) { url += String.format('+AND+created_at%3E={0}', new String[] { data }); } */
-
+       
+        String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
         paramsUrl.put('query', consultaUrl);
+        paramsUrl.put('per_page', quantidadeDeRegistros);
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -127,8 +104,9 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         .setParams(paramsUrl)
         .send();
 
-        if (erroServico())
+        if (erroServico()){
             throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+        }
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 

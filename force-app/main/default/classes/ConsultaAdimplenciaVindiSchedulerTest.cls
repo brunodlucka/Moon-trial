@@ -39,7 +39,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 		
 		Test.startTest();        
-		ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();
+		ConsultaAdimplenciaVindiScheduler.executeAsync();
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id FROM Case];
@@ -58,7 +58,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 
 		Test.startTest();
-        ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();		
+        ConsultaAdimplenciaVindiScheduler.executeAsync();		
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id FROM Case];
@@ -83,7 +83,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 		
 		Test.startTest();        
-		ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();
+		ConsultaAdimplenciaVindiScheduler.executeAsync();
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];
