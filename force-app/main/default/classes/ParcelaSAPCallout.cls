@@ -38,10 +38,12 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String SequenceSerial { get; set; }
         public String Comments { get; set; }
         public String ControlAccount { get; set; }
+        public String BaseEntry { get; set; }
+        public String BaseRef { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
         public Tax TaxExtension  { get; set; }
 
-        public Boolean criada() {return String.isNotBlank(DocEntry);}
+        public Boolean criada() {return String.isNotEmpty(DocEntry);}
     }
     
     public class ItemParcela {

@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CancelarReservaOmnibeesController</members>
-		<members>CancelarReservaOmnibeesControllerTest</members>
-		<members>CancelarReservaOmnibeesUseCase</members>
-		<members>CancelarReservaOmnibeesUseCaseTest</members>
-		<members>ItemDeResgatePickListsValues</members>
-		<members>ItemDeResgatePickListsValuesTest</members>
-		<name>ApexClass</name>
+		<members>SBQQ__Subscription__c.DataDaApropriacao__c</members>
+		<members>SBQQ__Subscription__c.DocEntryFechamento__c</members>
+		<members>SBQQ__Subscription__c.DocEntryPV__c</members>
+		<members>SBQQ__Subscription__c.DocEntryReceita__c</members>
+		<members>SBQQ__Subscription__c.DocNumFechamento__c</members>
+		<members>SBQQ__Subscription__c.DocNumPV__c</members>
+		<members>SBQQ__Subscription__c.DocNumReceita__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Resgate__c.Multa_cancelamento__c</members>
-		<name>CustomField</name>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>55.0</version>
 </Package>

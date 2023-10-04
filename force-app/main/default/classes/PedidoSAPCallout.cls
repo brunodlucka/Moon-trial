@@ -7,6 +7,11 @@ public class PedidoSAPCallout extends BaseCallOut {
         this.token = new TokenSAP(this.log);
     }
 
+    public PedidoSAPCallout(Log log, TokenSAP token) {
+        this.log = log;
+        this.token = token;
+    }
+
     public PedidoResponse consultar(String filtro){
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
@@ -65,6 +70,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public String CardCode { get; set; }
         public String DocDueDate { get; set; }
         public String DocEntry { get; set; }
+        public String DocNum { get; set; }
         public String DocumentStatus { get; set; }
         public String DocDate { get; set; }
         public String NumAtCard { get; set; }
@@ -77,7 +83,7 @@ public class PedidoSAPCallout extends BaseCallOut {
         public ItemPedido[] DocumentLines { get; set; }
         public Tax TaxExtension  { get; set; }
 
-        public Boolean pedidoCriado() {return String.isNotBlank(DocEntry);}
+        public Boolean pedidoCriado() {return String.isNotEmpty(DocEntry);}
     }
     
     public class ItemPedido {
