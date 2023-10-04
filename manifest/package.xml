@@ -6,6 +6,7 @@
 		<members>CancelarReservaOmnibeesUseCase</members>
 		<members>CancelarReservaOmnibeesUseCaseTest</members>
 		<members>ItemDeResgatePickListsValues</members>
+		<members>ItemDeResgatePickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
