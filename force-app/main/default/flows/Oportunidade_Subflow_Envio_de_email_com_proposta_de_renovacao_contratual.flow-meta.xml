@@ -39,7 +39,6 @@
             </value>
         </inputParameters>
     </actionCalls>
-    <apiVersion>59.0</apiVersion>
     <assignments>
         <name>Adicionar_colunas_a_tabela</name>
         <label>Adicionar colunas a tabela</label>
