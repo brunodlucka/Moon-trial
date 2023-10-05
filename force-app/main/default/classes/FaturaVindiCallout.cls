@@ -92,6 +92,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasVindi(String consultaUrl) {
+
+        System.debug('flaviolog => passei por aqui 1');
        
         String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
@@ -108,6 +110,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
             throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
         }
 
+        System.debug('flaviolog => passei por aqui 2');
+
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
@@ -116,11 +120,15 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         Integer totalRegistros = response.getHeader('Total') != null ? Integer.valueOf(response.getHeader('Total')) : 0;
         Integer totalPorPagina = response.getHeader('Per-Page') != null ? Integer.valueOf(response.getHeader('Per-Page')) : 0;
 
+        System.debug('flaviolog => passei por aqui 3');
+
         if (totalRegistros > totalPorPagina) {
             Integer qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
 
             // começa na pagina 2, pois a pagina 1 já foi requisitada
             for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
+
+                System.debug('flaviolog => passei por aqui valor de pagina ' + pagina);
                 Map<String, String> paramsUrlOriginal = paramsUrl;
                 paramsUrlOriginal.put('page', String.valueOf(pagina));
 
@@ -139,6 +147,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
                 }
             }
         }
+
+        System.debug('Flaviolog billResponse => ' + billResponse);
 
         return billResponse;
     }
