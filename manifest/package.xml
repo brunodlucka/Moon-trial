@@ -2,20 +2,8 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>SurveyQuestionResponse__c.NPS__c</members>
-		<members>SurveyQuestionResponse__c.Question_Type__c</members>
-		<members>SurveyQuestionResponse__c.Response__c</members>
-		<members>SurveyQuestionResponse__c.SurveyTaker__c</members>
-		<members>SurveyQuestionResponse__c.Survey_Question__c</members>
-		<members>SurveyQuestionResponse__c.Survey__c</members>
-		<members>SurveyQuestionResponse__c.of_Time_Question_was_Responded_to__c</members>
 		<members>TriggerFlow__c.Survey_Question_Response_Flow__c</members>
-		<members>TriggerFlow__c.Survey_Taker_Flow__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>SurveyQuestionResponse__c</members>
-		<members>TriggerFlow__c</members>
-		<name>CustomObject</name>
 	</types>
 	<types>
 		<members>Survey_Taker_Flow_Antes_criar_e_atualizar</members>
