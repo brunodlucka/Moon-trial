@@ -7,6 +7,8 @@
 		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
+		<members>CalculadoraCancelamentoUseCase</members>
+		<members>CalculadoraCancelamentoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
