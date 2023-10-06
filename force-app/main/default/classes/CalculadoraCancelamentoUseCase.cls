@@ -68,7 +68,7 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
     }
 
     public FaturaVindiCallout.BillResponse consultarFaturasPagas() {
-        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { this.assinaturaVindiId });
         return this.faturaCallOut.consultarFaturasVindi(consultaUrl);
     }
 
