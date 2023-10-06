@@ -73,6 +73,24 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return billResponse;
     }
 
+    public FaturaAvulsaResponse consultarFatura(String faturaId) {
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('ConsultaFaturaVindi')
+            .addPath('/')
+            .addPath(faturaId)
+            .send();
+
+        if (erroServico())
+            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+        FaturaAvulsaResponse faturaResponse = (FaturaAvulsaResponse)JSON.deserialize(response.getBody(), FaturaAvulsaResponse.class);
+
+        return faturaResponse;
+    }
+
     public BillResponse consultarFaturasVindi(String consultaUrl) {
 
         String quantidadeDeRegistros = '50';

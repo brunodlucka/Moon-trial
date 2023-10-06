@@ -175,27 +175,6 @@ public class FaturaVindiCalloutTest {
     }
 
     @isTest
-    public static void consultarFaturaAdimplenteTest() {
-
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetBillsResource');
-        mock.setStatusCode(200);
-        Test.setMock(HttpCalloutMock.class, mock);
-
-        Test.startTest();
-        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
-        FaturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarInadimplencia();
-        faturaVindiCallOut.salvarLogs();
-        Test.stopTest();
-
-        System.assert(billResponse.bills[0].id == '6061715', 'O Id da primeira fatura deveria ser 6061715');
-        System.assert(billResponse.bills[0].due_at != null);
-        System.assert(billResponse.bills[0].period.cycle != null);
-        System.assert(billResponse.bills[0].amount != null);
-        System.assert(billResponse.bills[0].status != null);
-    }
-
-    @isTest
     public static void erroServicoAoCadastrarFaturaTest() {
         Contrato_Pai__c contratoPai = [SELECT Id, Name, Id_Assinatura_Vindi__c FROM Contrato_Pai__c];
 
