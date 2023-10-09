@@ -4,7 +4,7 @@
         <name>Enviar_email_com_proposta_de_renovacao_contratual</name>
         <label>Enviar email com proposta de renovação contratual</label>
         <locationX>50</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -44,7 +44,7 @@
         <name>Adicionar_colunas_a_tabela</name>
         <label>Adicionar colunas a tabela</label>
         <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -60,7 +60,7 @@
         <name>Adicionar_linhas_a_tabela</name>
         <label>Adicionar linhas a tabela</label>
         <locationX>226</locationX>
-        <locationY>1190</locationY>
+        <locationY>1298</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -76,7 +76,7 @@
         <name>Atribuir_valor_diaria</name>
         <label>Atribuir valor diaria</label>
         <locationX>314</locationX>
-        <locationY>998</locationY>
+        <locationY>1106</locationY>
         <assignmentItems>
             <assignToReference>valorDiaria</assignToReference>
             <operator>Assign</operator>
@@ -92,7 +92,7 @@
         <name>Fechar_tabela</name>
         <label>Fechar tabela</label>
         <locationX>50</locationX>
-        <locationY>1382</locationY>
+        <locationY>1490</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -109,7 +109,7 @@
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filtrar por produto as entradas da lista de preços</label>
         <locationX>226</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <assignNextValueToReference>currentItem_Filtra_por_produto_as_entradas_da_lista_de_precos</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
         <collectionReference>Obter_as_entradas_do_livro_de_precos_de_renovaco</collectionReference>
@@ -152,11 +152,11 @@
     <formulas>
         <name>linhasDaTabela</name>
         <dataType>String</dataType>
-        <expression>&apos;&lt;tr&gt;&lt;td style=&quot;border: 1px solid black;&quot;&gt;&apos; + {!Percorrer_assinaturas_de_renovacao.Name} + 
-&apos;&lt;/th&gt;&lt;td style=&quot;border: 1px solid black;&quot;&gt;&apos; + {!Percorrer_assinaturas_de_renovacao.SBQQ__ProductName__c} + 
-&apos;&lt;/th&gt;&lt;td style=&quot;border: 1px solid black;&quot;&gt;&apos; + TEXT({!Percorrer_assinaturas_de_renovacao.SBQQ__RenewalQuantity__c}) + 
-&apos;&lt;/th&gt;&lt;td style=&quot;border: 1px solid black;&quot;&gt;&apos; + &quot;R$ &quot; +TEXT(floor({!valorTotalLiquidoFormula})) &amp;&quot;,&quot;&amp; LPAD(TEXT(({!valorTotalLiquidoFormula}-FLOOR({!valorTotalLiquidoFormula}))*100),2,&quot;0&quot;)+ 
-&apos;&lt;/th&gt;&lt;td style=&quot;border: 1px solid black;&quot;&gt;&apos; + &quot;R$ &quot; +TEXT(floor({!valorMensalFormula})) &amp;&quot;,&quot;&amp; LPAD(TEXT(({!valorMensalFormula}-FLOOR({!valorMensalFormula}))*100),2,&quot;0&quot;)+ 
+        <expression>&apos;&lt;tr&gt;&lt;td style=&quot;font-size:14px;border: 1px solid black;text-align:center;&quot;&gt;&apos; + {!Percorrer_assinaturas_de_renovacao.Name} + 
+&apos;&lt;/th&gt;&lt;td style=&quot;font-size:14px;border: 1px solid black;text-align:center;&quot;&gt;&apos; + {!Percorrer_assinaturas_de_renovacao.SBQQ__ProductName__c} + 
+&apos;&lt;/th&gt;&lt;td style=&quot;font-size:14px;border: 1px solid black;text-align:center;&quot;&gt;&apos; + TEXT({!Percorrer_assinaturas_de_renovacao.SBQQ__RenewalQuantity__c}) + 
+&apos;&lt;/th&gt;&lt;td style=&quot;font-size:14px;border: 1px solid black;text-align:center;&quot;&gt;&apos; + &quot;R$ &quot; +TEXT(floor({!valorTotalLiquidoFormula})) &amp;&quot;,&quot;&amp; LPAD(TEXT(({!valorTotalLiquidoFormula}-FLOOR({!valorTotalLiquidoFormula}))*100),2,&quot;0&quot;)+ 
+&apos;&lt;/th&gt;&lt;td style=&quot;font-size:14px;border: 1px solid black;text-align:center;&quot;&gt;&apos; + &quot;R$ &quot; +TEXT(floor({!valorMensalFormula})) &amp;&quot;,&quot;&amp; LPAD(TEXT(({!valorMensalFormula}-FLOOR({!valorMensalFormula}))*100),2,&quot;0&quot;)+ 
 &apos;&lt;/th&gt;&lt;/tr&gt;&apos;</expression>
     </formulas>
     <formulas>
@@ -177,7 +177,7 @@
         <name>Percorrer_assinaturas_de_renovacao</name>
         <label>Percorrer assinaturas de renovação</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <collectionReference>Obter_assinaturas_aptas_a_renovacao</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -191,7 +191,7 @@
         <name>Percorrer_entradas_do_livro_de_precos</name>
         <label>Percorrer as entradas do livro de preços</label>
         <locationX>226</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <collectionReference>Filtra_por_produto_as_entradas_da_lista_de_precos</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -224,7 +224,7 @@
         <name>Obter_as_entradas_do_livro_de_precos_de_renovaco</name>
         <label>Obter as entradas do livro de preços de renovação</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Adicionar_colunas_a_tabela</targetReference>
@@ -234,7 +234,7 @@
             <field>Pricebook2Id</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>01s8B0000004fNuQAI</stringValue>
+                <elementReference>Obter_livro_de_precos_de_renovacao.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -255,7 +255,7 @@
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_as_entradas_do_livro_de_precos_de_renovaco</targetReference>
+            <targetReference>Obter_livro_de_precos_de_renovacao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -313,6 +313,34 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>Obter_livro_de_precos_de_renovacao</name>
+        <label>Obter livro de preços de renovação</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_as_entradas_do_livro_de_precos_de_renovaco</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Renovação</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>56</locationX>
@@ -324,11 +352,11 @@
     <status>Active</status>
     <textTemplates>
         <name>corpoEmail</name>
-        <isViewedAsPlainText>false</isViewedAsPlainText>
-        <text>&lt;table class=&quot;ql-table-blob&quot; align=&quot;center&quot; border=&quot;0&quot; width=&quot;600&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 20px 0 30px 0;&quot;&gt;&lt;div style=&quot;text-align: center; background-color: rgb(234, 10, 42);&quot;&gt;&lt;img src=&quot;https://www.viagensmontreal.com/design/sf/Montreal_Viagens_h_4.png&quot; data-imagetype=&quot;External&quot; width=&quot;35%&quot; alt=&quot;Logo Montreal&quot;&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 40px 30px 40px 30px;&quot; bgcolor=&quot;#ffffff&quot;&gt;&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center; font-size:18px; font-family:arial&quot;&gt;Prezado &lt;b&gt;{!nomeCliente},&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr style=&quot;border-bottom: 2px solid rgb(234, 10, 42);&quot;&gt;&lt;td style=&quot;padding: 30px 0 16px 0; text-align: center; font-size:18px; font-family:arial&quot;&gt;Em conformidade com o estabelecido em nosso contrato e prezando pela transparência com você, cliente da Montreal Viagens, informamos que a renovação do seu contrato ocorrerá na data &lt;b&gt;{!dataTerminoAssinatura}&lt;/b&gt;. Seu contrato, identificado pelo número &lt;b&gt;{!numeroContrato}&lt;/b&gt;, passará por um reajuste. Os valores associados à(s) sua(s) assinatura(s) serão atualizados conforme especificado abaixo:&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;table class=&quot;ql-table-blob&quot; align=&quot;center&quot; border=&quot;0&quot; width=&quot;600&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 20px 0 30px 0;&quot;&gt;&lt;div style=&quot;text-align: center; background-color: rgb(234, 10, 42);&quot;&gt;&lt;img src=&quot;https://www.viagensmontreal.com/design/sf/Montreal_Viagens_h_4.png&quot; data-imagetype=&quot;External&quot; width=&quot;35%&quot; alt=&quot;Logo Montreal&quot;&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;padding: 40px 30px 40px 30px;&quot; bgcolor=&quot;#ffffff&quot;&gt;&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; style=&quot;border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center; font-size:18px; font-family:arial&quot;&gt;Prezado &lt;b&gt;{!nomeCliente},&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr style=&quot;border-bottom: 2px solid rgb(234, 10, 42);&quot;&gt;&lt;td style=&quot;padding: 30px 0 16px 0; text-align: justify; font-size:18px; font-family:arial&quot;&gt;Em conformidade com o estabelecido em nosso contrato e prezando pela transparência com você, cliente da Montreal Viagens, informamos que a renovação do seu contrato ocorrerá na data &lt;b&gt;{!dataTerminoAssinatura}&lt;/b&gt;. Seu contrato, identificado pelo número &lt;b&gt;{!numeroContrato}&lt;/b&gt;, passará por um reajuste. Os valores associados à(s) sua(s) assinatura(s) serão atualizados conforme especificado abaixo:&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;p style=&quot;text-align: center;&quot;&gt; {!tabela}&lt;/p&gt;
-&lt;table align=&quot;center&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#ffffff&quot; style=&quot;padding: 40px 30px 40px 30px;&quot;&gt;&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; style=&quot;border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 16px 0 0 0; text-align: center; font-size:18px; font-family:arial&quot;&gt;Essa ação é importante para que possamos seguir na busca pelos melhores hotéis e benefícios para você, realizando assim sua hospedagem dos sonhos, repleta de boas experiências, com a flexibilidade e conforto que você merece. Continue contando com a nossa assinatura de hotéis para se hospedar nas melhores acomodações, sem taxas extras ou complementos, nos melhores destinos do Brasil. Qualquer dúvida, entre em contato por qualquer canal de atendimento.&lt;br&gt;&lt;/br&gt;Atenciosamente, &lt;br&gt;&lt;/br&gt;Montreal Viagens&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td style=&quot;background-color: rgb(221, 221, 221); width: 100%;&quot;&gt;&lt;table style=&quot;width: 100%;&quot; cellspacing=&quot;1&quot; cellpadding=&quot;1&quot; border=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;&lt;strong&gt;Enviado por Montreal Viagens&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;MONTREAL - HOTÉIS VIAGENS E TURISMO S.A. CNPJ 02.703.809/0001-05 SMAS, Área 6580, Trecho 1, ParkShopping&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;Corporate Torre 1, 3° andar -Guará, Brasília - DF, 71219-900&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;&lt;strong&gt;https://www.viagensmontreal.com/&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</text>
+&lt;table align=&quot;center&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot;&gt;&lt;tr&gt;&lt;td bgcolor=&quot;#ffffff&quot; style=&quot;padding: 40px 30px 40px 30px;&quot;&gt;&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; width=&quot;600&quot; style=&quot;border-collapse: collapse;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 16px 0 0 0; text-align: justify; font-size:18px; font-family:arial&quot;&gt;Essa ação é importante para que possamos seguir na busca pelos melhores hotéis e benefícios para você, realizando assim sua hospedagem dos sonhos, repleta de boas experiências, com a flexibilidade e conforto que você merece. Continue contando com a nossa assinatura de hotéis para se hospedar nas melhores acomodações, sem taxas extras ou complementos, nos melhores destinos do Brasil. Qualquer dúvida, entre em contato por qualquer canal de atendimento.&lt;br&gt;&lt;/br&gt;Atenciosamente, &lt;br&gt;&lt;/br&gt;Montreal Viagens&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;background-color: rgb(221, 221, 221); width: 600;&quot;&gt;&lt;table style=&quot;width: 100%;&quot; cellspacing=&quot;1&quot; cellpadding=&quot;1&quot; border=&quot;0&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;&lt;strong&gt;Enviado por Montreal Viagens&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;MONTREAL - HOTÉIS VIAGENS E TURISMO S.A. CNPJ 02.703.809/0001-05 SMAS, Área 6580, Trecho 1, ParkShopping&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;Corporate Torre 1, 3° andar -Guará, Brasília - DF, 71219-900&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size:9pt;&quot;&gt;&lt;span style=&quot;font-family:tahoma,geneva,sans-serif;&quot;&gt;&lt;span style=&quot;color:#808080;&quot;&gt;&lt;strong&gt;https://www.viagensmontreal.com/&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</text>
     </textTemplates>
     <variables>
         <name>colunasDaTabela</name>
@@ -337,7 +365,7 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <value>
-            <stringValue>&lt;tr&gt;  &lt;th style=&quot;border: 1px solid black;&quot;&gt;Número da assinatura&lt;/th&gt;  &lt;th style=&quot;border: 1px solid black;&quot;&gt;Nome do produto&lt;/th&gt;  &lt;th style=&quot;border: 1px solid black;&quot;&gt;Quantidade de diárias&lt;/th&gt;  &lt;th style=&quot;border: 1px solid black;&quot;&gt;Valor total líquido&lt;/th&gt;  &lt;th style=&quot;border: 1px solid black;&quot;&gt;Valor mensal&lt;/th&gt; &lt;/tr&gt;</stringValue>
+            <stringValue>&lt;tr&gt;  &lt;th style=&quot;border: 1px solid black ;white-space: nowrap; font-size:14px;&quot;&gt;Nº da assinatura&lt;/th&gt;  &lt;th style=&quot;font-size:14px;border: 1px solid black;white-space: nowrap;&quot;&gt;Plano&lt;/th&gt;  &lt;th style=&quot;font-size:14px;border: 1px solid black;white-space: nowrap;&quot;&gt;Quant. de diárias&lt;/th&gt;  &lt;th style=&quot;font-size:14px;border: 1px solid black;white-space: nowrap;&quot;&gt;Valor total líquido&lt;/th&gt;  &lt;th style=&quot;font-size:14px;border: 1px solid black;white-space: nowrap;&quot;&gt;Valor mensal&lt;/th&gt; &lt;/tr&gt;</stringValue>
         </value>
     </variables>
     <variables>
@@ -404,7 +432,7 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <value>
-            <stringValue>&lt;table style=&quot;width: 25% !important;margin: auto;border:1px solid black;&quot;&gt;</stringValue>
+            <stringValue>&lt;table style=&quot;width: 600px !important;margin: auto;border:1px solid black;&quot;&gt;</stringValue>
         </value>
     </variables>
     <variables>
