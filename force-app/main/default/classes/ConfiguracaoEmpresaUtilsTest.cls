@@ -58,7 +58,7 @@ public class ConfiguracaoEmpresaUtilsTest {
 
     @isTest
     public static void validarConfigs() {
-        System.assertEquals(30, ConfiguracaoEmpresaUtils.obterDiasParaContultaBoleto());
+        System.assertEquals(30, ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto());
         System.assertEquals('TAXADEADESAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO);
         System.assertEquals('TAXAVERIFICACAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
         System.assertEquals('TAXASADMINISTRATIVO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO);

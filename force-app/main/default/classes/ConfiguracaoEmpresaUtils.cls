@@ -102,7 +102,7 @@ public class ConfiguracaoEmpresaUtils {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_PARA_COMPENSACAO_BOLETO)?.Valor__c);
     }
 
-    public static Integer obterDiasParaContultaBoleto() {
+    public static Integer obterDiasParaConsultaBoleto() {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_PARA_CONSULTA_BOLETO)?.Valor__c);
     }
 

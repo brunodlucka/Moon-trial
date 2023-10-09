@@ -9,7 +9,7 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
     private static void executeAsync() {
         try {
             Integer quantidadeDiasCompensacaoBoleto = ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto();
-            Integer quantidadeDiasDataFinalConsultaBoleto = ConfiguracaoEmpresaUtils.obterDiasParaContultaBoleto();
+            Integer quantidadeDiasDataFinalConsultaBoleto = ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto();
             Date dataCompensacaoBoleto = Date.today().addDays(-quantidadeDiasCompensacaoBoleto);
             Date dataFinalConsultaBoleto = Date.today().addDays(-quantidadeDiasDataFinalConsultaBoleto);
             String URL_API_CONSULTA_INADIMPLENCIA_VINDI = 'due_at%3C={0}+AND+due_at%3E{1}+AND+payment_method_id={2}+AND+status=pending';
