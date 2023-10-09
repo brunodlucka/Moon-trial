@@ -121,11 +121,11 @@ public class UpgradeAssinaturaVindiUseCase {
         }
 
         private Decimal calcularValor() {
-            if((linhaNovaCotacao.SBQQ__ListPrice__c/12) * (linhaNovaCotacao.SBQQ__Quantity__c) > (credito/ciclosRestantes())) {
-                return credito/ciclosRestantes();
-            }else{
-                return (linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) / ciclosRestantes();
+            if ((linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) > credito) {
+                return credito / ciclosRestantes();
             }
+
+            return (linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) / ciclosRestantes();
         }
     }
 }
