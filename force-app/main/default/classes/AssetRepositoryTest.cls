@@ -293,4 +293,13 @@ public class AssetRepositoryTest {
 
         System.assert(listaAssets.size() == 0);
     }
+
+    @isTest
+    public static void obterAtivosExpiradosParaApropriacaoTest() {
+        Test.startTest();
+        AggregateResult[] aggResult = new AssetRepository().obterAtivosExpiradosParaApropriacao();
+        Test.stopTest();
+
+        System.assert(aggResult != null);
+    }
 }

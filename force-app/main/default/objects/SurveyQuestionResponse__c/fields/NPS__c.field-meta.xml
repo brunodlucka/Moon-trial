@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NPS__c</fullName>
+    <description>03/10/2023 - Léo Araujo
+Este campo é populado pelo fluxo &quot;Survey question response - Flow - Antes criar e atualizar&quot; e é responsável por armazenar respostas númericas, as quais podem ser utilizadas em cálculos de relatórios.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Responsável por armazenar respostas númericas, as quais podem ser utilizadas em cálculos de relatórios.</inlineHelpText>
+    <label>NPS</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

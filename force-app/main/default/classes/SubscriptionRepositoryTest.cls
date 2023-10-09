@@ -155,4 +155,15 @@ public class SubscriptionRepositoryTest {
         List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterAssinaturasComDiariasVigentes(assinaturaIds);
         System.assert(assinaturas != null);
     }
+
+    @isTest
+    static void obterAssinaturaComAtivosExpiradosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterAssinaturaComAtivosExpirados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(assinaturas != null);
+    }
 }

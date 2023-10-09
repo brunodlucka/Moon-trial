@@ -265,6 +265,27 @@
                 <elementReference>oportunidade.SBQQ__RenewedContract__c</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>SBQQ__ProductSubscriptionType__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Renewable</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__RenewalQuantity__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>SBQQ__Subscription__c</object>
         <sortField>SBQQ__Product__c</sortField>
@@ -292,6 +313,7 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>56</locationX>
         <locationY>0</locationY>
@@ -299,7 +321,7 @@
             <targetReference>Oportunidade_do_tipo_renovacao</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <textTemplates>
         <name>corpoEmail</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
@@ -382,7 +404,7 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <value>
-            <stringValue>&lt;table style=&quot;width:600px !important;margin: auto;border:1px solid black;&quot;&gt;</stringValue>
+            <stringValue>&lt;table style=&quot;width: 25% !important;margin: auto;border:1px solid black;&quot;&gt;</stringValue>
         </value>
     </variables>
     <variables>

@@ -582,4 +582,32 @@ public class SubscriptionRepository extends AbstractRepository {
                 FROM SBQQ__Subscription__c
                 WHERE Id IN : assinaturaIds];
     }
+
+    public List<SBQQ__Subscription__c> obterAssinaturaComAtivosExpirados(Id assinaturaId) {
+        return [SELECT 
+                    Id,
+                    Name,
+                    SBQQ__Account__c,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    DiariasNaoUtilizadas__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                    SBQQ__RenewedDate__c,
+                    SBQQ__Account__r.Id_SAP__c,
+                    SBQQ__Product__r.IdSAP__c,
+                    SBQQ__Product__r.Categoria_SAP__c,
+                    SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                    SBQQ__Contract__r.ContractNumber,
+                    (
+                        SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c, Valor_liquido_contabil__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Status =: AssetPickListsValues.EXPIRADO
+                        AND Data_Validade_Fim__c < LAST_N_DAYS:5
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id =: assinaturaId];
+    }
 }

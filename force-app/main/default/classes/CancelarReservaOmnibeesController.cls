@@ -8,7 +8,7 @@ public without sharing class CancelarReservaOmnibeesController {
         try {
             ResgateWrapper resgateEncapsulado = new ResgateWrapper(new ResgateRepository().obterPorId(resgateId));
 
-            if(dataAtualMaiorOuIgualDataDeCheckIn(resgateEncapsulado)) {
+            if(dataAtualMaiorOuIgualDataDeCheckInEStatusDiferenteDeConfirmado(resgateEncapsulado)) {
                 saida.cancelamentoBloqueado = true;
                 return saida;
             }
@@ -28,8 +28,8 @@ public without sharing class CancelarReservaOmnibeesController {
         return saida;
     }
 
-    private static Boolean dataAtualMaiorOuIgualDataDeCheckIn(ResgateWrapper resgateEncapsulado) {
-        return Date.today() >= resgateEncapsulado.obterDataHoraDeCheckIn().date();
+    private static Boolean dataAtualMaiorOuIgualDataDeCheckInEStatusDiferenteDeConfirmado(ResgateWrapper resgateEncapsulado) {
+        return (Date.today() >= resgateEncapsulado.obterDataHoraDeCheckIn().date()) && resgateEncapsulado.obterStatusDaReserva() != ItemDeResgatePickListsValues.STATUS_CONFIRMADO; 
     }
 
     private static Boolean dataAtualMaiorQueDataDeCancelamentoGratis(ResgateWrapper resgateEncapsulado) {
