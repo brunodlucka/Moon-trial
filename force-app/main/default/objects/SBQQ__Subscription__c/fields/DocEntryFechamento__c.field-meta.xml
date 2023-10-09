@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>DocEntryFechamento__c</fullName>
+    <description>03/10/2023 - Leonardo Barão
+
+Campo utilizado para a classe ApropriacaoAtivosExpiradosUseCase armazenar o DocEntry retornado da criação da invoice de saída (fechamento do pedido de venda) da assinatura que possui ativos expirados.</description>
     <externalId>false</externalId>
     <label>DocEntry (Fechamento)</label>
     <length>20</length>

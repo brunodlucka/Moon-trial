@@ -1182,6 +1182,7 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
                         SBQQ__Product__r.Control_Account__c,
+                        SBQQ__Product__r.IdSAP__c,
                         Status__c,
                 		Multa__c,
                         SBQQ__ListPrice__c,
@@ -1210,6 +1211,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Meses_de_congelamento__c,
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                        SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }

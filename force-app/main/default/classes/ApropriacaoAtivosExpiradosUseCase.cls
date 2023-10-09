@@ -17,9 +17,9 @@ public class ApropriacaoAtivosExpiradosUseCase {
     ParcelaSAPCallout parcelaSAPCallout;
     AssinaturaSAPCallout assinaturaSAPCallout;
 
-    public ApropriacaoAtivosExpiradosUseCase(SBQQ__Subscription__c assinatura, Log log) {
+    public ApropriacaoAtivosExpiradosUseCase(SBQQ__Subscription__c assinatura) {
         this.assinatura = assinatura;
-        this.log = log;
+        this.log = new Log();
         this.token = new TokenSAP(this.log);
         this.subRepo = new SubscriptionRepository();
         this.pedidoSAPCallout = new PedidoSAPCallout(this.log, this.token);
@@ -113,18 +113,16 @@ public class ApropriacaoAtivosExpiradosUseCase {
 
             AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
             List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
-            for (Asset ativoExp : this.ativosExpiradosAssinatura) {
-                AssinaturaSAPCallout.BlanketAgreementsItemsLine itemAtivo = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
-                itemAtivo.PriceCurrency = 'R$';
-                itemAtivo.ItemNo = '000513';
-                itemAtivo.ItemDescription = 'Apropriação de diárias não utilizadas';
-                itemAtivo.ItemGroup = 104;
-                itemAtivo.PlannedQuantity = 1;
-                itemAtivo.AgreementRowNumber = agreementRowNumber;
-                itemAtivo.UnitPrice = ativoExp.Valor_liquido_contabil__c;
-                itemAtivo.U_PriceBefDi = ativoExp.Valor_liquido_contabil__c;
-                listaItemsLine.add(itemAtivo);
-            }
+            AssinaturaSAPCallout.BlanketAgreementsItemsLine itemAtivo = new AssinaturaSAPCallout.BlanketAgreementsItemsLine();
+            itemAtivo.PriceCurrency = 'R$';
+            itemAtivo.ItemNo = '000513';
+            itemAtivo.ItemDescription = 'Apropriação de diárias não utilizadas';
+            itemAtivo.ItemGroup = 104;
+            itemAtivo.PlannedQuantity = obterQuantidadeDeAtivosExpirados();
+            itemAtivo.AgreementRowNumber = agreementRowNumber;
+            itemAtivo.UnitPrice = obterValorLiquidoContabil();
+            itemAtivo.U_PriceBefDi = obterValorLiquidoContabil();
+            listaItemsLine.add(itemAtivo);
       
             subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
             this.assinaturaSAPCallout.atualizar(idAssinaturaSAP, subscriptionDados);
@@ -149,26 +147,25 @@ public class ApropriacaoAtivosExpiradosUseCase {
         pedido.TaxExtension = taxExtension;
 
         pedido.DocumentLines = new List<PedidoSAPCallout.ItemPedido>();
-        for (Asset ativoExp : this.ativosExpiradosAssinatura) {
-            PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
-            item.Usage = '49';
-            item.U_TypeId = '1';
-            item.CostingCode = '11212200';
-            item.AgreementRowNumber = '1';
-            item.Quantity = 1;
-            item.UnitPrice = ativoExp.Valor_liquido_contabil__c;
-            item.LineTotal = ativoExp.Valor_liquido_contabil__c;
-            item.ItemCode = this.assinatura?.SBQQ__Product__r?.IdSAP__c;
-            item.U_Category = this.assinatura?.SBQQ__Product__r?.Categoria_SAP__c;
-            item.AgreementNo = this.assinatura?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
-            pedido.DocumentLines.add(item);
-        }
+        PedidoSAPCallout.ItemPedido item = new PedidoSAPCallout.ItemPedido();
+        item.Usage = '49';
+        item.U_TypeId = '1';
+        item.CostingCode = '11212200';
+        item.AgreementRowNumber = '1';
+        item.Quantity = obterQuantidadeDeAtivosExpirados();
+        item.UnitPrice = obterValorLiquidoContabil();
+        item.LineTotal = obterValorLiquidoContabil();
+        item.ItemCode = this.assinatura?.SBQQ__Product__r?.IdSAP__c;
+        item.U_Category = this.assinatura?.SBQQ__Product__r?.Categoria_SAP__c;
+        item.AgreementNo = this.assinatura?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+        pedido.DocumentLines.add(item);
 
         return this.pedidoSAPCallout.criarPedidoVenda(pedido);
     }
 
     private ParcelaSAPCallout.Parcela criarInvoiceSaidaReconhecimentoReceitaSAP() {
         ParcelaSAPCallout.Parcela invoiceSaidaReceita = gerarCorpoRequisicaoInvoice('21');
+        invoiceSaidaReceita.DocumentLines[0].ItemCode = '000513';
         return this.parcelaSAPCallout.criarParcela(invoiceSaidaReceita);
     }
 
@@ -200,19 +197,17 @@ public class ApropriacaoAtivosExpiradosUseCase {
         parcela.TaxExtension = taxExtension;
 
         parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>();
-        for (Asset ativoExp : this.ativosExpiradosAssinatura) {
-            ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
-            item.U_TypeId = '1';
-            item.CostingCode = '11212200';
-            item.AgreementRowNumber = '1';
-            item.Quantity = 1;
-            item.Usage = usage;
-            item.UnitPrice = ativoExp.Valor_liquido_contabil__c;
-            item.ItemCode = this.assinatura?.SBQQ__Product__r?.IdSAP__c;
-            item.U_Category = this.assinatura?.SBQQ__Product__r?.Categoria_SAP__c;
-            item.AgreementNo = this.assinatura?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
-            parcela.DocumentLines.add(item);
-        }
+        ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
+        item.U_TypeId = '1';
+        item.CostingCode = '11212200';
+        item.AgreementRowNumber = '1';
+        item.Quantity = obterQuantidadeDeAtivosExpirados();
+        item.Usage = usage;
+        item.UnitPrice = obterValorLiquidoContabil();
+        item.ItemCode = this.assinatura?.SBQQ__Product__r?.IdSAP__c;
+        item.U_Category = this.assinatura?.SBQQ__Product__r?.Categoria_SAP__c;
+        item.AgreementNo = this.assinatura?.SBQQ__Contract__r?.ID_Assinatura_SAP__c;
+        parcela.DocumentLines.add(item);
 
         return parcela;
     }
@@ -223,5 +218,13 @@ public class ApropriacaoAtivosExpiradosUseCase {
 
     private String obterTextoLivre() {
         return String.format('Apropriação de diárias da Assinatura {0}', new List<String> { this.assinatura.Name });
+    }
+
+    private Decimal obterValorLiquidoContabil() {
+        return this.ativosExpiradosAssinatura[0].Valor_liquido_contabil__c;
+    }
+
+    private Integer obterQuantidadeDeAtivosExpirados() {
+        return this.ativosExpiradosAssinatura.size();
     }
 }
