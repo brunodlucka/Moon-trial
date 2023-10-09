@@ -1,13 +1,41 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SurveyQuestionResponse__c.NPS__c</members>
-		<members>TriggerFlow__c.Survey_Question_Response_Flow__c</members>
+		<members>ApropriacaoAtivosExpiradosBatch</members>
+		<members>ApropriacaoAtivosExpiradosBatchTest</members>
+		<members>ApropriacaoAtivosExpiradosJob</members>
+		<members>ApropriacaoAtivosExpiradosJobTest</members>
+		<members>ApropriacaoAtivosExpiradosUseCase</members>
+		<members>ApropriacaoAtivosExpiradosUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>TestUtils</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>SBQQ__Subscription__c.DataDaApropriacao__c</members>
+		<members>SBQQ__Subscription__c.DocEntryFechamento__c</members>
+		<members>SBQQ__Subscription__c.DocEntryPV__c</members>
+		<members>SBQQ__Subscription__c.DocEntryReceita__c</members>
+		<members>SBQQ__Subscription__c.DocNumFechamento__c</members>
+		<members>SBQQ__Subscription__c.DocNumPV__c</members>
+		<members>SBQQ__Subscription__c.DocNumReceita__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Survey_question_response_Flow_Antes_criar_e_atualizar</members>
-		<name>Flow</name>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>GetAssinaturaSapResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>55.0</version>
 </Package>
