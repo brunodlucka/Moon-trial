@@ -17,15 +17,22 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         request.TimeOut__c = 20000;
         insert request;
         
-        Empresa__c valorParametrizado = new Empresa__c();
-        valorParametrizado.Name = 'DiasParaCompensacaoBoleto';
-        valorParametrizado.Valor__c = '5';
-        insert valorParametrizado;
+        Empresa__c diasParaCompensacaoBoleto = new Empresa__c();
+        diasParaCompensacaoBoleto.Name = 'DiasParaCompensacaoBoleto';
+        diasParaCompensacaoBoleto.Valor__c = '5';
+        insert diasParaCompensacaoBoleto;
+
+        Empresa__c diasParaConsultaBoleto = new Empresa__c();
+        diasParaConsultaBoleto.Name = 'DiasParaConsultaBoleto';
+        diasParaConsultaBoleto.Valor__c = '30';
+        insert diasParaConsultaBoleto;
         
         Empresa__c valorIdMetodoPagamento = new Empresa__c();
         valorIdMetodoPagamento.Name = 'IdMetodoPagamento';
         valorIdMetodoPagamento.Valor__c = '6236';
         insert valorIdMetodoPagamento;
+
+
     }
     
 	@isTest 
@@ -39,7 +46,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 		
 		Test.startTest();        
-		ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();
+		ConsultaAdimplenciaVindiScheduler.executeAsync();
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id FROM Case];
@@ -58,7 +65,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 
 		Test.startTest();
-        ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();		
+        ConsultaAdimplenciaVindiScheduler.executeAsync();		
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id FROM Case];
@@ -83,7 +90,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 		
 		Test.startTest();        
-		ConsultaAdimplenciaBoletoVindiScheduler.executeAsync();
+		ConsultaAdimplenciaVindiScheduler.executeAsync();
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];

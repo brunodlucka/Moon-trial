@@ -54,7 +54,13 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         antes da data que estava definida anteriormente na constante (14/01/2023) */
         String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-        return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, dataEmissao);
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        
+        if (String.isNotEmpty(dataEmissao)) { 
+            consultaUrl += String.format('+AND+created_at%3E={0}', new String[] { dataEmissao }); 
+        }
+        
+        return this.faturaCallOut.consultarFaturasVindi(consultaUrl);
     }
 
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {

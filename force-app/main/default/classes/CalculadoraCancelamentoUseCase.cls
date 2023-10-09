@@ -26,6 +26,7 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
     }
 
     public override void calcularCancelamento() {
+
         FaturaVindiCallout.BillResponse billResponse = consultarFaturasPagas();
 
         for (CalculadoraCancelamentoModel calcModel : this.calculadoraCancelamentoListModel) {
@@ -67,7 +68,8 @@ public class CalculadoraCancelamentoUseCase extends CalculadoraValoresAssinatura
     }
 
     public FaturaVindiCallout.BillResponse consultarFaturasPagas() {
-        return this.faturaCallOut.consultarFaturasPagas(this.assinaturaVindiId, null);
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { this.assinaturaVindiId });
+        return this.faturaCallOut.consultarFaturasVindi(consultaUrl);
     }
 
     private void verificarPagamentoDasMultas(FaturaVindiCallout.BillResponse billResponse) {

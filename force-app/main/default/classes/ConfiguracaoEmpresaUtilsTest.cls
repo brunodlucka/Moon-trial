@@ -36,7 +36,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'LimiteMáximoDeCheckOut' => '30',
             'DiasParaConsultarCheckOutReserva' => '1',
             'ISOCountry' => 'BRA',
-            'CodigoOptanteBradesco' => '271187'
+            'CodigoOptanteBradesco' => '271187',
+            'DiasParaConsultaBoleto' => '30'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -57,6 +58,7 @@ public class ConfiguracaoEmpresaUtilsTest {
 
     @isTest
     public static void validarConfigs() {
+        System.assertEquals(30, ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto());
         System.assertEquals('TAXADEADESAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO);
         System.assertEquals('TAXAVERIFICACAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
         System.assertEquals('TAXASADMINISTRATIVO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO);
