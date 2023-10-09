@@ -11,6 +11,7 @@
 		<members>CalculadoraCancelamentoUseCaseTest</members>
 		<members>ConfiguracaoEmpresaUtils</members>
 		<members>ConfiguracaoEmpresaUtilsTest</members>
+		<members>CalculadoraDowngradeAssUseCaseTest</members>\
 		<name>ApexClass</name>
 	</types>
 	<version>55.0</version>
