@@ -13,6 +13,7 @@ public class LogTipo {
     public static final String WEBHOOK_FATURA_PAGA = 'WebHook Fatura Paga';
     public static final String WEBHOOK_FATURA_CANCELADA = 'WebHook Fatura Cancelada';
     public static final String WEBHOOK_COBRANCA_REJEITADA = 'WebHook Cobrança Rejeitada';
+    public static final String WEBHOOK_COBRANCA_CANCELADA = 'WebHook Cobrança Cancelada';
     public static final String OBTER_TOKEN_AUTENTICACAO = 'Obter Token Autenticação';
     public static final String CONSULTA_SERASA = 'Consulta Serasa';
     public static final String TAREFAS_AGENDADAS ='Tarefas Agendadas';
