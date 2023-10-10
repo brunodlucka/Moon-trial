@@ -1002,7 +1002,9 @@ public without sharing class TestUtils {
                 DocEntry_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum__c,
-                SBQQ__NetPrice__c
+                SBQQ__NetPrice__c,
+                SBQQ__ListTotal__c,
+                SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }

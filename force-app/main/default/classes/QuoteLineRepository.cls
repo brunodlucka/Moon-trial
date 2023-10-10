@@ -39,7 +39,8 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Product__r.IdSAP__c,
                         SBQQ__DefaultSubscriptionTerm__c,
                         SBQQ__EffectiveQuantity__c,
-                        IdVindiItemAssinatura__c
+                        IdVindiItemAssinatura__c,
+                        SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }
@@ -53,6 +54,7 @@ public class QuoteLineRepository extends AbstractRepository {
                                                 SBQQ__ListPrice__c,
                                                 SBQQ__ProductCode__c,
                                                 SBQQ__Quantity__c,
+                                                SBQQ__ListTotal__c,
                                                 SBQQ__NetTotal__c,
                                                 SBQQ__NetPrice__c,
                                                 SBQQ__AdditionalDiscountAmount__c,
@@ -72,7 +74,8 @@ public class QuoteLineRepository extends AbstractRepository {
                                                 TransNum_Parcela_Unica_Diaria_Utilizada__c,
                                                 DocNum__c,
                                                 TransNum__c,
-                                                SBQQ__PricebookEntryId__c
+                                                SBQQ__PricebookEntryId__c,
+                                                SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
         FROM SBQQ__QuoteLine__c
         WHERE Id =: quoteLineId];
 
