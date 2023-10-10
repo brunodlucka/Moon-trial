@@ -16,6 +16,7 @@ public class LogTipoTest {
         System.assertEquals('WebHook Fatura Emitida', LogTipo.WEBHOOK_FATURA_EMITIDA);
         System.assertEquals('WebHook Fatura Paga', LogTipo.WEBHOOK_FATURA_PAGA);
         System.assertEquals('WebHook Cobrança Rejeitada', LogTipo.WEBHOOK_COBRANCA_REJEITADA);
+        System.assertEquals('WebHook Cobrança Cancelada', LogTipo.WEBHOOK_COBRANCA_CANCELADA);
         System.assertEquals('Obter Token Autenticação', LogTipo.OBTER_TOKEN_AUTENTICACAO);
         System.assertEquals('Consulta Serasa', LogTipo.CONSULTA_SERASA);
         System.assertEquals('Tarefas Agendadas', LogTipo.TAREFAS_AGENDADAS);
