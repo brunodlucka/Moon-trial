@@ -9,7 +9,6 @@ public class DowngradeAssinaturaVindiUseCase {
     public static final String ATIVO = 'active';
     public static final String POR_UNIDADE = 'per_unit';
     public static final String VALOR = 'amount';
-    public static final String PRODUTO_MULTA = 'MULTA';
 
     Log log;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallOut;
@@ -50,26 +49,21 @@ public class DowngradeAssinaturaVindiUseCase {
         SBQQ__QuoteLine__c linhaCotacaoProdutoMulta = quoteLineRepo.obterPorId(this.parametros.idLinhaCotacaoProdutoMulta);
         SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade = quoteLineRepo.obterPorId(novaAssinaturaDowngrade.SBQQ__QuoteLine__r.Id);
         SBQQ__Quote__c cotacao = this.quoteRepository.obterPorId(assinaturaAtual.SBQQ__QuoteLine__r.SBQQ__Quote__c);
-        SBQQ__QuoteLine__c linhaCotacaoAssinaturaAtualProdutoMulta = quoteLineRepo.obterPor(cotacao.Id, PRODUTO_MULTA);
 
         RespostasVindi respostasVindi = realizarOperacoesVindi(assinaturaAtual, novaAssinaturaDowngrade, linhaCotacaoProdutoMulta, this.parametros);
         realizarOperacoesSAP(assinaturaAtual, novaAssinaturaDowngrade, linhaCotacaoNovaAssinaturaDowngrade, linhaCotacaoProdutoMulta);
-        realizarOperacoesSalesforce(respostasVindi.itemResponse, respostasVindi.itemMultaResponse, novaAssinaturaDowngrade, 
-        linhaCotacaoProdutoMulta, assinaturaAtual, linhaCotacaoNovaAssinaturaDowngrade, linhaCotacaoAssinaturaAtualProdutoMulta);
+        realizarOperacoesSalesforce(respostasVindi.itemResponse, respostasVindi.itemMultaResponse, novaAssinaturaDowngrade, linhaCotacaoProdutoMulta, assinaturaAtual, linhaCotacaoNovaAssinaturaDowngrade);
     }
 
-    private void realizarOperacoesSalesforce(ProdutoAssinaturaVindiCallout.ProductItemResponse itemResponse, ProdutoAssinaturaVindiCallout.ProductItemResponse itemMultaResponse, SBQQ__Subscription__c novaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoProdutoMulta, SBQQ__Subscription__c assinaturaAtual, SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoAssinaturaAtualProdutoMulta){
-        this.descontoAssinaturaVindiCallOut.salvarLogs(novaAssinaturaDowngrade.SBQQ__Account__c); 
-
-        linhaCotacaoNovaAssinaturaDowngrade.IdVindiItemAssinatura__c = itemMultaResponse.product_item.id;
+    private void realizarOperacoesSalesforce(ProdutoAssinaturaVindiCallout.ProductItemResponse itemResponse, ProdutoAssinaturaVindiCallout.ProductItemResponse itemMultaResponse, SBQQ__Subscription__c novaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoProdutoMulta, SBQQ__Subscription__c assinaturaAtual, SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade){
+        this.descontoAssinaturaVindiCallOut.salvarLogs(novaAssinaturaDowngrade.SBQQ__Account__c);
+        linhaCotacaoNovaAssinaturaDowngrade.IdVindiItemAssinatura__c = itemResponse.product_item.id;
         quoteLineRepo.atualizar(linhaCotacaoNovaAssinaturaDowngrade);
-        
+
         linhaCotacaoProdutoMulta.IdVindiItemAssinatura__c = itemMultaResponse.product_item.id;
         quoteLineRepo.atualizar(linhaCotacaoProdutoMulta);
 
-        linhaCotacaoAssinaturaAtualProdutoMulta.IdVindiItemAssinatura__c = assinaturaAtual.Id_Multa_Vindi__c;
-        quoteLineRepo.atualizar(linhaCotacaoAssinaturaAtualProdutoMulta);
-        
+        assinaturaAtual.Id_Multa_Vindi__c = itemMultaResponse.product_item.id;
         this.subscriptionRepo.atualizar(assinaturaAtual);
     }
 
