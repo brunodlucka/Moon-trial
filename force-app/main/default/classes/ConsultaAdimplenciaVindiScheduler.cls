@@ -114,7 +114,9 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
 
         Protocolo__c protocolo = new Protocolo__c();
         protocolo.Conta__c = conta.Id;
-        protocolo.Contato__c = conta.Contacts.get(0).Id;
+        if(conta.Contacts.size() > 0){
+            protocolo.Contato__c = conta.Contacts.get(0).Id;
+        }
         protocolo.Origem__c = 'Automação';
         protocoloList.add(protocolo);
     }
@@ -150,7 +152,9 @@ global class ConsultaAdimplenciaVindiScheduler implements Schedulable {
                     
                     Case caso = new Case();
                     caso.AccountId = conta.Id;
-                    caso.ContactId = conta.Contacts.get(0).Id;
+                    if(conta.Contacts.size() > 0){
+                        caso.ContactId = conta.Contacts.get(0).Id;
+                    }
                     caso.Origin = CasePickListsValues.AUTOMATICO;
                     caso.Id_Fatura_Vindi__c = fatura.id;
                     caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
