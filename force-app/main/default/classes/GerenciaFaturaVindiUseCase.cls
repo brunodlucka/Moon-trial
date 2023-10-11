@@ -159,8 +159,11 @@ public class GerenciaFaturaVindiUseCase {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
+                System.debug('teste de debug');
+                fatura.dataEmissao = Datetime.valueOf(bill.created_at.replace('T',' ')).format('dd/MM/yyyy');
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
+                fatura.url = bill?.url;
                 fatura.parcela = bill?.period?.cycle == null ? 'Fatura Avulsa' : bill?.period?.cycle;
                 fatura.id = bill?.id;
                 if(bill?.status == CANCELADO) {
@@ -223,6 +226,7 @@ public class GerenciaFaturaVindiUseCase {
 
     public class FaturaDTO {
         @AuraEnabled public String dataVencimento {get; set;}
+        @AuraEnabled public String dataEmissao {get; set;}
         @AuraEnabled public String idCobrancaAberta {get; set;}
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String dataPagamento {get; set;}
@@ -232,6 +236,7 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String statusClass {get {return statusClass;} set{statusClass = deParaStatusClass(value);}}
         @AuraEnabled public String parcela {get; set;}
         @AuraEnabled public String urlBoleto {get; set;}
+        @AuraEnabled public String url {get; set;}
         @AuraEnabled public String codigoDeBarras {get; set;}
         @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
         @AuraEnabled public String formaPagamento {get; set;}

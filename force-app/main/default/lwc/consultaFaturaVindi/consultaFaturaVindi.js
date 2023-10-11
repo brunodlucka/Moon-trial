@@ -175,6 +175,17 @@ export default class ConsultaFaturaVindi extends LightningElement {
         }
     }
 
+    linkDaFatura(event) {
+        console.log('passei aqui ' +  this.carregouDados);
+        if(this.carregouDados == true){
+            console.log('entrei no if ' + event.target.dataset.urldafatura);
+            const url = event.target.dataset.urldafatura;
+            console.log('url ==>' + url);
+            window.open(url, '_blank');
+        }
+       
+    }
+
     preencherMensagemDeGeracaoDeBoleto(faturaId) {
         let fatura = this.detalhesFatura.faturas.find(fatura => fatura.id == faturaId);
 

@@ -244,6 +244,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public List<BillItem> bill_items { get; set; }
         public String url { get; set; }
         public Period period { get; set; }
+        public String created_at { get; set; }
     }
 
     public class BillExtension extends Bill {
