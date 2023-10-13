@@ -113,11 +113,11 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
         // incluindo pesquisa paginada na API
-        Decimal totalRegistros = response.getHeader('Total') != null ? Integer.valueOf(response.getHeader('Total')) : 0;
-        Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Integer.valueOf(response.getHeader('Per-Page')) : 0;
+        Decimal totalRegistros = response.getHeader('Total') != null ? Decimal.valueOf(response.getHeader('Total')) : 0;
+        Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Decimal.valueOf(response.getHeader('Per-Page')) : 0;
 
         if (totalRegistros > totalPorPagina) {
-            Decimal qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
+            Decimal qtdPaginas = Math.ceil(totalRegistros / totalPorPagina);
 
             // começa na pagina 2, pois a pagina 1 já foi requisitada
             for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
