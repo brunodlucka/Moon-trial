@@ -122,16 +122,19 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
             // começa na pagina 2, pois a pagina 1 já foi requisitada
             for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
 
-                Map<String, String> paramsUrlOriginal = paramsUrl;
-                paramsUrlOriginal.put('page', String.valueOf(pagina));
-
-                response = builder.setParams(paramsUrlOriginal).send();
+                paramsUrl.put('page', String.valueOf(pagina));
+                
+                HttpRestBuilder builderUrlAddPage = new HttpRestBuilder();
+                response = builderUrlAddPage
+                .setCustomSettings('ConsultaFaturaVindi')
+                .setParams(paramsUrl)
+                .send();
 
                 if (erroServico()) {
                     throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
                 }
 
-                this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+                this.log.add(builderUrlAddPage.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
                 BillResponse billResponsePaginado = (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
 
