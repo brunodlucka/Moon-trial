@@ -18,6 +18,15 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
+		<members>msgExtratoFinanceiroDatasInvalidas</members>
+		<members>msgExtratoFinanceiroEnviadoPorEmail</members>
+		<members>msgExtratoFinanceiroEscolherDataFim</members>
+		<members>msgExtratoFinanceiroEscolherDataInicio</members>
+		<members>msgExtratoFinanceiroFaturasNaoEncontradas</members>
+		<members>msgExtratoFinanceiroPdfGerado</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
 		<members>Pagina_de_registro_Contrato_pai_Admin</members>
 		<members>Pagina_de_registro_Contrato_pai_Padrao</members>
 		<name>FlexiPage</name>
