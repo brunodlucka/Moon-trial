@@ -95,6 +95,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Dia_Vencimento__c,
                                                 Conta__r.Email__c,
                                                 Conta__r.Id_Vindi__c,
+                                                Conta__r.Name,
+                                                Conta__r.Numero_do_Documento_2__c,
                                                 Carencia__c,
                                                 Em_Carencia_Contratual__c,
                                                 Isento_Taxa_Adesao__c
