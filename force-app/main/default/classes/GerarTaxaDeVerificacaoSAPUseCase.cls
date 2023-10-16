@@ -70,8 +70,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
         List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
-        parcela.DocDate = !assinaturas.isEmpty() ? CSUtils.formatDate(assinaturas[0].SBQQ__StartDate__c, 'yyyy-MM-dd') : null;
-
+ 
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;
