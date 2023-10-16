@@ -40,5 +40,9 @@
 		<members>extratoFinanceiro</members>
 		<name>LightningComponentBundle</name>
 	</types>
+	<types>
+		<members>Contrato_Pai__c.ExtratoFinanceiroPDF</members>
+		<name>QuickAction</name>
+	</types>
 	<version>58.0</version>
 </Package>

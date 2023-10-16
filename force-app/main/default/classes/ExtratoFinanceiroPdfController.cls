@@ -23,9 +23,6 @@ public class ExtratoFinanceiroPdfController {
         this.detalhesFatura = new GerenciaFaturaVindiUseCase(this.log).consultaFaturasPaginadasPeloIdDaConta(contaId, this.dataInicio, this.dataFim);
         this.log.setContaId(contaId);
 
-        System.debug('Leo teste log...');
-        System.debug(this.log);
-
         this.renderizar = !this.detalhesFatura.faturas.isEmpty();
 
         if(renderizar) {
