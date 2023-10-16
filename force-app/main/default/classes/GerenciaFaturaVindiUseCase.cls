@@ -29,12 +29,20 @@ public class GerenciaFaturaVindiUseCase {
     FaturaVindiCallout faturaVindiCallout;
     CobrancaVindiCallout cobrancaVindiCallOut;
 
+    Log log;
+
     public GerenciaFaturaVindiUseCase() {
         this.contratoPaiRepo = new ContratoPaiRepository();
         this.accountRepo = new AccountRepository();
         this.staticResourceRepo = new StaticResourceRepository();
         this.faturaVindiCallout = new FaturaVindiCallout();
         this.cobrancaVindiCallOut = new CobrancaVindiCallout();
+    }
+
+    public GerenciaFaturaVindiUseCase(Log log) {
+        this();
+        this.log = log;
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
     }
 
     public DetalhesFaturaDTO consultarFaturas (String idContratoPai) {
@@ -107,6 +115,27 @@ public class GerenciaFaturaVindiUseCase {
         Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(contaId);
 
         return consultarFaturas(contratoPai, false);
+    }
+
+    public DetalhesFaturaDTO consultaFaturasPaginadasPeloIdDaConta(Id contaId, Date dataInicio, Date dataFim) {
+        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(contaId);
+
+        if (contratoPai.Conta__r.Id_Vindi__c == null) {
+            return new DetalhesFaturaDTO();
+        }
+
+        String urlQuery = 'customer_id={0}';
+        if (dataInicio != null && dataFim != null) {
+            urlQuery += String.format('+AND+due_at%3E%3D{0}+AND+due_at%3C%3D{1}', new List<String> { dataInicio.format(), dataFim.format() });
+        }
+        urlQuery = String.format(urlQuery, new List<String> { contratoPai.Conta__r.Id_Vindi__c });
+
+        FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
+
+        DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
+        detalhesFatura.converterDa(resposta);
+        
+        return detalhesFatura;
     }
 
     public void enviarEmailBoleto(String idContratoPai, String urlBoleto, String codigoDeBarras) {

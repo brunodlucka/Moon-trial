@@ -278,4 +278,22 @@ public class GerenciaFaturaVindiUseCaseTest {
 
         System.assertEquals(true, isFaturaEmAberto, 'A quarta fatura do recurso estático deveria ser considerada uma fatura em aberto');
     }
+
+    @isTest
+    public static void consultaFaturasPaginadasPeloIdDaContaTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetBillsResource');
+        mock.setStatusCode(200);
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+        GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase(new Log());
+        GerenciaFaturaVindiUseCase.DetalhesFaturaDTO detalhesFatura = faturaVindiUseCase.consultaFaturasPaginadasPeloIdDaConta(conta.Id, null, null);
+        Test.stopTest();
+
+        System.assertEquals(6, detalhesFatura.faturas.size(), 'Deveriam existir seis faturas');
+        System.assert(detalhesFatura.faturas[0].id == '6061715');
+    }
 }
