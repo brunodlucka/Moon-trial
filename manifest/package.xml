@@ -9,6 +9,8 @@
 		<members>ExtratoFinanceiroControllerTest</members>
 		<members>ExtratoFinanceiroPdfController</members>
 		<members>ExtratoFinanceiroPdfControllerTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
 		<members>GerenciaFaturaVindiUseCase</members>
 		<members>GerenciaFaturaVindiUseCaseTest</members>
 		<name>ApexClass</name>

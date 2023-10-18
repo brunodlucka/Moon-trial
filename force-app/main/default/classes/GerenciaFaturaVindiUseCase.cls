@@ -56,11 +56,12 @@ public class GerenciaFaturaVindiUseCase {
             return new DetalhesFaturaDTO();
         }
 
-        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarPorCliente(contratoPai.Conta__r.Id_Vindi__c);
+        String urlQuery = String.format('customer_id={0}', new List<String> { contratoPai.Conta__r.Id_Vindi__c });
+        FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
 
         DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
 
-        detalhesFatura.converterDa(resposta);
+        detalhesFatura.converterDa(resposta, null, null);
 
         if (salvarLog) {
             this.faturaVindiCallout.salvarLogs(contratoPai.Conta__c);
@@ -124,16 +125,11 @@ public class GerenciaFaturaVindiUseCase {
             return new DetalhesFaturaDTO();
         }
 
-        String urlQuery = 'customer_id={0}';
-        if (dataInicio != null && dataFim != null) {
-            urlQuery += String.format('+AND+due_at%3E%3D{0}+AND+due_at%3C%3D{1}', new List<String> { dataInicio.format(), dataFim.format() });
-        }
-        urlQuery = String.format(urlQuery, new List<String> { contratoPai.Conta__r.Id_Vindi__c });
-
+        String urlQuery = String.format('customer_id={0}', new List<String> { contratoPai.Conta__r.Id_Vindi__c });
         FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
 
         DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
-        detalhesFatura.converterDa(resposta);
+        detalhesFatura.converterDa(resposta, dataInicio, dataFim);
         
         return detalhesFatura;
     }
@@ -183,8 +179,14 @@ public class GerenciaFaturaVindiUseCase {
             this.faturas = new List<FaturaDTO>();
         }
 
-        public void converterDa(FaturaVindiCallout.BillResponse billResponse) {
+        public void converterDa(FaturaVindiCallout.BillResponse billResponse, Date dataInicio, Date dataFim) {
             for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+                if (dataInicio != null && dataFim != null && bill?.period?.billing_at != null) {
+                    Date dataCobranca = bill.period.billing_at.date();
+                    Boolean dataCobrancaDentroDoRange = dataCobranca >= dataInicio && dataCobranca <= dataFim;
+                    if (!dataCobrancaDentroDoRange) { continue; }
+                }
+
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
@@ -196,9 +198,10 @@ public class GerenciaFaturaVindiUseCase {
                     fatura.faturaCancelada = true;
                 }
 
+                fatura.dataVencimento = bill?.period?.billing_at?.date()?.format();
+
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
                     DateTime dataVencimento = charge?.due_at;
-                    fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
 
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
