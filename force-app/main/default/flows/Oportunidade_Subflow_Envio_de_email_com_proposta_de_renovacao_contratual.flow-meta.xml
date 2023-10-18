@@ -4,7 +4,7 @@
         <name>Enviar_email_com_proposta_de_renovacao_contratual</name>
         <label>Enviar email com proposta de renovação contratual</label>
         <locationX>50</locationX>
-        <locationY>1598</locationY>
+        <locationY>1706</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
@@ -12,6 +12,18 @@
             <name>emailAddresses</name>
             <value>
                 <elementReference>Obter_contato_principal_da_oportunidade.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>Obter_endereco_de_email_do_remetente.Address</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -38,13 +50,19 @@
                 <elementReference>Obter_contato_principal_da_oportunidade.Id</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>logEmailOnSend</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
     <assignments>
         <name>Adicionar_colunas_a_tabela</name>
         <label>Adicionar colunas a tabela</label>
         <locationX>50</locationX>
-        <locationY>674</locationY>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -60,7 +78,7 @@
         <name>Adicionar_linhas_a_tabela</name>
         <label>Adicionar linhas a tabela</label>
         <locationX>226</locationX>
-        <locationY>1298</locationY>
+        <locationY>1406</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -76,7 +94,7 @@
         <name>Atribuir_valor_diaria</name>
         <label>Atribuir valor diaria</label>
         <locationX>314</locationX>
-        <locationY>1106</locationY>
+        <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>valorDiaria</assignToReference>
             <operator>Assign</operator>
@@ -92,7 +110,7 @@
         <name>Fechar_tabela</name>
         <label>Fechar tabela</label>
         <locationX>50</locationX>
-        <locationY>1490</locationY>
+        <locationY>1598</locationY>
         <assignmentItems>
             <assignToReference>tabela</assignToReference>
             <operator>Add</operator>
@@ -109,7 +127,7 @@
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
         <label>Filtrar por produto as entradas da lista de preços</label>
         <locationX>226</locationX>
-        <locationY>890</locationY>
+        <locationY>998</locationY>
         <assignNextValueToReference>currentItem_Filtra_por_produto_as_entradas_da_lista_de_precos</assignNextValueToReference>
         <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
         <collectionReference>Obter_as_entradas_do_livro_de_precos_de_renovaco</collectionReference>
@@ -142,7 +160,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Obter_contato_principal_da_oportunidade</targetReference>
+                <targetReference>Obter_endereco_de_email_do_remetente</targetReference>
             </connector>
             <label>sim</label>
         </rules>
@@ -172,12 +190,13 @@
         <scale>2</scale>
     </formulas>
     <interviewLabel>Oportunidade - Subflow - Envio de email com proposta de renovação contratual {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Oportunidade - Subflow - Envio de email com proposta de renovação contratual</label>
     <loops>
         <name>Percorrer_assinaturas_de_renovacao</name>
         <label>Percorrer assinaturas de renovação</label>
         <locationX>50</locationX>
-        <locationY>782</locationY>
+        <locationY>890</locationY>
         <collectionReference>Obter_assinaturas_aptas_a_renovacao</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -191,7 +210,7 @@
         <name>Percorrer_entradas_do_livro_de_precos</name>
         <label>Percorrer as entradas do livro de preços</label>
         <locationX>226</locationX>
-        <locationY>998</locationY>
+        <locationY>1106</locationY>
         <collectionReference>Filtra_por_produto_as_entradas_da_lista_de_precos</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -224,7 +243,7 @@
         <name>Obter_as_entradas_do_livro_de_precos_de_renovaco</name>
         <label>Obter as entradas do livro de preços de renovação</label>
         <locationX>50</locationX>
-        <locationY>566</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Adicionar_colunas_a_tabela</targetReference>
@@ -252,7 +271,7 @@
         <name>Obter_assinaturas_aptas_a_renovacao</name>
         <label>Obter assinaturas aptas a renovação</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_livro_de_precos_de_renovacao</targetReference>
@@ -296,17 +315,24 @@
         <name>Obter_contato_principal_da_oportunidade</name>
         <label>Obter contato principal da oportunidade</label>
         <locationX>50</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_assinaturas_aptas_a_renovacao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Id</field>
+            <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>oportunidade.ContactId</elementReference>
+                <elementReference>oportunidade.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Principal__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -314,10 +340,31 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_endereco_de_email_do_remetente</name>
+        <label>Obter endereço de email do remetente</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Obter_contato_principal_da_oportunidade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DisplayName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contato 2 Montreal Viagens</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>OrgWideEmailAddress</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Obter_livro_de_precos_de_renovacao</name>
         <label>Obter livro de preços de renovação</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_as_entradas_do_livro_de_precos_de_renovaco</targetReference>
