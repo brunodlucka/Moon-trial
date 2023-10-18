@@ -279,6 +279,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     public class Period {
         public String id { get; set; }
         public String cycle { get; set; }
+        public DateTime billing_at { get; set; }
     }
 
     public class BillItem {
