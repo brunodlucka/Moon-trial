@@ -60,16 +60,6 @@ public without sharing class AlteracaoPerfilPagamentoController {
 
         public DadosAlteracaoDTO(Contrato_Pai__c contratoPai) {
             perfilPagamentoAtual = contratoPai.Forma_Pagamento__c;
-            dataAlteracao = contratoPai?.Data_Ultima_Alteracao_Forma_Pagamento__c?.addMonths(3);
-            if(dataAlteracao == null){
-                dataAlteracao = Date.today().addYears(-1);
-            }
-            if(dataAlteracao >= Date.today()){
-                showModal = true;
-            }
-
-            dateAltOutput = dataAlteracao.format();
-
             obterChavePublica();
             obterEndpointTokenizacao();
         }

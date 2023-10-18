@@ -1099,7 +1099,8 @@ public without sharing class TestUtils {
                 	Contador_de_casos_de_inadimplencia__c,
                     Isento_Taxa_Adesao__c,
                     Status__c,
-                    Data_Encerramento__c
+                    Data_Encerramento__c,
+                    Forma_Pagamento__c
                 FROM Contrato_Pai__c LIMIT 1];
     }
 

@@ -102,9 +102,6 @@ onlyNumericAllowed(event) {
             this.dadosPagina = result;
             this.carregouDados = true;
             this.definirPerfisPagamentosPermitidos();
-            if(this.dadosPagina.showModal == true){
-                this.isConfirmVisible = true;
-            }
         })
         .catch(error => {
             toastErro('Erro inesperado', this, error);
