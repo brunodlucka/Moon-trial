@@ -72,6 +72,15 @@ public class OpportunityRepositoryTest {
         Opportunity opt = new OpportunityRepository().obterPor(IDS_TESTE, IDS_TESTE);
         System.assert(opt != null);
     }
+
+    @isTest 
+    static void obterPorIdFaturaEIdentificadorInvalidos() {	
+
+        String idFaturaInvalida = '40949495';
+
+        Opportunity opt = new OpportunityRepository().obterPor(idFaturaInvalida, IDS_TESTE);
+        System.assertEquals(null, opt);
+    }
     
     @isTest
     static void oportunidadesRenovacaoQueEncerraramOntemTest() {
@@ -134,4 +143,70 @@ public class OpportunityRepositoryTest {
         
        System.assertEquals(1, oportunidades.size());
     }
+
+    @isTest
+    static void deveObterOEmailDeUmaOportunidade() {
+        
+        String emailEsperado = 'email_valido@montrealviagens.com';
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Email__c = emailEsperado;
+        update conta;
+        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
+
+        Test.startTest();
+        String emailDaOportunidade = new OpportunityRepository().obterEmailDaOportunidade(opp.Id);
+        Test.stopTest();
+
+        System.assertEquals(emailEsperado, emailDaOportunidade);
+    }
+
+
+    @isTest
+    static void obterOportunidadeRelacionadaAssinatura() {
+        SBQQ__Subscription__c subscription = OpportunityRepositoryTest.criarDadosDeAssinatura();
+
+        Test.startTest();
+        Opportunity oportunidades = new OpportunityRepository().obterPorAssinatura(subscription.Id);
+        Test.stopTest();
+
+        System.assertNotEquals(null, oportunidades, 'Não foi identificado a oportunidade corretamente');
+        
+    }
+
+    
+    @isTest
+    static void obterOportunidadePorAssinaturaDeveRetornarObjetoVazioQuandoAssinaturaNaoForEncontrada() {
+        string idDeAssinaturaInvalida = '00187000003nzBoAAI';
+
+        Test.startTest();
+        Opportunity oportunidades = new OpportunityRepository().obterPorAssinatura(idDeAssinaturaInvalida);
+        Test.stopTest();
+
+        System.assertEquals(null, oportunidades);
+        
+    }
+
+
+ 
+    private static SBQQ__Subscription__c criarDadosDeAssinatura(){
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Opportunity oportunidade = TestUtils.obterPrimeiraOportunidadeEncontrada();
+
+        Product2 produto = TestUtils.criarProdutoBasicoDuplo();
+        insert produto;
+
+        PriceBookEntry entradaProduto = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, 200);
+
+        SBQQ__Quote__c quote = TestUtils.criarCotacao(oportunidade, OpportunityPickListsValues.CARTAO_CREDITO, true);
+
+        SBQQ__QuoteLine__c linha = TestUtils.criarLinhaDeCotacao(quote, produto, entradaProduto, 7);
+        insert linha;
+        
+        Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
+        TestUtils.criarAssinatura(true, conta, produto, contratoFilho, linha);
+
+        return [SELECT ID FROM SBQQ__Subscription__c LIMIT 1].get(0);
+    }
+
 }
