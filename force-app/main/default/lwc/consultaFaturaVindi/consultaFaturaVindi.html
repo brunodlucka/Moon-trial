@@ -9,7 +9,7 @@
                 <thead>
                     <tr class="slds-line-height_reset">
                         <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior">
-                            <div class="slds-truncate">Parcela</div>
+                            <div class="slds-truncate">Parcelas</div>
                         </th>
                         <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior">
                             <div class="slds-truncate">Data de Emissão</div>
@@ -114,8 +114,9 @@
                                 </td>
                             </template>
                             <!-- /-->
-                            
-                            <td class="primeira-linha" data-id={fatura.id}>
+                            <td class="primeira-linha" data-id={fatura.id} if:true={fatura.faturaPagaOuCancelada}>
+                            </td>
+                            <td class="primeira-linha" data-id={fatura.id} if:false={fatura.faturaPagaOuCancelada}>
                                 <div class="slds-align_absolute-center">
                                     <lightning-button label="Link da Fatura" 
                                                     title="Link da Fatura"
@@ -140,7 +141,7 @@
                             </td>
                         </tr>
                         <tr class="detalhes-produtos slds-hide slds-line-height_reset" data-id={fatura.id} key={fatura.id}>
-                            <td colspan="8">
+                            <td colspan="9">
                                 <lightning-layout>
                                     <lightning-layout-item size="12">
                                         <table class="detalhes-produtos fonte slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
@@ -156,12 +157,13 @@
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita-menor">
                                                         <div class="slds-truncate">Valor</div>
                                                     </th>
-                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas enquadramento-direita-menor">
-                                                        <div class="slds-truncate">Ciclos</div>
+                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas">
+                                                        <div class="slds-truncate">Ciclo</div>
                                                     </th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas">
                                                         <div class="slds-truncate">Quantidade de Diárias</div>
                                                     </th>
+                                                    <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
                                                     <th class="detalhes-produtos slds-text-align_center header-detalhes-produtos divisao-colunas"></th>
                                                 </tr>
@@ -172,7 +174,7 @@
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center "></td>
 
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita preenchimento-direito">
-                                                            sub-00001
+                                                            {produto.numeroAssinatura}
                                                         </td>
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center enquadramento-direita preenchimento-direito">
                                                             {produto.nomeProduto}
@@ -186,7 +188,7 @@
                                                             </lightning-formatted-number>
                                                         </td>
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center">
-                                                            1/12
+                                                            {produto.cicloAtualTotal}
                                                         </td>
 
                                                         <td class="slds-cell-wrap fit-text slds-text-align_center">

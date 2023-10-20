@@ -100,6 +100,32 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  public SubscriptionResponse obterAssinaturaPorCustomer(String customerId) {
+    SubscriptionResponse subscriptionResponse = new SubscriptionResponse();
+    System.debug('passei aqui na hora do callout');
+    try {
+      Map<String, String> paramsUrlMap = new Map<String, String>();
+        paramsUrlMap.put('query', 'status%3Dactive%20customer_id%3D' + customerId);
+        paramsUrlMap.put('sort_by', 'created_at');
+        paramsUrlMap.put('sort_order', 'desc');
+    HttpRestBuilder builder = new HttpRestBuilder();
+    response = builder
+      .setCustomSettings('ConsultaAssinaturaVindi')
+      .setParams(paramsUrlMap)
+      .send(); 
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      System.debug('flaviolog response.getBody ==> ' + String.valueOf(response.getBody()));
+
+      subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+      System.debug('flaviolog subscriptionResponse ==> ' + String.valueOf(subscriptionResponse));
+
+    } catch (Exception e) {
+      Log__c log = new Log__c();
+      log.Excecao__c = e.getMessage() + ' ' + e.getStackTraceString();   
+    }
+      return subscriptionResponse;
+  }
+
   public SubscriptionResponse deletarAssinatura(String assinaturaId){
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
@@ -120,42 +146,43 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   }
 
   
-    public void salvarLogs() {
-        this.log.salvar();
+  public void salvarLogs() {
+      this.log.salvar();
+  }
+
+  public SubscriptionResponse gerarPeriodoNaAssinatura(String idDaAssinaturaVindi) {
+    HttpRestBuilder builder = new HttpRestBuilder();
+
+    HttpResponse response = builder
+        .setCustomSettings('GerarPeriodoNaAssinaturaVindi')
+        .mergeEndpointField('{id}', String.valueOf(idDaAssinaturaVindi))
+        .send();
+
+    this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+    if (response.getStatusCode() != StatusCode.CREATED) {
+        return null;
     }
 
-    public SubscriptionResponse gerarPeriodoNaAssinatura(String idDaAssinaturaVindi) {
-        HttpRestBuilder builder = new HttpRestBuilder();
+    return ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+  }
 
-        HttpResponse response = builder
-            .setCustomSettings('GerarPeriodoNaAssinaturaVindi')
-            .mergeEndpointField('{id}', String.valueOf(idDaAssinaturaVindi))
-            .send();
+  public class SubscriptionResponse implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaResponse {
+      public Subscription subscription { get; set; }
+      public List <Subscription> subscriptions { get; set; }
+      public Period period { get; set; }
+      public List<Error> errors { get; set; }
 
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+      public String obterIdDoPeriodo () {
+          return period.obterId();
+      }
 
-        if (response.getStatusCode() != StatusCode.CREATED) {
-            return null;
-        }
+      public Boolean criouAssinaturaComSucesso () {
+          return subscription != null;
+      }
 
-        return ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
-    }
-
-    public class SubscriptionResponse implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaResponse {
-        public Subscription subscription { get; set; }
-        public Period period { get; set; }
-        public List<Error> errors { get; set; }
-
-        public String obterIdDoPeriodo () {
-            return period.obterId();
-        }
-
-        public Boolean criouAssinaturaComSucesso () {
-            return subscription != null;
-        }
-
-        public Boolean falhaNaChamada() {return errors?.size() > 0;}
-    }
+      public Boolean falhaNaChamada() {return errors?.size() > 0;}
+  }
 
   public virtual class Subscription {
     public PaymentProfile payment_profile { get; set; }
@@ -275,6 +302,10 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         }
         return null;    
     }      
+  }
+
+  public class SubscriptionExtensions extends Subscription{
+    List <ProductItem> productItemList { get; set; }
   }
 
   public class Discount {
