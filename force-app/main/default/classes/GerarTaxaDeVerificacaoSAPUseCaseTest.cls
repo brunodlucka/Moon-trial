@@ -119,5 +119,50 @@ public class GerarTaxaDeVerificacaoSAPUseCaseTest {
         System.assertEquals('4319244', linhaComParcela[0].DocNum_taxa_verif__c);
         System.assertEquals('7245385', linhaComParcela[0].TransNum_taxa_verif__c);
     }
+
+    @isTest
+    static void naoDeveCriarParcelaSeTipoPagamentoNoContratoPaiForDiferenteDeDebitoEmContaTest() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+
+        Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(conta.Id);
+        contratoPai.Forma_Pagamento__c = ContratoPaiPickListsValues.CARTAO_CREDITO;
+        update contratoPai;
+
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        
+        Test.startTest();
+        new GerarTaxaDeVerificacaoSAPUseCase(conta, linhas, contrato, log, token).iniciar();
+        Test.stopTest();
+        
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry_taxa_verif__c, DocNum_taxa_verif__c, TransNum_taxa_verif__c FROM SBQQ__QuoteLine__c];
+        System.debug('linhaComParcela: ' + linhaComParcela);
+        System.assertEquals(null, linhaComParcela[0].DocEntry_taxa_verif__c);
+        System.assertEquals(null, linhaComParcela[0].DocNum_taxa_verif__c);
+        System.assertEquals(null, linhaComParcela[0].TransNum_taxa_verif__c);
+    }
+
+    @isTest
+    static void deveCaptarUmaExceptionParaParametrosNulos() {
+
+        Log log = new Log();
+        Test.startTest();
+        new GerarTaxaDeVerificacaoSAPUseCase(null, null, null, log, null).iniciar();
+        Test.stopTest();
+
+        List<Log__c> logs = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+       
+        System.assert(logs.size() > 0);
+        
+
+    }
    
 }

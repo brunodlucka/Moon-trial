@@ -29,7 +29,8 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSale_Relacionados__c,
                         ClearSale_Dispositivo__c,
                         ClearSale_Demografia__c,
-                        ClearSale_Localidade__c
+                        ClearSale_Localidade__c,
+                        CreatedDate
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
@@ -171,5 +172,17 @@ public class OpportunityRepository extends AbstractRepository {
     public String obterEmailDaOportunidade(Id id){
         Opportunity opEmail = [select Account.Email__c  from Opportunity where Id =: id].get(0);
         return opEmail.Account.Email__c;
+    }
+
+    public Opportunity obterPorAssinatura(String idAssinatura) {
+        List<SBQQ__Subscription__c> subscription = [select 
+                                                            SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__c  
+                                                    FROM SBQQ__Subscription__c 
+                                                    WHERE Id =: idAssinatura LIMIT 1];
+
+        if(subscription.size() == 0)
+            return null;
+
+        return obterPorId(subscription.get(0).SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__c );
     }
 }

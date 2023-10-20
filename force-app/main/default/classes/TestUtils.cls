@@ -1268,7 +1268,8 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c
+                        Banco__c,
+                        Account.Id
                 FROM Opportunity LIMIT 1];
     }
 
