@@ -70,6 +70,11 @@ public class PerfilPagamentoVindiCallOut extends BaseCallOut {
         this.log.salvar();
     }
 
+    public void salvarLogs(Id contaId) {
+        this.log.setContaId(contaId);
+        this.log.salvar();
+    }
+
     public class PaymentProfileResponse {
         public Integer statusCode {get; set;}
         public PaymentProfile payment_profile { get; set; }

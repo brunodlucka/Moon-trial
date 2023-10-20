@@ -177,6 +177,8 @@ public without sharing class TestUtils {
         opp.StageName = 'Oportunidade Nova';
         opp.Bypass_Validacao__c = true;
         opp.Forma_de_Pagamento__c = formaDePagamento;
+        opp.Recorrencia__c = OpportunityPickListsValues.MENSAL;
+        opp.Parcelamento__c = '1';
         if(persistir)
         {
             insert opp;
@@ -217,12 +219,24 @@ public without sharing class TestUtils {
     }
 
     public static SBQQ__Quote__c criarCotacao(Opportunity opp, String formaDePagamento, Boolean persistir) {
+        String recorrencia = '';
+
+        if (formaDePagamento == 'Débito em Conta') {
+            recorrencia = OpportunityPickListsValues.MENSAL;
+        } else if (formaDePagamento == 'Cartão de Crédito') {
+            recorrencia = OpportunityPickListsValues.ANUAL_CARTAO_CREDITO;
+        } else if (formaDePagamento == 'PIX') {
+            recorrencia = OpportunityPickListsValues.ANUAL_PIX;
+        }
+
         SBQQ__Quote__c quote = new SBQQ__Quote__c();
         quote.SBQQ__Opportunity2__c = opp.Id;
         quote.SBQQ__Account__c = opp.Account.Id;
         quote.SBQQ__Primary__c = true;//
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.Forma_de_Pagamento__c = formaDePagamento;
+        quote.Recorrencia__c = recorrencia;
+        quote.Parcelamento__c = '1';
         if(persistir)
         {
             insert quote;

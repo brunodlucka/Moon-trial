@@ -30,6 +30,8 @@ public without sharing class PaginaAceiteController {
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
             if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
                 resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
+            } else if (paginaAceite.dadosPagamento.isTipoPIX()) {
+                resposta = new EnvioDadosPIXVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
             } else {
                 resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
             }
@@ -132,6 +134,9 @@ public without sharing class PaginaAceiteController {
             parametrosProcesso.codigoOperacao = this.dadosPagamento.codigoOperacao;
             parametrosProcesso.incrementaCodigoOptanteBradesco = false;
             parametrosProcesso.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
+
+            parametrosProcesso.recorrencia = this.dadosPagamento.recorrenciaConvertida();
+            parametrosProcesso.parcelamento = this.dadosPagamento.parcelamento;
 
             parametrosProcesso.quoteId = this.quoteId;
             parametrosProcesso.nome = this.dadosCadastrais.nome;
@@ -249,8 +254,23 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String agencia {get; set;}
         @AuraEnabled public String dataVencimentoDebitoConta {get; set;}
         @AuraEnabled public String codigoOperacao {get; set;}
+        @AuraEnabled public String recorrencia { get; set; }
+        @AuraEnabled public String parcelamento { get; set; }
         
         public Boolean isTipoCartaoCredito() {return tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO;}
+        public Boolean isTipoPIX() { return tipoPagamento == OpportunityPickListsValues.PIX; }
+
+        public String recorrenciaConvertida() {
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO) {
+                return OpportunityPickListsValues.ANUAL_CARTAO_CREDITO;
+            } 
+
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.PIX) {
+                return OpportunityPickListsValues.ANUAL_PIX;
+            }
+
+            return recorrencia;
+        }
     }
 
     public class RespostaDTO {

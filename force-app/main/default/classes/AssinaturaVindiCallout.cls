@@ -145,6 +145,7 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         public Subscription subscription { get; set; }
         public Period period { get; set; }
         public List<Error> errors { get; set; }
+        public Bill bill { get; set; }
 
         public String obterIdDoPeriodo () {
             return period.obterId();
@@ -174,7 +175,8 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
     public void converterDa (SBQQ__Quote__c quote, Account conta) {
       PaymentProfile payment_profile = new PaymentProfile();
-      if(quote.SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c == null) {
+      if((quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO && 
+          quote.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO) || quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.PIX) {
         payment_profile = null;
       }else {
         payment_profile.id = quote.SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c;
@@ -184,12 +186,16 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       this.plan_id = ConfiguracaoEmpresaUtils.obterPlanIdVindi();
 
       if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO) {
-        this.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE;
+        if (quote.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO) { this.payment_method_code = VindiUtils.CASH_CODE; }
+        else { this.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE; }
         this.start_at = '';//Enviado Nulo quando Cartão de Credito
       }else if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA) {
         this.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(quote.SBQQ__Opportunity2__r.Banco__c);
         this.start_at = obterDataVencimento(quote);
-      }else{
+      } else if (quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.PIX) {
+        this.payment_method_code = VindiUtils.PIX_CODE;
+      }
+      else{
           this.payment_method_code = VindiUtils.BOLETO_CODE;
       }
 
@@ -205,12 +211,12 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
             List<Discount> listaDeDescontos = new List<Discount>();
 
             verificarTermoDaAssinaturaPadrao(quoteLine);
-            produto.cycles = (Integer)quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            produto.cycles = quoteLine.SBQQ__Quote__r.Recorrencia__c.contains('Anual') ? 1 : 12;
             produto.quantity = (Integer)quoteLine.SBQQ__Quantity__c;
             produto.product_id = Integer.valueOf(quoteLine.SBQQ__Product__r.IdVindi__c);
 
             //Campos do Pricing Schema:
-            preco.price = calcularPrecoDoProduto(quoteLine);
+            preco.price = calcularPrecoDoProduto(quoteLine, produto.cycles);
             preco.schema_type = 'per_unit'; 
             produto.pricing_schema = preco;
 
@@ -244,8 +250,8 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       }
     }
 
-    public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine) {
-      Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c);
+    public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine, Integer ciclos) {
+      Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / ciclos);
       return calcularPreco.setScale(2);
     }
 
@@ -365,5 +371,13 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         public String obterId () {
             return String.valueOf(id);
         }
+    }
+
+    public class Bill {
+        public List<Charge> charges { get; set; }
+    }
+
+    public class Charge {
+        public Integer id { get; set; }
     }
 }

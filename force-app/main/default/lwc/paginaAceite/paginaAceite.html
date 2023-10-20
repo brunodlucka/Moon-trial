@@ -130,9 +130,15 @@
             </lightning-accordion-section>
 
             <lightning-accordion-section name="Dados de Pagamento" label="Dados de Pagamento">
-                <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de Pagamento"
+                <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de pagamento"
                     options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
                 </lightning-radio-group>
+                <lightning-radio-group value={recorrenciaEscolhida} name="recorrencia" label={_lblPaginaAceiteCampoRecorrencia}
+                    options={recorrencias} required type="radio" onchange={alterarRecorrenciaHandle} class="radioRecorrencia">
+                </lightning-radio-group>      
+                <lightning-combobox name="parcelamento" label={_lblPaginaAceiteCampoParcelamento} value={parcelamentoEscolhido} options={parcelamentoOpcoes} 
+                    onchange={alterarParcelamentoHandleChange} class="dados-pagamento-iten-small comboParcelamento" required>
+                </lightning-combobox>                                    
                 <div class="dados-pagamento" if:true={mostrarTelaPagamentoCartao}>
                     <lightning-input class="dados-pagamento-iten-large" type="text" name="nomeTitularCartao"
                         placeholder="como está impresso no cartão" label="Nome e sobrenome do titular"
