@@ -8,6 +8,8 @@
 		<members>CriarAssinaturaVindiUseCase</members>
 		<members>CriarAssinaturaVindiUseCaseTest</members>
 		<members>EnvioDadosBancarioVindiUseCase</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
 		<members>EnvioDadosPIXVindiUseCase</members>
 		<members>EnvioDadosPIXVindiUseCaseTest</members>
 		<members>OpportunityPickListsValues</members>
