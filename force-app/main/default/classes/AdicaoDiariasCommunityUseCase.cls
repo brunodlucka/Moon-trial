@@ -103,6 +103,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         opp.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         opp.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO_DIARIAS;
         opp.StageName = OpportunityPickListsValues.NEGOCIACAO;
+        opp.CiclosDePagamento__c = this.input.ciclosPagamento;
         return (Opportunity)this.oppRepo.cadastrar(opp);
     }
 

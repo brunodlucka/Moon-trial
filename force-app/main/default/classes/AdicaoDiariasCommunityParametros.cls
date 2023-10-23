@@ -4,4 +4,5 @@ global class AdicaoDiariasCommunityParametros {
     global String quantidadeDiariasContratadas {get; set;}
     global String assinaturaId {get; set;}
     global String pricebookId {get; set;}
+    global decimal ciclosPagamento {get; set;}
 }
