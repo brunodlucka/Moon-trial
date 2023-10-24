@@ -1,11 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>59.0</apiVersion>
+    <choices>
+        <name>escolha_AdicaoCiclosReduzidos</name>
+        <choiceText>Ciclos reduzidos</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ciclos reduzidos</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>escolha_AdicaoPadrao</name>
+        <choiceText>Padrão</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Padrão</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>escolha_DuasParcelas</name>
+        <choiceText>2</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>2</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>escolha_TresParcelas</name>
+        <choiceText>3</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>3</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>escolha_UmaParcela</name>
+        <choiceText>1</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>1</stringValue>
+        </value>
+    </choices>
+    <constants>
+        <name>cons_NomeDoFluxo</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Adição de diárias v3</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>cons_NomeDoProcesso</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>adição de diárias</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>decisao_TipoAdicaoEscolhido</name>
+        <label>Tipo de adição escolhido</label>
+        <locationX>182</locationX>
+        <locationY>1106</locationY>
+        <defaultConnector>
+            <targetReference>tela_IndiqueQuantDeParcelas</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Ciclos reduzidos</defaultConnectorLabel>
+        <rules>
+            <name>padrao_decisao_TipoAdicaoEscolhido</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Padrão</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
+            </connector>
+            <label>Padrão</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>182</locationX>
-        <locationY>2078</locationY>
+        <locationY>2162</locationY>
         <defaultConnector>
             <targetReference>Tela_Adicao_concluida_com_sucesso</targetReference>
         </defaultConnector>
@@ -26,6 +105,8 @@
             <label>Não</label>
         </rules>
     </decisions>
+    <description>20/10/2023 - Léo Araujo
+Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</description>
     <environments>Default</environments>
     <formulas>
         <name>Data_de_fechamento_da_oportunidade</name>
@@ -36,6 +117,18 @@
         <name>Data_inicial_da_cotacao</name>
         <dataType>Date</dataType>
         <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <name>formula_CiclosDePagamento</name>
+        <dataType>Number</dataType>
+        <expression>IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&quot;, 12, VALUE({!var_QuantDeParcelas_tela_IndiqueQuantDeParcelas}))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>formula_ValorMensalCiclosReduzidos</name>
+        <dataType>Currency</dataType>
+        <expression>{!Valor_total_da_oportunidade_criada_no_flow}/VALUE({!var_QuantDeParcelas_tela_IndiqueQuantDeParcelas})</expression>
+        <scale>2</scale>
     </formulas>
     <formulas>
         <name>Valor_total_da_oportunidade_criada_no_flow</name>
@@ -74,13 +167,13 @@
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
         <locationX>182</locationX>
-        <locationY>1478</locationY>
+        <locationY>1622</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_linha_de_cotacao_relacionada</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Tela_Erro_ao_criar_cotacao</targetReference>
+            <targetReference>subfluxo_CriarLog2</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>SBQQ__Opportunity2__c</field>
@@ -118,13 +211,13 @@
         <name>Criar_linha_de_cotacao_relacionada</name>
         <label>Criar linha de cotação relacionada</label>
         <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationY>1730</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Atualizar_status_da_cotacao</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Tela_Erro_ao_adicionar_produtos</targetReference>
+            <targetReference>subfluxo_CriarLog3</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>SBQQ__Product__c</field>
@@ -150,13 +243,13 @@
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
         <locationX>182</locationX>
-        <locationY>1358</locationY>
+        <locationY>1514</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_cotacao</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Tela_Erro_ao_criar_oportunidade</targetReference>
+            <targetReference>subfluxo_CriarLog1</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>AccountId</field>
@@ -174,6 +267,12 @@
             <field>Carencia__c</field>
             <value>
                 <elementReference>Obter_oportunidade_de_adesao.Carencia__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CiclosDePagamento__c</field>
+            <value>
+                <elementReference>formula_CiclosDePagamento</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -226,59 +325,11 @@
         </inputAssignments>
         <object>Opportunity</object>
     </recordCreates>
-    <recordDeletes>
-        <name>Excluir_cotacao</name>
-        <label>Excluir cotação</label>
-        <locationX>578</locationX>
-        <locationY>1838</locationY>
-        <connector>
-            <targetReference>Excluir_oportunidade</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_cotacao_criada</elementReference>
-            </value>
-        </filters>
-        <object>SBQQ__Quote__c</object>
-    </recordDeletes>
-    <recordDeletes>
-        <name>Excluir_oportunidade</name>
-        <label>Excluir oportunidade</label>
-        <locationX>578</locationX>
-        <locationY>1958</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_oportunidade_criada</elementReference>
-            </value>
-        </filters>
-        <object>Opportunity</object>
-    </recordDeletes>
-    <recordDeletes>
-        <name>Excluir_Oportunidade_0</name>
-        <label>Excluir Oportunidade</label>
-        <locationX>842</locationX>
-        <locationY>1718</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_oportunidade_criada</elementReference>
-            </value>
-        </filters>
-        <object>Opportunity</object>
-    </recordDeletes>
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
         <locationX>182</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_contato_principal</targetReference>
@@ -299,7 +350,7 @@
         <name>Obter_conta</name>
         <label>Obter conta</label>
         <locationX>182</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_caso</targetReference>
@@ -320,7 +371,7 @@
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
         <locationX>182</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_contrato_pai</targetReference>
@@ -348,7 +399,7 @@
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
         <locationX>182</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_oportunidade_de_adesao</targetReference>
@@ -376,7 +427,7 @@
         <name>Obter_oportunidade_criada_no_flow</name>
         <label>Obter oportunidade criada no flow</label>
         <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationY>1946</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
@@ -397,7 +448,7 @@
         <name>Obter_oportunidade_de_adesao</name>
         <label>Obter oportunidade de adesão</label>
         <locationX>182</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_pricebook</targetReference>
@@ -425,14 +476,11 @@
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
         <locationX>182</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_produto</targetReference>
         </connector>
-        <faultConnector>
-            <targetReference>Tela_Erro_ao_procurar_catalogo_de_precos</targetReference>
-        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>IsStandard</field>
@@ -451,7 +499,7 @@
         <name>Obter_produto</name>
         <label>Obter produto</label>
         <locationX>182</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_valor_do_produto</targetReference>
@@ -472,10 +520,10 @@
         <name>Obter_valor_do_produto</name>
         <label>Obter valor do produto</label>
         <locationX>182</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
+            <targetReference>tela_IndiqueTipoAdicaoDeDiarias</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -495,10 +543,13 @@
         <name>Atualizar_status_da_cotacao</name>
         <label>Atualizar status da cotação</label>
         <locationX>182</locationX>
-        <locationY>1718</locationY>
+        <locationY>1838</locationY>
         <connector>
             <targetReference>Obter_oportunidade_criada_no_flow</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog4</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -531,10 +582,13 @@
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
         <locationX>182</locationX>
-        <locationY>1958</locationY>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog5</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -551,11 +605,12 @@
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Tela_Adicao_concluida_com_sucesso</name>
         <label>Adição concluída com sucesso</label>
         <locationX>314</locationX>
-        <locationY>2198</locationY>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -572,7 +627,7 @@
         <name>Tela_Confirmar_adicao</name>
         <label>Confirmar adição</label>
         <locationX>182</locationX>
-        <locationY>1238</locationY>
+        <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -582,7 +637,7 @@
         </connector>
         <fields>
             <name>Texto_Confirmar_adicao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para salvar as alterações, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -592,8 +647,8 @@
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>182</locationX>
-        <locationY>1118</locationY>
+        <locationX>50</locationX>
+        <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -609,7 +664,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>MsgmProdutoContratado</name>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Plano:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{!Obter_produto.Name}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Obter_produto.Name}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -625,7 +680,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>MsgQtdDiarias</name>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Qtd. Diárias:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{!Quantidade_de_diarias_adicionadas}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Quantidade_de_diarias_adicionadas}﻿&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -641,7 +696,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>MsgmCiclo</name>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Ciclo:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;0/12&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de parcelas:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;12&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -661,6 +716,11 @@
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section2_Column1</name>
                 <fieldType>Region</fieldType>
+                <fields>
+                    <name>msgmValorTotal</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Valor_total_da_oportunidade_criada_no_flow}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -674,7 +734,7 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>msgmValorMensal</name>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Valor Mensal:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{!ValorMensalOportunidade}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!ValorMensalOportunidade}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -688,10 +748,100 @@
             <fields>
                 <name>Tela_Dados_da_nova_contratacao_Section2_Column3</name>
                 <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>tela_IndiqueQuantDeParcelas</name>
+        <label>Indique a quantidade de parcelas</label>
+        <locationX>314</locationX>
+        <locationY>1214</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>Tela_Confirmar_adicao</targetReference>
+        </connector>
+        <fields>
+            <name>txt_IndiqueQuantDeParcelas_tela_IndiqueQuantDeParcelas</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique abaixo em quantas vezes o cliente gostaria que o valor total da adição de diárias seja dividido. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Note que o valor mensal será alterado automaticamente em decorrência da quantidade de parcelas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>tela_IndiqueQuantDeParcelas_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_IndiqueQuantDeParcelas_Section1_Column1</name>
+                <fieldType>Region</fieldType>
                 <fields>
-                    <name>msgmValorTotal</name>
-                    <fieldText>&lt;p&gt;&lt;b&gt;Valor Total:&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{!Valor_total_da_oportunidade_criada_no_flow}&lt;/p&gt;</fieldText>
+                    <name>txt_Plano_tela_IndiqueQuantDeParcelas</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Obter_produto.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>txt_ValorTotal_tela_IndiqueQuantDeParcelas</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Valor_total_da_oportunidade_criada_no_flow}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueQuantDeParcelas_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txt_QuantDeDiarias_tela_IndiqueQuantDeParcelas</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Quantidade_de_diarias_adicionadas}﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>txt_ValorMensal_tela_IndiqueQuantDeParcelas</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;R$ {!formula_ValorMensalCiclosReduzidos}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueQuantDeParcelas_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txt_QuantDeParcelas_tela_IndiqueQuantDeParcelas</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de parcelas:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>var_QuantDeParcelas_tela_IndiqueQuantDeParcelas</name>
+                    <choiceReferences>escolha_UmaParcela</choiceReferences>
+                    <choiceReferences>escolha_DuasParcelas</choiceReferences>
+                    <choiceReferences>escolha_TresParcelas</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultSelectedChoiceReference>escolha_TresParcelas</defaultSelectedChoiceReference>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -709,76 +859,73 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_Erro_ao_adicionar_produtos</name>
-        <label>Erro ao adicionar produtos</label>
-        <locationX>578</locationX>
-        <locationY>1718</locationY>
-        <allowBack>false</allowBack>
+        <name>tela_IndiqueTipoAdicaoDeDiarias</name>
+        <label>Indique o tipo da adição de diárias</label>
+        <locationX>182</locationX>
+        <locationY>998</locationY>
+        <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Excluir_cotacao</targetReference>
+            <targetReference>decisao_TipoAdicaoEscolhido</targetReference>
         </connector>
         <fields>
-            <name>MsgmErroAdicionarProduto</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível adicionar &quot;{!Obter_produto.Name}&quot; à nova cotação. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>txt_IndiqueTipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique abaixo o tipo de adição de diárias que o cliente gostaria de contratar:&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_criar_cotacao</name>
-        <label>Erro ao criar cotação</label>
-        <locationX>842</locationX>
-        <locationY>1598</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Excluir_Oportunidade_0</targetReference>
-        </connector>
         <fields>
-            <name>msgmErroCriarCotacao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível criar uma nova cotação. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
+            <name>tela_IndiqueTipoAdicaoDeDiarias_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_IndiqueTipoAdicaoDeDiarias_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>5</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueTipoAdicaoDeDiarias_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias</name>
+                    <choiceReferences>escolha_AdicaoPadrao</choiceReferences>
+                    <choiceReferences>escolha_AdicaoCiclosReduzidos</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultSelectedChoiceReference>escolha_AdicaoPadrao</defaultSelectedChoiceReference>
+                    <fieldText>Tipo:</fieldText>
+                    <fieldType>RadioButtons</fieldType>
+                    <helpText>&lt;p&gt;&lt;strong&gt;Padrão:&lt;/strong&gt; modelo tradicional de contratação, onde a assinatura é paga em 12 parcelas mensais e, ao final de sua vigência, é renovada automaticamente.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Ciclos reduzidos:&lt;/strong&gt; novo modelo de contratação, onde a assinatura é paga em até 3 parcelas mensais e, ao final se sua vigência, não é renovada automaticamente.&lt;/p&gt;</helpText>
+                    <isRequired>true</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>2</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueTipoAdicaoDeDiarias_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>5</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_criar_oportunidade</name>
-        <label>Erro ao criar oportunidade</label>
-        <locationX>1106</locationX>
-        <locationY>1478</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>msgmErroCriarOportunidade</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível criar uma nova oportunidade. Por favor, contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>Tela_Erro_ao_procurar_catalogo_de_precos</name>
-        <label>Erro ao procurar catálogo de preços</label>
-        <locationX>1370</locationX>
-        <locationY>878</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>MsgmErroCatalogoPreco</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Ocorreu um erro inesperado. Não foi possível encontrar um catálogo de preços padrão ativo. Por favor, ative um catálogo de preços ou contacte o Administrador do Sistema.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -786,7 +933,7 @@
         <name>Tela_Solicitacao_de_adicao_criada_com_sucesso</name>
         <label>Solicitação de adição criada com sucesso</label>
         <locationX>50</locationX>
-        <locationY>2198</locationY>
+        <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -807,6 +954,161 @@
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>subfluxo_CriarLog1</name>
+        <label>Criar log</label>
+        <locationX>1634</locationX>
+        <locationY>1622</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog2</name>
+        <label>Criar log</label>
+        <locationX>1370</locationX>
+        <locationY>1730</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog3</name>
+        <label>Criar log</label>
+        <locationX>1106</locationX>
+        <locationY>1838</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog4</name>
+        <label>Criar log</label>
+        <locationX>842</locationX>
+        <locationY>1946</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog5</name>
+        <label>Criar log</label>
+        <locationX>578</locationX>
+        <locationY>2162</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>Id_da_conta</name>
         <dataType>String</dataType>
