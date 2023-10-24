@@ -191,7 +191,8 @@ public class AccountRepository extends AbstractRepository {
                                 LastModifiedDate,
                                 Type,
                                 Extensao__c,
-                                Id_Assinatura_Vindi__c
+                                Id_Assinatura_Vindi__c,
+                                (SELECT Id FROM Contacts WHERE RecordType.DeveloperName = 'Principal' LIMIT 1)
         FROM Account
         WHERE Type !=: AccountPickListsValues.EX_CLIENTE AND Id_Vindi__c =: idVindi];
 

@@ -14,6 +14,7 @@ public class WebHookActionFactory {
          action.put(WebHookEventType.CHARGE_REJECTED, WebHookCobrancaRejeitadaUseCase.class);
          action.put(WebHookEventType.BILL_PAID, WebHookFaturaPagaUseCase.class);
          action.put(WebHookEventType.BILL_CANCELLED, WebHookFaturaCanceladaFactoryUseCase.class);
+         action.put(WebHookEventType.CHARGE_CANCELED, WebHookCobrancaCanceladaUseCase.class);
     }
 
     public WebHookActionFactory(String eventType) {
