@@ -10,6 +10,7 @@
 		<members>ProdutoAssinaturaVindiCalloutTest</members>
 		<members>QuoteLineRepository</members>
 		<members>QuoteLineRepositoryTest</members>
+		<members>TestUtils</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
