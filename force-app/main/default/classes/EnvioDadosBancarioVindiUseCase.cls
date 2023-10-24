@@ -58,16 +58,20 @@ public virtual class EnvioDadosBancarioVindiUseCase {
     protected virtual void atualizarObjetosObrigatorios() {
         this.accountRepo.atualizar(this.account);
         if(this.contact != null) {this.contactRepo.atualizar(this.contact);}
-        this.clienteVindiCallout.salvarLogs(this.quote);
-        this.perfilPagamentoCallOut.salvarLogs(this.quote);
+        this.clienteVindiCallout.salvarLogs(this.account.Id);
+        this.perfilPagamentoCallOut.salvarLogs(this.account.Id);
     }
 
     protected virtual void atualizarInformacoesDePagamento(String formaPagamento, String IdVindiPerfilPagamento) {
         opportunity.Forma_de_Pagamento__c = formaPagamento;
         opportunity.IdVindiPerfilPagamento__c = IdVindiPerfilPagamento;
+        opportunity.Recorrencia__c = this.parametrosProcesso.recorrencia;
+        opportunity.Parcelamento__c = this.parametrosProcesso.parcelamento;
         alterarFaseOportunidade();
         quote.Forma_de_Pagamento__c = formaPagamento;
         quote.Dados_Pagamento_Enviado_a_Vindi__c = true;
+        quote.Recorrencia__c = this.parametrosProcesso.recorrencia;
+        quote.Parcelamento__c = this.parametrosProcesso.parcelamento;
         quoteRepo.atualizar(quote);
      }
     
@@ -152,6 +156,9 @@ public virtual class EnvioDadosBancarioVindiUseCase {
         public Boolean incrementaCodigoOptanteBradesco { get; set; }
         public CodigoOptanteBradescoUseCase codigoOptanteBradescoUseCase { get; set; }
         /*Débito Conta */
+
+        public String recorrencia { get; set; }
+        public String parcelamento { get; set; }
 
         public String quoteId {get; set;}
         

@@ -1,12 +1,66 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
-		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
+		<members>AssinaturaVindiCallout</members>
+		<members>AssinaturaVindiCalloutTest</members>
+		<members>ClienteVindiCallout</members>
+		<members>ClienteVindiCalloutTest</members>
+		<members>CriarAssinaturaVindiUseCase</members>
+		<members>CriarAssinaturaVindiUseCaseTest</members>
+		<members>EnvioDadosBancarioVindiUseCase</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
+		<members>EnvioDadosPIXVindiUseCase</members>
+		<members>EnvioDadosPIXVindiUseCaseTest</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
+		<members>PaginaAceiteController</members>
+		<members>PaginaAceiteControllerTest</members>
+		<members>PerfilPagamentoVindiCallOut</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
 		<members>TestUtils</members>
+		<members>VindiUtils</members>
+		<members>VindiUtilsTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Contrato_Pai__c.Forma_Pagamento__c</members>
+		<members>Opportunity.Forma_de_Pagamento__c</members>
+		<members>Opportunity.Parcelamento__c</members>
+		<members>Opportunity.Recorrencia__c</members>
+		<members>SBQQ__Quote__c.Forma_de_Pagamento__c</members>
+		<members>SBQQ__Quote__c.Parcelamento__c</members>
+		<members>SBQQ__Quote__c.Recorrencia__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>lblPaginaAceiteCampoParcelamento</members>
+		<members>lblPaginaAceiteCampoRecorrencia</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Forma_de_Pagamento</members>
+		<name>GlobalValueSet</name>
+	</types>
+	<types>
+		<members>Opportunity-Layout de página - Oportunidade - Administrador</members>
+		<members>Opportunity-Layout de página - Oportunidade - Analista de crédito e Financeiro</members>
+		<members>Opportunity-Layout de página - Oportunidade - Geral</members>
+		<members>Opportunity-Layout de página - Oportunidade - Renovação - Padrão</members>
+		<members>SBQQ__Quote__c-Layout de página - Cotação - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>paginaAceite</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
 </Package>

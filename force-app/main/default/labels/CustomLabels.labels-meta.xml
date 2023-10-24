@@ -1,51 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgExtratoFinanceiroDatasInvalidas</fullName>
-        <categories>Extrato financeiro</categories>
+        <fullName>lblPaginaAceiteCampoParcelamento</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem quando o período inicial for maior que o final no LWC extratoFinanceiro</shortDescription>
-        <value>O período inicial não pode ser maior que o período final.</value>
+        <shortDescription>Rótulo do campo de Parcelamento da página de aceite</shortDescription>
+        <value>Parcelamento</value>
     </labels>
     <labels>
-        <fullName>msgExtratoFinanceiroEnviadoPorEmail</fullName>
-        <categories>Extrato financeiro</categories>
+        <fullName>lblPaginaAceiteCampoRecorrencia</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem quando for bem-sucedido o envio por e-mail do extrato financeiro</shortDescription>
-        <value>Extrato financeiro enviado com sucesso para o email cadastrado na conta.</value>
-    </labels>
-    <labels>
-        <fullName>msgExtratoFinanceiroEscolherDataFim</fullName>
-        <categories>Extrato financeiro</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem quando o período final estiver vazio no LWC extratoFinanceiro</shortDescription>
-        <value>Escolha um período final.</value>
-    </labels>
-    <labels>
-        <fullName>msgExtratoFinanceiroEscolherDataInicio</fullName>
-        <categories>Extrato financeiro</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem quando o período inicial estiver vazio no LWC extratoFinanceiro</shortDescription>
-        <value>Escolha um período inicial.</value>
-    </labels>
-    <labels>
-        <fullName>msgExtratoFinanceiroFaturasNaoEncontradas</fullName>
-        <categories>Extrato financeiro</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem quando não houver faturas encontradas na consulta do extrato financeiro</shortDescription>
-        <value>Não foram encontradas faturas para o período escolhido.</value>
-    </labels>
-    <labels>
-        <fullName>msgExtratoFinanceiroPdfGerado</fullName>
-        <categories>Extrato financeiro</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Mensagem quando for bem-sucedido a geração do PDF do extrato financeiro</shortDescription>
-        <value>Extrato financeiro gerado com sucesso.</value>
+        <shortDescription>Rótulo do campo de Recorrência da página de aceite</shortDescription>
+        <value>Recorrência</value>
     </labels>
 </CustomLabels>

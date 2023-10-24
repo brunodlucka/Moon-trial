@@ -1,5 +1,6 @@
 public class CriarAssinaturaVindiUseCase {
     private AssinaturaVindiCallout assinaturaCallout;
+    private CobrancaVindiCallout cobrancaCallout;
     private Account conta;
     private SBQQ__Quote__c quote;
 	private AssinaturaVindiCallout.SubscriptionResponse subscriptionResponse;
@@ -11,11 +12,13 @@ public class CriarAssinaturaVindiUseCase {
         this.quote = quote;
         this.conta = conta;
         this.assinaturaCallout = new AssinaturaVindiCallout(log);
+        this.cobrancaCallout = new CobrancaVindiCallout(log);
         this.contratoPaiRepo = new ContratoPaiRepository();
     }
 
     public AssinaturaVindiCallout.SubscriptionResponse iniciar() {
         this.subscriptionResponse = assinaturaCallout.cadastrar(this.quote, this.conta);
+        reemitirCobrancaCartaoDeCreditoAnual();
         return subscriptionResponse;
     }
     
@@ -48,5 +51,18 @@ public class CriarAssinaturaVindiUseCase {
             	this.contratoPaiRepo.atualizar(contratoPai);    
             }
        }
+    }
+
+    public void reemitirCobrancaCartaoDeCreditoAnual() {
+        if (this.subscriptionResponse.criouAssinaturaComSucesso()) {
+            if (this.quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.CARTAO_CREDITO && 
+                this.quote.Recorrencia__c == OpportunityPickListsValues.ANUAL_CARTAO_CREDITO) {
+                    CobrancaVindiCallout.Charge charge = new CobrancaVindiCallout.Charge();
+                    charge.payment_method_code = VindiUtils.CARTAO_CREDITO_CODE;
+                    charge.installments = Integer.valueOf(this.quote.Parcelamento__c);
+                    String idChargeRetornado = String.valueOf(this.subscriptionResponse?.bill?.charges[0]?.id);
+                    this.cobrancaCallout.reemitirCobranca(charge, idChargeRetornado);
+            }
+        }
     }
 }

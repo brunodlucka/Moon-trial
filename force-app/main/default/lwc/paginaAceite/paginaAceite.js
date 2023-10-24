@@ -20,6 +20,9 @@ import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisp
 import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
+import lblPaginaAceiteCampoRecorrencia from '@salesforce/label/c.lblPaginaAceiteCampoRecorrencia';
+import lblPaginaAceiteCampoParcelamento from '@salesforce/label/c.lblPaginaAceiteCampoParcelamento';
+
 
 import { loadScript } from 'lightning/platformResourceLoader';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -28,6 +31,9 @@ import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
 
 const CARTAO_CREDITO = "Cartão de Crédito";
 const DEBITO_CONTA = "Débito em Conta";
+const PIX = 'PIX';
+const CICLO_ANUAL = 'Anual';
+const CICLO_MENSAL = 'Mensal';
 
 const ITAU = "Itaú";
 const ITAU_VALUE = "itau";
@@ -48,9 +54,19 @@ export default class PaginaAceite extends LightningElement {
     quantidadeDigitosPorBancoMap = new Map();
     activeSections = ['Dados de Pagamento'];
 
+    recorrencias = [
+        { label: CICLO_ANUAL, value: CICLO_ANUAL },
+        { label: CICLO_MENSAL, value: CICLO_MENSAL }
+    ]
+
+    parcelamentoOpcoes = [
+        { label: '1', value: '1' }
+    ];
+
     tiposPagamento = [
         { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
-        { label: DEBITO_CONTA, value: DEBITO_CONTA }
+        { label: DEBITO_CONTA, value: DEBITO_CONTA },
+        { label: PIX, value: PIX }
     ]
 
     bancos = [
@@ -63,6 +79,8 @@ export default class PaginaAceite extends LightningElement {
     ]
 
     planoPagamentoEscolhido = CARTAO_CREDITO;
+    recorrenciaEscolhida = '';
+    parcelamentoEscolhido = '';
 
     @track _infoAssinatura = infoAssinatura;
     @track _renovacaoAssinatura = renovacaoAssinatura;
@@ -72,6 +90,8 @@ export default class PaginaAceite extends LightningElement {
     @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _txtArrependimento = txtArrependimento;
     @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
+    @track _lblPaginaAceiteCampoRecorrencia = lblPaginaAceiteCampoRecorrencia;
+    @track _lblPaginaAceiteCampoParcelamento = lblPaginaAceiteCampoParcelamento;
 
     @track dialogMessage;
     @track isDialogVisible;
@@ -191,13 +211,78 @@ export default class PaginaAceite extends LightningElement {
             this.mostrarTelaPagamentoDebito = false;
             this.limparDadosDePagamentoTipo(DEBITO_CONTA);
             this.dataVencimentoDebConta = '';
-        } else {
+        } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
             this.mostrarTelaPagamentoCartao = false;
             this.mostrarTelaPagamentoDebito = true;
             this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
             this.dataVencimentoDebConta = this.dataVencimentoMinima;
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = this.dataVencimentoDebConta;
+        } else { // PIX
+            this.mostrarTelaPagamentoCartao = false;
+            this.mostrarTelaPagamentoDebito = false;
+            this.limparDadosDePagamentoTipo(DEBITO_CONTA);
+            this.limparDadosDePagamentoTipo(CARTAO_CREDITO);
+            this.dataVencimentoDebConta = '';
         }
+
+        this.atualizarOpcoesDinamicasTipoPagamento();
+    }
+
+    atualizarOpcoesDinamicasTipoPagamento() {
+        this.parcelamentoEscolhido = '';
+
+        if (this.planoPagamentoEscolhido == CARTAO_CREDITO) {
+            this.recorrencias = [
+                { label: CICLO_ANUAL, value: CICLO_ANUAL },
+                { label: CICLO_MENSAL, value: CICLO_MENSAL }
+            ]
+
+            if (this.recorrenciaEscolhida == 'Anual') {
+                this.parcelamentoOpcoes = [
+                    { label: '1', value: '1' },
+                    { label: '2', value: '2' },
+                    { label: '3', value: '3' },
+                    { label: '4', value: '4' },
+                    { label: '5', value: '5' },
+                    { label: '6', value: '6' },
+                    { label: '7', value: '7' },
+                    { label: '8', value: '8' },
+                    { label: '9', value: '9' },
+                    { label: '10', value: '10' },
+                    { label: '11', value: '11' },
+                    { label: '12', value: '12' }
+                ];                
+            } else {
+                this.parcelamentoOpcoes = [
+                    { label: '1', value: '1' }
+                ];
+            }
+        } else if (this.planoPagamentoEscolhido == DEBITO_CONTA) {
+            this.recorrencias = [
+                { label: CICLO_MENSAL, value: CICLO_MENSAL }
+            ]
+
+            this.parcelamentoOpcoes = [
+                { label: '1', value: '1' }
+            ];
+        } else if (this.planoPagamentoEscolhido == PIX) {
+            this.recorrencias = [
+                { label: CICLO_ANUAL, value: CICLO_ANUAL }
+            ]
+
+            this.parcelamentoOpcoes = [
+                { label: '1', value: '1' }
+            ];
+        }
+    }
+
+    alterarRecorrenciaHandle(event) {
+        this.recorrenciaEscolhida = event.detail.value;
+        this.atualizarOpcoesDinamicasTipoPagamento();
+    }
+
+    alterarParcelamentoHandleChange(event) {
+        this.parcelamentoEscolhido = event.detail.value;
     }
 
     alterarBancoHandle(event) {
@@ -325,6 +410,9 @@ export default class PaginaAceite extends LightningElement {
     }  
 
     enviarDados() {
+        this.dadosPagina.dadosPagamento.recorrencia = this.recorrenciaEscolhida;
+        this.dadosPagina.dadosPagamento.parcelamento = this.parcelamentoEscolhido;
+
         this.spinner.mostrarSpinner = true;
         enviarDadosBancarios({ paginaAceite: this.dadosPagina })
             .then(response => {
@@ -409,7 +497,7 @@ export default class PaginaAceite extends LightningElement {
 
     validarPreenchimentoDosCampos() {
         let camposObrigatoriosPreenchidos = true;
-        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, input');
+        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, input, lightning-radio-group');
         elements.forEach(element => {
             if (!element.checkValidity()) {
                 element.reportValidity();
