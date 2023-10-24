@@ -10,6 +10,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
     AssetRepository diariaRepo;
     ContratoPaiRepository contratoPaiRepo;
     PricebookEntryRepository pricebookEntryRepository;
+    OpportunityRepository opportunityRepository;
     ParcelaSAPCallout parcelaSAPCallout;
     Log log;
     Account conta;
@@ -29,6 +30,7 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
         this.contratoPaiRepo = new ContratoPaiRepository();
         this.pricebookEntryRepository = new PricebookEntryRepository();
+        this.opportunityRepository = new opportunityRepository();
     }
 
     public void iniciar() {
@@ -70,8 +72,15 @@ public class GerarTaxaDeVerificacaoSAPUseCase {
         Set<Id> linhaDeCotacaoId = new Set<Id>();
         linhaDeCotacaoId.add(linha.Id);
         List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
-        parcela.DocDate = !assinaturas.isEmpty() ? CSUtils.formatDate(assinaturas[0].SBQQ__StartDate__c, 'yyyy-MM-dd') : null;
+        
+        if(!assinaturas.isEmpty()) {
+            
+            Opportunity oportunidadeAssinatura = opportunityRepository.obterPorAssinatura(assinaturas[0].Id);
+            parcela.DocDate = oportunidadeAssinatura != null ? CSUtils.formatDate(oportunidadeAssinatura.CreatedDate.date(), 'yyyy-MM-dd') : null;
 
+        }
+        
+        
         parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
         parcela.NumAtCard = contrato.ContractNumber;
         parcela.SequenceCode = SEQUENCECODE;

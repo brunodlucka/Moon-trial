@@ -1002,7 +1002,9 @@ public without sharing class TestUtils {
                 DocEntry_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum__c,
-                SBQQ__NetPrice__c
+                SBQQ__NetPrice__c,
+                SBQQ__ListTotal__c,
+                SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1182,6 +1184,7 @@ public without sharing class TestUtils {
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
                         SBQQ__Product__r.Control_Account__c,
+                        SBQQ__Product__r.IdSAP__c,
                         Status__c,
                 		Multa__c,
                         SBQQ__ListPrice__c,
@@ -1210,6 +1213,7 @@ public without sharing class TestUtils {
                         SBQQ__Contract__r.Meses_de_congelamento__c,
                         SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                         SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                        SBQQ__Contract__r.ContractNumber,
                         SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c
                 FROM SBQQ__Subscription__c LIMIT 1];
     }
@@ -1263,7 +1267,8 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c
+                        Banco__c,
+                        Account.Id
                 FROM Opportunity LIMIT 1];
     }
 
