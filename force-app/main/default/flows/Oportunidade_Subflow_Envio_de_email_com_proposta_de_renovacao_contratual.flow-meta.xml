@@ -153,10 +153,10 @@
             <name>sim</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>oportunidade.Tipo_da_Oportunidade__c</leftValueReference>
+                <leftValueReference>oportunidade.SBQQ__Renewal__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Renovação</stringValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -190,7 +190,6 @@
         <scale>2</scale>
     </formulas>
     <interviewLabel>Oportunidade - Subflow - Envio de email com proposta de renovação contratual {!$Flow.CurrentDateTime}</interviewLabel>
-    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Oportunidade - Subflow - Envio de email com proposta de renovação contratual</label>
     <loops>
         <name>Percorrer_assinaturas_de_renovacao</name>
