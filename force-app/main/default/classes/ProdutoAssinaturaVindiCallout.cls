@@ -182,8 +182,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
             Discount desconto = new Discount();
             List<Discount> listaDeDescontos = new List<Discount>();
 
-            verificarTermoDaAssinaturaPadrao(quoteLine);
-            cycles = (Integer)quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            cycles = (Integer)quoteLine.CiclosDePagamento__c;
             quantity = (Integer)quoteLine.SBQQ__Quantity__c;
             product_id = Integer.valueOf(quoteLine.SBQQ__Product__r.IdVindi__c);
             subscription_id = Integer.valueOf(assinaturaVindiId);
@@ -196,7 +195,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
             //Campos do desconto:
             if(quoteLine.SBQQ__TotalDiscountAmount__c !=null) {
               desconto.amount = calcularDesconto(quoteLine);
-              desconto.cycles = (Integer) quoteLine.SBQQ__DefaultSubscriptionTerm__c ;
+              desconto.cycles = (Integer) quoteLine.CiclosDePagamento__c ;
               desconto.discount_type ='amount';
               listaDeDescontos.add(desconto);
 
@@ -207,20 +206,14 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
           return  this;
         }
 
-        public void verificarTermoDaAssinaturaPadrao(SBQQ__QuoteLine__c quoteLine) {
-            if(quoteLine.SBQQ__DefaultSubscriptionTerm__c == null) {
-                quoteLine.SBQQ__DefaultSubscriptionTerm__c = 1;
-            }
-        }
-
         public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine) {
-            Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c);
+            Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.CiclosDePagamento__c);
 
             return calcularPreco.setScale(2);
         }
 
         public Decimal calcularDesconto(SBQQ__QuoteLine__c quoteLine) {
-            Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.CiclosDePagamento__c;
 
             return calcularDesconto.setScale(2);
         }

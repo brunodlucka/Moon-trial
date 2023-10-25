@@ -988,6 +988,7 @@ public without sharing class TestUtils {
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
                 SBQQ__NetPrice__c,
+                CiclosDePagamento__c,
                 Ciclos_totais_Legado__c,
                 Ciclos_passado_Legado__c,
                 Ciclos_criados_Vindi__c
