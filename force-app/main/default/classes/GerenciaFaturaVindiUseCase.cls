@@ -140,11 +140,11 @@ public class GerenciaFaturaVindiUseCase {
         });
     }
 
-
     public void salvarLogs () {
         this.faturaVindiCallout.salvarLogs();
         this.cobrancaVindiCallOut.salvarLogs();
     }
+
     public static Map <String, String> nomeAssinaturaMap = new Map <String, String>();
     public static Map <String, Integer> productItemCicloAtualMap = new Map <String, Integer>();
     public static Map <String, Integer> productItemCicloTotalMap = new Map <String, Integer>();
@@ -157,23 +157,11 @@ public class GerenciaFaturaVindiUseCase {
         }
 
         public void converterDa(FaturaVindiCallout.BillResponse billResponse) {
-            List <SBQQ__Subscription__c> assinaturaList = [SELECT Name, SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c  FROM SBQQ__Subscription__c  WHERE SBQQ__Contract__r.Account.Id_Vindi__c =: String.valueOf(billResponse.bills[0].customer.id)];
-            
-            for(SBQQ__Subscription__c assinatura : assinaturaList){
-                nomeAssinaturaMap.put(assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c, assinatura.Name);
-            }
+            String idClienteVindi = String.valueOf(billResponse.bills[0].customer.id);
 
-            AssinaturaVindiCallout assinaturaVindiCallout = new AssinaturaVindiCallout();
-            assinaturaVindiCallout.SubscriptionResponse subscriptionResponse = new assinaturaVindiCallout.SubscriptionResponse();
-            subscriptionResponse = assinaturaVindiCallout.obterAssinaturaPorCustomer(String.valueOf(billResponse.bills[0].customer.id));
-            
-            for(assinaturaVindiCallout.Subscription sub : subscriptionResponse.Subscriptions){
-                for(assinaturaVindiCallout.ProductItem productItem : sub.product_items){
-                    productItemCicloAtualMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.uses));
-                    productItemCicloTotalMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.cycles));
-                }
-            }
-            
+            construirMapAssinaturaProductItem(idClienteVindi);
+            construirMapCicloAtualTotal(idClienteVindi);
+
             for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
@@ -230,11 +218,36 @@ public class GerenciaFaturaVindiUseCase {
 
         public String setValorParcela(String valorParcela) {
             String cents = valorParcela.SubstringAfter('.');
+            
             if(cents.length() == 1) {
                 cents = valorParcela.substringAfter('.') + '0';
             }
+            
             valorParcela = valorParcela.substringBefore('.');
+            
             return (valorParcela + ',' + cents);
+        }
+
+        public void construirMapCicloAtualTotal(String idClienteVindi){
+            AssinaturaVindiCallout assinaturaVindiCallout = new AssinaturaVindiCallout();
+            assinaturaVindiCallout.SubscriptionResponse subscriptionResponse = new assinaturaVindiCallout.SubscriptionResponse();
+            subscriptionResponse = assinaturaVindiCallout.obterAssinaturaPorCustomer(idClienteVindi);
+            
+            for(assinaturaVindiCallout.Subscription sub : subscriptionResponse.Subscriptions){
+                for(assinaturaVindiCallout.ProductItem productItem : sub.product_items){
+                    productItemCicloAtualMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.uses));
+                    productItemCicloTotalMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.cycles));
+                }
+            }
+        }
+
+        public void construirMapAssinaturaProductItem(String idClienteVindi){
+            SubscriptionRepository subscriptionRepository = new SubscriptionRepository();
+            List <SBQQ__Subscription__c> assinaturaList = subscriptionRepository.obterPorIdClienteVindi(idClienteVindi);
+            
+            for(SBQQ__Subscription__c assinatura : assinaturaList){
+                nomeAssinaturaMap.put(assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c, assinatura.Name);
+            }
         }
     }
 
@@ -296,6 +309,7 @@ public class GerenciaFaturaVindiUseCase {
                 
                 if(cicloAtual != null && Decimal.valueOf(billItem.amount) >= 0.00){
                     produto.cicloAtualTotal = cicloAtual + '/' + cicloTotal;
+                    
                     if(Integer.valueOf(cicloAtual) > 1){
                         productItemCicloAtualMap.put(billItem.product_item.id, productItemCicloAtualMap.get(billItem.product_item.id)-1);
                     }
@@ -310,10 +324,13 @@ public class GerenciaFaturaVindiUseCase {
 
         public String setValorProduto(String valorProduto) {
             String cents = valorProduto.SubstringAfter('.');
+            
             if(cents.length() == 1) {
                 cents = valorProduto.substringAfter('.') + '0';
             }
+           
             valorProduto = valorProduto.substringBefore('.');
+            
             return (valorProduto + ',' + cents);
         }
 
@@ -378,6 +395,7 @@ public class GerenciaFaturaVindiUseCase {
 
         public CobrancaDTO ocorreuExcecao() {
             this.ocorreuExcecao = true;
+            
             return this;
         }
     }

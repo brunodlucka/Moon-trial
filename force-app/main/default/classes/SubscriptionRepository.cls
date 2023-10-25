@@ -504,6 +504,15 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+  public List<SBQQ__Subscription__c> obterPorIdClienteVindi(String idClienteVindi) {
+    return [
+      SELECT Name, 
+      SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c  
+      FROM SBQQ__Subscription__c  
+      WHERE SBQQ__Contract__r.Account.Id_Vindi__c =: idClienteVindi
+    ];
+  }
+
   public List<SBQQ__Subscription__c> obterAssinaturasSemParcelasSap() {
     return [
       SELECT
