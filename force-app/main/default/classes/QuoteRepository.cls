@@ -25,7 +25,9 @@ public class QuoteRepository extends AbstractRepository {
                         SBQQ__ExpirationDate__c, //expira em
                         SBQQ__TotalCustomerDiscountAmount__c, //valor total desconto cliente
                         Dados_Pagamento_Enviado_a_Vindi__c,
-                        SBQQ__Status__c
+                        SBQQ__Status__c,
+                        Recorrencia__c,
+                        Parcelamento__c
                 FROM SBQQ__Quote__c WHERE Id =: quoteId];
                 
             if(quotes.size() > 0)

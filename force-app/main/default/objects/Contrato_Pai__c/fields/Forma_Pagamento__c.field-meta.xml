@@ -30,6 +30,11 @@ Forma de pagamento utilizado pela conta do cliente.</description>
                 <label>Boleto</label>
             </value>
             <value>
+                <fullName>PIX</fullName>
+                <default>false</default>
+                <label>PIX</label>
+            </value>
+            <value>
                 <fullName>Cartão de Débito</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

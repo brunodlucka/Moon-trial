@@ -51,6 +51,9 @@ global without sharing class AdicaoDiariasCommunityController {
 
         @InvocableVariable (label = 'Id do pricebook padrão' required = true)
         public String pricebookId;
+        
+        @InvocableVariable (label = 'Ciclos de pagamento' required = true)
+        public decimal ciclosPagamento;
 
         public AdicaoDiariasCommunityParametros converter() {
             AdicaoDiariasCommunityParametros input = new AdicaoDiariasCommunityParametros();
@@ -59,6 +62,7 @@ global without sharing class AdicaoDiariasCommunityController {
             input.pricebookId = pricebookId;
             input.produtoId = produtoId;
             input.quantidadeDiariasContratadas = quantidadeDiariasContratadas;
+            input.ciclosPagamento = ciclosPagamento;
             return input;
         }
     }

@@ -28,12 +28,20 @@ public class GerenciaFaturaVindiUseCase {
     FaturaVindiCallout faturaVindiCallout;
     CobrancaVindiCallout cobrancaVindiCallOut;
 
+    Log log;
+
     public GerenciaFaturaVindiUseCase() {
         this.contratoPaiRepo = new ContratoPaiRepository();
         this.accountRepo = new AccountRepository();
         this.staticResourceRepo = new StaticResourceRepository();
         this.faturaVindiCallout = new FaturaVindiCallout();
         this.cobrancaVindiCallOut = new CobrancaVindiCallout();
+    }
+
+    public GerenciaFaturaVindiUseCase(Log log) {
+        this();
+        this.log = log;
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
     }
 
     public DetalhesFaturaDTO consultarFaturas (String idContratoPai) {
@@ -47,11 +55,12 @@ public class GerenciaFaturaVindiUseCase {
             return new DetalhesFaturaDTO();
         }
 
-        FaturaVindiCallout.BillResponse resposta = faturaVindiCallout.consultarPorCliente(contratoPai.Conta__r.Id_Vindi__c);
+        String urlQuery = String.format('customer_id={0}', new List<String> { contratoPai.Conta__r.Id_Vindi__c });
+        FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
 
         DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
 
-        detalhesFatura.converterDa(resposta);
+        detalhesFatura.converterDa(resposta, null, null);
 
         if (salvarLog) {
             this.faturaVindiCallout.salvarLogs(contratoPai.Conta__c);
@@ -108,6 +117,22 @@ public class GerenciaFaturaVindiUseCase {
         return consultarFaturas(contratoPai, false);
     }
 
+    public DetalhesFaturaDTO consultaFaturasPaginadasPeloIdDaConta(Id contaId, Date dataInicio, Date dataFim) {
+        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(contaId);
+
+        if (contratoPai.Conta__r.Id_Vindi__c == null) {
+            return new DetalhesFaturaDTO();
+        }
+
+        String urlQuery = String.format('customer_id={0}', new List<String> { contratoPai.Conta__r.Id_Vindi__c });
+        FaturaVindiCallout.BillResponse resposta = this.faturaVindiCallout.consultarFaturasVindi(urlQuery);
+
+        DetalhesFaturaDTO detalhesFatura = new DetalhesFaturaDTO();
+        detalhesFatura.converterDa(resposta, dataInicio, dataFim);
+        
+        return detalhesFatura;
+    }
+
     public void enviarEmailBoleto(String idContratoPai, String urlBoleto, String codigoDeBarras) {
         Contrato_Pai__c contratoPai = contratoPaiRepo.obterPorId(idContratoPai);
         Account conta = accountRepo.obterPorId(contratoPai.Conta__c);
@@ -156,13 +181,19 @@ public class GerenciaFaturaVindiUseCase {
             this.faturas = new List<FaturaDTO>();
         }
 
-        public void converterDa(FaturaVindiCallout.BillResponse billResponse) {
+        public void converterDa(FaturaVindiCallout.BillResponse billResponse, Date dataInicio, Date dataFim) {
+
             String idClienteVindi = String.valueOf(billResponse.bills[0].customer.id);
 
             construirMapAssinaturaProductItem(idClienteVindi);
             construirMapCicloAtualTotal(idClienteVindi);
-
             for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+                if (dataInicio != null && dataFim != null && bill?.period?.billing_at != null) {
+                    Date dataCobranca = bill.period.billing_at.date();
+                    Boolean dataCobrancaDentroDoRange = dataCobranca >= dataInicio && dataCobranca <= dataFim;
+                    if (!dataCobrancaDentroDoRange) { continue; }
+                }
+
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
@@ -178,7 +209,10 @@ public class GerenciaFaturaVindiUseCase {
                     fatura.faturaCancelada = true;
                 }
 
+                fatura.dataVencimento = bill?.period?.billing_at?.date()?.format();
+
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
+                
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
                     }else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
@@ -229,15 +263,19 @@ public class GerenciaFaturaVindiUseCase {
         }
 
         public void construirMapCicloAtualTotal(String idClienteVindi){
-            AssinaturaVindiCallout assinaturaVindiCallout = new AssinaturaVindiCallout();
-            assinaturaVindiCallout.SubscriptionResponse subscriptionResponse = new assinaturaVindiCallout.SubscriptionResponse();
-            subscriptionResponse = assinaturaVindiCallout.obterAssinaturaPorCustomer(idClienteVindi);
-            
-            for(assinaturaVindiCallout.Subscription sub : subscriptionResponse.Subscriptions){
-                for(assinaturaVindiCallout.ProductItem productItem : sub.product_items){
-                    productItemCicloAtualMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.uses));
-                    productItemCicloTotalMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.cycles));
+            try {
+                AssinaturaVindiCallout assinaturaVindiCallout = new AssinaturaVindiCallout();
+                assinaturaVindiCallout.SubscriptionResponse subscriptionResponse = new assinaturaVindiCallout.SubscriptionResponse();
+                subscriptionResponse = assinaturaVindiCallout.obterAssinaturaPorCustomer(idClienteVindi);
+                
+                for(assinaturaVindiCallout.Subscription sub : subscriptionResponse.Subscriptions){
+                    for(assinaturaVindiCallout.ProductItem productItem : sub.product_items){
+                        productItemCicloAtualMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.uses));
+                        productItemCicloTotalMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.cycles));
+                    }
                 }
+            } catch (Exception e) {
+                new Log().excecao(e);
             }
         }
 
@@ -306,6 +344,8 @@ public class GerenciaFaturaVindiUseCase {
                 produto.numeroAssinatura = nomeAssinaturaMap.get(billItem.product_item.id);
                 String cicloAtual = String.valueOf(productItemCicloAtualMap.get(billItem.product_item.id));
                 String cicloTotal = String.valueOf(productItemCicloTotalMap.get(billItem.product_item.id));
+                System.debug('flaviolog cicloAtual ==> ' + cicloAtual);
+                System.debug('flaviolog cicloTotal ==> ' + cicloTotal);
                 
                 if(cicloAtual != null && Decimal.valueOf(billItem.amount) >= 0.00){
                     produto.cicloAtualTotal = cicloAtual + '/' + cicloTotal;

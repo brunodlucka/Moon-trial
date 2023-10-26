@@ -7,21 +7,6 @@
     <description>Processo padrão de Oportunidade.</description>
     <label>Padrão</label>
     <picklistValues>
-        <picklist>Carencia__c</picklist>
-        <values>
-            <fullName>1 parcela</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>3 parcelas</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>6 parcelas</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
@@ -64,37 +49,6 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Motivo_do_Insucesso__c</picklist>
-        <values>
-            <fullName>Achou caro</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Desistência da compra</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Inadimplência</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Não possui forma de pagamento válida</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Recusado pelo Analista de Crédito</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sem sucesso na sequência de contatos</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Existing Business</fullName>
@@ -105,4 +59,23 @@
             <default>false</default>
         </values>
     </picklistValues>
+    <picklistValues>
+        <picklist>Forma_de_Pagamento__c</picklist>
+        <values>
+            <fullName>Cartão de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em Conta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PIX</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>    
 </RecordType>

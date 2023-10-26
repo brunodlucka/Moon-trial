@@ -1,6 +1,5 @@
-<apex:page controller="ExtratoFinanceiroPdfController" rendered="{!renderizar}" renderAs="pdf"
+<apex:page controller="ExtratoFinanceiroPdfController" rendered="{!renderizar}" action="{!salvarLog}" renderAs="pdf"
             showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
-
     <head>
         <style>
             .fs-12 {

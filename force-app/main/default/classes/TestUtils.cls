@@ -177,6 +177,8 @@ public without sharing class TestUtils {
         opp.StageName = 'Oportunidade Nova';
         opp.Bypass_Validacao__c = true;
         opp.Forma_de_Pagamento__c = formaDePagamento;
+        opp.Recorrencia__c = OpportunityPickListsValues.MENSAL;
+        opp.Parcelamento__c = '1';
         if(persistir)
         {
             insert opp;
@@ -217,12 +219,24 @@ public without sharing class TestUtils {
     }
 
     public static SBQQ__Quote__c criarCotacao(Opportunity opp, String formaDePagamento, Boolean persistir) {
+        String recorrencia = '';
+
+        if (formaDePagamento == 'Débito em Conta') {
+            recorrencia = OpportunityPickListsValues.MENSAL;
+        } else if (formaDePagamento == 'Cartão de Crédito') {
+            recorrencia = OpportunityPickListsValues.ANUAL_CARTAO_CREDITO;
+        } else if (formaDePagamento == 'PIX') {
+            recorrencia = OpportunityPickListsValues.ANUAL_PIX;
+        }
+
         SBQQ__Quote__c quote = new SBQQ__Quote__c();
         quote.SBQQ__Opportunity2__c = opp.Id;
         quote.SBQQ__Account__c = opp.Account.Id;
         quote.SBQQ__Primary__c = true;//
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.Forma_de_Pagamento__c = formaDePagamento;
+        quote.Recorrencia__c = recorrencia;
+        quote.Parcelamento__c = '1';
         if(persistir)
         {
             insert quote;
@@ -974,6 +988,7 @@ public without sharing class TestUtils {
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
                 SBQQ__NetPrice__c,
+                CiclosDePagamento__c,
                 Ciclos_totais_Legado__c,
                 Ciclos_passado_Legado__c,
                 Ciclos_criados_Vindi__c
@@ -1002,7 +1017,9 @@ public without sharing class TestUtils {
                 DocEntry_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum_Parcela_Unica_Diaria_Utilizada__c,
                 TransNum__c,
-                SBQQ__NetPrice__c
+                SBQQ__NetPrice__c,
+                SBQQ__ListTotal__c,
+                SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c
                 FROM SBQQ__QuoteLine__c 
                 ];
     }
@@ -1097,7 +1114,8 @@ public without sharing class TestUtils {
                 	Contador_de_casos_de_inadimplencia__c,
                     Isento_Taxa_Adesao__c,
                     Status__c,
-                    Data_Encerramento__c
+                    Data_Encerramento__c,
+                    Forma_Pagamento__c
                 FROM Contrato_Pai__c LIMIT 1];
     }
 
@@ -1265,7 +1283,8 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c
+                        Banco__c,
+                        Account.Id
                 FROM Opportunity LIMIT 1];
     }
 

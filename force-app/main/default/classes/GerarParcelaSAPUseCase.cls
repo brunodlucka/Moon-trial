@@ -86,7 +86,7 @@ public class GerarParcelaSAPUseCase {
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = linha.SBQQ__NetTotal__c;
+        item.UnitPrice = obterUnitPrice(linha);
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
@@ -106,4 +106,14 @@ public class GerarParcelaSAPUseCase {
         return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
     }
 
+    private Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
+        switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
+            when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                return linha.SBQQ__NetTotal__c;
+            }
+            when else {		  
+                return linha.SBQQ__ListTotal__c;
+            }
+        }
+    }
 }

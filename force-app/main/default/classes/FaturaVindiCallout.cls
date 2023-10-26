@@ -95,6 +95,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
+        paramsUrl.put('sort_by', 'created_at');
+        paramsUrl.put('sort_order', 'desc');
         paramsUrl.put('query', consultaUrl);
         paramsUrl.put('per_page', quantidadeDeRegistros);
 
@@ -113,25 +115,28 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
         // incluindo pesquisa paginada na API
-        Integer totalRegistros = response.getHeader('Total') != null ? Integer.valueOf(response.getHeader('Total')) : 0;
-        Integer totalPorPagina = response.getHeader('Per-Page') != null ? Integer.valueOf(response.getHeader('Per-Page')) : 0;
+        Decimal totalRegistros = response.getHeader('Total') != null ? Decimal.valueOf(response.getHeader('Total')) : 0;
+        Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Decimal.valueOf(response.getHeader('Per-Page')) : 0;
 
         if (totalRegistros > totalPorPagina) {
-            Integer qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
+            Decimal qtdPaginas = Math.ceil(totalRegistros / totalPorPagina);
 
             // começa na pagina 2, pois a pagina 1 já foi requisitada
             for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
 
-                Map<String, String> paramsUrlOriginal = paramsUrl;
-                paramsUrlOriginal.put('page', String.valueOf(pagina));
-
-                response = builder.setParams(paramsUrlOriginal).send();
+                paramsUrl.put('page', String.valueOf(pagina));
+                
+                HttpRestBuilder builderUrlAddPage = new HttpRestBuilder();
+                response = builderUrlAddPage
+                .setCustomSettings('ConsultaFaturaVindi')
+                .setParams(paramsUrl)
+                .send();
 
                 if (erroServico()) {
                     throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
                 }
 
-                this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+                this.log.add(builderUrlAddPage.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
                 BillResponse billResponsePaginado = (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
 
@@ -277,6 +282,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     public class Period {
         public String id { get; set; }
         public String cycle { get; set; }
+        public DateTime billing_at { get; set; }
     }
 
     public class BillItem {

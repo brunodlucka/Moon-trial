@@ -125,6 +125,11 @@
                 <default>false</default>
                 <label>Pontuação da reserva Omnibees</label>
             </value>
+            <value>
+                <fullName>WebHook Cobrança Cancelada</fullName>
+                <default>false</default>
+                <label>WebHook Cobrança Cancelada</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

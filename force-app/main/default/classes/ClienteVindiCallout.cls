@@ -97,6 +97,11 @@ public class ClienteVindiCallout extends BaseCallOut {
         this.log.salvar();
     }
 
+    public void salvarLogs(Id contaId) {
+        this.log.setContaId(contaId);
+        this.log.salvar();
+    }
+
 
     public class CustomerResponse {
         public Customer customer {get; set;}

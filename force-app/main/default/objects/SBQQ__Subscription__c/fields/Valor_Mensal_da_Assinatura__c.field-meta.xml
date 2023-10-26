@@ -4,7 +4,7 @@
     <description>08/09/21 - Gabriel Oliveira
 Este campo divide o Valor Total Líquido pela Termo da Assinatura definido no produto, obtendo assim o valor mensal da Assinatura</description>
     <externalId>false</externalId>
-    <formula>Valor_Total_Liquido_da_Assinatura__c  /  SBQQ__Product__r.SBQQ__SubscriptionTerm__c</formula>
+    <formula>Valor_Total_Liquido_da_Assinatura__c / SBQQ__OriginalQuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Valor Mensal da Assinatura</label>
     <precision>18</precision>

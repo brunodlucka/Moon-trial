@@ -1,0 +1,58 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <div>
+        <lightning-quick-action-panel label="Extrato financeiro" header="Extrato financeiro">
+            <div>
+                <div class="slds-is-relative" if:true={loadSpinner}>
+                    <lightning-spinner class="slds-align_absolute-center" alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+                <div class="slds-card slds-grid slds-gutters">
+                    <div class="slds-col">
+                        <lightning-input class="w-380 slds-float_left"
+                                        type="date" 
+                                        name="dataInicio"
+                                        onchange={filtrosDataHandle}
+                                        label="Período inicial"
+                                        message-when-bad-input={mensagemDataFormatoInvalido}>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col ">
+                        <lightning-input class="w-380 slds-float_right"
+                                        type="date"
+                                        name="dataFim"
+                                        onchange={filtrosDataHandle}
+                                        label="Período final"
+                                        message-when-bad-input={mensagemDataFormatoInvalido}>
+                        </lightning-input>
+                    </div>
+                    <br></br>
+                </div>
+            </div>
+            <div slot="footer">
+                <lightning-button variant="neutral"
+                                label="Cancelar"
+                                name="cancelar"
+                                onclick={handleClick}
+                                class="slds-float_left">
+                </lightning-button>
+                <lightning-button variant="brand"
+                                label="Download"
+                                name="download"
+                                onclick={handleClick}
+                                icon-name="utility:download"
+                                icon-position="right"
+                                class="slds-p-around_xxx-small">
+                </lightning-button>
+                &nbsp;&nbsp;
+                <lightning-button variant="brand"
+                                label="Enviar por email"
+                                name="email"
+                                onclick={handleClick}
+                                icon-name="utility:email"
+                                icon-position="right"
+                                class="slds-p-around_xxx-small">
+                </lightning-button>
+            </div>
+        </lightning-quick-action-panel>
+    </div>
+</template>

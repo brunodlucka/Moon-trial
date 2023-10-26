@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>13/10/2023 - Leonardo Barão
+
+Ação responsável por abrir o LWC extratoFinanceiro, que contém as opções de gerar PDF e enviar por e-mail o extrato financeiro da conta relacionada ao contrato pai.</description>
+    <label>Extrato financeiro - PDF</label>
+    <lightningWebComponent>extratoFinanceiro</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

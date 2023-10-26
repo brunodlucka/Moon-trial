@@ -68,8 +68,8 @@ global class AssinaturaVindiCalloutTest {
         
        Contact contato = TestUtils.criarContato(conta, true);
         
-       Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.DEBITO_CONTA, true);
-       SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
+       Opportunity opp = TestUtils.criarOportunidade(conta, contato, OpportunityPickListsValues.CARTAO_CREDITO, true);
+       SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
        Product2 basico = TestUtils.criarProdutoBasicoDuplo();
         basico.IdVindi__c = '1234';
        Product2 adesao = TestUtils.criarProdutoTaxaDeAdesao();
@@ -261,7 +261,9 @@ global class AssinaturaVindiCalloutTest {
                                         SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c,
                                         SBQQ__Opportunity2__r.Forma_de_Pagamento__c,
                                         SBQQ__Opportunity2__r.Banco__c,
-                                        SBQQ__Opportunity2__r.Data_de_Vencimento__c
+                                        SBQQ__Opportunity2__r.Data_de_Vencimento__c,
+                                        Recorrencia__c,
+                                        Parcelamento__c
                                 FROM SBQQ__Quote__c LIMIT 1];
 
         quote.SBQQ__Opportunity2__r.Banco__c = 'itau';

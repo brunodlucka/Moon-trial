@@ -29,10 +29,6 @@ public class AlteracaoPerfilPagamentoUseCase {
         this.account = this.accountRepo.obterPeloCPF(parametrosProcesso.cpf);
         this.contratoPai = this.contratoPaiRepo.obterPor(this.account.Id);
 
-        if(this.contratoPai.Data_Ultima_Alteracao_Forma_Pagamento__c != null && this.contratoPai.Data_Ultima_Alteracao_Forma_Pagamento__c >= Date.today().addMonths(-3)){
-            return this.resposta.falhaAlteracaoPerfilPagamentoForaDaDataPermitida();
-        }
-
         if( ContratoPaiPickListsValues.CARTAO_CREDITO.equals(contratoPai.Forma_Pagamento__c) && !this.isTipoCartaoCredito){
             return this.resposta.falhaAlteracaoPerfilPagamentoDebitoQuandoJaEstaEmCartaoDeCredito();
         }
@@ -92,12 +88,6 @@ public class AlteracaoPerfilPagamentoUseCase {
         private final String MENSAGEM_DATA_ALTERACAO_DEBITO = System.Label.msgBloqueioAlteracaoFormaPgtoParaDebito;
         private final String STATUS_SUCESSO = 'SUCESSO';
         private final String MENSAGEM_SUCESSO = System.Label.msgPedidoEmAnaliseDeCredito;
-
-        public Resposta falhaAlteracaoPerfilPagamentoForaDaDataPermitida() {
-            this.status = STATUS_VALIDACAO;
-            this.mensagem = MENSAGEM_DATA_ALTERACAO_INVALIDA;
-            return this;
-        }
 
         public Resposta falhaAlteracaoPerfilPagamentoDebitoQuandoJaEstaEmCartaoDeCredito() {
             this.status = STATUS_VALIDACAO;

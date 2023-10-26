@@ -6,7 +6,7 @@
 
 @isTest
 public class CriarAssinaturaVindiUseCaseTest {
- public static final String FORMA_DE_PAGAMENTO = 'Débito em Conta';
+ public static final String FORMA_DE_PAGAMENTO = 'Cartão de Crédito';
     public static final Decimal PRECO = 30.0;
 	public static final Integer DIARIAS = 7;
 
@@ -35,7 +35,16 @@ public class CriarAssinaturaVindiUseCaseTest {
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
         requests.add(request);
-        
+
+        request = new Request_Parameters__c();
+        request.Name = 'ReemiteCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         request = new Request_Parameters__c();
         request.Name = 'CriaClienteSAP';
         request.Endpoint__c = '/BusinessPartners';
@@ -108,6 +117,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions', mockAssinatura);
+
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Opportunity opt = TestUtils.obterPrimeiraOportunidadeEncontrada();
@@ -124,6 +137,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         Test.getEventBus().deliver();
         test.stopTest();
 
+        System.debug('Leo debug test...');
+        List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.debug(logs);
+
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
         SBQQ__QuoteLine__c linhaAssinatura = [SELECT IdVindiItemAssinatura__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Product__r.IdVindi__c = '159907' LIMIT 1];
@@ -137,6 +154,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions', mockAssinatura);
+
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Opportunity opt = TestUtils.obterPrimeiraOportunidadeEncontrada();
@@ -153,6 +174,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, opt.Id);
         Test.getEventBus().deliver();
         test.stopTest();
+
+        System.debug('Leo debug test 2...');
+        List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.debug(logs);
         
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
@@ -168,6 +193,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
         mockAssinatura.setStaticResource('PostAssinaturaComDescontoResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions', mockAssinatura);
+
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Product2 produto2 = TestUtils.criarProdutoCompletoDuplo();
@@ -196,6 +225,10 @@ public class CriarAssinaturaVindiUseCaseTest {
         TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, opt.Id);
         Test.getEventBus().deliver();
         test.stopTest();
+
+        System.debug('Leo debug test 3...');
+        List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
+        System.debug(logs);
         
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
