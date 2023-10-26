@@ -344,8 +344,6 @@ public class GerenciaFaturaVindiUseCase {
                 produto.numeroAssinatura = nomeAssinaturaMap.get(billItem.product_item.id);
                 String cicloAtual = String.valueOf(productItemCicloAtualMap.get(billItem.product_item.id));
                 String cicloTotal = String.valueOf(productItemCicloTotalMap.get(billItem.product_item.id));
-                System.debug('flaviolog cicloAtual ==> ' + cicloAtual);
-                System.debug('flaviolog cicloTotal ==> ' + cicloTotal);
                 
                 if(cicloAtual != null && Decimal.valueOf(billItem.amount) >= 0.00){
                     produto.cicloAtualTotal = cicloAtual + '/' + cicloTotal;

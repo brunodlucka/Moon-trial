@@ -102,29 +102,18 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
   public SubscriptionResponse obterAssinaturaPorCustomer(String customerId) {
     SubscriptionResponse subscriptionResponse = new SubscriptionResponse();
-    System.debug('passei aqui na hora do callout');
-    try {
-      Map<String, String> paramsUrlMap = new Map<String, String>();
-        paramsUrlMap.put('query', 'status%3Dactive%20customer_id%3D' + customerId);
-        paramsUrlMap.put('sort_by', 'created_at');
-        paramsUrlMap.put('sort_order', 'desc');
+    Map<String, String> paramsUrlMap = new Map<String, String>();
+    paramsUrlMap.put('query', 'status%3Dactive%20customer_id%3D' + customerId);
+    paramsUrlMap.put('sort_by', 'created_at');
+    paramsUrlMap.put('sort_order', 'desc');
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
       .setCustomSettings('ConsultaAssinaturaVindi')
       .setParams(paramsUrlMap)
       .send(); 
-      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-      System.debug('flaviolog response.getBody ==> ' + String.valueOf(response.getBody()));
-
-      subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
-      System.debug('flaviolog subscriptionResponse ==> ' + String.valueOf(subscriptionResponse));
-
-    } catch (Exception e) {
-      System.debug('flaviolog exeception ==> ' + e.getMessage() + ' ' + e.getStackTraceString());
-      Log__c log = new Log__c();
-      log.Excecao__c = e.getMessage() + ' ' + e.getStackTraceString();   
-    }
-      return subscriptionResponse;
+    this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+    subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
+    return subscriptionResponse;
   }
 
   public SubscriptionResponse deletarAssinatura(String assinaturaId){
