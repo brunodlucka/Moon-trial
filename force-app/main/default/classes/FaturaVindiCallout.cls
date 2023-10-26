@@ -95,6 +95,8 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
+        paramsUrl.put('sort_by', 'created_at');
+        paramsUrl.put('sort_order', 'desc');
         paramsUrl.put('query', consultaUrl);
         paramsUrl.put('per_page', quantidadeDeRegistros);
 
@@ -247,6 +249,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public List<BillItem> bill_items { get; set; }
         public String url { get; set; }
         public Period period { get; set; }
+        public String created_at { get; set; }
     }
 
     public class BillExtension extends Bill {

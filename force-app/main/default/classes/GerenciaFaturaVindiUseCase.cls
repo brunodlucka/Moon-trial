@@ -19,7 +19,6 @@ public class GerenciaFaturaVindiUseCase {
     private static final String FATURA_DTO_PENDENTE = 'Pendente';
     private static final String FATURA_DTO_PROCESSANDO = 'Processando';
     private static final String NOME_MODELO_BOLETO_UNICO = 'ModeloDoEmailDeBoletoUnico';
-
     public String assuntoEmailBoleto = ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeBoletos();
     public String remetente = ConfiguracaoEmpresaUtils.obterRemetente();
 
@@ -166,11 +165,14 @@ public class GerenciaFaturaVindiUseCase {
         });
     }
 
-
     public void salvarLogs () {
         this.faturaVindiCallout.salvarLogs();
         this.cobrancaVindiCallOut.salvarLogs();
     }
+
+    public static Map <String, String> nomeAssinaturaMap = new Map <String, String>();
+    public static Map <String, Integer> productItemCicloAtualMap = new Map <String, Integer>();
+    public static Map <String, Integer> productItemCicloTotalMap = new Map <String, Integer>();
 
     public class DetalhesFaturaDTO {
         @AuraEnabled public List<FaturaDTO> faturas {get; set;}
@@ -180,6 +182,11 @@ public class GerenciaFaturaVindiUseCase {
         }
 
         public void converterDa(FaturaVindiCallout.BillResponse billResponse, Date dataInicio, Date dataFim) {
+
+            String idClienteVindi = String.valueOf(billResponse.bills[0].customer.id);
+
+            construirMapAssinaturaProductItem(idClienteVindi);
+            construirMapCicloAtualTotal(idClienteVindi);
             for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
                 if (dataInicio != null && dataFim != null && bill?.period?.billing_at != null) {
                     Date dataCobranca = bill.period.billing_at.date();
@@ -190,10 +197,14 @@ public class GerenciaFaturaVindiUseCase {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
+                fatura.dataEmissao = Datetime.valueOf(bill.created_at.replace('T',' ')).format('dd/MM/yyyy');
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
+                fatura.url = bill?.url;
                 fatura.parcela = bill?.period?.cycle == null ? 'Fatura Avulsa' : bill?.period?.cycle;
                 fatura.id = bill?.id;
+                fatura.faturaPagaOuCancelada = bill.status == PAGO || bill.status == CANCELADO ? true : false;
+
                 if(bill?.status == CANCELADO) {
                     fatura.faturaCancelada = true;
                 }
@@ -201,32 +212,29 @@ public class GerenciaFaturaVindiUseCase {
                 fatura.dataVencimento = bill?.period?.billing_at?.date()?.format();
 
                 for (FaturaVindiCallout.Charge charge : bill.charges) {
-                    DateTime dataVencimento = charge?.due_at;
-
+                
                     if (charge.status == PAGO) {
                         fatura.dataPagamento = charge?.paid_at?.format().substringBefore(' ');
-                    } 
-                    else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
+                    }else if (charge.status == PENDENTE || charge.status == PROCESSANDO) {
                         /* a Vindi não recomenda Reissue para cobranças em status processing, porém foi validado pelo PO */
                         fatura.idCobrancaAberta = charge?.id;
                         fatura.urlBoleto = charge?.print_url;
                         fatura.codigoDeBarras = charge?.last_transaction?.gateway_response_fields?.typable_barcode;
-
                         fatura.formaPagamento = charge?.payment_method?.code;
+                        DateTime dataVencimento = charge?.due_at;
+                        fatura.dataVencimento = dataVencimento?.format().substringBefore(' ');
+                        fatura.pagamentoEmBoleto = false;
 
                         if (charge?.payment_method?.code == BOLETO) {
                             fatura.pagamentoEmBoleto = true;
                         }
-                        else {
-                            fatura.pagamentoEmBoleto = false;
+                        
+                        if(dataVencimento != null && dataVencimento.date() <= Date.today()) {
+                            fatura.permiteGerarBoletoPeloCliente = true;
                         }
                         
                         if(!fatura.pagamentoEmBoleto && !fatura.faturaCancelada) {
                             fatura.permiteGerarBoletoPeloAtendente = true;
-                        }
-                        
-                        if(dataVencimento != null && dataVencimento.date() <= Date.today()) {
-                            fatura.permiteGerarBoletoPeloCliente = true;
                         }
 
                         // se o cliente é debito e a data de emissão de boleto é inferior ou igual a data de vencimento daquela cobrança,
@@ -237,7 +245,6 @@ public class GerenciaFaturaVindiUseCase {
                         }
                     }
                 }
-
                 fatura.converterDa(bill);
                 faturas.add(fatura);
             }
@@ -245,30 +252,62 @@ public class GerenciaFaturaVindiUseCase {
 
         public String setValorParcela(String valorParcela) {
             String cents = valorParcela.SubstringAfter('.');
+            
             if(cents.length() == 1) {
                 cents = valorParcela.substringAfter('.') + '0';
             }
+            
             valorParcela = valorParcela.substringBefore('.');
+            
             return (valorParcela + ',' + cents);
+        }
+
+        public void construirMapCicloAtualTotal(String idClienteVindi){
+            try {
+                AssinaturaVindiCallout assinaturaVindiCallout = new AssinaturaVindiCallout();
+                assinaturaVindiCallout.SubscriptionResponse subscriptionResponse = new assinaturaVindiCallout.SubscriptionResponse();
+                subscriptionResponse = assinaturaVindiCallout.obterAssinaturaPorCustomer(idClienteVindi);
+                
+                for(assinaturaVindiCallout.Subscription sub : subscriptionResponse.Subscriptions){
+                    for(assinaturaVindiCallout.ProductItem productItem : sub.product_items){
+                        productItemCicloAtualMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.uses));
+                        productItemCicloTotalMap.put(String.valueOf(productItem.id), Integer.valueOf(productItem.cycles));
+                    }
+                }
+            } catch (Exception e) {
+                new Log().excecao(e);
+            }
+        }
+
+        public void construirMapAssinaturaProductItem(String idClienteVindi){
+            SubscriptionRepository subscriptionRepository = new SubscriptionRepository();
+            List <SBQQ__Subscription__c> assinaturaList = subscriptionRepository.obterPorIdClienteVindi(idClienteVindi);
+            
+            for(SBQQ__Subscription__c assinatura : assinaturaList){
+                nomeAssinaturaMap.put(assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c, assinatura.Name);
+            }
         }
     }
 
     public class FaturaDTO {
+        @AuraEnabled public Decimal valorParcelaEmDecimal {get; set;}
         @AuraEnabled public String dataVencimento {get; set;}
+        @AuraEnabled public String dataEmissao {get; set;}
         @AuraEnabled public String idCobrancaAberta {get; set;}
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String dataPagamento {get; set;}
         @AuraEnabled public String valorParcela {get; set;}
-        @AuraEnabled public Decimal valorParcelaEmDecimal {get; set;}
         @AuraEnabled public String status {get {return status;} set{status = deParaStatus(value);}}
         @AuraEnabled public String statusClass {get {return statusClass;} set{statusClass = deParaStatusClass(value);}}
         @AuraEnabled public String parcela {get; set;}
         @AuraEnabled public String urlBoleto {get; set;}
+        @AuraEnabled public String url {get; set;}
         @AuraEnabled public String codigoDeBarras {get; set;}
-        @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
         @AuraEnabled public String formaPagamento {get; set;}
+        @AuraEnabled public List<ProdutoDTO> produtos {get; set;}
         @AuraEnabled public Boolean pagamentoEmBoleto {get; set;}
         @AuraEnabled public Boolean faturaCancelada {get; set;}
+        @AuraEnabled public Boolean faturaPagaOuCancelada {get; set;}
         @AuraEnabled public Boolean permiteGerarBoletoPeloAtendente {get; set;}
         @AuraEnabled public Boolean permiteGerarBoletoPeloCliente {get; set;}
         @AuraEnabled public Boolean cobrancaEmProcessamentoBancario {get; set;}
@@ -280,7 +319,6 @@ public class GerenciaFaturaVindiUseCase {
             'processing' => 'Processando',
             'fraud_review' => 'Em revisão de fraude'
         };
-
         Map<String, String> statusClassMap = new Map<String,String>
         {
             'paid' => 'pagaStatusClass',
@@ -303,6 +341,17 @@ public class GerenciaFaturaVindiUseCase {
                 produto.nomeProduto = billItem?.product?.name;
                 produto.valorProduto = setValorProduto(billItem?.amount);
                 produto.valorProdutoEmDecimal = Decimal.valueOf(billItem?.amount);
+                produto.numeroAssinatura = nomeAssinaturaMap.get(billItem.product_item.id);
+                String cicloAtual = String.valueOf(productItemCicloAtualMap.get(billItem.product_item.id));
+                String cicloTotal = String.valueOf(productItemCicloTotalMap.get(billItem.product_item.id));
+                
+                if(cicloAtual != null && Decimal.valueOf(billItem.amount) >= 0.00){
+                    produto.cicloAtualTotal = cicloAtual + '/' + cicloTotal;
+                    
+                    if(Integer.valueOf(cicloAtual) > 1){
+                        productItemCicloAtualMap.put(billItem.product_item.id, productItemCicloAtualMap.get(billItem.product_item.id)-1);
+                    }
+                }
 
                 if (billItem.quantity > '0' && billItem.product.name != PRODUTO_TAXA_ADESAO) {
                     produto.quantidadeProduto = billItem?.quantity;
@@ -313,10 +362,13 @@ public class GerenciaFaturaVindiUseCase {
 
         public String setValorProduto(String valorProduto) {
             String cents = valorProduto.SubstringAfter('.');
+            
             if(cents.length() == 1) {
                 cents = valorProduto.substringAfter('.') + '0';
             }
+           
             valorProduto = valorProduto.substringBefore('.');
+            
             return (valorProduto + ',' + cents);
         }
 
@@ -357,6 +409,8 @@ public class GerenciaFaturaVindiUseCase {
         @AuraEnabled public String valorProduto {get; set;}
         @AuraEnabled public Decimal valorProdutoEmDecimal {get; set;}
         @AuraEnabled public String quantidadeProduto {get; set;}
+        @AuraEnabled public String cicloAtualTotal = '';
+        @AuraEnabled public String numeroAssinatura {get; set;}
     }
 
     public class CobrancaDTO {
@@ -379,6 +433,7 @@ public class GerenciaFaturaVindiUseCase {
 
         public CobrancaDTO ocorreuExcecao() {
             this.ocorreuExcecao = true;
+            
             return this;
         }
     }

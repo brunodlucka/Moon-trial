@@ -22,7 +22,15 @@ public class GerenciaFaturaVindiUseCaseTest {
         request2.TimeOut__c = 20000;
         request2.Named_Credential__c = 'Vindi';
 
-        insert new List<Request_Parameters__c>{request, request2};
+        Request_Parameters__c request3 = new Request_Parameters__c();
+        request3.name = 'ConsultaAssinaturaVindi';
+        request3.Endpoint__c = '/subscriptions/';
+        request3.Content_Type__c = 'Application/json';
+        request3.Method__c = 'GET';
+        request3.TimeOut__c = 20000;
+        request3.Named_Credential__c = 'Vindi';
+
+        insert new List<Request_Parameters__c>{request, request2,request3};
 
         Empresa__c empresa = new Empresa__c();
         empresa.Name = 'Remetente';
@@ -283,10 +291,17 @@ public class GerenciaFaturaVindiUseCaseTest {
     public static void consultaFaturasPaginadasPeloIdDaContaTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetBillsResource');
-        mock.setStatusCode(200);
-        Test.setMock(HttpCalloutMock.class, mock);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock billGetMock = new StaticResourceCalloutMock();
+        billGetMock.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1260087&per_page=50', billGetMock);
+        
+        StaticResourceCalloutMock subscriptionGetMock = new StaticResourceCalloutMock();
+        subscriptionGetMock.setStaticResource('GetAssinaturasResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/?query=status%3Dactive%20customer_id%3D1270757&sort_by=created_at&sort_order=desc', subscriptionGetMock);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
         GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase(new Log());

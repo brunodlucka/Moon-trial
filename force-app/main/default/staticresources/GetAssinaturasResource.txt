@@ -1,0 +1,268 @@
+{
+  "subscriptions": [
+    {
+      "id": 756978,
+      "status": "active",
+      "start_at": "2022-10-17T00:00:00.000-03:00",
+      "end_at": null,
+      "next_billing_at": "2023-11-17T00:00:00.000-03:00",
+      "overdue_since": "2023-06-20T00:00:00.000-03:00",
+      "code": null,
+      "cancel_at": null,
+      "interval": "months",
+      "interval_count": 1,
+      "billing_trigger_type": "beginning_of_period",
+      "billing_trigger_day": 0,
+      "billing_cycles": null,
+      "installments": 1,
+      "created_at": "2022-10-17T17:09:10.000-03:00",
+      "updated_at": "2023-06-19T15:41:43.000-03:00",
+      "customer": {
+        "id": 1260087,
+        "name": "Adesão Carência Teste",
+        "email": "thiarhesdev@gmail.com",
+        "code": null
+      },
+      "plan": {
+        "id": 63984,
+        "name": "Montreal Viagens",
+        "code": null
+      },
+      "product_items": [
+        {
+          "id": 1025925,
+          "status": "active",
+          "uses": 12,
+          "cycles": 12,
+          "quantity": 4,
+          "created_at": "2022-10-17T17:09:10.000-03:00",
+          "updated_at": "2022-10-17T17:09:10.000-03:00",
+          "product": {
+            "id": 160011,
+            "name": "Completo Duplo",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 682367,
+            "short_format": "R$ 30,14 / unidade",
+            "price": "30.14",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2022-10-17T17:09:10.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1025926,
+          "status": "active",
+          "uses": 12,
+          "cycles": 12,
+          "quantity": 5,
+          "created_at": "2022-10-17T17:09:10.000-03:00",
+          "updated_at": "2023-06-07T15:16:36.000-03:00",
+          "product": {
+            "id": 172749,
+            "name": "Completo Triplo",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 682368,
+            "short_format": "R$ 35,74 / unidade",
+            "price": "35.74",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2022-10-17T17:09:10.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1025927,
+          "status": "active",
+          "uses": 1,
+          "cycles": 1,
+          "quantity": 1,
+          "created_at": "2022-10-17T17:09:10.000-03:00",
+          "updated_at": "2022-10-17T17:09:10.000-03:00",
+          "product": {
+            "id": 169377,
+            "name": "Taxa de Adesão",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 682369,
+            "short_format": "R$ 600,00 / unidade",
+            "price": "600.0",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2022-10-17T17:09:10.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1145455,
+          "status": "active",
+          "uses": 4,
+          "cycles": 4,
+          "quantity": 2,
+          "created_at": "2023-06-07T15:16:36.000-03:00",
+          "updated_at": "2023-06-07T15:16:36.000-03:00",
+          "product": {
+            "id": 159907,
+            "name": "Básico Duplo",
+            "code": "BASICODUPLO"
+          },
+          "pricing_schema": {
+            "id": 802308,
+            "short_format": "R$ 56,22 / unidade",
+            "price": "56.22",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2023-06-07T15:16:36.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1145456,
+          "status": "active",
+          "uses": 4,
+          "cycles": 4,
+          "quantity": 1,
+          "created_at": "2023-06-07T15:16:36.000-03:00",
+          "updated_at": "2023-06-07T15:16:36.000-03:00",
+          "product": {
+            "id": 177831,
+            "name": "Multa",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 802309,
+            "short_format": "R$ 42,89 / unidade",
+            "price": "42.89",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2023-06-07T15:16:36.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1191806,
+          "status": "active",
+          "uses": 0,
+          "cycles": 12,
+          "quantity": 4,
+          "created_at": "2023-10-17T01:01:03.000-03:00",
+          "updated_at": "2023-10-17T01:01:03.000-03:00",
+          "product": {
+            "id": 160011,
+            "name": "Completo Duplo",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 838777,
+            "short_format": "R$ 31,48 / unidade",
+            "price": "31.48",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2023-10-17T01:01:03.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1191807,
+          "status": "active",
+          "uses": 0,
+          "cycles": 12,
+          "quantity": 7,
+          "created_at": "2023-10-17T01:01:03.000-03:00",
+          "updated_at": "2023-10-17T01:01:03.000-03:00",
+          "product": {
+            "id": 172749,
+            "name": "Completo Triplo",
+            "code": null
+          },
+          "pricing_schema": {
+            "id": 838778,
+            "short_format": "R$ 37,34 / unidade",
+            "price": "37.34",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2023-10-17T01:01:03.000-03:00"
+          },
+          "discounts": []
+        },
+        {
+          "id": 1191808,
+          "status": "active",
+          "uses": 0,
+          "cycles": 12,
+          "quantity": 2,
+          "created_at": "2023-10-17T01:01:04.000-03:00",
+          "updated_at": "2023-10-17T01:01:04.000-03:00",
+          "product": {
+            "id": 159907,
+            "name": "Básico Duplo",
+            "code": "BASICODUPLO"
+          },
+          "pricing_schema": {
+            "id": 838779,
+            "short_format": "R$ 18,74 / unidade",
+            "price": "18.74",
+            "minimum_price": null,
+            "schema_type": "per_unit",
+            "pricing_ranges": [],
+            "created_at": "2023-10-17T01:01:04.000-03:00"
+          },
+          "discounts": []
+        }
+      ],
+      "payment_method": {
+        "id": 6182,
+        "public_name": "Cartão de crédito",
+        "name": "Cartão de crédito",
+        "code": "credit_card",
+        "type": "PaymentMethod::CreditCard"
+      },
+      "current_period": {
+        "id": 10654090,
+        "billing_at": "2023-10-17T00:00:00.000-03:00",
+        "cycle": 13,
+        "start_at": "2023-10-17T00:00:00.000-03:00",
+        "end_at": "2023-11-16T23:59:59.000-03:00",
+        "duration": 2678399
+      },
+      "metadata": {},
+      "payment_profile": {
+        "id": 1228513,
+        "holder_name": "TESTE CANCELAMENTO",
+        "registry_code": null,
+        "bank_branch": null,
+        "bank_account": null,
+        "card_expiration": "2025-12-31T23:59:59.000-03:00",
+        "allow_as_fallback": null,
+        "card_number_first_six": "453213",
+        "card_number_last_four": "9267",
+        "renewed_card": {
+          "card_number_last_four": null,
+          "card_expiration": null
+        },
+        "card_renewed_at": null,
+        "token": "7d077c26-932a-4968-abae-9ada7c6f8942",
+        "created_at": "2023-06-19T15:18:08.000-03:00",
+        "payment_company": {
+          "id": 13,
+          "name": "Visa",
+          "code": "visa"
+        }
+      },
+      "invoice_split": false,
+      "subscription_affiliates": []
+    }
+  ]
+}
