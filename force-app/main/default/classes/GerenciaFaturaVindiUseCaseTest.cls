@@ -295,7 +295,7 @@ public class GerenciaFaturaVindiUseCaseTest {
 
         StaticResourceCalloutMock billGetMock = new StaticResourceCalloutMock();
         billGetMock.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1260087&per_page=50', billGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1260087&per_page=50', billGetMock);
         
         StaticResourceCalloutMock subscriptionGetMock = new StaticResourceCalloutMock();
         subscriptionGetMock.setStaticResource('GetAssinaturasResource');
