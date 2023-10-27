@@ -8,7 +8,7 @@
 public class CriarAssinaturaVindiUseCaseTest {
  public static final String FORMA_DE_PAGAMENTO = 'Cartão de Crédito';
     public static final Decimal PRECO = 30.0;
-	public static final Integer DIARIAS = 7;
+	public static final Integer DIARIAS = 7; 
 
     @TestSetup
     static void setup() {
