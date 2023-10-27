@@ -136,11 +136,7 @@ public class CriarAssinaturaVindiUseCaseTest {
         TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId(), quote.Id, opt.Id);
         Test.getEventBus().deliver();
         test.stopTest();
-
-        System.debug('Leo debug test...');
         List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
-        System.debug(logs);
-
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
         SBQQ__QuoteLine__c linhaAssinatura = [SELECT IdVindiItemAssinatura__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Product__r.IdVindi__c = '159907' LIMIT 1];
@@ -175,9 +171,7 @@ public class CriarAssinaturaVindiUseCaseTest {
         Test.getEventBus().deliver();
         test.stopTest();
 
-        System.debug('Leo debug test 2...');
         List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
-        System.debug(logs);
         
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
@@ -226,9 +220,7 @@ public class CriarAssinaturaVindiUseCaseTest {
         Test.getEventBus().deliver();
         test.stopTest();
 
-        System.debug('Leo debug test 3...');
         List<Log__c> logs = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
-        System.debug(logs);
         
         conta = TestUtils.obterPrimeiraContaEncontrada();
         System.assertEquals('Cliente', conta.Type);
