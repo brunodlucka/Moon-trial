@@ -988,7 +988,6 @@ public without sharing class TestUtils {
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
                 SBQQ__NetPrice__c,
-                CiclosDePagamento__c,
                 Ciclos_totais_Legado__c,
                 Ciclos_passado_Legado__c,
                 Ciclos_criados_Vindi__c
@@ -1283,8 +1282,7 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c,
-                        Account.Id
+                        Banco__c
                 FROM Opportunity LIMIT 1];
     }
 
