@@ -1,7 +1,7 @@
 /**
  * @Author: Bruno Pereira
  * @Descrição: Integração com apis de assinatura da Vindi
- * @Data: 29/09/2021
+ * @Data: 29/09/2021 
  */
 
 public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
