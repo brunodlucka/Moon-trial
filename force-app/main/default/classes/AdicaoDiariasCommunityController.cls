@@ -46,7 +46,7 @@ global without sharing class AdicaoDiariasCommunityController {
         @InvocableVariable (label = 'Quantidade de diárias contratadas' required = true)
         public String quantidadeDiariasContratadas;
 
-        @InvocableVariable (label = 'Id da assinatura' required = true)
+        @InvocableVariable (label = 'Id da assinatura' required = false)
         public String assinaturaId;
 
         @InvocableVariable (label = 'Id do pricebook padrão' required = true)
