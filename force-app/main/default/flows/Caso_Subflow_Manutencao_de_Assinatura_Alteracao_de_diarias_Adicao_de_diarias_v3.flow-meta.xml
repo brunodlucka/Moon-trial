@@ -59,7 +59,7 @@
         <name>decisao_TipoAdicaoEscolhido</name>
         <label>Tipo de adição escolhido</label>
         <locationX>182</locationX>
-        <locationY>1106</locationY>
+        <locationY>1214</locationY>
         <defaultConnector>
             <targetReference>tela_IndiqueQuantDeParcelas</targetReference>
         </defaultConnector>
@@ -84,7 +84,7 @@
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>182</locationX>
-        <locationY>2162</locationY>
+        <locationY>2270</locationY>
         <defaultConnector>
             <targetReference>Tela_Adicao_concluida_com_sucesso</targetReference>
         </defaultConnector>
@@ -105,7 +105,10 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>20/10/2023 - Léo Araujo
+    <description>25/10/2023 - Léo Araujo
+Adicionada uma validação da quantidade de diárias que serão adicionadas, de modo que, caso a adição seja padrão, a quantidade mínima deve ser igual a 1.
+
+20/10/2023 - Léo Araujo
 Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</description>
     <environments>Default</environments>
     <formulas>
@@ -125,6 +128,12 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <scale>0</scale>
     </formulas>
     <formulas>
+        <name>formula_QuantMinimaDiariasAdicionadas</name>
+        <dataType>Number</dataType>
+        <expression>IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&quot;, 4, 1)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
         <name>formula_ValorMensalCiclosReduzidos</name>
         <dataType>Currency</dataType>
         <expression>{!Valor_total_da_oportunidade_criada_no_flow}/VALUE({!var_QuantDeParcelas_tela_IndiqueQuantDeParcelas})</expression>
@@ -133,7 +142,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <formulas>
         <name>Valor_total_da_oportunidade_criada_no_flow</name>
         <dataType>Currency</dataType>
-        <expression>{!Valor_unitario_do_produto} * {!Quantidade_de_diarias_adicionadas}</expression>
+        <expression>{!Valor_unitario_do_produto} * {!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas}</expression>
         <scale>2</scale>
     </formulas>
     <formulas>
@@ -167,7 +176,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
         <locationX>182</locationX>
-        <locationY>1622</locationY>
+        <locationY>1730</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_linha_de_cotacao_relacionada</targetReference>
@@ -211,7 +220,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Criar_linha_de_cotacao_relacionada</name>
         <label>Criar linha de cotação relacionada</label>
         <locationX>182</locationX>
-        <locationY>1730</locationY>
+        <locationY>1838</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Atualizar_status_da_cotacao</targetReference>
@@ -228,7 +237,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <inputAssignments>
             <field>SBQQ__Quantity__c</field>
             <value>
-                <elementReference>Quantidade_de_diarias_adicionadas</elementReference>
+                <elementReference>var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -243,7 +252,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
         <locationX>182</locationX>
-        <locationY>1514</locationY>
+        <locationY>1622</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_cotacao</targetReference>
@@ -427,7 +436,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Obter_oportunidade_criada_no_flow</name>
         <label>Obter oportunidade criada no flow</label>
         <locationX>182</locationX>
-        <locationY>1946</locationY>
+        <locationY>2054</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
@@ -543,7 +552,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Atualizar_status_da_cotacao</name>
         <label>Atualizar status da cotação</label>
         <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationY>1946</locationY>
         <connector>
             <targetReference>Obter_oportunidade_criada_no_flow</targetReference>
         </connector>
@@ -582,7 +591,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
         <locationX>182</locationX>
-        <locationY>2054</locationY>
+        <locationY>2162</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </connector>
@@ -610,7 +619,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Tela_Adicao_concluida_com_sucesso</name>
         <label>Adição concluída com sucesso</label>
         <locationX>314</locationX>
-        <locationY>2270</locationY>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -627,7 +636,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Tela_Confirmar_adicao</name>
         <label>Confirmar adição</label>
         <locationX>182</locationX>
-        <locationY>1406</locationY>
+        <locationY>1514</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -648,7 +657,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
         <locationX>50</locationX>
-        <locationY>1214</locationY>
+        <locationY>1322</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -680,7 +689,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>MsgQtdDiarias</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Quantidade_de_diarias_adicionadas}﻿&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -767,7 +776,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>tela_IndiqueQuantDeParcelas</name>
         <label>Indique a quantidade de parcelas</label>
         <locationX>314</locationX>
-        <locationY>1214</locationY>
+        <locationY>1322</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -809,7 +818,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txt_QuantDeDiarias_tela_IndiqueQuantDeParcelas</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Quantidade_de_diarias_adicionadas}﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <fields>
@@ -859,6 +868,79 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas</name>
+        <label>Indique a quant. de diárias que serão adicionadas</label>
+        <locationX>182</locationX>
+        <locationY>1106</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>decisao_TipoAdicaoEscolhido</targetReference>
+        </connector>
+        <fields>
+            <name>txt_IndiqueQuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique abaixo a quantidade de diárias que o cliente gostaria que sejam adicionadas:&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>5</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas</name>
+                    <dataType>Number</dataType>
+                    <fieldText>Quantidade de diárias</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Insira um valor entre {!formula_QuantMinimaDiariasAdicionadas} e 30.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas} &lt;= 30 &amp;&amp; FLOOR({!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas}) = {!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas} &amp;&amp; 
+IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&quot;, {!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas} &gt;= 4, {!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas} &gt;= 1)</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>2</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>5</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>tela_IndiqueTipoAdicaoDeDiarias</name>
         <label>Indique o tipo da adição de diárias</label>
         <locationX>182</locationX>
@@ -868,7 +950,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>decisao_TipoAdicaoEscolhido</targetReference>
+            <targetReference>tela_IndiqueQuantDiariasQueSeraoAdicionadas</targetReference>
         </connector>
         <fields>
             <name>txt_IndiqueTipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias</name>
@@ -933,7 +1015,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>Tela_Solicitacao_de_adicao_criada_com_sucesso</name>
         <label>Solicitação de adição criada com sucesso</label>
         <locationX>50</locationX>
-        <locationY>2270</locationY>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -958,7 +1040,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>subfluxo_CriarLog1</name>
         <label>Criar log</label>
         <locationX>1634</locationX>
-        <locationY>1622</locationY>
+        <locationY>1730</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -989,7 +1071,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>subfluxo_CriarLog2</name>
         <label>Criar log</label>
         <locationX>1370</locationX>
-        <locationY>1730</locationY>
+        <locationY>1838</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1020,7 +1102,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>subfluxo_CriarLog3</name>
         <label>Criar log</label>
         <locationX>1106</locationX>
-        <locationY>1838</locationY>
+        <locationY>1946</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1051,7 +1133,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>subfluxo_CriarLog4</name>
         <label>Criar log</label>
         <locationX>842</locationX>
-        <locationY>1946</locationY>
+        <locationY>2054</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1082,7 +1164,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <name>subfluxo_CriarLog5</name>
         <label>Criar log</label>
         <locationX>578</locationX>
-        <locationY>2162</locationY>
+        <locationY>2270</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1187,14 +1269,6 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>Quantidade_de_diarias_adicionadas</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-        <scale>0</scale>
     </variables>
     <variables>
         <name>StageSaidaApex</name>

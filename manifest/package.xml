@@ -1,37 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdicaoDiariasCommunityController</members>
-		<members>AdicaoDiariasCommunityControllerTest</members>
-		<members>AdicaoDiariasCommunityParametros</members>
-		<members>AdicaoDiariasCommunityUseCase</members>
-		<members>AdicaoDiariasCommunityUseCaseTest</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>QuoteLineRepository</members>
-		<members>QuoteLineRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>VindiUtilsTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Opportunity.CiclosDePagamento__c</members>
-		<members>SBQQ__QuoteLine__c.CiclosDePagamento__c</members>
-		<members>SBQQ__Quote__c.CiclosDePagamento__c</members>
-		<members>SBQQ__Subscription__c.CiclosDePagamento__c</members>
-		<members>SBQQ__Subscription__c.Valor_Mensal_da_Assinatura__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>lnkPortalAdicionarDiarias</members>
-		<members>telaDeResgateDiariasMensagemUpgrade</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
 		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</members>
-		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
-		<members>Inscricao_Flow_Antes_criar_e_atualizar</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</members>
+		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
 		<name>Flow</name>
 	</types>
 	<version>58.0</version>
