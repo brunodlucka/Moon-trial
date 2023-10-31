@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</members>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_v3</members>
+		<members>AdicaoDiariasCommunityController</members>
+		<members>AdicaoDiariasCommunityControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
 		<members>ComunidadeScreenFlowAdicaoDeDiarias</members>
 		<name>Flow</name>
 	</types>
