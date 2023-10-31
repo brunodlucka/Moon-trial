@@ -262,8 +262,8 @@ global class AssinaturaVindiCalloutTest {
                                         SBQQ__Opportunity2__r.Forma_de_Pagamento__c,
                                         SBQQ__Opportunity2__r.Banco__c,
                                         SBQQ__Opportunity2__r.Data_de_Vencimento__c,
-                                        Recorrencia__c,
-                                        Parcelamento__c
+                                        Parcelamento__c,
+                                        Recorrencia__c
                                 FROM SBQQ__Quote__c LIMIT 1];
 
         quote.SBQQ__Opportunity2__r.Banco__c = 'itau';
