@@ -34,6 +34,8 @@ const DEBITO_CONTA = "Débito em Conta";
 const PIX = 'PIX';
 const CICLO_ANUAL = 'Anual';
 const CICLO_MENSAL = 'Mensal';
+const RECORRENCIA_ANUAL = 'Anual - Cartão de crédito';
+const RECORRENCIAL_MENSAL = 'Mensal';
 
 const ITAU = "Itaú";
 const ITAU_VALUE = "itau";
@@ -192,7 +194,7 @@ export default class PaginaAceite extends LightningElement {
                 this.inserirMascaras();
                 this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
                 this.carregouDados = true;
-                this.tratarFormaDePagamento();
+                this.montarLayoutFormaDePagamento();
             })
             .catch(error => {
                 console.error(error);
@@ -476,12 +478,70 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
-    tratarFormaDePagamento(){
-        if ( this.dadosPagina.planoPagamentoEscolhido === CARTAO_CREDITO){
+    montarLayoutFormaDePagamento(){
+        this.planoPagamentoEscolhido = this.dadosPagina.planoPagamentoEscolhido == undefined ? CARTAO_CREDITO : this.dadosPagina.planoPagamentoEscolhido;
+        if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO && this.dadosPagina.tipoDeRecorrencia == RECORRENCIAL_MENSAL){
+            this.recorrencias = [
+                { label: CICLO_MENSAL, value: CICLO_MENSAL }
+            ]
+            this.tiposPagamento = [
+                { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
+            ]
+            this.recorrenciaEscolhida = CICLO_MENSAL;
+            this.parcelamentoEscolhido = '1';
+            
+        } else if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO && this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_ANUAL){
+            this.recorrencias = [
+                { label: CICLO_ANUAL, value: CICLO_ANUAL }
+            ]
+            this.parcelamentoOpcoes = [
+                { label: '1', value: '1' },
+                { label: '2', value: '2' },
+                { label: '3', value: '3' },
+                { label: '4', value: '4' },
+                { label: '5', value: '5' },
+                { label: '6', value: '6' },
+                { label: '7', value: '7' },
+                { label: '8', value: '8' },
+                { label: '9', value: '9' },
+                { label: '10', value: '10' },
+                { label: '11', value: '11' },
+                { label: '12', value: '12' }
+            ];                
+            this.tiposPagamento = [
+                { label: CARTAO_CREDITO, value: CARTAO_CREDITO },
+            ]
+            this.recorrenciaEscolhida = CICLO_ANUAL;
+            this.parcelamentoEscolhido = this.dadosPagina.parcelamento;
+        } else if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
             this.tiposPagamento = [
                 { label: CARTAO_CREDITO, value: CARTAO_CREDITO }
             ]
         }
+
+        if (this.dadosPagina.planoPagamentoEscolhido == PIX){
+            this.recorrencias = [
+                { label: CICLO_ANUAL, value: CICLO_ANUAL }
+            ]
+            this.tiposPagamento = [
+                { label: PIX, value: PIX },
+            ]
+            this.recorrenciaEscolhida = CICLO_ANUAL;
+            this.parcelamentoEscolhido = '1';
+
+        } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
+            this.recorrencias = [
+                { label: CICLO_MENSAL, value: CICLO_MENSAL }
+            ]
+            this.tiposPagamento = [
+                { label: DEBITO_CONTA, value: DEBITO_CONTA },
+            ]
+            this.recorrenciaEscolhida = CICLO_MENSAL;
+            this.parcelamentoEscolhido = '1';
+
+        }
+
+        
     }
 
     retirarMascaras() {
