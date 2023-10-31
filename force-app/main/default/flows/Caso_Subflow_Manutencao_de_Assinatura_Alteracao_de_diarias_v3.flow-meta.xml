@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>59.0</apiVersion>
     <choices>
         <name>RadButtonAdicionar</name>
         <choiceText>Adicionar</choiceText>
@@ -15,7 +15,7 @@
         <name>Resultado_da_consulta_de_adimplencia</name>
         <label>Resultado da consulta de adimplência</label>
         <locationX>182</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Tela_Cliente_inadimplente</targetReference>
         </defaultConnector>
@@ -31,7 +31,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas</targetReference>
+                <targetReference>Subflow_Adicao_de_diarias</targetReference>
             </connector>
             <label>Adimplente</label>
         </rules>
@@ -40,7 +40,7 @@
         <name>Tipo_de_manutencao</name>
         <label>Tipo de manutenção</label>
         <locationX>512</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas</targetReference>
         </defaultConnector>
@@ -65,7 +65,7 @@
         <name>Validacao</name>
         <label>Validação</label>
         <locationX>842</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Subflow_Reducao_de_diarias</targetReference>
         </defaultConnector>
@@ -115,6 +115,8 @@
             <label>Redução de uma quantidade maior que a disponível</label>
         </rules>
     </decisions>
+    <description>25/10/2023 - Léo Araujo
+Removida a tela &quot;Indique a quantidade de diárias que serão adicionadas&quot;, bem como o uso da variável &quot;Quantidade_de_diarias_adicionadas&quot; no subflow &quot;Subflow - Adição de diárias&quot;, uma vez que o subflow &quot;Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Adição de diárias v3&quot; absorveu essa responsabilidade.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias v3</label>
@@ -141,7 +143,7 @@
         <name>Obter_assinatura_renovavel</name>
         <label>Obter assinatura renovável</label>
         <locationX>512</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Tipo_de_manutencao</targetReference>
@@ -169,7 +171,7 @@
         <name>Obter_assinatura_selecionada</name>
         <label>Obter assinatura selecionada</label>
         <locationX>512</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_assinatura_renovavel</targetReference>
@@ -191,7 +193,7 @@
         <name>Tela_Cliente_inadimplente</name>
         <label>Cliente inadimplente</label>
         <locationX>314</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -208,7 +210,7 @@
         <name>Tela_Escolha_uma_quant_de_diarias_menor</name>
         <label>Escolha uma quant. de diárias menor</label>
         <locationX>842</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -248,82 +250,10 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas</name>
-        <label>Indique a quantidade de diárias que serão adicionadas</label>
-        <locationX>50</locationX>
-        <locationY>638</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>Subflow_Adicao_de_diarias</targetReference>
-        </connector>
-        <fields>
-            <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1_Column1</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>1</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>Texto_Tipo_de_plano_e_quant_diarias_nao_utilizadas_1</name>
-                    <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Tipo de plano: &lt;/span&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!Obter_assinatura_selecionada.SBQQ__Product__r.Name}&lt;/b&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Quantidade de diárias não utilizadas: &lt;/span&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;{!Obter_assinatura_selecionada.DiariasNaoUtilizadas__c}.&lt;/b&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
-                    <name>Quantidade_de_diarias_adicionadas</name>
-                    <dataType>Number</dataType>
-                    <fieldText>Quantidade de diárias que serão adicionadas</fieldText>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>true</isRequired>
-                    <scale>0</scale>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;Necessário preencher o campo com um valor &lt;b&gt;maior que zero&lt;/b&gt; antes de avançar.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>{!Quantidade_de_diarias_adicionadas}&gt;0</formulaExpression>
-                    </validationRule>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>10</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>Tela_Indique_a_quantidade_de_diarias_que_serao_adicionadas_Section1_Column3</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>1</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_serao_reduzidas</name>
         <label>Indique a quantidade de diárias que serão reduzidas</label>
         <locationX>842</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -405,7 +335,7 @@
         <name>Tela_Nao_e_possivel_remover_todas_as_diarias</name>
         <label>Não é possível remover todas as diárias</label>
         <locationX>578</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -431,7 +361,7 @@
         <name>Subflow_Adicao_de_diarias</name>
         <label>Subflow - Adição de diárias</label>
         <locationX>50</locationX>
-        <locationY>758</locationY>
+        <locationY>566</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Adicao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -451,19 +381,13 @@
                 <elementReference>Obter_assinatura_selecionada.SBQQ__Product__r.Id</elementReference>
             </value>
         </inputAssignments>
-        <inputAssignments>
-            <name>Quantidade_de_diarias_adicionadas</name>
-            <value>
-                <elementReference>Quantidade_de_diarias_adicionadas</elementReference>
-            </value>
-        </inputAssignments>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </subflows>
     <subflows>
         <name>Subflow_Reducao_de_diarias</name>
         <label>Subflow - Redução de diárias</label>
         <locationX>1106</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</flowName>
         <inputAssignments>
             <name>Id_da_assinatura</name>
