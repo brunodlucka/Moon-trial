@@ -528,6 +528,8 @@ export default class PaginaAceite extends LightningElement {
             ]
             this.recorrenciaEscolhida = CICLO_ANUAL;
             this.parcelamentoEscolhido = '1';
+            this.mostrarTelaPagamentoCartao = false;
+            this.mostrarTelaPagamentoDebito = false;
 
         } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
             this.recorrencias = [
@@ -538,6 +540,8 @@ export default class PaginaAceite extends LightningElement {
             ]
             this.recorrenciaEscolhida = CICLO_MENSAL;
             this.parcelamentoEscolhido = '1';
+            this.mostrarTelaPagamentoCartao = false;
+            this.mostrarTelaPagamentoDebito = true;
 
         }
 
@@ -557,7 +561,8 @@ export default class PaginaAceite extends LightningElement {
 
     validarPreenchimentoDosCampos() {
         let camposObrigatoriosPreenchidos = true;
-        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, input, lightning-radio-group');
+        let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, lightning-radio-group');
+        
         elements.forEach(element => {
             if (!element.checkValidity()) {
                 element.reportValidity();
@@ -574,7 +579,6 @@ export default class PaginaAceite extends LightningElement {
                 camposObrigatoriosPreenchidos = false;
             }
         })
-
         return camposObrigatoriosPreenchidos;
     }
 
