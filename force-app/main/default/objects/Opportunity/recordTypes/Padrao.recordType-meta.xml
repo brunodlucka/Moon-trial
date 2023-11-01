@@ -30,6 +30,21 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Forma_de_Pagamento__c</picklist>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cartão de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em Conta</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>LeadSource</picklist>
         <values>
             <fullName>RD Station</fullName>
@@ -45,37 +60,6 @@
         </values>
         <values>
             <fullName>Whatsapp</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Motivo_do_Insucesso__c</picklist>
-        <values>
-            <fullName>Achou caro</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Desistência da compra</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Inadimplência</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Não possui forma de pagamento válida</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Recusado pelo Analista de Crédito</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Sem sucesso na sequência de contatos</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -88,15 +88,19 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   }  
 
   public SubscriptionResponse obterAssinatura(String assinaturaId) {
+    Map<String, String> paramsUrl = new Map<String, String>();
+    paramsUrl.put('per-page', '50');
+
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
       .setCustomSettings('ConsultaAssinaturaVindi')
       .addPath(assinaturaId)
-      .send();
+      .setParams(paramsUrl)
+      .send(); 
+      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
       SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
 
-      this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
       return subscriptionResponse;
   }
 
@@ -160,12 +164,17 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   public virtual class Subscription {
     public PaymentProfile payment_profile { get; set; }
     public String start_at { get; set; }
+    public String next_billing_at { get; set; }
     public Integer plan_id { get; set; }
     public Integer id { get; set; }
     public String customer_id { get; set; }
     public String code { get; set; }
     public String payment_method_code { get; set; }
     public List<ProductItem> product_items { get; set; }
+
+    public Date obterDataVencimentoFormatada() { 
+      return String.isNotEmpty(this.next_billing_at) ? Date.valueOf(this.next_billing_at): null;
+    }
 
     public void converterDa (SBQQ__Quote__c quote, Account conta) {
       PaymentProfile payment_profile = new PaymentProfile();

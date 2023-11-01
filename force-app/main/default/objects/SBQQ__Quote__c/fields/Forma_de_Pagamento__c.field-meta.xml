@@ -18,11 +18,6 @@ Campo para armazenar a forma de pagamento escolhida pelo cliente na página de a
                 <label>Cartão de Crédito</label>
             </value>
             <value>
-                <fullName>Boleto</fullName>
-                <default>false</default>
-                <label>Boleto</label>
-            </value>
-            <value>
                 <fullName>Débito em Conta</fullName>
                 <default>false</default>
                 <label>Débito em Conta</label>

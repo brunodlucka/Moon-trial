@@ -7,21 +7,6 @@
     <description>Processo de Renovação de Contratos Filhos</description>
     <label>Renovação</label>
     <picklistValues>
-        <picklist>Carencia__c</picklist>
-        <values>
-            <fullName>1 parcela</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>3 parcelas</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>6 parcelas</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
@@ -41,6 +26,21 @@
         </values>
         <values>
             <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Forma_de_Pagamento__c</picklist>
+        <values>
+            <fullName>Boleto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cartão de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Débito em Conta</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -29,7 +29,9 @@
                 <stringValue>Oportunidade_Adesao_Cartao_de_Credito</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Adesao_Debito_em_Conta</name>
@@ -60,7 +62,9 @@
                 <stringValue>Oportunidade_Adesao_Debito_em_Conta</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Adicao_Cartao_de_Credito</name>
@@ -91,7 +95,9 @@
                 <stringValue>Oportunidade_Adicao_Cartao_de_Credito</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Adicao_Debito_em_Conta</name>
@@ -122,7 +128,9 @@
                 <stringValue>Oportunidade_Adicao_Debito_em_Conta</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Adicao_Debito_em_Conta_Boleto</name>
@@ -153,7 +161,9 @@
                 <stringValue>Oportunidade_Adicao_Boleto</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Antecipacao_de_Renovacao</name>
@@ -184,7 +194,9 @@
                 <stringValue>Oportunidade_Antecipacao_de_Renovacao</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Reativacao_Cartao_de_Credito</name>
@@ -215,7 +227,9 @@
                 <stringValue>Oportunidade_Reativacao_Cartao_de_Cred</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Reativacao_Debito_em_Conta</name>
@@ -246,7 +260,9 @@
                 <stringValue>Oportunidade_Reativacao_Debito_em_Cont</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Upgrade_Cartao_de_Credito</name>
@@ -277,7 +293,9 @@
                 <stringValue>Oportunidade_Upgrade_Cartao_de_Credito</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Oportunidade_Upgrade_Debito_em_Conta</name>
@@ -308,7 +326,9 @@
                 <stringValue>Oportunidade_Upgrade_Debito_em_Conta</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <decisions>
