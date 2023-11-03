@@ -52,7 +52,7 @@ public class CalculadoraCancelamentoUseCaseTest {
 
         StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
         mockFaturasPagas.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
