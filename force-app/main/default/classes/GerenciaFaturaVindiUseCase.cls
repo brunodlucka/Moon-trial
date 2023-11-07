@@ -341,15 +341,16 @@ public class GerenciaFaturaVindiUseCase {
                 produto.nomeProduto = billItem?.product?.name;
                 produto.valorProduto = setValorProduto(billItem?.amount);
                 produto.valorProdutoEmDecimal = Decimal.valueOf(billItem?.amount);
-                produto.numeroAssinatura = nomeAssinaturaMap.get(billItem.product_item.id);
-                String cicloAtual = String.valueOf(productItemCicloAtualMap.get(billItem.product_item.id));
-                String cicloTotal = String.valueOf(productItemCicloTotalMap.get(billItem.product_item.id));
+                produto.numeroAssinatura = nomeAssinaturaMap.get(billItem?.product_item?.id);
+                String producItemId = billItem?.product_item?.id;
+                String cicloAtual = String.valueOf(productItemCicloAtualMap.get(producItemId));
+                String cicloTotal = String.valueOf(productItemCicloTotalMap.get(producItemId));
                 
                 if(cicloAtual != null && Decimal.valueOf(billItem.amount) >= 0.00){
                     produto.cicloAtualTotal = cicloAtual + '/' + cicloTotal;
                     
                     if(Integer.valueOf(cicloAtual) > 1){
-                        productItemCicloAtualMap.put(billItem.product_item.id, productItemCicloAtualMap.get(billItem.product_item.id)-1);
+                        productItemCicloAtualMap.put(producItemId, productItemCicloAtualMap.get(producItemId)-1);
                     }
                 }
 
