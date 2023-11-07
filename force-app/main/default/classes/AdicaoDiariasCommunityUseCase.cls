@@ -9,9 +9,11 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
     AdministracaodeAssuntosRepository admRepo;
     CaseRepository caseRepo;
     ContratoPaiRepository contratoPaiRepo;
+    CupomRepository cupomRepo;
     AdicaoDiariasCommunityCallOut adicaoDiariasCommunityCallOut;
     Log log = new Log();
     Contact contatoPrincipal;
+    Cupom__c cupom;
 
     public AdicaoDiariasCommunityUseCase(AdicaoDiariasCommunityParametros input) {
         this.input = input;
@@ -24,12 +26,14 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         this.admRepo = new AdministracaodeAssuntosRepository();
         this.caseRepo = new CaseRepository();
         this.contratoPaiRepo = new ContratoPaiRepository();
+        this.cupomRepo = new CupomRepository();
         this.adicaoDiariasCommunityCallOut = new AdicaoDiariasCommunityCallOut(log);
     }
 
     public void continuarProcessosSalesforce() {
         Savepoint sp = Database.setSavepoint();
         try {
+            atualizarObjetoCupom();
             Contrato_Pai__c contratoPai = obterContratoPai();
             Opportunity oportunidadeAdicaoDiaria = criarOportunidadeDeAdicao(contratoPai);
             SBQQ__Quote__c cotacao = criarCotacao(oportunidadeAdicaoDiaria);
@@ -76,6 +80,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         linha.SBQQ__Product__c = this.input.produtoId;
         linha.SBQQ__Quantity__c = Decimal.valueOf(this.input.quantidadeDiariasContratadas);
         linha.SBQQ__Quote__c = cotacao.Id;
+        linha.SBQQ__Discount__c = this.cupom != null ? this.cupom.Qntde_desconto__c : 0;
         this.quoteLineRepo.cadastrar(linha);
     }
 
@@ -86,6 +91,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         cotacao.SBQQ__PricebookId__c = this.input.pricebookId;
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__StartDate__c = Date.today();
+        cotacao.Cupom__c = this.input.cupomId;
         return (SBQQ__Quote__c)this.quoteRepo.cadastrar(cotacao);
     }
 
@@ -121,5 +127,11 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
 
     private Account obterConta(){
         return this.accountRepo.obterPorId(this.input.contaId);
+    }
+
+    private void atualizarObjetoCupom() {
+        if (String.isNotEmpty(this.input.cupomId)) {
+            this.cupom = this.cupomRepo.obterCupomPorId(this.input.cupomId);
+        }
     }
 }

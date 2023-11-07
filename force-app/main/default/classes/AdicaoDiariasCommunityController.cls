@@ -54,7 +54,10 @@ global without sharing class AdicaoDiariasCommunityController {
         
         @InvocableVariable (label = 'Ciclos de pagamento' required = true)
         public decimal ciclosPagamento;
-
+        
+        @InvocableVariable (label = 'Id do cupom' required = false)
+        public String cupomId;
+        
         public AdicaoDiariasCommunityParametros converter() {
             AdicaoDiariasCommunityParametros input = new AdicaoDiariasCommunityParametros();
             input.assinaturaId = assinaturaId;
@@ -63,6 +66,7 @@ global without sharing class AdicaoDiariasCommunityController {
             input.produtoId = produtoId;
             input.quantidadeDiariasContratadas = quantidadeDiariasContratadas;
             input.ciclosPagamento = ciclosPagamento;
+            input.cupomId = cupomId;
             return input;
         }
     }
