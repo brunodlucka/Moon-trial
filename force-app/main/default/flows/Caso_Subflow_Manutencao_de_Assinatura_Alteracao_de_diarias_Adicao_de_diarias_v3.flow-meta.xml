@@ -898,6 +898,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                     <dataType>String</dataType>
                     <defaultSelectedChoiceReference>escolha_TresParcelas</defaultSelectedChoiceReference>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -980,6 +981,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                     <dataType>Number</dataType>
                     <fieldText>Quant. de diárias</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -1083,6 +1085,7 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
                     <fieldText>Tipo:</fieldText>
                     <fieldType>RadioButtons</fieldType>
                     <helpText>&lt;p&gt;&lt;strong&gt;Padrão:&lt;/strong&gt; modelo tradicional de contratação, onde a assinatura é paga em 12 parcelas mensais e, ao final de sua vigência, é renovada automaticamente.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Ciclos reduzidos:&lt;/strong&gt; novo modelo de contratação, onde a assinatura é paga em até 3 parcelas mensais e, ao final se sua vigência, não é renovada automaticamente.&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>

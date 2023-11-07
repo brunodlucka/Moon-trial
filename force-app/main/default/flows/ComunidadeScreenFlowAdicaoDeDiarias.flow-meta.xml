@@ -799,6 +799,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                         <numberValue>0.0</numberValue>
                     </defaultValue>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
