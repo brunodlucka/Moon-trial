@@ -10,6 +10,8 @@
 public class GerenciaFaturaVindiUseCase {
 
     public static final String PRODUTO_TAXA_ADESAO = 'Taxa de Adesão';
+    public static final String SALDO_MIGRADO = 'Saldo Migrado';
+    public static final String COMPLEMENTO = 'Complemento';
     public static final String BOLETO = 'bank_slip';
     public static final String PAGO = 'paid';
     public static final String PENDENTE = 'pending';
@@ -338,7 +340,7 @@ public class GerenciaFaturaVindiUseCase {
         public void converterDa(FaturaVindiCallout.BillExtension bill) {
             for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
                 ProdutoDTO produto = new ProdutoDTO();
-                produto.nomeProduto = billItem?.product?.name;
+                produto.nomeProduto = billItem?.product?.name == SALDO_MIGRADO ? COMPLEMENTO : billItem?.product?.name;
                 produto.valorProduto = setValorProduto(billItem?.amount);
                 produto.valorProdutoEmDecimal = Decimal.valueOf(billItem?.amount);
                 produto.numeroAssinatura = nomeAssinaturaMap.get(billItem?.product_item?.id);
