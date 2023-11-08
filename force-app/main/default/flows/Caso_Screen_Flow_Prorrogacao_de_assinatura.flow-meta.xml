@@ -44,6 +44,8 @@
                 <elementReference>Valor_total_da_prorrogacao</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ProrrogacaoContratoController</nameSegment>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
     <choices>
@@ -95,7 +97,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/07/2023 - Léo Araujo
+    <description>08/11/2023 - Leonardo Barão
+Retirando da variável fórmula Valor_total_da_prorrogacao a multiplicação pela quantidade de meses prorrogados
+
+14/07/2023 - Léo Araujo
 Responsável por executar o processo de prorrogação de assinatura. É acionado pela ação &quot;Prorrogar assinatura&quot;, a qual é disposta em casos de prorrogação.</description>
     <environments>Default</environments>
     <formulas>
@@ -141,7 +146,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
     <formulas>
         <name>Valor_total_da_prorrogacao</name>
         <dataType>Currency</dataType>
-        <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!Quant_meses_da_prorrogacao} * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
+        <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Screen Flow - Prorrogação de assinatura {!$Flow.CurrentDateTime}</interviewLabel>
@@ -482,6 +487,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_3_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -501,6 +507,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_2_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -519,6 +526,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_1_mes</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
