@@ -242,7 +242,7 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
             //Campos do desconto:
             if(quoteLine.SBQQ__TotalDiscountAmount__c !=null) {
               desconto.amount = calcularDesconto(quoteLine);
-              desconto.cycles = (Integer) quoteLine.SBQQ__DefaultSubscriptionTerm__c ;
+              desconto.cycles = quoteLine.SBQQ__Quote__r.Recorrencia__c.contains('Anual') ? 1 : 12;
               desconto.discount_type ='amount';
               listaDeDescontos.add(desconto);
 
@@ -275,7 +275,8 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
     }
 
     public Decimal calcularDesconto(SBQQ__QuoteLine__c quoteLine) {
-      Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+      Integer ciclos = quoteLine.SBQQ__Quote__r.Recorrencia__c.contains('Anual') ? 1 : 12;
+      Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / ciclos;
       return calcularDesconto.setScale(4);
     }
 
