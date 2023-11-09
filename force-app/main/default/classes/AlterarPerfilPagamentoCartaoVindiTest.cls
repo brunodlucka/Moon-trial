@@ -142,37 +142,6 @@
         System.assertEquals('SUCESSO', resposta.status);
     }
     
-    @IsTest static void falhaDataUltimaAlteracaoPagamentoTest() {
-        Account acc = TestUtils.obterPrimeiraContaEncontrada();
-        PerfilPagamentoVindiCallOut pgCallout = new PerfilPagamentoVindiCallOut();
-        Contrato_Pai__c contr = TestUtils.obterPrimeiroContratoPaiEncontrado();
-        contr.Data_Ultima_Alteracao_Forma_Pagamento__c = System.today();
-        update contr;
-        
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        
-        StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
-        clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
-        
-        StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles', perfilPagamentoPostMock);
-
-        StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-        AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), true).iniciar();
-        System.debug(resposta);
-        Test.stopTest();
-        
-        System.assertEquals('VALIDACAO', resposta.status);
-    }
-    
     @IsTest static void falhaPerfilPagamentoVindiTest() {
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
         

@@ -32,7 +32,7 @@ public  class AlterarPerfilPagamentoDebitoVindiUseCase extends EnvioDadosBancari
 
      protected override void atualizarObjetosObrigatorios() {
         this.clienteVindiCallout.salvarLogs(this.account);
-        this.perfilPagamentoCallOut.salvarLogs(null);
+        this.perfilPagamentoCallOut.salvarLogs(this.account.Id);
         this.assinaturaVindiCallout.salvarLogs();
     }
 
