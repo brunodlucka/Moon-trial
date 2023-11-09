@@ -1,24 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>CriarAssinaturaVindiUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GerenciaFaturaVindiUseCase</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>consultaFaturaVindi</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>GetAssinaturasResource</members>
-		<name>StaticResource</name>
+		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
