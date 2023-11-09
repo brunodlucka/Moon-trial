@@ -41,7 +41,7 @@
         <inputParameters>
             <name>valor</name>
             <value>
-                <elementReference>Valor_total_da_prorrogacao</elementReference>
+                <elementReference>Valor_mensal_da_prorrogacao</elementReference>
             </value>
         </inputParameters>
         <nameSegment>ProrrogacaoContratoController</nameSegment>
@@ -98,7 +98,7 @@
         </rules>
     </decisions>
     <description>08/11/2023 - Leonardo Barão
-Retirando da variável fórmula Valor_total_da_prorrogacao a multiplicação pela quantidade de meses prorrogados
+Criando a variável fórmula Valor_mensal_da_prorrrogacao para enviar esse valor para a atualização na Vindi.
 
 14/07/2023 - Léo Araujo
 Responsável por executar o processo de prorrogação de assinatura. É acionado pela ação &quot;Prorrogar assinatura&quot;, a qual é disposta em casos de prorrogação.</description>
@@ -144,9 +144,15 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
         <scale>0</scale>
     </formulas>
     <formulas>
-        <name>Valor_total_da_prorrogacao</name>
+        <name>Valor_mensal_da_prorrogacao</name>
         <dataType>Currency</dataType>
         <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Valor_total_da_prorrogacao</name>
+        <dataType>Currency</dataType>
+        <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!Quant_meses_da_prorrogacao} * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Screen Flow - Prorrogação de assinatura {!$Flow.CurrentDateTime}</interviewLabel>
@@ -328,7 +334,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txt_Detalhes2_tela_Conferencia_de_detalhes</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de meses da prorrogação: &lt;/strong&gt;{!Quant_meses_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Valor total da prorrogação:&lt;/strong&gt; {!Valor_total_da_prorrogacao}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de meses da prorrogação: &lt;/strong&gt;{!Quant_meses_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Valor total da prorrogação:&lt;/strong&gt; {!Valor_total_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor mensal da prorrogação:&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Valor_mensal_da_prorrogacao}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
