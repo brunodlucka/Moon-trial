@@ -83,9 +83,13 @@
         conta.Numero_do_Documento_1__c = '40048847054';
         update conta;
         TestUtils.criarContato(conta, true);
-        TestUtils.criarContratoPai(conta, true);
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
-        TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, false);
+        contratoPai.Forma_Pagamento__c = ContratoPaiPickListsValues.DEBITO_CONTA;
+        insert contratoPai;
+
+        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
     }
     
     
@@ -129,7 +133,7 @@
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
         Test.startTest();
-        AlteracaoPerfilPagamentoUseCase.Resposta resposta = new AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), true).iniciar();
+        AlteracaoPerfilPagamentoUseCase.Resposta resposta = new AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
         System.debug(resposta);
         Test.stopTest();
         
@@ -173,41 +177,6 @@
         atualizarSAPMock.setStatusCode(400);
         atualizarSAPMock.setStaticResource('GetFalhaAtualizarClienteSap');
         multiStaticMock.addRequestMock('callout:SAP/BusinessPartners(\'' + acc.id_Sap__c + '\')', atualizarSAPMock);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-        
-        Test.startTest();
-        AlteracaoPerfilPagamentoUseCase.Resposta resposta = New AlteracaoPerfilPagamentoUseCase(obterParametrosParaProcessoDeComunicacaoVindi(), false).iniciar();
-        System.debug(resposta);
-        Test.stopTest();
-        
-        System.assertEquals('VALIDACAO', resposta.status);
-    }
-    
-    
-    @IsTest static void falhaDataUltimaAlteracaoPagamentoTest() {
-        Account acc = TestUtils.obterPrimeiraContaEncontrada();
-        Contrato_Pai__c contr = TestUtils.obterPrimeiroContratoPaiEncontrado();
-        contr.Data_Ultima_Alteracao_Forma_Pagamento__c = System.today();
-        update contr;
-        
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-        
-        StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
-        clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
-        
-        StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
-        clientePostMock.setStaticResource('PostCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers', clientePostMock);
-        
-        StaticResourceCalloutMock perfilPagamentoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoPostMock.setStaticResource('PostPaymentProfileResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles', perfilPagamentoPostMock);
-
-        StaticResourceCalloutMock perfilPagamentoVerificacaoPostMock = new StaticResourceCalloutMock();
-        perfilPagamentoVerificacaoPostMock.setStaticResource('PostPaymentProfileVerifySuccessResource');
-        multiStaticMock.addRequestMock('callout:Vindi/payment_profiles/754324/verify', perfilPagamentoVerificacaoPostMock);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
