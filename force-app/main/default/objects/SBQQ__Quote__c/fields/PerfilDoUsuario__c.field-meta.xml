@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PerfilDoUsuario__c</fullName>
+    <description>09/11/2023 - Léo Araujo
+Utilizado como uma das condições de erro na regra de produto &quot;Quant. mínima de diárias&quot;.</description>
+    <externalId>false</externalId>
+    <formula>$Profile.Name</formula>
+    <label>Perfil do usuário</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
