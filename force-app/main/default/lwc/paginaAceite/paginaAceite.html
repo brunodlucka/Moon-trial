@@ -130,9 +130,15 @@
             </lightning-accordion-section>
 
             <lightning-accordion-section name="Dados de Pagamento" label="Dados de Pagamento">
-                <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de Pagamento"
+                <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de pagamento"
                     options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
                 </lightning-radio-group>
+                <lightning-radio-group value={recorrenciaEscolhida} name="recorrencia" label={_lblPaginaAceiteCampoRecorrencia}
+                    options={recorrencias} required type="radio" onchange={alterarRecorrenciaHandle} class="radioRecorrencia">
+                </lightning-radio-group>      
+                <lightning-combobox name="parcelamento" label={_lblPaginaAceiteCampoParcelamento} value={parcelamentoEscolhido} options={parcelamentoOpcoes} 
+                    onchange={alterarParcelamentoHandleChange} class="dados-pagamento-iten-small comboParcelamento" required>
+                </lightning-combobox>                                    
                 <div class="dados-pagamento" if:true={mostrarTelaPagamentoCartao}>
                     <lightning-input class="dados-pagamento-iten-large" type="text" name="nomeTitularCartao"
                         placeholder="como está impresso no cartão" label="Nome e sobrenome do titular"
@@ -213,7 +219,21 @@
                     </div>
                 </div>
 
-
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <abbr class="slds-required" title="required">*</abbr>
+                            <input type="checkbox" id="custom-check-black-travel" class="custom-check" name="options" />
+                            <label class="slds-checkbox__label" for="custom-check-black-travel">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label">Li e concordo com o <a
+                                        href="https://www.montrealguru.guru/regulamentos-promos/"
+                                        target="_blank">Regulamento da Promoção Black Travel 2023</a></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="slds-form-element">
                     <div class="slds-form-element__control">
                         <div class="slds-checkbox">
@@ -228,6 +248,7 @@
                         </div>
                     </div>
                 </div>
+
 
                 <br>
 
