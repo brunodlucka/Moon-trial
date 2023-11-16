@@ -91,7 +91,7 @@ public class  AdicaoDiariasCommunityUseCase implements IAdicaoDiariasCommunityUs
         cotacao.SBQQ__PricebookId__c = this.input.pricebookId;
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__StartDate__c = Date.today();
-        cotacao.Cupom__c = this.input.cupomId;
+        cotacao.Cupom__c = String.isNotEmpty(this.input.cupomId) ? this.input.cupomId : null;
         return (SBQQ__Quote__c)this.quoteRepo.cadastrar(cotacao);
     }
 

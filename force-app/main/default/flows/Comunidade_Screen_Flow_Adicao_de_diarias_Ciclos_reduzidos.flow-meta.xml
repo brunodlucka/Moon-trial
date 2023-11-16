@@ -227,7 +227,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <expression>IF(
 	{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao},
 	{!obter_CupomBLACKTRAVEL15.Id},
-	&quot;&quot;
+	NULL
 	)</expression>
     </formulas>
     <formulas>
@@ -648,7 +648,6 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <dataType>Number</dataType>
                     <defaultSelectedChoiceReference>escolha_3</defaultSelectedChoiceReference>
                     <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                 </fields>
@@ -797,7 +796,6 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                         <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Quantity__c</elementReference>
                     </defaultValue>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
