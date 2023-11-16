@@ -97,7 +97,10 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>27/09/2023 - Flávio Branco
+    <description>10/11/2023 - Heitor
+Adicionado o subflow Oportunidade - Subflow - Vendas por consultor na rota de atualização com a fase fechado ganho.
+
+27/09/2023 - Flávio Branco
 Adicionado o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
 
 07/06/2023 - Léo Araujo
@@ -169,6 +172,9 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <label>Atualizar Data Inicial da Cotação</label>
         <locationX>490</locationX>
         <locationY>647</locationY>
+        <connector>
+            <targetReference>Oportunidade_Subflow_Vendas_por_consultor</targetReference>
+        </connector>
         <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
         <inputAssignments>
             <name>idCotacao</name>
@@ -231,6 +237,25 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>Nome_da_oportunidade</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Oportunidade_Subflow_Vendas_por_consultor</name>
+        <label>Oportunidade - Subflow - Vendas por consultor</label>
+        <locationX>490</locationX>
+        <locationY>755</locationY>
+        <flowName>Oportunidade_Subflow_Vendas_por_consultor</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>

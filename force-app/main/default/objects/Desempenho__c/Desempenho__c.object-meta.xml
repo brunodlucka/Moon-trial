@@ -129,8 +129,8 @@
     <actionOverrides>
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
-        <content>Pagina_de_registro_Desempenho_Padrao</content>
-        <formFactor>Small</formFactor>
+        <content>Pagina_de_registro_Vendas_por_consultores_Padrao</content>
+        <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
@@ -138,7 +138,7 @@
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
         <content>Pagina_de_registro_Desempenho_Padrao</content>
-        <formFactor>Large</formFactor>
+        <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
@@ -170,6 +170,7 @@ Objeto utilizado para gestão financeira, armazenando dados sobre resultados fis
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Desempenhos</pluralLabel>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
     <searchLayouts>
         <excludedStandardButtons>OpenListInQuip</excludedStandardButtons>
         <excludedStandardButtons>NewFromDocument</excludedStandardButtons>
