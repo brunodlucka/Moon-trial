@@ -14,7 +14,6 @@
         <members>Desempenho__c.Percentual_meta_mes__c</members>
         <members>Desempenho__c.Resultado__c</members>
         <members>Desempenho__c.Tipo__c</members>
-        <members>Desempenho__c.Total__c</members>
         <members>Desempenho__c.Total_de_diarias_vendidas__c</members>
         <members>Desempenho__c.Valor_medio_por_diaria__c</members>
         <members>Desempenho__c.Valor_total_de_vendas__c</members>
