@@ -4,16 +4,51 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>Contrato_Pai__c.Consultar_Carencia</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Contrato_Pai__c.Alterar_Forma_de_Pagamento</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Contrato_Pai__c.Alterar_Dia_de_Vencimento</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Contrato_Pai__c.ExtratoFinanceiroPDF</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2 OR 3</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Atendimento</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Financeiro</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Atendente</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>collapsed</name>
                     <value>false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>enableActionsConfiguration</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>enableActionsInNative</name>
-                    <value>false</value>
+                    <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>hideChatterActions</name>
@@ -21,7 +56,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>numVisibleActions</name>
-                    <value>3</value>
+                    <value>4</value>
                 </componentInstanceProperties>
                 <componentName>force:highlightsPanel</componentName>
                 <identifier>force_highlightsPanel1</identifier>
@@ -363,6 +398,10 @@
                     <value>Facet-3c35dd7e-e720-4fe7-963b-6381679abee3</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>label</name>
                     <value>Informações sobre o contrato pai</value>
                 </componentInstanceProperties>
@@ -375,6 +414,10 @@
                 <componentInstanceProperties>
                     <name>columns</name>
                     <value>Facet-82d6f208-4104-469f-b427-bae711de4b7f</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
@@ -391,6 +434,10 @@
                     <value>Facet-2fd87b9d-77bb-4bc4-a6bc-de006df3ec38</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>label</name>
                     <value>Informações de carência</value>
                 </componentInstanceProperties>
@@ -403,6 +450,10 @@
                 <componentInstanceProperties>
                     <name>columns</name>
                     <value>Facet-fdfa8a78-c9a1-49e4-a93d-6b75e01f0f5d</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
