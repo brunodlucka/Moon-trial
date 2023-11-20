@@ -30,8 +30,8 @@ public class CalculadoraCancelamentoControllerTest {
 
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
         Request_Parameters__c request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -60,12 +60,12 @@ public class CalculadoraCancelamentoControllerTest {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
-        mockAssinatura.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mockAssinatura);
+        mockAssinatura.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mockAssinatura);
 
         StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
         mockFaturasPagas.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id=566857', mockFaturasPagas);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -97,12 +97,12 @@ public class CalculadoraCancelamentoControllerTest {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
-        mockAssinatura.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mockAssinatura);
+        mockAssinatura.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mockAssinatura);
 
         StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
         mockFaturasPagas.setStaticResource('GetBillsResource');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id=566857', mockFaturasPagas);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 

@@ -51,7 +51,15 @@ global class AssinaturaVindiCalloutTest {
 
         Request_Parameters__c request6 = AssinaturaVindiCalloutFixtures.criarParametroGerarPeriodoNaAssinaturaVindi();
 
-        insert new List<Request_Parameters__c> {request, request2, request3, request4, request5, request6};
+        Request_Parameters__c request7 = new Request_Parameters__c();
+        request7.name = 'ConsultaProductItemAssinaturaVindi';
+        request7.Endpoint__c = '/subscriptions/{id}/product_items';
+        request7.Content_Type__c = 'Application/json';
+        request7.Method__c = 'GET';
+        request7.TimeOut__c = 20000;
+        request7.Named_Credential__c = 'Vindi';
+
+        insert new List<Request_Parameters__c> {request, request2, request3, request4, request5, request6, request7};
 
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
         checkBoxTrigger.Oportunidade_Trigger__c = true;
@@ -312,5 +320,25 @@ global class AssinaturaVindiCalloutTest {
         Test.stopTest();
 
         System.assertNotEquals(null, response, 'Deveria gerar período com sucesso');
+    }
+
+    @isTest
+    static void obterProductItemsTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Log log = new Log();
+
+        Test.startTest();
+        AssinaturaVindiCallout.ProductItemResponse response = new AssinaturaVindiCallout(log).obterProductItems('566857');
+        log.salvar();
+		Test.stopTest();
+
+        Assert.isNotNull(response, 'O response não pode ser nulo.');
+        Assert.isFalse(response.product_items.isEmpty(), 'O array de product_items deve conter registros.');
     }
 }

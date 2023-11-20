@@ -18,13 +18,13 @@ global without sharing class ObterAssinaturaIdsVindiController {
             }
 
             List<SBQQ__Subscription__c> assinaturas = subRepo.obterPorId(assinaturaIds);
-            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturas[0].SBQQ__Account__r.Id_Assinatura_Vindi__c);
+            AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturas[0].SBQQ__Account__r.Id_Assinatura_Vindi__c);
 
             for (SBQQ__Subscription__c assinatura : assinaturas) {
                 String produtoVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
 
                 if(String.isNotEmpty(produtoVindiId)){
-                    AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(produtoVindiId);
+                    AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(produtoVindiId);
 
                     Integer cycles = isAssinaturaLegada(assinatura) ? TOTAL_CICLOS_PADRAO : productItem.cycles;
                     Integer uses = productItem.uses;

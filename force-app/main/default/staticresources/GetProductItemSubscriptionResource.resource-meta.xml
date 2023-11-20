@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>application/json</contentType>
+    <description>20/11/2023 - Leonardo Barão
+
+Body do response em JSON da consulta de product_items de uma determinada assinatura na Vindi.</description>
+</StaticResource>

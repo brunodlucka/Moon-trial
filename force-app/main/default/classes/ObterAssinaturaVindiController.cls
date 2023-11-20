@@ -14,8 +14,8 @@ global without sharing class ObterAssinaturaVindiController {
             String assinaturaVindiId         = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
             String produtoVindiId            = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
 
-            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            AssinaturaVindiCallout.ProductItem productItem       = response.subscription.obterProductItem(produtoVindiId);
+            AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
+            AssinaturaVindiCallout.ProductItem productItem       = response.obterProductItem(produtoVindiId);
 
             flowOutput.numeroDaAssinatura      = assinatura.Name;
             flowOutput.ciclo                   = productItem.uses.format() + '/' + productItem.cycles.format();
