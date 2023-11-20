@@ -274,6 +274,7 @@ global class AssinaturaVindiCalloutTest {
                                         Recorrencia__c
                                 FROM SBQQ__Quote__c LIMIT 1];
 
+        quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c = OpportunityPickListsValues.DEBITO_CONTA;
         quote.SBQQ__Opportunity2__r.Banco__c = 'itau';
         quote.SBQQ__Opportunity2__r.Data_de_Vencimento__c = String.valueOf(Date.today().addDays(10));
         update quote;
@@ -323,12 +324,34 @@ global class AssinaturaVindiCalloutTest {
     }
 
     @isTest
+    static void obterAssinaturaPorCustomerTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetAssinaturaResource');
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Log log = new Log();
+
+        Test.startTest();
+        AssinaturaVindiCallout.SubscriptionResponse response = new AssinaturaVindiCallout(log).obterAssinaturaPorCustomer('1260087');
+        log.salvar();
+		Test.stopTest();
+
+        Assert.isNotNull(response, 'O response não pode ser nulo.');
+    }
+
+    @isTest
     static void obterProductItemsTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetProductItemSubscriptionResource');
+        mock.setHeader('Total', '100');
+        mock.setHeader('Per-Page', '50');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock);
+
+        StaticResourceCalloutMock mockPaginado = new StaticResourceCalloutMock();
+        mockPaginado.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50&page=2', mockPaginado);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Log log = new Log();

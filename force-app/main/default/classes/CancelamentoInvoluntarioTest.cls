@@ -272,9 +272,6 @@ public class CancelamentoInvoluntarioTest {
 		cancelamentoVoluntario.execute(sc);
 		Test.stopTest();
 
-        System.debug('Debug LB...');
-        System.debug([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO ORDER BY Id DESC]);
-
         Account contaEncontrada = [SELECT Id, Type FROM Account];
         Contrato_Pai__c contratoEncontrado = [SELECT Id, Status__c, Contador_de_casos_de_inadimplencia__c FROM Contrato_Pai__c];
         SBQQ__Subscription__c assinaturaEncontrada = [SELECT Id, Status__c, SBQQ__Account__r.Id_Assinatura_Vindi__c, SBQQ__Product__r.IdVindi__c FROM SBQQ__Subscription__c];
