@@ -2,9 +2,9 @@ global without sharing class ObterAssinaturaIdsVindiController {
     public static final Integer TOTAL_CICLOS_PADRAO = 12;
 
     @InvocableMethod
-    public static List<List<String>> executar(List<List<SBQQ__Subscription__c>> subscriptions) {
-        List<List<String>> listFinalAssinaturaIds = new List<List<String>>();
-        List<String> listAssinaturaIds = new List<String>();
+    public static List<List<SBQQ__Subscription__c>> executar(List<List<SBQQ__Subscription__c>> subscriptions) {
+        List<List<SBQQ__Subscription__c>> listFinalAssinaturas = new List<List<SBQQ__Subscription__c>>();
+        List<SBQQ__Subscription__c> listAssinaturas = new List<SBQQ__Subscription__c>();
 
         try {
             SubscriptionRepository subRepo = new SubscriptionRepository();
@@ -30,7 +30,7 @@ global without sharing class ObterAssinaturaIdsVindiController {
                     Integer uses = productItem.uses;
 
                     if (cycles != uses) {
-                        listAssinaturaIds.add(assinatura.Id);
+                        listAssinaturas.add(assinatura);
                     }
                 }                 
             }
@@ -40,8 +40,12 @@ global without sharing class ObterAssinaturaIdsVindiController {
             new Log().excecao(e);
         }
         
-        listFinalAssinaturaIds.add(listAssinaturaIds);
-        return listFinalAssinaturaIds;
+        if (!listAssinaturas.isEmpty()) {
+            listFinalAssinaturas.add(listAssinaturas);
+            return listFinalAssinaturas;
+        }
+
+        return null;
     }
 
     private static Boolean isAssinaturaLegada(SBQQ__Subscription__c assinatura) {

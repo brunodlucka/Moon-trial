@@ -20,7 +20,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Caso_Congelamento_de_Contrato</members>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
 		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</members>
 		<name>Flow</name>
 	</types>
 	<types>
@@ -35,5 +38,5 @@
 		<members>GetProductItemSubscriptionResource</members>
 		<name>StaticResource</name>
 	</types>
-	<version>58.0</version>
+	<version>59.0</version>
 </Package>

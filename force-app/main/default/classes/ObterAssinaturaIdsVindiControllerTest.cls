@@ -44,7 +44,7 @@ public class ObterAssinaturaIdsVindiControllerTest {
     }
 
     @isTest
-    public static void deveRetornarAssinaturaIdComSucessoTest() {
+    public static void deveRetornarAssinaturasComSucessoTest() {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -66,15 +66,9 @@ public class ObterAssinaturaIdsVindiControllerTest {
         listSubscriptionsFinal.add(listSubscriptions);
 
         Test.startTest();
-        List<List<String>> listFinalAssinaturaIds = ObterAssinaturaIdsVindiController.executar(listSubscriptionsFinal);
+        List<List<SBQQ__Subscription__c>> listFinalAssinaturas = ObterAssinaturaIdsVindiController.executar(listSubscriptionsFinal);
         Test.stopTest();
 
-        List<String> listAssinaturaIds = new List<String>();
-        for (List<String> listSubId : listFinalAssinaturaIds) {
-            listAssinaturaIds.addAll(listSubId);
-        }
-
-        System.assert(listAssinaturaIds.size() > 0);
-        System.assert(String.isNotEmpty(listAssinaturaIds[0]));
+        System.assert(listFinalAssinaturas.size() > 0);
     }
 }

@@ -3,8 +3,8 @@
     <actionCalls>
         <name>EfetuarCongelamentoAssinatura</name>
         <label>Efetuar Congelamento Assinatura</label>
-        <locationX>578</locationX>
-        <locationY>2246</locationY>
+        <locationX>314</locationX>
+        <locationY>1730</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -26,12 +26,14 @@
                 <elementReference>Quantos_Meses_Deseja_Congelar</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>EfetuarCongelamentoAssinaturaController</nameSegment>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>EfetuarCongelamentoAssinatura_0</name>
         <label>Efetuar Congelamento Assinatura</label>
-        <locationX>842</locationX>
-        <locationY>2246</locationY>
+        <locationX>578</locationX>
+        <locationY>1730</locationY>
         <actionName>EfetuarCongelamentoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
@@ -53,12 +55,14 @@
                 <elementReference>Quantos_Meses_Deseja_Congelar_0</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>EfetuarCongelamentoAssinaturaController</nameSegment>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>ObterAssinaturasParaCongelamento</name>
         <label>Obter Assinaturas Para Congelamento</label>
-        <locationX>512</locationX>
-        <locationY>1382</locationY>
+        <locationX>248</locationX>
+        <locationY>974</locationY>
         <actionName>ObterAssinaturasCongelamentoController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -71,12 +75,14 @@
                 <elementReference>idsDaAssinatura</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ObterAssinaturasCongelamentoController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>ObterContratosParaCongelamento</name>
         <label>ObterContratosParaCongelamento</label>
-        <locationX>693</locationX>
+        <locationX>545</locationX>
         <locationY>242</locationY>
         <actionName>ObterContratosParaCongelamentoController</actionName>
         <actionType>apex</actionType>
@@ -90,30 +96,16 @@
                 <elementReference>recordId</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ObterContratosParaCongelamentoController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>56.0</apiVersion>
     <assignments>
-        <name>AdicionarIdContratoNaLista</name>
-        <label>AdicionarIdContratoNaLista</label>
-        <locationX>369</locationX>
-        <locationY>566</locationY>
-        <assignmentItems>
-            <assignToReference>idsDeContratos</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>LoopListaDeContratos.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>LoopListaDeContratos</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>ConverterRegistroAssinutaraParaId</name>
         <label>ConverterRegistroAssinutaraParaId</label>
-        <locationX>600</locationX>
-        <locationY>1190</locationY>
+        <locationX>336</locationX>
+        <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>idsDaAssinatura</assignToReference>
             <operator>Add</operator>
@@ -126,35 +118,10 @@
         </connector>
     </assignments>
     <decisions>
-        <name>Escolheu_contrato</name>
-        <label>Escolheu contrato?</label>
-        <locationX>281</locationX>
-        <locationY>866</locationY>
-        <defaultConnector>
-            <targetReference>ObterAssinaturas</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Escolheu contrato</defaultConnectorLabel>
-        <rules>
-            <name>Nao_escolheu</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>DatagridContratos.firstSelectedId</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Tela_escolha_um_contrato</targetReference>
-            </connector>
-            <label>Não escolheu</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Falha_ao_obter_a_Assinatura</name>
         <label>Falha ao obter a Assinatura?</label>
-        <locationX>512</locationX>
-        <locationY>1490</locationY>
+        <locationX>248</locationX>
+        <locationY>1082</locationY>
         <defaultConnector>
             <targetReference>Informacoes_das_assinaturas</targetReference>
         </defaultConnector>
@@ -178,8 +145,8 @@
     <decisions>
         <name>Parcelas_restantes_maior_que_limite</name>
         <label>Parcelas restantes é maior que limite?</label>
-        <locationX>710</locationX>
-        <locationY>1922</locationY>
+        <locationX>446</locationX>
+        <locationY>1406</locationY>
         <defaultConnector>
             <targetReference>TelaMensagemQuantidadeMesesCongelamento_0</targetReference>
         </defaultConnector>
@@ -203,7 +170,7 @@
     <decisions>
         <name>Validacao_do_contrato_finalizada_com_sucesso</name>
         <label>Validação do contrato finalizada com sucesso?</label>
-        <locationX>693</locationX>
+        <locationX>545</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>Mensagem_Retornada_da_Validacao</targetReference>
@@ -220,104 +187,29 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>LoopListaDeContratos</targetReference>
+                <targetReference>Tela_de_Escolha_de_Contrato</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>23/08/2023 - Alex Juliano.
-Adição de tela de double-check antes de efetuar o congelamento das assinaturas.
+    <description>21/11/2023 - Leonardo Barão
+Troca do componente FlowDataGrid por tabela de dados na tela de seleção de contrato filho.
 
 28/02/2023 - Rafaela Silva
 Não permitir que as assinaturas congeladas sejam listadas na tela de manutenção</description>
     <environments>Default</environments>
     <formulas>
-        <name>DataCongelamentoFormatado</name>
-        <dataType>String</dataType>
-        <expression>LPAD(TEXT(DAY({!VencimentoPosCongelamento})), 2, &apos;0&apos;) + &apos;/&apos; + 
-LPAD(TEXT(MONTH({!VencimentoPosCongelamento})), 2, &apos;0&apos;) + &apos;/&apos; + 
-TEXT(YEAR({!VencimentoPosCongelamento}))</expression>
-    </formulas>
-    <formulas>
-        <name>DataCongelamentoFormatado_0</name>
-        <dataType>String</dataType>
-        <expression>
-LPAD(TEXT(DAY({!VencimentoPosCongelamento_0})), 2, &apos;0&apos;) + &apos;/&apos; + 
-LPAD(TEXT(MONTH({!VencimentoPosCongelamento_0})), 2, &apos;0&apos;) + &apos;/&apos; + 
-TEXT(YEAR({!VencimentoPosCongelamento_0}))</expression>
-    </formulas>
-    <formulas>
         <name>formula_Toggle</name>
         <dataType>Boolean</dataType>
         <expression>IF({!obterCaso.Toggle__c} = TRUE, FALSE,TRUE)</expression>
-    </formulas>
-    <formulas>
-        <name>limiteCongelamentoMesesMinimos</name>
-        <dataType>String</dataType>
-        <expression>IF(
-    {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} = 1,
-    TEXT({!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}) + &apos; mês&apos;,
-    TEXT({!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}) + &apos; meses&apos;
-)</expression>
-    </formulas>
-    <formulas>
-        <name>limiteCongelamentoParcelasRestante</name>
-        <dataType>String</dataType>
-        <expression>
-IF(
-    {!ObterAssinaturasParaCongelamento.parcelasRestantes} = 1,
-    TEXT({!ObterAssinaturasParaCongelamento.parcelasRestantes}) + &apos; mês&apos;,
-    TEXT({!ObterAssinaturasParaCongelamento.parcelasRestantes}) + &apos; meses&apos;
-)</expression>
-    </formulas>
-    <formulas>
-        <name>NumeroContratoFilho</name>
-        <dataType>String</dataType>
-        <expression>{!obterContratoFilho.ContractNumber}</expression>
-    </formulas>
-    <formulas>
-        <name>QuantidadeMeses</name>
-        <dataType>String</dataType>
-        <expression>IF(
-    {!Quantos_Meses_Deseja_Congelar} = 1,
-    TEXT({!Quantos_Meses_Deseja_Congelar}) + &apos; mês&apos;,
-    TEXT({!Quantos_Meses_Deseja_Congelar}) + &apos; meses&apos;
-)</expression>
-    </formulas>
-    <formulas>
-        <name>QuantidadeMeses_0</name>
-        <dataType>String</dataType>
-        <expression>IF(
-    {!Quantos_Meses_Deseja_Congelar_0} = 1,
-    TEXT({!Quantos_Meses_Deseja_Congelar_0}) + &apos; mês&apos;,
-    TEXT({!Quantos_Meses_Deseja_Congelar_0}) + &apos; meses&apos;
-)</expression>
-    </formulas>
-    <formulas>
-        <name>VencimentoDeContrato</name>
-        <dataType>String</dataType>
-        <expression>LPAD(TEXT(DAY({!ObterAssinaturasParaCongelamento.dataVencimento})), 2, &apos;0&apos;) + &apos;/&apos; +
-LPAD(TEXT(MONTH({!ObterAssinaturasParaCongelamento.dataVencimento})), 2, &apos;0&apos;) + &apos;/&apos; +
-TEXT(YEAR({!ObterAssinaturasParaCongelamento.dataVencimento}))</expression>
-    </formulas>
-    <formulas>
-        <name>VencimentoPosCongelamento</name>
-        <dataType>Date</dataType>
-        <expression>ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Deseja_Congelar} )</expression>
-    </formulas>
-    <formulas>
-        <name>VencimentoPosCongelamento_0</name>
-        <dataType>Date</dataType>
-        <expression>
-ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Deseja_Congelar_0} )</expression>
     </formulas>
     <interviewLabel>Caso - Sub {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Congelamento de Contrato</label>
     <loops>
         <name>LoopAssinaturas</name>
         <label>LoopAssinaturas</label>
-        <locationX>512</locationX>
-        <locationY>1082</locationY>
+        <locationX>248</locationX>
+        <locationY>674</locationY>
         <collectionReference>ObterAssinaturas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -325,20 +217,6 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>ObterAssinaturasParaCongelamento</targetReference>
-        </noMoreValuesConnector>
-    </loops>
-    <loops>
-        <name>LoopListaDeContratos</name>
-        <label>LoopListaDeContratos</label>
-        <locationX>281</locationX>
-        <locationY>458</locationY>
-        <collectionReference>ObterContratosParaCongelamento.contratos</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>AdicionarIdContratoNaLista</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>Tela_de_Escolha_de_Contrato</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -363,8 +241,8 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <recordLookups>
         <name>ObterAssinaturas</name>
         <label>ObterAssinaturas</label>
-        <locationX>512</locationX>
-        <locationY>974</locationY>
+        <locationX>248</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>LoopAssinaturas</targetReference>
@@ -381,7 +259,7 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
             <field>SBQQ__Contract__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>DatagridContratos.firstSelectedId</elementReference>
+                <elementReference>tabela_Contratos.firstSelectedRow.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -391,7 +269,7 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <recordLookups>
         <name>obterCaso</name>
         <label>obterCaso</label>
-        <locationX>693</locationX>
+        <locationX>545</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -410,31 +288,10 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obterContratoFilho</name>
-        <label>obterContratoFilho</label>
-        <locationX>710</locationX>
-        <locationY>1706</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>ObterLimiteCongelamento</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>DatagridContratos.firstSelectedId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contract</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>ObterLimiteCongelamento</name>
         <label>ObterLimiteCongelamento</label>
-        <locationX>710</locationX>
-        <locationY>1814</locationY>
+        <locationX>446</locationX>
+        <locationY>1298</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Parcelas_restantes_maior_que_limite</targetReference>
@@ -447,8 +304,8 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <screens>
         <name>Falha_ao_obter_as_assinaturas_de_congelamento</name>
         <label>Falha ao obter as assinaturas de congelamento</label>
-        <locationX>314</locationX>
-        <locationY>1598</locationY>
+        <locationX>50</locationX>
+        <locationY>1190</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -464,13 +321,13 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <screens>
         <name>Informacoes_das_assinaturas</name>
         <label>Informações das assinaturas</label>
-        <locationX>710</locationX>
-        <locationY>1598</locationY>
+        <locationX>446</locationX>
+        <locationY>1190</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>obterContratoFilho</targetReference>
+            <targetReference>ObterLimiteCongelamento</targetReference>
         </connector>
         <fields>
             <name>informacoesAssinaturasLwc</name>
@@ -493,7 +350,7 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <screens>
         <name>Mensagem_Retornada_da_Validacao</name>
         <label>Mensagem Retornada da Validação</label>
-        <locationX>1106</locationX>
+        <locationX>842</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -510,41 +367,57 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <screens>
         <name>Tela_de_Escolha_de_Contrato</name>
         <label>Tela de Escolha de Contrato</label>
-        <locationX>281</locationX>
-        <locationY>758</locationY>
+        <locationX>248</locationX>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Escolheu_contrato</targetReference>
+            <targetReference>ObterAssinaturas</targetReference>
         </connector>
         <fields>
-            <name>DatagridContratos</name>
-            <extensionName>FDGPack:GilmoreLabs_FlowDataGrid</extensionName>
+            <name>tabela_Contratos</name>
+            <dataTypeMappings>
+                <typeName>T</typeName>
+                <typeValue>Contract</typeValue>
+            </dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>lstIds</name>
+                <name>label</name>
                 <value>
-                    <elementReference>idsDeContratos</elementReference>
+                    <stringValue>Contratos</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>strObjectName</name>
+                <name>selectionMode</name>
                 <value>
-                    <stringValue>Contract</stringValue>
+                    <stringValue>SINGLE_SELECT</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
-                <name>strFields</name>
+                <name>minRowSelection</name>
                 <value>
-                    <stringValue>ContractNumber, StartDate, EndDate</stringValue>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>tableData</name>
+                <value>
+                    <elementReference>ObterContratosParaCongelamento.contratos</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
                 <name>maxRowSelection</name>
                 <value>
                     <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>columns</name>
+                <value>
+                    <stringValue>[{&quot;apiName&quot;:&quot;ContractNumber&quot;,&quot;guid&quot;:&quot;column-5907&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Número do contrato filho&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;StartDate&quot;,&quot;guid&quot;:&quot;column-f460&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Data de início do contrato filho&quot;,&quot;type&quot;:&quot;date-local&quot;},{&quot;apiName&quot;:&quot;EndDate&quot;,&quot;guid&quot;:&quot;column-0b1a&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Data de término do contrato filho&quot;,&quot;type&quot;:&quot;date-local&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -556,73 +429,57 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_escolha_um_contrato</name>
-        <label>Tela escolha um contrato</label>
-        <locationX>50</locationX>
-        <locationY>974</locationY>
+        <name>TelaFinalAtualizarInformacoes</name>
+        <label>TelaFinalAtualizarInformacoes</label>
+        <locationX>314</locationX>
+        <locationY>1622</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
-        <connector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Tela_de_Escolha_de_Contrato</targetReference>
-        </connector>
-        <fields>
-            <name>escolhaUmContrato</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Por favor, escolha um contrato para prosseguir.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>TelaConfirma_oCongelamento</name>
-        <label>TelaConfirmaçãoCongelamento</label>
-        <locationX>842</locationX>
-        <locationY>2138</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <connector>
-            <targetReference>EfetuarCongelamentoAssinatura_0</targetReference>
-        </connector>
-        <fields>
-            <name>MsgTelaConfirmacaoCongelamento_0</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(2, 2, 2);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses_0}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado_0}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>TelaConfirmacaoCongelamento</name>
-        <label>TelaConfirmaçãoCongelamento</label>
-        <locationX>578</locationX>
-        <locationY>2138</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
         <connector>
             <targetReference>EfetuarCongelamentoAssinatura</targetReference>
         </connector>
         <fields>
-            <name>MsgTelaConfirmacaoCongelamento</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(2, 2, 2);&quot;&gt;Atenção! &lt;/span&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;Será realizado o congelamento das assinaturas vinculadas ao contrato filho &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!NumeroContratoFilho} &lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;por um período de &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!QuantidadeMeses}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt; a partir do vencimento &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!VencimentoDeContrato}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. Os pagamentos serão retomados em &lt;/span&gt;&lt;strong style=&quot;color: rgb(2, 2, 2);&quot;&gt;{!DataCongelamentoFormatado}&lt;/strong&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(2, 2, 2);&quot;&gt;﻿Para salvar as alterações, clique em “Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>MsgTelaFinalAtualizarInformacoes</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>TelaFinalAtualizarInformacoes_0</name>
+        <label>TelaFinalAtualizarInformacoes</label>
+        <locationX>578</locationX>
+        <locationY>1622</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>EfetuarCongelamentoAssinatura_0</targetReference>
+        </connector>
+        <fields>
+            <name>MsgTelaFinalAtualizarInformacoes_0</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif;&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
         <name>TelaMensagemQuantidadeMesesCongelamento</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
-        <locationX>578</locationX>
-        <locationY>2030</locationY>
+        <locationX>314</locationX>
+        <locationY>1514</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>TelaConfirmacaoCongelamento</targetReference>
+            <targetReference>TelaFinalAtualizarInformacoes</targetReference>
         </connector>
         <fields>
             <name>MsgSelecionarQuantMesesCongelamento</name>
@@ -631,7 +488,7 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
         </fields>
         <fields>
             <name>lblLimiteCongelamento</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;O período máximo de congelamento disponível é de  {!limiteCongelamentoMesesMinimos}.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 14px;&quot;&gt;A quantidade maxima de meses disponíveis para o congelamento é &lt;/span&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c}.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -642,12 +499,12 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
             </defaultValue>
             <fieldText>Quantos meses deseja congelar ?</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <scale>0</scale>
             <validationRule>
-                <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Quantos_Meses_Deseja_Congelar} &lt;= {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} &amp;&amp; {!Quantos_Meses_Deseja_Congelar} &gt;= 1 &amp;&amp;
-{!Quantos_Meses_Deseja_Congelar} == FLOOR({!Quantos_Meses_Deseja_Congelar})</formulaExpression>
+                <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Quantos_Meses_Deseja_Congelar} &lt;= {!ObterLimiteCongelamento.Meses_Minimos_Para_Congelamento__c} &amp;&amp;{!Quantos_Meses_Deseja_Congelar} &gt; 0</formulaExpression>
             </validationRule>
         </fields>
         <showFooter>true</showFooter>
@@ -656,13 +513,13 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
     <screens>
         <name>TelaMensagemQuantidadeMesesCongelamento_0</name>
         <label>TelaMensagemQuantidadeMesesCongelamento</label>
-        <locationX>842</locationX>
-        <locationY>2030</locationY>
+        <locationX>578</locationX>
+        <locationY>1514</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>TelaConfirma_oCongelamento</targetReference>
+            <targetReference>TelaFinalAtualizarInformacoes_0</targetReference>
         </connector>
         <fields>
             <name>MsgSelecionarQuantMesesCongelamento_0</name>
@@ -671,7 +528,7 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
         </fields>
         <fields>
             <name>lblLimiteCongelamento_0</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-family: arial, helvetica, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;O período máximo de congelamento disponível é de {!limiteCongelamentoParcelasRestante}.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 14px; font-family: arial, helvetica, sans-serif; color: rgb(255, 0, 0);&quot;&gt;A quantidade máxima de meses disponíveis para o congelamento é {!ObterAssinaturasParaCongelamento.parcelasRestantes}.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -679,20 +536,19 @@ ADDMONTHS({!ObterAssinaturasParaCongelamento.dataVencimento},{!Quantos_Meses_Des
             <dataType>Number</dataType>
             <fieldText>Quantos meses deseja congelar ?</fieldText>
             <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <scale>0</scale>
             <validationRule>
                 <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Quantidade de meses informada inválida ou acima do permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!Quantos_Meses_Deseja_Congelar_0} &lt;= {!ObterAssinaturasParaCongelamento.parcelasRestantes} &amp;&amp;
-{!Quantos_Meses_Deseja_Congelar_0} &gt;= 1 &amp;&amp;
-{!Quantos_Meses_Deseja_Congelar_0} == FLOOR({!Quantos_Meses_Deseja_Congelar_0})</formulaExpression>
+                <formulaExpression>{!Quantos_Meses_Deseja_Congelar_0} &lt;= {!ObterAssinaturasParaCongelamento.parcelasRestantes} &amp;&amp;{!Quantos_Meses_Deseja_Congelar_0} &gt; 0</formulaExpression>
             </validationRule>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>567</locationX>
+        <locationX>419</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>obterCaso</targetReference>
