@@ -1,6 +1,5 @@
 global without sharing class ObterAssinaturaVindiController {
-    public static final Integer TOTAL_CICLOS_PADRAO = 12;
-
+    
     @InvocableMethod
     public static List<FlowOutputs> executar(List<FlowInputs> inputs) {
         List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
@@ -18,12 +17,12 @@ global without sharing class ObterAssinaturaVindiController {
             AssinaturaVindiCallout.ProductItem productItem       = response.subscription.obterProductItem(produtoVindiId);
 
             flowOutput.numeroDaAssinatura      = assinatura.Name;
-            flowOutput.ciclo                   = productItem.uses.format() + '/' + productItem.cycles.format();
+            flowOutput.cycles                  = isAssinaturaLegada(assinatura) ? (Integer) calcularCyclesAssianturaLegada(assinatura, productItem.cycles) : productItem.cycles;
+            flowOutput.ciclo                   = definirCiclo(assinatura, productItem, flowOutput.cycles);
             flowOutput.nomeProduto             = productItem.product.name; 
             flowOutput.valorMensalDaAssinatura = 'R$ ' + String.valueOf(assinatura.Valor_Mensal_da_Assinatura__c);
-            flowOutput.cycles                  = isAssinaturaLegada(assinatura) ? TOTAL_CICLOS_PADRAO : productItem.cycles;
             flowOutput.uses                    = productItem.uses;
-
+            
             flowOutputs.add(flowOutput);
             assinaturaCallout.salvarLogs(null);
         } catch (Exception e) {
@@ -34,6 +33,18 @@ global without sharing class ObterAssinaturaVindiController {
 
     private static Boolean isAssinaturaLegada(SBQQ__Subscription__c assinatura) {
         return assinatura.SBQQ__OriginalQuoteLine__r?.Ciclos_totais_Legado__c != null;
+    }
+
+    private static Decimal calcularCyclesAssianturaLegada(SBQQ__Subscription__c assinatura, Decimal cicloItemDoProdutoVindi){
+        return cicloItemDoProdutoVindi + assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c - assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c;
+    }
+
+    private static String definirCiclo(SBQQ__Subscription__c assinatura,  AssinaturaVindiCallout.ProductItem productItem, Integer cycles){
+        if(isAssinaturaLegada(assinatura)){
+            return (productItem.uses - assinatura.SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c).format() + '/' + cycles.format();
+        }
+
+        return productItem.uses.format() + '/' + productItem.cycles.format();
     }
 
     global class FlowInputs {
