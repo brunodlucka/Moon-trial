@@ -11,9 +11,9 @@ public class ObterAssinaturasDescontoManualController {
             
             Account conta = new AccountRepository().obterPorIds(idDaConta).get(0);
             
-            AssinaturaVindiCallout.SubscriptionResponse assinatura = new AssinaturaVindiCallout().obterAssinatura(conta.Id_Assinatura_Vindi__c);
+            AssinaturaVindiCallout.ProductItemResponse response = new AssinaturaVindiCallout().obterProductItems(conta.Id_Assinatura_Vindi__c);
             
-            List<AssinaturaVindiCallout.ProductItem> produtosVigentesContratados = obterProdutosVigentesContratados(assinatura);
+            List<AssinaturaVindiCallout.ProductItem> produtosVigentesContratados = obterProdutosVigentesContratados(response);
         
             List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorProductItem(obterProductItemsIds(produtosVigentesContratados));
 			List<DescontoManualAssinaturaDTO> assinaturasCorrespondentes = obterAssinaturasCorrespondentesAosProdutosVigentes(assinaturas, produtosVigentesContratados);
@@ -31,10 +31,10 @@ public class ObterAssinaturasDescontoManualController {
         return outputs;
     }
     
-    private static List<AssinaturaVindiCallout.ProductItem> obterProdutosVigentesContratados(AssinaturaVindiCallout.SubscriptionResponse assinatura){
+    private static List<AssinaturaVindiCallout.ProductItem> obterProdutosVigentesContratados(AssinaturaVindiCallout.ProductItemResponse response){
         List<AssinaturaVindiCallout.ProductItem> produtosVigentes = new List<AssinaturaVindiCallout.ProductItem>();
         
-        for(AssinaturaVindiCallout.ProductItem item : assinatura.subscription.product_items){
+        for(AssinaturaVindiCallout.ProductItem item : response.product_items){
                 if(item.uses != item.cycles){
                     produtosVigentes.add(item);
                 }

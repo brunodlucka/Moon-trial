@@ -14,18 +14,27 @@ global without sharing class CalculoValoresAssinaturaController {
     public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
         List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
         FlowOutputs flowOutput = new FlowOutputs();
+        FlowInputs input = inputs.get(0);
+        SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
+
         try {
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
-            FlowInputs input = inputs.get(0);
+            
+            String assinaturaVindiId = assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
+            String productItemVindiId = assinatura?.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
 
-            SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
-            String assinaturaVindiId = assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-            String produtoVindiId = assinatura.SBQQ__Product__r.IdVindi__c;
-            String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
+            if (String.isEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
 
-            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
-            //AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto(produtoVindiId);
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
+            if (String.isEmpty(productItemVindiId)) { throw new GenericException(String.format('Não foi possível obter o Id Vindi Item da assinatura [{0}].', 
+                                                                                    new List<String> { assinatura.Name })); }
+
+            AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
+
+            if (productItem == null) { 
+                throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.', 
+                                            new List<String> { productItemVindiId, assinatura.Name }));
+            }
 
             CalculadoraValoresAssinaturaUseCase calculadora;
            
@@ -47,7 +56,10 @@ global without sharing class CalculoValoresAssinaturaController {
 
             assinaturaCallout.salvarLogs(null);
         } catch (Exception e) {
-            new Log().excecao(e);
+            Log log = new Log();
+            log.excecaoSemSalvar(e);
+            log.setContaId(assinatura?.SBQQ__Account__c);
+            log.salvar();
         }
         return flowOutputs;
     }

@@ -84,8 +84,8 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         requests.add(request);
         
         request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -161,13 +161,15 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
 		SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
         StaticResourceCalloutMock getAssinaturaMock = new StaticResourceCalloutMock();
-        getAssinaturaMock.setStaticResource('GetAssinaturaResource');
+        getAssinaturaMock.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/1234/product_items?per_page=50', getAssinaturaMock);
         
         StaticResourceCalloutMock getFaturaMock = new StaticResourceCalloutMock();
         getFaturaMock.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, getFaturaMock);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=1234+AND+created_at%3E='+data+'&per_page=50', getFaturaMock);
         
         StaticResourceCalloutMock putProductItemsMock = new StaticResourceCalloutMock();
         putProductItemsMock.setStaticResource('PutProductItemsResource');
@@ -182,7 +184,6 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         
         multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', getAssinaturaSAPMock);
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', LoginSAPMock);
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/1234', getAssinaturaMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items/799523', putProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items', postProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/discounts', postDiscountMock);

@@ -4,8 +4,8 @@ public class ObterAssDescontoManualControllerTest {
     @TestSetup
     public static void criarDados() {
         Request_Parameters__c request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -52,7 +52,7 @@ public class ObterAssDescontoManualControllerTest {
     @isTest
     public static void deveObterAssinaturaComSucessoParaDescontoManualTest() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
+        mock.setStaticResource('GetProductItemSubscriptionResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();

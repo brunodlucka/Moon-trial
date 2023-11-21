@@ -10,8 +10,8 @@ public class CalculoValoresAssinaturaControllerTest {
     @testSetup
     public static void criarDadosTesteConsulta() {
         Request_Parameters__c request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -84,13 +84,13 @@ public class CalculoValoresAssinaturaControllerTest {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
+        mock.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock);
                
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -123,13 +123,13 @@ public class CalculoValoresAssinaturaControllerTest {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
+        mock.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock);
                
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -157,15 +157,15 @@ public class CalculoValoresAssinaturaControllerTest {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         
         StaticResourceCalloutMock mock1 = new StaticResourceCalloutMock();
-        mock1.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock1);
+        mock1.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock1);
         
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetBillsReducaoDiariasResource');
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         String data = assinatura.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id='+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data, mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -193,7 +193,7 @@ public class CalculoValoresAssinaturaControllerTest {
     @isTest
     public static void cenarioExcecaoTest() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
+        mock.setStaticResource('GetProductItemSubscriptionResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
@@ -202,7 +202,7 @@ public class CalculoValoresAssinaturaControllerTest {
 
         List<CalculoValoresAssinaturaController.FlowInputs> listFlowInputs = new List<CalculoValoresAssinaturaController.FlowInputs>();
         CalculoValoresAssinaturaController.FlowInputs flowInputs = new CalculoValoresAssinaturaController.FlowInputs();
-        flowInputs.assinaturaId = assinatura.Name;
+        flowInputs.assinaturaId = assinatura.Id;
         flowInputs.tipoOperacao = 'ABC';
         flowInputs.isentarMultaNaoCompensatoria = true;
         flowInputs.isentarMultaPermanenciaMinima = true;

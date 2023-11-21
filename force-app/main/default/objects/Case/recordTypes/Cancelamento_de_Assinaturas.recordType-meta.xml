@@ -6,6 +6,125 @@
     <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
     <picklistValues>
+        <picklist>Motivo_do_cancelamento__c</picklist>
+        <values>
+            <fullName>Ajuste migração</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ação de Recuperação Inadimplência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cadastro sem autorização do cliente</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento já solicitado e não realizado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente inadimplente em 4 parcelas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comunicado de óbito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contenção de gastos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Decisão judicial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desconhece a aquisição</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desempregado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência dentro 7 dias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência diária avulsa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dificuldade de contato com a central</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dificuldades financeiras</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicidade %2F Divergência de valores</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Erro no cadastramento da proposta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inadimplência indevida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indisponibilidade de hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informações incorretas na venda</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não concorda com a mudança para os novos planos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não pretende viajar nos próximos meses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não recebe boleto ou débito não efetuado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problema no atendimento da Montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problemas de saúde</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Qualidade dos hotéis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quartos inferiores para clientes montreal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renovação com valores altos</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suspeita de fraude</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tarifa balcão mais vantajosa</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Origin</picklist>
         <values>
             <fullName>Automático</fullName>
