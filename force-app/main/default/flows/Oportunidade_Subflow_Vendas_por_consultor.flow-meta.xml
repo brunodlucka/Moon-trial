@@ -15,7 +15,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Validar_criacao_do_registro.Valor_total_de_vendas__c</assignToReference>
+            <assignToReference>Validar_criacao_do_registro.Total_de_vendas__c</assignToReference>
             <operator>Add</operator>
             <value>
                 <elementReference>var_valor_vendas</elementReference>
@@ -30,7 +30,7 @@
         <name>Somatario_quantidade_diarias</name>
         <label>Somatório da quantidade de diárias</label>
         <locationX>270</locationX>
-        <locationY>674</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>var_qtd_itens</assignToReference>
             <operator>Add</operator>
@@ -69,59 +69,72 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>criar_registro_desempenho_dia</targetReference>
+                <targetReference>Obter_tipo_de_registro</targetReference>
             </connector>
             <label>Criar</label>
         </rules>
     </decisions>
     <decisions>
-        <description>Verificação se a oportunidade teve sua fase alterada para &quot;Fechado- Ganho&apos; e se a venda foi realizada por um consultor.</description>
         <name>Oportunidade_ganha</name>
         <label>Oportunidade ganha?</label>
         <locationX>380</locationX>
         <locationY>242</locationY>
-        <defaultConnectorLabel>Autoatendimento</defaultConnectorLabel>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Venda_por_consultor</name>
+            <name>sim</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Record_prior.StageName</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Fechado Ganho</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>Obter_oportunidade.Owner.Name</leftValueReference>
+                <leftValueReference>Record.Origem_da_Oportunidade__c</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <stringValue>Usuário Integração</stringValue>
+                    <stringValue>Site</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record.Origem_da_Oportunidade__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Comunidade</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record.Type</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Upgrade de Plano</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Validar_criacao_do_registro</targetReference>
+                <targetReference>buscar_linhas_cotacao</targetReference>
             </connector>
-            <label>Venda por consultor</label>
+            <label>Sim</label>
         </rules>
     </decisions>
     <description>16/11/2023 - Heitor Bresola 
-Subflow utilizado para coletar e armazenar informações sobre o desempenho nas vendas individuais dos consultores</description>
+Subflow utilizado para coletar e armazenar informações sobre o desempenho nas vendas individuais dos consultores.</description>
     <environments>Default</environments>
     <interviewLabel>Desempenho - Subflow - Vendas por consultor {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Oportunidade - Subflow - Vendas por consultor</label>
+    <label>Desempenho - Subflow - Criar registro com métricas de vendas</label>
     <loops>
         <description>Busca todas linhas de cotação relacioanda à cotação</description>
         <name>loop_linhas_cotacao</name>
         <label>Loop nas linhas cotação</label>
         <locationX>182</locationX>
-        <locationY>566</locationY>
+        <locationY>458</locationY>
         <collectionReference>buscar_linhas_cotacao</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
             <targetReference>Somatario_quantidade_diarias</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Novo_registro</targetReference>
+            <targetReference>Validar_criacao_do_registro</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -147,7 +160,7 @@ Subflow utilizado para coletar e armazenar informações sobre o desempenho nas 
         <name>criar_registro_desempenho_dia</name>
         <label>Criar registro desempenho dia</label>
         <locationX>50</locationX>
-        <locationY>974</locationY>
+        <locationY>1082</locationY>
         <inputAssignments>
             <field>Consultor__c</field>
             <value>
@@ -161,13 +174,19 @@ Subflow utilizado para coletar e armazenar informações sobre o desempenho nas 
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Obter_tipo_de_registro.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Total_de_diarias_vendidas__c</field>
             <value>
                 <elementReference>var_qtd_itens</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Valor_total_de_vendas__c</field>
+            <field>Total_de_vendas__c</field>
             <value>
                 <elementReference>var_valor_vendas</elementReference>
             </value>
@@ -180,7 +199,7 @@ Subflow utilizado para coletar e armazenar informações sobre o desempenho nas 
         <name>buscar_linhas_cotacao</name>
         <label>Buscar linhas de cotação</label>
         <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>loop_linhas_cotacao</targetReference>
@@ -226,14 +245,35 @@ Subflow utilizado para coletar e armazenar informações sobre o desempenho nas 
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>Obter_tipo_de_registro</name>
+        <label>Obter tipo de registro</label>
+        <locationX>50</locationX>
+        <locationY>974</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>criar_registro_desempenho_dia</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Vendas_por_consultores</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <description>Verifica se já existe um registro criado com a data atual para o consultor que realizou a venda</description>
         <name>Validar_criacao_do_registro</name>
         <label>Validar criação do registro</label>
         <locationX>182</locationX>
-        <locationY>350</locationY>
+        <locationY>758</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>buscar_linhas_cotacao</targetReference>
+            <targetReference>Novo_registro</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>

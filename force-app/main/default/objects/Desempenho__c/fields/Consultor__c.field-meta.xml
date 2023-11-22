@@ -2,6 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Consultor__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
+    <description>10/11/2023 - Heitor Bresola
+Registra o nome do consultor responsável pela realização da venda.</description>
     <externalId>false</externalId>
     <label>Consultor</label>
     <referenceTo>User</referenceTo>

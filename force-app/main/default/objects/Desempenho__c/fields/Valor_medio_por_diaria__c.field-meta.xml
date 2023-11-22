@@ -4,7 +4,7 @@
     <description>10/11/2023 - Heitor Bresola
 Exibe o valor médio das diárias vendidas pelo consultor no dia</description>
     <externalId>false</externalId>
-    <formula>Valor_total_de_vendas__c / Total_de_diarias_vendidas__c</formula>
+    <formula>Total_de_vendas__c / Total_de_diarias_vendidas__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Valor médio por diária</label>
     <precision>18</precision>
