@@ -12,34 +12,34 @@
             <conditionLogic>1 AND (2 OR 3 OR 4 OR 5)</conditionLogic>
             <conditions>
                 <leftValueReference>registro_SurveyTaker.Survey__r.Name</leftValueReference>
-                <operator>EqualTo</operator>
+                <operator>Contains</operator>
                 <rightValue>
-                    <stringValue>Avaliação de Atendimento Telefonia/Chat</stringValue>
+                    <stringValue>Avaliação de Atendimento</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Whatsapp</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Facebook</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Chat</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Telefonia</stringValue>
@@ -64,14 +64,14 @@
             <name>Whatsapp_ou_Facebook</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Whatsapp</stringValue>
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Facebook</stringValue>
@@ -86,7 +86,7 @@
             <name>Chat</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>registro_SurveyTaker.Protocolo__r.Origem__c</leftValueReference>
+                <leftValueReference>registro_SurveyTaker.Case__r.Protocolo__r.Origem__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Chat</stringValue>
@@ -136,7 +136,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
             <field>Protocolo__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>registro_SurveyTaker.Protocolo__c</elementReference>
+                <elementReference>registro_SurveyTaker.Case__r.Protocolo__c</elementReference>
             </value>
         </filters>
         <filters>
@@ -168,7 +168,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
             <field>Protocolo__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>registro_SurveyTaker.Protocolo__c</elementReference>
+                <elementReference>registro_SurveyTaker.Case__r.Protocolo__c</elementReference>
             </value>
         </filters>
         <object>MessagingSession</object>
@@ -191,7 +191,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
             <field>Protocolo__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>registro_SurveyTaker.Protocolo__c</elementReference>
+                <elementReference>registro_SurveyTaker.Case__r.Protocolo__c</elementReference>
             </value>
         </filters>
         <object>LiveChatTranscript</object>
@@ -218,7 +218,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
             <targetReference>Atende_os_criterios_de_entrada</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <subflows>
         <name>Criar_log</name>
         <label>Criar log</label>
