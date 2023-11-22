@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ContratoPaiRepository</members>
-		<members>ContratoPaiRepositoryTest</members>
-		<members>GerenciaFaturaVindiUseCase</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
+		<members>ObterAssinaturaVindiController</members>
+		<members>ObterAssinaturaVindiControllerTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Caso_Aplicacao_de_desconto_de_retencao</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
