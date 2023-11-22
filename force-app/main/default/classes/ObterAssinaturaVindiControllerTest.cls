@@ -36,6 +36,9 @@ public class ObterAssinaturaVindiControllerTest {
         
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, produto, pb , DIARIAS);
         linhaCotacao.IdVindiItemAssinatura__c = '799523';
+        linhaCotacao.Ciclos_totais_Legado__c = 12;
+        linhaCotacao.Ciclos_passado_Legado__c = 3;
+        linhaCotacao.Ciclos_criados_Vindi__c = 1;
         insert linhaCotacao;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
@@ -73,7 +76,8 @@ public class ObterAssinaturaVindiControllerTest {
         List<ObterAssinaturaVindiController.FlowOutputs> outputs = ObterAssinaturaVindiController.executar(flowInputs);
         
         Test.stopTest();
-        System.assertEquals(12 , outputs[0].cycles);
+        System.assertEquals(14 , outputs[0].cycles);
         System.assertEquals(4 , outputs[0].uses);
     }
+
 }
