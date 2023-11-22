@@ -7,7 +7,7 @@
         <locationX>402</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+            <targetReference>Oportunidade_Subflow_Vendas_por_consultor</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -30,7 +30,7 @@
         <name>Fase_igual_a_Fechado_Ganho</name>
         <label>Fase igual a Fechado Ganho?</label>
         <locationX>622</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>VERDADEIRO</name>
@@ -171,10 +171,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Atualizar_Data_Inicial_da_Cotacao</name>
         <label>Atualizar Data Inicial da Cotação</label>
         <locationX>490</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Oportunidade_Subflow_Vendas_por_consultor</targetReference>
-        </connector>
+        <locationY>755</locationY>
         <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
         <inputAssignments>
             <name>idCotacao</name>
@@ -243,8 +240,11 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
     <subflows>
         <name>Oportunidade_Subflow_Vendas_por_consultor</name>
         <label>Oportunidade - Subflow - Vendas por consultor</label>
-        <locationX>490</locationX>
-        <locationY>755</locationY>
+        <locationX>622</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </connector>
         <flowName>Oportunidade_Subflow_Vendas_por_consultor</flowName>
         <inputAssignments>
             <name>Record</name>
