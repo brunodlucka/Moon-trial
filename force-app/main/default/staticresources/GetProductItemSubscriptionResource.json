@@ -1,0 +1,130 @@
+{
+	"product_items": [
+      {
+        "id": 799523,
+        "status": "active",
+        "uses": 4,
+        "cycles": 12,
+        "quantity": 10,
+        "created_at": "2021-12-22T09:20:05.000-03:00",
+        "updated_at": "2021-12-22T13:59:17.000-03:00",
+        "product": {
+          "id": 172758,
+          "name": "Black Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 533136,
+          "short_format": "R$ 129,17 / unidade",
+          "price": "129.17",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [
+            
+          ],
+          "created_at": "2021-12-22T09:20:05.000-03:00"
+        },
+        "discounts": [
+          
+        ]
+      },
+      {
+        "id": 813382,
+        "status": "active",
+        "uses": 1,
+        "cycles": 1,
+        "quantity": 1,
+        "created_at": "2021-12-22T09:20:05.000-03:00",
+        "updated_at": "2021-12-22T09:20:05.000-03:00",
+        "product": {
+          "id": 169377,
+          "name": "Taxa de AdesÃ£o",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 533137,
+          "short_format": "R$ 600,00 / unidade",
+          "price": "600.0",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [
+            
+          ],
+          "created_at": "2021-12-22T09:20:05.000-03:00"
+        },
+        "discounts": [
+          {
+            "id": 73538,
+            "discount_type": "percentage",
+            "percentage": 10,
+            "amount": "0",
+            "quantity": 1,
+            "cycles": 9
+          }
+        ]
+      },
+      {
+        "id": 813384,
+        "status": "active",
+        "uses": 1,
+        "cycles": 9,
+        "quantity": 10,
+        "created_at": "2021-12-22T09:30:32.000-03:00",
+        "updated_at": "2021-12-22T09:30:32.000-03:00",
+        "product": {
+          "id": 160011,
+          "name": "Completo Duplo",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 533138,
+          "short_format": "R$ 401,87 / unidade",
+          "price": "401.87",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [
+            
+          ],
+          "created_at": "2021-12-22T09:30:32.000-03:00"
+        },
+        "discounts": [
+          {
+            "id": 73538,
+            "discount_type": "amount",
+            "percentage": null,
+            "amount": "430.56",
+            "quantity": 1,
+            "cycles": 9
+          }
+        ]
+      },
+      {
+        "id": 813385,
+        "status": "active",
+        "uses": 1,
+        "cycles": 9,
+        "quantity": 1,
+        "created_at": "2021-12-22T09:30:32.000-03:00",
+        "updated_at": "2021-12-22T09:30:32.000-03:00",
+        "product": {
+          "id": 177831,
+          "name": "Multa",
+          "code": null
+        },
+        "pricing_schema": {
+          "id": 533139,
+          "short_format": "R$ 345,11 / unidade",
+          "price": "345.11",
+          "minimum_price": null,
+          "schema_type": "per_unit",
+          "pricing_ranges": [
+            
+          ],
+          "created_at": "2021-12-22T09:30:32.000-03:00"
+        },
+        "discounts": [
+          
+        ]
+      }
+    ]
+}

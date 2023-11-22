@@ -120,7 +120,7 @@ public class GerenciaFaturaVindiUseCase {
     }
 
     public DetalhesFaturaDTO consultaFaturasPaginadasPeloIdDaConta(Id contaId, Date dataInicio, Date dataFim) {
-        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(contaId);
+        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPorAccountIdTodosOsStatus(contaId);
 
         if (contratoPai.Conta__r.Id_Vindi__c == null) {
             return new DetalhesFaturaDTO();

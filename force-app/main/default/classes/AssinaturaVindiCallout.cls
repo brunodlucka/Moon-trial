@@ -100,6 +100,63 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return subscriptionResponse;
   }
 
+  public ProductItemResponse obterProductItems(String assinaturaId) {
+    HttpRestBuilder builder = new HttpRestBuilder();
+
+    String quantidadeDeRegistros = '50';
+    Map<String, String> paramsUrl = new Map<String, String>();
+    paramsUrl.put('per_page', quantidadeDeRegistros);
+
+    response = builder
+        .setCustomSettings('ConsultaProductItemAssinaturaVindi')
+        .mergeEndpointField('{id}', assinaturaId)
+        .setParams(paramsUrl)
+        .send();    
+
+    if (erroServico()){
+        throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+    }    
+
+    this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+    ProductItemResponse productItemResponse = ((ProductItemResponse) JSON.deserialize(response.getBody(), ProductItemResponse.class));
+
+    // incluindo pesquisa paginada na API
+    Decimal totalRegistros = response.getHeader('Total') != null ? Decimal.valueOf(response.getHeader('Total')) : 0;
+    Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Decimal.valueOf(response.getHeader('Per-Page')) : 0;
+
+    if (totalRegistros > totalPorPagina) {
+        Decimal qtdPaginas = Math.ceil(totalRegistros / totalPorPagina);
+
+        // começa na pagina 2, pois a pagina 1 já foi requisitada
+        for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
+
+            paramsUrl.put('page', String.valueOf(pagina));
+            
+            HttpRestBuilder builderUrlAddPage = new HttpRestBuilder();
+            response = builderUrlAddPage
+            .setCustomSettings('ConsultaProductItemAssinaturaVindi')
+            .mergeEndpointField('{id}', assinaturaId)
+            .setParams(paramsUrl)
+            .send();
+
+            if (erroServico()) {
+                throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+            }
+
+            this.log.add(builderUrlAddPage.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+
+            ProductItemResponse productItemResponsePaginado = (ProductItemResponse) JSON.deserialize(response.getBody(), ProductItemResponse.class);
+
+            if (productItemResponsePaginado != null && !productItemResponsePaginado.product_items.isEmpty()) {
+                productItemResponse.product_items.addAll(productItemResponsePaginado.product_items);
+            }
+        }
+    }    
+
+    return productItemResponse;
+  }
+
   public SubscriptionResponse obterAssinaturaPorCustomer(String customerId) {
     SubscriptionResponse subscriptionResponse = new SubscriptionResponse();
     Map<String, String> paramsUrlMap = new Map<String, String>();
@@ -289,18 +346,7 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         }
       }
       return null;
-    }
-
-    public ProductItem obterProductItem(String productItemId) {
-        if(product_items == null) { return null;}
-
-        for(ProductItem pi : product_items) {
-            if(pi.id == Integer.valueOf(productItemId)) {
-                return pi;
-            }
-        }
-        return null;    
-    }      
+    }  
   }
 
   public class Discount {
@@ -326,6 +372,21 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   public class PricingSchema {
     public Decimal price { get; set; }
     public String schema_type { get; set; }
+  }
+
+  public class ProductItemResponse {
+    public List<ProductItem> product_items { get; set; }
+
+    public ProductItem obterProductItem(String productItemId) {
+        if (product_items == null) { return null; }
+
+        for (ProductItem pi : product_items) {
+            if (pi.id == Integer.valueOf(productItemId)) {
+                return pi;
+            }
+        }
+        return null;    
+    }   
   }
 
   public class ProductItem {

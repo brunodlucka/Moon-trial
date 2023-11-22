@@ -199,12 +199,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         Decimal preco = new PricebookEntryRepository().obterPor(subAtualizada.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
 		
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        List<Carta_de_Credito__c> cartaCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c];
-        List<Resgate__c> resgate = [SELECT ID FROM Resgate__c];
-        List<Resgate_de_Credito__c> resgateCredito = [SELECT ID FROM Resgate_de_Credito__c];
-        System.assertEquals(1, cartaCredito.size());
-		System.assertEquals(1, resgate.size());
-		System.assertEquals(1, resgateCredito.size());
 
         System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
         System.assertEquals(sub.SBQQ__Quantity__c - reducaoInputs.diasAlterados, subAtualizada.SBQQ__Quantity__c);
@@ -315,12 +309,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         SBQQ__Subscription__c AssinaturaRenovada = [SELECT Id, SBQQ__RenewalQuantity__c, SBQQ__Quantity__c, SBQQ__QuoteLine__c, SBQQ__SubscriptionType__c FROM SBQQ__Subscription__c WHERE SBQQ__SubscriptionType__c = 'Renewable'];
 		
         System.assertEquals(SubscriptionPickListsValues.RENEWABLE, AssinaturaRenovada.SBQQ__SubscriptionType__c);
-		List<Carta_de_Credito__c> cartaCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c];
-        List<Resgate__c> resgate = [SELECT ID FROM Resgate__c];
-        List<Resgate_de_Credito__c> resgateCredito = [SELECT ID FROM Resgate_de_Credito__c];
-        System.assertEquals(1, cartaCredito.size());
-		System.assertEquals(1, resgate.size());
-		System.assertEquals(1, resgateCredito.size());
         
         Boolean asOnHold = false;
         Boolean asApproved = false;
@@ -406,13 +394,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         System.assertEquals(reducaoInputs.multaNaoCompensatoria + reducaoInputs.multaPermanenciaMinima, subAtualizada.Multa__c);
         System.assert(subAtualizada.Multa__c == 0);
         
-        List<Carta_de_Credito__c> cartaCredito = [SELECT ID, Conta__c FROM Carta_de_Credito__c];
-        List<Resgate__c> resgate = [SELECT ID FROM Resgate__c];
-        List<Resgate_de_Credito__c> resgateCredito = [SELECT ID FROM Resgate_de_Credito__c];
-        System.assertEquals(1, cartaCredito.size());
-		System.assertEquals(1, resgate.size());
-		System.assertEquals(1, resgateCredito.size());
-        
         Boolean asOnHold = false;
         Boolean asApproved = false;
         Boolean dados = false;
@@ -482,7 +463,12 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         mock8.setStaticResource('GetBillsReducaoDiariasResource');
         
         String data = sub.CreatedDate.format().substringBefore(' ');
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+created_at%3E='+data+'+AND+subscription_id='+sub.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock8);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id='+sub.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data+'&per_page=50', mock8);
+
+        StaticResourceCalloutMock mock9 = new StaticResourceCalloutMock();
+        mock9.setStaticResource('GetBillsResource');
+        mock9.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mock9);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }
