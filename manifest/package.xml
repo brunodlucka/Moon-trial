@@ -16,6 +16,7 @@
 		<name>EmailTemplate</name>
 	</types>
 	<types>
+		<members>Survey_Taker_Flow_Depois_criar_e_atualizar</members>
 		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
 		<name>Flow</name>
 	</types>
