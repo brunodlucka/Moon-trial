@@ -8,4 +8,20 @@
         <shortDescription>Domínio público de sites da organização</shortDescription>
         <value>https://montrealviagens--devbarao.sandbox.my.salesforce-sites.com/</value>
     </labels>
+    <labels>
+        <fullName>SurveyId_AvaliacaoAtendimento</fullName>
+        <categories>Configuração</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Id do survey de Avaliação de atendimento</shortDescription>
+        <value>a218B000000HcueQAC</value>
+    </labels>
+    <labels>
+        <fullName>SurveyId_AvaliacaoAtendimentoTelefoniaChat</fullName>
+        <categories>Configuração</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Id do survey de Avaliação de atendimento telefonia/chat</shortDescription>
+        <value>a218B000000EtYxQAK</value>
+    </labels>
 </CustomLabels>

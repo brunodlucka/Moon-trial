@@ -7,6 +7,8 @@
 	</types>
 	<types>
 		<members>DominioPublico_Salesforce</members>
+		<members>SurveyId_AvaliacaoAtendimento</members>
+		<members>SurveyId_AvaliacaoAtendimentoTelefoniaChat</members>
 		<name>CustomLabel</name>
 	</types>
 	<types>
