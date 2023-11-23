@@ -1,49 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Desempenho__c.Consultor__c</members>
-		<members>Desempenho__c.Cumprimento_meta_diaria__c</members>
-		<members>Desempenho__c.Cumprimento_meta_mes__c</members>
-		<members>Desempenho__c.Data_referencia__c</members>
-		<members>Desempenho__c.KPI__c</members>
-		<members>Desempenho__c.M12__c</members>
-		<members>Desempenho__c.M1__c</members>
-		<members>Desempenho__c.Marcador__c</members>
-		<members>Desempenho__c.Meta__c</members>
-		<members>Desempenho__c.Meta_de_vendas_dia__c</members>
-		<members>Desempenho__c.Meta_de_vendas_mes__c</members>
-		<members>Desempenho__c.Resultado__c</members>
-		<members>Desempenho__c.Tipo__c</members>
-		<members>Desempenho__c.Total_de_diarias_vendidas__c</members>
-		<members>Desempenho__c.Total_de_vendas__c</members>
-		<members>Desempenho__c.Valor_medio_por_diaria__c</members>
-		<name>CustomField</name>
+		<members>SurveyTestingUtil</members>
+		<members>SurveyTestingUtil_Test</members>
+		<members>ViewSurveyController</members>
+		<members>ViewSurveyController_Test</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Desempenho__c</members>
-		<name>CustomObject</name>
+		<members>DominioPublico_Salesforce</members>
+		<members>SurveyId_AvaliacaoAtendimento</members>
+		<members>SurveyId_AvaliacaoAtendimentoTelefoniaChat</members>
+		<name>CustomLabel</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Desempenho_Padrao</members>
-		<name>FlexiPage</name>
+		<members>unfiled$public/Email_para_caso_nivel_2_encerrado</members>
+		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_Chat</members>
+		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_WhatsApp_Facebook</members>
+		<name>EmailTemplate</name>
 	</types>
 	<types>
-		<members>Desempenho_Subflow_Venda_por_consultores_criar_registro</members>
-		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Survey_Taker_Flow_Depois_criar_e_atualizar</members>
+		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>Desempenho__c-Layout de página - Desempenho - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Desempenho__c.Resultados</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Desempenho__c.Metricas_de_desempenho</members>
-		<members>Desempenho__c.Vendas_por_consultores</members>
-		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
 </Package>
