@@ -7,7 +7,7 @@
         <locationX>402</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Oportunidade_Subflow_Vendas_por_consultor</targetReference>
+            <targetReference>Desempenho_Subflow_Venda_por_consultores_criar_registro</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -187,6 +187,22 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         </inputAssignments>
     </subflows>
     <subflows>
+        <name>Desempenho_Subflow_Venda_por_consultores_criar_registro</name>
+        <label>Desempenho - Subflow - Venda por consultores criar registro</label>
+        <locationX>622</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </connector>
+        <flowName>Desempenho_Subflow_Venda_por_consultores_criar_registro</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>Oportunidade_Subflow_Envio_de_email_com_proposta_de_renovacao_contratual</name>
         <label>Oportunidade - Subflow - Envio de email com proposta de renovação contratual</label>
         <locationX>182</locationX>
@@ -234,28 +250,6 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>Nome_da_oportunidade</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Oportunidade_Subflow_Vendas_por_consultor</name>
-        <label>Oportunidade - Subflow - Vendas por consultor</label>
-        <locationX>622</locationX>
-        <locationY>539</locationY>
-        <connector>
-            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
-        </connector>
-        <flowName>Oportunidade_Subflow_Vendas_por_consultor</flowName>
-        <inputAssignments>
-            <name>Record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Record_prior</name>
-            <value>
-                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
