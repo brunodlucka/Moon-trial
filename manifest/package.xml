@@ -28,8 +28,8 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
+		<members>Desempenho_Subflow_Venda_por_consultores_criar_registro</members>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Oportunidade_Subflow_Vendas_por_consultor</members>
 		<name>Flow</name>
 	</types>
 	<types>

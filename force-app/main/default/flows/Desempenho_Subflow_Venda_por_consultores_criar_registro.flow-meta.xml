@@ -111,6 +111,13 @@
                     <stringValue>Upgrade de Plano</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Record.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Renovação</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>buscar_linhas_cotacao</targetReference>
             </connector>
@@ -120,8 +127,8 @@
     <description>16/11/2023 - Heitor Bresola 
 Subflow utilizado para coletar e armazenar informações sobre o desempenho nas vendas individuais dos consultores.</description>
     <environments>Default</environments>
-    <interviewLabel>Desempenho - Subflow - Vendas por consultor {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Desempenho - Subflow - Criar registro com métricas de vendas</label>
+    <interviewLabel>Desempenho - Subflow - Venda por consultores criar registro {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Desempenho - Subflow - Venda por consultores criar registro</label>
     <loops>
         <description>Busca todas linhas de cotação relacioanda à cotação</description>
         <name>loop_linhas_cotacao</name>
