@@ -10,7 +10,7 @@ CASE(
 TEXT(Carencia__c),
 &quot;1 Parcela&quot;, Data_Inicio__c + 10,
 &quot;3 Parcelas&quot;, Data_Inicio__c + 70,
-Data_Inicio__c + 190
+Data_Inicio__c + 160
 ),
 CASE(
 TEXT(Carencia__c),
