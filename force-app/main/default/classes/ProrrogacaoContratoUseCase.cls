@@ -13,7 +13,8 @@ public class ProrrogacaoContratoUseCase {
     public class ParametrosProcesso {
         public Integer assinaturaIdVindi;
         public Integer mesesProrrogados;
-        public Decimal valor;
+        public Decimal valorMensal;
+        public Decimal valorTotal;
         public String idAssinatura;
         public Id casoId;
     }
@@ -22,7 +23,8 @@ public class ProrrogacaoContratoUseCase {
 
         private Integer assinaturaIdVindi;
         private Integer mesesProrrogados;
-        private Decimal valor;
+        private Decimal valorMensal;
+        private Decimal valorTotal;
         private String idAssinatura;
         private SubscriptionRepository subRepo;
         private AssetRepository assetRepo;
@@ -42,7 +44,8 @@ public class ProrrogacaoContratoUseCase {
         public RealizarProrrogacao(ParametrosProcesso parametros) {
             this.assinaturaIdVindi = parametros.assinaturaIdVindi;
             this.mesesProrrogados = parametros.mesesProrrogados;
-            this.valor = parametros.valor;
+            this.valorMensal = parametros.valorMensal;
+            this.valorTotal = parametros.valorTotal;
             this.idAssinatura = parametros.idAssinatura;
             this.casoId = parametros.casoId; 
             this.subRepo = new SubscriptionRepository();
@@ -125,7 +128,7 @@ public class ProrrogacaoContratoUseCase {
         }
 
         private void inserirProdutoTaxaProrrogacaoNaVindi(){
-            ProdutoAssinaturaVindiCallout.ProductItem productItem = montarProductItem(this.assinaturaIdVindi, this.mesesProrrogados, this.valor);
+            ProdutoAssinaturaVindiCallout.ProductItem productItem = montarProductItem(this.assinaturaIdVindi, this.mesesProrrogados, this.valorMensal);
             ProdutoAssinaturaVindiCallout produtoAssinaturaVindCallout = new ProdutoAssinaturaVindiCallout(this.log);
             ProdutoAssinaturaVindiCallout.ProductItemResponse response = produtoAssinaturaVindCallout.adicionarProdutoNaAssinatura(productItem);
             this.idProductItemVindi = response.product_item.id;
@@ -150,7 +153,7 @@ public class ProrrogacaoContratoUseCase {
 
         private void finalizarCaso(){
             this.casoProrrogacao.Status = CasePickListsValues.FINALIZADO; 
-            this.casoProrrogacao.Valor__c = this.valor;
+            this.casoProrrogacao.Valor__c = this.valorTotal;
             this.casoProrrogacao.Quant_de_meses_prorrogados__c = this.mesesProrrogados;
             this.casoProrrogacao.Assinatura__c = this.assinaturaProrrogacao.Id;
             this.caseRepo.atualizar(this.casoProrrogacao);
@@ -161,7 +164,7 @@ public class ProrrogacaoContratoUseCase {
             this.itemDeManutencao.Caso__c = this.casoProrrogacao.Id;
             this.itemDeManutencao.Conta__c = this.casoProrrogacao.AccountId;
             this.itemDeManutencao.Assinatura__c = this.assinaturaProrrogacao.Id;
-            this.itemDeManutencao.Valor__c = this.valor;
+            this.itemDeManutencao.Valor__c = this.valorTotal;
             this.itemDeManutencao.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
             this.itemDeManutencao.IdProductItemVindi__c = this.idProductItemVindi;
         }

@@ -3,7 +3,15 @@
 	<types>
 		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
 		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>ProrrogacaoContratoController</members>
+		<members>ProrrogacaoContratoControllerTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>

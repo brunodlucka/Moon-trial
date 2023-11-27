@@ -15,7 +15,10 @@ global class ProrrogacaoContratoController {
         public Integer ciclos;
 
         @InvocableVariable
-        public Decimal valor;
+        public Decimal valorMensal;
+
+        @InvocableVariable
+        public Decimal valorTotal;
 
         @InvocableVariable
         public String idAssinatura;
@@ -27,7 +30,8 @@ global class ProrrogacaoContratoController {
             ProrrogacaoContratoUseCase.ParametrosProcesso parametros = new ProrrogacaoContratoUseCase.ParametrosProcesso();
             parametros.assinaturaIdVindi = this.assinaturaIdVindi;
             parametros.mesesProrrogados = this.ciclos;
-            parametros.valor = this.valor;
+            parametros.valorMensal = this.valorMensal;
+            parametros.valorTotal = this.valorTotal;
             parametros.idAssinatura = this.idAssinatura;
             parametros.casoId = this.casoId; 
 
