@@ -50,7 +50,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         item.CostingCode = '11212200';
         item.AgreementRowNumber = '1';
         item.Quantity = 1;
-        item.UnitPrice = this.parametros.assinatura.SBQQ__QuoteLine__r.SBQQ__NetTotal__c;
+        item.UnitPrice = this.parametros.itemDeManutencao.Valor__c;
         item.U_Category = this.parametros.assinatura.SBQQ__Product__r.Categoria_SAP__c;
         item.AgreementNo = this.parametros.assinatura.SBQQ__Contract__r.ID_Assinatura_SAP__c;
 
