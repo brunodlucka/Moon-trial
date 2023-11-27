@@ -493,7 +493,6 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_3_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -513,7 +512,6 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_2_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -532,7 +530,6 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_1_mes</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
