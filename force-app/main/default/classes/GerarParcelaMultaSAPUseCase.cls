@@ -27,7 +27,7 @@ public class GerarParcelaMultaSAPUseCase {
                     this.parametros.linha.TransNum__c = parcela.TransNum;
                 }
         } catch (Exception ex) {
-            new Log().excecao(ex);
+            this.parametros.log.excecaoSemSalvar(ex);
         }
     }
 
