@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contrato_Pai__c.Previsao_Liberacao_Carencia__c</members>
-		<name>CustomField</name>
+		<members>GerarParcelaDiariasUtilizadasUseCase</members>
+		<members>GerarParcelaDiariasUtilizadasUseCaseTest</members>
+		<members>GerarParcelaMultaSAPUseCase</members>
+		<members>GerarParcelaMultaSAPUseCaseTest</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>58.0</version>
 </Package>

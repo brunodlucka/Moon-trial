@@ -11,6 +11,8 @@ public class ParcelaSAPCallout extends BaseCallOut{
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
+        System.debug('Payload parcela: ' + JSON.serializePretty(parcela, true));
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriarParcelaSAP')
