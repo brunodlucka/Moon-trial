@@ -11,6 +11,8 @@ public class ParcelaSAPCallout extends BaseCallOut{
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 
+        System.debug('Payload parcela: ' + JSON.serializePretty(parcela, true));
+
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('CriarParcelaSAP')
@@ -38,10 +40,12 @@ public class ParcelaSAPCallout extends BaseCallOut{
         public String SequenceSerial { get; set; }
         public String Comments { get; set; }
         public String ControlAccount { get; set; }
+        public String BaseEntry { get; set; }
+        public String BaseRef { get; set; }
         public ItemParcela[] DocumentLines { get; set; }
         public Tax TaxExtension  { get; set; }
 
-        public Boolean criada() {return String.isNotBlank(DocEntry);}
+        public Boolean criada() {return String.isNotEmpty(DocEntry);}
     }
     
     public class ItemParcela {
