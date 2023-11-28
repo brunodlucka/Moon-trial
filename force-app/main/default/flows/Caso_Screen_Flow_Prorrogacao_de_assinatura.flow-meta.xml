@@ -39,9 +39,15 @@
             </value>
         </inputParameters>
         <inputParameters>
-            <name>valor</name>
+            <name>valorMensal</name>
             <value>
                 <elementReference>Valor_mensal_da_prorrogacao</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>valorTotal</name>
+            <value>
+                <elementReference>Valor_total_da_prorrogacao</elementReference>
             </value>
         </inputParameters>
         <nameSegment>ProrrogacaoContratoController</nameSegment>
@@ -97,7 +103,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>08/11/2023 - Leonardo Barão
+    <description>27/11/2023 - Leonardo Barão
+Enviando para a controller o valor mensal e total da prorrogação da assinatura.
+
+08/11/2023 - Leonardo Barão
 Criando a variável fórmula Valor_mensal_da_prorrrogacao para enviar esse valor para a atualização na Vindi.
 
 14/07/2023 - Léo Araujo
