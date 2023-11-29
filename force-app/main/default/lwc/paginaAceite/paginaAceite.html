@@ -9,53 +9,53 @@
                 <div class="dados-pessoais">
 
                     <lightning-input class="dados-pessoais-itens" type="text" name="nome"
-                        value={dadosPagina.dadosCadastrais.nome} label="Nome" onchange={alteracaoDadosHandle} required>
+                        value={dadosPagina.dadosCadastrais.nome} label="Nome" onchange={alterarDadosHandle} required>
                     </lightning-input>
                     <lightning-input class="dados-pessoais-itens" type="text" name="sobreNome"
-                        value={dadosPagina.dadosCadastrais.sobreNome} label="Sobrenome" onchange={alteracaoDadosHandle}
+                        value={dadosPagina.dadosCadastrais.sobreNome} label="Sobrenome" onchange={alterarDadosHandle}
                         required></lightning-input>
                     <lightning-input class="dados-pessoais-itens" type="email" name="email"
                         value={dadosPagina.dadosCadastrais.email} label="E-mail"
                         message-when-value-missing="Preencha o E-mail"
-                        message-when-type-mismatch="E-mail no formato inválido." onchange={alteracaoDadosHandle}
+                        message-when-type-mismatch="E-mail no formato inválido." onchange={alterarDadosHandle}
                         required></lightning-input>
                     <lightning-input type="text" class="celular dados-pessoais-itens" name="celular"
                         value={dadosPagina.dadosCadastrais.celular} label="Celular" minlength="15" maxlength="15"
-                        onblur={validarQuantidadeDigitosTelefone} onchange={alteracaoDadosHandle} required>
+                        onblur={validarQuantidadeDigitosTelefone} onchange={alterarDadosHandle} required>
                     </lightning-input>
                     <div class="slds-form-element dados-pessoais-itens divNumeroDocumento">
                         <label class="slds-form-element__label" for="txtNumeroDocumento">
                             <abbr class="slds-required" title="required">*</abbr>Número do documento</label>
                         <div class="slds-form-element__control">
                             <input type="text" id="txtNumeroDocumento" name="numeroDocumento" required="" aria-describedby="formErrorNumeroDocumento" class="numeroDocumento slds-input"
-                                aria-invalid="true" onblur={validaNumeroDocumento} onchange={alteracaoDadosHandle} value={dadosPagina.dadosCadastrais.numeroDocumento} />
+                                aria-invalid="true" onblur={validarNumeroDocumento} onchange={alterarDadosHandle} value={dadosPagina.dadosCadastrais.numeroDocumento} />
                         </div>
                         <div class="slds-form-element__help erroNumeroDocumento" id="formErrorNumeroDocumento"></div>
                     </div>                        
                     <template if:false={tipoContaPJ}>
                         <lightning-input class="dados-pessoais-itens" type="date" name="dataNascimento"
                             value={dadosPagina.dadosCadastrais.dataNascimento} label="Data de Nascimento"
-                            onchange={alteracaoDadosHandle} required></lightning-input>
+                            onchange={alterarDadosHandle} required></lightning-input>
                     </template>
                     <hr class="newhr">
                     <lightning-input class="dados-endereco-iten-small" type="text" name="cep" disabled
                         value={dadosPagina.dadosCadastrais.cep} label="CEP" minlength="9" maxlength="9"
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="cidade"
                         value={dadosPagina.dadosCadastrais.cidade} label="Cidade" max-length="25" 
-                        onchange={alteracaoDadosHandle} disabled required></lightning-input>
+                        onchange={alterarDadosHandle} disabled required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="estado"
                         value={dadosPagina.dadosCadastrais.estado} label="Estado" maxlength="2" disabled
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-large" type="text" name="logradouro"
                         value={dadosPagina.dadosCadastrais.logradouro} label="Logradouro" max-length="35"
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="numero"
                         value={dadosPagina.dadosCadastrais.numero} label="Número" max-length="8" 
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                     <lightning-input class="dados-endereco-iten-small" type="text" name="bairro"
                         value={dadosPagina.dadosCadastrais.bairro} label="Bairro" max-length="35" 
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                 </div>
             </lightning-accordion-section>
 
@@ -133,18 +133,15 @@
                 <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de pagamento"
                     options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
                 </lightning-radio-group>
-                <lightning-radio-group value={recorrenciaEscolhida} name="recorrencia" label={_lblPaginaAceiteCampoRecorrencia}
-                    options={recorrencias} required type="radio" onchange={alterarRecorrenciaHandle} class="radioRecorrencia">
-                </lightning-radio-group>      
                 <lightning-combobox name="parcelamento" label={_lblPaginaAceiteCampoParcelamento} value={parcelamentoEscolhido} options={parcelamentoOpcoes} 
                     onchange={alterarParcelamentoHandleChange} class="dados-pagamento-iten-small comboParcelamento" required>
                 </lightning-combobox>                                    
                 <div class="dados-pagamento" if:true={mostrarTelaPagamentoCartao}>
                     <lightning-input class="dados-pagamento-iten-large" type="text" name="nomeTitularCartao"
                         placeholder="como está impresso no cartão" label="Nome e sobrenome do titular"
-                        onchange={alteracaoDadosHandle} required></lightning-input>
+                        onchange={alterarDadosHandle} required></lightning-input>
                     <lightning-input class="dados-pagamento-iten-large" type="text" name="numeroCartao"
-                        label="Número do Cartão" minlength="19" onchange={alteracaoDadosHandle} required>
+                        label="Número do Cartão" minlength="19" onchange={alterarDadosHandle} required>
                     </lightning-input>
                     <div class="dados-pagamento-medium-medium dados-cartao">
                         <div class="slds-form-element divValidadeCartao">
@@ -152,13 +149,13 @@
                                 <abbr class="slds-required" title="required">* </abbr>Validade</label>
                             <div class="slds-form-element__control">
                                 <input type="month" id="validadeCartao" name="validadeCartao" aria-invalid="true" required="" 
-                                        aria-describedby="formErrorValidadeCartao" min={validadeCartaoMin} onchange={alteracaoDadosHandle} 
-                                        class="slds-input dados-pagamento-iten-small" onblur={validaValidadeCartao} />
+                                        aria-describedby="formErrorValidadeCartao" min={validadeCartaoMin} onchange={alterarDadosHandle} 
+                                        class="slds-input dados-pagamento-iten-small-validade" onblur={validarValidadeCartao} />
                             </div>
                             <div class="slds-form-element__help erroValidadeCartao" id="formErrorValidadeCartao"></div>
                         </div>                            
-                        <lightning-input class="dados-pagamento-iten-small" type="text" name="codigoSegurancaCartao"
-                            label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alteracaoDadosHandle}
+                        <lightning-input class="dados-pagamento-iten-small-seguranca" type="text" name="codigoSegurancaCartao"
+                            label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alterarDadosHandle}
                             required></lightning-input>
                     </div>
                 </div>
@@ -174,7 +171,7 @@
                             <abbr class="slds-required" title="required">*</abbr>Agência</label>
                         <div class="slds-form-element__control">
                             <input type="text" id="txtAgencia" disabled={selecaoBancoPendente} name="agencia" placeholder="Informe a agência..." required="" aria-describedby="formErrorAgencia" class="agencia slds-input dados-pagamento-iten-medium"
-                             aria-invalid="true" onblur={validaAgencia} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
+                             aria-invalid="true" onblur={validarAgencia} onchange={alterarDadosHandle} onkeyup={removerHifen} />
                         </div>
                         <div class="slds-form-element__help erroAgencia" id="formErrorAgencia"></div>
                     </div>
@@ -183,17 +180,17 @@
                             <abbr class="slds-required" title="required">*</abbr>Conta Corrente</label>
                         <div class="slds-form-element__control">
                             <input type="text" id="txtConta" disabled={selecaoBancoPendente} name="contaCorrente" placeholder="Informe a conta corrente..." required="" aria-describedby="formErrorConta" class="conta slds-input dados-pagamento-iten-medium"
-                             aria-invalid="true" onblur={validaContaCorrente} onchange={alteracaoDadosHandle} onkeyup={removeHifen} />
+                             aria-invalid="true" onblur={validarContaCorrente} onchange={alterarDadosHandle} onkeyup={removerHifen} />
                         </div>
                         <div class="slds-form-element__help erroConta" id="formErrorConta"></div>
                     </div>
                     <lightning-input class="dados-pagamento-iten-small" type="date" name="dataVencimentoDebitoConta"
                         label={_labelPaginaAceiteDataProvavelVencimento} min={dataVencimentoMinima} max={dataVencimentoMaxima}
-                        onchange={alteracaoDadosHandle} value={dataVencimentoDebConta} required>
+                        onchange={alterarDadosHandle} value={dataVencimentoDebConta} required>
                     </lightning-input>
                     <div class="dados-pagamento-iten-small" if:true={isBancoDevePreencherOperacao}>
                         <lightning-input  type="number" name='codigoOperacao'
-                            label="Código de Operação" onchange={alteracaoDadosHandle} minlength=3 maxlength=3 required>
+                            label="Código de Operação" onchange={alterarDadosHandle} minlength=3 maxlength=3 required>
                         </lightning-input>
                     </div>
                 </div>
@@ -296,6 +293,6 @@
     </lightning-card>
 
     <c-confirmation-dialog title='Montreal Viagens' message={dialogMessage} confirm-label='Ok' cancel-label='Não'
-        visible={isDialogVisible} original-message={originalMessage} name="confirmModal" onclick={closeModalClick}>
+        visible={isDialogVisible} original-message={originalMessage} name="confirmModal" onclick={fecharModalClick}>
     </c-confirmation-dialog>
 </template>

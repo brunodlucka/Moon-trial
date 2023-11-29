@@ -6,8 +6,8 @@
 }
 
 .dados-pessoais-itens {
-    width: 250px;
-    margin-right: auto;
+    width: 260px;
+    margin-right: 10px;
 }
 
 .dados-endereco-iten-small {
@@ -28,17 +28,27 @@
 }
 
 .dados-pagamento-iten-small {
-    width: 170px;
+    width: 350px;
     margin-right: 10px;
 }
 
 .dados-pagamento-iten-medium {
-    width: 290px;
+    width: 350px;
     margin-right: 10px;
 }
 
 .dados-pagamento-iten-large {
     width: 350px;
+    margin-right: 10px;
+}
+
+.dados-pagamento-iten-small-seguranca{
+    width: 170px;
+    margin-right: 10px;
+}
+
+.dados-pagamento-iten-small-validade{
+    width: 170px;
     margin-right: 10px;
 }
 
