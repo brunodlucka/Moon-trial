@@ -18,6 +18,8 @@ global without sharing class CalculoValoresAssinaturaController {
         SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
 
         try {
+
+
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             
             String assinaturaVindiId = assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
@@ -51,6 +53,9 @@ global without sharing class CalculoValoresAssinaturaController {
             if (input.isentarMultaAdesao != null && input.isentarMultaAdesao) { calculadora.isentarMultaAdesao(); }
 
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
+
+            resultado.possuifaturasEmAberto = consultarFaturasEmAberto(assinatura?.SBQQ__Account__r?.Id_Vindi__c);
+
             flowOutput.converterDo(resultado);
             flowOutputs.add(flowOutput);
 
@@ -62,6 +67,13 @@ global without sharing class CalculoValoresAssinaturaController {
             log.salvar();
         }
         return flowOutputs;
+    }
+
+    public static Boolean consultarFaturasEmAberto(String idClienteVindi){
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
+        faturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasEmAberto(idClienteVindi);
+
+        return billResponse?.bills?.size() > 0;
     }
 
     global class FlowInputs {
@@ -161,7 +173,10 @@ global without sharing class CalculoValoresAssinaturaController {
 
          @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
          public List<String> idsMultasEmAberto;
-        // específico cancelamento
+
+         @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
+         public Boolean possuifaturasEmAberto;
+         // específico cancelamento
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
             this.cicloAtual = resultado.cicloAtual;
