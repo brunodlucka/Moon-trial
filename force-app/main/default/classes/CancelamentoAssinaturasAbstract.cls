@@ -239,8 +239,12 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void verificaSeClientePossuiPedidoAbertoNoSAP(Account acc) {
-        PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(this.montarFiltro(acc.Id_SAP__c));
-        this.clienteTemPedidoAbertoSAP = pedidoResponse.clienteTemPedidoAberto();
+        try {
+            PedidoSAPCallout.PedidoResponse pedidoResponse = this.pedidoSAPCallout.consultar(this.montarFiltro(acc.Id_SAP__c));
+            this.clienteTemPedidoAbertoSAP = pedidoResponse.clienteTemPedidoAberto();
+        } catch (Exception ex) {
+            this.clienteTemPedidoAbertoSAP = true;
+        }
     }
 
     private String montarFiltro(String idClienteSap){

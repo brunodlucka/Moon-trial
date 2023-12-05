@@ -55,10 +55,15 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta){
-        consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
+        try {
+            consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
 
-        if(temValorDeMulta()){
-            montarParametrosEntradaDeGerarParcelaEEnviarParaSAP(contrato, assinatura, linhaMulta);
+            if(temValorDeMulta()){
+                montarParametrosEntradaDeGerarParcelaEEnviarParaSAP(contrato, assinatura, linhaMulta);
+            }
+        } catch (Exception ex) {
+            System.debug('Erro na integração com o SAP: ' + ex.getMessage());
+            this.log.excecaoSemSalvar(ex);
         }
     }
 
