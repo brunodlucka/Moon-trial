@@ -55,10 +55,15 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta){
-        consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
+        try {
+            consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
 
-        if(temValorDeMulta()){
-            montarParametrosEntradaDeGerarParcelaEEnviarParaSAP(contrato, assinatura, linhaMulta);
+            if(temValorDeMulta()){
+                montarParametrosEntradaDeGerarParcelaEEnviarParaSAP(contrato, assinatura, linhaMulta);
+            }
+        } catch (Exception ex) {
+            System.debug('Erro na integração com o SAP: ' + ex.getMessage());
+            this.log.excecaoSemSalvar(ex);
         }
     }
 
@@ -138,7 +143,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         assinatura.Multa__c = this.parametros.multa();
         assinatura.DiariasNaoUtilizadas__c = diariasNaoUtilizadas();
         assinatura.SBQQ__ListPrice__c = preco;
-        assinatura.SBQQ__NetPrice__c = calcularPrecoLiquido(preco);
         assinatura.SBQQ__SpecialPrice__c = preco;
         assinatura.SBQQ__RegularPrice__c = preco;
         assinatura.SBQQ__CustomerPrice__c = assinatura.SBQQ__NetPrice__c;
@@ -146,10 +150,6 @@ public class EfetuarReducaoAssinaturaUseCase {
         assinatura.UnitPrice_SAP__c = calcularUnitPriceSAP(assinatura, valorTotalLiquidoDaAssinaturaAntesDaAlteracao);
         assinaturasAtualizar.add(assinatura);
         subscriptionRepo.atualizar(assinaturasAtualizar);
-    }
-
-    private Decimal calcularPrecoLiquido(Decimal preco) {
-        return preco - (this.parametros.credito / this.parametros.novaQuantidadeDiarias());
     }
 
     private Decimal calcularUnitPriceSAP(SBQQ__Subscription__c assinatura, Decimal valorTotalLiquidoDaAssinaturaAntesDaAlteracao) {

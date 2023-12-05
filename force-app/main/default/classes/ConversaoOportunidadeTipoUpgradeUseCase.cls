@@ -73,6 +73,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
                 realizarOperacoesSAP();
                 realizarOperacoesVindi(outputsCalculo);
                 realizarOperacoesSalesforce(outputsCalculo, this.quoteLineUpgrade, this.idCasoUpgrade);
+                this.log.salvar();
             }
             catch (Exception e) {
                 System.debug(e);
@@ -174,34 +175,39 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         }
 
         private void realizarOperacoesSAP(){
-            Contract contrato = contractRepo.obterPor(subscriptionAntiga.SBQQ__Contract__c);
-            AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contrato.Id_Assinatura_SAP__c);
-    
-            AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
-            subscriptionStatus.Status = 'asOnHold';
-            this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionStatus);
-    
-            AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
-            List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
-            for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.BlanketAgreements_ItemsLines){
-                if(item.ItemNo == subscriptionAntiga.SBQQ__Product__r.IdSAP__c){
-                    Decimal PlannedQuantity = subscriptionAntiga.SBQQ__Quantity__c - quoteLineUpgrade.SBQQ__Quantity__c == 0 ?
-                                              1 : subscriptionAntiga.SBQQ__Quantity__c - quoteLineUpgrade.SBQQ__Quantity__c;
-                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(PlannedQuantity, item.UnitPrice, item.U_PriceBefDi, item));
+            try {
+                Contract contrato = contractRepo.obterPor(subscriptionAntiga.SBQQ__Contract__c);
+                AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contrato.Id_Assinatura_SAP__c);
+        
+                AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
+                subscriptionStatus.Status = 'asOnHold';
+                this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionStatus);
+        
+                AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
+                List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+                for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.BlanketAgreements_ItemsLines){
+                    if(item.ItemNo == subscriptionAntiga.SBQQ__Product__r.IdSAP__c){
+                        Decimal PlannedQuantity = subscriptionAntiga.SBQQ__Quantity__c - quoteLineUpgrade.SBQQ__Quantity__c == 0 ?
+                                                  1 : subscriptionAntiga.SBQQ__Quantity__c - quoteLineUpgrade.SBQQ__Quantity__c;
+                        listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(PlannedQuantity, item.UnitPrice, item.U_PriceBefDi, item));
+                    }
+                    if(item.ItemNo == quoteLineUpgrade.SBQQ__Product__r.IdSAP__c){
+                        listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(quoteLineUpgrade.SBQQ__Quantity__c, 
+                                                                                                        quoteLineUpgrade.SBQQ__NetPrice__c, 
+                                                                                                        quoteLineUpgrade.SBQQ__ListPrice__c, 
+                                                                                                        item));
+                    }
                 }
-                if(item.ItemNo == quoteLineUpgrade.SBQQ__Product__r.IdSAP__c){
-                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(quoteLineUpgrade.SBQQ__Quantity__c, 
-                                                                                                    quoteLineUpgrade.SBQQ__NetPrice__c, 
-                                                                                                    quoteLineUpgrade.SBQQ__ListPrice__c, 
-                                                                                                    item));
-                }
+                subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
+    
+                this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionDados);
+        
+                subscriptionStatus.Status = 'asApproved';
+                this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionStatus);
+            } catch (Exception ex) {
+                System.debug('Erro na integração com o SAP: ' + ex.getMessage());
+                this.log.excecaoSemSalvar(ex);
             }
-            subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
-
-            this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionDados);
-    
-            subscriptionStatus.Status = 'asApproved';
-            this.assinaturaSAPCallout.atualizar(contrato.Id_Assinatura_SAP__c, subscriptionStatus);
         }
 
         private void realizarOperacoesSalesforce(CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo, SBQQ__QuoteLine__c quoteLineUpgrade, String idCasoUpgrade) {
