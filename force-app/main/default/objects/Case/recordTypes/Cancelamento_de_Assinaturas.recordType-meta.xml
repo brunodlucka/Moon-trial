@@ -6,45 +6,6 @@
     <compactLayoutAssignment>Layout_compacto_Caso</compactLayoutAssignment>
     <label>Cancelamento de Assinaturas</label>
     <picklistValues>
-        <picklist>Motivo_do_cancelamento__c</picklist>
-        <values>
-            <fullName>Cliente inadimplente em 4 parcelas</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Contenção de gastos</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Desconhece a aquisição</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Erro no cadastramento da proposta</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Indisponibilidade de hotéis</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Informações incorretas na venda</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Problemas de saúde</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Qualidade dos hotéis</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Suspeita de fraude</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>Origin</picklist>
         <values>
             <fullName>Automático</fullName>

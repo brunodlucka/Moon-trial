@@ -136,10 +136,20 @@
         <label>Ajuste migração</label>
     </customValue>
     <customValue>
-        <fullName>Valor de balcão ou internet mais vantajoso</fullName>
+        <fullName>Cliente inadimplente em 4 parcelas</fullName>
+        <default>false</default>
+        <label>Cliente inadimplente em 4 parcelas</label>
+    </customValue>
+    <customValue>
+        <fullName>Desistência diária avulsa</fullName>
+        <default>false</default>
+        <label>Desistência diária avulsa</label>
+    </customValue>
+    <customValue>
+        <fullName>Conteção de gastos</fullName>
         <default>false</default>
         <isActive>false</isActive>
-        <label>Valor de balcão ou internet mais vantajoso</label>
+        <label>Conteção de gastos</label>
     </customValue>
     <customValue>
         <fullName>Sem pretensão de viajar</fullName>
@@ -166,16 +176,10 @@
         <label>Dificuldade de contato com a cobrança</label>
     </customValue>
     <customValue>
-        <fullName>Cliente inadimplente em 4 parcelas</fullName>
+        <fullName>Valor de balcão ou internet mais vantajoso</fullName>
         <default>false</default>
         <isActive>false</isActive>
-        <label>Cliente inadimplente em 4 parcelas</label>
-    </customValue>
-    <customValue>
-        <fullName>Conteção de gastos</fullName>
-        <default>false</default>
-        <isActive>false</isActive>
-        <label>Conteção de gastos</label>
+        <label>Valor de balcão ou internet mais vantajoso</label>
     </customValue>
     <description>08/02 - Fernando
 Picklist global com valores de motivo de cancelamento.</description>

@@ -108,8 +108,8 @@ public class CancelamentoInvoluntarioTest {
         requests.add(request);
                
         request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -232,14 +232,14 @@ public class CancelamentoInvoluntarioTest {
         multiStaticMock.addRequestMock('callout:Vindi/charges?query=customer_id='+ conta.Id_Vindi__c +'+AND+due_at%20%3E%3D%202021-01-01', mock);
 
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
-        mock2.setStaticResource('GetAssinaturaResource');
+        mock2.setStaticResource('GetProductItemSubscriptionResource');
 		mock2.setStatusCode(200); 
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock2);
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock2);
 
         StaticResourceCalloutMock mock3 = new StaticResourceCalloutMock();
         mock3.setStaticResource('GetBillsResource');
 		mock3.setStatusCode(200); 
-        multiStaticMock.addRequestMock('callout:Vindi/bills?query=status=paid+AND+subscription_id=566857', mock3);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mock3);
 
 		StaticResourceCalloutMock mock4 = new StaticResourceCalloutMock();
         mock4.setStaticResource('PostBillsResource');

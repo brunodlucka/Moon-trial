@@ -113,7 +113,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
 
         if (String.IsEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
 
-        AssinaturaVindiCallout.SubscriptionResponse response = this.assinaturaVindiCallout.obterAssinatura(assinaturaVindiId);
+        AssinaturaVindiCallout.ProductItemResponse response = this.assinaturaVindiCallout.obterProductItems(assinaturaVindiId);
 
         List<CalculadoraCancelamentoModel> calculadoraCancelamentoListModel = new List<CalculadoraCancelamentoModel>();
         for (SBQQ__Subscription__c assinatura : assinaturas) {
@@ -123,7 +123,7 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             }
 
             String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
-            AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
+            AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
 
             if (productItem == null) { 
                 throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi', 

@@ -23,6 +23,7 @@
                 <elementReference>Isentar_multa_nao_compensatoria</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>CalculadoraCancelamentoController</nameSegment>
         <outputParameters>
             <assignToReference>calculadoraCancelamentoListModel</assignToReference>
             <name>calculadoraCancelamentoListModel</name>
@@ -51,6 +52,7 @@
             <assignToReference>varTotalValorPago</assignToReference>
             <name>valorPagoTotal</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Efetuar_cancelamento_de_assinaturas</name>
@@ -81,10 +83,12 @@
                 <elementReference>Motivo_do_cancelamento_custom</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>EfetuarCancelamentoAssinaturaController</nameSegment>
         <outputParameters>
             <assignToReference>txtRetornoEfetuarCancelamento</assignToReference>
             <name>output</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Obter_assinaturas_elegiveis_para_cancelamento</name>
@@ -103,6 +107,7 @@
                 <elementReference>recordId.AccountId</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ObterAssinaturasCancelamentoController</nameSegment>
         <outputParameters>
             <assignToReference>assinaturasElegiveis</assignToReference>
             <name>assinaturas</name>
@@ -111,6 +116,7 @@
             <assignToReference>varCountAssinaturasAtivas</assignToReference>
             <name>qtdAssinaturasAtivas</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
     <assignments>
@@ -321,6 +327,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Desistência dentro 7 dias</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionDiariaAvulsa</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(255, 255, 255); font-family: Arial; color: rgb(0, 0, 0);&quot;&gt;Desistência diária avulsa&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Desistência diária avulsa</stringValue>
         </value>
     </choices>
     <choices>
@@ -955,6 +969,7 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
                     <choiceReferences>optionDesconheceAquisicao</choiceReferences>
                     <choiceReferences>optionDesempregado</choiceReferences>
                     <choiceReferences>optionDesistenciaDentro7Dias</choiceReferences>
+                    <choiceReferences>optionDiariaAvulsa</choiceReferences>
                     <choiceReferences>optionDificuldadeDeContatoComACentral</choiceReferences>
                     <choiceReferences>optionDificuldadesFinanceiras</choiceReferences>
                     <choiceReferences>optionDuplicidadeDivergenciaDeValores</choiceReferences>

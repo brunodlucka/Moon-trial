@@ -7,8 +7,8 @@ public class ObterAssinaturaIdsVindiControllerTest {
     @TestSetup
     static void makeData() {
         Request_Parameters__c request = new Request_Parameters__c();
-        request.name = 'ConsultaAssinaturaVindi';
-        request.Endpoint__c = '/subscriptions/';
+        request.name = 'ConsultaProductItemAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/{id}/product_items';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -44,14 +44,14 @@ public class ObterAssinaturaIdsVindiControllerTest {
     }
 
     @isTest
-    public static void deveRetornarAssinaturaIdComSucessoTest() {
+    public static void deveRetornarAssinaturasComSucessoTest() {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetAssinaturaResource');
-        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/'+assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c, mock);
+        mock.setStaticResource('GetProductItemSubscriptionResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857/product_items?per_page=50', mock);
 
         StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
         mock2.setStaticResource('GetProductItemResource');
@@ -66,15 +66,9 @@ public class ObterAssinaturaIdsVindiControllerTest {
         listSubscriptionsFinal.add(listSubscriptions);
 
         Test.startTest();
-        List<List<String>> listFinalAssinaturaIds = ObterAssinaturaIdsVindiController.executar(listSubscriptionsFinal);
+        List<List<SBQQ__Subscription__c>> listFinalAssinaturas = ObterAssinaturaIdsVindiController.executar(listSubscriptionsFinal);
         Test.stopTest();
 
-        List<String> listAssinaturaIds = new List<String>();
-        for (List<String> listSubId : listFinalAssinaturaIds) {
-            listAssinaturaIds.addAll(listSubId);
-        }
-
-        System.assert(listAssinaturaIds.size() > 0);
-        System.assert(String.isNotEmpty(listAssinaturaIds[0]));
+        System.assert(listFinalAssinaturas.size() > 0);
     }
 }

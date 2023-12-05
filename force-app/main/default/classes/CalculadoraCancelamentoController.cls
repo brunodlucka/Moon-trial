@@ -42,12 +42,12 @@ public with sharing class CalculadoraCancelamentoController {
 
             if (String.IsEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
 
-            AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura(assinaturaVindiId);
+            AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
 
             for (CalculadoraCancelamentoModel calcModel : input.calculadoraCancelamentoListModel) {
                 SBQQ__Subscription__c assinatura = mapAssinaturas.get(calcModel.assinatura.Id);
                 String productItemVindiId = assinatura.SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c;
-                AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProductItem(productItemVindiId);
+                AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
 
                 if (productItem == null) { 
                     throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.', 
