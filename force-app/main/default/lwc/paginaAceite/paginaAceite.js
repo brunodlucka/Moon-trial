@@ -172,7 +172,7 @@ export default class PaginaAceite extends LightningElement {
         
         obterInformacoesDoProcessoDeAssinaturaDoCliente({ quoteId: this.quoteId })
             .then(result => {
-                this.dadosPagina = result;
+                this.dadosPagina = JSON.parse(result);
                 if (this.ocorreuExcecao(this.dadosPagina.status)) {
                     toastErro(this.dadosPagina.mensagem, this, null);
                     return;
@@ -243,7 +243,6 @@ export default class PaginaAceite extends LightningElement {
 
     alterarParcelamentoHandleChange(event) {
         this.parcelamentoEscolhido = event.detail.value;
-        console.log(this.parcelamentoEscolhido);
     }
 
     alterarBancoHandle(event) {
@@ -263,6 +262,7 @@ export default class PaginaAceite extends LightningElement {
     alterarDadosHandle(event) {
         let name = event.target.name;
         let value = event.target.value;
+
         if(name in this.dadosPagina.dadosCadastrais){
             switch (name) {
                 case "celular":
@@ -358,13 +358,13 @@ export default class PaginaAceite extends LightningElement {
     enviarDados() {
         this.dadosPagina.dadosPagamento.recorrencia = CICLO_MENSAL;
         
-        if(this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO_PARCELADO || this.dadosPagina.dadosPagamento.tipoPagamento == PIX){
+        if(this.planoPagamentoEscolhido == CARTAO_CREDITO_PARCELADO || this.planoPagamentoEscolhido == PIX){
             this.dadosPagina.dadosPagamento.recorrencia = CICLO_ANUAL;
         }
         
         this.dadosPagina.dadosPagamento.parcelamento = this.parcelamentoEscolhido;
 
-        if (this.dadosPagina.dadosPagamento.tipoPagamento == CARTAO_CREDITO_PARCELADO || this.dadosPagina.dadosPagamento.tipoPagamento == DEBITO_CONTA){
+        if (this.planoPagamentoEscolhido == CARTAO_CREDITO_RECORRENTE || this.planoPagamentoEscolhido == DEBITO_CONTA){
             this.dadosPagina.dadosPagamento.parcelamento = '1';
         }
 
@@ -685,7 +685,7 @@ export default class PaginaAceite extends LightningElement {
         } else {
             if (this.cartaoExpirado(validadeCartao)) {
                 $(divValidadeCartao).addClass('slds-has-error');
-                $(erroValidadeCartao).html('Cartão expirado, caso contrario, insira o valor correto.');
+                $(erroValidadeCartao).html('Insira um valor válido.');
                 $(erroValidadeCartao).show();
             } else {
                 $(divValidadeCartao).removeClass('slds-has-error');

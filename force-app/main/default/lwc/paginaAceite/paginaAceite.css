@@ -19,6 +19,17 @@
     width: 530px;
     margin-right: auto;
 }
+.dados-parcelamento{
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.dados-pagamento-parcelamento{
+    width: 350px;
+    margin-right: 10px;
+}
 
 .dados-pagamento {
     display: flex;
