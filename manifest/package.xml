@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-<<<<<<< HEAD
 		<members>PaginaAceiteController</members>
 		<members>PaginaAceiteControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-=======
->>>>>>> a98c46d684957811d67936fad1430282a8afd0e4
 		<members>paginaAceite</members>
 		<name>LightningComponentBundle</name>
 	</types>
