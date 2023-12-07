@@ -3,8 +3,11 @@
     <apiVersion>58.0</apiVersion>
     <isExposed>true</isExposed>
     <targets>
-        <target>lightning__RecordPage</target>
-        <target>lightning__HomePage</target>
-        <target>lightningCommunity__Page</target>
+        <target>lightning__FlowScreen</target>
     </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="ReducaoAssinaturaModel" type="apex://ReducaoAssinaturaModel" role="inputOnly" />
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>

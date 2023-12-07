@@ -19,7 +19,6 @@ global without sharing class CalculoValoresAssinaturaController {
 
         try {
 
-
             AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             
             String assinaturaVindiId = assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
@@ -187,6 +186,7 @@ global without sharing class CalculoValoresAssinaturaController {
             this.novaMensalidade = resultado.novaMensalidade;
             this.novoValorTotal = resultado.novoValorTotal;
             this.saldoDevedor = resultado.saldoDevedor;
+            this.possuifaturasEmAberto = resultado.possuifaturasEmAberto;
 
             // específico downgrade e upgrade
             this.novaMensalidadePlanoAtual = resultado.novaMensalidadePlanoAtual;

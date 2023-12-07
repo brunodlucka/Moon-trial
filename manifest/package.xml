@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
-		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
-		<members>ProrrogacaoContratoController</members>
-		<members>ProrrogacaoContratoControllerTest</members>
-		<members>ProrrogacaoContratoUseCase</members>
-		<members>ProrrogacaoContratoUseCaseTest</members>
+		<members>CalculoValoresAssinaturaController</members>
+		<members>CalculoValoresAssinaturaControllerTest</members>
+		<members>ReducaoAssinaturaModel</members>
+		<members>ReducaoAssinaturaModelTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>telaDadosNovaContratacao</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
