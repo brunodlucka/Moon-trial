@@ -53,6 +53,7 @@ public class DowngradeAssinaturaVindiUseCase {
         RespostasVindi respostasVindi = realizarOperacoesVindi(assinaturaAtual, novaAssinaturaDowngrade, linhaCotacaoProdutoMulta, this.parametros);
         realizarOperacoesSAP(assinaturaAtual, novaAssinaturaDowngrade, linhaCotacaoNovaAssinaturaDowngrade, linhaCotacaoProdutoMulta);
         realizarOperacoesSalesforce(respostasVindi.itemResponse, respostasVindi.itemMultaResponse, novaAssinaturaDowngrade, linhaCotacaoProdutoMulta, assinaturaAtual, linhaCotacaoNovaAssinaturaDowngrade);
+        this.log.salvar();
     }
 
     private void realizarOperacoesSalesforce(ProdutoAssinaturaVindiCallout.ProductItemResponse itemResponse, ProdutoAssinaturaVindiCallout.ProductItemResponse itemMultaResponse, SBQQ__Subscription__c novaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoProdutoMulta, SBQQ__Subscription__c assinaturaAtual, SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade){
@@ -77,15 +78,20 @@ public class DowngradeAssinaturaVindiUseCase {
     }
 
     private void realizarOperacoesSAP(SBQQ__Subscription__c assinaturaAtual, SBQQ__Subscription__c novaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaDowngrade, SBQQ__QuoteLine__c linhaCotacaoProdutoMulta){
-        Contract contrato = contractRepo.obterPor(assinaturaAtual.SBQQ__Contract__c);
-        atualizarItensAssinaturaSAP(contrato, assinaturaAtual, novaAssinaturaDowngrade);
-        Account conta = this.contaRepo.obterPorId(contrato.AccountId);
-
-        new GerarParcelaSAPUseCase(conta, new List<SBQQ__QuoteLine__c>{linhaCotacaoNovaAssinaturaDowngrade}, contrato, this.log, this.token).iniciar();
-
-        if(temValorDeMulta()){
-            GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosParcelaSAP = montarParametrosParcelaMultaSAP(conta, linhaCotacaoProdutoMulta, contrato, assinaturaAtual, linhaCotacaoNovaAssinaturaDowngrade.SBQQ__Product__r.Categoria_SAP__c);
-            new GerarParcelaMultaSAPUseCase(parametrosParcelaSAP).iniciar();
+        try {
+            Contract contrato = contractRepo.obterPor(assinaturaAtual.SBQQ__Contract__c);
+            atualizarItensAssinaturaSAP(contrato, assinaturaAtual, novaAssinaturaDowngrade);
+            Account conta = this.contaRepo.obterPorId(contrato.AccountId);
+    
+            new GerarParcelaSAPUseCase(conta, new List<SBQQ__QuoteLine__c>{linhaCotacaoNovaAssinaturaDowngrade}, contrato, this.log, this.token).iniciar();
+    
+            if(temValorDeMulta()){
+                GerarParcelaMultaSAPUseCase.ParametrosEntrada parametrosParcelaSAP = montarParametrosParcelaMultaSAP(conta, linhaCotacaoProdutoMulta, contrato, assinaturaAtual, linhaCotacaoNovaAssinaturaDowngrade.SBQQ__Product__r.Categoria_SAP__c);
+                new GerarParcelaMultaSAPUseCase(parametrosParcelaSAP).iniciar();
+            }
+        } catch (Exception ex) {
+            System.debug('Erro na integração com o SAP: ' + ex.getMessage());
+            this.log.excecaoSemSalvar(ex);
         }
     }
 

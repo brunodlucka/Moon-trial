@@ -5,7 +5,6 @@ public without sharing class PaginaAceiteController {
     @AuraEnabled
     public static String obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
         try {
-            System.debug('>>>' + quoteId);
             SBQQ__Quote__c cotacao = new QuoteRepository().obterPorId(quoteId);
             if(cotacao == null)
                 throw new GenericException('Cotação não encontrada!');
@@ -89,7 +88,6 @@ public without sharing class PaginaAceiteController {
             this.tipoDeRecorrencia = cotacao.Recorrencia__c;
             this.parcelamento = cotacao.Parcelamento__c;
             this.dadosPagamento = new DadosPagamentoDTO();
-            System.debug(this.dadosPagamento);
         }
 
         public void montarDetalhesDaAssinatura(List<SBQQ__QuoteLine__c> assinaturas) {

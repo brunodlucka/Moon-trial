@@ -34,7 +34,7 @@ public class GerarParcelaDiariasUtilizadasUseCase {
             vincularLogsAoCaso();
 
         } catch (Exception ex) {
-            new Log().excecao(ex);
+            this.entrada.log.excecaoSemSalvar(ex);
         }
     }
     

@@ -171,7 +171,8 @@ public class GerarParcelaMultaSAPUseCaseTest {
         update linhas;
         Test.stopTest();
         
-        Log__c logs = [SELECT ID, Tipo__c FROM Log__c WHERE Tipo__c = 'Exceção' LIMIT 1];
+        List<Log__c> logs = parametros.log.logs;
         System.assert(logs != null);
+        System.assert(!logs.isEmpty());
     }
 }
