@@ -799,7 +799,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                         <numberValue>0.0</numberValue>
                     </defaultValue>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -998,7 +997,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>obter_Usuario</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>richtxt_ValorTotalDaAdicaoPromocaoBlackTravel</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>

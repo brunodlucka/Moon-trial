@@ -988,7 +988,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <targetReference>obter_Usuario</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <textTemplates>
         <name>richtxt_ValorTotalDaAdicaoPromocaoBlackTravel</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
