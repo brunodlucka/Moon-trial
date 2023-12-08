@@ -1,27 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>DominioPublico_Salesforce</fullName>
-        <categories>Configuração</categories>
+        <fullName>txtTermosAceitesInfoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Domínio público de sites da organização</shortDescription>
-        <value>https://montrealviagens--devbarao.sandbox.my.salesforce-sites.com/</value>
-    </labels>
-    <labels>
-        <fullName>SurveyId_AvaliacaoAtendimento</fullName>
-        <categories>Configuração</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Id do survey de Avaliação de atendimento</shortDescription>
-        <value>a218B000000HcueQAC</value>
-    </labels>
-    <labels>
-        <fullName>SurveyId_AvaliacaoAtendimentoTelefoniaChat</fullName>
-        <categories>Configuração</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Id do survey de Avaliação de atendimento telefonia/chat</shortDescription>
-        <value>a218B000000EtYxQAK</value>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>Pagamento: A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrêcnia mensal.</value>
     </labels>
 </CustomLabels>
