@@ -28,6 +28,9 @@ public class CalculoValoresAssinaturaControllerTest {
         insert request2;
 
         Account conta = TestUtils.criarConta(true);
+        conta.Id_Vindi__c = '1270757';
+        update conta;
+
         Contact contato = TestUtils.criarContato(conta, true);
 
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
@@ -91,6 +94,8 @@ public class CalculoValoresAssinaturaControllerTest {
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
+
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mock2);
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -130,6 +135,9 @@ public class CalculoValoresAssinaturaControllerTest {
         mock2.setStaticResource('GetBillsResource');        
         String data = assinatura.CreatedDate.format().substringBefore(' ');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
+   
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mock2);
+    
   		
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
         
@@ -166,6 +174,8 @@ public class CalculoValoresAssinaturaControllerTest {
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         String data = assinatura.CreatedDate.format().substringBefore(' ');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock2);
+
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mock2);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
