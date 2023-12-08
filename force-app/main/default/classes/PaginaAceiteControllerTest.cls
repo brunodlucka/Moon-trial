@@ -70,7 +70,8 @@ public class PaginaAceiteControllerTest {
     @IsTest
     public static void obterInformacoesDoProcessoDeAssinaturaDoClienteTest() {
         SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
-        PaginaAceiteController.PaginaAceiteDTO dto = PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente(cotacao.Id);
+        String PaginaAceiteDTO = PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente(cotacao.Id);
+        PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO) JSON.deserialize(PaginaAceiteDTO, PaginaAceiteController.PaginaAceiteDTO.class);
         for(PaginaAceiteController.DetalhesAssinaturaDTO ass : dto.detalhesAssinatura) {
             if(ass.produtoAdesao) {
                 System.assertEquals('R$ 100', ass.valorTotal);
@@ -102,7 +103,8 @@ public class PaginaAceiteControllerTest {
     @IsTest
     public static void deveGerarLogsAoOcorrerExcecaoNaObtencaoDeInformacoesDoProcessoDeAssinaturaDoClienteTest() {
         String cotacaoIdInexistente = 'a0z050000001ZKQAA2';
-        PaginaAceiteController.PaginaAceiteDTO dto = PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente(cotacaoIdInexistente);
+        String PaginaAceiteDTO = PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente(cotacaoIdInexistente);
+        PaginaAceiteController.PaginaAceiteDTO dto = (PaginaAceiteController.PaginaAceiteDTO) JSON.deserialize(PaginaAceiteDTO, PaginaAceiteController.PaginaAceiteDTO.class);
 
         List<Log__c> logs = [SELECT Id FROM Log__c];
         System.assertEquals(1, logs.size());

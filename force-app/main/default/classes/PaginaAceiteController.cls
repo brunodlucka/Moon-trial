@@ -3,9 +3,8 @@ public without sharing class PaginaAceiteController {
     public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor: ';
 
     @AuraEnabled
-    public static PaginaAceiteDTO obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
+    public static String obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
         try {
-            System.debug('>>>' + quoteId);
             SBQQ__Quote__c cotacao = new QuoteRepository().obterPorId(quoteId);
             if(cotacao == null)
                 throw new GenericException('Cotação não encontrada!');
@@ -16,11 +15,11 @@ public without sharing class PaginaAceiteController {
 
             List<SBQQ__QuoteLine__c> assinaturas = new QuoteLineRepository().obterPorCotacao(new List<String>{cotacao.Id});
 
-            return new PaginaAceiteDTO(cotacao, conta, assinaturas);
+            return JSON.serialize(new PaginaAceiteDTO(cotacao, conta, assinaturas), false);
 
         } catch (Exception e) {
             new Log().excecao(e);
-            return new PaginaAceiteDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
+            return JSON.serialize(new PaginaAceiteDTO().erro(MENSAGEM_EXCECAO + e.getMessage()),false);
         }
     }
 
