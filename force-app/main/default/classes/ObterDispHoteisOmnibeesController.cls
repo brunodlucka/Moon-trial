@@ -243,6 +243,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                     roomRate.amountIncludingMarkup = roomRateInterface.getAmountIncludingMarkup();
                     roomRate.amountIsPackage = roomRateInterface.getAmountIsPackage();
                     roomRate.RoomStayCandidateRPH = roomRateInterface.obterRoomStayCandidateRPH();
+                    roomRate.EffectiveDate = roomRateInterface.getEffectiveDate();
                     roomRates.add(roomRate);
                 }
                 hotelDTO.roomRates = roomRates;
@@ -262,6 +263,22 @@ public without sharing class ObterDispHoteisOmnibeesController {
                         CancelPenaltiesDTO cancelPenalties = new CancelPenaltiesDTO();
                         cancelPenalties.descricao = politicaCancelamento.obterDescription();
                         cancelPenalties.naoReembolsavel = politicaCancelamento.isNonRefundable();
+
+                        // data de cancelamento gratis
+                        Date dataCancelamentoGratis;
+                        Date menorDataCancelamento;
+
+                        if (politicaCancelamento.isNonRefundable()) {
+                            dataCancelamentoGratis = Date.today().addDays(-1);
+                        } else {
+                            menorDataCancelamento = obterMenorDataCancelamento(hotelDTO?.roomRates[0]?.EffectiveDate.dateGmt(), politicaCancelamento.obterDeadline());
+                        }
+        
+                        if (dataCancelamentoGratis == null || dataCancelamentoGratis > menorDataCancelamento) {
+                            dataCancelamentoGratis = menorDataCancelamento;
+                        }
+
+                        cancelPenalties.dataCancelamentoGratis = dataCancelamentoGratis;
                         cancelPenaltiesList.add(cancelPenalties);
                     }
                     ratePlan.CancelPenalties = cancelPenaltiesList;
@@ -278,6 +295,42 @@ public without sharing class ObterDispHoteisOmnibeesController {
             }
 
             return disponibilidadeDTO;
+        }
+
+        private Date obterMenorDataCancelamento(Date dataDeCheckIn, ObterDisponiblidadeHoteisOmnibeesUseCase.IDeadLine deadLine) {
+            Date menorDataCancelamento;
+            
+            if (deadLine.possuiDataLimiteCancelamento() && deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+                menorDataCancelamento = calcularMenorDataParaCancelamento(dataDeCheckIn, deadLine);
+            } else if (deadLine.possuiDataLimiteCancelamento() && !deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+                menorDataCancelamento = deadLine.dataLimiteCancelamento();
+            } else if (!deadLine.possuiDataLimiteCancelamento() && deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+                menorDataCancelamento = dataDeCheckIn.addDays(-(deadLine.limiteDiasParaCancelamentoAntesCheckin()));
+            } else if (!deadLine.possuiDataLimiteCancelamento() && !deadLine.possuiLimiteDiasParaCancelamentoAntesCheckin()) {
+                menorDataCancelamento = dataDeCheckIn.addDays(-1);
+            }
+            
+            if (menorDataCancelamento == dataDeCheckIn) {
+                menorDataCancelamento = dataDeCheckIn.addDays(-1);
+            }
+            
+            return menorDataCancelamento;
+        }
+
+        private Date calcularMenorDataParaCancelamento(Date dataDeCheckIn, ObterDisponiblidadeHoteisOmnibeesUseCase.IDeadLine deadLine) {
+            Date menorDataCancelamento;
+            
+            Date dataLimiteCancelamento = deadLine.dataLimiteCancelamento();
+                        
+            Integer quantidadeDias = deadLine.limiteDiasParaCancelamentoAntesCheckin();
+            Date dataLimiteCancelamentoAntesCheckin = dataDeCheckIn.addDays(-(quantidadeDias));
+            
+            if (Date.today().daysBetween(dataLimiteCancelamento) < Date.today().daysBetween(dataLimiteCancelamentoAntesCheckin)) {
+                menorDataCancelamento = dataLimiteCancelamento;
+            } else {
+                menorDataCancelamento = dataLimiteCancelamentoAntesCheckin;
+            }
+            return menorDataCancelamento;
         }
 
         private List<RoomTypeDTO> mapearRoomTypes(
@@ -341,6 +394,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
                                 CancelPenaltiesDTO cancelPenalties = new CancelPenaltiesDTO();
                                 cancelPenalties.descricao = politicaCancelamento.descricao;
                                 cancelPenalties.naoReembolsavel = politicaCancelamento.naoReembolsavel;
+                                cancelPenalties.dataCancelamentoGratis = politicaCancelamento.dataCancelamentoGratis;
                                 cancelPenaltiesList.add(cancelPenalties);
                             }
                             taxaQuarto.ratePlan.CancelPenalties = cancelPenaltiesList;
@@ -499,6 +553,7 @@ public without sharing class ObterDispHoteisOmnibeesController {
     public class CancelPenaltiesDTO {
         @AuraEnabled public String descricao;
         @AuraEnabled public Boolean naoReembolsavel;
+        @AuraEnabled public Date dataCancelamentoGratis;
     }
 
     public class HotelDTO {

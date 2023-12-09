@@ -24,6 +24,7 @@
 
 @media (max-width: 764px) {
     .larguraMobile {
+        justify-content: center;
         width: 100%;
-    }
+    } 
 }

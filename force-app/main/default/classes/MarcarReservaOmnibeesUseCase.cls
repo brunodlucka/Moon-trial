@@ -156,10 +156,7 @@ public class MarcarReservaOmnibeesUseCase
 
         String nomeDoHospedePrincipal = conta.Name;
 
-        List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos = criarHospedesNomeados(
-            nomeDoHospedePrincipal,
-            entrada.obterHospedesDosQuartos()
-        );
+        List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos = entrada.obterHospedesDosQuartos();
 
         MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeInput entradaMarcarReservaOmnibeesFacade = criarEntradaMarcarReservaOmnibeesFacade(
             entrada,
@@ -248,7 +245,6 @@ public class MarcarReservaOmnibeesUseCase
         entradaMarcarReservaOmnibeesFacade.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
         entradaMarcarReservaOmnibeesFacade.definirDataDeCheckIn(entrada.obterDataDeCheckIn());
         entradaMarcarReservaOmnibeesFacade.definirDataDeCheckOut(entrada.obterDataDeCheckOut());
-        entradaMarcarReservaOmnibeesFacade.definirHospedesDosQuartos(entrada.obterHospedesDosQuartos());
         entradaMarcarReservaOmnibeesFacade.definirQuartosTarifados(entrada.obterQuartosTarifados());
         entradaMarcarReservaOmnibeesFacade.definirHospedesNomeadosDosQuartos(hospedesNomeadosDosQuartos);
  		entradaMarcarReservaOmnibeesFacade.definirUniqueID(gerarUniqueID());
@@ -259,66 +255,6 @@ public class MarcarReservaOmnibeesUseCase
         String tokenString = String.valueOf(Integer.valueOf(Math.random() * 1000000));
         tokenString = tokenString.length() < 6 ? tokenString + '0' : tokenString;
         return tokenString;
-    }
-
-    private List<HospedesNomeadosOmnibees> criarHospedesNomeados(
-        String nomeDoHospedePrincipal,
-        List<HospedesOmnibees> hospedesDosQuartos
-    ) {
-        List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos = new List<HospedesNomeadosOmnibees>();
-
-        Integer adultoAtual = 1;
-        Integer criancaAtual = 1;
-
-        for(Integer indiceHospedesDoQuarto = 0; indiceHospedesDoQuarto < hospedesDosQuartos.size(); indiceHospedesDoQuarto++) {
-            HospedesOmnibees hospedesDoQuarto = hospedesDosQuartos[indiceHospedesDoQuarto];
-
-            List<AdultoNomeadoOmnibees> adultosNomeados = new List<AdultoNomeadoOmnibees>();
-
-            for(Integer indiceAdulto = 0; indiceAdulto < hospedesDoQuarto.getAdultos(); indiceAdulto++) {
-                AdultoNomeadoOmnibees adultoNomeado = new AdultoNomeadoOmnibees();
-
-                if(indiceHospedesDoQuarto == 0 && indiceAdulto == 0) {
-                    adultoNomeado.definirPrincipal(true);
-                    adultoNomeado.definirNome(nomeDoHospedePrincipal);
-                } else {
-                    String nomeDoAdulto = 'Adulto ' + adultoAtual;
-                    
-                    adultoNomeado.definirPrincipal(false);
-                    adultoNomeado.definirNome(nomeDoAdulto);
-
-                    adultoAtual += 1;
-                }
-                
-                adultosNomeados.add(adultoNomeado);
-            }
-
-            List<CriancaNomeadaOmnibees> criancasNomeadas = new List<CriancaNomeadaOmnibees>();
-
-            for(CriancaOmnibees crianca : hospedesDoQuarto.getCriancas()) {
-                CriancaNomeadaOmnibees criancaNomeada = new CriancaNomeadaOmnibees();
-
-                String nomeDaCrianca = 'Criança ' + criancaAtual;
-
-                criancaNomeada.definirNome(nomeDaCrianca);
-                criancaNomeada.definirIdade(crianca.getIdade());
-
-                criancaAtual += 1;
-
-                criancasNomeadas.add(criancaNomeada);
-            }
-
-            HospedesNomeadosOmnibees hospedesNomeadosDoQuarto  =new HospedesNomeadosOmnibees();
-            
-            hospedesNomeadosDoQuarto.definirAdultos(adultosNomeados);
-            hospedesNomeadosDoQuarto.definirCriancas(criancasNomeadas);
-
-            hospedesNomeadosDosQuartos.add(hospedesNomeadosDoQuarto);
-        }
-
-        System.assertEquals(hospedesNomeadosDosQuartos.size(), hospedesDosQuartos.size());
-
-        return hospedesNomeadosDosQuartos;
     }
 
     private Resgate__c criarResgate(Map<String,String> mapaDeIds, MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade) 
@@ -547,7 +483,7 @@ public class MarcarReservaOmnibeesUseCase
         private Date dataDeCheckIn;
         private Date dataDeCheckOut;
         
-        private List<HospedesOmnibees> hospedesDosQuartos;
+        private List<HospedesNomeadosOmnibees> hospedesDosQuartos;
         private List<QuartoTarifadoOmnibees> quartosTarifados;
         private Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas;
 
@@ -567,7 +503,7 @@ public class MarcarReservaOmnibeesUseCase
             this.dataDeCheckOut = dataDeCheckOut;
         }
 
-        public void definirHospedesDosQuartos(List<HospedesOmnibees> hospedesDosQuartos) {
+        public void definirHospedesDosQuartos(List<HospedesNomeadosOmnibees> hospedesDosQuartos) {
             this.hospedesDosQuartos = hospedesDosQuartos;
         }
 
@@ -595,7 +531,7 @@ public class MarcarReservaOmnibeesUseCase
             return dataDeCheckOut;
         }
 
-        public List<HospedesOmnibees> obterHospedesDosQuartos(){
+        public List<HospedesNomeadosOmnibees> obterHospedesDosQuartos(){
             return hospedesDosQuartos;
         }
 

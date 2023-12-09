@@ -70,9 +70,14 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     @api quantidadeDiarias = 0;
     @api quantidadeAssinaturas = 0;
 
+    @api quartosComHospedes;
+
     @track loadSpinner   = true;
     @track mensagemErro  = '';
     @track labelBotao    = this.label.modalFalhaReservaBotaoVoltar;
+
+    @api checkinformatado;
+    @api checkoutformatado;
 
     getShowModalErro(){
         return this.ShowModalErro;
@@ -190,6 +195,7 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     }
 
     async validarReserva(){
+        this.atualizaObjetoHospedes();
         this.openModalProcessando();
 
         if(this.comunidade){
@@ -242,6 +248,19 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         }
         this.closeModalProcessando();
 
+    }
+
+    atualizaObjetoHospedes() {
+        if (this.quartosComHospedes) {
+            this.hospedes = [];
+            this.quartosComHospedes.forEach(quarto => {
+                quarto.tarifas.forEach(tarifa => {
+                    this.hospedes.push({
+                        hospedes : tarifa.hospedes
+                    });
+                });
+            });
+        }
     }
 
     tratarErro(erro){

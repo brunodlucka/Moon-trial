@@ -106,16 +106,10 @@ public without sharing class ConfirmarReservaController
 
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckOut(entrada.horarioDeCheckOut);
-                marcarReservaOmnibeesUseCase.definirDataDeCheckIn(Date.parse(entrada.dataDeCheckIn));
-                marcarReservaOmnibeesUseCase.definirDataDeCheckOut(Date.parse(entrada.dataDeCheckOut));
+                marcarReservaOmnibeesUseCase.definirDataDeCheckIn(Date.valueOf(entrada.dataDeCheckIn.substringBefore('T')));
+                marcarReservaOmnibeesUseCase.definirDataDeCheckOut(Date.valueOf(entrada.dataDeCheckOut.substringBefore('T')));
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
                 marcarReservaOmnibeesUseCase.definirPontuacao(entrada.pontuacao);
-
-                System.debug('kaiser----------------- validacaoReserva ---------------- ');
-                System.debug('kaiser-dataDeCheckIn: '+ Date.parse(entrada.dataDeCheckIn));
-                System.debug('kaiser-dataDeCheckOut: '+ Date.parse(entrada.dataDeCheckOut));
-
-				system.debug('KAISER-entradaUseCase: '+ JSON.SerializePretty(entradaUseCase));
                 
                 MarcarReservaOmnibeesUseCase.executar(entradaUseCase);
             }catch(Exception e)
@@ -144,7 +138,7 @@ public without sharing class ConfirmarReservaController
     @AuraEnabled
     public static Resgate__c obterPorIdCasoAndCheckinAndCheckout(EntradaDTO entrada)
     {
-        return new ResgateRepository().obterPorIdCasoAndCheckinAndCheckout(entrada.idDoCaso, Date.parse(entrada.dataDeCheckIn), Date.parse(entrada.dataDeCheckOut));
+        return new ResgateRepository().obterPorIdCasoAndCheckinAndCheckout(entrada.idDoCaso, Date.valueOf(entrada.dataDeCheckIn.substringBefore('T')), Date.valueOf(entrada.dataDeCheckOut.substringBefore('T')));
 
     }
 
@@ -224,44 +218,31 @@ public without sharing class ConfirmarReservaController
         }
     }
 
-    private static CriancaOmnibees converterCrianca(CriancaDTO criancaDTO) 
+    private static List<HospedesNomeadosOmnibees> converterHospedesDosQuartos(List<HospedesDTO> hospedesDosQuartosDTOs)
     {
-        CriancaOmnibees crianca = new CriancaOmnibees();
+        List<HospedesNomeadosOmnibees> hospedesDosQuartos = new List<HospedesNomeadosOmnibees>();
 
-        crianca.definirIdade(criancaDTO.idade);
+        for (Integer i = 0; i < hospedesDosQuartosDTOs.size(); i++) {
+            HospedesNomeadosOmnibees hospedesNomeados = new HospedesNomeadosOmnibees();
+            hospedesNomeados.adultos = new List<AdultoNomeadoOmnibees>();
+            hospedesNomeados.criancas = new List<CriancaNomeadaOmnibees>();
 
-        return crianca;
-    }
+            for (Integer j = 0; j < hospedesDosQuartosDTOs[i].hospedes.size(); j++) {
+                HospedeDTO hospedeDto = hospedesDosQuartosDTOs[i].hospedes[j];
+                if (hospedeDto.Idade == null) {
+                    AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
+                    adulto.definirNome(hospedeDto.Name);
+                    adulto.definirPrincipal(i == 0 && j == 0);
+                    hospedesNomeados.adultos.add(adulto);
+                } else {
+                    CriancaNomeadaOmnibees crianca = new CriancaNomeadaOmnibees();
+                    crianca.definirNome(hospedeDto.Name);
+                    crianca.definirIdade(hospedeDto.Idade);
+                    hospedesNomeados.criancas.add(crianca);
+                }
+            }
 
-    private static List<CriancaOmnibees> converterCriancas(List<CriancaDTO> criancasDTOs) 
-    {
-        List<CriancaOmnibees> criancas = new List<CriancaOmnibees>();
-
-        for(CriancaDTO criancaDTO : criancasDTOs)
-        {
-            criancas.add(converterCrianca(criancaDTO));
-        }
-
-        return criancas;
-    }
-
-    private static HospedesOmnibees converterHospedesDoQuarto(HospedesDTO hospedesDoQuartoDTO) 
-    {
-        HospedesOmnibees hospedesDoQuarto = new HospedesOmnibees();
-
-        hospedesDoQuarto.definirAdultos(hospedesDoQuartoDTO.adultos);
-        hospedesDoQuarto.definirCriancas(converterCriancas(hospedesDoQuartoDTO.criancas));
-
-        return hospedesDoQuarto;
-    }
-
-    private static List<HospedesOmnibees> converterHospedesDosQuartos(List<HospedesDTO> hospedesDosQuartosDTOs)
-    {
-        List<HospedesOmnibees> hospedesDosQuartos = new List<HospedesOmnibees>();
-
-        for(HospedesDTO hospedesDoQuartoDTO : hospedesDosQuartosDTOs)
-        {
-            hospedesDosQuartos.add(converterHospedesDoQuarto(hospedesDoQuartoDTO));
+            hospedesDosQuartos.add(hospedesNomeados);
         }
 
         return hospedesDosQuartos;
@@ -328,19 +309,12 @@ public without sharing class ConfirmarReservaController
         MarcarReservaOmnibeesUseCase.Input entradaUseCase = new MarcarReservaOmnibeesUseCase.Input();
 
         entradaUseCase.definirIdDoCaso(entradaController.idDoCaso);
-        entradaUseCase.definirDataDeCheckIn(Date.parse(entradaController.dataDeCheckIn));
-        entradaUseCase.definirDataDeCheckOut(Date.parse(entradaController.dataDeCheckOut));
+        entradaUseCase.definirDataDeCheckIn(Date.valueOf(entradaController.dataDeCheckIn.substringBefore('T')));
+        entradaUseCase.definirDataDeCheckOut(Date.valueOf(entradaController.dataDeCheckOut.substringBefore('T')));
         entradaUseCase.definirCodigoDoHotel(entradaController.codigoDoHotel);
         entradaUseCase.definirHospedesDosQuartos(converterHospedesDosQuartos(entradaController.hospedesDosQuartos));
         entradaUseCase.definirQuartosTarifados(converterQuartosTarifados(entradaController.quartosEscolhidos));	//DEFEITO 2431555 - Kaiser - 30/08/2022
         entradaUseCase.definirMapaAssinaturasAtivas(converterAssinaturasAtivas(entradaController.assinaturasAtivas));
-
-        System.debug('kaiser----------------- converterEntrada ---------------- ');
-        System.debug('kaiser-entradaController: '+ entradaController);
-        System.debug('kaiser-dataDeCheckIn: '+ Date.parse(entradaController.dataDeCheckIn));
-        System.debug('kaiser-dataDeCheckOut: '+ Date.parse(entradaController.dataDeCheckOut));  
-        System.debug('kaiser-entradaUseCase.obterDataDeCheckIn(): '+ entradaUseCase.obterDataDeCheckIn());
-        System.debug('kaiser-entradaUseCase.obterDataDeCheckOut(): '+ entradaUseCase.obterDataDeCheckOut());
 
         return entradaUseCase;
     }   
@@ -366,16 +340,14 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public Integer diariasDisponiveis {get; set;}
         @AuraEnabled public Integer diariasSelecionadas {get; set;}
     }  
-    
-    public class HospedesDTO 
-    {
-        @AuraEnabled public Integer adultos {get; set;}
-        @AuraEnabled public List<CriancaDTO> criancas {get; set;}
-    }
 
-    public class CriancaDTO 
-    {
-        @AuraEnabled public Integer idade {get; set;}
+    public class HospedesDTO {
+        @AuraEnabled public List<HospedeDTO> hospedes { get; set; }
+    }
+    
+    public class HospedeDTO {
+        @AuraEnabled public String Name { get; set; }
+        @AuraEnabled public Integer Idade { get; set; }
     }
 
     public class QuartosEscolhidosDTO

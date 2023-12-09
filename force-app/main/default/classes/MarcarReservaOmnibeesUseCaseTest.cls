@@ -150,23 +150,32 @@ public class MarcarReservaOmnibeesUseCaseTest {
         insert hotel;
     }
 
-    public static HospedesOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
-        HospedesOmnibees hospedesDoQuarto = new HospedesOmnibees();
+    public static HospedesNomeadosOmnibees criarHospedesDoQuartoComDoisAdultosDuasCriancas () {
+        HospedesNomeadosOmnibees hospedesNomeados = new HospedesNomeadosOmnibees();
+        hospedesNomeados.adultos = new List<AdultoNomeadoOmnibees>();
+        hospedesNomeados.criancas = new List<CriancaNomeadaOmnibees>();
 
-        hospedesDoQuarto.definirAdultos(2);
+        AdultoNomeadoOmnibees adulto1 = new AdultoNomeadoOmnibees();
+        adulto1.definirPrincipal(true);
+        adulto1.definirNome('Kratos');
+        hospedesNomeados.adultos.add(adulto1);
 
-        CriancaOmnibees crianca1 = new CriancaOmnibees();
-        CriancaOmnibees crianca2 = new CriancaOmnibees();
+        AdultoNomeadoOmnibees adulto2 = new AdultoNomeadoOmnibees();
+        adulto2.definirPrincipal(false);
+        adulto2.definirNome('Rubinho');    
+        hospedesNomeados.adultos.add(adulto2);
 
+        CriancaNomeadaOmnibees crianca1 = new CriancaNomeadaOmnibees();
+        crianca1.definirNome('Atreus');
         crianca1.definirIdade(8);
-        crianca2.definirIdade(12);
+        hospedesNomeados.criancas.add(crianca1);
 
-        hospedesDoQuarto.definirCriancas(new List<CriancaOmnibees> {
-            crianca1,
-            crianca2
-        });
-        
-        return hospedesDoQuarto;
+        CriancaNomeadaOmnibees crianca2 = new CriancaNomeadaOmnibees();
+        crianca2.definirNome('Dudu');
+        crianca2.definirIdade(12);
+        hospedesNomeados.criancas.add(crianca2);
+
+        return hospedesNomeados;
     }
 
     public static QuartoTarifadoOmnibees criarQuartoTarifado () {
@@ -198,7 +207,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         entrada.definirDataDeCheckIn(Date.today().addDays(5));
         entrada.definirDataDeCheckOut(Date.today().addDays(12));
 
-        entrada.definirHospedesDosQuartos(new List<HospedesOmnibees> {
+        entrada.definirHospedesDosQuartos(new List<HospedesNomeadosOmnibees> {
             criarHospedesDoQuartoComDoisAdultosDuasCriancas()
         });
 
@@ -384,21 +393,21 @@ public class MarcarReservaOmnibeesUseCaseTest {
         System.assertEquals(4, hospedes.size());
 
         System.assertEquals(1, hospedes[0].Quarto__c);
-        System.assertEquals('John Doe', hospedes[0].Name);
+        System.assertEquals('Kratos', hospedes[0].Name);
         System.assertEquals('Adulto', hospedes[0].Tipo__c);
 
         System.assertEquals(1, hospedes[1].Quarto__c);
-        System.assertEquals('Adulto 1', hospedes[1].Name);
+        System.assertEquals('Rubinho', hospedes[1].Name);
         System.assertEquals('Adulto', hospedes[1].Tipo__c);
 
         System.assertEquals(1, hospedes[2].Quarto__c);
         System.assertEquals(8, hospedes[2].Idade__c);
-        System.assertEquals('Criança 1', hospedes[2].Name);
+        System.assertEquals('Atreus', hospedes[2].Name);
         System.assertEquals('Criança', hospedes[2].Tipo__c);
 
         System.assertEquals(1, hospedes[3].Quarto__c);
         System.assertEquals(12, hospedes[3].Idade__c);
-        System.assertEquals('Criança 2', hospedes[3].Name);
+        System.assertEquals('Dudu', hospedes[3].Name);
         System.assertEquals('Criança', hospedes[3].Tipo__c);
     }
 

@@ -23,6 +23,7 @@ import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/TelaDeResgateDiariasController.obterAssinaturasAtivas';
 import { toastErro } from 'c/showToast';
 import telaDeResgateDiariasMensagemUpgrade from'@salesforce/label/c.telaDeResgateDiariasMensagemUpgrade';
+import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
 
 export default class TelaDeResgateDiarias extends LightningElement
@@ -37,7 +38,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     @track assinaturasAtivasDTO  = [];
     @api idDoCaso;
     @api pontostotaisquartosselecionados;
-    @track loadSpinner = false;
+    loadSpinner = false;
     @api mostrarDetalhesDoHotelOmnibees
     modo = 2;
     naoAceitouAcordo = true;
@@ -71,13 +72,14 @@ export default class TelaDeResgateDiarias extends LightningElement
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias,
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaDeResgateDiariasPontosInsuficientes, telaDeResgateDiariasPontosSuficientes, caracteristicasHotel,
-        telaDeResgateDiariasTabelaColunaDiariasNecessarias, telaDeResgateDiariasMensagemUpgrade
+        telaDeResgateDiariasTabelaColunaDiariasNecessarias, telaDeResgateDiariasMensagemUpgrade, msgAguardeCarregarSpinner
 
      };
 
     async connectedCallback() {
         try
         {
+            this.loadSpinner = true;
             await this.obterAssinaturasAtivas(); 
             this.converterPontuacaoParaPtBr();
             this.inserirDatasFormatadasEmPtBr();
@@ -86,9 +88,10 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.buscarDiariasNecessariasAoIniciar();   
             this.horarioCheckInFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckIn);
             this.horarioCheckOutFormatado = this.formatarHoraEmPtBr(this.informacoesadicionaisdohotel.horario.horarioDeCheckOut);
-        }
-        catch(error) {
+        } catch(error) {
             toastErro('Erro inesperado', this, error);
+        } finally {
+            this.loadSpinner = false;
         }
     }
 
@@ -98,7 +101,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     async obterAssinaturasAtivas() {
-        this.loadSpinner = true;
         console.log('checkin' + this.checkin);
         await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
@@ -107,8 +109,6 @@ export default class TelaDeResgateDiarias extends LightningElement
         })
         .catch(error => {
             toastErro('Erro inesperado checkin', this, error);
-        }).finally(() => {
-            this.loadSpinner = false;
         });
     }
 
@@ -368,5 +368,21 @@ export default class TelaDeResgateDiarias extends LightningElement
         return horaFormatada;
     }
     
-
+    confirmarHospedesClickHandler() {
+        let objetoParam = {
+            totalPontosQuartos : this.pontostotaisquartosselecionados,
+            quartosEscolhidos : this.quartosescolhidos,
+            checkinFormatado : this.checkin,
+            checkoutFormatado : this.checkout,
+            qtdAdulto : this.hospedesAdultos,
+            qtdCrianca : this.hospedesCriancas,
+            qtdQuartos : this.quantidadeQuartos,
+            horarioEntrada : this.horarioCheckInFormatado,
+            horarioSaida : this.horarioCheckOutFormatado,
+            assinaturasAtivas : this.assinaturasAtivasDTO,
+            qtdDiarias : this.totalDiariasSelecionadas,
+            qtdAssinaturas : this.totalAssinaturasSelecionadas
+        };
+        this.dispatchEvent(new CustomEvent("exibirinformarhospedesreserva", { detail: objetoParam }));
+    }
 }
