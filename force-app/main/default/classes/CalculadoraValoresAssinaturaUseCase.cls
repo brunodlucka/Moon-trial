@@ -126,6 +126,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal novoValorTotal {get;set;}
         public Integer totalCiclos {get; set;}
         public Integer cicloAtual {get; set;}
+        public Boolean possuifaturasEmAberto {get; set;}
         
         //específico downgrade e upgrade
         public Decimal novaMensalidadePlanoAtual {get;set;}
