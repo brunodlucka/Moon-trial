@@ -390,31 +390,25 @@ Removida a tela &quot;Indique a quantidade de diárias que serão adicionadas&qu
         <locationY>674</locationY>
         <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</flowName>
         <inputAssignments>
-            <name>Id_da_assinatura</name>
+            <name>IdAssinatura</name>
             <value>
                 <elementReference>Id_da_assinatura</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <name>Id_do_caso</name>
+            <name>IdCaso</name>
             <value>
                 <elementReference>Id_do_caso</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <name>Isentar_multa_de_permanencia_minima</name>
-            <value>
-                <elementReference>Isentar_multa_de_permanencia_minima_novo</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Isentar_multa_nao_compensatoria</name>
+            <name>IsentarMultaNaoCompensatoria</name>
             <value>
                 <elementReference>Isentar_multa_nao_compensatoria</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <name>Quantidade_de_diarias_reduzidas</name>
+            <name>QuantidadeDeDiariasReduzidas</name>
             <value>
                 <elementReference>Quantidade_de_diarias_reduzidas</elementReference>
             </value>
