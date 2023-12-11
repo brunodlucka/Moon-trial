@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MetricasGlobais</fullName>
+    <active>true</active>
+    <label>Métricas globais</label>
+    <picklistValues>
+        <picklist>KPI__c</picklist>
+        <values>
+            <fullName>Base final</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Base inicial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entradas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Net adds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Saídas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vendas</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Marcador__c</picklist>
+        <values>
+            <fullName>Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo__c</picklist>
+        <values>
+            <fullName>Gerencial</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -4,8 +4,8 @@
     <columns>NAME</columns>
     <columns>RECORDTYPE</columns>
     <columns>Consultor__c</columns>
-    <columns>Total_de_diarias_vendidas__c</columns>
-    <columns>Total_de_vendas__c</columns>
+    <columns>QuantTotalDiariasVendidas__c</columns>
+    <columns>ValorTotalDiariasVendidas__c</columns>
     <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>Todos</label>
