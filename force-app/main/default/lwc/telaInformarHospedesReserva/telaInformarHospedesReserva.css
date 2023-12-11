@@ -1,11 +1,3 @@
-:host {
-    max-width: 100%;
-    position: relative;
-    z-index: 1;
-    --slds-c-button-text-destructive-color-border: #BF0000;
-    --slds-c-button-text-destructive-color-border-hover: #9b0101;
-}
-
 .termosRequired, .termosCriancaRequired {
     display: none;
 }
