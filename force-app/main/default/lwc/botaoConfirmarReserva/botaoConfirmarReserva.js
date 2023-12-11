@@ -280,11 +280,8 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
             case QUARTOINDISPONIVEL:
                 this.mensagemErro = this.label.modalFalhaReservaQuartoIndisponível;
                 break;
-            case OUTROSERROS:
-                this.mensagemErro = this.label.modalFalhaReservaOutrosErros;
-                break;
             default:
-              console.log("erro não esperado... verificar");
+                this.mensagemErro = this.label.modalFalhaReservaOutrosErros;
           }
           this.openModalError();          
     }

@@ -7,7 +7,7 @@
         <locationX>402</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Desempenho_Subflow_Venda_por_consultores_criar_registro</targetReference>
+            <targetReference>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -101,7 +101,7 @@ Verifica o perfil do usuário.</description>
 Remover o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
 
 10/11/2023 - Heitor
-Adicionado o subflow Oportunidade - Subflow - Vendas por consultor na rota de atualização com a fase fechado ganho.
+Adicionado o subflow Oportunidade - Subflow - Criação de registros de Desempenho.
 
 27/09/2023 - Flávio Branco
 Adicionado o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
@@ -190,22 +190,6 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>Desempenho_Subflow_Venda_por_consultores_criar_registro</name>
-        <label>Desempenho - Subflow - Venda por consultores criar registro</label>
-        <locationX>622</locationX>
-        <locationY>539</locationY>
-        <connector>
-            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
-        </connector>
-        <flowName>Desempenho_Subflow_Venda_por_consultores_criar_registro</flowName>
-        <inputAssignments>
-            <name>Record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
         <name>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</name>
         <label>Oportunidade - Subflow - Perda automática de oportunidades em aberto</label>
         <locationX>182</locationX>
@@ -237,6 +221,28 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>Nome_da_oportunidade</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</name>
+        <label>Oportunidade - Subflow - Criação de registros de Desempenho</label>
+        <locationX>622</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </connector>
+        <flowName>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_Prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>modalFalhaReservaOutrosErros</fullName>
+        <categories>Alerta</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>modalFalhaReservaOutrosErros</shortDescription>
+        <value>Devido a uma instabilidade no sistema, não foi possível prosseguir com a marcação. Pedimos desculpas pelo inconveniente e sugerimos tentar novamente mais tarde.</value>
+    </labels>
+    <labels>
         <fullName>msgInformarHospedesReservaMensagemAlterarGratis</fullName>
         <categories>Informar Hóspedes</categories>
         <language>pt_BR</language>

@@ -18,7 +18,7 @@ public class MarcarReservaOmnibeesFacade {
         obterDisponilidadeDeHoteisCalloutEntrada.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
         obterDisponilidadeDeHoteisCalloutEntrada.definirDataDeCheckIn(entrada.obterDataDeCheckIn());
         obterDisponilidadeDeHoteisCalloutEntrada.definirDataDeCheckOut(entrada.obterDataDeCheckOut());
-        obterDisponilidadeDeHoteisCalloutEntrada.definirHospedesDosQuartos(entrada.obterHospedesNomeadosDosQuartos());
+        obterDisponilidadeDeHoteisCalloutEntrada.definirHospedesDosQuartos(entrada.obterHospedesDosQuartos());
 
         return obterDisponibilidadeDeHoteisCallout.obter(obterDisponilidadeDeHoteisCalloutEntrada);
     }
@@ -352,22 +352,6 @@ public class MarcarReservaOmnibeesFacade {
 
         public void definirHospedesDosQuartos(List<HospedesNomeadosOmnibees> hospedesNomeadosOmnibees) {
             this.hospedesNomeadosOmnibees = hospedesNomeadosOmnibees;
-
-            this.hospedesDosQuartos = new List<HospedesOmnibees>();
-            for (HospedesNomeadosOmnibees hospedeNomeado : hospedesNomeadosOmnibees) {
-                HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
-                hospedeOmnibees.definirAdultos(hospedeNomeado.adultos.size());
-
-                List<CriancaOmnibees> listaCriancas = new List<CriancaOmnibees>();
-                for (CriancaNomeadaOmnibees criancaNomeadaOmnibees : hospedeNomeado.obterCriancas()) {
-                    CriancaOmnibees criancaOmnibees = new CriancaOmnibees();
-                    criancaOmnibees.definirIdade(criancaNomeadaOmnibees.obterIdade());
-                    listaCriancas.add(criancaOmnibees);
-                }
-
-                hospedeOmnibees.definirCriancas(listaCriancas);
-                this.hospedesDosQuartos.add(hospedeOmnibees);
-            }
         }
 
         public Integer getCodigoDaCidade(){

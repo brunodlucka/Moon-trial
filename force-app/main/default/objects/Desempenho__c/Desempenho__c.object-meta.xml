@@ -129,7 +129,7 @@
     <actionOverrides>
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
-        <content>Pagina_de_registro_Desempenho_Padrao</content>
+        <content>PaginaDeRegistroDesempenhoPadrao</content>
         <formFactor>Large</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
@@ -137,7 +137,7 @@
     <actionOverrides>
         <actionName>View</actionName>
         <comment>Action override created by Lightning App Builder during activation.</comment>
-        <content>Pagina_de_registro_Desempenho_Padrao</content>
+        <content>PaginaDeRegistroDesempenhoPadrao</content>
         <formFactor>Small</formFactor>
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
@@ -165,7 +165,7 @@ Objeto utilizado para gestão financeira, armazenando dados sobre resultados fis
     <label>Desempenho</label>
     <nameField>
         <displayFormat>DES-{000000}</displayFormat>
-        <label>Número do desenpenho</label>
+        <label>Número do desempenho</label>
         <trackHistory>true</trackHistory>
         <type>AutoNumber</type>
     </nameField>

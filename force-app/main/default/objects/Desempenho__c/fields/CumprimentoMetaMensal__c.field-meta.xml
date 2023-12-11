@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CumprimentoMetaMensal__c</fullName>
+    <description>10/11/2023 - Heitor Bresola
+Percentual de cumprimento da meta mensal de vendas por consultor.</description>
+    <externalId>false</externalId>
+    <formula>QuantTotalDiariasVendidas__c /	MetaMensal__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Percentual de cumprimento da meta mensal de vendas por consultor.</inlineHelpText>
+    <label>Cumprimento da meta mensal</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>
