@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>cabecalho2LWCSubflowReducaoDeDiarias</fullName>
-        <categories>CabecalhoLWC</categories>
-        <language>en_US</language>
+        <fullName>txtTermosAceitesInfoAssinatura</fullName>
+        <categories>Página de Aceite</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Componente &quot;telaDadosNovaContratacao&quot; - Texto &quot;Verifique abaixo como a&quot;</shortDescription>
-        <value>Verifique abaixo como a assinatura ficará após a redução de diárias:</value>
-    </labels>
-    <labels>
-        <fullName>cabecalhoLWCSubflowReducaoDeDiarias</fullName>
-        <categories>CabecalhoLWC</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Componente &quot;telaDadosNovaContratacao&quot; - Texto &quot;Verifique abaixo como&quot;</shortDescription>
-        <value>Verifique abaixo como assinatura está atualmente:</value>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>Pagamento: A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrêcnia mensal.</value>
     </labels>
 </CustomLabels>
