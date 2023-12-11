@@ -7,6 +7,48 @@
     <description>Processo padrão de Oportunidade.</description>
     <label>Padrão</label>
     <picklistValues>
+        <picklist>Banco__c</picklist>
+        <values>
+            <fullName>banco_de_brasilia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>banco_do_brasil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>bradesco</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>caixa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>itau</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>santander</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Carencia__c</picklist>
+        <values>
+            <fullName>1 parcela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 parcelas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 parcelas</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>ForecastCategoryName</picklist>
         <values>
             <fullName>Best Case</fullName>
@@ -68,6 +110,157 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Loss_Reason__c</picklist>
+        <values>
+            <fullName>Lost to Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Budget %2F Lost Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Decision %2F Non-Responsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Price</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_da_Pendencia__c</picklist>
+        <values>
+            <fullName>Enviar documentação complementar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Informação complementar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reduzir o volume de diárias</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_da_Recusa__c</picklist>
+        <values>
+            <fullName>Alerta de fraude</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF negativado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Divergência Cadastral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dívida na Montreal Viagens</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pedido de reprovação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem capacidade de pagamento</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Motivo_do_Insucesso__c</picklist>
+        <values>
+            <fullName>Achou caro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência da compra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inadimplência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não possui forma de pagamento válida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recusado pelo Analista de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem sucesso na sequência de contatos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origem_da_Oportunidade__c</picklist>
+        <values>
+            <fullName>Abandono de Carrinho</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central_de_Atendimento_Ativo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central_de_Atendimento_Receptivo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Comunidade</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead - RD Station</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead - Redes Sociais</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead - Telefone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lead - Whatsapp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parceiros</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RD Station</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Site</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Parcelamento__c</picklist>
         <values>
             <fullName>1</fullName>
@@ -119,6 +312,52 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Parecer_do_Analista__c</picklist>
+        <values>
+            <fullName>Aprovado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Com Pendências</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reprovado</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Produto_de_Interesse__c</picklist>
+        <values>
+            <fullName>Plano Black</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Básico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Completo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Exclusivo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Ideal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Plus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano Requinte</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Recorrencia__c</picklist>
         <values>
             <fullName>Anual - Cartão de crédito</fullName>
@@ -130,6 +369,44 @@
         </values>
         <values>
             <fullName>Mensal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_da_Oportunidade__c</picklist>
+        <values>
+            <fullName>Adesão</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Adição de Diárias</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Antecipação de renovação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reativação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renovação</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upgrade de Plano</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Tipo_de_Pendencia__c</picklist>
+        <values>
+            <fullName>Análise de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Validação de Dados Bancários</fullName>
             <default>false</default>
         </values>
     </picklistValues>

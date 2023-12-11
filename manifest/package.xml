@@ -2,33 +2,35 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>Desempenho__c.Consultor__c</members>
-		<members>Desempenho__c.Cumprimento_meta_diaria__c</members>
-		<members>Desempenho__c.Cumprimento_meta_mes__c</members>
-		<members>Desempenho__c.Data_referencia__c</members>
+		<members>Desempenho__c.CumprimentoMetaDiaria__c</members>
+		<members>Desempenho__c.CumprimentoMetaMensal__c</members>
+		<members>Desempenho__c.DataReferencia__c</members>
 		<members>Desempenho__c.KPI__c</members>
 		<members>Desempenho__c.M12__c</members>
 		<members>Desempenho__c.M1__c</members>
 		<members>Desempenho__c.Marcador__c</members>
+		<members>Desempenho__c.MetaDiaria__c</members>
+		<members>Desempenho__c.MetaMensal__c</members>
 		<members>Desempenho__c.Meta__c</members>
-		<members>Desempenho__c.Meta_de_vendas_dia__c</members>
-		<members>Desempenho__c.Meta_de_vendas_mes__c</members>
+		<members>Desempenho__c.QuantTotalDiariasVendidas__c</members>
 		<members>Desempenho__c.Resultado__c</members>
 		<members>Desempenho__c.Tipo__c</members>
-		<members>Desempenho__c.Total_de_diarias_vendidas__c</members>
-		<members>Desempenho__c.Total_de_vendas__c</members>
-		<members>Desempenho__c.Valor_medio_por_diaria__c</members>
+		<members>Desempenho__c.ValorTotalDiariasVendidas__c</members>
+		<members>Opportunity.Desempenho__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Desempenho__c</members>
+		<members>Opportunity</members>
 		<name>CustomObject</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Desempenho_Padrao</members>
+		<members>PaginaDeRegistroDesempenhoPadrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Desempenho_Subflow_Venda_por_consultores_criar_registro</members>
+		<members>Desempenho_Flow_Antes_criar_e_atualizar</members>
+		<members>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</members>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
 		<name>Flow</name>
 	</types>
@@ -41,8 +43,8 @@
 		<name>ListView</name>
 	</types>
 	<types>
-		<members>Desempenho__c.Metricas_de_desempenho</members>
-		<members>Desempenho__c.Vendas_por_consultores</members>
+		<members>Desempenho__c.MetricasDeVendasPorConsultor</members>
+		<members>Desempenho__c.MetricasGlobais</members>
 		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
