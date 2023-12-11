@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Buscar_ciclos_e_calcular_valores</name>
-        <label>Buscar ciclos e calcular valores</label>
+        <name>CalcularValoresDaReducaoDeDiarias</name>
+        <label>Calcular Valores da Redução de Diárias</label>
         <locationX>182</locationX>
         <locationY>242</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
@@ -14,19 +14,19 @@
         <inputParameters>
             <name>assinaturaId</name>
             <value>
-                <elementReference>Obter_assinatura.Id</elementReference>
+                <elementReference>ObterAssinatura.Id</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>diasAlterados</name>
             <value>
-                <elementReference>Quantidade_de_diarias_reduzidas</elementReference>
+                <elementReference>QuantidadeDeDiariasReduzidas</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>isentarMultaNaoCompensatoria</name>
             <value>
-                <elementReference>Isentar_multa_nao_compensatoria</elementReference>
+                <elementReference>IsentarMultaNaoCompensatoria</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -38,36 +38,32 @@
         <inputParameters>
             <name>tipoOperacao</name>
             <value>
-                <elementReference>Operacao_de_reducao_de_diarias</elementReference>
+                <elementReference>TipoDeOperacaoRealizada</elementReference>
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
         <outputParameters>
-            <assignToReference>ciclo_Atual</assignToReference>
+            <assignToReference>CicloAtual</assignToReference>
             <name>cicloAtual</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>credito</assignToReference>
+            <assignToReference>Credito</assignToReference>
             <name>credito</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>debitosPendentes</assignToReference>
-            <name>debitosPendentes</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>multaNaoCompensatoria</assignToReference>
+            <assignToReference>MultaNaoCompensatoria</assignToReference>
             <name>multaNaoCompensatoria</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>multaPermanenciaMinima</assignToReference>
+            <assignToReference>MultaPermanenciaMinima</assignToReference>
             <name>multaPermanenciaMinima</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>novaMensalidade</assignToReference>
+            <assignToReference>NovaMensalidade</assignToReference>
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>novo_ValorTotal</assignToReference>
+            <assignToReference>NovoValorTotal</assignToReference>
             <name>novoValorTotal</name>
         </outputParameters>
         <outputParameters>
@@ -75,101 +71,151 @@
             <name>possuifaturasEmAberto</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>totalCiclos</assignToReference>
+            <assignToReference>TotalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
-        <name>Efetuar_a_reducao_de_diarias</name>
-        <label>Efetuar a redução de diárias</label>
+        <name>EfetuarReducaoDeDiarias</name>
+        <label>Efetuar Redução de Diárias</label>
         <locationX>182</locationX>
-        <locationY>1490</locationY>
+        <locationY>1688</locationY>
         <actionName>EfetuarReducaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Atualizar_caso_1</targetReference>
+            <targetReference>AtualizarCaso2</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Reverter_processos</targetReference>
+            <targetReference>ReverterProcessos</targetReference>
         </faultConnector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>assinaturaId</name>
             <value>
-                <elementReference>Obter_assinatura.Id</elementReference>
+                <elementReference>ObterAssinatura.Id</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>casoId</name>
             <value>
-                <elementReference>Id_do_caso</elementReference>
+                <elementReference>IdCaso</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>cicloAtual</name>
             <value>
-                <elementReference>ciclo_Atual</elementReference>
+                <elementReference>CicloAtual</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>credito</name>
             <value>
-                <elementReference>credito</elementReference>
+                <elementReference>Credito</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>diasAlterados</name>
             <value>
-                <elementReference>Quantidade_de_diarias_reduzidas</elementReference>
+                <elementReference>QuantidadeDeDiariasReduzidas</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>diasContratados</name>
             <value>
-                <elementReference>Obter_assinatura.SBQQ__Quantity__c</elementReference>
+                <elementReference>ObterAssinatura.SBQQ__Quantity__c</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>multaNaoCompensatoria</name>
             <value>
-                <elementReference>multaNaoCompensatoria</elementReference>
+                <elementReference>MultaNaoCompensatoria</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>multaPermanenciaMinima</name>
             <value>
-                <elementReference>multaPermanenciaMinima</elementReference>
+                <elementReference>MultaPermanenciaMinima</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>novaMensalidade</name>
             <value>
-                <elementReference>novaMensalidade</elementReference>
+                <elementReference>NovaMensalidade</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>novoValorTotal</name>
             <value>
-                <elementReference>novo_ValorTotal</elementReference>
+                <elementReference>NovoValorTotal</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>tipoReducao</name>
             <value>
-                <elementReference>Tipo_de_reducao</elementReference>
+                <elementReference>TRD_Mensagem</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>totalCiclos</name>
             <value>
-                <elementReference>totalCiclos</elementReference>
+                <elementReference>TotalCiclos</elementReference>
             </value>
         </inputParameters>
         <nameSegment>EfetuarReducaoAssinaturaController</nameSegment>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
+    <assignments>
+        <name>AtribuirNomeDoProcessoAtualizarAssinatura</name>
+        <label>Atribuir Nome do Processo Atualizar Assinatura</label>
+        <locationX>534</locationX>
+        <locationY>1406</locationY>
+        <assignmentItems>
+            <assignToReference>NomeDoProcesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>&apos;Atualizar Assinatura&apos;</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuirNomeDoProcessoAtualizarCaso</name>
+        <label>Atribuir Nome do Processo Atualizar Caso</label>
+        <locationX>1326</locationX>
+        <locationY>1190</locationY>
+        <assignmentItems>
+            <assignToReference>NomeDoProcesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>&apos;Atualizar Caso&apos;</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuirNomeDoProcessoAtualizarCaso2</name>
+        <label>Atribuir Nome do Processo Atualizar Caso2</label>
+        <locationX>798</locationX>
+        <locationY>1904</locationY>
+        <assignmentItems>
+            <assignToReference>NomeDoProcesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>&apos;Atualizar Caso2&apos; </stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Log</targetReference>
+        </connector>
+    </assignments>
     <assignments>
         <name>AtribuirReducaoAssinaturaModel</name>
         <label>Atribuir Redução Assinatura Model</label>
@@ -179,49 +225,49 @@
             <assignToReference>ReducaoAssinaturaModel.assinatura</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Obter_assinatura</elementReference>
+                <elementReference>ObterAssinatura</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.valorDoCredito</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>credito</elementReference>
+                <elementReference>Credito</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.novaQuantidadeDeDiariasContratadas</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+                <elementReference>DiariasRestantes</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.novaQuantidadeDiariaNaoUtilizadas</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>diariasRestantesNaoUtilizadasDoPlanoAtual</elementReference>
+                <elementReference>DiariasRestantesNaoUtilizadas</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.novoValorMensal</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>novaMensalidade</elementReference>
+                <elementReference>NovaMensalidade</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.novoValorTotal</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>novo_ValorTotal</elementReference>
+                <elementReference>NovoValorTotal</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.valorDaMulta</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>totalMultas</elementReference>
+                <elementReference>MultaTotal</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -232,11 +278,11 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Tela_Dados_da_nova_contratacao</targetReference>
+            <targetReference>S_DadosDaNovaContratacao</targetReference>
         </connector>
     </assignments>
     <choices>
-        <name>Reducao_permanente</name>
+        <name>ReducaoPermanente</name>
         <choiceText>Redução permanente</choiceText>
         <dataType>String</dataType>
         <value>
@@ -244,7 +290,7 @@
         </value>
     </choices>
     <choices>
-        <name>Reducao_temporaria</name>
+        <name>ReducaoTemporaria</name>
         <choiceText>Redução temporária</choiceText>
         <dataType>String</dataType>
         <value>
@@ -252,7 +298,7 @@
         </value>
     </choices>
     <constants>
-        <name>Operacao_de_reducao_de_diarias</name>
+        <name>TipoDeOperacaoRealizada</name>
         <dataType>String</dataType>
         <value>
             <stringValue>REDUCAO</stringValue>
@@ -264,7 +310,7 @@
         <locationX>182</locationX>
         <locationY>566</locationY>
         <defaultConnector>
-            <targetReference>Tela_tipo_de_reducao</targetReference>
+            <targetReference>S_TipoDeReducao</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -278,60 +324,63 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>S_PossuiFaturasEmAberto</targetReference>
+                <targetReference>S_AvisoSobreDestinoCredito</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Tipo_de_reducao_escolhida</name>
-        <label>Tipo de redução escolhida</label>
+        <name>D_TipoDeReducaoEscolhida</name>
+        <label>Tipo de Redução Escolhida</label>
         <locationX>182</locationX>
         <locationY>1190</locationY>
         <defaultConnector>
-            <targetReference>Atualizar_assinatura_2</targetReference>
+            <targetReference>AtualizarAssinatura</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Redução permanente</defaultConnectorLabel>
+        <defaultConnectorLabel>Redução Permanente</defaultConnectorLabel>
         <rules>
-            <name>Reducao_temporaria_tipo_de_reducao_escolhida</name>
+            <name>ReducaoTemporariaEscolhida</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Tipo_de_reducao</leftValueReference>
+                <leftValueReference>TRD_Mensagem</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>Reducao_temporaria</elementReference>
+                    <elementReference>ReducaoTemporaria</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Efetuar_a_reducao_de_diarias</targetReference>
+                <targetReference>EfetuarReducaoDeDiarias</targetReference>
             </connector>
-            <label>Redução temporária</label>
+            <label>Redução Temporária</label>
         </rules>
     </decisions>
-    <description>20/05/2023 - Rafaela Silva
+    <description>11/12/2023 - Flavio Branco
+Inserir LWC para gerar informações da assinatura e refactor em nomes de variáveis e ações do flow
+
+20/05/2023 - Rafaela Silva
 Manutenção de assinaturas - Identificação de ativos cancelados temporariamente</description>
     <environments>Default</environments>
     <formulas>
         <name>CicloAtualAssinatura</name>
         <dataType>String</dataType>
-        <expression>TEXT({!ciclo_Atual})+&quot;/&quot;+TEXT({!totalCiclos})</expression>
+        <expression>TEXT({!CicloAtual})+&quot;/&quot;+TEXT({!TotalCiclos})</expression>
     </formulas>
     <formulas>
-        <name>diariasRestantesContratadasDoPlanoAtual</name>
+        <name>DiariasRestantes</name>
         <dataType>Number</dataType>
-        <expression>{!Obter_assinatura.SBQQ__Quantity__c} - {!Quantidade_de_diarias_reduzidas}</expression>
+        <expression>{!ObterAssinatura.SBQQ__Quantity__c} - {!QuantidadeDeDiariasReduzidas}</expression>
         <scale>0</scale>
     </formulas>
     <formulas>
-        <name>diariasRestantesNaoUtilizadasDoPlanoAtual</name>
+        <name>DiariasRestantesNaoUtilizadas</name>
         <dataType>Number</dataType>
-        <expression>{!Obter_assinatura.DiariasNaoUtilizadas__c} - {!Quantidade_de_diarias_reduzidas}</expression>
+        <expression>{!ObterAssinatura.DiariasNaoUtilizadas__c} - {!QuantidadeDeDiariasReduzidas}</expression>
         <scale>0</scale>
     </formulas>
     <formulas>
-        <name>totalMultas</name>
+        <name>MultaTotal</name>
         <dataType>Number</dataType>
-        <expression>{!multaNaoCompensatoria} + {!multaPermanenciaMinima}</expression>
+        <expression>{!MultaNaoCompensatoria} + {!MultaPermanenciaMinima}</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Redução de diárias v3 {!$Flow.CurrentDateTime}</interviewLabel>
@@ -356,20 +405,20 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>Obter_assinatura</name>
-        <label>Obter assinatura</label>
+        <name>ObterAssinatura</name>
+        <label>Obter Assinatura</label>
         <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Buscar_ciclos_e_calcular_valores</targetReference>
+            <targetReference>CalcularValoresDaReducaoDeDiarias</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_da_assinatura</elementReference>
+                <elementReference>IdAssinatura</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -377,103 +426,112 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordRollbacks>
-        <name>Reverter_processos</name>
-        <label>Reverter processos</label>
-        <locationX>534</locationX>
-        <locationY>1598</locationY>
+        <name>ReverterProcessos</name>
+        <label>Reverter Processos</label>
+        <locationX>1062</locationX>
+        <locationY>1796</locationY>
     </recordRollbacks>
     <recordUpdates>
-        <name>Atualizar_assinatura_2</name>
-        <label>Atualizar assinatura</label>
+        <name>AtualizarAssinatura</name>
+        <label>Atualizar Assinatura</label>
         <locationX>270</locationX>
         <locationY>1298</locationY>
         <connector>
-            <targetReference>Efetuar_a_reducao_de_diarias</targetReference>
+            <targetReference>EfetuarReducaoDeDiarias</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>AtribuirNomeDoProcessoAtualizarAssinatura</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_da_assinatura</elementReference>
+                <elementReference>IdAssinatura</elementReference>
             </value>
         </filters>
         <inputAssignments>
             <field>SBQQ__Quantity__c</field>
             <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+                <elementReference>DiariasRestantes</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>SBQQ__RenewalQuantity__c</field>
             <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+                <elementReference>DiariasRestantes</elementReference>
             </value>
         </inputAssignments>
         <object>SBQQ__Subscription__c</object>
     </recordUpdates>
     <recordUpdates>
-        <name>Atualizar_caso</name>
-        <label>Atualizar caso</label>
+        <name>AtualizarCaso</name>
+        <label>Atualizar Caso</label>
         <locationX>182</locationX>
         <locationY>1082</locationY>
         <connector>
-            <targetReference>Tipo_de_reducao_escolhida</targetReference>
+            <targetReference>D_TipoDeReducaoEscolhida</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>AtribuirNomeDoProcessoAtualizarCaso</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_do_caso</elementReference>
+                <elementReference>IdCaso</elementReference>
             </value>
         </filters>
         <inputAssignments>
             <field>Assinatura__c</field>
             <value>
-                <elementReference>Obter_assinatura.Id</elementReference>
+                <elementReference>ObterAssinatura.Id</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
     <recordUpdates>
-        <name>Atualizar_caso_1</name>
-        <label>Atualizar caso</label>
+        <name>AtualizarCaso2</name>
+        <label>Atualizar Caso</label>
         <locationX>182</locationX>
-        <locationY>1598</locationY>
+        <locationY>1796</locationY>
         <connector>
-            <targetReference>Tela_Reducao_concluida_com_sucesso</targetReference>
+            <targetReference>S_SucessoReducaoDeDiarias</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>AtribuirNomeDoProcessoAtualizarCaso2</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Id_do_caso</elementReference>
+                <elementReference>IdCaso</elementReference>
             </value>
         </filters>
         <inputAssignments>
             <field>Credito__c</field>
             <value>
-                <elementReference>credito</elementReference>
+                <elementReference>Credito</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Multa_nao_compensatoria__c</field>
             <value>
-                <elementReference>multaNaoCompensatoria</elementReference>
+                <elementReference>MultaNaoCompensatoria</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Multa_por_permanencia_minima__c</field>
             <value>
-                <elementReference>multaPermanenciaMinima</elementReference>
+                <elementReference>MultaPermanenciaMinima</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Saldo_Final__c</field>
             <value>
-                <elementReference>novo_ValorTotal</elementReference>
+                <elementReference>NovoValorTotal</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -484,9 +542,10 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </inputAssignments>
         <object>Case</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>S_PossuiFaturasEmAberto</name>
-        <label>Possui Faturas em Aberto</label>
+        <name>S_AvisoSobreDestinoCredito</name>
+        <label>Aviso Sobre Destino Crédito</label>
         <locationX>50</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
@@ -494,11 +553,11 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <allowPause>false</allowPause>
         <backButtonLabel>Voltar</backButtonLabel>
         <connector>
-            <targetReference>Tela_tipo_de_reducao</targetReference>
+            <targetReference>S_TipoDeReducao</targetReference>
         </connector>
         <fields>
-            <name>PFA_MensagemSobreCreditoObtido</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Atenção!&lt;/strong&gt; Identificamos a existência de débitos pendentes para este cliente. Portanto, o crédito de &lt;strong&gt;R$ {!credito}&lt;/strong&gt; gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/p&gt;</fieldText>
+            <name>ASDC_Mensagem</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Atenção!&lt;/strong&gt; Identificamos a existência de débitos pendentes para este cliente. Portanto, o crédito de &lt;strong&gt;R$ {!Credito}&lt;/strong&gt; gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -506,8 +565,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_Confirmar_reducao</name>
-        <label>Confirmar redução</label>
+        <name>S_ConfirmarReducaoDeDiarias</name>
+        <label>Confirmar Redução de Diárias</label>
         <locationX>182</locationX>
         <locationY>974</locationY>
         <allowBack>true</allowBack>
@@ -515,10 +574,10 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <allowPause>false</allowPause>
         <backButtonLabel>Voltar</backButtonLabel>
         <connector>
-            <targetReference>Atualizar_caso</targetReference>
+            <targetReference>AtualizarCaso</targetReference>
         </connector>
         <fields>
-            <name>Confirmacao</name>
+            <name>CRD_Mensagem</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Para salvar as alterações, clique em &quot;Avançar&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
@@ -527,8 +586,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_Dados_da_nova_contratacao</name>
-        <label>Dados da nova contratação</label>
+        <name>S_DadosDaNovaContratacao</name>
+        <label>Dados da Nova Contratação</label>
         <locationX>182</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
@@ -539,13 +598,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <targetReference>D_PossuiFaturasEmAberto</targetReference>
         </connector>
         <fields>
-            <name>Tela_Dados_da_nova_contratacao_Section1</name>
+            <name>S_DadosDaNovaContratacao_Section1</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Tela_Dados_da_nova_contratacao_Section1_Column1</name>
+                <name>S_DadosDaNovaContratacao_Section1_Column1</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>LWC_TelaDadosNovaContratacao</name>
+                    <name>DNC_LWC</name>
                     <extensionName>c:telaDadosNovaContratacao</extensionName>
                     <fieldType>ComponentInstance</fieldType>
                     <inputParameters>
@@ -574,15 +633,15 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_Reducao_concluida_com_sucesso</name>
-        <label>Redução concluída com sucesso</label>
+        <name>S_SucessoReducaoDeDiarias</name>
+        <label>Sucesso Redução de Diárias</label>
         <locationX>182</locationX>
-        <locationY>1706</locationY>
+        <locationY>1904</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>TextoDiariasReduzidas</name>
+            <name>SRD_Mensagem</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Redução de diárias &lt;/strong&gt;&lt;span style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;finalizada com sucesso! Na próxima fatura, o cliente será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
@@ -591,8 +650,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Tela_tipo_de_reducao</name>
-        <label>Tipo de redução</label>
+        <name>S_TipoDeReducao</name>
+        <label>Tipo de Redução</label>
         <locationX>182</locationX>
         <locationY>866</locationY>
         <allowBack>true</allowBack>
@@ -600,17 +659,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <allowPause>false</allowPause>
         <backButtonLabel>Voltar</backButtonLabel>
         <connector>
-            <targetReference>Tela_Confirmar_reducao</targetReference>
+            <targetReference>S_ConfirmarReducaoDeDiarias</targetReference>
         </connector>
         <fields>
-            <name>Tipo_de_reducao</name>
-            <choiceReferences>Reducao_temporaria</choiceReferences>
-            <choiceReferences>Reducao_permanente</choiceReferences>
+            <name>TRD_Mensagem</name>
+            <choiceReferences>ReducaoTemporaria</choiceReferences>
+            <choiceReferences>ReducaoPermanente</choiceReferences>
             <dataType>String</dataType>
-            <defaultSelectedChoiceReference>Reducao_temporaria</defaultSelectedChoiceReference>
-            <fieldText>Tipo de redução</fieldText>
+            <defaultSelectedChoiceReference>ReducaoTemporaria</defaultSelectedChoiceReference>
+            <fieldText>Mensagem Tipo de Redução de Diárias</fieldText>
             <fieldType>DropdownBox</fieldType>
-            <helpText>&lt;p&gt;&lt;strong&gt;Redução temporária&lt;/strong&gt;: na renovação, serão geradas diárias na mesma quantidade pré-redução. Para a assinatura selecionada, serão geradas {!Obter_assinatura.SBQQ__RenewalQuantity__c} &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;diárias na renovação.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Redução permanente&lt;/strong&gt;: na renovação, serão geradas diárias na quantidade, pós-redução. Para a assinatura selecionada, serão geradas &lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!diariasRestantesContratadasDoPlanoAtual} diárias na renovação.&lt;/span&gt;&lt;/p&gt;</helpText>
+            <helpText>&lt;p&gt;&lt;strong&gt;Redução temporária&lt;/strong&gt;: na renovação, serão geradas diárias na mesma quantidade pré-redução. Para a assinatura selecionada, serão geradas {!ObterAssinatura.SBQQ__RenewalQuantity__c} &lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;diárias na renovação.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Redução permanente&lt;/strong&gt;: na renovação, serão geradas diárias na quantidade, pós-redução. Para a assinatura selecionada, serão geradas &lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!DiariasRestantes} diárias na renovação.&lt;/span&gt;&lt;/p&gt;</helpText>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -621,20 +680,43 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_assinatura</targetReference>
+            <targetReference>ObterAssinatura</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Log</name>
+        <label>Log</label>
+        <locationX>798</locationX>
+        <locationY>2012</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>ObterAssinatura.SBQQ__Account__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <stringValue>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Redução de diárias v3</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
-        <name>AssinaturaRegistro</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>SBQQ__Subscription__c</objectType>
-    </variables>
-    <variables>
-        <name>ciclo_Atual</name>
+        <name>CicloAtual</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -642,7 +724,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>0</scale>
     </variables>
     <variables>
-        <name>credito</name>
+        <name>Credito</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -650,43 +732,28 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
-        <name>debitosPendentes</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>true</isOutput>
-        <scale>2</scale>
-    </variables>
-    <variables>
-        <name>Id_da_assinatura</name>
+        <name>IdAssinatura</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
     </variables>
     <variables>
-        <name>Id_do_caso</name>
+        <name>IdCaso</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
     </variables>
     <variables>
-        <name>Isentar_multa_de_permanencia_minima</name>
+        <name>IsentarMultaNaoCompensatoria</name>
         <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>Isentar_multa_nao_compensatoria</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>multaNaoCompensatoria</name>
+        <name>MultaNaoCompensatoria</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -694,7 +761,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
-        <name>multaPermanenciaMinima</name>
+        <name>MultaPermanenciaMinima</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -702,7 +769,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
-        <name>novaMensalidade</name>
+        <name>NomeDoProcesso</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NovaMensalidade</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -710,7 +784,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
-        <name>novo_ValorTotal</name>
+        <name>NovoValorTotal</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -725,7 +799,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isOutput>true</isOutput>
     </variables>
     <variables>
-        <name>Quantidade_de_diarias_reduzidas</name>
+        <name>QuantidadeDeDiariasReduzidas</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -748,7 +822,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>totalCiclos</name>
+        <name>TotalCiclos</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
