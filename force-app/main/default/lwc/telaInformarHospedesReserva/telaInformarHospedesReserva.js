@@ -1,0 +1,248 @@
+import { LightningElement, api, track } from 'lwc';
+import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
+import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
+import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
+import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
+
+import caracteristicasHotel from '@salesforce/label/c.SecaoCaracteristicaHotel';
+import telaDeResgateDiariasPalavraAdultos from'@salesforce/label/c.telaDeResgateDiariasPalavraAdultos';
+import telaDeResgateDiariasPalavraCriancas from'@salesforce/label/c.telaDeResgateDiariasPalavraCriancas';
+import telaDeResgateDiariasPalavraQuartos from'@salesforce/label/c.telaDeResgateDiariasPalavraQuartos';
+
+import telaInformarHospedesReservaTitulo from'@salesforce/label/c.telaInformarHospedesReservaTitulo';
+import msgInformarHospedesReservaMensagemNaoPodeAlterar from'@salesforce/label/c.msgInformarHospedesReservaMensagemNaoPodeAlterar';
+import msgInformarHospedesReservaMensagemAlterarGratis from'@salesforce/label/c.msgInformarHospedesReservaMensagemAlterarGratis';
+import termosInformarHospedesReserva from'@salesforce/label/c.termosInformarHospedesReserva';
+import termosCriancaInformarHospedesReserva from'@salesforce/label/c.termosCriancaInformarHospedesReserva';
+
+export default class TelaInformarHospedesReserva extends LightningElement {
+    @api hotel = {};
+    @api informacoesadicionaisdohotel = {};
+    @api selecaoquartos = {};
+    @api checkin;
+    @api checkout;
+    @api quartosescolhidos = [];
+    @track quartosComHospedes = [];
+    @api idDoCaso;
+    @api hospedes;
+    @api pontostotaisquartosselecionados;
+    @api mostrarDetalhesDoHotelOmnibees;
+    @api informacoesResgateDiarias;
+    modo = 2;
+
+    possuiCrianca = false;
+    faltaPreenchimentoCamposObrigatorios = true;
+
+    labels = {
+        caracteristicasHotel,
+        telaDeResgateDiariasPalavraAdultos,
+        telaDeResgateDiariasPalavraCriancas,
+        telaDeResgateDiariasPalavraQuartos,
+        telaInformarHospedesReservaTitulo,
+        msgInformarHospedesReservaMensagemNaoPodeAlterar,
+        msgInformarHospedesReservaMensagemAlterarGratis,
+        termosInformarHospedesReserva,
+        termosCriancaInformarHospedesReserva
+    };
+
+    connectedCallback() {
+        this.posicionarComponenteNaTela();
+        this.inicializarObjetoPrincipal();
+        this.verificarSePossuiCriancaNaReserva();
+
+        Promise.all([
+            loadScript(this, jQueryV2)
+        ]).then(() => {
+            Promise.all([
+                loadScript(this, jQueryUIV2)
+            ])
+        })     
+    }
+
+    renderedCallback() { 
+        this.definirBordaEntreColunas();
+
+        Promise.all([
+            loadStyle(this, lightningCalendarCss)
+        ])
+    }
+
+    posicionarComponenteNaTela() {
+        const topo = this.template.querySelector('[data-id="dados-Reserva"]');
+        window.scrollTo({top: topo, behavior: 'smooth'});
+    }
+
+    inicializarObjetoPrincipal() {
+        let indiceQuarto = 0;
+
+        this.quartosComHospedes = this.quartosescolhidos.map(q => {
+            return {
+                ...q,
+                tarifas : q.tarifas.map(t => {
+                    let adultos = t.Adultos;
+                    let criancas = t.Criancas;
+        
+                    let hospedesArray = [];
+        
+                    for (let i = 0; i < adultos; i++) {
+                        let hospede = {
+                            Label : 'Hóspede',
+                            Name : ''
+                        }
+        
+                        hospedesArray.push(hospede);
+                    }
+        
+                    for (let j = 0; j < criancas; j++) {
+                        let Idade = this.hospedes[indiceQuarto].criancas[j].idade;
+
+                        let hospede = {
+                            Label : `Hóspede (Criança - ${Idade} ${Idade == 1 ? 'ano' : 'anos'} de idade)`,
+                            Name : '',
+                            Idade
+                        }
+        
+                        hospedesArray.push(hospede);
+                    }
+
+                    let dataAtual = Date.parse(new Date().toJSON().slice(0, 10)); 
+                    let dataCancelamentoGratis = t.politicas[0].dataCancelamentoGratis ? Date.parse(t.politicas[0].dataCancelamentoGratis) : null;
+                    let msgAlterarHospede = '';
+                    let datePart = [];
+
+                    if (t.politicas[0].dataCancelamentoGratis) {
+                        datePart = t.politicas[0].dataCancelamentoGratis.split('-');
+                    }
+                    
+                    if (!dataCancelamentoGratis || dataCancelamentoGratis < dataAtual) {
+                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemNaoPodeAlterar;
+                    } else {
+                        msgAlterarHospede = this.labels.msgInformarHospedesReservaMensagemAlterarGratis.replaceAll('{0}', this.formatarData(new Date(datePart[0], datePart[1] - 1, datePart[2])));
+                    }
+
+                    indiceQuarto++;
+
+                    return {
+                        ...t,
+                        hospedes : hospedesArray,
+                        msgAlterarHospede,
+                        NumeroQuarto : t.Rph + 1
+                    }
+                })
+            }
+        });
+    }
+
+    verificarSePossuiCriancaNaReserva() {
+        for (const quarto of this.quartosComHospedes) {
+            for (const tarifa of quarto.tarifas) {
+                if (tarifa.temCrianca) {
+                    this.possuiCrianca = true;
+                    break;
+                }
+            }
+        }
+    }
+
+    definirBordaEntreColunas() {
+        this.template.querySelectorAll('.colunaEsquerda').forEach((colunaEsquerda, index) => {
+            const colunaDireita = this.template.querySelectorAll('.colunaDireita')[index];
+
+            const alturaColunaEsquerda = colunaEsquerda.clientHeight;
+            const alturaColunaDireita = colunaDireita.clientHeight;
+
+            if (alturaColunaEsquerda >= alturaColunaDireita) {
+                colunaEsquerda.classList.add('divListaColunaEsquerda');
+            } else {
+                colunaDireita.classList.add('divListaColunaDireita');
+            }
+        });
+    }
+
+    verTodasComodidades(event) {
+        const roomId = event.target.dataset.recordRoomid;
+
+        for (const quarto of this.quartosComHospedes) {
+            if (quarto.roomId == roomId && quarto.verMais == true) {
+                quarto.verMais = false;
+                quarto.labelVerMais = 'MOSTRAR MAIS';
+            } else if (quarto.roomId == roomId && quarto.verMais == false) {
+                quarto.verMais = true;
+                quarto.labelVerMais = 'MOSTRAR MENOS';
+            }
+        }
+    }
+
+    formatarData(data) {
+        let dia = data.getDate().toString().padStart(2, '0');
+        let mes = (data.getMonth()+1).toString().padStart(2, '0');
+        let ano  = data.getFullYear();
+        let convertTexto = dia + "/" + mes + "/" + ano;
+        return convertTexto;
+    }
+
+    botaoVoltarClickHandler() {
+        this.dispatchEvent(new CustomEvent("exibirtelaresgatediarias"));
+    }
+
+    nomeHospedeChangeHandler(event) {
+        const quartoIndex = event.target.dataset.rootindex;
+        const tarifaIndex = event.target.dataset.parentindex;
+        const hospedeIndex = event.target.dataset.index;
+
+        this.quartosComHospedes[quartoIndex].tarifas[tarifaIndex].hospedes[hospedeIndex].Name = event.target.value;
+        this.validarCamposObrigatoriosPreenchidos();
+    }
+
+    validarCamposObrigatoriosPreenchidos() {
+        let camposInvalidos = [];
+        
+        this.template.querySelectorAll('lightning-input').forEach((e, i) => {
+            if (!e.checkValidity()) {
+                camposInvalidos.push(i);
+            }
+        });
+
+        this.template.querySelectorAll('input').forEach((e, i) => {
+            if (!e.checked) {
+                camposInvalidos.push(i);
+            }
+        });
+
+        this.faltaPreenchimentoCamposObrigatorios = camposInvalidos.length > 0;
+    }
+
+    validaTermos(event) {        
+        const checado = event.target.checked;
+
+        const divTermos = this.template.querySelector('.divTermos');
+        const termosRequired = this.template.querySelector('.termosRequired');
+
+        if (!checado) {
+            $(divTermos).addClass('slds-has-error');
+            $(termosRequired).show();
+        } else {
+            $(divTermos).removeClass('slds-has-error');
+            $(termosRequired).hide();
+        }
+
+        this.validarCamposObrigatoriosPreenchidos();
+    }
+
+    validaTermosCrianca(event) {        
+        const checado = event.target.checked;
+
+        const divTermosCrianca = this.template.querySelector('.divTermosCrianca');
+        const termosCriancaRequired = this.template.querySelector('.termosCriancaRequired');
+
+        if (!checado) {
+            $(divTermosCrianca).addClass('slds-has-error');
+            $(termosCriancaRequired).show();
+        } else {
+            $(divTermosCrianca).removeClass('slds-has-error');
+            $(termosCriancaRequired).hide();
+        }
+
+        this.validarCamposObrigatoriosPreenchidos();
+    }
+}

@@ -4,6 +4,7 @@ const TELA_INICIAL = 'TELA_INICIAL';
 const TELA_LISTAGEM_DE_HOTEIS = 'TELA_LISTAGEM_DE_HOTEIS';
 const TELA_DETALHES_DO_HOTEL = 'TELA_DETALHES_DO_HOTEL';
 const TELA_RESGATE_DIARIAS =  'TELA_RESGATE_DIARIAS';
+const TELA_INFORMAR_HOSPEDES = 'TELA_INFORMAR_HOSPEDES';
 
 const CRUMB_MARCAR_RESERVA_LABEL = 'Marcar reserva';
 const CRUMB_MARCAR_RESERVA_NAME = 'MARCAR_RESERVA';
@@ -13,6 +14,9 @@ const CRUMB_CONFIRMAR_RESERVA_LABEL = 'Confirmar reserva';
 const CRUMB_CONFIRMAR_RESERVA_NAME = 'CONFIRMAR_RESERVA';
 const CRUMB_LISTAGEM_HOTEIS_LABEL = 'Lista de hotéis';
 const CRUMB_LISTAGEM_HOTEIS_NAME = 'LISTAGEM_HOTEL';
+const CRUMB_SELECAO_DIARIAS_LABEL = 'Seleção de diárias';
+const CRUMB_SELECAO_DIARIAS_NAME = 'SELECAO_DIARIAS';
+
 export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     tela = null;
     hoteis = [];
@@ -41,6 +45,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     amenidadesDosHoteis;
     amenidadesDosQuartos;
 
+    informacoesResgateDiarias = {};
+
     @api
     recordId;
 
@@ -66,7 +72,9 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         if(this.crumbNavigation.length === 2){
             this.adicionarCrumbNavigation(CRUMB_SELECAO_QUARTOS_LABEL ,CRUMB_SELECAO_QUARTOS_NAME);
         } else if(this.crumbNavigation.length === 3){
-            this.adicionarCrumbNavigation(CRUMB_CONFIRMAR_RESERVA_LABEL,CRUMB_CONFIRMAR_RESERVA_NAME);
+            this.adicionarCrumbNavigation(CRUMB_SELECAO_DIARIAS_LABEL, CRUMB_SELECAO_DIARIAS_NAME);
+        } else if(this.crumbNavigation.length === 4) {
+            this.adicionarCrumbNavigation(CRUMB_CONFIRMAR_RESERVA_LABEL, CRUMB_CONFIRMAR_RESERVA_NAME);
         }
     }
 
@@ -99,8 +107,11 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         if(crumbSelecionado === CRUMB_SELECAO_QUARTOS_NAME){
             this.definirTela(TELA_DETALHES_DO_HOTEL);
         }
-        if(crumbSelecionado === CRUMB_CONFIRMAR_RESERVA_NAME){
+        if(crumbSelecionado === CRUMB_SELECAO_DIARIAS_NAME){
             this.definirTela(TELA_RESGATE_DIARIAS);
+        }
+        if(crumbSelecionado === CRUMB_CONFIRMAR_RESERVA_NAME){
+            this.definirTela(TELA_INFORMAR_HOSPEDES);
         }
     }
 
@@ -142,6 +153,10 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     get exibirTelaDeResgateDiarias(){
         return this.tela === TELA_RESGATE_DIARIAS;
+    }
+
+    get exibirTelaInformarHospedes() {
+        return this.tela === TELA_INFORMAR_HOSPEDES;
     }
 
     hoteisForamEncontrados(event) {
@@ -193,6 +208,67 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirquartosEscolhidos(event.detail.quartosEscolhidos);
         this.definirTela(TELA_RESGATE_DIARIAS);
         this.adicionarCrumb();
+    }
+
+    botaoInformarHospedesFoiClicado(event){
+        this.definirAssinaturasAtivas(event.detail.assinaturasAtivas);
+        this.definirQtdDiarias(event.detail.qtdDiarias);
+        this.definirQtdAssinaturas(event.detail.qtdAssinaturas);
+        this.definirquartosEscolhidos(event.detail.quartosEscolhidos);
+        this.definirCheckInFormatado(event.detail.checkinFormatado);
+        this.definirCheckOutFormatado(event.detail.checkoutFormatado);
+        this.definirQtdAdulto(event.detail.qtdAdulto);
+        this.definirQtdCrianca(event.detail.qtdCrianca);
+        this.definirQtdQuartos(event.detail.qtdQuartos);
+        this.definirHorarioEntrada(event.detail.horarioEntrada);
+        this.definirHorarioSaida(event.detail.horarioSaida);
+        this.definirTela(TELA_INFORMAR_HOSPEDES);
+        this.adicionarCrumb();
+    }
+
+    botaoVoltarParaTelaDeResgateDiariasFoiClicado() {
+        this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_CONFIRMAR_RESERVA_NAME));
+        this.definirTela(TELA_RESGATE_DIARIAS);
+    }
+
+    definirAssinaturasAtivas(assinaturas) {
+        this.informacoesResgateDiarias.assinaturasAtivas = assinaturas;
+    }
+
+    definirQtdDiarias(qtd) {
+        this.informacoesResgateDiarias.qtdDiarias = qtd;
+    }
+
+    definirQtdAssinaturas(qtd) {
+        this.informacoesResgateDiarias.qtdAssinaturas = qtd;
+    }
+
+    definirCheckInFormatado(data) {
+        this.informacoesResgateDiarias.checkinFormatado = data;
+    }
+
+    definirCheckOutFormatado(data) {
+        this.informacoesResgateDiarias.checkoutFormatado = data;
+    }
+
+    definirQtdAdulto(qtd) {
+        this.informacoesResgateDiarias.qtdAdulto = qtd;
+    }
+
+    definirQtdCrianca(qtd) {
+        this.informacoesResgateDiarias.qtdCrianca = qtd;
+    }
+
+    definirQtdQuartos(qtd) {
+        this.informacoesResgateDiarias.qtdQuartos = qtd;
+    }
+
+    definirHorarioEntrada(hora) {
+        this.informacoesResgateDiarias.horarioEntrada = hora;
+    }
+
+    definirHorarioSaida(hora) {
+        this.informacoesResgateDiarias.horarioSaida = hora;
     }
 
     definirPontosTotaisDosQuartosSelecionados(pontosTotaisQuartosSelecionados){

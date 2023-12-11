@@ -1,12 +1,5 @@
 <template>
-
-    <button 
-        disabled={naoAceitouAcordo} 
-        slot="actions" 
-        onclick={validarReserva} 
-        class="slds-button slds-button_destructive larguraMobile h-35">
-        {label.modalFalhaReservaBotaoConfirmarReserva} 
-    </button>
+    <button disabled={naoAceitouAcordo} onclick={validarReserva} class="slds-button slds-button_destructive larguraMobile h-35">{label.modalFalhaReservaBotaoConfirmarReserva}</button>
 
     <template if:true={ShowModalProcessando}>
         <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
@@ -48,8 +41,8 @@
     <template if:true={ShowModalSucesso}>
         <c-modal-confirmacao-reserva 
             detalhes-do-hotel={hotel} 
-            checkin={checkin} 
-            checkout={checkout} 
+            checkin={checkinformatado} 
+            checkout={checkoutformatado} 
             hospedes-adultos={hospedesAdultos}
             hospedes-criancas={hospedesCriancas}
             quantidade-quartos={quantidadeQuartos}

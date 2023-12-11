@@ -56,7 +56,23 @@
             checkin={datacheckin}
             checkout={datacheckout}
             quartosescolhidos={quartosEscolhidos}
-            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}>
+            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}
+            onexibirinformarhospedesreserva={botaoInformarHospedesFoiClicado}>
         </c-tela-de-resgate-diarias>
+    </template>
+
+    <template if:true={exibirTelaInformarHospedes}>
+        <c-tela-informar-hospedes-reserva 
+            id-do-caso={recordId}
+            hotel={hotel}
+            pontostotaisquartosselecionados={pontosTotaisQuartosSelecionados}
+            hospedes={hospedes}
+            checkin={datacheckin}
+            checkout={datacheckout}
+            quartosescolhidos={quartosEscolhidos}
+            informacoesadicionaisdohotel={informacoesAdicionaisDoHotel}
+            informacoes-resgate-diarias={informacoesResgateDiarias}
+            onexibirtelaresgatediarias={botaoVoltarParaTelaDeResgateDiariasFoiClicado}>
+        </c-tela-informar-hospedes-reserva>
     </template>
 </template>

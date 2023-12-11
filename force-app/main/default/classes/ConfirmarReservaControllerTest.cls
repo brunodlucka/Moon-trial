@@ -71,13 +71,16 @@ public class ConfirmarReservaControllerTest
                                                WHERE RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS];
         SBQQ__Subscription__c assinatura = [SELECT Id, Name FROM SBQQ__Subscription__c];
 
-        ConfirmarReservaController.CriancaDTO crianca = new ConfirmarReservaController.CriancaDTO();
-        crianca.idade = 3;
+        ConfirmarReservaController.HospedesDTO hospedesDto = new ConfirmarReservaController.HospedesDTO();
 
-        ConfirmarReservaController.HospedesDTO hospede = new ConfirmarReservaController.HospedesDTO();
-        hospede.adultos = 1;
-        hospede.criancas = new List<ConfirmarReservaController.CriancaDTO>{crianca};
+        ConfirmarReservaController.HospedeDTO hospedeAdultoDto = new ConfirmarReservaController.HospedeDTO();
+        hospedeAdultoDto.Name = 'Kratos';
+        ConfirmarReservaController.HospedeDTO hospedeCriancaDto = new ConfirmarReservaController.HospedeDTO();
+        hospedeCriancaDto.Name = 'Atreus';
+        hospedeCriancaDto.Idade = 3;
 
+        hospedesDto.hospedes = new List<ConfirmarReservaController.HospedeDTO> { hospedeAdultoDto,hospedeCriancaDto };
+        
         ConfirmarReservaController.QuartosEscolhidosDTO quarto = new ConfirmarReservaController.QuartosEscolhidosDTO();
         quarto.idDaTarifa = 1234;
         quarto.idDoQuarto = 1234;
@@ -92,12 +95,12 @@ public class ConfirmarReservaControllerTest
         ConfirmarReservaController.EntradaDTO entrada = new ConfirmarReservaController.EntradaDTO();
         entrada.idDoCaso = casoId;
         entrada.codigoDoHotel = Integer.valueOf(admHotel.Id_do_hotel_Omnibees__c);
-        entrada.dataDeCheckIn = Date.today().addDays(10).format();
-        entrada.dataDeCheckOut = Date.today().addDays(20).format();
+        entrada.dataDeCheckIn = Datetime.now().addDays(10).format('yyyy-MM-dd') + 'T';
+        entrada.dataDeCheckOut = Datetime.now().addDays(20).format('yyyy-MM-dd') + 'T';
         entrada.horarioDeCheckIn = '02:00 PM';
         entrada.horarioDeCheckOut = '10:00 AM';
         entrada.quantidadeDeDiarias = 2;
-        entrada.hospedesDosQuartos = new List<ConfirmarReservaController.HospedesDTO>{hospede};
+        entrada.hospedesDosQuartos = new List<ConfirmarReservaController.HospedesDTO>{hospedesDto};
         entrada.quartosEscolhidos = new List<ConfirmarReservaController.QuartosEscolhidosDTO>{quarto};
         entrada.assinaturasAtivas = new List<ConfirmarReservaController.AssinaturaDTO>{assinaturaDTO};
 
