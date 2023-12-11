@@ -219,7 +219,9 @@
                                                             <template for:each={tarifa.hospedes} for:item="hospede" for:index="hospedeIndex">
                                                                 <li key={hospede} class="slds-size_12-of-12 slds-grid slds-wrap" >
                                                                     <lightning-layout-item size="12" class="inputNome slds-p-bottom_x-small">
-                                                                        <lightning-input type="text" label={hospede.Label} onkeyup={nomeHospedeChangeHandler}
+                                                                        <legend class="slds-form-element__legend slds-form-element__label">
+                                                                            <abbr class="slds-required" title="required">* </abbr>{hospede.Label}</legend>
+                                                                        <lightning-input type="text" variant="label-hidden" onkeyup={nomeHospedeChangeHandler}
                                                                             data-rootindex={quartoIndex} data-parentindex={tarifaIndex} data-index={hospedeIndex} required></lightning-input>
                                                                     </lightning-layout-item>
                                                                 </li>
