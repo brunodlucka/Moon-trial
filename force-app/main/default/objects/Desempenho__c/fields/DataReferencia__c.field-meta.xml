@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataReferencia__c</fullName>
+    <description>05/12/2023 - Léo Araujo
+Período referente aos dados recolhidos.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Período referente aos dados recolhidos.</inlineHelpText>
+    <label>Data de referência</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

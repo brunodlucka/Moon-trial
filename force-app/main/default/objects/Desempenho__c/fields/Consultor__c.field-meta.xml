@@ -3,9 +3,20 @@
     <fullName>Consultor__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <description>10/11/2023 - Heitor Bresola
-Registra o nome do consultor responsável pela realização da venda.</description>
+Pessoa responsável pela venda.</description>
     <externalId>false</externalId>
+    <inlineHelpText>Pessoa responsável pela venda.</inlineHelpText>
     <label>Consultor</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>O consultor deve ser um usuário atrubuído ao perfil &quot;Vendedor&quot;.</errorMessage>
+        <filterItems>
+            <field>User.Profile.Name</field>
+            <operation>equals</operation>
+            <value>Vendedor</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>User</referenceTo>
     <relationshipName>Desempenhos</relationshipName>
     <required>false</required>
