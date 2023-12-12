@@ -227,6 +227,8 @@ public without sharing class TestUtils {
             recorrencia = OpportunityPickListsValues.ANUAL_CARTAO_CREDITO;
         } else if (formaDePagamento == 'PIX') {
             recorrencia = OpportunityPickListsValues.ANUAL_PIX;
+        } else if (formaDePagamento == 'BB Realiza') {
+            recorrencia = OpportunityPickListsValues.ANUAL_BB_REALIZA;
         }
 
         SBQQ__Quote__c quote = new SBQQ__Quote__c();

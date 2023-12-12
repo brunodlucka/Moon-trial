@@ -1,170 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>Oportunidade_Adesao_Cartao_de_Credito</name>
-        <label>Oportunidade Adesão - Cartão de Crédito</label>
-        <locationX>1222</locationX>
-        <locationY>437</locationY>
+        <name>acao_EnviarParaAprovacaoAssincrono</name>
+        <label>Enviar para aprovação</label>
+        <locationX>974</locationX>
+        <locationY>384</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
+            <targetReference>atualizar_OportunidadeAssincrono</targetReference>
         </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Adesao_Cartao_de_Credito</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Adesao_Debito_em_Conta</name>
-        <label>Oportunidade Adesão - Débito em Conta</label>
-        <locationX>1218</locationX>
-        <locationY>611</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Adesao_Debito_em_Conta</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Adicao_Cartao_de_Credito</name>
-        <label>Oportunidade Adição - Cartão de Crédito</label>
-        <locationX>1246</locationX>
-        <locationY>50</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Adicao_Cartao_de_Credito</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Adicao_Debito_em_Conta</name>
-        <label>Oportunidade Adição - Débito em Conta</label>
-        <locationX>1221</locationX>
-        <locationY>298</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Adicao_Debito_em_Conta</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Adicao_Debito_em_Conta_Boleto</name>
-        <label>Oportunidade Adição - Boleto</label>
-        <locationX>1346</locationX>
-        <locationY>173</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Adicao_Boleto</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Antecipacao_de_Renovacao</name>
-        <label>Oportunidade - Antecipação de Renovação</label>
-        <locationX>650</locationX>
-        <locationY>1155</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade_0</targetReference>
-        </connector>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog3</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>objectId</name>
@@ -184,18 +32,23 @@
                 <stringValue>Oportunidade_Antecipacao_de_Renovacao</stringValue>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
-        <name>Oportunidade_Reativacao_Cartao_de_Credito</name>
-        <label>Oportunidade Reativação - Cartão de Crédito</label>
-        <locationX>1222</locationX>
-        <locationY>769</locationY>
+        <name>acao_EnviarParaAprovacaoSincrono</name>
+        <label>Enviar para aprovação</label>
+        <locationX>182</locationX>
+        <locationY>384</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
+            <targetReference>atualizar_OportunidadeSincrono</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog1</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>objectId</name>
@@ -212,318 +65,29 @@
         <inputParameters>
             <name>processDefinitionNameOrId</name>
             <value>
-                <stringValue>Oportunidade_Reativacao_Cartao_de_Cred</stringValue>
+                <elementReference>formula_ProcessoDeAprovacao</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>submit</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Reativacao_Debito_em_Conta</name>
-        <label>Oportunidade Reativação - Débito em Conta</label>
-        <locationX>1222</locationX>
-        <locationY>943</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Reativacao_Debito_em_Cont</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Upgrade_Cartao_de_Credito</name>
-        <label>Oportunidade Upgrade - Cartão de Crédito</label>
-        <locationX>1220</locationX>
-        <locationY>1086</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Upgrade_Cartao_de_Credito</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Oportunidade_Upgrade_Debito_em_Conta</name>
-        <label>Oportunidade Upgrade - Débito em Conta</label>
-        <locationX>1220</locationX>
-        <locationY>1260</locationY>
-        <actionName>submit</actionName>
-        <actionType>submit</actionType>
-        <connector>
-            <targetReference>Atualizar_Oportunidade</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>objectId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>submitterId</name>
-            <value>
-                <elementReference>$Record.OwnerId</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>processDefinitionNameOrId</name>
-            <value>
-                <stringValue>Oportunidade_Upgrade_Debito_em_Conta</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>59.0</apiVersion>
+    <constants>
+        <name>cons_NomeDoFluxo</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oportunidade - Flow - Processos de aprovação</stringValue>
+        </value>
+    </constants>
     <decisions>
-        <name>Adesao_Forma_Pagamento</name>
-        <label>Adesão - Forma Pagamento</label>
-        <locationX>998</locationX>
-        <locationY>531</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <name>decisao_OportunidadeDeAntecipacaoDeRenovacaoAssincrono</name>
+        <label>Oportunidade de antecipação de renovação?</label>
+        <locationX>1370</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Cartao_de_Credito</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Cartão de Crédito</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Adesao_Cartao_de_Credito</targetReference>
-            </connector>
-            <label>Cartão de Crédito</label>
-        </rules>
-        <rules>
-            <name>Debito_em_Conta</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Débito em Conta</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Adesao_Debito_em_Conta</targetReference>
-            </connector>
-            <label>Débito em Conta</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Adicao_Forma_Pagamento</name>
-        <label>Adição - Forma Pagamento</label>
-        <locationX>999</locationX>
-        <locationY>222</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Cartao_de_Credito_0</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Obter_Contrato_Pai.Forma_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Cartão de Crédito</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Adicao_Cartao_de_Credito</targetReference>
-            </connector>
-            <label>Cartão de Crédito</label>
-        </rules>
-        <rules>
-            <name>Debito_em_Conta_0</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Obter_Contrato_Pai.Forma_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Débito em Conta</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Adicao_Debito_em_Conta</targetReference>
-            </connector>
-            <label>Débito em Conta</label>
-        </rules>
-        <rules>
-            <name>Boleto</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Obter_Contrato_Pai.Forma_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Boleto</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Adicao_Debito_em_Conta_Boleto</targetReference>
-            </connector>
-            <label>Boleto</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Reativacao_Forma_Pagamento</name>
-        <label>Reativação - Forma Pagamento</label>
-        <locationX>1002</locationX>
-        <locationY>850</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Cartao_de_Credito_0_0</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Cartão de Crédito</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Reativacao_Cartao_de_Credito</targetReference>
-            </connector>
-            <label>Cartão de Crédito</label>
-        </rules>
-        <rules>
-            <name>Debito_em_Conta_0_0</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Débito em Conta</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Reativacao_Debito_em_Conta</targetReference>
-            </connector>
-            <label>Débito em Conta</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Tipo_da_Oportunidade</name>
-        <label>Tipo da Oportunidade</label>
-        <locationX>654</locationX>
-        <locationY>737</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Adesao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Adesão</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Adesao_Forma_Pagamento</targetReference>
-            </connector>
-            <label>Adesão</label>
-        </rules>
-        <rules>
-            <name>Adicao_de_Diarias</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Adição de Diárias</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Obter_Contrato_Pai</targetReference>
-            </connector>
-            <label>Adição de Diárias</label>
-        </rules>
-        <rules>
-            <name>Reativacao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Reativação</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Reativacao_Forma_Pagamento</targetReference>
-            </connector>
-            <label>Reativação</label>
-        </rules>
-        <rules>
-            <name>Upgrade</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Upgrade de Plano</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Upgrade_Forma_Pagamento</targetReference>
-            </connector>
-            <label>Upgrade</label>
-        </rules>
-        <rules>
-            <name>Antecipacao_de_Renovacao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Antecipação de renovação</stringValue>
-                </rightValue>
-            </conditions>
-            <label>Antecipação de Renovação</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Tipo_da_Oportunidade_0</name>
-        <label>Tipo da Oportunidade</label>
-        <locationX>353</locationX>
-        <locationY>1014</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Antecipacao_de_Renovacao_0</name>
+            <name>sim_decisao_OportunidadeDeAntecipacaoDeRenovacaoAssincrono</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
@@ -533,66 +97,113 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Oportunidade_Antecipacao_de_Renovacao</targetReference>
+                <targetReference>acao_EnviarParaAprovacaoAssincrono</targetReference>
             </connector>
-            <label>Antecipação de Renovação</label>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Upgrade_Forma_Pagamento</name>
-        <label>Upgrade - Forma Pagamento</label>
-        <locationX>995</locationX>
-        <locationY>1161</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <name>decisao_OportunidadeDeAntecipacaoDeRenovacaoSincrono</name>
+        <label>Oportunidade de antecipação de renovação?</label>
+        <locationX>50</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>acao_EnviarParaAprovacaoSincrono</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Cartao_de_Credito_0_0_0</name>
+            <name>sim_decisao_OportunidadeDeAntecipacaoDeRenovacaoSincrono</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
+                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Cartão de Crédito</stringValue>
+                    <stringValue>Antecipação de renovação</stringValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>Oportunidade_Upgrade_Cartao_de_Credito</targetReference>
-            </connector>
-            <label>Cartão de Crédito</label>
-        </rules>
-        <rules>
-            <name>Debito_em_Conta_0_0_0</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Forma_de_Pagamento__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Débito em Conta</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Oportunidade_Upgrade_Debito_em_Conta</targetReference>
-            </connector>
-            <label>Débito em Conta</label>
+            <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/12/2022 - Vitor Nishida
-A versão 7 não tinha o processo de Upgrade, por algum motivo, na alteração da V6 para a V7 esse processo foi eliminado.
-Apenas foi adicionado o processo de Upgrade.
+    <description>12/12/2023 - Leonardo Barão
+A fórmula que determina o processo de aprovação foi alterada para considerar a forma de pagamento BB Realiza.
 
-19/01/2023
-Álvaro Silva
-Atualizada a versão para incluir opção de pagamento &quot;Boleto&quot; para o legado.
+30/10/2023 - Léo Araujo
+O fluxo foi modificado de modo a contemplar a forma de pagamento PIX. Além disso, as decisões no fluxo foram substituídas por fórmulas, a fim de simplificá-lo.
 
-24/02/2023
-Atualização - Gabriel Oliveira
+17/03/2023 - Gabriel Oliveira
+O disparo do processo de aprovação para antecipação de renovação de assinatura precisou ser alterado para executar de modo assíncrono, para que funciona corretamente para o perfil do atendente.
+
+24/02/2023 - Gabriel Oliveira
 Inclusão do processo de aprovação para antecipação de renovação de assinatura.
 
-17/03/2023
-Atualização - Gabriel Oliveira
-O disparo do processo de aprovação para antecipação de renovação de assinatura precisou ser alterado para executar de modo assíncrono, para que funciona corretamente para o perfil do atendente.</description>
+19/01/2023 - Álvaro Silva
+Atualizada a versão para incluir opção de pagamento &quot;Boleto&quot; para o legado.
+
+14/12/2022 - Vitor Nishida
+A versão 7 não tinha o processo de Upgrade, por algum motivo, na alteração da V6 para a V7 esse processo foi eliminado.
+Apenas foi adicionado o processo de Upgrade.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formula_ProcessoDeAprovacao</name>
+        <dataType>String</dataType>
+        <expression>CASE( 
+	TEXT({!$Record.Tipo_da_Oportunidade__c}), 
+	&quot;Adesão&quot;, 
+		CASE( 
+			TEXT({!$Record.Forma_de_Pagamento__c}), 
+			&quot;Cartão de Crédito&quot;, 
+			&quot;Oportunidade_Adesao_Cartao_de_Credito&quot;, 
+			&quot;Débito em Conta&quot;, 
+			&quot;Oportunidade_Adesao_Debito_em_Conta&quot;, 
+			&quot;PIX&quot;, 
+			&quot;OportunidadeAdesaoPIX&quot;,
+			&quot;BB Realiza&quot;,
+			&quot;OportunidadeAdesaoBBRealiza&quot;,			
+			&quot;&quot; 
+			), 
+	&quot;Adição de Diárias&quot;, 
+		CASE( 
+			TEXT({!$Record.Forma_de_Pagamento__c}), 
+			&quot;Cartão de Crédito&quot;, 
+			&quot;Oportunidade_Adicao_Cartao_de_Credito&quot;, 
+			&quot;Débito em Conta&quot;, 
+			&quot;Oportunidade_Adicao_Debito_em_Conta&quot;, 
+			&quot;PIX&quot;, 
+			&quot;OportunidadeAdicaoPIX&quot;,
+			&quot;BB Realiza&quot;, 
+			&quot;OportunidadeAdicaoBBRealiza&quot;,			
+			&quot;Oportunidade_Adicao_Boleto&quot; 
+			), 
+	&quot;Upgrade de Plano&quot;, 
+		CASE( 
+			TEXT({!$Record.Forma_de_Pagamento__c}), 
+			&quot;Cartão de Crédito&quot;, 
+			&quot;Oportunidade_Upgrade_Cartao_de_Credito&quot;, 
+			&quot;Débito em Conta&quot;, 
+			&quot;Oportunidade_Upgrade_Debito_em_Conta&quot;, 
+			&quot;PIX&quot;, 
+			&quot;OportunidadeUpgradePIX&quot;, 
+			&quot;BB Realiza&quot;, 
+			&quot;OportunidadeUpgradeBBRealiza&quot;,			
+			&quot;&quot; ), 
+	&quot;Reativação&quot;, 
+		CASE( 
+			TEXT({!$Record.Forma_de_Pagamento__c}), 
+			&quot;Cartão de Crédito&quot;, 
+			&quot;Oportunidade_Reativacao_Cartao_de_Cred&quot;, 
+			&quot;Débito em Conta&quot;, 
+			&quot;Oportunidade_Reativacao_Debito_em_Cont&quot;, 
+			&quot;PIX&quot;, 
+			&quot;OportunidadeReativacaoPIX&quot;, 
+			&quot;BB Realiza&quot;, 
+			&quot;OportunidadeReativacaoBBRealiza&quot;, 			
+			&quot;&quot; 
+			), 
+	&quot;Oportunidade_Antecipacao_de_Renovacao&quot;
+	)</expression>
+    </formulas>
     <interviewLabel>Oportunidade - Sub Flow - Processos de Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Oportunidade - Sub Flow - Processos de Aprovação</label>
+    <label>Oportunidade - Flow - Processos de aprovação</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -602,7 +213,7 @@ O disparo do processo de aprovação para antecipação de renovação de assina
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -612,39 +223,14 @@ O disparo do processo de aprovação para antecipação de renovação de assina
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>Obter_Contrato_Pai</name>
-        <label>Obter Contrato Pai</label>
-        <locationX>852</locationX>
-        <locationY>222</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Adicao_Forma_Pagamento</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Conta__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.AccountId</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Status__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Ativo</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contrato_Pai__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <recordUpdates>
-        <name>Atualizar_Oportunidade</name>
-        <label>Atualizar Oportunidade</label>
-        <locationX>1755</locationX>
-        <locationY>741</locationY>
+        <name>atualizar_OportunidadeAssincrono</name>
+        <label>Atualizar oportunidade</label>
+        <locationX>974</locationX>
+        <locationY>492</locationY>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog4</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Em_Analise_de_Credito__c</field>
             <value>
@@ -654,10 +240,13 @@ O disparo do processo de aprovação para antecipação de renovação de assina
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>Atualizar_Oportunidade_0</name>
-        <label>Atualizar Oportunidade</label>
-        <locationX>648</locationX>
-        <locationY>1319</locationY>
+        <name>atualizar_OportunidadeSincrono</name>
+        <label>Atualizar oportunidade</label>
+        <locationX>182</locationX>
+        <locationY>492</locationY>
+        <faultConnector>
+            <targetReference>subfluxo_CriarLog2</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Em_Analise_de_Credito__c</field>
             <value>
@@ -667,10 +256,10 @@ O disparo do processo de aprovação para antecipação de renovação de assina
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>242</locationX>
-        <locationY>645</locationY>
+        <locationX>584</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Tipo_da_Oportunidade</targetReference>
+            <targetReference>decisao_OportunidadeDeAntecipacaoDeRenovacaoSincrono</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
@@ -692,18 +281,111 @@ O disparo do processo de aprovação para antecipação de renovação de assina
         <recordTriggerType>Update</recordTriggerType>
         <scheduledPaths>
             <connector>
-                <targetReference>Tipo_da_Oportunidade_0</targetReference>
+                <targetReference>decisao_OportunidadeDeAntecipacaoDeRenovacaoAssincrono</targetReference>
             </connector>
             <pathType>AsyncAfterCommit</pathType>
-        </scheduledPaths>
-        <scheduledPaths>
-            <name>Apos_1_minuto</name>
-            <label>Após 1 minuto</label>
-            <offsetNumber>1</offsetNumber>
-            <offsetUnit>Minutes</offsetUnit>
-            <timeSource>RecordTriggerEvent</timeSource>
         </scheduledPaths>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>subfluxo_CriarLog1</name>
+        <label>Criar log</label>
+        <locationX>710</locationX>
+        <locationY>492</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog2</name>
+        <label>Criar log</label>
+        <locationX>446</locationX>
+        <locationY>600</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog3</name>
+        <label>Criar log</label>
+        <locationX>1502</locationX>
+        <locationY>492</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxo_CriarLog4</name>
+        <label>Criar log</label>
+        <locationX>1238</locationX>
+        <locationY>600</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
 </Flow>

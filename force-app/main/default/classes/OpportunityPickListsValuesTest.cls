@@ -35,5 +35,7 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Anual - Cartão de crédito', OpportunityPickListsValues.ANUAL_CARTAO_CREDITO);
         System.assertEquals('Anual - PIX', OpportunityPickListsValues.ANUAL_PIX);
         System.assertEquals('Mensal', OpportunityPickListsValues.MENSAL);
+        System.assertEquals('BB Realiza', OpportunityPickListsValues.BB_REALIZA);
+        System.assertEquals('Anual - BB Realiza', OpportunityPickListsValues.ANUAL_BB_REALIZA);
     }
 }

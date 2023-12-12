@@ -27,18 +27,29 @@ public without sharing class PaginaAceiteController {
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
-            if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
-                resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
-            } else if (paginaAceite.dadosPagamento.isTipoPIX()) {
-                resposta = new EnvioDadosPIXVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
-            } else {
-                resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
-            }
+            EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros = paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi();
+            resposta = useCaseFactory(paginaAceite.dadosPagamento.tipoPagamento, parametros).iniciar();
             return new RespostaDTO().converterDa(resposta);
-
         } catch (Exception e) {
             new Log().excecao(e);
             return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
+        }
+    }
+
+    private static EnvioDadosBancarioVindiUseCase useCaseFactory(String formaPagamento, EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros) {
+        switch on formaPagamento {
+            when 'Cartão de Crédito' {		
+                return new EnvioDadosCartaoCreditoVindiUseCase(parametros);
+            }	
+            when 'PIX' {		
+                return new EnvioDadosPIXVindiUseCase(parametros);
+            }
+            when 'BB Realiza' {
+                return new EnvioDadosBBRealizaVindiUseCase(parametros);
+            }
+            when else {		  
+                return new EnvioDadosDebitoContaVindiUseCase(parametros);
+            }
         }
     }
 
@@ -259,9 +270,6 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String codigoOperacao {get; set;}
         @AuraEnabled public String recorrencia { get; set; }
         @AuraEnabled public String parcelamento { get; set; }
-        
-        public Boolean isTipoCartaoCredito() {return tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO;}
-        public Boolean isTipoPIX() { return tipoPagamento == OpportunityPickListsValues.PIX; }
 
         public String recorrenciaConvertida() {
             if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO) {
@@ -270,6 +278,10 @@ public without sharing class PaginaAceiteController {
 
             if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.PIX) {
                 return OpportunityPickListsValues.ANUAL_PIX;
+            }
+
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.BB_REALIZA) {
+                return OpportunityPickListsValues.ANUAL_BB_REALIZA;
             }
 
             return recorrencia;

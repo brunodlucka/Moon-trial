@@ -35,6 +35,11 @@ Forma de pagamento utilizado pela conta do cliente.</description>
                 <label>PIX</label>
             </value>
             <value>
+                <fullName>BB Realiza</fullName>
+                <default>false</default>
+                <label>BB Realiza</label>
+            </value>
+            <value>
                 <fullName>Cartão de Débito</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

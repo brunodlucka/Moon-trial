@@ -81,6 +81,7 @@ Indica a quantidade de parcelas que serão cobradas em um ciclo de pagamento.</d
             <controllingFieldValue>Mensal</controllingFieldValue>
             <controllingFieldValue>Anual - Cartão de crédito</controllingFieldValue>
             <controllingFieldValue>Anual - PIX</controllingFieldValue>
+            <controllingFieldValue>Anual - BB Realiza</controllingFieldValue>
             <valueName>1</valueName>
         </valueSettings>
         <valueSettings>
