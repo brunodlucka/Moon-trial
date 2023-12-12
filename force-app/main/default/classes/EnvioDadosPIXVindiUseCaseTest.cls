@@ -61,6 +61,8 @@ public class EnvioDadosPIXVindiUseCaseTest {
         Test.startTest();
         EnvioDadosBancarioVindiUseCase.Resposta resposta = new EnvioDadosPIXVindiUseCase(obterParametrosParaProcessoDeComunicacaoVindi(quote)).iniciar();
         Test.stopTest();
+
+        System.assert(resposta.status == 'SUCESSO');
     }
 
     private static SBQQ__Quote__c obterCotacao() {

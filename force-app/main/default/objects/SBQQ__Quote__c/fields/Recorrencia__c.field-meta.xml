@@ -30,6 +30,11 @@ Indica se a Oportunidade será paga com recorrência mensal, ou seja, no modelo 
                 <default>false</default>
                 <label>Anual - PIX</label>
             </value>
+            <value>
+                <fullName>Anual - BB Realiza</fullName>
+                <default>false</default>
+                <label>Anual - BB Realiza</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>Cartão de Crédito</controllingFieldValue>
@@ -43,6 +48,10 @@ Indica se a Oportunidade será paga com recorrência mensal, ou seja, no modelo 
         <valueSettings>
             <controllingFieldValue>PIX</controllingFieldValue>
             <valueName>Anual - PIX</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BB Realiza</controllingFieldValue>
+            <valueName>Anual - BB Realiza</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

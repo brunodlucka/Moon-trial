@@ -27,6 +27,11 @@ Campo para armazenar a forma de pagamento escolhida pelo cliente na página de a
                 <default>false</default>
                 <label>PIX</label>
             </value>
+            <value>
+                <fullName>BB Realiza</fullName>
+                <default>false</default>
+                <label>BB Realiza</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

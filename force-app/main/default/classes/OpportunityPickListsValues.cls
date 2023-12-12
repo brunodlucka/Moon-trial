@@ -23,6 +23,7 @@ public class OpportunityPickListsValues {
     public static final String CARTAO_CREDITO = 'Cartão de Crédito';
     public static final String BOLETO = 'Boleto';
     public static final String PIX = 'PIX';
+    public static final String BB_REALIZA = 'BB Realiza';
     //Forma Pagamento//
 
     //Origem//
@@ -62,5 +63,6 @@ public class OpportunityPickListsValues {
     //Recorrencia
     public static final String ANUAL_CARTAO_CREDITO = 'Anual - Cartão de crédito';
     public static final String ANUAL_PIX = 'Anual - PIX';
+    public static final String ANUAL_BB_REALIZA = 'Anual - BB Realiza';
     public static final String MENSAL = 'Mensal';
 }

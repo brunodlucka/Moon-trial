@@ -21,19 +21,26 @@ import lblPaginaAceiteCampoRecorrencia from '@salesforce/label/c.lblPaginaAceite
 import lblPaginaAceiteCampoParcelamento from '@salesforce/label/c.lblPaginaAceiteCampoParcelamento';
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
+import txtAjudaDebitoConta from '@salesforce/label/c.txtAjudaDebitoConta';
+import txtAjudaCartaoCreditoRecorrente from '@salesforce/label/c.txtAjudaCartaoCreditoRecorrente';
+import txtAjudaCartaoCreditoParcelado from '@salesforce/label/c.txtAjudaCartaoCreditoParcelado';
+import txtAjudaPix from '@salesforce/label/c.txtAjudaPix';
+import txtAjudaBBRealiza from '@salesforce/label/c.txtAjudaBBRealiza';
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
 import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
 import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
 
+const BB_REALIZA = 'BB Realiza';
 const PIX = 'PIX';
 const DEBITO_CONTA = "Débito em Conta";
 const CARTAO_CREDITO = "Cartão de Crédito";
 const CARTAO_CREDITO_RECORRENTE = "Cartão de Crédito (Recorrente)";
 const CARTAO_CREDITO_PARCELADO = "Cartão de Crédito (Parcelado)";
-const TEXTO_AJUDA_DEBITO_CONTA = ' - O valor da sua parcela será cobrado todo mês diretamente da sua conta. Sem preocupações!';
-const TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE = ' -  Cobraremos no cartão mensalmente o valor da parcela, sem comprometer o seu limite.';
-const TEXTO_AJUDA_PIX = ' - Após a aprovação cadastral você receberá um e-mail para realizar o pagamento integral do plano através do PIX.';
-const TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO = ' - Escolhendo o pagamento parcelado no cartão de crédito, cobraremos o valor total do plano no limite do seu cartão, conforme a quantidade de parcelas selecionada.';
+const TEXTO_AJUDA_DEBITO_CONTA = ` - ${txtAjudaDebitoConta}`;
+const TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE = ` - ${txtAjudaCartaoCreditoRecorrente}`;
+const TEXTO_AJUDA_PIX = ` - ${txtAjudaPix}`;
+const TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO = ` - ${txtAjudaCartaoCreditoParcelado}`;
+const TEXTO_AJUDA_BB_REALIZA = ` - ${txtAjudaBBRealiza}`;
 
 const CICLO_ANUAL = 'Anual';
 const CICLO_MENSAL = 'Mensal';
@@ -358,7 +365,7 @@ export default class PaginaAceite extends LightningElement {
     enviarDados() {
         this.dadosPagina.dadosPagamento.recorrencia = CICLO_MENSAL;
         
-        if(this.planoPagamentoEscolhido == CARTAO_CREDITO_PARCELADO || this.planoPagamentoEscolhido == PIX){
+        if(this.planoPagamentoEscolhido == CARTAO_CREDITO_PARCELADO || this.planoPagamentoEscolhido == PIX || this.planoPagamentoEscolhido == BB_REALIZA) {
             this.dadosPagina.dadosPagamento.recorrencia = CICLO_ANUAL;
         }
         
@@ -442,7 +449,8 @@ export default class PaginaAceite extends LightningElement {
             { label: CARTAO_CREDITO_RECORRENTE + TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, value: CARTAO_CREDITO_RECORRENTE },
             { label: CARTAO_CREDITO_PARCELADO + TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, value: CARTAO_CREDITO_PARCELADO },
             { label: DEBITO_CONTA + TEXTO_AJUDA_DEBITO_CONTA, value: DEBITO_CONTA },
-            { label: PIX + TEXTO_AJUDA_PIX, value: PIX }
+            { label: PIX + TEXTO_AJUDA_PIX, value: PIX },
+            { label: BB_REALIZA + TEXTO_AJUDA_BB_REALIZA, value: BB_REALIZA }
         ]
         
         this.montarMapDeParcelas(12, 12); 
@@ -486,6 +494,16 @@ export default class PaginaAceite extends LightningElement {
                 { label: PIX, value: PIX }
             ]
             this.planoPagamentoEscolhido = PIX;
+            this.recorrenciaEscolhida = CICLO_ANUAL;
+            this.parcelamentoEscolhido = '1';
+            this.mostrarTelaPagamentoCartao = false;
+            this.mostrarTelaPagamentoDebito = false;
+        } else if (this.dadosPagina.planoPagamentoEscolhido == BB_REALIZA){
+            this.montarMapDeParcelas(1, 1); 
+            this.tiposPagamento = [
+                { label: BB_REALIZA, value: BB_REALIZA }
+            ]
+            this.planoPagamentoEscolhido = BB_REALIZA;
             this.recorrenciaEscolhida = CICLO_ANUAL;
             this.parcelamentoEscolhido = '1';
             this.mostrarTelaPagamentoCartao = false;

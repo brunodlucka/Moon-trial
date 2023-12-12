@@ -1,51 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>modalFalhaReservaOutrosErros</fullName>
-        <categories>Alerta</categories>
+        <fullName>txtAjudaBBRealiza</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>modalFalhaReservaOutrosErros</shortDescription>
-        <value>Devido a uma instabilidade no sistema, não foi possível prosseguir com a marcação. Pedimos desculpas pelo inconveniente e sugerimos tentar novamente mais tarde.</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>Exclusivo para clientes Banco do Brasil.</value>
     </labels>
     <labels>
-        <fullName>msgInformarHospedesReservaMensagemAlterarGratis</fullName>
-        <categories>Informar Hóspedes</categories>
+        <fullName>txtAjudaCartaoCreditoParcelado</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem de alteração grátis do nome do hóspede</shortDescription>
-        <value>Este quarto permite alterações até o dia {0}. Não será permitido alterar hóspedes após a data {0}.</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>Escolhendo o pagamento parcelado no cartão de crédito, cobraremos o valor total do plano no limite do seu cartão, conforme a quantidade de parcelas selecionada.</value>
     </labels>
     <labels>
-        <fullName>msgInformarHospedesReservaMensagemNaoPodeAlterar</fullName>
-        <categories>Informar Hóspedes</categories>
+        <fullName>txtAjudaCartaoCreditoRecorrente</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem informativa de não permitir alterar hóspedes</shortDescription>
-        <value>Este quarto não permite alterações. Após a confirmação da reserva não será possível alterar os hóspedes.</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>Cobraremos no cartão mensalmente o valor da parcela, sem comprometer o seu limite.</value>
     </labels>
     <labels>
-        <fullName>telaInformarHospedesReservaTitulo</fullName>
-        <categories>Informar Hóspedes</categories>
+        <fullName>txtAjudaDebitoConta</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Titulo da tela de informar hóspedes na marcação</shortDescription>
-        <value>Confira os dados da hospedagem e informe os hóspedes para confirmar sua reserva:</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>O valor da sua parcela será cobrado todo mês diretamente da sua conta. Sem preocupações!</value>
     </labels>
     <labels>
-        <fullName>termosCriancaInformarHospedesReserva</fullName>
-        <categories>Informar Hóspedes</categories>
+        <fullName>txtAjudaPix</fullName>
+        <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Termos obrigatórios de criança para concluir a marcação</shortDescription>
-        <value>Declaro ser o genitor ou responsável legal pela criança cadastrada e autorizo expressamente a coleta e tratamento de seus dados pessoais para o cumprimento da finalidade contratual e utilização de minhas diárias de acordo com a &lt;a href=&quot;https://www.viagensmontreal.com/politica-privacidade&quot; target=&quot;_blank&quot;&gt;Política de Privacidade da Montreal Viagens&lt;/a&gt;.</value>
-    </labels>
-    <labels>
-        <fullName>termosInformarHospedesReserva</fullName>
-        <categories>Informar Hóspedes</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Termos obrigatórios de hóspedes para concluir a marcação</shortDescription>
-        <value>Declaro que os hóspedes informados estão cientes da inclusão de seus dados para emissão do voucher e tratamento de dados em conformidade com a &lt;a href=&quot;https://www.viagensmontreal.com/politica-privacidade&quot; target=&quot;_blank&quot;&gt;Política de Privacidade da Montreal Viagens&lt;/a&gt;.</value>
+        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
+        <value>Após a aprovação cadastral você receberá um e-mail para realizar o pagamento integral do plano através do PIX.</value>
     </labels>
 </CustomLabels>
