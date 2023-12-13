@@ -1,43 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtAjudaBBRealiza</fullName>
+        <fullName>txtTermosAceitesInfoAssinatura</fullName>
         <categories>Página de Aceite</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Exclusivo para clientes Banco do Brasil.</value>
-    </labels>
-    <labels>
-        <fullName>txtAjudaCartaoCreditoParcelado</fullName>
-        <categories>Página de Aceite</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Escolhendo o pagamento parcelado no cartão de crédito, cobraremos o valor total do plano no limite do seu cartão, conforme a quantidade de parcelas selecionada.</value>
-    </labels>
-    <labels>
-        <fullName>txtAjudaCartaoCreditoRecorrente</fullName>
-        <categories>Página de Aceite</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Cobraremos no cartão mensalmente o valor da parcela, sem comprometer o seu limite.</value>
-    </labels>
-    <labels>
-        <fullName>txtAjudaDebitoConta</fullName>
-        <categories>Página de Aceite</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>O valor da sua parcela será cobrado todo mês diretamente da sua conta. Sem preocupações!</value>
-    </labels>
-    <labels>
-        <fullName>txtAjudaPix</fullName>
-        <categories>Página de Aceite</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Texto de ajuda mostrado ao lado do tipo de pagamento na Página de Aceite</shortDescription>
-        <value>Após a aprovação cadastral você receberá um e-mail para realizar o pagamento integral do plano através do PIX.</value>
+        <shortDescription>Texto de Termos e Aceites</shortDescription>
+        <value>A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrêcnia mensal.</value>
     </labels>
 </CustomLabels>

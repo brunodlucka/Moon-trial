@@ -1,59 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>EnvioDadosBBRealizaVindiUseCase</members>
-		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
-		<members>EnvioDadosPIXVindiUseCaseTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>PaginaAceiteController</members>
-		<members>PaginaAceiteControllerTest</members>
-		<members>TestUtils</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUCaseTest</members>
+		<members>GerarParcelaTaxaProrrogacaoSAPUseCase</members>
+		<members>ProrrogacaoContratoController</members>
+		<members>ProrrogacaoContratoControllerTest</members>
+		<members>ProrrogacaoContratoUseCase</members>
+		<members>ProrrogacaoContratoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Opportunity.OportunidadeAdesaoBBRealiza</members>
-		<members>Opportunity.OportunidadeAdicaoBBRealiza</members>
-		<members>Opportunity.OportunidadeReativacaoBBRealiza</members>
-		<members>Opportunity.OportunidadeUpgradeBBRealiza</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>Contrato_Pai__c.Forma_Pagamento__c</members>
-		<members>Opportunity.Forma_de_Pagamento__c</members>
-		<members>Opportunity.Parcelamento__c</members>
-		<members>Opportunity.Recorrencia__c</members>
-		<members>SBQQ__Quote__c.Forma_de_Pagamento__c</members>
-		<members>SBQQ__Quote__c.Parcelamento__c</members>
-		<members>SBQQ__Quote__c.Recorrencia__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>txtAjudaBBRealiza</members>
-		<members>txtAjudaCartaoCreditoParcelado</members>
-		<members>txtAjudaCartaoCreditoRecorrente</members>
-		<members>txtAjudaDebitoConta</members>
-		<members>txtAjudaPix</members>
+		<members>txtTermosAceitesInfoAssinatura</members>
 		<name>CustomLabel</name>
 	</types>
 	<types>
-		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>Forma_de_Pagamento</members>
-		<name>GlobalValueSet</name>
-	</types>
-	<types>
-		<members>paginaAceite</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
 </Package>
