@@ -17,7 +17,6 @@ import modalConfirmacaoReservaDiaria from '@salesforce/label/c.modalConfirmacaoR
 import modalConfirmacaoReservaDiarias from '@salesforce/label/c.modalConfirmacaoReservaDiarias';
 import modalConfirmacaoReservaAssinatura from '@salesforce/label/c.modalConfirmacaoReservaAssinatura';
 import modalConfirmacaoReservaAssinaturas from '@salesforce/label/c.modalConfirmacaoReservaAssinaturas';
-import modalConfirmacaoReservaInformacoesHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformacoesHospedes';
 import modalConfirmacaoReservaInformarHospedes from '@salesforce/label/c.modalConfirmacaoReservaInformarHospedes';
 import modalConfirmacaoReservaPreencherDepois from '@salesforce/label/c.modalConfirmacaoReservaPreencherDepois';
 import modalConfirmacaoReservaAdultos from '@salesforce/label/c.modalConfirmacaoReservaAdultos';
@@ -56,7 +55,6 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
         modalConfirmacaoReservaDiarias,
         modalConfirmacaoReservaAssinatura,
         modalConfirmacaoReservaAssinaturas,
-        modalConfirmacaoReservaInformacoesHospedes,
         modalConfirmacaoReservaInformarHospedes,
         modalConfirmacaoReservaPreencherDepois,
         modalConfirmacaoReservaAdultos,
