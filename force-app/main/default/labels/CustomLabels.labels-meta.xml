@@ -1,19 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>lnkPortalAdicionarDiarias</fullName>
-        <categories>Portal</categories>
-        <language>en_US</language>
+        <fullName>modalFalhaReservaOutrosErros</fullName>
+        <categories>Alerta</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Link destinado ao redirecionamento para a página de adicionar mais diárias</shortDescription>
-        <value>adicionar-diarias</value>
+        <shortDescription>modalFalhaReservaOutrosErros</shortDescription>
+        <value>Devido a uma instabilidade no sistema, não foi possível prosseguir com a marcação. Pedimos desculpas pelo inconveniente e sugerimos tentar novamente mais tarde.</value>
     </labels>
     <labels>
-        <fullName>telaDeResgateDiariasMensagemUpgrade</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>msgInformarHospedesReservaMensagemAlterarGratis</fullName>
+        <categories>Informar Hóspedes</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate - Upgrade</shortDescription>
-        <value>Caso não tenha a quantidade suficiente, adicione mais diárias na sua assinatura ou entre em contato com nossa central de atendimento para fazer o upgrade total ou parcial do plano.</value>
+        <shortDescription>Mensagem de alteração grátis do nome do hóspede</shortDescription>
+        <value>Este quarto permite alterações até o dia {0}. Não será permitido alterar hóspedes após a data {0}.</value>
+    </labels>
+    <labels>
+        <fullName>msgInformarHospedesReservaMensagemNaoPodeAlterar</fullName>
+        <categories>Informar Hóspedes</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem informativa de não permitir alterar hóspedes</shortDescription>
+        <value>Este quarto não permite alterações. Após a confirmação da reserva não será possível alterar os hóspedes.</value>
+    </labels>
+    <labels>
+        <fullName>telaInformarHospedesReservaTitulo</fullName>
+        <categories>Informar Hóspedes</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Titulo da tela de informar hóspedes na marcação</shortDescription>
+        <value>Confira os dados da hospedagem e informe os hóspedes para confirmar sua reserva:</value>
+    </labels>
+    <labels>
+        <fullName>termosCriancaInformarHospedesReserva</fullName>
+        <categories>Informar Hóspedes</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Termos obrigatórios de criança para concluir a marcação</shortDescription>
+        <value>Declaro ser o genitor ou responsável legal pela criança cadastrada e autorizo expressamente a coleta e tratamento de seus dados pessoais para o cumprimento da finalidade contratual e utilização de minhas diárias de acordo com a &lt;a href=&quot;https://www.viagensmontreal.com/politica-privacidade&quot; target=&quot;_blank&quot;&gt;Política de Privacidade da Montreal Viagens&lt;/a&gt;.</value>
+    </labels>
+    <labels>
+        <fullName>termosInformarHospedesReserva</fullName>
+        <categories>Informar Hóspedes</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Termos obrigatórios de hóspedes para concluir a marcação</shortDescription>
+        <value>Declaro que os hóspedes informados estão cientes da inclusão de seus dados para emissão do voucher e tratamento de dados em conformidade com a &lt;a href=&quot;https://www.viagensmontreal.com/politica-privacidade&quot; target=&quot;_blank&quot;&gt;Política de Privacidade da Montreal Viagens&lt;/a&gt;.</value>
     </labels>
 </CustomLabels>

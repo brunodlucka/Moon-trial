@@ -265,6 +265,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         Integer obterOffsetUnitMultiplier();
         void setAbsoluteDeadline(Date AbsoluteDeadline);
         void setOffsetUnitMultiplier(Integer OffsetUnitMultiplier);
+        Date dataLimiteCancelamento();
+        Integer limiteDiasParaCancelamentoAntesCheckin();
+        Boolean possuiDataLimiteCancelamento();
+        Boolean possuiLimiteDiasParaCancelamentoAntesCheckin();
     }
 
     public interface IPenaltyDescription{

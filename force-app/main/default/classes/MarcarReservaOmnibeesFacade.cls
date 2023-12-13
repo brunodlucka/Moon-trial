@@ -409,6 +409,10 @@ public class MarcarReservaOmnibeesFacade {
         public List<Integer> getRegimesDeAlimentacao() {
             return null; //Informação irrelevante para o processo de marcação de reserva
         }
+
+        public List<HospedesNomeadosOmnibees> obterHospedesNomeados() {
+            return this.hospedesNomeadosOmnibees;
+        }
     }
 
     public class MarcarReservaOmnibeesFacadeInput {
@@ -446,6 +450,22 @@ public class MarcarReservaOmnibeesFacade {
 
         public void definirHospedesNomeadosDosQuartos(List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos) {
             this.hospedesNomeadosDosQuartos = hospedesNomeadosDosQuartos;
+
+            this.hospedesDosQuartos = new List<HospedesOmnibees>();
+            for (HospedesNomeadosOmnibees hospedeNomeado : hospedesNomeadosDosQuartos) {
+                HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
+                hospedeOmnibees.definirAdultos(hospedeNomeado.adultos.size());
+
+                List<CriancaOmnibees> listaCriancas = new List<CriancaOmnibees>();
+                for (CriancaNomeadaOmnibees criancaNomeadaOmnibees : hospedeNomeado.obterCriancas()) {
+                    CriancaOmnibees criancaOmnibees = new CriancaOmnibees();
+                    criancaOmnibees.definirIdade(criancaNomeadaOmnibees.obterIdade());
+                    listaCriancas.add(criancaOmnibees);
+                }
+
+                hospedeOmnibees.definirCriancas(listaCriancas);
+                this.hospedesDosQuartos.add(hospedeOmnibees);
+            }
         }
 
         public void definirQuartosTarifados(List<QuartoTarifadoOmnibees> quartosTarifados) {
