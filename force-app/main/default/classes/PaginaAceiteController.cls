@@ -3,9 +3,8 @@ public without sharing class PaginaAceiteController {
     public static final String MENSAGEM_EXCECAO = 'Ocorreu um erro ao acessar o servidor: ';
 
     @AuraEnabled
-    public static PaginaAceiteDTO obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
+    public static String obterInformacoesDoProcessoDeAssinaturaDoCliente(String quoteId) {
         try {
-            System.debug('>>>' + quoteId);
             SBQQ__Quote__c cotacao = new QuoteRepository().obterPorId(quoteId);
             if(cotacao == null)
                 throw new GenericException('Cotação não encontrada!');
@@ -16,11 +15,11 @@ public without sharing class PaginaAceiteController {
 
             List<SBQQ__QuoteLine__c> assinaturas = new QuoteLineRepository().obterPorCotacao(new List<String>{cotacao.Id});
 
-            return new PaginaAceiteDTO(cotacao, conta, assinaturas);
+            return JSON.serialize(new PaginaAceiteDTO(cotacao, conta, assinaturas), false);
 
         } catch (Exception e) {
             new Log().excecao(e);
-            return new PaginaAceiteDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
+            return JSON.serialize(new PaginaAceiteDTO().erro(MENSAGEM_EXCECAO + e.getMessage()),false);
         }
     }
 
@@ -28,16 +27,29 @@ public without sharing class PaginaAceiteController {
     public static RespostaDTO enviarDadosBancarios(PaginaAceiteDTO paginaAceite){
         try {
             EnvioDadosBancarioVindiUseCase.Resposta resposta;
-            if(paginaAceite.dadosPagamento.isTipoCartaoCredito()) {
-                resposta = new EnvioDadosCartaoCreditoVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
-            } else {
-                resposta = new EnvioDadosDebitoContaVindiUseCase(paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi()).iniciar();
-            }
+            EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros = paginaAceite.obterParametrosParaProcessoDeComunicacaoVindi();
+            resposta = useCaseFactory(paginaAceite.dadosPagamento.tipoPagamento, parametros).iniciar();
             return new RespostaDTO().converterDa(resposta);
-
         } catch (Exception e) {
             new Log().excecao(e);
             return new RespostaDTO().erro(MENSAGEM_EXCECAO + e.getMessage());
+        }
+    }
+
+    private static EnvioDadosBancarioVindiUseCase useCaseFactory(String formaPagamento, EnvioDadosBancarioVindiUseCase.ParametrosProcesso parametros) {
+        switch on formaPagamento {
+            when 'Cartão de Crédito' {		
+                return new EnvioDadosCartaoCreditoVindiUseCase(parametros);
+            }	
+            when 'PIX' {		
+                return new EnvioDadosPIXVindiUseCase(parametros);
+            }
+            when 'BB Realiza' {
+                return new EnvioDadosBBRealizaVindiUseCase(parametros);
+            }
+            when else {		  
+                return new EnvioDadosDebitoContaVindiUseCase(parametros);
+            }
         }
     }
 
@@ -71,6 +83,8 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String mensagem {get; set;}
         @AuraEnabled public Boolean dadosDePagamentoEnviado {get; set;}
         @AuraEnabled public String planoPagamentoEscolhido {get; set;}
+        @AuraEnabled public String tipoDeRecorrencia {get; set;}
+        @AuraEnabled public String parcelamento {get; set;}
 
 
         public PaginaAceiteDTO(){}
@@ -82,6 +96,8 @@ public without sharing class PaginaAceiteController {
             montarDadosCadastrais(conta);
             this.dadosDePagamentoEnviado = cotacao.Dados_Pagamento_Enviado_a_Vindi__c;
             this.planoPagamentoEscolhido = cotacao.Forma_de_Pagamento__c;
+            this.tipoDeRecorrencia = cotacao.Recorrencia__c;
+            this.parcelamento = cotacao.Parcelamento__c;
             this.dadosPagamento = new DadosPagamentoDTO();
         }
 
@@ -132,6 +148,9 @@ public without sharing class PaginaAceiteController {
             parametrosProcesso.codigoOperacao = this.dadosPagamento.codigoOperacao;
             parametrosProcesso.incrementaCodigoOptanteBradesco = false;
             parametrosProcesso.codigoOptanteBradescoUseCase = new CodigoOptanteBradescoUseCase();
+
+            parametrosProcesso.recorrencia = this.dadosPagamento.recorrenciaConvertida();
+            parametrosProcesso.parcelamento = this.dadosPagamento.parcelamento;
 
             parametrosProcesso.quoteId = this.quoteId;
             parametrosProcesso.nome = this.dadosCadastrais.nome;
@@ -249,8 +268,24 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String agencia {get; set;}
         @AuraEnabled public String dataVencimentoDebitoConta {get; set;}
         @AuraEnabled public String codigoOperacao {get; set;}
-        
-        public Boolean isTipoCartaoCredito() {return tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO;}
+        @AuraEnabled public String recorrencia { get; set; }
+        @AuraEnabled public String parcelamento { get; set; }
+
+        public String recorrenciaConvertida() {
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.CARTAO_CREDITO) {
+                return OpportunityPickListsValues.ANUAL_CARTAO_CREDITO;
+            } 
+
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.PIX) {
+                return OpportunityPickListsValues.ANUAL_PIX;
+            }
+
+            if (recorrencia == 'Anual' && tipoPagamento == OpportunityPickListsValues.BB_REALIZA) {
+                return OpportunityPickListsValues.ANUAL_BB_REALIZA;
+            }
+
+            return recorrencia;
+        }
     }
 
     public class RespostaDTO {

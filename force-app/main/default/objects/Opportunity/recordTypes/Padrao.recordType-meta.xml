@@ -32,6 +32,10 @@
     <picklistValues>
         <picklist>Forma_de_Pagamento__c</picklist>
         <values>
+            <fullName>BB Realiza</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Boleto</fullName>
             <default>false</default>
         </values>
@@ -41,6 +45,10 @@
         </values>
         <values>
             <fullName>Débito em Conta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PIX</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -60,6 +68,76 @@
         </values>
         <values>
             <fullName>Whatsapp</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Parcelamento__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>12</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Recorrencia__c</picklist>
+        <values>
+            <fullName>Anual - BB Realiza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anual - Cartão de crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Anual - PIX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mensal</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -270,9 +270,10 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
         this.start_at = obterDataVencimento(quote);
       } else if (quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.PIX) {
         this.payment_method_code = VindiUtils.PIX_CODE;
-      }
-      else{
-          this.payment_method_code = VindiUtils.BOLETO_CODE;
+      } else if (quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.BB_REALIZA) {
+        this.payment_method_code = VindiUtils.CASH_CODE;
+      } else {
+        this.payment_method_code = VindiUtils.BOLETO_CODE;
       }
 
       this.customer_id = conta.id_Vindi__c;

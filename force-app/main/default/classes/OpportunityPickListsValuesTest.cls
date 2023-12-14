@@ -31,5 +31,11 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Cancelamento do contrato filho', OpportunityPickListsValues.CANCELAMENTO_CONTRATO_FILHO);
         System.assertEquals('Antecipação de renovação', OpportunityPickListsValues.ANTECIPACAO_RENOVACAO);
         System.assertEquals('Central_de_Atendimento_Receptivo', OpportunityPickListsValues.CENTRAL_ATENDIMENTO_RECEPTIVO);
+        System.assertEquals('PIX', OpportunityPickListsValues.PIX);
+        System.assertEquals('Anual - Cartão de crédito', OpportunityPickListsValues.ANUAL_CARTAO_CREDITO);
+        System.assertEquals('Anual - PIX', OpportunityPickListsValues.ANUAL_PIX);
+        System.assertEquals('Mensal', OpportunityPickListsValues.MENSAL);
+        System.assertEquals('BB Realiza', OpportunityPickListsValues.BB_REALIZA);
+        System.assertEquals('Anual - BB Realiza', OpportunityPickListsValues.ANUAL_BB_REALIZA);
     }
 }

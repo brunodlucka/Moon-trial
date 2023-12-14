@@ -15,6 +15,16 @@
         <default>false</default>
         <label>Boleto</label>
     </customValue>
+    <customValue>
+        <fullName>PIX</fullName>
+        <default>false</default>
+        <label>PIX</label>
+    </customValue>
+    <customValue>
+        <fullName>BB Realiza</fullName>
+        <default>false</default>
+        <label>BB Realiza</label>
+    </customValue>
     <description>06/10/2021 - Fernando
 Picklist Global para inserir valores de formas de pagamento.</description>
     <masterLabel>Forma de Pagamento</masterLabel>

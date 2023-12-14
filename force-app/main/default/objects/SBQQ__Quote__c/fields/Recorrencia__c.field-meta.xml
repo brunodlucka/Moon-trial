@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recorrencia__c</fullName>
+    <description>18/10/2023 - Léo Araujo
+Indica se a Oportunidade será paga com recorrência mensal, ou seja, no modelo tradicional de recorrência Montreal, onde a cobrança é feita mensalmente pela Vindi; ou se será paga com recorrência anual, ou seja, onde a cobrança é feita pela adquirente e na quantidade de meses de parcelamento escolhida pelo cliente.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica se a Oportunidade será paga com recorrência mensal, ou seja, no modelo tradicional de recorrência Montreal, onde a cobrança é feita mensalmente pela Vindi; ou se será paga com recorrência anual, ou seja, onde a cobrança é feita pela adquirente e na quantidade de meses de parcelamento escolhida pelo cliente.</inlineHelpText>
+    <label>Recorrência</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Forma_de_Pagamento__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Mensal</fullName>
+                <default>false</default>
+                <label>Mensal</label>
+            </value>
+            <value>
+                <fullName>Anual - Cartão de crédito</fullName>
+                <default>false</default>
+                <label>Anual - Cartão de crédito</label>
+            </value>
+            <value>
+                <fullName>Anual - PIX</fullName>
+                <default>false</default>
+                <label>Anual - PIX</label>
+            </value>
+            <value>
+                <fullName>Anual - BB Realiza</fullName>
+                <default>false</default>
+                <label>Anual - BB Realiza</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Cartão de Crédito</controllingFieldValue>
+            <controllingFieldValue>Débito em Conta</controllingFieldValue>
+            <valueName>Mensal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cartão de Crédito</controllingFieldValue>
+            <valueName>Anual - Cartão de crédito</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>PIX</controllingFieldValue>
+            <valueName>Anual - PIX</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BB Realiza</controllingFieldValue>
+            <valueName>Anual - BB Realiza</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>
