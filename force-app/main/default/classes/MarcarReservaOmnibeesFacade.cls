@@ -40,6 +40,22 @@ public class MarcarReservaOmnibeesFacade {
 
             List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
 
+            Decimal valorDaReservaDisponibilidade = 0;
+            for (QuartoTarifadoOmnibees qt : entrada.obterQuartosTarifados()) {
+                for (OmnibeesData.RoomStay rs : roomStays) {
+                    for (OmnibeesData.RoomRate rr : rs.RoomRates) {
+                        if (rr.obterRoomId() == qt.obterIdDoQuarto() && rr.obterRatePlanId() == qt.obterIdDaTarifa()) {
+                            valorDaReservaDisponibilidade += rr.getTotalAfterTax();
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
+                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
+            }
+
             RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
             List<MarcarReservaOmnibeesCallout.QuartoParaReserva> quartosParaReserva = new List<MarcarReservaOmnibeesCallout.QuartoParaReserva>();
@@ -82,6 +98,7 @@ public class MarcarReservaOmnibeesFacade {
                 itemResgate.definirExtrasIncluidos(quartoTarifado.obterExtrasIncluidos());
                 itemResgate.definirQuantidadeQuartos(quartoTarifado.obterQuantidadeDeQuartos());
                 itemResgate.definirIdDoQuarto(quartoTarifado.obterIdDoQuarto());
+                itemResgate.definirValor(quartoTarifado.obterTotalAfterTax());
                 //DEFEITO 2431555 - Kaiser - 30/08/2022 - final
 
                 lstItemResgate.add(itemResgate);
@@ -495,6 +512,14 @@ public class MarcarReservaOmnibeesFacade {
         public List<QuartoTarifadoOmnibees> obterQuartosTarifados(){
             return quartosTarifados;
         }
+
+        public Decimal obterTotalAfterTaxReserva() {
+            Decimal valorTotal = 0;
+            for (QuartoTarifadoOmnibees qt : this.quartosTarifados) {
+                valorTotal += qt.obterTotalAfterTax() == null ? 0 : qt.obterTotalAfterTax();
+            }
+            return valorTotal;
+        }
     }
 
     public class MarcarReservaOmnibeesFacadeOutput {
@@ -607,6 +632,7 @@ public class MarcarReservaOmnibeesFacade {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
+        private Decimal valor;
         
         private void definirQuantidadeQuartos(Integer quantidadeQuartos) {
             this.quantidadeQuartos = quantidadeQuartos;
@@ -634,6 +660,10 @@ public class MarcarReservaOmnibeesFacade {
         
         private void definirExtrasIncluidos(String extrasIncluidos) {
             this.extrasIncluidos = extrasIncluidos;
+        }
+
+        private void definirValor(Decimal valor) {
+            this.valor = valor;
         }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final
 
@@ -663,6 +693,10 @@ public class MarcarReservaOmnibeesFacade {
 
         public String obterExtrasIncluidos() {
             return extrasIncluidos;
+        }
+
+        public Decimal obterValor() {
+            return valor;
         }
 		//DEFEITO 2431555 - Kaiser - 30/08/2022 - final        
     }

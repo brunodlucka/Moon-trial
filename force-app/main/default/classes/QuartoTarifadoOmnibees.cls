@@ -13,6 +13,7 @@ public class QuartoTarifadoOmnibees {
     private Boolean amountIncludingMarkup;
     private Boolean amountIsPackage;
     private Integer roomStayCandidateRPH;
+    private Decimal totalAfterTax;
 
     public void definirIdDaTarifa (Integer idDaTarifa) {
         this.idDaTarifa = idDaTarifa;
@@ -106,6 +107,14 @@ public class QuartoTarifadoOmnibees {
     public void definirAmountIsPackage(Boolean amountIsPackage)
     {
         this.amountIsPackage = amountIsPackage;
+    }
+
+    public void definirTotalAfterTax(Decimal totalAfterTax) {
+        this.totalAfterTax = totalAfterTax;
+    }
+
+    public Decimal obterTotalAfterTax() {
+        return this.totalAfterTax;
     }
 
     public Integer obterQuantidadeDeAdultos()
