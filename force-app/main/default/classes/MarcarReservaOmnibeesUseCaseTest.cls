@@ -192,6 +192,7 @@ public class MarcarReservaOmnibeesUseCaseTest {
         quartoTarifado.definirQuantidadeDeAdultos(2);
         quartoTarifado.definirQuantidadeDeCriancas(2);
 		quartoTarifado.definirRoomStayCandidateRPH(0);
+        quartoTarifado.definirTotalAfterTax(1969.28);
 
         return quartoTarifado;
     }
