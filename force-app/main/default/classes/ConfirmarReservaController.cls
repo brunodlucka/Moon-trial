@@ -121,7 +121,7 @@ public without sharing class ConfirmarReservaController
                     ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
                     return 'QUARTOINDISPONIVEL';
                 }
-                new Log().excecao(e);
+                new Log().excecao(e, conta);
                 throw new ConfirmarReservaControllerException('OUTROSERROS');
             }    
         }catch(Exception e)
@@ -265,6 +265,7 @@ public without sharing class ConfirmarReservaController
             quartoTarifado.definirRoomStayCandidateRPH(quartoEscolhidoDTO.roomStayCandidateRPH);
             quartoTarifado.definirQuantidadeDeAdultos(quartoEscolhidoDTO.qtdAdultos);
             quartoTarifado.definirQuantidadeDeCriancas(quartoEscolhidoDTO.qtdCriancas);
+            quartoTarifado.definirTotalAfterTax(quartoEscolhidoDTO.totalAfterTax);
 	
             quartosTarifados.add(quartoTarifado);
         }
@@ -361,6 +362,7 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public Integer roomStayCandidateRPH {get; set;}
         @AuraEnabled public Integer qtdAdultos           {get; set;}
         @AuraEnabled public Integer qtdCriancas          {get; set;}
+        @AuraEnabled public Decimal totalAfterTax        {get; set;}
     }
 
     public class ConfirmarReservaControllerException extends Exception {}    

@@ -43,7 +43,7 @@ public without sharing class TelaDeResgateDiariasController {
                         tipoProduto = 'TRIPLO';
                     }
 
-                    pontuacaoQuartos += calcularPontuacao(tarifa, qtdDias, mapProdutos.get(tipoProduto), idCaso);
+                    pontuacaoQuartos += calcularPontuacao(tarifa, qtdDias, mapProdutos.get(tipoProduto), idCaso, quarto.roomId);
                 }
             }
 
@@ -53,7 +53,7 @@ public without sharing class TelaDeResgateDiariasController {
         }
     }
 
-    private static Integer calcularPontuacao(TarifaDTO tarifa, Integer qtdDias, List<Product2> lstProduto, String idCaso)
+    private static Integer calcularPontuacao(TarifaDTO tarifa, Integer qtdDias, List<Product2> lstProduto, String idCaso, String roomId)
     {
         Decimal valorPontuacao = 0;
 
@@ -64,12 +64,12 @@ public without sharing class TelaDeResgateDiariasController {
             if(valorMinimoDiario >= produto.Valor_Minimo__c && valorMinimoDiario <= produto.Valor_Maximo__c)
             {
                 valorPontuacao = (valorMaximoProduto*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
-                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso);
+                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso, roomId);
                 break;
             }
             if ((produto.productCode.equalsIgnoreCase('BLACKTRIPLO')||produto.productCode.equalsIgnoreCase('BLACKDUPLO')) && valorMinimoDiario > produto.Valor_Maximo__c) {
                 valorPontuacao = (tarifa.TotalAfterTax*ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal()).setScale(0);
-                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso);
+                registrarLogPontuacaoReserva(tarifa, qtdDias, lstProduto, valorMinimoDiario, valorMaximoProduto, Integer.valueOf(valorPontuacao), idCaso, roomId);
             }
         }
         return Integer.valueOf(valorPontuacao);
@@ -109,9 +109,10 @@ public without sharing class TelaDeResgateDiariasController {
         return date.newInstance(datahora.year(), datahora.month(), datahora.day());
     }
 
-    private static void registrarLogPontuacaoReserva(TarifaDTO tarifa, Integer qtdDias, List<Product2> produtosFiltrados, Decimal valorMinimoDiario, Decimal valorMaximoProduto, Integer pontuacao, String idCaso) {
+    private static void registrarLogPontuacaoReserva(TarifaDTO tarifa, Integer qtdDias, List<Product2> produtosFiltrados, Decimal valorMinimoDiario, Decimal valorMaximoProduto, Integer pontuacao, String idCaso, String roomId) {
         try {
             PontuacaoRequest pontuacaoRequest = new PontuacaoRequest();
+            pontuacaoRequest.roomId = roomId;
             pontuacaoRequest.tarifa = tarifa;
             pontuacaoRequest.qtdDias = qtdDias;
             pontuacaoRequest.produtosFiltrados = produtosFiltrados;
@@ -175,6 +176,7 @@ public without sharing class TelaDeResgateDiariasController {
 
     public class QuartoDTO
     {
+        @AuraEnabled public String roomId {get; set;}
         @AuraEnabled public List<TarifaDTO> tarifas {get; set;}
     }
 
@@ -183,9 +185,11 @@ public without sharing class TelaDeResgateDiariasController {
         @AuraEnabled public Integer quantidade {get; set;}
         @AuraEnabled public String classificacao {get; set;}
         @AuraEnabled public Decimal TotalAfterTax {get; set;}
+        @AuraEnabled public String ratePlanId {get; set;}
     }
 
     public class PontuacaoRequest {
+        String roomId { get; set; }
         TarifaDTO tarifa { get; set; }
         Integer qtdDias { get; set; }
         Decimal valorMinimoDiario { get; set; }

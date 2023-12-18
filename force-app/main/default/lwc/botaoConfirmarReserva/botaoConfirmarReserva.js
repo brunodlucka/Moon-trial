@@ -170,7 +170,8 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
                     extrasIncluidos: tarifa.extrasIncluidos,
                     roomStayCandidateRPH: tarifa.Rph,
                     qtdAdultos: tarifa.Adultos,
-                    qtdCriancas: tarifa.Criancas
+                    qtdCriancas: tarifa.Criancas,
+                    totalAfterTax: tarifa.TotalAfterTax
                 };
                 quartosTarifados.push(quartoTarifado);
             })
