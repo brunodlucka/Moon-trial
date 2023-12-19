@@ -1,23 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ConfirmarReservaController</members>
-		<members>ConfirmarReservaControllerTest</members>
 		<members>MarcarReservaOmnibeesFacade</members>
+		<members>MarcarReservaOmnibeesFacadeFixtures</members>
 		<members>MarcarReservaOmnibeesFacadeTest</members>
-		<members>MarcarReservaOmnibeesUseCase</members>
-		<members>MarcarReservaOmnibeesUseCaseTest</members>
-		<members>QuartoTarifadoOmnibees</members>
-		<members>QuartoTarifadoOmnibeesTest</members>
-		<members>ResgateFactory</members>
-		<members>ResgateFactoryTest</members>
-		<members>TelaDeResgateDiariasController</members>
-		<members>TelaDeResgateDiariasControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>botaoConfirmarReserva</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>

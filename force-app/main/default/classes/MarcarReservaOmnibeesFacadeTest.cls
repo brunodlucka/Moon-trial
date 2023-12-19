@@ -3,15 +3,6 @@ public class MarcarReservaOmnibeesFacadeTest {
     
     @TestSetup
     static void criarDados() {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ObterReservasDeHoteisOmnibees';
-        request.Endpoint__c = '/api/Pull/GetBookings';
-        request.Content_Type__c = 'application/json';
-        request.Method__c = 'POST';
-        request.TimeOut__c = 120000;
-        request.Named_Credential__c = 'Omnibees';
-        insert request;
-
         Empresa__c configuracao = new Empresa__c();
         configuracao.Name = 'QtdMaximaDeHoteisPorPagina';
         configuracao.Valor__c = '50';

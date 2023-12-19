@@ -32,7 +32,6 @@ public class MarcarReservaOmnibeesFacadeFixtures {
 
         mock.addRequestMock('callout:Omnibees/api/Pull/GetHotelAvail', criarMockDeDisponibilidadeDeHoteis());
         mock.addRequestMock('callout:Omnibees/api/Pull/SendHotelRes', criarMockDeReserva());
-        mock.addRequestMock('callout:Omnibees/api/Pull/GetBookings', criarMockDeObterReserva());
 
         return mock;
     }
