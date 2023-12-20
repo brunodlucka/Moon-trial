@@ -44,6 +44,13 @@
                     <numberValue>12.0</numberValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adição de Diárias</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>atribuicao_AtualizarCaracteristicasRenovacaoAssinatura</targetReference>
             </connector>
