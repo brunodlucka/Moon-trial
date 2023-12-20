@@ -58,8 +58,8 @@
     <decisions>
         <name>decisao_TipoAdicaoEscolhido</name>
         <label>Tipo de adição escolhido</label>
-        <locationX>182</locationX>
-        <locationY>1214</locationY>
+        <locationX>710</locationX>
+        <locationY>1322</locationY>
         <defaultConnector>
             <targetReference>tela_IndiqueQuantDeParcelas</targetReference>
         </defaultConnector>
@@ -81,10 +81,35 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Existe_oportunidade_em_aberto</name>
+        <label>Existe oportunidade em aberto?</label>
+        <locationX>380</locationX>
+        <locationY>458</locationY>
+        <defaultConnector>
+            <targetReference>Obter_contato_principal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_oportunidade_em_aberto</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_caso_para_finalizado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
-        <locationX>182</locationX>
-        <locationY>2270</locationY>
+        <locationX>710</locationX>
+        <locationY>2378</locationY>
         <defaultConnector>
             <targetReference>Tela_Adicao_concluida_com_sucesso</targetReference>
         </defaultConnector>
@@ -105,7 +130,9 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>25/10/2023 - Léo Araujo
+    <description>19/12/2023 - Heitor Bresola
+Adicionada a validação de oportunidades em aberto, de modo que, caso positivo o fluxo será finalizado 
+25/10/2023 - Léo Araujo
 Adicionada uma validação da quantidade de diárias que serão adicionadas, de modo que, caso a adição seja padrão, a quantidade mínima deve ser igual a 1.
 
 20/10/2023 - Léo Araujo
@@ -138,6 +165,11 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <dataType>Currency</dataType>
         <expression>ROUND( {!Valor_total_da_oportunidade_criada_no_flow}/VALUE({!var_QuantDeParcelas_tela_IndiqueQuantDeParcelas}), 2 )</expression>
         <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>Link_oportunidade_relacionadas</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_340}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_340})) &amp; &apos;/lightning/r/Account/&apos; &amp; {!Id_da_conta} &amp; &apos;/related/Opportunities/view&apos;</expression>
     </formulas>
     <formulas>
         <name>Valor_total_da_oportunidade_criada_no_flow</name>
@@ -175,8 +207,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordCreates>
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
-        <locationX>182</locationX>
-        <locationY>1730</locationY>
+        <locationX>710</locationX>
+        <locationY>1838</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_linha_de_cotacao_relacionada</targetReference>
@@ -219,8 +251,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordCreates>
         <name>Criar_linha_de_cotacao_relacionada</name>
         <label>Criar linha de cotação relacionada</label>
-        <locationX>182</locationX>
-        <locationY>1838</locationY>
+        <locationX>710</locationX>
+        <locationY>1946</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Atualizar_status_da_cotacao</targetReference>
@@ -251,8 +283,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordCreates>
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
-        <locationX>182</locationX>
-        <locationY>1622</locationY>
+        <locationX>710</locationX>
+        <locationY>1730</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
             <targetReference>Criar_cotacao</targetReference>
@@ -275,7 +307,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <inputAssignments>
             <field>Carencia__c</field>
             <value>
-                <elementReference>Obter_oportunidade_de_adesao.Carencia__c</elementReference>
+                <elementReference>Obter_contrato_pai.Carencia__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -299,7 +331,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <inputAssignments>
             <field>Data_de_Vencimento__c</field>
             <value>
-                <elementReference>Obter_oportunidade_de_adesao.Data_de_Vencimento__c</elementReference>
+                <elementReference>Obter_oportunidade_em_aberto.Data_de_Vencimento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -337,11 +369,11 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_caso</name>
         <label>Obter caso</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_contato_principal</targetReference>
+            <targetReference>Obter_oportunidade_em_aberto</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -358,7 +390,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_conta</name>
         <label>Obter conta</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -379,8 +411,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
+        <locationX>710</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_contrato_pai</targetReference>
@@ -407,11 +439,11 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_contrato_pai</name>
         <label>Obter contrato pai</label>
-        <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationX>710</locationX>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_oportunidade_de_adesao</targetReference>
+            <targetReference>Obter_pricebook</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -435,8 +467,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_oportunidade_criada_no_flow</name>
         <label>Obter oportunidade criada no flow</label>
-        <locationX>182</locationX>
-        <locationY>2054</locationY>
+        <locationX>710</locationX>
+        <locationY>2162</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
@@ -454,13 +486,13 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Obter_oportunidade_de_adesao</name>
-        <label>Obter oportunidade de adesão</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
+        <name>Obter_oportunidade_em_aberto</name>
+        <label>Obter oportunidade em aberto</label>
+        <locationX>380</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Obter_pricebook</targetReference>
+            <targetReference>Existe_oportunidade_em_aberto</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -471,10 +503,10 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
             </value>
         </filters>
         <filters>
-            <field>Tipo_da_Oportunidade__c</field>
+            <field>StageName</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Adesão</stringValue>
+                <stringValue>Análise de Crédito</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -484,8 +516,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
-        <locationX>182</locationX>
-        <locationY>674</locationY>
+        <locationX>710</locationX>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_produto</targetReference>
@@ -507,8 +539,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_produto</name>
         <label>Obter produto</label>
-        <locationX>182</locationX>
-        <locationY>782</locationY>
+        <locationX>710</locationX>
+        <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Obter_valor_do_produto</targetReference>
@@ -528,8 +560,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordLookups>
         <name>Obter_valor_do_produto</name>
         <label>Obter valor do produto</label>
-        <locationX>182</locationX>
-        <locationY>890</locationY>
+        <locationX>710</locationX>
+        <locationY>998</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>tela_IndiqueTipoAdicaoDeDiarias</targetReference>
@@ -549,10 +581,37 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         </outputAssignments>
     </recordLookups>
     <recordUpdates>
+        <name>Atualizar_caso_para_finalizado</name>
+        <label>Atualizar caso para finalizado</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <connector>
+            <targetReference>Mensagem_oportunidade_em_aberto</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Caso_Subflow_Manutenao_de_Assinatura_Altera_o_de_diarias_Adicao_de_diarias_v3</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_caso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>Atualizar_status_da_cotacao</name>
         <label>Atualizar status da cotação</label>
-        <locationX>182</locationX>
-        <locationY>1946</locationY>
+        <locationX>710</locationX>
+        <locationY>2054</locationY>
         <connector>
             <targetReference>Obter_oportunidade_criada_no_flow</targetReference>
         </connector>
@@ -590,8 +649,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <recordUpdates>
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
-        <locationX>182</locationX>
-        <locationY>2162</locationY>
+        <locationX>710</locationX>
+        <locationY>2270</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
         </connector>
@@ -616,10 +675,26 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>Mensagem_oportunidade_em_aberto</name>
+        <label>Mensagem oportunidade em aberto</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>MensagemOportunidadeEmAberto</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com a adição de diárias, pois já existe uma oportunidade em aberto para o cliente. &lt;/span&gt;&lt;a href=&quot;{!Link_oportunidade_relacionadas}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;Clique aqui&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; para acessar a oportunidade em aberto.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Tela_Adicao_concluida_com_sucesso</name>
         <label>Adição concluída com sucesso</label>
-        <locationX>314</locationX>
-        <locationY>2378</locationY>
+        <locationX>842</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -635,8 +710,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <screens>
         <name>Tela_Confirmar_adicao</name>
         <label>Confirmar adição</label>
-        <locationX>182</locationX>
-        <locationY>1514</locationY>
+        <locationX>710</locationX>
+        <locationY>1622</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -656,8 +731,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>50</locationX>
-        <locationY>1322</locationY>
+        <locationX>578</locationX>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -775,8 +850,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <screens>
         <name>tela_IndiqueQuantDeParcelas</name>
         <label>Indique a quantidade de parcelas</label>
-        <locationX>314</locationX>
-        <locationY>1322</locationY>
+        <locationX>842</locationX>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -870,8 +945,8 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <screens>
         <name>tela_IndiqueQuantDiariasQueSeraoAdicionadas</name>
         <label>Indique a quant. de diárias que serão adicionadas</label>
-        <locationX>182</locationX>
-        <locationY>1106</locationY>
+        <locationX>710</locationX>
+        <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -943,8 +1018,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <screens>
         <name>tela_IndiqueTipoAdicaoDeDiarias</name>
         <label>Indique o tipo da adição de diárias</label>
-        <locationX>182</locationX>
-        <locationY>998</locationY>
+        <locationX>710</locationX>
+        <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1014,8 +1089,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <screens>
         <name>Tela_Solicitacao_de_adicao_criada_com_sucesso</name>
         <label>Solicitação de adição criada com sucesso</label>
-        <locationX>50</locationX>
-        <locationY>2378</locationY>
+        <locationX>578</locationX>
+        <locationY>2486</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1029,18 +1104,49 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_conta</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
+    <subflows>
+        <name>Caso_Subflow_Manutenao_de_Assinatura_Altera_o_de_diarias_Adicao_de_diarias_v3</name>
+        <label>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Adição de diárias v3</label>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <subflows>
         <name>subfluxo_CriarLog1</name>
         <label>Criar log</label>
-        <locationX>1634</locationX>
-        <locationY>1730</locationY>
+        <locationX>2162</locationX>
+        <locationY>1838</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1070,8 +1176,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <subflows>
         <name>subfluxo_CriarLog2</name>
         <label>Criar log</label>
-        <locationX>1370</locationX>
-        <locationY>1838</locationY>
+        <locationX>1898</locationX>
+        <locationY>1946</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1101,8 +1207,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <subflows>
         <name>subfluxo_CriarLog3</name>
         <label>Criar log</label>
-        <locationX>1106</locationX>
-        <locationY>1946</locationY>
+        <locationX>1634</locationX>
+        <locationY>2054</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1132,8 +1238,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <subflows>
         <name>subfluxo_CriarLog4</name>
         <label>Criar log</label>
-        <locationX>842</locationX>
-        <locationY>2054</locationY>
+        <locationX>1370</locationX>
+        <locationY>2162</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -1163,8 +1269,8 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
     <subflows>
         <name>subfluxo_CriarLog5</name>
         <label>Criar log</label>
-        <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationX>1106</locationX>
+        <locationY>2378</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
