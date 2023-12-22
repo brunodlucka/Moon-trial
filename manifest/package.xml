@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Cotacao_Atualizacao_do_campo_Tipo</members>
 		<members>Cotacao_Flow_Depois_Criar_e_Atualizar</members>
 		<members>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</members>
 		<members>Cotacao_Subflow_Atualizar_o_tipo</members>
