@@ -285,11 +285,16 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
     async obterDisponibilidadeDeHoteis(carregarSpinner) {
         this.carregandoHoteis = carregarSpinner;
 
+        console.log('entrou obterDisponibilidadeDeHoteis...');
+
         try {
             if(this.ultrapassouAUltimaPagina()) {
                 this.efetuarOperacoesDeUltimaPagina();
                 return;
             }
+
+            console.log('passou pelo IF de ultima pagina...');
+            console.log(JSON.stringify(this.quartos));
 
             let identificadorDaRespostaAux = !this.informacoesDePaginacao ? null : this.informacoesDePaginacao.identificadorDaResposta;
 
@@ -313,6 +318,9 @@ export default class FormularioDePesquisaOmnibees extends LightningElement {
                 this.carregandoHoteis = false;
                 return;
             }
+
+            console.log('passou pelo GET na controller...');
+            console.log(JSON.stringify(result));
 
             this.definirHoteis(result.hoteis);
 

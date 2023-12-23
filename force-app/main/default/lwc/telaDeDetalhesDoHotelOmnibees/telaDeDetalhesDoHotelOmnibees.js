@@ -22,6 +22,8 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
     };
 
     connectedCallback() {
+        console.log('debug LB detalhes do hotel...');
+        console.log(JSON.stringify(this.hotel));
         this.verificarSeEstaNaComunidade();
     }
 

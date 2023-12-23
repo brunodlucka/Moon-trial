@@ -7,6 +7,10 @@ public class RestUtil {
         return RestContext.request.params.get('protocolo');
     }
 
+    public static Integer obterCodigoDeStatusDaRespostaAtual() {
+        return RestContext.response.statusCode;
+    }
+
     public static void definirCodigoDeStatusDaRespostaAtual (Integer codigoDeStatus) {
         RestContext.response.statusCode = codigoDeStatus;
     }

@@ -1,0 +1,46 @@
+<template>
+    <div class="divPrincipal">
+        <template for:each={recList} for:item="plano">
+            <div key={plano.Id} data-id={plano.Id} class="my-card slds-m-top_x-small" onclick={tileSelectHandler}>
+                <div class="slds-align_absolute-center slds-border_bottom slds-p-around_xx-small cabecalhoCard">
+                    <h2 class="slds-card__header-title titleCard">
+                        <span class="slds-icon_container">
+                            <svg class="slds-icon slds-icon_small slds-icon-text-error test-class" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#contract_payment"></use>
+                            </svg>
+                        </span>                    
+                        <span class="slds-m-top_xx-small slds-m-left_x-small">{plano.Name}</span>
+                    </h2>
+                </div>
+                <div class="cardBody">
+                    <div class="cardBodyItem slds-p-vertical_xx-small">
+                        <p class="slds-truncate">Valor de uma diária:</p>
+                        <p class="slds-text-heading_medium">
+                            <lightning-formatted-number format-style="currency" currency-code="BRL" value={plano.UnitPrice}></lightning-formatted-number>
+                        </p>
+                    </div>
+                    <div class="cardBodyItem slds-p-vertical_xx-small">
+                        <p class="slds-truncate">Valor mensal por diária:</p>
+                        <p class="slds-text-heading_medium">
+                            <lightning-formatted-number format-style="currency" currency-code="BRL" value={plano.Preco_de_Lista_Mensal__c}></lightning-formatted-number>
+                        </p>
+                    </div>
+                </div>
+            </div>          
+        </template>
+    </div>   
+    <div class="slds-text-body_regular slds-text-align_center slds-m-top_large">
+        <p>
+            <span class="slds-badge slds-theme_warning">ATENÇÃO!</span>
+        </p>
+        <p class="slds-m-top_x-small">
+            <b>
+                Sua assinatura <span class="slds-badge" style="margin-left: 0px;">{assinaturaSelecionada.Name}</span> de <span class="slds-badge" style="margin-left: 0px;">{assinaturaSelecionada.SBQQ__Quantity__c}</span> diárias possui <span class="slds-badge" style="margin-left: 0px;">{assinaturaSelecionada.DiariasNaoUtilizadas__c}</span> diárias não utilizadas, com o upgrade, todas as diárias não utilizadas serão alteradas para a nova categoria. Na renovação da assinatura, todas as diárias irão ser renovadas na nova categoria que você escolheu.
+            </b>
+        </p>
+    </div> 
+    <div class="rodapeCustom">
+        <button class="slds-button slds-button_neutral" onclick={anteriorClickHandler}>Anterior</button>
+        <button class="slds-button slds-button_brand" onclick={avancarClickHandler} disabled={desabilitarBotaoAvancar}>Avançar</button>
+    </div>  
+</template>

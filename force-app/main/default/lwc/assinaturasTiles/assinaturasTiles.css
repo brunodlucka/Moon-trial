@@ -1,0 +1,30 @@
+.boldText {
+    font-weight: bold;
+}
+
+.cardTile {
+    cursor: pointer;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border-color: 1, #c9c9c9;
+    border-radius: 0.25rem;
+    border: var(--slds-c-card-sizing-border,var(--sds-c-card-sizing-border,1px)) solid var(--slds-c-card-color-border,var(--sds-c-card-color-border,var(--slds-g-color-border-base-1,#c9c9c9)));        
+}
+
+.titleText {
+    color: rgb(234, 0, 30 );
+}
+
+.divPrincipal {
+    height: 50vh;
+    overflow-y: auto; 
+}
+
+.bordaSelecao {
+    border-radius: 0.25rem;
+    border: 3px solid #6495ed;
+}
+
+.rodapeCustom {
+    text-align: right;
+    margin-top: 30px;
+}

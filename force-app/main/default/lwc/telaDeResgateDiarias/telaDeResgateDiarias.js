@@ -79,6 +79,10 @@ export default class TelaDeResgateDiarias extends LightningElement
     async connectedCallback() {
         try
         {
+            console.log('LB Debug telaDeResgate...');
+            console.log(JSON.stringify(this.quartosescolhidos));
+            console.log(this.pontostotaisquartosselecionados);
+
             this.loadSpinner = true;
             await this.obterAssinaturasAtivas(); 
             this.converterPontuacaoParaPtBr();

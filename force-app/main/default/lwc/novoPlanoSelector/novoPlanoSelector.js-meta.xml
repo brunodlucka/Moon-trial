@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Novo plano - Selector</masterLabel>
+    <description>Novo plano - Selector</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <propertyType name="T" extends="SObject" label="Selecione o tipo de objeto" />
+            <property label="Selecione o variável de coleção" name="recList" role="inputOnly" type="{T[]}" />
+            <property name="novoPlanoSelecionado" type="{T}" role="outputOnly" />
+
+            <propertyType name="SUB" extends="SObject" label="Selecione o objeto assinatura" />
+            <property label="Selecione a variável de registro (Assinatura)" name="assinaturaSelecionada" role="inputOnly" type="{SUB}" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

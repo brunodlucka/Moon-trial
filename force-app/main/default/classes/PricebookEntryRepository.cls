@@ -7,11 +7,18 @@
 public class PricebookEntryRepository extends AbstractRepository {
 
     public PricebookEntry obterPor(Id pricebookEntryId){
-        return [SELECT 
-                    Id, 
-                    UnitPrice
-                    FROM PricebookEntry
-                     WHERE id =:pricebookEntryId];
+        List<PricebookEntry> result = [SELECT 
+                                        Id, 
+                                        UnitPrice,
+                                        Pricebook2Id,
+                                        Product2Id
+                                        FROM PricebookEntry
+                                        WHERE id =:pricebookEntryId];
+        if (result.size() > 0) {
+            return result[0];
+        }
+
+        return null;
     }
 
     public List<PricebookEntry> obterProdutosParaMontreal(Id pricebookId) {

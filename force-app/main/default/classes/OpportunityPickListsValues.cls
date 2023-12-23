@@ -54,6 +54,7 @@ public class OpportunityPickListsValues {
     //Assinatura_Para_Renovacao_Escolhida__c
     public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL = 'Assinatura Atual';
     public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE = 'Assinatura Upgrade/Downgrade';
+    public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE = 'Assinatura do upgrade';
     //Assinatura_Para_Renovacao_Escolhida__c
 
     //Motivo do Insucesso

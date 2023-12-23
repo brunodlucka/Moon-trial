@@ -215,7 +215,19 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             SBQQ__Subscription__c novoSubscription = criarNovaAssinatura(outputsCalculo);
             cancelarAssetsAssinaturaAntiga();		
             lancarEventoDeAtribuicaoDeCredito(idCasoUpgrade, quoteLineUpgrade, outputsCalculo);
+            atualizarCasoUpgradeComunidade(novoSubscription.Id);
             new AssinaturaParaRenovacaoUseCase(subscriptionAntiga, novoSubscription, opportunityUpgrade).executar();
+        }
+
+        private void atualizarCasoUpgradeComunidade(Id assinaturaGeradaId) {
+            if (opportunityUpgrade.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE) {
+                Decimal valorDiariasUtilizadas = subscriptionAntiga.DiariasUtilizadas__c * subscriptionAntiga.SBQQ__NetPrice__c;
+                
+                Case c = this.caseRepo.obterPorId(idCasoUpgrade);
+                c.Assinatura_Gerada__c = assinaturaGeradaId;
+                c.Saldo_Final__c = c.Saldo_Final__c != null ? c.Saldo_Final__c + valorDiariasUtilizadas : valorDiariasUtilizadas;               
+                this.caseRepo.atualizar(c);
+            }
         }
 
         private void lancarEventoDeAtribuicaoDeCredito(String casoId, SBQQ__QuoteLine__c quoteLineUpgrade, CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
