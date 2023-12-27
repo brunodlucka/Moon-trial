@@ -20,6 +20,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String DIAS_BUSCAR_OPORTUNIDADES_FECHADAS = 'QtdDiasParaBuscarOportunidadesFechadas';
     private static final String PLAN_ID_VINDI = 'PlanId';
     private static final String CONSULTA_ADIMPLENCIA_DIAS = 'ConsultaAdimplenciaDias';
+    private static final String CONSULTA_HORAS_COMPENSACAO_BANCARIA = 'ConsultaHorasCompensacaoBancaria';
     private static final String DIAS_PARA_COMPENSACAO_BOLETO = 'DiasParaCompensacaoBoleto';
     private static final String TENTATIVA_CONSULTA_CREDITO_WEBHOOK = 'TentativaConsultaCartaoCredito';
     private static final String TENTATIVA_CONSULTA_DEBITO_WEBHOOK = 'TentativaConsultaCartaoDebito';
@@ -96,6 +97,10 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Integer obterDiaParaConsultarAdimplencia() {
         return Integer.valueOf(Empresa__c.getInstance(CONSULTA_ADIMPLENCIA_DIAS)?.Valor__c);
+    }
+    
+    public static Integer obterHorasParaCompensacaoBancaria() {
+        return Integer.valueOf(Empresa__c.getInstance(CONSULTA_HORAS_COMPENSACAO_BANCARIA)?.Valor__c);
     }
 
     public static Integer obterDiasParaCompensacaoBoleto() {

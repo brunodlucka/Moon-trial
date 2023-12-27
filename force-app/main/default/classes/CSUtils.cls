@@ -406,4 +406,18 @@ public with sharing class CSUtils {
 		return orgCanSendEmails;
 	}
 
+	public static Datetime offsetToLocalDateTime(Datetime input) {
+        
+		TimeZone tz = UserInfo.getTimeZone();
+		return CSUtils.offsetToLocalDateTime(input, tz);
+		}
+
+	public static Datetime offsetToLocalDateTime(Datetime input, TimeZone tz) {
+        
+		return Datetime.newInstance(
+				input.getTime() + tz.getOffset(input)
+			);
+		}
+	
+
 }

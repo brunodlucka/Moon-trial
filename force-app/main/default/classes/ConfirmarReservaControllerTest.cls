@@ -155,7 +155,7 @@ public class ConfirmarReservaControllerTest
         String retornoReserva;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStaticResource('GetConsultaInadimplenciaCartaoCredito');
         mock.setStatusCode(200);
         Test.setMock(HttpCalloutMock.class, mock);
 
