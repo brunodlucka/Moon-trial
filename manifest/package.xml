@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Inscricao_Flow_Antes_criar_e_atualizar</members>
-		<name>Flow</name>
+		<members>AdimplenciaController</members>
+		<members>AdimplenciaControllerTest</members>
+		<members>AvisoInadimplenciaController</members>
+		<members>AvisoInadimplenciaControllerTest</members>
+		<members>CSUtils</members>
+		<members>CSUtilsTest</members>
+		<members>ConfiguracaoEmpresaUtils</members>
+		<members>ConfiguracaoEmpresaUtilsTest</members>
+		<members>ControleAdimplenciaVindiUseCase</members>
+		<members>ControleAdimplenciaVindiUseCaseTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>GetConsultaAdimplenciaVindi</members>
+		<members>GetConsultaInadimplenciaBoletoVindi</members>
+		<members>GetConsultaInadimplenciaCartaoCredito</members>
+		<members>GetConsultaInadimplenciaComFaturaGeradaEmPerIodoPassado</members>
+		<members>GetConsultaInadimplenciaComReemisaoBoleto</members>
+		<members>GetConsultaInadimplenciaDebitoEmConta</members>
+		<name>StaticResource</name>
 	</types>
 	<version>58.0</version>
 </Package>

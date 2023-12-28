@@ -152,25 +152,10 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
         String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc';
 
-        String parametro = String.format(url, new String[] { customerVindiId });
-
-        Map<String, String> paramsUrl = new Map<String, String>();
-        paramsUrl.put('query', parametro);
-
-        HttpRestBuilder builder = new HttpRestBuilder();
-        response = builder
-        .setCustomSettings('ConsultaFaturaVindi')
-        .setParams(paramsUrl)
-        .send();
-
-        if (erroServico())
-            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
-
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-
-        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-
-        return billResponse;
+        String consultaUrl = String.format(url, new String[] { customerVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
     }
 
     public BillResponse excluirFatura(String faturaId) {
@@ -249,7 +234,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public List<BillItem> bill_items { get; set; }
         public String url { get; set; }
         public Period period { get; set; }
-        public String created_at { get; set; }
+        public Datetime created_at { get; set; }
     }
 
     public class BillExtension extends Bill {
@@ -277,12 +262,21 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
             }
             return valorRealFatura;
         }
+
+        public Charge getOriginalCharge() {
+
+            if(charges.size() == 0) return null;
+
+            return charges.get(0);
+        }
     }
 
     public class Period {
         public String id { get; set; }
         public String cycle { get; set; }
         public DateTime billing_at { get; set; }
+        public DateTime start_at { get; set; }
+        public DateTime end_at { get; set; }
     }
 
     public class BillItem {
@@ -319,11 +313,18 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public LastTransaction last_transaction { get; set; }
 
         public Boolean isCobrancaBoleto() {
-            return this.payment_method.code == 'bank_slip';
+            return 
+            VindiUtils.PaymentTypeBankSlip.equalsIgnoreCase(payment_method.type) 
+            || 
+            VindiUtils.PaymentTypeOnlineBankSlip.equalsIgnoreCase(payment_method.type);
         }
 
         public Boolean isDebitoEmConta() {
             return VindiUtils.PaymentTypeBankDebit.equalsIgnoreCase(payment_method.type);
+        }
+
+        public Boolean isCartaoDeCredito() {
+            return VindiUtils.PaymentTypeCreditCard.equalsIgnoreCase(payment_method.type);
         }
     }
 

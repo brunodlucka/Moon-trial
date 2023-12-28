@@ -37,7 +37,7 @@ public class AvisoInadimplenciaController {
     static Boolean consultarInadimplenciaPorIdVindi(String idVindi){
         Boolean resposta = false;
         try{
-            resposta = ! new ControleAdimplenciaVindiUseCase().consultar(idVindi);
+            resposta = ! new ControleAdimplenciaVindiUseCase(DateTime.now()).consultar(idVindi);
         } 
         catch (Exception e) {
             new Log().excecao(e);
