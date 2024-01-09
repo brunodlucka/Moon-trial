@@ -1,19 +1,12 @@
 public class ControleAdimplenciaVindiUseCase {
     private AccountRepository repositiorioDeConta;
     private FaturaVindiCallout faturaVindiCallout;
-    private DateTime dataChecagem;
 
     private static final Boolean ADIMPLENTE = true;
     private static final Boolean INADIMPLENTE = false;
 
-    public ControleAdimplenciaVindiUseCase(DateTime dataChecagem) {
-        this.dataChecagem = dataChecagem;
-        repositiorioDeConta = new AccountRepository();
-        faturaVindiCallout = new FaturaVindiCallout();
-    }
-
     public ControleAdimplenciaVindiUseCase() {
-        this.dataChecagem = Datetime.now();
+        
         repositiorioDeConta = new AccountRepository();
         faturaVindiCallout = new FaturaVindiCallout();
     }
@@ -58,9 +51,9 @@ public class ControleAdimplenciaVindiUseCase {
 
         Integer compensacaoBancaria = cobranca.isCartaoDeCredito() ? 0 : ConfiguracaoEmpresaUtils.obterHorasParaCompensacaoBancaria();
 
-       DateTime dataLimiteAdmplencia = CSUtils.offsetToLocalDateTime(cobranca.due_at.addHours(compensacaoBancaria));
+        DateTime dataLimiteAdmplencia = CSUtils.offsetToLocalDateTime(cobranca.due_at.addHours(compensacaoBancaria));
 
-        return dataLimiteAdmplencia < dataChecagem;
+        return dataLimiteAdmplencia < Datetime.now();
     }
 
     private Datetime obterDataDeVencimentoParametrizada() {

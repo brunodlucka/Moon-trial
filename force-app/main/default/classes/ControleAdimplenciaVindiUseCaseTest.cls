@@ -1,33 +1,27 @@
 @isTest
 public class ControleAdimplenciaVindiUseCaseTest {
     
-    
-    private static String CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS = 'GetConsultaAdimplenciaVindi';
-    private static String CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO = 'GetConsultaInadimplenciaCartaoCredito';
-    private static String CONSULTA_FATURAS_ABERTAS_DEBITO_CONTA = 'GetConsultaInadimplenciaDebitoEmConta';
-    private static String CONSULTA_FATURAS_ABERTAS_BOLETO = 'GetConsultaInadimplenciaBoletoVindi';
-    private static String CONSULTA_FATURAS_ABERTAS_COM_REEMISAO_FATURA= 'GetConsultaInadimplenciaComFaturaGeradaEmPeriodoPassado';
-    private static String CONSULTA_FATURAS_ABERTAS_COM_REEMISAO_COBRANCA= 'GetConsultaInadimplenciaComReemisaoBoleto';
+    private static Integer HORAS_COMPENSACAO_BANCARIA = 48;
 
     @TestSetup
     public static void criarDados() {
-        inserirParametroConsultaCobrancaVindi();
-        inserirParametroConsultaAdimplenciaDias();
-
+        FaturaVindiCalloutBuilderTest.setupMockInitializer(HORAS_COMPENSACAO_BANCARIA.toString());
         Account conta = TestUtils.criarConta(true);
+        conta.Id_Vindi__c = '1283328';
+        conta.Name = 'Cliente Teste';
+        update conta;
     }
 
     
     @isTest
     public static void clienteDeveSerAdimplenteSeNenhumaFaturaEstiverAberta() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
-        update conta;
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS);
+        FaturaVindiCalloutBuilderTest.declare().configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(DateTime.now()).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(true, adimplente, 'Deveria ser adimplente');
@@ -35,14 +29,23 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerInadimplenteSeFaturaSePossuirUmaOuMaisFaturasEmCartaoDeCreditoAbertas() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
-        update conta;
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO);
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(DateTime.now()).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
@@ -50,16 +53,28 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerAdimplenteSePossuirFaturaEmDebitoEmContaAbertaDentroDoLimiteDeVencimento() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
-        update conta;
 
-        Datetime dataOndeClienteEstaAdimplente = (Datetime)JSON.deserialize('"2023-12-27T23:59:59Z"', Datetime.class);
+        Datetime dataOndeClienteEstaAdimplente = ((Datetime)Date.today().addDays(2))
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_DEBITO_CONTA);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataOndeClienteEstaAdimplente)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaAdimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(true, adimplente, 'Deveria ser adimplente');
@@ -68,16 +83,28 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerAdimplenteSePossuirFaturaEmDebitoEmContaAbertaDentroDoPrazoDeCompensacaoBancaria() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
-        update conta;
 
-        Datetime dataOndeClienteEstaAdimplente = ((Datetime)JSON.deserialize('"2023-12-27T23:59:59Z"', Datetime.class)).addHours(47);
+        Datetime dataDentroPrazoCompensacao = ((Datetime)Date.today())
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_DEBITO_CONTA);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataDentroPrazoCompensacao)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaAdimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(true, adimplente, 'Deveria ser adimplente');
@@ -86,16 +113,29 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerInadimplenteSePossuirFaturaEmDebitoEmContaAbertaForadoPrazoDeCompensacaoBancaria() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
-        update conta;
 
-        Datetime dataOndeClienteEstaInadimplente = ((Datetime)JSON.deserialize('"2023-12-27T23:59:59Z"', Datetime.class)).addHours(49);
+        Datetime dataForaPrazoCompensacao = ((Datetime)Date.today())
+        .addHours(-ControleAdimplenciaVindiUseCaseTest.HORAS_COMPENSACAO_BANCARIA)
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_DEBITO_CONTA);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataForaPrazoCompensacao)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaInadimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
@@ -104,16 +144,28 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerAdimplenteSePossuirFaturaAbertaComPrimeiraCobrancaEmBoletoDentroDoLimiteDeVencimento() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1852164';
-        update conta;
 
-        Datetime dataOndeClienteEstaAdimplente = (Datetime)JSON.deserialize('"2023-12-26T23:59:59Z"', Datetime.class);
+        Datetime dataOndeClienteEstaAdimplente = ((Datetime)Date.today().addDays(2))
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_BOLETO);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
+            .hasDueAt(dataOndeClienteEstaAdimplente)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaAdimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(true, adimplente, 'Deveria ser adimplente');
@@ -121,16 +173,28 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerAdimplenteSePossuirFaturaAbertaComPrimeiraCobrancaEmBoletoDentroDoPrazoDeCompensacaoBancaria() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1852164';
-        update conta;
 
-        Datetime dataOndeClienteEstaAdimplente = ((Datetime)JSON.deserialize('"2023-12-26T23:59:59Z"', Datetime.class)).addHours(47);
+        Datetime dataDentroPrazoCompensacao = ((Datetime)Date.today())
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_BOLETO);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
+            .hasDueAt(dataDentroPrazoCompensacao)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaAdimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(true, adimplente, 'Deveria ser adimplente');
@@ -138,33 +202,29 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerInadimplenteSePossuirFaturaAbertaComPrimeiraCobrancaEmBoletoForadoPrazoDeCompensacaoBancaria() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1852164';
-        update conta;
 
-        Datetime dataOndeClienteEstaInadimplente = ((Datetime)JSON.deserialize('"2023-12-26T23:59:59Z"', Datetime.class)).addHours(49);
+        Datetime dataForaPrazoCompensacao = ((Datetime)Date.today())
+        .addHours(-ControleAdimplenciaVindiUseCaseTest.HORAS_COMPENSACAO_BANCARIA)
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_BOLETO);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
+            .hasDueAt(dataForaPrazoCompensacao)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaInadimplente).consultar(conta.Id_Vindi__c);
-        Test.stopTest();
-    
-        System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
-    }
-
-    @isTest
-    public static void clienteDeveSerInadimplenteMesmoSePossuirReemissaodeFatura() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1852164';
-        update conta;
-
-        Datetime dataOndeClienteEstaInadimplente = ((Datetime)JSON.deserialize('"2023-12-27T23:59:59Z"', Datetime.class)).addHours(49);
-
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_COM_REEMISAO_FATURA);
-
-        Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaInadimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
     
         System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
@@ -172,45 +232,136 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @isTest
     public static void clienteDeveSerInadimplenteMesmoSePossuirReemissaoDeCobrancaEmBoleto() {
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1852164';
-        update conta;
 
-        Datetime dataOndeClienteEstaInadimplente = ((Datetime)JSON.deserialize('"2023-12-27T23:59:59Z"', Datetime.class)).addHours(49);
+        Datetime dataForaPrazoCompensacao = ((Datetime)Date.today())
+        .addHours(-ControleAdimplenciaVindiUseCaseTest.HORAS_COMPENSACAO_BANCARIA)
+        .addDays(-1)
+        .addSeconds(-1);
 
-        criarMockConsultaFaturasAbertas(CONSULTA_FATURAS_ABERTAS_COM_REEMISAO_COBRANCA);
+        Datetime dataVencimentoNoFuturo = ((Datetime)Date.today())
+        .addDays(2)
+        .addSeconds(-1);
+
+        FaturaVindiCalloutBuilderTest mock =  FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataForaPrazoCompensacao)
+            .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
+            .hasStatus('pending')
+            .hasDueAt(dataVencimentoNoFuturo)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        );
+
+        mock.configureHttpResouceMock();
 
         Test.startTest();
-        Boolean adimplente = new ControleAdimplenciaVindiUseCase(dataOndeClienteEstaInadimplente).consultar(conta.Id_Vindi__c);
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
         Test.stopTest();
-    
+
+        //Para o teste ser veridico eu tenho que assegurar que existe uma cobrança cancelada vencida
+        // e uma cobrança em boleto ainda não vencida (Adimplencia na Vindi e inadimplente para a Montreal)
+        mock.isExpected(new ChecadorReemissaoEmBoleto(), 'Deveria possuir uma cobrança reemitida em boleto');
         System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
     }
 
-    // Métodos auxiliares
-    private static void inserirParametroConsultaCobrancaVindi() {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ConsultaFaturaVindi';
-        request.Endpoint__c = '/bills';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'Vindi';
+    @isTest
+    public static void clienteDeveSerInadimplenteMesmoSePossuirReemissaodeFatura() {
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        insert request;
+        Datetime dataFimPeriodoAnteriorACriacaoFatura = ((Datetime)Date.today())
+        .addMonths(-6)
+        .addSeconds(-1);
+
+        Datetime dataVencimentoNoFuturo = ((Datetime)Date.today())
+        .addDays(2)
+        .addSeconds(-1);
+
+        FaturaVindiCalloutBuilderTest mock =  FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataFimPeriodoAnteriorACriacaoFatura)
+            .hasDueAt(dataVencimentoNoFuturo)
+            .hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder()
+            .hasStartAt(dataFimPeriodoAnteriorACriacaoFatura.addDays(-30))
+            .hasEndAt(dataFimPeriodoAnteriorACriacaoFatura)
+            )
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        );
+
+        mock.configureHttpResouceMock();
+
+        Test.startTest();
+        Boolean adimplente = new ControleAdimplenciaVindiUseCase().consultar(conta.Id_Vindi__c);
+        Test.stopTest();
+
+        //Para o teste ser veridico deve assegurar que existe uma fatura não vencida
+        // emitida em um período finalizado (Adimplente na Vindi, mas inadimplente para montreal - Ajuste do financeiro)
+        mock.isExpected(new ChecadorFaturaEmitidaEmPeriodoFinalizado(), 'Deve ser fatura emitida em um período no passado');
+        System.assertEquals(false, adimplente, 'Deveria ser inadimplente');
     }
 
-    private static void inserirParametroConsultaAdimplenciaDias () {
-        Empresa__c empresa = new Empresa__c();
-        empresa.Name = 'ConsultaHorasCompensacaoBancaria';
-        empresa.Valor__c = '48';
-        insert empresa;
+
+    private class ChecadorReemissaoEmBoleto implements FaturaVindiCalloutBuilderTest.Assetion {
+
+        public Boolean IsExpected(FaturaVindiCalloutBuilderTest mock) {
+
+            FaturaVindiCallout.BillResponse responseBody =  mock.buildBillResponse();
+
+            if(responseBody == null) return false;
+
+            if(responseBody.bills == null || responseBody.bills.size() == 0) return false;
+
+            for (FaturaVindiCallout.BillExtension bill : responseBody.bills) {
+                
+                if(bill.charges == null || bill.charges.size() == 0) return false;
+
+                for (Integer i =0; i < bill.charges.size(); i++) {
+                
+                    FaturaVindiCallout.Charge charge = bill.charges.get(i);
+
+                    if(
+                        charge.payment_method.code == VindiUtils.BOLETO_CODE 
+                        && i > 0 
+                        && charge.status == 'pending' ) return true;
+                }
+
+            }
+            return false;
+        }
     }
 
-    private static void criarMockConsultaFaturasAbertas(String recurso) {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource(recurso);
-        mock.setStatusCode(200);
-        Test.setMock(HttpCalloutMock.class, mock);
+    private class ChecadorFaturaEmitidaEmPeriodoFinalizado implements FaturaVindiCalloutBuilderTest.Assetion {
+
+        public Boolean IsExpected(FaturaVindiCalloutBuilderTest mock) {
+
+            FaturaVindiCallout.BillResponse responseBody =  mock.buildBillResponse();
+
+            if(responseBody == null) return false;
+
+            if(responseBody.bills == null || responseBody.bills.size() == 0) return false;
+
+            for (FaturaVindiCallout.BillExtension bill : responseBody.bills) {
+                
+                if(bill.period.end_at < bill.created_at) return true;
+
+            }
+
+            return false;
+        }
     }
 }
