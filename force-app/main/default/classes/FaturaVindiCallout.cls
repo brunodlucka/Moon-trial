@@ -265,7 +265,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         public Charge getOriginalCharge() {
 
-            if(charges.size() == 0) return null;
+            if(charges == null || charges.size() == 0) return null;
 
             return charges.get(0);
         }
