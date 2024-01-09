@@ -12,51 +12,66 @@ global without sharing class CalculoValoresAssinaturaController {
 
     @InvocableMethod
     public static List<FlowOutputs> calcular(List<FlowInputs> inputs) {
-        List<FlowOutputs> flowOutputs = new List<FlowOutputs>();
-        FlowOutputs flowOutput = new FlowOutputs();
-        FlowInputs input = inputs.get(0);
-        SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(input.assinaturaId);
+
+        List<FlowOutputs> flowOutputsList = new List<FlowOutputs>();
+        FlowOutputs flowOutputs = new FlowOutputs();
+        FlowInputs flowInputs = inputs.get(0);
+        SBQQ__Subscription__c assinatura = new SubscriptionRepository().obterPorId(flowInputs.assinaturaId);
 
         try {
-
-            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
+            String mensagemErro;
             
             String assinaturaVindiId = assinatura?.SBQQ__Account__r?.Id_Assinatura_Vindi__c;
             String productItemVindiId = assinatura?.SBQQ__OriginalQuoteLine__r?.IdVindiItemAssinatura__c;
-
-            if (String.isEmpty(assinaturaVindiId)) { throw new GenericException('Não foi possível obter o Id Assinatura Vindi da conta.'); }
-
-            if (String.isEmpty(productItemVindiId)) { throw new GenericException(String.format('Não foi possível obter o Id Vindi Item da assinatura [{0}].', 
-                                                                                    new List<String> { assinatura.Name })); }
-
+            
+            if (String.isEmpty(assinaturaVindiId)) { 
+                mensagemErro = 'Não foi possível obter o Id Assinatura Vindi da conta.';
+                throw new GenericException(mensagemErro); 
+            }
+            
+            if (String.isEmpty(productItemVindiId)) {
+                mensagemErro =  'Não foi possível obter o Id Vindi Item da assinatura [{0}].';
+                throw new GenericException(String.format(mensagemErro, new List<String> { assinatura.Name })); 
+            }
+            
+            AssinaturaVindiCallout assinaturaCallout = new AssinaturaVindiCallout();
             AssinaturaVindiCallout.ProductItemResponse response = assinaturaCallout.obterProductItems(assinaturaVindiId);
+            
             AssinaturaVindiCallout.ProductItem productItem = response.obterProductItem(productItemVindiId);
 
             if (productItem == null) { 
-                throw new GenericException(String.format('O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.', 
-                                            new List<String> { productItemVindiId, assinatura.Name }));
+                mensagemErro = 'O Id Vindi Item [{0}] da assinatura [{1}] não foi encontrado na Vindi.';
+                throw new GenericException(String.format(mensagemErro, new List<String> { productItemVindiId, assinatura.Name }));
             }
 
             CalculadoraValoresAssinaturaUseCase calculadora;
            
-            if(REDUCAO.equalsIgnoreCase(input.tipoOperacao)) {
-                calculadora  = new CalculadoraReducaoAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses);
-            }else if(DOWNGRADE.equalsIgnoreCase(input.tipoOperacao)) {
-                calculadora = new CalculadoraDowngradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoDowngrade);
-            }else if(UPGRADE.equalsIgnoreCase(input.tipoOperacao)) {
-                calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, input.diasAlterados, productItem.cycles, productItem.uses, input.valorProdutoUpgrade);
+            if(flowInputs.tipoOperacao == REDUCAO) {
+                calculadora  = new CalculadoraReducaoAssinaturaUseCase(assinatura, flowInputs.diasAlterados, productItem);
+            }else if(flowInputs.tipoOperacao == DOWNGRADE) {
+                calculadora = new CalculadoraDowngradeAssinaturaUseCase(assinatura, flowInputs.diasAlterados, productItem.cycles, productItem.uses, flowInputs.valorProdutoDowngrade);
+            }else if(flowInputs.tipoOperacao == UPGRADE) {
+                calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, flowInputs.diasAlterados, productItem.cycles, productItem.uses, flowInputs.valorProdutoUpgrade);
             }
 
-            if (input.isentarMultaPermanenciaMinima) { calculadora.isentarMultaPermanenciaMinima(); }
-            if (input.isentarMultaNaoCompensatoria) { calculadora.isentarMultaNaoCompensatoria(); }
-            if (input.isentarMultaAdesao != null && input.isentarMultaAdesao) { calculadora.isentarMultaAdesao(); }
+            if (flowInputs.isentarMultaPermanenciaMinima) { 
+                calculadora.isentarMultaPermanenciaMinima(); 
+            }
+            
+            if (flowInputs.isentarMultaNaoCompensatoria) { 
+                calculadora.isentarMultaNaoCompensatoria(); 
+            }
+            
+            if (flowInputs.isentarMultaAdesao == true) { 
+                calculadora.isentarMultaAdesao(); 
+            }
 
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
 
             resultado.possuifaturasEmAberto = consultarFaturasEmAberto(assinatura?.SBQQ__Account__r?.Id_Vindi__c);
 
-            flowOutput.converterDo(resultado);
-            flowOutputs.add(flowOutput);
+            flowOutputs.converterDo(resultado);
+            flowOutputsList.add(flowOutputs);
 
             assinaturaCallout.salvarLogs(null);
         } catch (Exception e) {
@@ -65,7 +80,7 @@ global without sharing class CalculoValoresAssinaturaController {
             log.setContaId(assinatura?.SBQQ__Account__c);
             log.salvar();
         }
-        return flowOutputs;
+        return flowOutputsList;
     }
 
     public static Boolean consultarFaturasEmAberto(String idClienteVindi){
@@ -77,7 +92,7 @@ global without sharing class CalculoValoresAssinaturaController {
 
     global class FlowInputs {
         @InvocableVariable
-        public String assinaturaId;//Id da Assinatura
+        public String assinaturaId;
 
         @InvocableVariable
         public Integer diasAlterados;//Diarias Nao Utilizadas
@@ -135,6 +150,12 @@ global without sharing class CalculoValoresAssinaturaController {
 
         @InvocableVariable (label = 'Novo valor total' required = true)
         public Decimal novoValorTotal;
+        
+        @InvocableVariable (label = 'Valor mensal' required = true)
+        public Decimal valorMensal;
+        
+        @InvocableVariable (label = 'Valor total' required = true)
+        public Decimal valorTotal;
 
         @InvocableVariable (label = 'Saldo devedor' required = false)
         public Decimal saldoDevedor;
@@ -158,24 +179,24 @@ global without sharing class CalculoValoresAssinaturaController {
         @InvocableVariable (label = 'Valor pago do plano a cancelar')
         public Decimal valorPago;
 
-         @InvocableVariable (label = 'Quantidade de ciclos pagos do plano a cancelar')
-         public Decimal ciclosPagos;
+        @InvocableVariable (label = 'Quantidade de ciclos pagos do plano a cancelar')
+        public Decimal ciclosPagos;
 
-         @InvocableVariable (label = 'Saldo final')
-         public Decimal saldoFinal;
+        @InvocableVariable (label = 'Saldo final')
+        public Decimal saldoFinal;
 
-         @InvocableVariable (label = 'Multa de Adesão')
-         public Decimal multaAdesao;
+        @InvocableVariable (label = 'Multa de Adesão')
+        public Decimal multaAdesao;
 
-         @InvocableVariable (label = 'Débitos pendentes')
-         public Decimal debitosPendentes;
+        @InvocableVariable (label = 'Débitos pendentes')
+        public Decimal debitosPendentes;
 
-         @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
-         public List<String> idsMultasEmAberto;
+        @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
+        public List<String> idsMultasEmAberto;
 
-         @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
-         public Boolean possuifaturasEmAberto;
-         // específico cancelamento
+        @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
+        public Boolean possuifaturasEmAberto;
+        // específico cancelamento
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
             this.cicloAtual = resultado.cicloAtual;
@@ -187,6 +208,8 @@ global without sharing class CalculoValoresAssinaturaController {
             this.novoValorTotal = resultado.novoValorTotal;
             this.saldoDevedor = resultado.saldoDevedor;
             this.possuifaturasEmAberto = resultado.possuifaturasEmAberto;
+            this.valorTotal = resultado.valorTotal;
+            this.valorMensal = resultado.valorMensal;
 
             // específico downgrade e upgrade
             this.novaMensalidadePlanoAtual = resultado.novaMensalidadePlanoAtual;

@@ -38,7 +38,7 @@
         <inputParameters>
             <name>tipoOperacao</name>
             <value>
-                <elementReference>TipoDeOperacaoRealizada</elementReference>
+                <elementReference>TipoOperacaoRealizada</elementReference>
             </value>
         </inputParameters>
         <nameSegment>CalculoValoresAssinaturaController</nameSegment>
@@ -59,7 +59,7 @@
             <name>multaPermanenciaMinima</name>
         </outputParameters>
         <outputParameters>
-            <assignToReference>NovaMensalidade</assignToReference>
+            <assignToReference>NovoValorMensal</assignToReference>
             <name>novaMensalidade</name>
         </outputParameters>
         <outputParameters>
@@ -73,6 +73,14 @@
         <outputParameters>
             <assignToReference>TotalCiclos</assignToReference>
             <name>totalCiclos</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>ValorMensal</assignToReference>
+            <name>valorMensal</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>ValorTotal</assignToReference>
+            <name>valorTotal</name>
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -141,7 +149,7 @@
         <inputParameters>
             <name>novaMensalidade</name>
             <value>
-                <elementReference>NovaMensalidade</elementReference>
+                <elementReference>NovoValorMensal</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -172,7 +180,7 @@
         <locationX>534</locationX>
         <locationY>1406</locationY>
         <assignmentItems>
-            <assignToReference>NomeDoProcesso</assignToReference>
+            <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>&apos;Atualizar Assinatura&apos;</stringValue>
@@ -189,7 +197,7 @@
         <locationX>1326</locationX>
         <locationY>1190</locationY>
         <assignmentItems>
-            <assignToReference>NomeDoProcesso</assignToReference>
+            <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>&apos;Atualizar Caso&apos;</stringValue>
@@ -206,7 +214,7 @@
         <locationX>798</locationX>
         <locationY>1904</locationY>
         <assignmentItems>
-            <assignToReference>NomeDoProcesso</assignToReference>
+            <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
             <value>
                 <stringValue>&apos;Atualizar Caso2&apos; </stringValue>
@@ -253,7 +261,7 @@
             <assignToReference>ReducaoAssinaturaModel.novoValorMensal</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>NovaMensalidade</elementReference>
+                <elementReference>NovoValorMensal</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -277,6 +285,20 @@
                 <elementReference>CicloAtualAssinatura</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.valorTotal</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ValorTotal</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ReducaoAssinaturaModel.valorMensal</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ValorMensal</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>S_DadosDaNovaContratacao</targetReference>
         </connector>
@@ -298,7 +320,7 @@
         </value>
     </choices>
     <constants>
-        <name>TipoDeOperacaoRealizada</name>
+        <name>TipoOperacaoRealizada</name>
         <dataType>String</dataType>
         <value>
             <stringValue>REDUCAO</stringValue>
@@ -354,7 +376,10 @@
             <label>Redução Temporária</label>
         </rules>
     </decisions>
-    <description>11/12/2023 - Flavio Branco
+    <description>09/01/2023 - Flávio Branco
+Ajuste na exibição dos valores da assinatura de antes e depois da redução de diárias.
+
+11/12/2023 - Flavio Branco
 Inserir LWC para gerar informações da assinatura e refactor em nomes de variáveis e ações do flow
 
 20/05/2023 - Rafaela Silva
@@ -683,7 +708,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <targetReference>ObterAssinatura</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <subflows>
         <name>Log</name>
         <label>Log</label>
@@ -711,7 +736,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <inputAssignments>
             <name>Nome_do_processo</name>
             <value>
-                <elementReference>NomeDoProcesso</elementReference>
+                <elementReference>NomeProcesso</elementReference>
             </value>
         </inputAssignments>
     </subflows>
@@ -769,14 +794,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>2</scale>
     </variables>
     <variables>
-        <name>NomeDoProcesso</name>
+        <name>NomeProcesso</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>NovaMensalidade</name>
+        <name>NovoValorMensal</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -830,7 +855,15 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <scale>0</scale>
     </variables>
     <variables>
-        <name>ValorAtualDaAssinatura</name>
+        <name>ValorMensal</name>
+        <dataType>Currency</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>ValorTotal</name>
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
