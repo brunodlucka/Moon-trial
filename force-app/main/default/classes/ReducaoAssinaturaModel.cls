@@ -23,5 +23,12 @@ global with sharing class ReducaoAssinaturaModel {
 
     @AuraEnabled
     public Decimal novoValorMensal { get; set; }
+    
+    @AuraEnabled
+    public Decimal valorMensal { get; set; }
+    
+    @AuraEnabled
+    public Decimal valorTotal { get; set; }
+
 
 }

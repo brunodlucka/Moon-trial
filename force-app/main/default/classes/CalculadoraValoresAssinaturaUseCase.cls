@@ -8,6 +8,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected SBQQ__Subscription__c assinatura;
     protected Integer diariasAlteradas;
     protected Resultado resultado {get; protected set;}
+    protected AssinaturaVindiCallout.ProductItem productItem;
 
     protected FaturaVindiCallout faturaCallOut;
     protected SubscriptionRepository subscriptionRepo;
@@ -43,6 +44,22 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
 
     protected virtual void calcularNovaMensalidadeTotal() {}
 
+    protected void calcularValorTotal(){
+        Decimal descontoTotal = this.productItem.calcularDescontoTotalAssinatura();
+        Decimal valorMensalDiaria = valorMensalDiaria();
+        Integer ciclosRestantes = this.productItem.cycles - this.productItem.uses;
+        this.resultado.valorTotal = diariasContratadas() * valorMensalDiaria * ciclosRestantes - descontoTotal;
+    }
+
+    protected void calcularValorMensal(){
+        Decimal descontoMensal = this.productItem.calcularDescontoMensalAssinatura();
+        Decimal valorMensalDiaria = this.productItem.pricing_schema.price;
+        this.resultado.valorMensal = (diariasContratadas() * valorMensalDiaria) - descontoMensal;
+    }
+
+    protected Decimal valorMensalDiaria(){
+        return this.productItem.pricing_schema.price;
+    }
     protected void calcularNovoValorTotal() {
         this.resultado.novoValorTotal = this.resultado.novaMensalidade * (this.resultado.totalCiclos - this.resultado.cicloAtual);
     }
@@ -122,6 +139,8 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal multaNaoCompensatoria {get;set;}
         public Decimal multaPermanenciaMinima {get;set;}
         public Decimal credito {get;set;}
+        public Decimal valorTotal {get;set;}
+        public Decimal valorMensal {get;set;}
         public Decimal novaMensalidade {get;set;}
         public Decimal novoValorTotal {get;set;}
         public Integer totalCiclos {get; set;}

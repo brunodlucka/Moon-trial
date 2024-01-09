@@ -1,14 +1,15 @@
 public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssinaturaUseCase {
 
-    public CalculadoraReducaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Integer diariasAlteradas, Integer totalCiclos, Integer cicloAtual) {
+    public CalculadoraReducaoAssinaturaUseCase(SBQQ__Subscription__c assinatura, Integer diariasAlteradas, AssinaturaVindiCallout.ProductItem productItem) {
         this.assinatura = assinatura;
         this.diariasAlteradas = diariasAlteradas;
         this.isentarMultaNaoCompensatoria = false;
         this.isentarMultaPermanenciaMinima = false;
-        this.resultado = new Resultado(totalCiclos, cicloAtual);
+        this.resultado = new Resultado(productItem.cycles, productItem.uses);
         this.faturaCallOut = new FaturaVindiCallout();
         this.fatura = new Fatura();
-        atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
+        this.productItem = productItem;
+        atualizaCicloAtualETotalMigracao(assinatura, productItem.uses);
     }
 
     public override Resultado calcular() {
@@ -23,7 +24,8 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         if(this.isentarMultaPermanenciaMinima) {
             this.resultado.multaPermanenciaMinima = 0;
         }
-
+        calcularValorMensal();
+        calcularValorTotal();
         calcularCredito();
         calcularNovaMensalidadeTotal();
         calcularNovoValorTotal();
@@ -37,11 +39,10 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     protected override void calcularNovaMensalidadeTotal() {
         system.debug('RESULTADO:' + resultado);
 
-        this.resultado.novaMensalidade = ((diariasContratadas() - this.diariasAlteradas) * valorDiariaMensal())
-        +
-        ((this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima) / (this.resultado.totalCiclos - this.resultado.cicloAtual))
-        -
+        this.resultado.novaMensalidade = ((diariasContratadas() - this.diariasAlteradas) * valorMensalDiaria()) +
+        ((this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima) / (this.resultado.totalCiclos - this.resultado.cicloAtual)) -
         (this.resultado.credito / (this.resultado.totalCiclos - this.resultado.cicloAtual));
+        
         system.debug('Nova Mensalidade:' + resultado.novaMensalidade.format());
     }
 }

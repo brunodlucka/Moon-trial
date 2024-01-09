@@ -391,18 +391,37 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
   }
 
   public class ProductItem {
-    public Integer product_id { get; set; }
-    public Integer cycles { get; set; }
-    public Integer uses { get; set; }
-    public Integer quantity { get; set; }
-    public PricingSchema pricing_schema { get; set; }
-    public List<Discount> discounts { get; set; }
-    public Integer subscription_id { get; set; }
     public Integer id { get; set; }
+    public Integer uses { get; set; }
     public String status { get; set; }
+    public Integer cycles { get; set; }
     public Product product {get; set; }
+    public Integer quantity { get; set; }
+    public Integer product_id { get; set; }
+    public Integer subscription_id { get; set; }
+    public List<Discount> discounts { get; set; }
+    public PricingSchema pricing_schema { get; set; }
+
+    public Decimal calcularDescontoTotalAssinatura(){
+        Decimal descontoTotal = 0;
+
+        for(Discount desconto : discounts) {
+          Decimal valor = 0;
+
+          if(desconto.porValor()) {
+            System.debug('passei aqui');
+            valor = desconto.amount * (Decimal) desconto.cycles;
+          }else if(desconto.porPercentual()) {
+            valor = desconto.calcularValorDoPercentual(valorPlano()) * (Decimal) desconto.cycles;
+          }
+
+          descontoTotal += valor;
+        }
+        System.debug('descontoTotal ==> ' + descontoTotal);
+        return descontoTotal;
+    }
       
-    public Decimal valorTotalDesconto() {
+    public Decimal calcularDescontoMensalAssinatura() {
         Decimal descontoTotal = 0;
 
         for(Discount desconto : discounts) {
@@ -424,7 +443,7 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
       return pricing_schema.price * quantity;
     }
 
-    public Decimal valorLiquido() {return (valorPlano() - valorTotalDesconto()).setScale(2);}
+    public Decimal valorLiquido() {return (valorPlano() - calcularDescontoMensalAssinatura()).setScale(2);}
   }
 
   public class Product {
