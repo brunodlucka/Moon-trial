@@ -2,13 +2,11 @@ public class MarcarReservaOmnibeesFacade {
 
     private MarcarReservaOmnibeesCallout marcarReservaCallout;
     private DisponibilidadeHoteisOmnibeesCallout obterDisponibilidadeDeHoteisCallout;
-    private ObterReservaOmnibeesCallout obterReservaCallOut;
 
     public MarcarReservaOmnibeesFacade(MarcarReservaOmnibeesCallout marcarReservaCallout, DisponibilidadeHoteisOmnibeesCallout obterDisponibilidadeDeHoteisCallout)
     {
         this.marcarReservaCallout = marcarReservaCallout;
         this.obterDisponibilidadeDeHoteisCallout = obterDisponibilidadeDeHoteisCallout;
-        this.obterReservaCallOut = new ObterReservaOmnibeesCallout();
     }
 
     private DisponibilidadeHoteisOmnibeesCallout.HotelAvailResponse enviarRequisicaoDeDisponibilidadeDeHoteis(MarcarReservaOmnibeesFacadeInput entrada) 
@@ -40,26 +38,12 @@ public class MarcarReservaOmnibeesFacade {
 
             List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
 
-            Decimal valorDaReservaDisponibilidade = 0;
-            for (QuartoTarifadoOmnibees qt : entrada.obterQuartosTarifados()) {
-                for (OmnibeesData.RoomStay rs : roomStays) {
-                    for (OmnibeesData.RoomRate rr : rs.RoomRates) {
-                        if (rr.obterRoomId() == qt.obterIdDoQuarto() && rr.obterRatePlanId() == qt.obterIdDaTarifa()) {
-                            valorDaReservaDisponibilidade += rr.getTotalAfterTax();
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
-                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
-            }
-
             RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
             List<MarcarReservaOmnibeesCallout.QuartoParaReserva> quartosParaReserva = new List<MarcarReservaOmnibeesCallout.QuartoParaReserva>();
             List<ItemDeResgateOutput> lstItemResgate = new List<ItemDeResgateOutput>();
+
+            Decimal valorDaReservaDisponibilidade = 0;
 
             for(QuartoTarifadoOmnibees quartoTarifado : entrada.obterQuartosTarifados()) {
                 Integer idDaTarifa = quartoTarifado.obterIdDaTarifa();
@@ -77,6 +61,13 @@ public class MarcarReservaOmnibeesFacade {
                     idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH
                 );
 
+                Decimal fatorCambio = 1;
+            
+                if(ratePlan.CurrencyCode != null) {	
+                    fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(ratePlan.CurrencyCode)).Cambio__c;
+                }
+
+                valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
                     throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');
@@ -130,6 +121,10 @@ public class MarcarReservaOmnibeesFacade {
                 quartosParaReserva.add(quartoParaReserva);
             }
 
+            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
+                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
+            }
+
             Integer moeda;
 
             for(MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva : quartosParaReserva) {
@@ -157,55 +152,33 @@ public class MarcarReservaOmnibeesFacade {
                 throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de marcação de reserva');
             }
 
-            if(!respostaDeMarcacaoDeReserva.sucesso()) {
+            if(!respostaDeMarcacaoDeReserva.sucesso() && respostaDeMarcacaoDeReserva.obterNumeroDaReserva() == null) {
                 throw new MarcarReservaOmnibeesFacadeException('A requisição de marcação de reserva não foi bem sucedida');
             }
 
             MarcarReservaOmnibeesFacadeOutput saida = new MarcarReservaOmnibeesFacadeOutput();
 
             saida.definirNumeroDaReserva(respostaDeMarcacaoDeReserva.obterNumeroDaReserva());
-
-            /***********************************************/
-            /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-            /***********************************************/
-
-            //DEFECT 2432863 - Daniel Fehnle 
-            ObterReservaOmnibeesCallout.GetBookingsResponse obterReservaResponse = obterReservaCallOut.obter(respostaDeMarcacaoDeReserva.obterNumeroDaReserva());
-
             saida.definirDataCancelamentoGratis(dataCancelamentoGratis);
             saida.definirDataDeCheckIn(entrada.dataDeCheckIn);
             saida.definirDataDeCheckOut(entrada.dataDeCheckOut);
-            //Fim DEFECT 2432863 - Daniel Fehnle 
 
-            //DEFECT 2433700 - Daniel Fehnle
             Decimal fatorCambio = 1;
             
-            if(moeda != null)
-            {	
+            if(moeda != null) {	
                 fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(moeda)).Cambio__c;
             }
+
             Decimal valorFinal = respostaDeMarcacaoDeReserva.obterValor() * fatorCambio;
             saida.definirValor(valorFinal);
             saida.definirFatorCambio(fatorCambio);
-
-            //Fim DEFECT 2433700 - Daniel Fehnle 
-
-            //Alinhado com os Funcionais que este ponto ficará comentado - Daniel Fehnle 01/09/2022
-            // saida.definirValorDaReserva(roomStaysWrapper.obterValorDaReserva());
-
             saida.definirCodigoHotel(entrada.obterCodigoDoHotel());
-
             saida.definirListaItemResgate(lstItemResgate);
-
-            /***********************************************/
-            /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-            /***********************************************/
 
             return saida;
         } finally {
             obterDisponibilidadeDeHoteisCallout.salvarLog();
             marcarReservaCallout.salvarLog();
-            obterReservaCallOut.salvarLog();
         }
     }
     
