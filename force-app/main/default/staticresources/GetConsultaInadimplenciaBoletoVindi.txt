@@ -1,39 +1,131 @@
-
 {
-  "charges": [
-    {
-      "updated_at": "2023-01-24T16:00:53.000-03:00",
-      "status": "pending",
-      "print_url": "https://sandbox-app.vindi.com.br/customer/charges/8950138?b=9226921&m=6236&t=4ae29b23-8a48-48c6-b7de-7a3cefb2fb67",
-      "payment_method_code": null,
-      "payment_method": {
-        "type": "PaymentMethod::BankSlip",
-        "public_name": "Boleto banc�rio",
-        "name": "Boleto Banc�rio",
-        "id": "6236",
-        "code": "bank_slip"
-      },
-      "paid_at": null,
-      "last_transaction": {
-        "gateway_response_fields": {
-          "typable_barcode": "34191.75009 00133.071118 11111.160005 7 92420000099650"
-        }
-      },
-      "installments": 1,
-      "id": "8950138",
-      "due_at": "2023-01-27T02:59:59.000Z",
-      "customer": {
-        "name": "Review Sprint 1 - Teste 1",
-        "id": 1640431,
-        "email": "teste15@test.com.br"
-      },
-      "created_at": "2023-01-24T16:00:53.000-03:00",
-      "bill": {
-        "id": 9226921
-      },
-      "attempt_count": 0,
-      "amount": "996.5"
-    }
-  ]
+   "bills":[
+      {
+         "id":12012071,
+         "code":null,
+         "amount":"193.4",
+         "installments":1,
+         "status":"pending",
+         "seen_at":null,
+         "billing_at":null,
+         "due_at":"2023-12-26T23:59:59.000-03:00",
+         "url":"https://sandbox-app.vindi.com.br/customer/bills/12012071?token=e4eb4d70-6cd5-4f95-b70e-223842932f1e",
+         "created_at":"2023-12-27T11:53:35.000-03:00",
+         "updated_at":"2023-12-27T11:54:26.000-03:00",
+         "bill_items":[
+            {
+               "id":20026399,
+               "amount":"193.4",
+               "quantity":4,
+               "pricing_range_id":null,
+               "description":null,
+               "pricing_schema":{
+                  "id":857400,
+                  "short_format":"R$ 48,35 / unidade",
+                  "price":"48.35",
+                  "minimum_price":null,
+                  "schema_type":"per_unit",
+                  "pricing_ranges":[
+                     
+                  ],
+                  "created_at":"2023-12-27T11:53:17.000-03:00"
+               },
+               "product":{
+                  "id":172750,
+                  "name":"Ideal Duplo",
+                  "code":null
+               },
+               "product_item":{
+                  "id":1214363,
+                  "product":{
+                     "id":172750,
+                     "name":"Ideal Duplo",
+                     "code":null
+                  }
+               },
+               "discount":null
+            }
+         ],
+         "charges":[
+            {
+               "id":11627723,
+               "amount":"193.4",
+               "status":"pending",
+               "due_at":"2023-12-26T23:59:59.000-03:00",
+               "paid_at":null,
+               "installments":1,
+               "attempt_count":0,
+               "next_attempt":null,
+               "print_url":"https://sandbox-app.vindi.com.br/customer/charges/11627723?b=12012071&m=6236&t=e4eb4d70-6cd5-4f95-b70e-223842932f1e",
+               "created_at":"2023-12-27T11:53:36.000-03:00",
+               "updated_at":"2023-12-27T11:54:26.000-03:00",
+               "last_transaction":{
+                  "id":13582608,
+                  "transaction_type":"charge",
+                  "status":"waiting",
+                  "amount":"193.4",
+                  "installments":null,
+                  "gateway_message":null,
+                  "gateway_response_code":null,
+                  "gateway_authorization":"",
+                  "gateway_transaction_id":"2230",
+                  "gateway_response_fields":{
+                     "barcode":"34191957700000199201750000223081111111116000",
+                     "typable_barcode":"34191.75009 00223.081118 11111.160005 1 95770000019920"
+                  },
+                  "fraud_detector_score":null,
+                  "fraud_detector_status":null,
+                  "fraud_detector_id":null,
+                  "created_at":"2023-12-27T11:53:36.000-03:00",
+                  "gateway":null,
+                  "payment_profile":null
+               },
+               "payment_method":{
+                  "id":6236,
+                  "public_name":"Boleto bancário",
+                  "name":"Boleto Bancário",
+                  "code":"bank_slip",
+                  "type":"PaymentMethod::BankSlip"
+               }
+            }
+         ],
+         "bill_affiliates":[
+            
+         ],
+         "customer":{
+            "id":1852164,
+            "name":"Teste de Inadimplência",
+            "email":"raul_porto@sandvik.com",
+            "code":null
+         },
+         "period":{
+            "id":12039517,
+            "billing_at":"2023-12-27T00:00:00.000-03:00",
+            "cycle":1,
+            "start_at":"2023-12-27T00:00:00.000-03:00",
+            "end_at":"2024-01-26T23:59:59.000-03:00",
+            "duration":2678399
+         },
+         "subscription":{
+            "id":878487,
+            "code":null,
+            "plan":{
+               "id":63984,
+               "name":"Montreal Viagens",
+               "code":null
+            },
+            "customer":{
+               "id":1852164,
+               "name":"Teste de Inadimplência",
+               "email":"raul_porto@sandvik.com",
+               "code":null
+            }
+         },
+         "metadata":{
+            
+         },
+         "payment_profile":null,
+         "payment_condition":null
+      }
+   ]
 }
-  

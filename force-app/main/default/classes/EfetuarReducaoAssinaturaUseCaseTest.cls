@@ -170,7 +170,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura('566857');
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto('172758');
 
-        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(sub, 4, productItem.cycles, productItem.uses);
+        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(sub, 4, productItem);
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
 
         CalculoValoresAssinaturaController.FlowOutputs output = new CalculoValoresAssinaturaController.FlowOutputs();
@@ -282,7 +282,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura('566857');
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto('172758');
 
-        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(subNaoRenovavel, 4, productItem.cycles, productItem.uses);
+        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(subNaoRenovavel, 4, productItem);
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
 
         CalculoValoresAssinaturaController.FlowOutputs output = new CalculoValoresAssinaturaController.FlowOutputs();
@@ -354,7 +354,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         AssinaturaVindiCallout.SubscriptionResponse response = assinaturaCallout.obterAssinatura('566857');
         AssinaturaVindiCallout.ProductItem productItem = response.subscription.obterProduto('172758');
         
-        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(sub, 4, productItem.cycles, productItem.uses);
+        CalculadoraValoresAssinaturaUseCase calculadora = new CalculadoraReducaoAssinaturaUseCase(sub, 4, productItem);
         calculadora.isentarMultaPermanenciaMinima();
         calculadora.isentarMultaNaoCompensatoria();
         CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();

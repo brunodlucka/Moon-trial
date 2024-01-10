@@ -1,0 +1,207 @@
+{
+   "bills":[
+      {
+         "id":258012413,
+         "code":null,
+         "amount":"935.75",
+         "installments":1,
+         "status":"pending",
+         "seen_at":null,
+         "billing_at":null,
+         "due_at":"2023-12-27T23:59:59.000-03:00",
+         "url":"https://app.vindi.com.br/customer/bills/258012413?token=3d5aac90-8a80-464e-abd3-a85d5aaa72e2",
+         "created_at":"2023-12-27T00:58:27.000-03:00",
+         "updated_at":"2023-12-27T00:58:28.000-03:00",
+         "bill_items":[
+            {
+               "id":321637619,
+               "amount":"344.75",
+               "quantity":7,
+               "pricing_range_id":null,
+               "description":null,
+               "pricing_schema":{
+                  "id":31088561,
+                  "short_format":"R$ 49,25 / diária-mês",
+                  "price":"49.25",
+                  "minimum_price":null,
+                  "schema_type":"per_unit",
+                  "pricing_ranges":[
+                     
+                  ],
+                  "created_at":"2023-02-08T21:04:55.000-03:00"
+               },
+               "product":{
+                  "id":1010764,
+                  "name":"Ideal Duplo",
+                  "code":null
+               },
+               "product_item":{
+                  "id":36304477,
+                  "product":{
+                     "id":1010764,
+                     "name":"Ideal Duplo",
+                     "code":null
+                  }
+               },
+               "discount":null
+            },
+            {
+               "id":321637620,
+               "amount":"591.0",
+               "quantity":3,
+               "pricing_range_id":null,
+               "description":null,
+               "pricing_schema":{
+                  "id":43142855,
+                  "short_format":"R$ 197,00 / diária-mês",
+                  "price":"197.0",
+                  "minimum_price":null,
+                  "schema_type":"per_unit",
+                  "pricing_ranges":[
+                     
+                  ],
+                  "created_at":"2023-12-05T05:54:39.000-03:00"
+               },
+               "product":{
+                  "id":1010764,
+                  "name":"Ideal Duplo",
+                  "code":null
+               },
+               "product_item":{
+                  "id":52030736,
+                  "product":{
+                     "id":1010764,
+                     "name":"Ideal Duplo",
+                     "code":null
+                  }
+               },
+               "discount":null
+            }
+         ],
+         "charges":[
+            {
+               "id":272759823,
+               "amount":"935.75",
+               "status":"processing",
+               "due_at":"2023-12-27T23:59:59.000-03:00",
+               "paid_at":null,
+               "installments":1,
+               "attempt_count":1,
+               "next_attempt":null,
+               "print_url":null,
+               "created_at":"2023-12-27T00:58:27.000-03:00",
+               "updated_at":"2023-12-27T00:58:27.000-03:00",
+               "last_transaction":{
+                  "id":503311068,
+                  "transaction_type":"charge",
+                  "status":"processing",
+                  "amount":"935.75",
+                  "installments":null,
+                  "gateway_message":null,
+                  "gateway_response_code":null,
+                  "gateway_authorization":"",
+                  "gateway_transaction_id":"18379",
+                  "gateway_response_fields":null,
+                  "fraud_detector_score":null,
+                  "fraud_detector_status":null,
+                  "fraud_detector_id":null,
+                  "created_at":"2023-12-27T00:58:28.000-03:00",
+                  "gateway":{
+                     "id":53935,
+                     "connector":null
+                  },
+                  "payment_profile":{
+                     "id":84502080,
+                     "holder_name":"JOSE ROBERTO MONTEIRO BOTELHO",
+                     "registry_code":"63103508115",
+                     "bank_branch":"8615",
+                     "bank_account":"49595-2",
+                     "card_expiration":null,
+                     "allow_as_fallback":null,
+                     "card_number_first_six":null,
+                     "card_number_last_four":null,
+                     "renewed_card":{
+                        "card_number_last_four":null,
+                        "card_expiration":null
+                     },
+                     "card_renewed_at":null,
+                     "token":null,
+                     "created_at":"2023-07-31T20:26:13.000-03:00",
+                     "payment_company":{
+                        "id":5,
+                        "name":"Itaú",
+                        "code":"itau"
+                     }
+                  }
+               },
+               "payment_method":{
+                  "id":55025,
+                  "public_name":"Débito em conta",
+                  "name":"Débito em conta Itau",
+                  "code":"bank_debit_itau",
+                  "type":"PaymentMethod::BankDebit"
+               }
+            }
+         ],
+         "bill_affiliates":[
+            
+         ],
+         "customer":{
+            "id":1283328,
+            "name":"TESTE CLIENTE INADIMPLENTE",
+            "email":"teste_inadimplente@gmail.com",
+            "code":null
+         },
+         "period":{
+            "id":152840108,
+            "billing_at":"2023-12-27T00:00:00.000-03:00",
+            "cycle":13,
+            "start_at":"2023-12-27T00:00:00.000-03:00",
+            "end_at":"2024-01-26T23:59:59.000-03:00",
+            "duration":2678399
+         },
+         "subscription":{
+            "id":26353752,
+            "code":null,
+            "plan":{
+               "id":284998,
+               "name":"Montreal Viagens (Mensal)",
+               "code":null
+            },
+            "customer":{
+               "id":1283328,
+               "name":"José Roberto Monteiro Botelho",
+               "email":"jrmbote@gmail.com",
+               "code":null
+            }
+         },
+         "metadata":{
+            
+         },
+         "payment_profile":{
+            "id":84502080,
+            "holder_name":"TESTE CLIENTE INADIMPLENTE",
+            "registry_code":"34234234523",
+            "bank_branch":"8614",
+            "bank_account":"49315-5",
+            "card_expiration":null,
+            "allow_as_fallback":null,
+            "card_number_first_six":null,
+            "card_number_last_four":null,
+            "renewed_card":{
+               "card_number_last_four":null,
+               "card_expiration":null
+            },
+            "card_renewed_at":null,
+            "token":null,
+            "created_at":"2023-07-31T20:26:13.000-03:00",
+            "payment_company":{
+               "id":5,
+               "name":"Itaú",
+               "code":"itau"
+            }
+         },
+         "payment_condition":null
+      }
+   ]
+}

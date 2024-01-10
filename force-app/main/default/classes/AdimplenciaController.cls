@@ -11,7 +11,7 @@ global class AdimplenciaController {
                 return new Falha('O parâmetro `conta` está nulo ou vazio.');
             }
             
-            ControleAdimplenciaVindiUseCase controleAdimplenciaVindiUseCase = new ControleAdimplenciaVindiUseCase();
+            ControleAdimplenciaVindiUseCase controleAdimplenciaVindiUseCase = new ControleAdimplenciaVindiUseCase(DateTime.now());
             
             Boolean adimplente = controleAdimplenciaVindiUseCase.consultarPeloIdDaConta(idDaConta);
             

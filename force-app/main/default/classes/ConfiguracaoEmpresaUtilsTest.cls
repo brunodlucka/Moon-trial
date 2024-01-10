@@ -37,7 +37,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'DiasParaConsultarCheckOutReserva' => '1',
             'ISOCountry' => 'BRA',
             'CodigoOptanteBradesco' => '271187',
-            'DiasParaConsultaBoleto' => '30'
+            'DiasParaConsultaBoleto' => '30',
+            'ConsultaHorasCompensacaoBancaria' => '48'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -83,6 +84,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.assertEquals(105, ConfiguracaoEmpresaUtils.obterTempoDoLimiteVencimentoDaFaturaMaisAntiga());
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto());
+        System.assertEquals(48, ConfiguracaoEmpresaUtils.obterHorasParaCompensacaoBancaria());
         System.assertEquals('naoresponda@empresa.com.br', ConfiguracaoEmpresaUtils.obterRemetente());
         System.assertEquals('[Montreal Viagens] Segunda via de boleto', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeBoletos());
         System.assertEquals('[Montreal Viagens] Extrato financeiro', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeExtratoFinanceiro());

@@ -249,4 +249,31 @@ private class CSUtilsTest {
 		CSUtils.sendEmail(new List<String>{'test@test.com'}, 'test', 'test message');
 	}
 
+	static testMethod void oTimeGTMDeveSerIgualSeSubtrairOTimeZoneDoUserInfo() {
+
+		TimeZone tz = UserInfo.getTimeZone();
+
+		DateTime dataEmUTC = Datetime.newInstance(2023,1,1);
+
+		Long expectedTime = dataEmUTC.getTime() + tz.getOffset(dataEmUTC);
+
+		DateTime currentTime = CSUtils.offsetToLocalDateTime(dataEmUTC);
+
+		Assert.areEqual(expectedTime, currentTime.getTime());
+
+	}
+	static testMethod void oTimeGTMDeveSerIgualSeSubtrairOTimeZoneDeFiji() {
+
+		TimeZone tz =TimeZone.getTimeZone('Pacific/Fiji');
+
+		DateTime dataEmUTC = Datetime.newInstance(2023,1,1);
+
+		Long expectedTime = dataEmUTC.getTime() + tz.getOffset(dataEmUTC);
+
+		DateTime currentTime = CSUtils.offsetToLocalDateTime(dataEmUTC, tz);
+
+		Assert.areEqual(expectedTime, currentTime.getTime());
+
+	}
+
 }

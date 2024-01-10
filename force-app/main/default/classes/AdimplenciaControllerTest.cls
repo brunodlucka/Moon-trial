@@ -1,10 +1,13 @@
 @isTest
 public class AdimplenciaControllerTest {
+
+    private static String CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS = 'GetConsultaAdimplenciaVindi';
+    private static String CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO = 'GetConsultaInadimplenciaCartaoCredito';
+
     private static void inserirParametroConsultaCobrancaVindi () {
         Request_Parameters__c request = new Request_Parameters__c();
-
-        request.Name = 'ConsultaCobrancaVindi';
-        request.Endpoint__c = '/charges/';
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -25,7 +28,7 @@ public class AdimplenciaControllerTest {
     private static void falsificarRespostaDoCalloutComoAdimplencia () {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         
-        mock.setStaticResource('GetConsultaAdimplenciaVindi');
+        mock.setStaticResource(CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS);
         mock.setStatusCode(200);
         
         Test.setMock(HttpCalloutMock.class, mock);
@@ -34,7 +37,7 @@ public class AdimplenciaControllerTest {
     private static void falsificarRespostaDoCalloutComoInadimplencia () {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         
-        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStaticResource(CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO);
         mock.setStatusCode(200);
         
         Test.setMock(HttpCalloutMock.class, mock);
