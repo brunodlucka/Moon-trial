@@ -38,26 +38,12 @@ public class MarcarReservaOmnibeesFacade {
 
             List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
 
-            Decimal valorDaReservaDisponibilidade = 0;
-            for (QuartoTarifadoOmnibees qt : entrada.obterQuartosTarifados()) {
-                for (OmnibeesData.RoomStay rs : roomStays) {
-                    for (OmnibeesData.RoomRate rr : rs.RoomRates) {
-                        if (rr.obterRoomId() == qt.obterIdDoQuarto() && rr.obterRatePlanId() == qt.obterIdDaTarifa()) {
-                            valorDaReservaDisponibilidade += rr.getTotalAfterTax();
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
-                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
-            }
-
             RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
             List<MarcarReservaOmnibeesCallout.QuartoParaReserva> quartosParaReserva = new List<MarcarReservaOmnibeesCallout.QuartoParaReserva>();
             List<ItemDeResgateOutput> lstItemResgate = new List<ItemDeResgateOutput>();
+
+            Decimal valorDaReservaDisponibilidade = 0;
 
             for(QuartoTarifadoOmnibees quartoTarifado : entrada.obterQuartosTarifados()) {
                 Integer idDaTarifa = quartoTarifado.obterIdDaTarifa();
@@ -75,6 +61,13 @@ public class MarcarReservaOmnibeesFacade {
                     idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH
                 );
 
+                Decimal fatorCambio = 1;
+            
+                if(ratePlan.CurrencyCode != null) {	
+                    fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(ratePlan.CurrencyCode)).Cambio__c;
+                }
+
+                valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
                     throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');
@@ -126,6 +119,10 @@ public class MarcarReservaOmnibeesFacade {
                 quartoParaReserva.definirRoomType(roomType);
 
                 quartosParaReserva.add(quartoParaReserva);
+            }
+
+            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
+                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
             }
 
             Integer moeda;

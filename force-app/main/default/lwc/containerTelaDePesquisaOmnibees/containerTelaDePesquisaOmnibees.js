@@ -97,7 +97,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     navegarPara(crumbSelecionado) {
         if(crumbSelecionado === CRUMB_MARCAR_RESERVA_NAME){
             this.definirTela(TELA_INICIAL);
-            limparGrupoDeFiltros();
+            this.limparGrupoDeFiltros();
             this.removeCrumb(this.crumbNavigation.findIndex(crumb => crumb.name === CRUMB_LISTAGEM_HOTEIS_NAME));
         }
         if(crumbSelecionado === CRUMB_LISTAGEM_HOTEIS_NAME){
