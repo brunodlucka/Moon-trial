@@ -14,6 +14,8 @@
 		<members>FaturaVindiCallout</members>
 		<members>FaturaVindiCalloutTest</members>
 		<members>FaturaVindiCalloutBuilderTest</members>
+		<members>AplicarDescontoAssinaturaVindiUCaseTest</members>
+		<members>CalculoValoresAssinaturaControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
