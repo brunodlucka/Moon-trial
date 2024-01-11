@@ -4,7 +4,7 @@
     <decisions>
         <name>CotacaoAprovada</name>
         <label>Cotacão Aprovada?</label>
-        <locationX>622</locationX>
+        <locationX>446</locationX>
         <locationY>539</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -47,7 +47,7 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado</label>
-        <locationX>402</locationX>
+        <locationX>248</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>CotacaoAprovada</targetReference>
@@ -64,7 +64,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Tipo_da_cotacao_e_nulo</targetReference>
+                <targetReference>Cotacao_Subflow_Atualizar_Oportunidade</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -72,7 +72,7 @@
     <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>710</locationX>
+        <locationX>545</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -91,32 +91,10 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <decisions>
-        <name>Tipo_da_cotacao_e_nulo</name>
-        <label>Tipo da cotação é nulo?</label>
-        <locationX>182</locationX>
-        <locationY>539</locationY>
-        <defaultConnector>
-            <targetReference>Subflow_Atualizar_dados_de_envio</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>e_nulo</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.SBQQ__Type__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Cotacao_Subflow_Atualizar_o_tipo</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <description>27/09/21 - Gabriel Oliveira
+    <description>09/01/24 - Heitor Bresola
+Removido Subflows para atualizar templetes da cotação 
+
+27/09/21 - Gabriel Oliveira
 Fluxo disparado na ação de criação ou atualização do Objeto Cotação (SBQQ__Quote__c)
 18/10/21 - Iago Silva
 Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__EmailTemplateId__c</description>
@@ -143,7 +121,7 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>584</locationX>
+        <locationX>419</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_Habilitado</targetReference>
@@ -154,38 +132,22 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </start>
     <status>Active</status>
     <subflows>
-        <name>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Cotacao_Criada</name>
-        <label>Cotação - Subflow - Atualizar Fase da Oportunidade Para Cotação Criada</label>
-        <locationX>182</locationX>
-        <locationY>947</locationY>
-        <flowName>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</flowName>
-        <inputAssignments>
-            <name>idCotacao</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Cotacao_Subflow_Atualizar_o_tipo</name>
-        <label>Cotação - Subflow - Atualizar o tipo</label>
+        <name>Cotacao_Subflow_Atualizar_Oportunidade</name>
+        <label>Cotação - Subflow - Atualizar Oportunidade</label>
         <locationX>50</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Subflow_Atualizar_dados_de_envio</targetReference>
-        </connector>
-        <flowName>Cotacao_Subflow_Atualizar_o_tipo</flowName>
+        <locationY>539</locationY>
+        <flowName>Cotacao_Subflow_Atualizar_Oportunidade</flowName>
         <inputAssignments>
-            <name>Id_da_conta</name>
+            <name>RecordCotacao</name>
             <value>
-                <elementReference>$Record.SBQQ__Account__r.Id</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <subflows>
         <name>Enviar_Link_da_Pagina_de_Aceite</name>
         <label>Enviar Link da Página de Aceite</label>
-        <locationX>490</locationX>
+        <locationX>314</locationX>
         <locationY>647</locationY>
         <flowName>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</flowName>
         <inputAssignments>
@@ -195,28 +157,4 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
             </value>
         </inputAssignments>
     </subflows>
-    <subflows>
-        <description>Atualiza os campos responsávei pelo envio do email de cotação.</description>
-        <name>Subflow_Atualizar_dados_de_envio</name>
-        <label>Subflow - Atualizar dados de envio</label>
-        <locationX>182</locationX>
-        <locationY>839</locationY>
-        <connector>
-            <targetReference>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Cotacao_Criada</targetReference>
-        </connector>
-        <flowName>Cota_o_Subflow_Atualizar_dados_de_envio</flowName>
-        <inputAssignments>
-            <name>Cotacao</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <variables>
-        <name>Id_cotacao</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>true</isOutput>
-    </variables>
 </Flow>
