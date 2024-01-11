@@ -4,7 +4,7 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
     private static Integer billIdSeed = 258076228;
     private List<BillExtensionBuilder> billsItems;
 
-    public static void setupMockInitializer(String empresaValue) {
+    public static void setupMockInitializer() {
         
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ConsultaFaturaVindi';
@@ -16,10 +16,7 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
 
         insert request;
 
-        Empresa__c empresa = new Empresa__c();
-        empresa.Name = 'ConsultaHorasCompensacaoBancaria';
-        empresa.Valor__c = empresaValue;
-        insert empresa;
+       
 
     }
 
