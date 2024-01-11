@@ -484,7 +484,7 @@ public class MarcarReservaOmnibeesCallout {
         }
 
         public String obterNumeroDaReserva () {
-            return HotelReservationsType.HotelReservations[0].UniqueID.ID;
+            return HotelReservationsType?.HotelReservations[0]?.UniqueID?.ID;
         }
 
         /***********************************************/
