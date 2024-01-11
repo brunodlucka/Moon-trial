@@ -1,46 +1,19 @@
 @isTest
 public class AdimplenciaControllerTest {
 
-    private static String CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS = 'GetConsultaAdimplenciaVindi';
-    private static String CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO = 'GetConsultaInadimplenciaCartaoCredito';
+    private static void inserirParametrosEmpresa () {
+        Empresa__c consultaAdimplenciaDias = new Empresa__c();
 
-    private static void inserirParametroConsultaCobrancaVindi () {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ConsultaFaturaVindi';
-        request.Endpoint__c = '/bills';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';
-        request.TimeOut__c = 20000;
-        request.Named_Credential__c = 'Vindi';
+        consultaAdimplenciaDias.Name = 'ConsultaAdimplenciaDias';
+        consultaAdimplenciaDias.Valor__c = '3';
 
-        insert request;
-    }
+        insert consultaAdimplenciaDias;
 
-    private static void inserirParametroConsultaAdimplenciaDias () {
-        Empresa__c empresa = new Empresa__c();
-
-        empresa.Name = 'ConsultaAdimplenciaDias';
-        empresa.Valor__c = '3';
-
-        insert empresa;
-    }
-    
-    private static void falsificarRespostaDoCalloutComoAdimplencia () {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         
-        mock.setStaticResource(CONSULTA_FATURAS_SEM_COBRANCAS_ABERTAS);
-        mock.setStatusCode(200);
-        
-        Test.setMock(HttpCalloutMock.class, mock);
-    }
-    
-    private static void falsificarRespostaDoCalloutComoInadimplencia () {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        
-        mock.setStaticResource(CONSULTA_FATURAS_ABERTAS_CARTAO_CREDITO);
-        mock.setStatusCode(200);
-        
-        Test.setMock(HttpCalloutMock.class, mock);
+        Empresa__c consultaHorasCompensacaoBancaria = new Empresa__c();
+        consultaHorasCompensacaoBancaria.Name = 'ConsultaHorasCompensacaoBancaria';
+        consultaHorasCompensacaoBancaria.Valor__c = '48';
+        insert consultaHorasCompensacaoBancaria;
     }
     
     private static void falsificarRespostaDoCalloutComoErro () {
@@ -90,18 +63,37 @@ public class AdimplenciaControllerTest {
     
     @testSetup
     private static void setup () {
-        inserirParametroConsultaCobrancaVindi();
-        inserirParametroConsultaAdimplenciaDias();
+
+        FaturaVindiCalloutBuilderTest.setupMockInitializer();
+        Account conta = TestUtils.criarConta(true);
+        conta.Id_Vindi__c = '1283328';
+        conta.Name = 'Cliente Teste';
+        update conta;
+
+        inserirParametrosEmpresa();
     }
   
     @isTest
     public static void deveObterAdimplente () {
-        Account conta = criarConta('1260087');
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        insert conta;
-        
-        falsificarRespostaDoCalloutComoAdimplencia();
-        
+        Datetime dataOndeClienteEstaAdimplente = ((Datetime)Date.today().addDays(2))
+        .addSeconds(-1);
+
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataOndeClienteEstaAdimplente)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
+
         definirRequisicaoAtual(criarRequisicaoComIdDaConta(conta.Id));
         
         Test.startTest();
@@ -115,12 +107,26 @@ public class AdimplenciaControllerTest {
     
     @isTest
     public static void deveObterInadimplente () {
-        Account conta = criarConta('1260087');
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        insert conta;
-        
-        falsificarRespostaDoCalloutComoInadimplencia();
-        
+        Datetime dataForaPrazoCompensacao = ((Datetime)Date.today())
+        .addDays(3)
+        .addSeconds(-1);
+
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
+            .hasDueAt(dataForaPrazoCompensacao)
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
+
         definirRequisicaoAtual(criarRequisicaoComIdDaConta(conta.Id));
         
         Test.startTest();

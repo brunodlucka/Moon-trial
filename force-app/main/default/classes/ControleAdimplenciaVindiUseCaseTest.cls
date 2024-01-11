@@ -5,7 +5,13 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
     @TestSetup
     public static void criarDados() {
-        FaturaVindiCalloutBuilderTest.setupMockInitializer(HORAS_COMPENSACAO_BANCARIA.toString());
+        FaturaVindiCalloutBuilderTest.setupMockInitializer();
+
+        Empresa__c empresa = new Empresa__c();
+        empresa.Name = 'ConsultaHorasCompensacaoBancaria';
+        empresa.Valor__c = HORAS_COMPENSACAO_BANCARIA.toString();
+        insert empresa;
+
         Account conta = TestUtils.criarConta(true);
         conta.Id_Vindi__c = '1283328';
         conta.Name = 'Cliente Teste';
