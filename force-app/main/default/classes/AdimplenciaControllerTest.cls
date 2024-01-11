@@ -110,7 +110,7 @@ public class AdimplenciaControllerTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
         Datetime dataForaPrazoCompensacao = ((Datetime)Date.today())
-        .addDays(3)
+        .addDays(-3)
         .addSeconds(-1);
 
         FaturaVindiCalloutBuilderTest.declare()
@@ -154,9 +154,9 @@ public class AdimplenciaControllerTest {
 
     @isTest
     public static void deveObterRespostaDeErroQuandoIdDaVindForNulo () {        
-        Account conta = criarConta(null);
-
-        insert conta;
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Vindi__c = null;
+        update conta;
 
         definirRequisicaoAtual(criarRequisicaoComIdDaConta(conta.Id));
         definirRespostaAtual(criarResposta());
@@ -172,9 +172,7 @@ public class AdimplenciaControllerTest {
     
     @isTest
     public static void deveObterRespostaDeErroQuandoCalloutDerErro () {
-        Account conta = criarConta('1260087');
-
-        insert conta;
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
         
         falsificarRespostaDoCalloutComoErro();
         

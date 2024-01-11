@@ -31,7 +31,7 @@ public class ControleAdimplenciaVindiUseCase {
         if (resposta.bills?.size() == 0) {return ADIMPLENTE;}
         // Optei por manter essa regra aqui, mesmo tentado a trazer ela pra dentro do FaturaVindiCallout.BillResponse 
         
-       resposta.bills.sort(new AscBillExtensionComparator());
+        resposta.bills.sort(new AscBillExtensionComparator());
         
         for(FaturaVindiCallout.BillExtension fatura : resposta.bills) {
             if(atendeuRequisitosParaSerConsideradoInadimplente(fatura)) {
