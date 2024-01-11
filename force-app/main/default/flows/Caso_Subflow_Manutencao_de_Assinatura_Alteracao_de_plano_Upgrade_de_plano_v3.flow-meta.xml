@@ -3,7 +3,7 @@
     <actionCalls>
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>782</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
@@ -47,6 +47,7 @@
                 <elementReference>Obter_pricebook_entry_do_plano_selecionado.UnitPrice</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>CalculoValoresAssinaturaController</nameSegment>
         <outputParameters>
             <assignToReference>cicloAtual</assignToReference>
             <name>cicloAtual</name>
@@ -87,12 +88,13 @@
             <assignToReference>totalCiclos</assignToReference>
             <name>totalCiclos</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
         <name>Adicionar_Id_da_assinatura_a_colecao</name>
         <label>Adicionar Id da assinatura à coleção</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>Colecao_de_Ids_de_assinaturas</assignToReference>
@@ -108,7 +110,7 @@
     <assignments>
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -124,7 +126,7 @@
     <assignments>
         <name>Atribuir_Assinatura_upgrade</name>
         <label>Atribuir &quot;Assinatura upgrade&quot;</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>1214</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -153,6 +155,13 @@
         <dataType>String</dataType>
     </choices>
     <constants>
+        <name>cons_NomeDoProcesso</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Upgrade de plano</stringValue>
+        </value>
+    </constants>
+    <constants>
         <name>Operacao_de_upgrade_de_plano</name>
         <dataType>String</dataType>
         <value>
@@ -162,7 +171,7 @@
     <decisions>
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1106</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_upgrade</targetReference>
@@ -187,24 +196,24 @@
     <decisions>
         <name>Existe_oportunidade_de_upgrade_em_aberto</name>
         <label>Existe oportunidade de upgrade em aberto?</label>
-        <locationX>248</locationX>
+        <locationX>380</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Obter_assinatura</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>SimExisteOppUpgradeEmAberto</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>RecordOppUpgrade.Id</leftValueReference>
+                <leftValueReference>Obter_oportunidade_em_aberto</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Tela_Erro_oportunidade_de_upgrade_em_aberto</targetReference>
+                <targetReference>Atualizar_caso_para_finalizado</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -212,7 +221,7 @@
     <decisions>
         <name>Limite_de_credito_suficiente</name>
         <label>Limite de crédito suficiente?</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>2486</locationY>
         <defaultConnector>
             <targetReference>Tela_Solicitacao_de_upgrade_criada_com_sucesso</targetReference>
@@ -234,7 +243,9 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>29/05/2023 - Rafaela Silva
+    <description>08/01/2024 - Heitor Bresola 
+Ajuste nas condições para obter oportunidades em aberto.
+29/05/2023 - Rafaela Silva
 Manutenção de assinaturas - Identificação de ativos cancelados temporariamente</description>
     <environments>Default</environments>
     <formulas>
@@ -263,7 +274,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <formulas>
         <name>oppUpgradePlanoAbertoLink</name>
         <dataType>String</dataType>
-        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; {!RecordOppUpgrade.Id}</expression>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &quot;/services&quot;, {!$Api.Partner_Server_URL_260})) &amp; {!Obter_oportunidade_em_aberto.Id}</expression>
     </formulas>
     <formulas>
         <name>totalCiclosNovoPlano</name>
@@ -336,7 +347,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordCreates>
         <name>Criar_cotacao</name>
         <label>Criar cotação</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>2054</locationY>
         <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
         <connector>
@@ -404,7 +415,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordCreates>
         <name>Criar_linha_de_cotacao</name>
         <label>Criar linha de cotação</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>2162</locationY>
         <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
         <connector>
@@ -472,7 +483,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordCreates>
         <name>Criar_oportunidade</name>
         <label>Criar oportunidade</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1946</locationY>
         <assignRecordIdToReference>Id_da_oportunidade_criada</assignRecordIdToReference>
         <connector>
@@ -564,7 +575,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordDeletes>
         <name>Excluir_cotacao</name>
         <label>Excluir cotação</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>2486</locationY>
         <connector>
             <targetReference>Excluir_oportunidade_1</targetReference>
@@ -582,7 +593,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordDeletes>
         <name>Excluir_Cotacao_1</name>
         <label>Excluir Cotação</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>2378</locationY>
         <connector>
             <targetReference>Excluir_Oportunidade_0</targetReference>
@@ -600,7 +611,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordDeletes>
         <name>Excluir_Oportunidade</name>
         <label>Excluir Oportunidade</label>
-        <locationX>1370</locationX>
+        <locationX>1634</locationX>
         <locationY>2270</locationY>
         <filterLogic>and</filterLogic>
         <filters>
@@ -615,7 +626,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordDeletes>
         <name>Excluir_Oportunidade_0</name>
         <label>Excluir Oportunidade</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>2486</locationY>
         <filterLogic>and</filterLogic>
         <filters>
@@ -630,7 +641,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordDeletes>
         <name>Excluir_oportunidade_1</name>
         <label>Excluir oportunidade</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>2594</locationY>
         <filterLogic>and</filterLogic>
         <filters>
@@ -645,7 +656,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>Obter_assinatura</name>
         <label>Obter assinatura</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -666,7 +677,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>Obter_conta</name>
         <label>Obter conta</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1514</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -687,7 +698,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>Obter_contato_principal</name>
         <label>Obter contato principal</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1622</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -715,7 +726,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>Obter_oportunidade_de_adesao</name>
         <label>Obter oportunidade de adesão</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1730</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -741,29 +752,15 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Obter_oportunidade_de_upgrade_em_aberto</name>
-        <label>Obter oportunidade de upgrade em aberto</label>
-        <locationX>248</locationX>
+        <name>Obter_oportunidade_em_aberto</name>
+        <label>Obter oportunidade em aberto</label>
+        <locationX>380</locationX>
         <locationY>134</locationY>
-        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existe_oportunidade_de_upgrade_em_aberto</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
-        <filters>
-            <field>Assinatura_para_Upgrade__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_assinatura</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Tipo_da_Oportunidade__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Upgrade de Plano</stringValue>
-            </value>
-        </filters>
         <filters>
             <field>StageName</field>
             <operator>NotEqualTo</operator>
@@ -778,15 +775,21 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                 <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>RecordAssinatura.SBQQ__Account__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Opportunity</object>
-        <outputReference>RecordOppUpgrade</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>Assinatura_para_Upgrade__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1838</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -817,7 +820,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>Obter_pricebook_entry_do_plano_selecionado</name>
         <label>Obter pricebook entry do plano selecionado</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -839,7 +842,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Atualizar_caso_para_finalizado</name>
         <label>Atualizar caso para finalizado</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>Tela_Erro_oportunidade_de_upgrade_em_aberto</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -851,7 +860,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <inputAssignments>
             <field>Description</field>
             <value>
-                <stringValue>Caso finalizado pois já havia uma oportunidade de upgrade de plano em aberto para a assinatura [{!RecordOppUpgrade.Assinatura_para_Upgrade__r.Name}]</stringValue>
+                <stringValue>Caso finalizado pois já havia uma oportunidade em aberto.</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -865,7 +874,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordUpdates>
         <name>Atualizar_cotacao</name>
         <label>Atualizar cotação</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>2270</locationY>
         <connector>
             <targetReference>Atualizar_status_do_caso_para_Finalizado</targetReference>
@@ -892,7 +901,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordUpdates>
         <name>Atualizar_status_do_caso_para_Finalizado</name>
         <label>Atualizar status do caso para &quot;Finalizado&quot;</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>2378</locationY>
         <connector>
             <targetReference>Limite_de_credito_suficiente</targetReference>
@@ -916,7 +925,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Confirmar_upgrade</name>
         <label>Confirmar upgrade</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -937,7 +946,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>890</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1088,7 +1097,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_ao_adicionar_produtos</name>
         <label>Erro ao adicionar produtos</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>2270</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1108,7 +1117,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_ao_atualizar_cotacao</name>
         <label>Erro ao atualizar cotação</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1128,7 +1137,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_ao_criar_cotacao</name>
         <label>Erro ao criar cotação</label>
-        <locationX>1370</locationX>
+        <locationX>1634</locationX>
         <locationY>2162</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1148,7 +1157,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_ao_criar_oportunidade</name>
         <label>Erro ao criar oportunidade</label>
-        <locationX>1634</locationX>
+        <locationX>1898</locationX>
         <locationY>2054</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1165,7 +1174,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Erro_ao_obter_catalogo_de_precos</name>
         <label>Erro ao obter catálogo de preços</label>
-        <locationX>1898</locationX>
+        <locationX>2162</locationX>
         <locationY>1946</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1183,16 +1192,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <name>Tela_Erro_oportunidade_de_upgrade_em_aberto</name>
         <label>Erro oportunidade de upgrade em aberto</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
-        <connector>
-            <targetReference>Atualizar_caso_para_finalizado</targetReference>
-        </connector>
         <fields>
             <name>MsgErroOportunidadeUpgradeEmAberto</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com o upgrade de plano, pois já existe uma oportunidade de upgrade em aberto para a assinatura selecionada. &lt;/span&gt;&lt;a href=&quot;{!oppUpgradePlanoAbertoLink}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt; para acessar a oportunidade em aberto.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Não será possível prosseguir com o upgrade de plano, pois já existe uma oportunidade em aberto. &lt;/span&gt;&lt;a href=&quot;{!oppUpgradePlanoAbertoLink}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;color: rgb(255, 0, 0);&quot;&gt;&lt;strong&gt;&lt;u&gt;Clique aqui&lt;/u&gt;&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt; para acessar a oportunidade em aberto.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
@@ -1202,7 +1208,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1229,7 +1235,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_upgrade</name>
         <label>Indique a quantidade de diárias que sofrerão upgrade</label>
-        <locationX>446</locationX>
+        <locationX>710</locationX>
         <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1295,7 +1301,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Solicitacao_de_upgrade_criada_com_sucesso</name>
         <label>Solicitação de upgrade criada com sucesso</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>2594</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1312,7 +1318,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Upgrade_concluido_com_sucesso</name>
         <label>Upgrade concluído com sucesso</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>2594</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -1327,13 +1333,38 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>122</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_oportunidade_de_upgrade_em_aberto</targetReference>
+            <targetReference>Obter_oportunidade_em_aberto</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</name>
+        <label>Caso - Subflow - Manutenção de Assinatura - Alteração de plano - Upgrade de plano v3</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Id_da_conta</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeDoProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>assetId</name>
         <dataType>String</dataType>
@@ -1395,6 +1426,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     </variables>
     <variables>
         <name>Id_da_assinatura</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Id_da_conta</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
@@ -1501,6 +1539,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isInput>true</isInput>
         <isOutput>true</isOutput>
         <scale>2</scale>
+    </variables>
+    <variables>
+        <name>RecordAssinatura</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
     </variables>
     <variables>
         <name>RecordOppUpgrade</name>
