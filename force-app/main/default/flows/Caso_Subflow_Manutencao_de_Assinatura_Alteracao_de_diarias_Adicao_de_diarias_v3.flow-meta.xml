@@ -598,7 +598,27 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         <faultConnector>
             <targetReference>Caso_Subflow_Manutenao_de_Assinatura_Altera_o_de_diarias_Adicao_de_diarias_v3</targetReference>
         </faultConnector>
-        <inputReference>Obter_caso</inputReference>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_caso.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Caso finalizado pois já havia uma oportunidade em aberto.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Finalizado</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
     </recordUpdates>
     <recordUpdates>
         <name>Atualizar_status_da_cotacao</name>
