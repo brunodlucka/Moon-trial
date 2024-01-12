@@ -249,6 +249,14 @@ Subflow utilizado para atualizar o tipo da cotação quando criada, conforme o t
         </inputAssignments>
     </subflows>
     <variables>
+        <name>cotacao</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Quote__c</objectType>
+    </variables>
+    <variables>
         <name>Id_da_conta</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
