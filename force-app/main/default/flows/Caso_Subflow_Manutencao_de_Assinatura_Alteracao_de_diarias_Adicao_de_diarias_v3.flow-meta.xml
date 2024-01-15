@@ -504,9 +504,16 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
         </filters>
         <filters>
             <field>StageName</field>
-            <operator>EqualTo</operator>
+            <operator>NotEqualTo</operator>
             <value>
-                <stringValue>Análise de Crédito</stringValue>
+                <stringValue>Fechado Ganho</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -599,6 +606,12 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                 <elementReference>Obter_caso.Id</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Caso finalizado pois já havia uma oportunidade em aberto.</stringValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Status</field>
             <value>
@@ -1110,7 +1123,7 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
             <targetReference>Obter_conta</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <subflows>
         <name>Caso_Subflow_Manutenao_de_Assinatura_Altera_o_de_diarias_Adicao_de_diarias_v3</name>
         <label>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Adição de diárias v3</label>

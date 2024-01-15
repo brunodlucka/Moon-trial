@@ -69,7 +69,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Subflow_Upgrade_de_plano</targetReference>
+                <targetReference>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</targetReference>
             </connector>
             <label>Adimplente</label>
         </rules>
@@ -498,11 +498,11 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção do pro
     </start>
     <status>Active</status>
     <subflows>
-        <name>Subflow_Downgrade_de_plano</name>
-        <label>Subflow - Downgrade de plano</label>
-        <locationX>578</locationX>
-        <locationY>1598</locationY>
-        <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</flowName>
+        <name>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</name>
+        <label>Caso - Subflow - Manutenção de Assinatura - Alteração de plano - Upgrade de plano v3</label>
+        <locationX>50</locationX>
+        <locationY>1706</locationY>
+        <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</flowName>
         <inputAssignments>
             <name>Id_da_assinatura</name>
             <value>
@@ -521,14 +521,20 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção do pro
                 <elementReference>Id_do_pricebook_entry_selecionado</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <name>RecordAssinatura</name>
+            <value>
+                <elementReference>Obter_assinatura</elementReference>
+            </value>
+        </inputAssignments>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </subflows>
     <subflows>
-        <name>Subflow_Upgrade_de_plano</name>
-        <label>Subflow - Upgrade de plano</label>
-        <locationX>50</locationX>
-        <locationY>1706</locationY>
-        <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Upgrade_de_plano_v3</flowName>
+        <name>Subflow_Downgrade_de_plano</name>
+        <label>Subflow - Downgrade de plano</label>
+        <locationX>578</locationX>
+        <locationY>1598</locationY>
+        <flowName>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</flowName>
         <inputAssignments>
             <name>Id_da_assinatura</name>
             <value>

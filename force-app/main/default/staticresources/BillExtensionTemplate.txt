@@ -1,7 +1,5 @@
 {
-   "bills":[
-      {
-         "id":12012071,
+         "id":0,
          "code":null,
          "amount":"193.4",
          "installments":1,
@@ -94,14 +92,14 @@
          ],
          "customer":{
             "id":1852164,
-            "name":"Teste de Inadimplência",
-            "email":"raul_porto@sandvik.com",
+            "name":"Cliente de Teste",
+            "email":"cliente.teste@viagensmontreal.com.br",
             "code":null
          },
          "period":{
             "id":12039517,
             "billing_at":"2023-12-27T00:00:00.000-03:00",
-            "cycle":1,
+            "cycle": 1,
             "start_at":"2023-12-27T00:00:00.000-03:00",
             "end_at":"2024-01-26T23:59:59.000-03:00",
             "duration":2678399
@@ -127,5 +125,3 @@
          "payment_profile":null,
          "payment_condition":null
       }
-   ]
-}

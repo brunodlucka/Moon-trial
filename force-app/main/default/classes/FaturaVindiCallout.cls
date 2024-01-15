@@ -150,7 +150,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
-        String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc';
+        String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled';
 
         String consultaUrl = String.format(url, new String[] { customerVindiId });
         
@@ -265,7 +265,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         public Charge getOriginalCharge() {
 
-            if(charges.size() == 0) return null;
+            if(charges == null || charges.size() == 0) return null;
 
             return charges.get(0);
         }

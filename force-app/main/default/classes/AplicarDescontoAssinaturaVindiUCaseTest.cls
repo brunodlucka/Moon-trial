@@ -158,7 +158,7 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         StaticResourceCalloutMock mockGetBills = new StaticResourceCalloutMock();
         mockGetBills.setStaticResource('GetBillsResource');
         mockGetBills.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/bills?query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mockGetBills);
+        multiMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&per_page=50', mockGetBills);
 
         StaticResourceCalloutMock mockDeleteBill = new StaticResourceCalloutMock();
         mockDeleteBill.setStaticResource('DeleteBillResource');

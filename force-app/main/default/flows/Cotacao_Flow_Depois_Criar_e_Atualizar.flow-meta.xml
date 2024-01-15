@@ -64,7 +64,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Cotacao_Subflow_Atualizar_o_tipo</targetReference>
+                <targetReference>Cotacao_Subflow_Atualizar_Oportunidade</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -91,7 +91,10 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>27/09/21 - Gabriel Oliveira
+    <description>09/01/24 - Heitor Bresola
+Removido Subflows para atualizar templetes da cotação 
+
+27/09/21 - Gabriel Oliveira
 Fluxo disparado na ação de criação ou atualização do Objeto Cotação (SBQQ__Quote__c)
 18/10/21 - Iago Silva
 Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__EmailTemplateId__c</description>
@@ -129,31 +132,15 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </start>
     <status>Active</status>
     <subflows>
-        <name>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Cotacao_Criada</name>
-        <label>Cotação - Subflow - Atualizar Fase da Oportunidade Para Cotação Criada</label>
-        <locationX>50</locationX>
-        <locationY>755</locationY>
-        <flowName>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</flowName>
-        <inputAssignments>
-            <name>idCotacao</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Cotacao_Subflow_Atualizar_o_tipo</name>
-        <label>Cotação - Subflow - Atualizar o tipo</label>
+        <name>Cotacao_Subflow_Atualizar_Oportunidade</name>
+        <label>Cotação - Subflow - Atualizar Oportunidade</label>
         <locationX>50</locationX>
         <locationY>539</locationY>
-        <connector>
-            <targetReference>Subflow_Atualizar_dados_de_envio</targetReference>
-        </connector>
-        <flowName>Cotacao_Subflow_Atualizar_o_tipo</flowName>
+        <flowName>Cotacao_Subflow_Atualizar_Oportunidade</flowName>
         <inputAssignments>
-            <name>Id_da_conta</name>
+            <name>RecordCotacao</name>
             <value>
-                <elementReference>$Record.SBQQ__Account__r.Id</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
@@ -167,23 +154,6 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
             <name>recordId</name>
             <value>
                 <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <description>Atualiza os campos responsávei pelo envio do email de cotação.</description>
-        <name>Subflow_Atualizar_dados_de_envio</name>
-        <label>Subflow - Atualizar dados de envio</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Cotacao_Criada</targetReference>
-        </connector>
-        <flowName>Cota_o_Subflow_Atualizar_dados_de_envio</flowName>
-        <inputAssignments>
-            <name>Cotacao</name>
-            <value>
-                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
