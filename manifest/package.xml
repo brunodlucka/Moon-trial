@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdimplenciaController</members>
-		<members>AdimplenciaControllerTest</members>
-		<members>AvisoInadimplenciaController</members>
-		<members>AvisoInadimplenciaControllerTest</members>
-		<members>CSUtils</members>
-		<members>CSUtilsTest</members>
-		<members>ConfiguracaoEmpresaUtils</members>
-		<members>ConfiguracaoEmpresaUtilsTest</members>
-		<members>ControleAdimplenciaVindiUseCase</members>
-		<members>ControleAdimplenciaVindiUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>FaturaVindiCalloutBuilderTest</members>
-		<members>AplicarDescontoAssinaturaVindiUCaseTest</members>
-		<members>CalculoValoresAssinaturaControllerTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>BillExtensionTemplate</members>
-		<name>StaticResource</name>
+		<members>Account-Layout de página - Conta - Backoffice</members>
+		<name>Layout</name>
 	</types>
 	<version>58.0</version>
 </Package>
