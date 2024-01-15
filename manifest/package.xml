@@ -2,6 +2,7 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>Account.Cliente_migrado__c</members>
+		<members>SBQQ__Subscription__c.Assinatura_renovada__c</members>
 		<members>SBQQ__Subscription__c.SBQQ__Account__c</members>
 		<name>CustomField</name>
 	</types>
