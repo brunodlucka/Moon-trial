@@ -346,7 +346,6 @@ global class AssinaturaVindiCalloutTest {
     @isTest
     static void obterProductItemsTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetProductItemSubscriptionResource');
         mock.setHeader('Total', '100');

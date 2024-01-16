@@ -154,7 +154,6 @@
          Test.startTest();
          List<CalculoValoresAssinaturaController.FlowOutputs> flowOutputs = CalculoValoresAssinaturaController.calcular(listFlowInputs);
          Test.stopTest();
- 
          System.assert(flowOutputs != null);
          System.assert(flowOutputs.size() > 0);
          System.assert(flowOutputs[0] != null);

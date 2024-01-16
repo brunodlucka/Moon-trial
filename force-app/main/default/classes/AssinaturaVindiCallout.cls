@@ -4,7 +4,7 @@
  * @Data: 29/09/2021 
  */
 
-public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
+ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
   Log log;
 
   public AssinaturaVindiCallout() {

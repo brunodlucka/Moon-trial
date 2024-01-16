@@ -24,6 +24,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         if(this.isentarMultaPermanenciaMinima) {
             this.resultado.multaPermanenciaMinima = 0;
         }
+        
         calcularValorMensal();
         calcularValorTotal();
         calcularCredito();

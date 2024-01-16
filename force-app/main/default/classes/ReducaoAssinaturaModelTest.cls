@@ -3,6 +3,7 @@ public class ReducaoAssinaturaModelTest {
 
     @isTest
     public static void criarInstanciaDoModeloTest() {
+        
         Test.startTest();
         ReducaoAssinaturaModel model = new ReducaoAssinaturaModel();
         model.assinatura = new SBQQ__Subscription__c();

@@ -196,7 +196,7 @@
 
         @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
         public Boolean possuifaturasEmAberto;
-        // específico cancelamento
+        // específico cancelamento 
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
             this.cicloAtual = resultado.cicloAtual;
