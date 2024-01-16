@@ -409,7 +409,6 @@
           Decimal valor = 0;
 
           if(desconto.porValor()) {
-            System.debug('passei aqui');
             valor = desconto.amount * (Decimal) desconto.cycles;
           }else if(desconto.porPercentual()) {
             valor = desconto.calcularValorDoPercentual(valorPlano()) * (Decimal) desconto.cycles;
@@ -417,7 +416,6 @@
 
           descontoTotal += valor;
         }
-        System.debug('descontoTotal ==> ' + descontoTotal);
         return descontoTotal;
     }
       
