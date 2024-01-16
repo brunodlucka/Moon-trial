@@ -54,7 +54,7 @@ global without sharing class CalculoValoresAssinaturaController {
                 calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, flowInputs.diasAlterados, productItem.cycles, productItem.uses, flowInputs.valorProdutoUpgrade);
             }
 
-            if (flowInputs.isentarMultaPermanenciaMinima) { 
+            if (flowInputs.isentarMultaPermanenciaMinima) {
                 calculadora.isentarMultaPermanenciaMinima(); 
             }
             
