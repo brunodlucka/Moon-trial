@@ -9,6 +9,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected Integer diariasAlteradas;
     protected Resultado resultado {get; protected set;}
     protected AssinaturaVindiCallout.ProductItem productItem;
+
     protected FaturaVindiCallout faturaCallOut;
     protected SubscriptionRepository subscriptionRepo;
 

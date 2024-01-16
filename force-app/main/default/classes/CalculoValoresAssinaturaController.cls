@@ -5,8 +5,7 @@
  * @Data: 10/03/2022
  */
 
-global without sharing class CalculoValoresAssinaturaController {
-
+ global without sharing class CalculoValoresAssinaturaController {
     private static final String REDUCAO = 'REDUCAO';
     private static final String DOWNGRADE = 'DOWNGRADE';
     private static final String UPGRADE = 'UPGRADE';
@@ -55,7 +54,7 @@ global without sharing class CalculoValoresAssinaturaController {
                 calculadora = new CalculadoraUpgradeAssinaturaUseCase(assinatura, flowInputs.diasAlterados, productItem.cycles, productItem.uses, flowInputs.valorProdutoUpgrade);
             }
 
-            if (flowInputs.isentarMultaPermanenciaMinima) {
+            if (flowInputs.isentarMultaPermanenciaMinima) { 
                 calculadora.isentarMultaPermanenciaMinima(); 
             }
             
@@ -75,7 +74,6 @@ global without sharing class CalculoValoresAssinaturaController {
             flowOutputsList.add(flowOutputs);
 
             assinaturaCallout.salvarLogs(null);
-            
         } catch (Exception e) {
             Log log = new Log();
             log.excecaoSemSalvar(e);

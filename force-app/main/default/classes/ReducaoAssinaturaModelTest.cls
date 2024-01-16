@@ -16,6 +16,7 @@ public class ReducaoAssinaturaModelTest {
         model.valorMensal = 0.00;
         model.valorTotal = 0.00;
         Test.stopTest();
+
         Assert.isNotNull(model);
         Assert.isNotNull(model.assinatura);
         Assert.isNotNull(model.novaQuantidadeDeDiariasContratadas);

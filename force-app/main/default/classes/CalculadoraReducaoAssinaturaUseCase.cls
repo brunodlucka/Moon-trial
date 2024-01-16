@@ -29,7 +29,6 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         calcularCredito();
         calcularNovaMensalidadeTotal();
         calcularNovoValorTotal();
-        
         return this.resultado;
     }
 

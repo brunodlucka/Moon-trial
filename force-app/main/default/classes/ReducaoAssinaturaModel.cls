@@ -30,4 +30,5 @@ global with sharing class ReducaoAssinaturaModel {
     @AuraEnabled
     public Decimal valorTotal { get; set; }
 
+
 }

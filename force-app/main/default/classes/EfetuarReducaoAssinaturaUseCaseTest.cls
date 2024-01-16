@@ -409,6 +409,7 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
                     dados = true;
             }
         }
+
         System.debug('dsadas'+logs[0]);
         System.assert(asOnHold);
         System.assert(asApproved);
