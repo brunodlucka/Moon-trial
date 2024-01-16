@@ -120,7 +120,6 @@ public class CalculoValoresAssinaturaControllerTest {
 
     @isTest
     public static void chamarCalculoUpgradeTest() {
-        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Product2 produto = [SELECT Id, Name, IdVindi__c FROM Product2 LIMIT 1];

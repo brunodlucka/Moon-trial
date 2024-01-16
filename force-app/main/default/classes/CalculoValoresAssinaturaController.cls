@@ -6,6 +6,7 @@
  */
 
 global without sharing class CalculoValoresAssinaturaController {
+
     private static final String REDUCAO = 'REDUCAO';
     private static final String DOWNGRADE = 'DOWNGRADE';
     private static final String UPGRADE = 'UPGRADE';
@@ -74,6 +75,7 @@ global without sharing class CalculoValoresAssinaturaController {
             flowOutputsList.add(flowOutputs);
 
             assinaturaCallout.salvarLogs(null);
+            
         } catch (Exception e) {
             Log log = new Log();
             log.excecaoSemSalvar(e);
