@@ -5,7 +5,7 @@
  * @Data: 10/03/2022
  */
 
-global without sharing class CalculoValoresAssinaturaController {
+ global without sharing class CalculoValoresAssinaturaController {
     private static final String REDUCAO = 'REDUCAO';
     private static final String DOWNGRADE = 'DOWNGRADE';
     private static final String UPGRADE = 'UPGRADE';
@@ -196,7 +196,7 @@ global without sharing class CalculoValoresAssinaturaController {
 
         @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
         public Boolean possuifaturasEmAberto;
-        // específico cancelamento
+        // específico cancelamento 
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
             this.cicloAtual = resultado.cicloAtual;
