@@ -6,6 +6,7 @@ public class EfetuarDescontoRetencaoUseCaseTest {
 
     @TestSetup 
     static void setup(){
+        
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 

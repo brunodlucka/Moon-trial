@@ -24,6 +24,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         if(this.isentarMultaPermanenciaMinima) {
             this.resultado.multaPermanenciaMinima = 0;
         }
+        
         calcularValorMensal();
         calcularValorTotal();
         calcularCredito();
@@ -37,12 +38,10 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
     }
 
     protected override void calcularNovaMensalidadeTotal() {
-        system.debug('RESULTADO:' + resultado);
 
         this.resultado.novaMensalidade = ((diariasContratadas() - this.diariasAlteradas) * valorMensalDiaria()) +
         ((this.resultado.multaNaoCompensatoria + this.resultado.multaPermanenciaMinima) / (this.resultado.totalCiclos - this.resultado.cicloAtual)) -
         (this.resultado.credito / (this.resultado.totalCiclos - this.resultado.cicloAtual));
         
-        system.debug('Nova Mensalidade:' + resultado.novaMensalidade.format());
     }
 }

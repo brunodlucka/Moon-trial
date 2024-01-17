@@ -4,7 +4,7 @@
  * @Data: 29/09/2021 
  */
 
-public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
+ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
   Log log;
 
   public AssinaturaVindiCallout() {
@@ -409,7 +409,6 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
           Decimal valor = 0;
 
           if(desconto.porValor()) {
-            System.debug('passei aqui');
             valor = desconto.amount * (Decimal) desconto.cycles;
           }else if(desconto.porPercentual()) {
             valor = desconto.calcularValorDoPercentual(valorPlano()) * (Decimal) desconto.cycles;
@@ -417,7 +416,6 @@ public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParc
 
           descontoTotal += valor;
         }
-        System.debug('descontoTotal ==> ' + descontoTotal);
         return descontoTotal;
     }
       
