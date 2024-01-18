@@ -16,8 +16,6 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
 
         insert request;
 
-       
-
     }
 
 
@@ -257,7 +255,7 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
 
             FaturaVindiCallout.BillExtension billExtension =  (FaturaVindiCallout.BillExtension)JSON.deserialize(body, FaturaVindiCallout.BillExtension.class);
             
-            billExtension.id = billId.toString();
+            billExtension.id =  String.valueOf(billId);
             billExtension.status = status;
             billExtension.created_at = createAt;
             billExtension.due_at = dueAt;
@@ -366,7 +364,7 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
         public FaturaVindiCallout.Charge build() {
             FaturaVindiCallout.Charge charge = new FaturaVindiCallout.Charge();
 
-            charge.id = chargeId.toString();
+            charge.id = String.valueOf(chargeId);
             charge.status = status;
             charge.due_at = dueAt;
             charge.amount = amount;
@@ -427,8 +425,8 @@ global class FaturaVindiCalloutBuilderTest implements HttpCalloutMock {
 
             FaturaVindiCallout.Period period = new FaturaVindiCallout.Period();
 
-            period.id = this.id.toString();
-            period.cycle = this.cycle.toString();
+            period.id = String.valueOf(this.id);
+            period.cycle = String.valueOf(this.cycle);
             period.billing_at = this.billingAt;
             period.start_at = this.startAt;
             period.end_at = this.endAt;
