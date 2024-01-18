@@ -1,25 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>CalculadoraReducaoAssinaturaUseCase</members>
-		<members>CalculadoraValoresAssinaturaUseCase</members>
-		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
-		<members>CalculoValoresAssinaturaController</members>
-		<members>CalculoValoresAssinaturaControllerTest</members>
-		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
-		<members>ReducaoAssinaturaModel</members>
-		<members>ReducaoAssinaturaModelTest</members>
+		<members>ClienteSAPCallout</members>
+		<members>ClienteSAPCalloutTest</members>
+		<members>StringUtils</members>
+		<members>StringUtilsTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>telaDadosNovaContratacao</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
