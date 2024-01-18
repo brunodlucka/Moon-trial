@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account.Cliente_migrado__c</members>
-		<members>SBQQ__Subscription__c.Assinatura_renovada__c</members>
-		<members>SBQQ__Subscription__c.SBQQ__Account__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Account-Layout de página - Conta - Backoffice</members>
-		<name>Layout</name>
+		<members>ClienteSAPCallout</members>
+		<members>ClienteSAPCalloutTest</members>
+		<members>StringUtils</members>
+		<members>StringUtilsTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>58.0</version>
 </Package>
