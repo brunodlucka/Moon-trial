@@ -9,7 +9,7 @@ public class ControleAdimplenciaVindiUseCaseTest {
 
         Empresa__c empresa = new Empresa__c();
         empresa.Name = 'ConsultaHorasCompensacaoBancaria';
-        empresa.Valor__c = HORAS_COMPENSACAO_BANCARIA.toString();
+        empresa.Valor__c = String.valueOf(ControleAdimplenciaVindiUseCaseTest.HORAS_COMPENSACAO_BANCARIA);
         insert empresa;
 
         Account conta = TestUtils.criarConta(true);
