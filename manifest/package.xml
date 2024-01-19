@@ -48,6 +48,8 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>lnkPortalManutencaoAssinatura</members>
+		<members>msgRedirecionarTelaManutencaoAssinatura</members>
 		<members>txtCabecalho1UpgradeDetalhes</members>
 		<members>txtCabecalho2UpgradeDetalhes</members>
 		<members>txtCabecalho3UpgradeDetalhes</members>
