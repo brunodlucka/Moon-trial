@@ -36,6 +36,31 @@ public class AtualizarStageNameOptUseCaseTest {
         opt.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         update opt;
 
+        Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
+        produtoAtual.IdVindi__c = '172758';
+        insert produtoAtual;
+
+        PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
+        insert pbeAntigo;
+
+        SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacao, produtoAtual, pbeAntigo, 7);
+        quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
+        insert quoteLineAntigo;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
+        contratoFilho.Id_Assinatura_SAP__c =  '999999';
+        insert contratoFilho;
+
+        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
+        assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
+        assinaturaAtual.DiariasUtilizadas__c = 0;
+        insert assinaturaAtual;
+
+        opt.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
+        update opt;
+
         Request_Parameters__c request = new Request_Parameters__c ();
         request.Name = 'AdicionarProdutoNaAssinaturaVindi';
         request.Endpoint__c = '/product_items';
