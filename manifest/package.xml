@@ -11,6 +11,8 @@
 		<members>CalculadoraValoresAssinaturaUseCase</members>
 		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
 		<members>CalculoValoresAssinaturaControllerTest</members>
+		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
+		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
 		<members>LogTipo</members>
 		<members>LogTipoTest</members>
 		<members>OpportunityPickListsValues</members>

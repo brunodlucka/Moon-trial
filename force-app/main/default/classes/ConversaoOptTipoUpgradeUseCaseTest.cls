@@ -19,6 +19,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         System.runAs(currentUser) {
             Account conta = TestUtils.criarConta(false);
             conta.Id_Assinatura_Vindi__c = '1234';
+            conta.Type = AccountPickListsValues.CLIENTE;
             insert conta;
     
             Contact contato = TestUtils.criarContato(conta, true);
@@ -206,5 +207,18 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         System.assertEquals(1,cartasDeCredito.size());
         System.assertEquals(1,resgates.size());
         System.assertEquals(1,resgatesDeCredito.size());
+    }
+
+    @isTest
+    public static void deveFalharConversaoDeOportunidadeDoTipoUpgradeTest() {
+        Opportunity oportunidadeUpgrade = [SELECT Id, StageName, Origem_da_Oportunidade__c FROM Opportunity WHERE Tipo_da_Oportunidade__c =: OpportunityPickListsValues.UPGRADE_PLANO];
+        Test.startTest();
+        oportunidadeUpgrade.StageName = OpportunityPickListsValues.FECHADOGANHO;
+        oportunidadeUpgrade.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
+        update oportunidadeUpgrade;
+        Test.stopTest();
+
+        oportunidadeUpgrade = [SELECT Id, StageName FROM Opportunity WHERE Tipo_da_Oportunidade__c =: OpportunityPickListsValues.UPGRADE_PLANO];
+        System.assertEquals(oportunidadeUpgrade.StageName, OpportunityPickListsValues.FECHADOPERDIDO);
     }
 }
