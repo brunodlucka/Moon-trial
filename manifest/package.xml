@@ -19,8 +19,11 @@
 		<members>OpportunityPickListsValuesTest</members>
 		<members>OpportunityRepository</members>
 		<members>OpportunityRepositoryTest</members>
+		<members>OpportunityTriggerHandler</members>
 		<members>PricebookEntryRepository</members>
 		<members>PricebookEntryRepositoryTest</members>
+		<members>ReprovarOppUpgradeComunidadeUseCase</members>
+		<members>ReprovarOppUpgradeComunidadeUseCaseTest</members>
 		<members>RestUtil</members>
 		<members>RestUtilTest</members>
 		<members>StatusOportunidadeUpgradeEnum</members>
