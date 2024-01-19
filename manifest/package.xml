@@ -28,6 +28,8 @@
 		<members>RestUtilTest</members>
 		<members>StatusOportunidadeUpgradeEnum</members>
 		<members>StatusOportunidadeUpgradeEnumTest</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<members>TestUtils</members>
 		<members>UpgradeAssinaturaModel</members>
 		<members>UpgradeAssinaturaModelTest</members>
