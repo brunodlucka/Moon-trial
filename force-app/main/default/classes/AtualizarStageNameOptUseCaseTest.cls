@@ -15,6 +15,7 @@ public class AtualizarStageNameOptUseCaseTest {
         Account conta = TestUtils.criarConta(false);
         conta.Data_Ulitma_Analise_Credito__c = System.Today();
         conta.Limite_de_Credito__c = 15000;
+        conta.Type = AccountPickListsValues.CLIENTE;
         insert conta;
         
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
