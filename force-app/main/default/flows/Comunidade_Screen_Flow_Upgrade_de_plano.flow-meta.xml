@@ -3,12 +3,12 @@
     <actionCalls>
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1754</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
-            <targetReference>Atribuir_o_novo_plano_no_modelo</targetReference>
+            <targetReference>A_calculadora_retornou_os_valores</targetReference>
         </connector>
         <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
@@ -81,7 +81,7 @@
     <actionCalls>
         <name>Consulta_de_adimplencia</name>
         <label>Consulta de adimplência</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>1106</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -106,7 +106,7 @@
         <description>Realiza a chamada na ObterAssinaturaIdsVindiController para obter as assinaturas que possuem ciclos restantes na Vindi.</description>
         <name>Obter_assinaturas_com_ciclos_restantes_Vindi</name>
         <label>Obter assinaturas com ciclos restantes Vindi</label>
-        <locationX>611</locationX>
+        <locationX>858</locationX>
         <locationY>566</locationY>
         <actionName>ObterAssinaturaIdsVindiController</actionName>
         <actionType>apex</actionType>
@@ -131,7 +131,7 @@
         <name>Realizar_upgrade_de_plano</name>
         <label>Realizar upgrade de plano</label>
         <locationX>50</locationX>
-        <locationY>2186</locationY>
+        <locationY>2294</locationY>
         <actionName>UpgradePlanoCommunityController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -174,7 +174,7 @@
         <name>Atribuir_o_novo_plano_no_modelo</name>
         <label>Atribuir o novo plano no modelo</label>
         <locationX>50</locationX>
-        <locationY>1862</locationY>
+        <locationY>1970</locationY>
         <assignmentItems>
             <assignToReference>upgradeAssinaturaModel.novoPlano</assignToReference>
             <operator>Assign</operator>
@@ -187,9 +187,41 @@
         </connector>
     </assignments>
     <decisions>
+        <name>A_calculadora_retornou_os_valores</name>
+        <label>A calculadora retornou os valores?</label>
+        <locationX>182</locationX>
+        <locationY>1862</locationY>
+        <defaultConnector>
+            <targetReference>Tela_Erro_calculadora</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_calculadoraOk</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>upgradeAssinaturaModel</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>upgradeAssinaturaModel.totalCiclos</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atribuir_o_novo_plano_no_modelo</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>A_colecao_de_assinaturas_possui_registros</name>
         <label>A coleção de assinaturas possui registros?</label>
-        <locationX>611</locationX>
+        <locationX>858</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Nao_existem_assinaturas_elegiveis_ciclos</targetReference>
@@ -214,7 +246,7 @@
     <decisions>
         <name>Existe_oportunidade_de_upgrade_em_aberto</name>
         <label>Existe oportunidade de upgrade em aberto?</label>
-        <locationX>380</locationX>
+        <locationX>611</locationX>
         <locationY>998</locationY>
         <defaultConnector>
             <targetReference>Erro_Existe_oportunidade_de_upgrade_em_aberto</targetReference>
@@ -239,7 +271,7 @@
     <decisions>
         <name>Existem_assinaturas_elegiveis</name>
         <label>Existem assinaturas elegíveis?</label>
-        <locationX>858</locationX>
+        <locationX>1114</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Tela_Nao_existem_assinaturas_elegiveis</targetReference>
@@ -264,7 +296,7 @@
     <decisions>
         <name>Verifica_se_o_cliente_esta_adimplente</name>
         <label>Cliente está adimplente?</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>1214</locationY>
         <defaultConnector>
             <targetReference>Tela_cliente_inadimplente</targetReference>
@@ -324,7 +356,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_assinaturas_ativas</name>
         <label>Obter assinaturas ativas</label>
-        <locationX>858</locationX>
+        <locationX>1114</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -380,7 +412,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_conta</name>
         <label>Obter conta</label>
-        <locationX>858</locationX>
+        <locationX>1114</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -401,7 +433,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_oportunidade_de_upgrade_em_aberto</name>
         <label>Obter oportunidade de upgrade em aberto</label>
-        <locationX>380</locationX>
+        <locationX>611</locationX>
         <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -436,7 +468,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_pricebook</name>
         <label>Obter pricebook</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1322</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -464,7 +496,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_pricebook_entry_do_produto</name>
         <label>Obter pricebook entry do produto selecionado</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1430</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -492,7 +524,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_pricebook_entry_dos_produtos_superiores</name>
         <label>Obter pricebook entry dos produtos superiores</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1538</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -543,7 +575,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <recordLookups>
         <name>Obter_usuario</name>
         <label>Obter usuário</label>
-        <locationX>858</locationX>
+        <locationX>1114</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -565,7 +597,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <screens>
         <name>Erro_Existe_oportunidade_de_upgrade_em_aberto</name>
         <label>Erro - Existe oportunidade de upgrade em aberto</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
@@ -586,7 +618,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <screens>
         <name>Escolha_o_novo_plano</name>
         <label>Escolha o novo plano</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>1646</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -647,7 +679,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <screens>
         <name>Nao_existem_assinaturas_elegiveis_ciclos</name>
         <label>Erro - Não existem assinaturas elegíveis</label>
-        <locationX>842</locationX>
+        <locationX>1106</locationX>
         <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
@@ -668,7 +700,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <screens>
         <name>Tela_cliente_inadimplente</name>
         <label>Erro - Cliente inadimplente</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>1322</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
@@ -690,7 +722,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <name>Tela_Conclusao_Upgrade_de_plano</name>
         <label>Tela Conclusão - Upgrade de plano</label>
         <locationX>50</locationX>
-        <locationY>2294</locationY>
+        <locationY>2402</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -715,7 +747,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <name>tela_Confirmar_upgrade</name>
         <label>Confirmar upgrade</label>
         <locationX>50</locationX>
-        <locationY>2078</locationY>
+        <locationY>2186</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -737,9 +769,30 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Tela_Erro_calculadora</name>
+        <label>Tela - Erro calculadora</label>
+        <locationX>314</locationX>
+        <locationY>1970</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>titulo_Erro_Calculadora</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Upgrade de plano&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>msg_Erro_Calculadora</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;Ocorreu uma falha no upgrade do seu plano. Tente novamente.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>Tela_Listagem_Assinaturas</name>
         <label>Tela de listagem de assinaturas</label>
-        <locationX>380</locationX>
+        <locationX>611</locationX>
         <locationY>782</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -785,7 +838,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
     <screens>
         <name>Tela_Nao_existem_assinaturas_elegiveis</name>
         <label>Erro - Não existem assinaturas elegíveis</label>
-        <locationX>1106</locationX>
+        <locationX>1370</locationX>
         <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
@@ -807,7 +860,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <name>Tela_Upgrade_de_plano_Detalhes</name>
         <label>Upgrade de plano - Detalhes</label>
         <locationX>50</locationX>
-        <locationY>1970</locationY>
+        <locationY>2078</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -853,7 +906,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>732</locationX>
+        <locationX>988</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_usuario</targetReference>
