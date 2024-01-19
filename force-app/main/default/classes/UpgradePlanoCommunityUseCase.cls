@@ -175,7 +175,7 @@ public class UpgradePlanoCommunityUseCase {
         caso.RecordTypeId = CasoTipoDeRegistro.MANUTENCAO_ASSINATURA;
 
         Administracao_de_Assuntos__c admAssunto = this.admRepo.obterPorIdExterno('AS-0003');
-        caso.Assunto__c = admAssunto?.Id ?? null;
+        caso.Assunto__c = admAssunto?.Id != null ? admAssunto.Id : null;
 
         this.casoUpgrade = (Case) this.caseRepo.cadastrar(caso);
     }

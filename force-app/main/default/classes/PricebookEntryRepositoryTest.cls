@@ -62,6 +62,8 @@ public class PricebookEntryRepositoryTest {
         Test.startTest();
         PricebookEntry priceBookresposta = new PricebookEntryRepository().obterPorPriceBookIdAndProduct2Id(Test.getStandardPricebookId(), produto.Id);
         Test.stopTest();
+
+        Assert.isNotNull(priceBookresposta);
     }
 
 }
