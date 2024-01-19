@@ -66,6 +66,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
             SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
             assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
             assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
+            assinaturaAtual.DiariasUtilizadas__c = 0;
             insert assinaturaAtual;
     
             oportunidadeUpgrade.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
@@ -149,6 +150,15 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         request.Company_DB_Login_SAP__c = 'J@rv15@GM';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'CriarParcelaSAP';
+        request.Endpoint__c = '/Invoices';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'SAP';
+        request.Content_Type__c = 'application/json';
+        requests.add(request);
+
         insert requests;
 
         Empresa__c empresa = new Empresa__c();
@@ -169,9 +179,11 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         
         StaticResourceCalloutMock getFaturaMock = new StaticResourceCalloutMock();
         getFaturaMock.setStaticResource('GetBillsResource');        
-        String data = assinatura.CreatedDate.format().substringBefore(' ');
+        String data = assinatura.CreatedDate.format('dd/MM/yyyy');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=1234+AND+created_at%3E='+data+'&per_page=50', getFaturaMock);
         
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+        mockParcela.setStaticResource('PostParcelaSAPResource'); 
         StaticResourceCalloutMock putProductItemsMock = new StaticResourceCalloutMock();
         putProductItemsMock.setStaticResource('PutProductItemsResource');
         StaticResourceCalloutMock postProductItemsMock = new StaticResourceCalloutMock();
@@ -183,6 +195,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         StaticResourceCalloutMock LoginSAPMock = new StaticResourceCalloutMock();
         LoginSAPMock.setStaticResource('LoginSapSucesso');
         
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
         multiStaticMock.addRequestMock('callout:SAP/BlanketAgreements(999999)', getAssinaturaSAPMock);
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', LoginSAPMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items/799523', putProductItemsMock);
@@ -193,6 +206,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         Opportunity oportunidadeUpgrade = [SELECT Id, StageName FROM Opportunity WHERE Tipo_da_Oportunidade__c =: OpportunityPickListsValues.UPGRADE_PLANO];
         Test.startTest();
         oportunidadeUpgrade.StageName = OpportunityPickListsValues.FECHADOGANHO;
+        oportunidadeUpgrade.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         update oportunidadeUpgrade;
         Test.stopTest();
 

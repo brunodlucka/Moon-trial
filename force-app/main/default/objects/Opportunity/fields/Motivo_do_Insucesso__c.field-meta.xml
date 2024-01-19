@@ -55,16 +55,20 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <label>Cancelamento do contrato filho</label>
             </value>
             <value>
-                <fullName>Falha no processo de upgrade do plano</fullName>
+                <fullName>Inadimplência</fullName>
                 <default>false</default>
-                <label>Falha no processo de upgrade do plano</label>
+                <label>Inadimplência</label>
             </value>
             <value>
                 <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
                 <label>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
             </value>
+            <value>
+                <fullName>Falha no processo de upgrade do plano</fullName>
+                <default>false</default>
+                <label>Falha no processo de upgrade do plano</label>
+            </value>            
         </valueSetDefinition>
     </valueSet>
 </CustomField>

@@ -33,6 +33,7 @@ public class AtualizarStageNameOptUseCaseTest {
         opt.Bypass_Validacao__c = true;
         opt.StageName = OpportunityPickListsValues.NEGOCIACAO;
         opt.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO_DIARIAS;
+        opt.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         update opt;
 
         Request_Parameters__c request = new Request_Parameters__c ();

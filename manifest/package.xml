@@ -95,6 +95,11 @@
 		<name>LightningComponentBundle</name>
 	</types>
 	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
+	</types>
+	<types>
 		<members>UpgradePlanoResource</members>
 		<name>StaticResource</name>
 	</types>

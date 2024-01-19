@@ -1285,7 +1285,8 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c
+                        Banco__c,
+                        Origem_da_oportunidade__c
                 FROM Opportunity LIMIT 1];
     }
 
