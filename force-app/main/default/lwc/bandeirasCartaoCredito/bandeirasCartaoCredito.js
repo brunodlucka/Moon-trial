@@ -16,7 +16,6 @@ const getCardFlag = function(cardnumber) {
 
     for (var flag in cards) {
         if(cards[flag].test(cardnumber)) {
-            console.log(flag);
             return flag;
         }
     }

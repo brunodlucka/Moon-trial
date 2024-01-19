@@ -12,7 +12,7 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
         this.token = new TokenOrg('ObterTokenOrg', this.log);
     }
 
-    public void upgrade(UpgradePlanoCommunityParametros parametros) {
+    public String upgrade(UpgradePlanoCommunityParametros parametros) {
         Request_Parameters__c params = Request_Parameters__c.getValues('UpgradePlano');
         String body = JSON.serialize(new Parametros(parametros));
 
@@ -22,19 +22,22 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
         headers.put(CONTENT_TYPE, APPLICATION_JSON);
         headers.put(AUTHORIZATION, BEARER + token);
 
-        response = new HttpRestBuilder()
+        HttpRestBuilder httpBuilder = new HttpRestBuilder()
             .setEndpoint(Url.getOrgDomainUrl().toExternalForm() + params.EndPoint__c)
             .setMethod(params.Method__c)
             .setHeader(headers)
-            .setTimeout(Integer.valueof(params.TimeOut__c))
-            .setBody(body)
-            .send();
+            .setTimeout(60000)
+            .setBody(body);
+
+        response = httpBuilder.send();
 
         if(!sucesso()) {
             throw new GenericException(response?.getBody());
         }
 
-        this.log.add(request, response, LogTipo.UPGRADE_PLANO_COMUNIDADE);
+        this.log.add(httpBuilder.getHttpRequest(), response, LogTipo.UPGRADE_PLANO_COMUNIDADE);
+
+        return response.getBody();
     }
 
     public class Parametros {

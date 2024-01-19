@@ -42,6 +42,10 @@
     margin-top: 30px;
 }
 
+.textoAvisoNovoPlano {
+    font-size: initial;
+}
+
 @media only screen and (max-width: 600px) {
     .divPrincipal {
         height: 32vh;

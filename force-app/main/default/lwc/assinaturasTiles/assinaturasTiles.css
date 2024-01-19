@@ -15,7 +15,7 @@
 }
 
 .divPrincipal {
-    height: 50vh;
+    height: 41vh;
     overflow-y: auto; 
 }
 
@@ -27,4 +27,11 @@
 .rodapeCustom {
     text-align: right;
     margin-top: 30px;
+}
+
+@media only screen and (max-width: 600px) {
+    .divPrincipal {
+        height: 27vh;
+        overflow-y: auto; 
+    }
 }

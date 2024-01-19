@@ -54,7 +54,9 @@
         </template>
     </div>        
     <div class="rodapeCustom">
-        <button class="slds-button slds-button_neutral" onclick={anteriorClickHandler}>Anterior</button>
+        <template if:false={ocultarBotaoAnterior}>
+            <button class="slds-button slds-button_neutral" onclick={anteriorClickHandler}>Anterior</button>
+        </template>
         <button class="slds-button slds-button_brand" onclick={avancarClickHandler} disabled={desabilitarBotaoAvancar}>Avançar</button>
     </div>    
 </template>

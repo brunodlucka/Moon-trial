@@ -5,12 +5,15 @@ global without sharing class UpgradePlanoCommunityController {
     global static void upgrade(UpgradePlanoCommunityParametros parametros) {
         Log log = new Log();
         Log__c registroLog = new Log__c();
+        UpgradePlanoCommunityUseCase useCase = new UpgradePlanoCommunityUseCase(parametros);
         
         try {
             registroLog.Dados_Requisicao__c = JSON.serialize(parametros);
             registroLog.Tipo__c = LogTipo.UPGRADE_PLANO_COMUNIDADE;
             registroLog.Conta__c = parametros.contaId;
-            new UpgradePlanoCommunityUseCase(parametros).executar();
+            useCase.executar();
+
+            registroLog.Dados_Resposta__c = useCase.obterRetornoStatusOportunidadeUpgrade();
             RestUtil.definirCodigoDeStatusDaRespostaAtual(StatusCode.OK);
         } catch (Exception ex) {
             registroLog.Dados_Resposta__c = 'Message:' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString();
@@ -20,20 +23,19 @@ global without sharing class UpgradePlanoCommunityController {
         registroLog.Codigo_Resposta__c = String.valueOf(RestUtil.obterCodigoDeStatusDaRespostaAtual());
         log.add(registroLog);
         log.salvar();
+
+        RestContext.response.responseBody = Blob.valueOf(useCase.obterRetornoStatusOportunidadeUpgrade());
     }
 
     @InvocableMethod
     public static List<FlowOutput> upgradeFlow(List<FlowInput> inputs) {
         List<FlowOutput> flowOutputs = new List<FlowOutput>();
         FlowOutput flowOutput = new FlowOutput();
-        try {
-            FlowInput input = inputs.get(0);
-            new UpgradePlanoCommunityUseCase(input.converter()).iniciarProcessosPorIntegracao();
-            flowOutputs.add(new FlowOutput().sucesso());
-        } catch (Exception e) {
-            new Log().excecao(e);
-            flowOutputs.add(new FlowOutput().falha());
-        }
+
+        FlowInput input = inputs.get(0);
+        flowOutput.retorno = new UpgradePlanoCommunityUseCase(input.converter()).iniciarProcessosPorIntegracao();
+        flowOutputs.add(flowOutput);
+        
         return flowOutputs;
     }    
 
@@ -64,17 +66,7 @@ global without sharing class UpgradePlanoCommunityController {
     }
 
     global class FlowOutput {
-        @InvocableVariable (label = 'Falhou o processo?' required = true)
-        public Boolean falhou;
-
-        public FlowOutput sucesso() {
-            this.falhou = false;
-            return this;
-        }
-
-        public FlowOutput falha() {
-            this.falhou = true;
-            return this;
-        }
+        @InvocableVariable (label = 'Retorno da API' required = true)
+        public String retorno;
     }
 }

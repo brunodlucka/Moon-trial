@@ -11,6 +11,10 @@ export default class AssinaturasTiles extends LightningElement {
         return !this.assinaturaSelecionada;
     }
 
+    get ocultarBotaoAnterior() {
+        return window.location.pathname.includes('/upgrade-plano');
+    }
+
     connectedCallback() {
         this.assinaturasList = this.recList.map((item) => {
             let dataInicioParts = item.SBQQ__StartDate__c.split('-');

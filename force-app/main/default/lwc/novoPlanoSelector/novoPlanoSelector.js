@@ -10,11 +10,6 @@ export default class NovoPlanoSelector extends LightningElement {
         return !this.novoPlanoSelecionado;
     }
 
-    connectedCallback() {
-        console.log('entrou no LWC....');
-        console.log(JSON.stringify(this.recList));
-    }
-
     tileSelectHandler(event) {
         let tileSelecionada = this.template.querySelector('.bordaSelecao');
         if (tileSelecionada) {

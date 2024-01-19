@@ -30,7 +30,8 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSale_Dispositivo__c,
                         ClearSale_Demografia__c,
                         ClearSale_Localidade__c,
-                        CreatedDate
+                        CreatedDate,
+                        Origem_da_Oportunidade__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }

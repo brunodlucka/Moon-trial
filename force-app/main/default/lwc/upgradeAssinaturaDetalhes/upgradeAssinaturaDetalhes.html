@@ -2,8 +2,8 @@
     <div class="my-card">
         <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
             <h1 class="slds-p-bottom_x-small">
-                <span><b>Antes da alteração</b></span>
-                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content="Aqui constam informações de como está sua assinatura hoje, sem qualquer alteração."></lightning-helptext></span>
+                <span><b>{labels.txtCabecalho1UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtToolTipCabecalho1UpgradeDetalhes}></lightning-helptext></span>
             </h1>
         </div>
         <lightning-card title="Assinatura atual" icon-name="standard:record_lookup">
@@ -82,8 +82,8 @@
     <div class="my-card slds-m-top_small">
         <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
             <h1 class="slds-p-bottom_x-small">
-                <span><b>Ajustes com o upgrade de assinatura</b></span>
-                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content="Aqui constam informações de como sua assinatura atual vai ficar após o upgrade e também informações sobre a nova assinatura que vai ser gerada com o upgrade."></lightning-helptext></span>
+                <span><b>{labels.txtCabecalho2UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtToolTipCabecalho2UpgradeDetalhes}></lightning-helptext></span>
             </h1>
         </div>
         <div class="cardUpgrade">
@@ -252,8 +252,8 @@
     <div class="my-card slds-m-top_small">
         <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
             <h1 class="slds-p-bottom_x-small">
-                <span><b>Renovação</b></span>
-                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content="Aqui constam informações de como a sua assinatura vai ser renovada. Lembre-se: TODAS as diárias da assinatura vão ser renovadas nesta categoria."></lightning-helptext></span>
+                <span><b>{labels.txtCabecalho3UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtTooltipCabecalho3UpgradeDetalhes}></lightning-helptext></span>
             </h1>
         </div>
         <lightning-card title="Assinatura da renovação" icon-name="standard:record_signature_task">
@@ -316,7 +316,7 @@
             <span class="slds-badge slds-theme_warning">ATENÇÃO!</span>
         </p>
         <p class="slds-m-top_x-small">
-            <b>Os novos valores serão cobrados no próximo faturamento.</b>
+            <b>{labels.txtRodapeAtencaoUpgradeDetalhes}</b>
         </p>
     </div>     
 </template>

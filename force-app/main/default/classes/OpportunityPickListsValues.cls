@@ -54,11 +54,11 @@ public class OpportunityPickListsValues {
     //Assinatura_Para_Renovacao_Escolhida__c
     public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL = 'Assinatura Atual';
     public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE = 'Assinatura Upgrade/Downgrade';
-    public static final String ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE = 'Assinatura do upgrade';
     //Assinatura_Para_Renovacao_Escolhida__c
 
     //Motivo do Insucesso
     public static final String CANCELAMENTO_CONTRATO_FILHO = 'Cancelamento do contrato filho';
+    public static final String FALHA_PROCESSO_UPGRADE = 'Falha no processo de upgrade do plano';
     //Motivo do Insucesso
 
     //Recorrencia

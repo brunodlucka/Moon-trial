@@ -7,6 +7,8 @@ public class UpgradePlanoCommunityUseCase {
     UpgradePlanoCommunityParametros parametros;
     Log log;
 
+    StatusOportunidadeUpgradeEnum statusOpUpgrade;
+
     /* objetos auxiliares */ 
     SBQQ__Subscription__c assinaturaSelecionada;
     Opportunity oportunidadeAdesao;
@@ -51,28 +53,49 @@ public class UpgradePlanoCommunityUseCase {
         this.pbEntryRepo = new PricebookEntryRepository();
     }
 
+    public String iniciarProcessosPorIntegracao() {
+        String response = '';
+
+        try {
+            response = this.upgradePlanoCallout.upgrade(this.parametros);
+        } catch (Exception ex) {
+            response = StatusOportunidadeUpgradeEnum.ERRO.name();
+            this.log = new Log();
+            this.log.excecaoSemSalvar(ex);
+            this.log.setContaId(this.parametros.contaId);
+            this.log.salvar();
+        }
+
+        return response;
+    }    
+
     public void executar() {
-        Savepoint sp = Database.setSavepoint();
         try {
             realizarOperacoesSalesforce();
-        } catch (Exception ex) {
-            Database.rollback(sp);
-            throw ex;
+            atualizarRetornoStatusOportunidadeUpgrade();
+        } catch (Exception e) {
+            this.statusOpUpgrade = StatusOportunidadeUpgradeEnum.ERRO;
+            throw e;
         }
-    }
-
-    public void iniciarProcessosPorIntegracao() {
-        this.upgradePlanoCallout.upgrade(this.parametros);
     }
 
     private void realizarOperacoesSalesforce() {
         atualizarObjetosAuxiliares();
 
-        criarProtocolo();
-        criarCaso();
-        criarOportunidade();
-        criarCotacao();
-        criarLinhaDeCotacao();
+        if (clienteEstaEmProcessoDeMarcacaoDeReserva()) { 
+            throw new GenericException('Não foi possível concluir o upgrade. Cliente está em processo de marcação de reserva.'); 
+        }
+
+        criarAtualizarObjetos();
+    }
+
+    private void atualizarRetornoStatusOportunidadeUpgrade() {
+        if (obterValorLiquidoUnitarioPlanoUpgrade() <= this.contaUpgrade.Limite_Credito_Disponivel__c &&
+            Date.today() <= this.contaUpgrade.Data_Ulitma_Analise_Credito__c.addYears(2)) { 
+                this.statusOpUpgrade = StatusOportunidadeUpgradeEnum.FECHADO_GANHO;
+        } else {
+            this.statusOpUpgrade = StatusOportunidadeUpgradeEnum.ANALISE_CREDITO;
+        }
     }
 
     private void atualizarObjetosAuxiliares() {
@@ -81,22 +104,87 @@ public class UpgradePlanoCommunityUseCase {
 
         List<Opportunity> oportunidades = this.oppRepo.obterPorTipo(this.parametros.contaId, new List<String> { OpportunityPickListsValues.ADESAO });
         this.oportunidadeAdesao = oportunidades.size() > 0 ? oportunidades[0] : new Opportunity();
-        
-        Account acc = this.accountRepo.obterPorId(this.parametros.contaId);
-        this.contaUpgrade = acc != null ? acc : new Account();
 
         Contact contato = this.contatoRepo.obterContatoPrincipalDa(this.parametros.contaId);
         this.contatoPrincipal = contato != null ? contato : new Contact();
 
         PricebookEntry pb = this.pbEntryRepo.obterPor(this.parametros.novoPlanoId);
         this.novoPlanoUpgrade = pb != null ? pb : new PricebookEntry();
+
+        Account acc = this.accountRepo.obterPorId(this.parametros.contaId);
+        this.contaUpgrade = acc != null ? acc : new Account();
+    }
+
+    private void criarAtualizarObjetos() {
+        Savepoint sp = Database.setSavepoint();
+        try {
+            // future call
+            cancelarAssinaturaAntiga(this.assinaturaSelecionada.Id, this.assinaturaSelecionada.DiariasUtilizadas__c, this.assinaturaSelecionada.DiariasNaoUtilizadas__c);            
+
+            criarProtocolo();
+            criarCaso();
+            criarOportunidade();
+            criarCotacao();
+            criarLinhaDeCotacao();
+        } catch (Exception ex) {
+            Database.rollback(sp);
+            throw ex;
+        }
+    }
+
+    @future(callout=false)
+    private static void cancelarAssinaturaAntiga(Id assinaturaId, Decimal diariasUtilizadas, Decimal diariasContratadas) {
+        AssetRepository assetRepo = new AssetRepository();
+
+        List<String> assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL };
+        List<Asset> assetsUpgrade =  assetRepo.obterPorManutencaoTemporaria(assinaturaId, assetStatus, (Integer) diariasContratadas);
+        for (Asset assetParaUpgrade : assetsUpgrade) {
+            assetParaUpgrade.Status = AssetPickListsValues.CANCELADO_POR_UPGRADE;
+        }
+
+        assetRepo.atualizar(assetsUpgrade);
+
+        if (diariasUtilizadas == 0) {
+            SBQQ__Subscription__c sub = new SBQQ__Subscription__c(Id = assinaturaId, Status__c = SubscriptionPickListsValues.CANCELADO_POR_UPGRADE);
+            update sub;
+        }
+    }
+
+    private void criarProtocolo() {
+        Protocolo__c pr = new Protocolo__c();
+
+        pr.Origem__c = ProtocoloPicklistsValues.PORTAL_DO_CLIENTE;
+        pr.Conta__c = this.parametros.contaId;
+        pr.Contato__c = this.contatoPrincipal.Id;
+
+        this.protocoloUpgrade = (Protocolo__c) this.protocoloRepo.cadastrar(pr);
+    }
+
+    private void criarCaso() {
+        Case caso = new Case();
+
+        caso.Protocolo__c = this.protocoloUpgrade.Id;
+        caso.Categoria__c = CasePickListsValues.SOLICITACAO;
+        caso.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
+        caso.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
+        caso.ContactId = this.contatoPrincipal.Id;
+        caso.AccountId = this.parametros.contaId;
+        caso.Assinatura__c = this.assinaturaSelecionada.Id;
+        caso.Credito__c = this.parametros.credito;
+        caso.Saldo_Final__c = this.parametros.credito;
+        caso.RecordTypeId = CasoTipoDeRegistro.MANUTENCAO_ASSINATURA;
+
+        Administracao_de_Assuntos__c admAssunto = this.admRepo.obterPorIdExterno('AS-0003');
+        caso.Assunto__c = admAssunto?.Id ?? null;
+
+        this.casoUpgrade = (Case) this.caseRepo.cadastrar(caso);
     }
 
     private void criarOportunidade() {
         Opportunity opp = new Opportunity();
 
         opp.AccountId = this.parametros.contaId;
-        opp.Assinatura_Para_Renovacao_Escolhida__c = OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE;
+        opp.Assinatura_Para_Renovacao_Escolhida__c = OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE;
         opp.Assinatura_para_Upgrade__c = this.assinaturaSelecionada.Id;
         opp.Bypass_Validacao__c = true;
         opp.Carencia__c = this.oportunidadeAdesao.Carencia__c;
@@ -125,7 +213,7 @@ public class UpgradePlanoCommunityUseCase {
         cot.SBQQ__PrimaryContact__c = this.contatoPrincipal.Id;
         cot.SBQQ__StartDate__c = Date.today();
         cot.SBQQ__Type__c = QuotePickListsValues.UPGRADE;
-        cot.SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        cot.SBQQ__Status__c = QuotePickListsValues.DRAFT;
 
         this.cotacaoUpgrade = (SBQQ__Quote__c) this.quoteRepo.cadastrar(cot);
     }
@@ -136,7 +224,6 @@ public class UpgradePlanoCommunityUseCase {
         linha.SBQQ__AdditionalDiscountAmount__c = this.parametros.credito / this.assinaturaSelecionada.DiariasNaoUtilizadas__c;
         linha.SBQQ__DefaultSubscriptionTerm__c = this.parametros.totalCiclos - this.parametros.cicloAtual;
         linha.SBQQ__ListPrice__c = this.novoPlanoUpgrade.UnitPrice;
-        linha.SBQQ__NetPrice__c = obterValorLiquidoUnitarioPlanoUpgrade();
         linha.SBQQ__Number__c = 1;
         linha.SBQQ__PricebookEntryId__c = this.parametros.novoPlanoId;
         linha.SBQQ__Product__c = this.novoPlanoUpgrade.Product2Id;
@@ -146,35 +233,16 @@ public class UpgradePlanoCommunityUseCase {
         this.linhaCotacaoUpgrade = (SBQQ__QuoteLine__c) this.quoteLineRepo.cadastrar(linha);
     }
 
-    private void criarProtocolo() {
-        Protocolo__c pr = new Protocolo__c();
-
-        pr.Origem__c = ProtocoloPicklistsValues.PORTAL_DO_CLIENTE;
-        pr.Conta__c = this.parametros.contaId;
-        pr.Contato__c = this.contatoPrincipal.Id;
-
-        this.protocoloUpgrade = (Protocolo__c) this.protocoloRepo.cadastrar(pr);
-    }
-
-    private void criarCaso() {
-        Case caso = new Case();
-
-        caso.Protocolo__c = this.protocoloUpgrade.Id;
-        caso.Categoria__c = CasePickListsValues.SOLICITACAO;
-        caso.Tema__c = 'Plano';
-        caso.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
-        caso.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
-        caso.ContactId = this.contatoPrincipal.Id;
-        caso.AccountId = this.parametros.contaId;
-        caso.Assinatura__c = this.assinaturaSelecionada.Id;
-        caso.Credito__c = this.parametros.credito;
-        caso.Saldo_Final__c = this.parametros.credito;
-
-        this.casoUpgrade = (Case) this.caseRepo.cadastrar(caso);
+    public String obterRetornoStatusOportunidadeUpgrade() {
+        return this.statusOpUpgrade == null ? StatusOportunidadeUpgradeEnum.ERRO.name() : this.statusOpUpgrade.name();
     }
 
     private Decimal obterValorLiquidoUnitarioPlanoUpgrade() {
         Decimal totalCiclosNovoPlano = this.parametros.totalCiclos - this.parametros.cicloAtual;
-        return this.parametros.mensalidadePlanoUpgrade / this.assinaturaSelecionada.DiariasNaoUtilizadas__c * totalCiclosNovoPlano;
+        return this.parametros.mensalidadePlanoUpgrade * totalCiclosNovoPlano;
+    }
+
+    private Boolean clienteEstaEmProcessoDeMarcacaoDeReserva() {
+        return this.contaUpgrade.Marcacao_De_Reserva_Em_Processamento__c;
     }
 }

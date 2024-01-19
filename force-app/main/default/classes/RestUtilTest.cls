@@ -62,4 +62,11 @@ public class RestUtilTest {
 
         System.assertEquals(codigoDeStatusEsperado, RestContext.response.statusCode, 'O código de status atual não é igual ao esperado.');
     }
+
+    @IsTest
+    public static void deveObterCodigoDeRespostaAtualComSucesso() {
+        definirRespostaAtual(criarResposta());
+        RestUtil.definirCodigoDeStatusDaRespostaAtual(StatusCode.OK);
+        System.assertEquals(StatusCode.OK, RestUtil.obterCodigoDeStatusDaRespostaAtual());
+    }
 }

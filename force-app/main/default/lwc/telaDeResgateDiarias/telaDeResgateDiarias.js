@@ -79,10 +79,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     async connectedCallback() {
         try
         {
-            console.log('LB Debug telaDeResgate...');
-            console.log(JSON.stringify(this.quartosescolhidos));
-            console.log(this.pontostotaisquartosselecionados);
-
             this.loadSpinner = true;
             await this.obterAssinaturasAtivas(); 
             this.converterPontuacaoParaPtBr();
@@ -105,7 +101,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     async obterAssinaturasAtivas() {
-        console.log('checkin' + this.checkin);
         await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
         {
@@ -321,7 +316,6 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;
-        console.log('openSections ' + openSections);
 
         if (openSections.length === 0) {
             this.activeSectionsMessage = 'All sections are closed';
