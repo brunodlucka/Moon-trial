@@ -28,12 +28,17 @@ public class AtualizarStageNameOptUseCaseTest {
         cotacao.SBQQ__Account__c = conta.Id;
         insert cotacao;
 
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
         opt.SBQQ__PrimaryQuote__c = cotacao.Id;
         opt.Type = AccountPickListsValues.PROSPECT;
         opt.Bypass_Validacao__c = true;
         opt.StageName = OpportunityPickListsValues.NEGOCIACAO;
         opt.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO_DIARIAS;
         opt.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
+        opt.Caso_de_Upgrade__c = caso.Id;
         update opt;
 
         Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();

@@ -276,7 +276,10 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             for (Asset assetParaRollback : assetsRetornados) {
                 assetParaRollback.Status = AssetPickListsValues.DISPONIVEL;
             }
-            listaAtualizacoesSalesforce.addAll((List<SObject>) assetsRetornados);
+
+            if (!assetsRetornados.isEmpty()) {
+                listaAtualizacoesSalesforce.addAll((List<SObject>) assetsRetornados);
+            }
 
             // define a oportunidade criada como FECHADO PERDIDO
             Opportunity opUp = new Opportunity();
