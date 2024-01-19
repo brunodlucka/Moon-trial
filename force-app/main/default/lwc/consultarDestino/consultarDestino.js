@@ -119,7 +119,6 @@ export default class ConsultarDestino extends LightningElement {
 
     executarBusca(element){
         this.exibirLoader();
-        console.log('Mostrar spinner? ' + this.mostrarSpinner);
         clearTimeout(this.timeoutId);
         this.nomePesquisado = element.target.value;
         this.timeoutId = setTimeout(this.buscarDestinos.bind(this), 200, element.target.value); // Adjust as necessary

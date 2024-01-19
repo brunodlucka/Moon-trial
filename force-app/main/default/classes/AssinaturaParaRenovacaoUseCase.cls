@@ -51,7 +51,8 @@ public class  AssinaturaParaRenovacaoUseCase {
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contratoRepo.Atualizar(contrato);
 
-        Double quantidadeRenovacao = buscarValorRenovacaoNasAssinaturas(assinaturaAtual.SBQQ__Contract__c);
+        Decimal quantidadeRenovacao = assinaturaAtual.SBQQ__RenewalQuantity__c;
+
         if(escolheuAssinaturaAtual()) {
             assinaturaAtual.SBQQ__ProductSubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
             assinaturaAtual.SBQQ__SubscriptionType__c = SubscriptionPickListsValues.RENEWABLE;
@@ -101,21 +102,5 @@ public class  AssinaturaParaRenovacaoUseCase {
 
     private Boolean escolheuAssinaturaUpgradeDowngrade() {
         return this.tipoOperacao == ASSINATURA_UPGRADE_DOWNGRADE;
-    }
-
-    private Boolean isAssinaturaRenovacao(SBQQ__Subscription__c assinaturaAtual) {
-        return assinaturaAtual.SBQQ__RenewalQuantity__c > 0 ;
-    }
-
-    private Double buscarValorRenovacaoNasAssinaturas(String idContratoFilho) {
-        Double quantidadeContratadaOriginalmente;
-        List<SBQQ__Subscription__c> assinaturasExistentes = this.assinaturaRepo.obterDoContratoFilho(idContratoFilho);
-        for(SBQQ__Subscription__c assinatura : assinaturasExistentes) {
-            if(isAssinaturaRenovacao(assinatura)){
-                quantidadeContratadaOriginalmente = assinatura.SBQQ__RenewalQuantity__c;
-                break;
-            }
-        }
-        return quantidadeContratadaOriginalmente;
     }
 }

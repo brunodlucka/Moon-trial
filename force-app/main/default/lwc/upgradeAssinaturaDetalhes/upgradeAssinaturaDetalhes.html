@@ -1,0 +1,322 @@
+<template>
+    <div class="my-card">
+        <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
+            <h1 class="slds-p-bottom_x-small">
+                <span><b>{labels.txtCabecalho1UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtToolTipCabecalho1UpgradeDetalhes}></lightning-helptext></span>
+            </h1>
+        </div>
+        <lightning-card title="Assinatura atual" icon-name="standard:record_lookup">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-form" role="list">
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Categoria</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-text value={assinaturaSelecionada.SBQQ__ProductName__c}></lightning-formatted-text>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Valor mensal</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number format-style="currency" currency-code="BRL" value={assinaturaSelecionada.Valor_Mensal_da_Assinatura__c}></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias contratadas</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number value={assinaturaSelecionada.SBQQ__Quantity__c}></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Ciclo atual</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-text value={ciclos}></lightning-formatted-text>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias disponíveis</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number value={assinaturaSelecionada.DiariasNaoUtilizadas__c}></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Validade</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-text value={dataValidade}></lightning-formatted-text>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>                                                                             
+                </div>
+            </div>
+        </lightning-card>
+    </div>
+    <div class="my-card slds-m-top_small">
+        <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
+            <h1 class="slds-p-bottom_x-small">
+                <span><b>{labels.txtCabecalho2UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtToolTipCabecalho2UpgradeDetalhes}></lightning-helptext></span>
+            </h1>
+        </div>
+        <div class="cardUpgrade">
+            <div class="cardUpgradeItem">
+                <lightning-card title="Assinatura atual ajustada" icon-name="standard:record_update">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <div class="slds-form" role="list">
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Categoria</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={assinaturaSelecionada.SBQQ__ProductName__c}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                 
+                            </div>
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Diárias contratadas</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number value={diariasRestantesContratadasDoPlanoAtual}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                    
+                            </div>
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Diárias disponíveis</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number value={assinaturaSelecionada.DiariasNaoUtilizadas__c}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div>   
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Valor mensal</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number format-style="currency" currency-code="BRL" value={upgradeAssinaturaModel.novaMensalidadePlanoAtual}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div> 
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Ciclo atual</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={ciclos}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div> 
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Validade</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={dataValidade}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div>                                                                                                                                                               
+                        </div>
+                    </div>
+                </lightning-card> 
+            </div>     
+            <div class="cardUpgradeItem">
+                <lightning-card title="Nova assinatura gerada" icon-name="standard:record_create">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <div class="slds-form" role="list">
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Categoria</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={upgradeAssinaturaModel.novoPlano}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                 
+                            </div>
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Diárias contratadas</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number value={assinaturaSelecionada.DiariasNaoUtilizadas__c}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                    
+                            </div>
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Diárias disponíveis</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number value={assinaturaSelecionada.DiariasNaoUtilizadas__c}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div>   
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Parcela</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-number format-style="currency" currency-code="BRL" value={upgradeAssinaturaModel.mensalidadePlanoUpgrade}></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div> 
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Ciclo</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={ciclosNovoPlano}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div> 
+                            <div class="slds-form__row">
+                                <div class="slds-form__item" role="listitem">
+                                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                        <span class="slds-form-element__label">Validade</span>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static">
+                                                <lightning-formatted-text value={dataValidade}></lightning-formatted-text>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                  
+                            </div>                                                                                                                                                               
+                        </div>
+                    </div>
+                </lightning-card> 
+            </div>                  
+        </div>       
+    </div>    
+    <div class="my-card slds-m-top_small">
+        <div class="slds-align_absolute-center slds-p-top_x-small slds-border_bottom backgroundSmoke">
+            <h1 class="slds-p-bottom_x-small">
+                <span><b>{labels.txtCabecalho3UpgradeDetalhes}</b></span>
+                <span class="slds-m-left_xx-small helpIcon"><lightning-helptext content={labels.txtTooltipCabecalho3UpgradeDetalhes}></lightning-helptext></span>
+            </h1>
+        </div>
+        <lightning-card title="Assinatura da renovação" icon-name="standard:record_signature_task">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-form" role="list">
+                    <div class="slds-form__row">
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Categoria</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-text value={upgradeAssinaturaModel.novoPlano}></lightning-formatted-text>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__item" role="listitem">
+                            <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                <span class="slds-form-element__label">Diárias</span>
+                                <div class="slds-form-element__control">
+                                    <div class="slds-form-element__static">
+                                        <lightning-formatted-number value={assinaturaSelecionada.SBQQ__Quantity__c}></lightning-formatted-number>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>                                                                          
+                </div>
+            </div>
+        </lightning-card>        
+    </div>
+    <div class="rodapeInfo slds-m-vertical_large">
+        <template if:true={mostrarCredito}>
+            <div class="rodapeInfoItem">
+                <p class="slds-truncate"><b>Crédito:</b></p>
+                <p class="slds-text-heading_medium">
+                    <span class="slds-icon_container">
+                        <svg class="slds-icon slds-icon_small slds-icon-text-success test-class" style="margin-bottom: 5px;" aria-hidden="true">
+                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#moneybag"></use>
+                        </svg>
+                    </span>  
+                    <lightning-formatted-number class="slds-p-left_xx-small slds-text-color_default" format-style="currency" currency-code="BRL" value={upgradeAssinaturaModel.credito}></lightning-formatted-number>
+                </p>
+            </div>
+        </template>
+        <div class="rodapeInfoItem">
+            <p class="slds-truncate"><b>Valor total mensal:</b></p>
+            <p class="slds-text-heading_medium">
+                <span class="slds-icon_container">
+                    <svg class="slds-icon slds-icon_small slds-icon-text-warning test-class" aria-hidden="true">
+                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#adjust_value"></use>
+                    </svg>
+                </span>                  
+                <lightning-formatted-number class="slds-p-left_xx-small slds-text-color_default" format-style="currency" currency-code="BRL" value={upgradeAssinaturaModel.novaMensalidadeTotal}></lightning-formatted-number>
+            </p>
+        </div>
+    </div>    
+    <div class="slds-text-body_regular slds-text-align_center">
+        <p>
+            <span class="slds-badge slds-theme_warning">ATENÇÃO!</span>
+        </p>
+        <p class="slds-m-top_x-small">
+            <b>{labels.txtRodapeAtencaoUpgradeDetalhes}</b>
+        </p>
+    </div>     
+</template>

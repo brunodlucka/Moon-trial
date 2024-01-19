@@ -130,6 +130,11 @@
                 <default>false</default>
                 <label>WebHook Cobrança Cancelada</label>
             </value>
+            <value>
+                <fullName>Upgrade plano comunidade</fullName>
+                <default>false</default>
+                <label>Upgrade plano comunidade</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

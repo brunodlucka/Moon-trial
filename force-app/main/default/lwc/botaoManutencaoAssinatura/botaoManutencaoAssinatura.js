@@ -1,18 +1,18 @@
 import { LightningElement, api, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
-import msgRedirecionarTelaAdicionarDiaria from '@salesforce/label/c.msgRedirecionarTelaAdicionarDiaria';
-import lnkPortalAdicionarDiarias from '@salesforce/label/c.lnkPortalAdicionarDiarias';
+import msgRedirecionarTelaManutencaoAssinatura from '@salesforce/label/c.msgRedirecionarTelaManutencaoAssinatura';
+import lnkPortalManutencaoAssinatura from '@salesforce/label/c.lnkPortalManutencaoAssinatura';
 import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
 import getProtocoloId from '@salesforce/apex/AdicionarDiariaController.getProtocoloId';
 
-export default class BotaoAdicionarDiaria extends NavigationMixin(LightningElement) {
+export default class BotaoManutencaoAssinatura extends NavigationMixin(LightningElement) {
     ShowModal = false;
     @api recordId;
     @track disableButton;
     protocoloId;
 
     label = {
-        msgRedirecionarTelaAdicionarDiaria
+        msgRedirecionarTelaManutencaoAssinatura
     };
 
     openModal() {
@@ -30,7 +30,7 @@ export default class BotaoAdicionarDiaria extends NavigationMixin(LightningEleme
         let comunidade = await isCommunity();
 
         if(comunidade){
-            this.navegarParaAdicionarDiarias();
+            this.navegarParaManutencaoDeAssinatura();
         }
         else{
             this.navegarParaProtocolo();
@@ -57,11 +57,11 @@ export default class BotaoAdicionarDiaria extends NavigationMixin(LightningEleme
         })
     }
 
-    navegarParaAdicionarDiarias(){
+    navegarParaManutencaoDeAssinatura(){
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
-                pageName: lnkPortalAdicionarDiarias
+                pageName: lnkPortalManutencaoAssinatura
             }
         });
     }

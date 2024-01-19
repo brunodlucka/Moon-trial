@@ -68,7 +68,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         /* alterado para o primeiro dia do ano para manter uma margem de segurança,
         já que a migração durou alguns dias e poderiam existir clientes com a data de criação 
         antes da data que estava definida anteriormente na constante (14/01/2023) */
-        String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
+        String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format('dd/MM/yyyy');
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
         String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
         

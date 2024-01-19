@@ -1,0 +1,62 @@
+<template>
+    <div class="divPrincipal">
+        <template for:each={assinaturasList} for:item="assinatura">
+            <div key={assinatura} data-id={assinatura.Id} class="cardTile slds-p-around_xx-small slds-m-around_small" onclick={tileSelectHandler}>
+                <article class="slds-tile slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container" title="description of icon when needed">
+                            <svg class="slds-icon slds-icon-standard-contract" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#contract"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <h1 class="slds-tile__title slds-truncate titleText">
+                            {assinatura.Name}
+                        </h1>
+                        <div class="slds-tile__detail">
+                            <dl class="slds-dl_horizontal">
+                                <dt class="slds-dl_horizontal__label boldText">
+                                    <p class="slds-truncate">Plano:</p>
+                                </dt>
+                                <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                    <p class="slds-truncate">{assinatura.SBQQ__ProductName__c}</p>
+                                </dd>
+                                <dt class="slds-dl_horizontal__label boldText">
+                                    <p class="slds-truncate">Quantidade de diárias contratadas:</p>
+                                </dt>
+                                <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                    <p class="slds-truncate">{assinatura.SBQQ__Quantity__c}</p>
+                                </dd>
+                                <dt class="slds-dl_horizontal__label boldText">
+                                    <p class="slds-truncate">Diárias não utilizadas:</p>
+                                </dt>
+                                <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                    <p class="slds-truncate">{assinatura.DiariasNaoUtilizadas__c}</p>
+                                </dd>
+                                <dt class="slds-dl_horizontal__label boldText">
+                                    <p class="slds-truncate">Data inicial:</p>
+                                </dt>
+                                <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                    <p class="slds-truncate">{assinatura.dataInicio}</p>
+                                </dd>
+                                <dt class="slds-dl_horizontal__label boldText">
+                                    <p class="slds-truncate">Data final:</p>
+                                </dt>
+                                <dd class="slds-dl_horizontal__detail slds-tile__meta">
+                                    <p class="slds-truncate">{assinatura.dataFim}</p>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </template>
+    </div>        
+    <div class="rodapeCustom">
+        <template if:false={ocultarBotaoAnterior}>
+            <button class="slds-button slds-button_neutral" onclick={anteriorClickHandler}>Anterior</button>
+        </template>
+        <button class="slds-button slds-button_brand" onclick={avancarClickHandler} disabled={desabilitarBotaoAvancar}>Avançar</button>
+    </div>    
+</template>

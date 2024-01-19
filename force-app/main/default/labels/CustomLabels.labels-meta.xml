@@ -1,11 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>txtTermosAceitesInfoAssinatura</fullName>
-        <categories>Página de Aceite</categories>
+        <fullName>lnkPortalManutencaoAssinatura</fullName>
+        <categories>Portal</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Texto de Termos e Aceites</shortDescription>
-        <value>A assinatura Montreal Viagens é anual, e o pagamento ocorrerá conforme o método e a recorrência selecionados acima. Os clientes com recorrência anual que eventualmente realizem novas aquisições ou manutenções em sua(s) assinatura(s) contratada(s), poderão receber cobranças com recorrêcnia mensal.</value>
+        <shortDescription>Link destinado ao redirecionamento para a página de manutenção de assinatura</shortDescription>
+        <value>manutencao-assinatura</value>
+    </labels>
+    <labels>
+        <fullName>msgRedirecionarTelaManutencaoAssinatura</fullName>
+        <categories>Aviso</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem para redirecionar para tela de manutenção de assinatura</shortDescription>
+        <value>Você será redirecionado para outra tela e perderá sua pesquisa.</value>
+    </labels>
+    <labels>
+        <fullName>txtCabecalho1UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do cabeçalho da seção</shortDescription>
+        <value>Antes da alteração</value>
+    </labels>
+    <labels>
+        <fullName>txtCabecalho2UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do cabeçalho da seção</shortDescription>
+        <value>Ajustes com o upgrade de assinatura</value>
+    </labels>
+    <labels>
+        <fullName>txtCabecalho3UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do cabeçalho da seção</shortDescription>
+        <value>Renovação</value>
+    </labels>
+    <labels>
+        <fullName>txtInfoAdicaoDiariasManutencaoAssinatura</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo manutenção de assinatura</shortDescription>
+        <value>Você pode aumentar o número de diárias em sua conta ao adquirir uma nova assinatura, de acordo com as diretrizes estabelecidas no regulamento da Montreal.</value>
+    </labels>
+    <labels>
+        <fullName>txtInfoUpgradeManutencaoAssinatura</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo manutenção de assinatura</shortDescription>
+        <value>Ao realizar um upgrade, você migrará para um plano de categoria superior. Isso resultará na modificação das diárias disponíveis, que serão ajustadas de acordo com a nova categoria escolhida, e a sua assinatura passa a ser renovada na nova categoria escolhida.</value>
+    </labels>
+    <labels>
+        <fullName>txtRodapeAtencaoUpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo de atenção no rodapé</shortDescription>
+        <value>Os novos valores serão cobrados no próximo faturamento.</value>
+    </labels>
+    <labels>
+        <fullName>txtToolTipCabecalho1UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do tooltip da seção</shortDescription>
+        <value>Aqui constam informações de como está sua assinatura hoje, sem qualquer alteração.</value>
+    </labels>
+    <labels>
+        <fullName>txtToolTipCabecalho2UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do tooltip da seção</shortDescription>
+        <value>Aqui constam informações de como sua assinatura atual vai ficar após o upgrade e também informações sobre a nova assinatura que vai ser gerada com o upgrade.</value>
+    </labels>
+    <labels>
+        <fullName>txtTooltipCabecalho3UpgradeDetalhes</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto do tooltip da seção</shortDescription>
+        <value>Aqui constam informações de como a sua assinatura vai ser renovada. Lembre-se: TODAS as diárias da assinatura vão ser renovadas nesta categoria.</value>
+    </labels>
+    <labels>
+        <fullName>txtUpgradePlanoConcluidoAnaliseCredito</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo mostrado para o usuário na tela de conclusão do upgrade</shortDescription>
+        <value>A solicitação de upgrade de plano foi finalizada com sucesso! A solicitação foi enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.</value>
+    </labels>
+    <labels>
+        <fullName>txtUpgradePlanoConcluidoErro</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo mostrado para o usuário na tela de conclusão do upgrade</shortDescription>
+        <value>Ocorreu uma falha no upgrade do seu plano. Tente novamente mais tarde.</value>
+    </labels>
+    <labels>
+        <fullName>txtUpgradePlanoConcluidoFechadoGanho</fullName>
+        <categories>Upgrade de plano</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo mostrado para o usuário na tela de conclusão do upgrade</shortDescription>
+        <value>A solicitação de upgrade de plano foi finalizada com sucesso! Sua assinatura logo estará disponível para utilização. No próximo faturamento, você será cobrado com os novos valores.</value>
     </labels>
 </CustomLabels>

@@ -55,4 +55,15 @@ public class PricebookEntryRepositoryTest {
         System.assert(priceBookresposta == null);
     }
 
+    @IsTest
+    public static void obterPorPriceBookEProdutoIdsTest() {
+        Product2 produto = [SELECT Id FROM Product2];
+
+        Test.startTest();
+        PricebookEntry priceBookresposta = new PricebookEntryRepository().obterPorPriceBookIdAndProduct2Id(Test.getStandardPricebookId(), produto.Id);
+        Test.stopTest();
+
+        Assert.isNotNull(priceBookresposta);
+    }
+
 }
