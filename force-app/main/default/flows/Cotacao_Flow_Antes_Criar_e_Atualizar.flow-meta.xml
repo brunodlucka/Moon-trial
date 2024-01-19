@@ -90,7 +90,7 @@ Fluxo utilizado para atualizar o tipo da cotação quando criado um registro.</d
     <formulas>
         <name>formulaTipoCotacao</name>
         <dataType>String</dataType>
-        <expression>CASE({!$Record.SBQQ__Account__r.Type}, &quot;Cliente&quot;, &quot;Adição de diárias&quot;, &quot;Ex-Cliente&quot;, &quot;Reativação&quot;,&quot;Adesão&quot;)</expression>
+        <expression>IF(TEXT({!$Record.SBQQ__Type__c}) = null, CASE({!$Record.SBQQ__Opportunity2__r.Account.Type}, &quot;Cliente&quot;, &quot;Adição de Diárias&quot;, &quot;Ex-Cliente&quot;, &quot;Reativação&quot;,&quot;Adesão&quot;), TEXT({!$Record.SBQQ__Type__c}))</expression>
     </formulas>
     <interviewLabel>Cotação - Flow - Antes Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Flow - Antes Criar e Atualizar</label>
