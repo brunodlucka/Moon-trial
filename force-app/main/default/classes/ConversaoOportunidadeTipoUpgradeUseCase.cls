@@ -264,7 +264,6 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         }
 
         private void rollbackUpgrade() {
-            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(this.opportunityUpgrade?.AccountId);
             Set<SObject> listaAtualizacoesSalesforce = new Set<SObject>();
 
             // retorna sub pra ATIVO
@@ -275,7 +274,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
             List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
             for (Asset assetParaRollback : assetsRetornados) {
-                assetParaRollback.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.DISPONIVEL : AssetPickListsValues.INDISPONIVEL;
+                assetParaRollback.Status = AssetPickListsValues.DISPONIVEL;
             }
 
             if (!assetsRetornados.isEmpty()) {
