@@ -98,7 +98,9 @@ public class AtualizarStageNameOportunidadeUseCase {
         return 
             opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO 
             && 
-            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
+            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA
+            && 
+            opt.StageName != OpportunityPickListsValues.FECHADOGANHO && opt.StageName != OpportunityPickListsValues.FECHADOPERDIDO;
     }
     
     public Boolean verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(Opportunity opt, SBQQ__Quote__c cotacao) {

@@ -268,18 +268,24 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             Set<SObject> listaAtualizacoesSalesforce = new Set<SObject>();
 
             // retorna sub pra ATIVO
-            this.subscriptionAntiga.Status__c = SubscriptionPickListsValues.ATIVO;
-            listaAtualizacoesSalesforce.add(this.subscriptionAntiga);
+            SBQQ__Subscription__c subAntiga = new SBQQ__Subscription__c();
+            subAntiga.Id = this.subscriptionAntiga?.Id;
+            subAntiga.Status__c = SubscriptionPickListsValues.ATIVO;
+            listaAtualizacoesSalesforce.add(subAntiga);
 
             // retorna ativos para DISPONIVEL
             List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
             List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
+            List<Asset> assetsParaAtualizacao = new List<Asset>();
             for (Asset assetParaRollback : assetsRetornados) {
-                assetParaRollback.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                Asset ativo = new Asset();
+                ativo.Id = assetParaRollback.Id;
+                ativo.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                assetsParaAtualizacao.add(ativo);
             }
 
-            if (!assetsRetornados.isEmpty()) {
-                listaAtualizacoesSalesforce.addAll((List<SObject>) assetsRetornados);
+            if (!assetsParaAtualizacao.isEmpty()) {
+                listaAtualizacoesSalesforce.addAll((List<SObject>) assetsParaAtualizacao);
             }
 
             // define a oportunidade criada como FECHADO PERDIDO

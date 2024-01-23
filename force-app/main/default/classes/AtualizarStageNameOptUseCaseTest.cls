@@ -141,15 +141,15 @@ public class AtualizarStageNameOptUseCaseTest {
 
     @isTest
     static void flowUpgradeDePlanosForaDoLimiteDeCredito_DeveEnviarOportunidadeParaAnaliseDeCreditoTest(){
-        List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{TestUtils.obterPrimeiraCotacaoEncontrada()};
-        cotacoes[0].SBQQ__Status__c = QuotePickListsValues.APROVADA;
-        update cotacoes[0];
         Account contaTeste = TestUtils.obterPrimeiraContaEncontrada();
         contaTeste.Limite_de_Credito__c = 50;
         update contaTeste;
         Opportunity oportunidadeTeste = TestUtils.obterPrimeiraOportunidadeEncontrada();
         oportunidadeTeste.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
         update oportunidadeTeste;
+        List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{TestUtils.obterPrimeiraCotacaoEncontrada()};
+        cotacoes[0].SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        update cotacoes[0];
 
         AtualizarStageNameOportunidadeUseCase handler = new AtualizarStageNameOportunidadeUseCase(cotacoes);
 
