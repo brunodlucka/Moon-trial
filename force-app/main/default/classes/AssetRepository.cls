@@ -418,13 +418,6 @@
     
     // query utilizada para abastecer o batch ApropriacaoAtivosExpiradosBatch
     public AggregateResult[] obterAtivosExpiradosParaApropriacao() {
-        return [SELECT 
-                    SBQQ__CurrentSubscription__c
-                FROM Asset
-                WHERE Status =: AssetPickListsValues.EXPIRADO
-                AND Data_Validade_Fim__c < LAST_N_DAYS:5
-                AND SBQQ__CurrentSubscription__c != null
-                AND SBQQ__CurrentSubscription__r.DataDaApropriacao__c = null
-                GROUP BY SBQQ__CurrentSubscription__c];
+        return new List<AggregateResult>();
     }
 }
