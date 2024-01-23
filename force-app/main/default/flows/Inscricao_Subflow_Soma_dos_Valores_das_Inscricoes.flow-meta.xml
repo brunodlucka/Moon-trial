@@ -32,26 +32,12 @@
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim</name>
-            <conditionLogic>1 OR (2 AND 3)</conditionLogic>
+            <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>VAR_assinaturaRecordPrior</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>VAR_assinaturaRecordPrior.Status__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Ativo</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>VAR_assinaturaRecord.Status__c</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <stringValue>Ativo</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -60,7 +46,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>18/07/2023 - Leonardo Barão
+    <description>23/01/2024 - Leonardo Barão
+
+Retirada da decisão inicial a condição de mudar de Ativo para outro status diferente de Ativo, pois quando ocorre rollback da assinatura de Cancelado por Upgrade para Ativo é necessário recalcular o limite utilizado pela conta novamente.
+
+18/07/2023 - Leonardo Barão
 
 Inclusão de decisão no começo do processamento para recalcular o limite de crédito utilizado pela conta somente quando for uma nova assinatura ou o status da assinatura for modificada de Ativo para qualquer status diferente de Ativo.</description>
     <environments>Default</environments>

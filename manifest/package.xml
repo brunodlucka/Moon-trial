@@ -82,6 +82,7 @@
 	<types>
 		<members>Comunidade_Screen_Flow_Manutencao_de_assinatura</members>
 		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<members>Inscricao_Subflow_Soma_dos_Valores_das_Inscricoes</members>
 		<name>Flow</name>
 	</types>
 	<types>
