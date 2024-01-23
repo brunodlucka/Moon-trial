@@ -89,7 +89,7 @@ public class ReprovarOppUpgradeComunidadeUseCase {
             List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
             List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria(this.assinaturaQueSofreuUp?.Id, assetStatus, (Integer) this.assinaturaQueSofreuUp?.SBQQ__OriginalQuoteLine__r?.SBQQ__Quantity__c);
             for (Asset assetParaRollback : assetsRetornados) {
-                assetParaRollback.Status = this.contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.DISPONIVEL : AssetPickListsValues.INDISPONIVEL;
+                assetParaRollback.Status = this.contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
             }            
 
             if (!assetsRetornados.isEmpty()) {
