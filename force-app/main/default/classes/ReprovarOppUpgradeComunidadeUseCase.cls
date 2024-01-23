@@ -25,7 +25,7 @@ public class ReprovarOppUpgradeComunidadeUseCase {
         }
     }
 
-    @future(callout=true)
+    @future(callout=false)
     public static void reprovarUpgradeComunidadeAsync(String opportunityId, String idCasoUpgrade) {
         new ReprovarOppUpgradeComunidade(opportunityId,idCasoUpgrade).iniciar();
     }
@@ -41,6 +41,7 @@ public class ReprovarOppUpgradeComunidadeUseCase {
         Id casoUpgradeId;
         Opportunity oppUpgrade;
         SBQQ__Subscription__c assinaturaQueSofreuUp;
+        Contrato_Pai__c contratoPai;
         Log log;
 
         OpportunityRepository oppRepo;
@@ -48,7 +49,8 @@ public class ReprovarOppUpgradeComunidadeUseCase {
         AssetRepository assetRepo;
         CaseRepository casoRepo;
         UserRepository userRepo;
-        SObjectRepository sobjectRepo;        
+        SObjectRepository sobjectRepo;   
+        ContratoPaiRepository contratoPaiRepo;     
 
         public ReprovarOppUpgradeComunidade(String opportunityId, String idCasoUpgrade) {
             this.log = new Log();
@@ -59,16 +61,17 @@ public class ReprovarOppUpgradeComunidadeUseCase {
             this.casoRepo = new CaseRepository();
             this.userRepo = new UserRepository();
             this.sobjectRepo = new SObjectRepository();
+            this.contratoPaiRepo = new ContratoPaiRepository();
 
             this.oppUpgrade = this.oppRepo.obterPorId(opportunityId);
             this.assinaturaQueSofreuUp = this.subRepo.obterPorId(this.oppUpgrade?.Assinatura_para_Upgrade__c);
+            this.contratoPai = this.contratoPaiRepo.obterPor(this.oppUpgrade?.AccountId);
         }
 
         public void iniciar() {
             try {
                 realizarOperacoesRollBackUpgradeReprovado();
             } catch (Exception ex) {
-                System.debug('ReprovarOppUpgradeComunidade >>> exception >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
                 this.log.excecaoSemSalvar(ex);
                 this.log.setContaId(this.oppUpgrade?.AccountId);
                 this.log.salvar();
@@ -86,7 +89,7 @@ public class ReprovarOppUpgradeComunidadeUseCase {
             List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
             List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria(this.assinaturaQueSofreuUp?.Id, assetStatus, (Integer) this.assinaturaQueSofreuUp?.SBQQ__OriginalQuoteLine__r?.SBQQ__Quantity__c);
             for (Asset assetParaRollback : assetsRetornados) {
-                assetParaRollback.Status = AssetPickListsValues.DISPONIVEL;
+                assetParaRollback.Status = this.contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
             }            
 
             if (!assetsRetornados.isEmpty()) {
