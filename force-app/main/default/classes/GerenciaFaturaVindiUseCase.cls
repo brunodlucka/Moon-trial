@@ -199,7 +199,7 @@ public class GerenciaFaturaVindiUseCase {
                 FaturaDTO fatura = new FaturaDTO();
                 fatura.valorParcela = setValorParcela(bill?.amount);
                 fatura.valorParcelaEmDecimal = Decimal.valueOf(bill?.amount);
-                fatura.dataEmissao = Datetime.valueOf(bill.created_at.replace('T',' ')).format('dd/MM/yyyy');
+                fatura.dataEmissao = Datetime.valueOf(String.valueOf(bill.created_at).substringBefore('T')).format('dd/MM/yyyy');
                 fatura.status = bill?.status;
                 fatura.statusClass = bill?.status;
                 fatura.url = bill?.url;
