@@ -167,10 +167,11 @@
 
 lightning-helptext {
     display: none;
+  
 }
 
 @media screen and (max-width: 768px) {
-    lightning-helptext {
+    lightning-helptext, .radio-label{
         display: block;
     }
     .desktop-help-text {
@@ -181,9 +182,8 @@ lightning-helptext {
 @media screen and (min-width: 769px) {
     .desktop-help-text {
         display: inline-block; 
-        margin-left: 10px; 
     }
-    lightning-helptext {
+    lightning-helptext, .radio-label{
         display: none;
     }
 }
@@ -195,8 +195,9 @@ lightning-helptext {
 }
 .radio-input
 {
-    align-self: flex-start;
-    margin-right: 4px; 
+   align-self: flex-start;
+   margin-top: 3px;
+   margin-right: 4px;
 }
 .radio-label {
     font-weight: bold; 

@@ -145,8 +145,8 @@
                                     value={item.value} 
                                     onchange={alterarTipoPagamentoHandle} 
                                     required />
-                                <label class="radio-label" for={item.value}>{item.label}</label>
-                                <label class="desktop-help-text">{item.helpText}</label>
+                                <label class="desktop-help-text" for={item.value}><b>{item.label}</b>{item.helpText}</label>
+                                <label class="radio-label" for={item.value}><b>{item.label}</b></label>
                                 <lightning-helptext content={item.helpText}></lightning-helptext>
                             </div>
                         </template>
