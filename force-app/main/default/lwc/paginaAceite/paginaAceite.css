@@ -158,15 +158,6 @@
     top: -3px;
 }
 
-.desktop-help-text {
-    display: none;
-}
-
-lightning-helptext {
-    display: none;
-  
-}
-
 @media screen and (max-width: 768px) {
     lightning-helptext, .radio-label{
         display: block;
