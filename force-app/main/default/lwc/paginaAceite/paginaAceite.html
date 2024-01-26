@@ -130,22 +130,6 @@
             </lightning-accordion-section>
 
             <lightning-accordion-section name="Dados de Pagamento" label="Dados de Pagamento">
-              <!--
-                  <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de pagamento"
-                    options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>
-              </lightning-radio-group>
-              
-
-                <div class="custom-radio-group">
-                    <template for:each={tiposPagamento} for:item="item">
-                        <div key={item.value} class="radio-option">
-                            <input class="radio-label" type="radio" id={item.value} name="radioGroup" value={item.value} onchange={alterarTipoPagamentoHandle} required/>
-                            <label class="radio-label" for={item.value}>{item.label}</label>
-                            <label class="desktop-help-text" >{item.helpText}</label>
-                            <lightning-helptext content={item.helpText}></lightning-helptext>
-                        </div>
-                    </template>
-                </div>-->
                 <div class="custom-radio-group-container">
                     <div class="radio-group-title">
                         <span class="required-indicator">*</span>Tipo de pagamento 

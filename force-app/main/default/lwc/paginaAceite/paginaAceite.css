@@ -157,7 +157,8 @@
 }
 
 .custom-radio-group .radio-option lightning-helptext {
-    margin-left: 10px;
+    position: relative;
+    top: -3px;
 }
 
 .desktop-help-text {
