@@ -149,3 +149,65 @@
 .erroNumeroDocumento { 
     display: none;
 }
+
+
+.custom-radio-group .radio-option {
+    display: flex;
+    align-items: center;
+}
+
+.custom-radio-group .radio-option lightning-helptext {
+    margin-left: 10px;
+}
+
+.desktop-help-text {
+    display: none;
+}
+
+lightning-helptext {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    lightning-helptext {
+        display: block;
+    }
+    .desktop-help-text {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 769px) {
+    .desktop-help-text {
+        display: inline-block; 
+        margin-left: 10px; 
+    }
+    lightning-helptext {
+        display: none;
+    }
+}
+
+.custom-radio-group .radio-option {
+    display: flex;
+    align-items: center; 
+    flex-wrap: nowrap; 
+}
+.radio-input
+{
+    align-self: flex-start;
+    margin-right: 4px; 
+}
+.radio-label {
+    font-weight: bold; 
+    margin-right: 4px; 
+    white-space: nowrap;
+    align-self: flex-start;
+}
+.radio-group-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.required-indicator {
+    color: red; 
+}
