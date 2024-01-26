@@ -446,11 +446,11 @@ export default class PaginaAceite extends LightningElement {
         this.planoPagamentoEscolhido = CARTAO_CREDITO_RECORRENTE; 
 
         this.tiposPagamento = [
-            { label: CARTAO_CREDITO_RECORRENTE + TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, value: CARTAO_CREDITO_RECORRENTE },
-            { label: CARTAO_CREDITO_PARCELADO + TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, value: CARTAO_CREDITO_PARCELADO },
-            { label: DEBITO_CONTA + TEXTO_AJUDA_DEBITO_CONTA, value: DEBITO_CONTA },
-            { label: PIX + TEXTO_AJUDA_PIX, value: PIX },
-            { label: BB_REALIZA + TEXTO_AJUDA_BB_REALIZA, value: BB_REALIZA }
+            { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE },
+            { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO},
+            { label: DEBITO_CONTA , value: DEBITO_CONTA ,helpText: TEXTO_AJUDA_DEBITO_CONTA},
+            { label: PIX , value: PIX ,helpText: TEXTO_AJUDA_PIX},
+            { label: BB_REALIZA , value: BB_REALIZA,helpText: TEXTO_AJUDA_BB_REALIZA }
         ]
         
         this.montarMapDeParcelas(12, 12); 
@@ -458,21 +458,21 @@ export default class PaginaAceite extends LightningElement {
         if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
 
             this.tiposPagamento = [
-                { label: CARTAO_CREDITO_RECORRENTE + TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, value: CARTAO_CREDITO_RECORRENTE },
-                { label: CARTAO_CREDITO_PARCELADO + TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, value: CARTAO_CREDITO_PARCELADO }
+                { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE},
+                { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO }
             ]
             
             if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_MENSAL){
                 this.montarMapDeParcelas(12, 12); 
                 this.tiposPagamento = [
-                    { label: CARTAO_CREDITO_RECORRENTE + TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, value: CARTAO_CREDITO_RECORRENTE }
+                    { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE}
                 ]
                 this.recorrenciaEscolhida = CICLO_MENSAL;
                 this.parcelamentoEscolhido = '12';
             } else if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_ANUAL){
                 this.montarMapDeParcelas(1, 12); 
                 this.tiposPagamento = [
-                    { label: CARTAO_CREDITO_PARCELADO + TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, value: CARTAO_CREDITO_PARCELADO }
+                    { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO}
                 ]
                 this.planoPagamentoEscolhido = CARTAO_CREDITO_PARCELADO;
                 this.recorrenciaEscolhida = CICLO_ANUAL;
@@ -481,7 +481,7 @@ export default class PaginaAceite extends LightningElement {
         } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
             this.montarMapDeParcelas(12, 12); 
             this.tiposPagamento = [
-                { label: DEBITO_CONTA, value: DEBITO_CONTA }
+                { label: DEBITO_CONTA, value: DEBITO_CONTA ,helpText: TEXTO_AJUDA_DEBITO_CONTA}
             ]
             this.planoPagamentoEscolhido = DEBITO_CONTA;
             this.recorrenciaEscolhida = CICLO_MENSAL;
@@ -491,7 +491,7 @@ export default class PaginaAceite extends LightningElement {
         } else if (this.dadosPagina.planoPagamentoEscolhido == PIX){
             this.montarMapDeParcelas(1, 1); 
             this.tiposPagamento = [
-                { label: PIX, value: PIX }
+                { label: PIX, value: PIX ,helpText: TEXTO_AJUDA_PIX}
             ]
             this.planoPagamentoEscolhido = PIX;
             this.recorrenciaEscolhida = CICLO_ANUAL;
@@ -501,7 +501,7 @@ export default class PaginaAceite extends LightningElement {
         } else if (this.dadosPagina.planoPagamentoEscolhido == BB_REALIZA){
             this.montarMapDeParcelas(1, 1); 
             this.tiposPagamento = [
-                { label: BB_REALIZA, value: BB_REALIZA }
+                { label: BB_REALIZA, value: BB_REALIZA ,helpText: TEXTO_AJUDA_BB_REALIZA }
             ]
             this.planoPagamentoEscolhido = BB_REALIZA;
             this.recorrenciaEscolhida = CICLO_ANUAL;
