@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerenciaFaturaVindiUseCase</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
+		<members>CalculadoraReducaoAssinaturaUseCase</members>
+		<members>CalculadoraValoresAssinaturaUseCase</members>
+		<members>CalculadoraValoresAssinaturaUseCaseTest</members>
+		<members>CalculoValoresAssinaturaController</members>
+		<members>CalculoValoresAssinaturaControllerTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_diarias_Reducao_de_diarias_v3</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>

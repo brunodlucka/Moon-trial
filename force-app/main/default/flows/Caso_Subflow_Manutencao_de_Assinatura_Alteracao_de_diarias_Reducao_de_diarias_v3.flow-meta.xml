@@ -3,7 +3,7 @@
     <actionCalls>
         <name>CalcularValoresDaReducaoDeDiarias</name>
         <label>Calcular Valores da Redução de Diárias</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>242</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
@@ -82,13 +82,17 @@
             <assignToReference>ValorTotal</assignToReference>
             <name>valorTotal</name>
         </outputParameters>
+        <outputParameters>
+            <assignToReference>ValorTotalFaturasEmAberto</assignToReference>
+            <name>valorTotalFaturasEmAberto</name>
+        </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>EfetuarReducaoDeDiarias</name>
         <label>Efetuar Redução de Diárias</label>
-        <locationX>182</locationX>
-        <locationY>1688</locationY>
+        <locationX>176</locationX>
+        <locationY>1388</locationY>
         <actionName>EfetuarReducaoAssinaturaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -177,8 +181,8 @@
     <assignments>
         <name>AtribuirNomeDoProcessoAtualizarAssinatura</name>
         <label>Atribuir Nome do Processo Atualizar Assinatura</label>
-        <locationX>534</locationX>
-        <locationY>1406</locationY>
+        <locationX>528</locationX>
+        <locationY>1106</locationY>
         <assignmentItems>
             <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
@@ -194,8 +198,8 @@
     <assignments>
         <name>AtribuirNomeDoProcessoAtualizarCaso</name>
         <label>Atribuir Nome do Processo Atualizar Caso</label>
-        <locationX>1326</locationX>
-        <locationY>1190</locationY>
+        <locationX>1320</locationX>
+        <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
@@ -211,8 +215,8 @@
     <assignments>
         <name>AtribuirNomeDoProcessoAtualizarCaso2</name>
         <label>Atribuir Nome do Processo Atualizar Caso2</label>
-        <locationX>798</locationX>
-        <locationY>1904</locationY>
+        <locationX>792</locationX>
+        <locationY>1604</locationY>
         <assignmentItems>
             <assignToReference>NomeProcesso</assignToReference>
             <operator>Assign</operator>
@@ -227,7 +231,7 @@
     <assignments>
         <name>AtribuirReducaoAssinaturaModel</name>
         <label>Atribuir Redução Assinatura Model</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.assinatura</assignToReference>
@@ -261,14 +265,14 @@
             <assignToReference>ReducaoAssinaturaModel.novoValorMensal</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>NovoValorMensal</elementReference>
+                <elementReference>F_NovoValorMensal</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
             <assignToReference>ReducaoAssinaturaModel.novoValorTotal</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>NovoValorTotal</elementReference>
+                <elementReference>F_NovoValorTotal</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -327,35 +331,10 @@
         </value>
     </constants>
     <decisions>
-        <name>D_PossuiFaturasEmAberto</name>
-        <label>Possui Faturas em Aberto?</label>
-        <locationX>182</locationX>
-        <locationY>566</locationY>
-        <defaultConnector>
-            <targetReference>S_TipoDeReducao</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>SimPossuiFaturasEmAberto</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>PossuiFaturasEmAberto</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>S_AvisoSobreDestinoCredito</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>D_TipoDeReducaoEscolhida</name>
         <label>Tipo de Redução Escolhida</label>
-        <locationX>182</locationX>
-        <locationY>1190</locationY>
+        <locationX>176</locationX>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>AtualizarAssinatura</targetReference>
         </defaultConnector>
@@ -376,7 +355,10 @@
             <label>Redução Temporária</label>
         </rules>
     </decisions>
-    <description>09/01/2023 - Flávio Branco
+    <description>25/01/2024 - Flavio Branco
+Inserir novas informações sobre a utilização do crédito
+
+09/01/2023 - Flávio Branco
 Ajuste na exibição dos valores da assinatura de antes e depois da redução de diárias.
 
 11/12/2023 - Flavio Branco
@@ -391,6 +373,12 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <expression>TEXT({!CicloAtual})+&quot;/&quot;+TEXT({!TotalCiclos})</expression>
     </formulas>
     <formulas>
+        <name>CreditoMenosValorTotalFaturasEmAberto</name>
+        <dataType>Number</dataType>
+        <expression>IF({!Credito}-{!ValorTotalFaturasEmAberto}  &gt;= 0.00, {!Credito}-{!ValorTotalFaturasEmAberto}, 0.00)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
         <name>DiariasRestantes</name>
         <dataType>Number</dataType>
         <expression>{!ObterAssinatura.SBQQ__Quantity__c} - {!QuantidadeDeDiariasReduzidas}</expression>
@@ -401,6 +389,18 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <dataType>Number</dataType>
         <expression>{!ObterAssinatura.DiariasNaoUtilizadas__c} - {!QuantidadeDeDiariasReduzidas}</expression>
         <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>F_NovoValorMensal</name>
+        <dataType>Number</dataType>
+        <expression>{!F_NovoValorTotal} / ({!TotalCiclos}-{!CicloAtual})</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>F_NovoValorTotal</name>
+        <dataType>Number</dataType>
+        <expression>IF({!ValorTotalFaturasEmAberto} &gt; 0.00, IF({!CreditoMenosValorTotalFaturasEmAberto} &gt; 0.00, {!NovoValorTotal} + {!ValorTotalFaturasEmAberto},{!NovoValorTotal} + {!Credito} ), {!NovoValorTotal})</expression>
+        <scale>2</scale>
     </formulas>
     <formulas>
         <name>MultaTotal</name>
@@ -432,7 +432,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordLookups>
         <name>ObterAssinatura</name>
         <label>Obter Assinatura</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -453,14 +453,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordRollbacks>
         <name>ReverterProcessos</name>
         <label>Reverter Processos</label>
-        <locationX>1062</locationX>
-        <locationY>1796</locationY>
+        <locationX>1056</locationX>
+        <locationY>1496</locationY>
     </recordRollbacks>
     <recordUpdates>
         <name>AtualizarAssinatura</name>
         <label>Atualizar Assinatura</label>
-        <locationX>270</locationX>
-        <locationY>1298</locationY>
+        <locationX>264</locationX>
+        <locationY>998</locationY>
         <connector>
             <targetReference>EfetuarReducaoDeDiarias</targetReference>
         </connector>
@@ -492,8 +492,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordUpdates>
         <name>AtualizarCaso</name>
         <label>Atualizar Caso</label>
-        <locationX>182</locationX>
-        <locationY>1082</locationY>
+        <locationX>176</locationX>
+        <locationY>782</locationY>
         <connector>
             <targetReference>D_TipoDeReducaoEscolhida</targetReference>
         </connector>
@@ -519,8 +519,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <recordUpdates>
         <name>AtualizarCaso2</name>
         <label>Atualizar Caso</label>
-        <locationX>182</locationX>
-        <locationY>1796</locationY>
+        <locationX>176</locationX>
+        <locationY>1496</locationY>
         <connector>
             <targetReference>S_SucessoReducaoDeDiarias</targetReference>
         </connector>
@@ -569,31 +569,10 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>S_AvisoSobreDestinoCredito</name>
-        <label>Aviso Sobre Destino Crédito</label>
-        <locationX>50</locationX>
-        <locationY>674</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Voltar</backButtonLabel>
-        <connector>
-            <targetReference>S_TipoDeReducao</targetReference>
-        </connector>
-        <fields>
-            <name>ASDC_Mensagem</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Atenção!&lt;/strong&gt; Identificamos a existência de débitos pendentes para este cliente. Portanto, o crédito de &lt;strong&gt;R$ {!Credito}&lt;/strong&gt; gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>S_ConfirmarReducaoDeDiarias</name>
         <label>Confirmar Redução de Diárias</label>
-        <locationX>182</locationX>
-        <locationY>974</locationY>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -613,14 +592,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>S_DadosDaNovaContratacao</name>
         <label>Dados da Nova Contratação</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Voltar</backButtonLabel>
         <connector>
-            <targetReference>D_PossuiFaturasEmAberto</targetReference>
+            <targetReference>S_TipoDeReducao</targetReference>
         </connector>
         <fields>
             <name>S_DadosDaNovaContratacao_Section1</name>
@@ -653,6 +632,50 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
+        <fields>
+            <name>DNC_MensagemPossuiDebitosPendentes</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;﻿Atenção!&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;Identificamos a existência de débitos pendentes no valor de &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 20, 20);&quot;&gt;R$ {!ValorTotalFaturasEmAberto}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt; para este cliente. Portanto, o crédito de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Credito}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>CreditoMenosValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DNC_MensagemPossuiDebitosPendentes2</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;﻿Atenção!&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&amp;nbsp;Identificamos a existência de débitos pendentes no valor de &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 20, 20);&quot;&gt;R$ {!ValorTotalFaturasEmAberto}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; para este cliente. Portanto, o crédito de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;R$ {!Credito}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&amp;nbsp;gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas. O restante do valor do crédito &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(39, 0, 255);&quot;&gt;R$ {!CreditoMenosValorTotalFaturasEmAberto} &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;será aplicado como desconto nas mensalidade futuras.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>CreditoMenosValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -660,8 +683,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>S_SucessoReducaoDeDiarias</name>
         <label>Sucesso Redução de Diárias</label>
-        <locationX>182</locationX>
-        <locationY>1904</locationY>
+        <locationX>176</locationX>
+        <locationY>1604</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -677,8 +700,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>S_TipoDeReducao</name>
         <label>Tipo de Redução</label>
-        <locationX>182</locationX>
-        <locationY>866</locationY>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -702,18 +725,18 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterAssinatura</targetReference>
         </connector>
     </start>
-    <status>Obsolete</status>
+    <status>Active</status>
     <subflows>
         <name>Log</name>
         <label>Log</label>
-        <locationX>798</locationX>
-        <locationY>2012</locationY>
+        <locationX>792</locationX>
+        <locationY>1712</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -867,6 +890,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <dataType>Currency</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>ValorTotalFaturasEmAberto</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
         <isOutput>false</isOutput>
         <scale>2</scale>
     </variables>

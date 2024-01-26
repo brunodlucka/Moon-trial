@@ -1,17 +1,18 @@
 public virtual class CalculadoraValoresAssinaturaUseCase {
-    private final Decimal percentualMultaNaoCompensatoria = ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria();
-    protected Decimal valorDescontoPermanenciaMinima;
     protected Fatura fatura;
+    protected Integer diariasAlteradas;
+    protected FaturaVindiCallout faturaCallOut;
+    protected SBQQ__Subscription__c assinatura;
+    protected Decimal valorDescontoPermanenciaMinima;
+    protected SubscriptionRepository subscriptionRepo;
+    protected Resultado resultado {get; protected set;}
+    protected faturaVindiCallout.BillResponse billResponse;
+    protected AssinaturaVindiCallout.ProductItem productItem;
+    protected Boolean isentarMultaAdesao {get; protected set;}
     protected Boolean isentarMultaNaoCompensatoria {get; protected set;}
     protected Boolean isentarMultaPermanenciaMinima {get; protected set;}
-    protected Boolean isentarMultaAdesao {get; protected set;}
-    protected SBQQ__Subscription__c assinatura;
-    protected Integer diariasAlteradas;
-    protected Resultado resultado {get; protected set;}
-    protected AssinaturaVindiCallout.ProductItem productItem;
-    protected FaturaVindiCallout faturaCallOut;
-    protected SubscriptionRepository subscriptionRepo;
-
+    private final Decimal percentualMultaNaoCompensatoria = ConfiguracaoEmpresaUtils.obterPercentualMultaNaoCompensatoria();
+    
     public void isentarMultaNaoCompensatoria() {
         this.isentarMultaNaoCompensatoria = true;
     }
@@ -22,6 +23,22 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
 
     public void isentarMultaAdesao() {
         this.isentarMultaAdesao = true;
+    }
+
+    protected void calcularValorTotalFaturasEmAberto(){
+
+        String idClienteVindi = this.assinatura?.SBQQ__Account__r?.Id_Vindi__c;
+        
+        this.billResponse = this.faturaCallOut.consultarFaturasEmAberto(idClienteVindi);
+        
+        Decimal valorTotalFaturasEmAberto = 0.00;
+        
+        for (faturaVindiCallout.BillExtension billExtension : billResponse.bills){
+            valorTotalFaturasEmAberto += Decimal.valueOf(billExtension.amount);
+        }
+
+        this.resultado.valorTotalFaturasEmAberto = valorTotalFaturasEmAberto;
+
     }
 
     public virtual Resultado calcular() { return null;}
@@ -144,7 +161,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal novoValorTotal {get;set;}
         public Integer totalCiclos {get; set;}
         public Integer cicloAtual {get; set;}
-        public Boolean possuifaturasEmAberto {get; set;}
+        public Decimal valorTotalFaturasEmAberto {get; set;}
         
         //específico downgrade e upgrade
         public Decimal novaMensalidadePlanoAtual {get;set;}
