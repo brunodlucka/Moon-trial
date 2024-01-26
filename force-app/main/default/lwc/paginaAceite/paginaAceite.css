@@ -151,10 +151,7 @@
 }
 
 
-.custom-radio-group .radio-option {
-    display: flex;
-    align-items: center;
-}
+
 
 .custom-radio-group .radio-option lightning-helptext {
     position: relative;
