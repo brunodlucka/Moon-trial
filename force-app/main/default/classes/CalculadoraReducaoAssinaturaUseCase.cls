@@ -7,6 +7,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         this.isentarMultaPermanenciaMinima = false;
         this.resultado = new Resultado(productItem.cycles, productItem.uses);
         this.faturaCallOut = new FaturaVindiCallout();
+        this.billResponse = new FaturaVindiCallout.BillResponse();
         this.fatura = new Fatura();
         this.productItem = productItem;
         atualizaCicloAtualETotalMigracao(assinatura, productItem.uses);
@@ -16,6 +17,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         calcularSaldoDevedor();
         calcularMultaNaoCompensatoria();
         calcularMultaDePermanenciaMinima(this.assinatura.Valor_do_desconto_por_diaria__c);
+        calcularValorTotalFaturasEmAberto();
 
         if(this.isentarMultaNaoCompensatoria) {
             this.resultado.multaNaoCompensatoria = 0;
