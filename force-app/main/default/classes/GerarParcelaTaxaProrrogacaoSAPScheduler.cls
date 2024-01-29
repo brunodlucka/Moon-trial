@@ -5,7 +5,7 @@
  *               para os cenários que falharam no momento da criação do item de Manutenção de Taxa de prorrogação do Salesforce.
  */
 
-public class GerarParcelaTaxaProrrogacaoSAPScheduler implements Database.Batchable<SObject>, Database.AllowsCallouts, Schedulable {
+public class GerarParcelaTaxaProrrogacaoSAPScheduler implements Schedulable, Database.Batchable<SObject>, Database.AllowsCallouts {
   
   private static final Integer BATCH_SIZE_DEFAULT = 1;
   
@@ -71,31 +71,4 @@ public class GerarParcelaTaxaProrrogacaoSAPScheduler implements Database.Batchab
     System.debug('Finalizou batch de criar Parcelas no SAP.');
   }
 
-  public class SchedulableJobContext {
-
-    
-
-    public Integer batchSize {get; private set; }
-
-    public SchedulableJobContext(Integer batchSize) {
-
-      batchSize = Math.max(BATCH_SIZE_DEFAULT, batchSize); 
-
-    } 
-    
-  }
-
-  public interface ISchedulableJobContextBuilder {
-
-    GerarParcelaTaxaProrrogacaoSAPScheduler.ISchedulableJobContextBuilder AddLogging();
-
-  }
-
-  private class SchedulableJobContextBuilder implements ISchedulableJobContextBuilder {
-
-    public Log log {get; private set; }
-    public GerarParcelaTaxaProrrogacaoSAPScheduler.ISchedulableJobContextBuilder AddLogging() {
-      return this;
-    }
-  }
 }

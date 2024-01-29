@@ -60,4 +60,27 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                 AND Caso__c =: casoId
                 AND RecordTypeId =: recordTypeId];
     }
+
+    public List<Item_de_manutencao__c> obterTaxasDeProrrogacaoSemParcelaSap() {
+
+        return [SELECT Id,
+                    Valor__c,
+                    CreatedDate,
+                    Assinatura__r.Name,
+                    Assinatura__r.SBQQ__SubscriptionStartDate__c,
+                    Assinatura__r.SBQQ__EndDate__c,
+                    Assinatura__r.Quant_total_de_meses_prorrogados__c,
+                    Assinatura__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                    Assinatura__r.SBQQ__Account__r.Id_SAP__c,
+                    Assinatura__r.SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
+                    Assinatura__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                    Assinatura__r.SBQQ__Product__r.Control_Account__c,
+                    Assinatura__r.SBQQ__Product__r.Categoria_SAP__c,
+                    Caso__r.CreatedDate
+                FROM Item_de_manutencao__c
+                WHERE RecordTypeId =: ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO
+                AND (DocEntry__c = null or DocEntry__c = '0')
+                AND IdProductItemVindi__c != null];
+
+    }
 }
