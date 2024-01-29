@@ -32,6 +32,15 @@ public class ItemDeManutencaoRepositoryTest {
         itemDeManutDiariasUtilizadas.Valor__c = 500;
         listItensDeManutencao.add(itemDeManutDiariasUtilizadas);
 
+        Item_de_manutencao__c itemDeManutencaoSemRelacionamentoSap = new Item_de_manutencao__c();
+        itemDeManutencaoSemRelacionamentoSap.Assinatura__c = assinatura.Id;
+        itemDeManutencaoSemRelacionamentoSap.Conta__c = conta.Id;
+        itemDeManutencaoSemRelacionamentoSap.Caso__c = caso.Id;
+        itemDeManutencaoSemRelacionamentoSap.RecordTypeId = ItemDeManutencaoTipoDeRegistro.TAXA_DE_PRORROGACAO;
+        itemDeManutencaoSemRelacionamentoSap.Valor__c = 500;
+        itemDeManutencaoSemRelacionamentoSap.IdProductItemVindi__c = '12345678';
+        listItensDeManutencao.add(itemDeManutencaoSemRelacionamentoSap);
+
         insert listItensDeManutencao;
     }
 
@@ -72,6 +81,19 @@ public class ItemDeManutencaoRepositoryTest {
 
         Test.startTest();
         List<Item_de_manutencao__c> itens = repo.obterItensDeManutencaoPorTipoDeRegistro(conta.Id, assinatura.Id, caso.Id, recordTypeId);
+        Test.stopTest();
+
+        Assert.isNotNull(itens);
+        Assert.isTrue(itens.size() > 0);
+    }
+
+    @isTest
+    public static void deveRetornarItemDeManutencaoDoTipoTaxaDeProrrogacaoSemRelacionamentoSap() {
+
+        ItemDeManutencaoRepository repo = new ItemDeManutencaoRepository();
+
+        Test.startTest();
+        List<Item_de_manutencao__c> itens = repo.obterTaxasDeProrrogacaoSemParcelaSap();
         Test.stopTest();
 
         Assert.isNotNull(itens);
