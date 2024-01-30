@@ -72,6 +72,7 @@ public class ItemDeManutencaoRepository extends AbstractRepository {
                     Assinatura__r.Quant_total_de_meses_prorrogados__c,
                     Assinatura__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
                     Assinatura__r.SBQQ__Account__r.Id_SAP__c,
+                    Assinatura__r.SBQQ__Account__c,
                     Assinatura__r.SBQQ__Contract__r.Data_do_ultimo_vencimento__c,
                     Assinatura__r.SBQQ__Contract__r.ID_Assinatura_SAP__c,
                     Assinatura__r.SBQQ__Product__r.Control_Account__c,

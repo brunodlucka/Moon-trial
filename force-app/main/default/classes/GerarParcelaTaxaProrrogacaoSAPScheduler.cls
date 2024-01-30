@@ -63,6 +63,7 @@ public class GerarParcelaTaxaProrrogacaoSAPScheduler implements Schedulable, Dat
       
     }
     finally {
+      log.setContaId(parameter.assinatura.SBQQ__Account__c);
       log.salvar();
     }
   }
