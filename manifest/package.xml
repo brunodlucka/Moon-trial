@@ -47,8 +47,11 @@
 	</types>
 	<types>
 		<members>Administracao_de_Assuntos__c.Tipo_de_registro__c</members>
+		<members>Atribuicao_Credito_Event__e.Reducao__c</members>
+		<members>Case.DiariasAlteradas__c</members>
 		<members>Case.IsentarMulta__c</members>
 		<members>Case.MotivoIsencaoMultaNaoCompensatoria__c</members>
+		<members>Case.TipoDeManutencao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
@@ -70,8 +73,14 @@
 		<name>RecordType</name>
 	</types>
 	<types>
-		<members>Case</members>
-		<name>Workflow</name>
+		<members>Case.Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</members>
+		<name>WorkflowAlert</name>
+	</types>
+	<types>
+		<members>Case.Finalizar_o_caso</members>
+		<members>Case.Finalizar_o_caso_aprovado</members>
+		<members>Case.Marcar_flag_de_isentar_multa</members>
+		<name>WorkflowFieldUpdate</name>
 	</types>
 	<version>58.0</version>
 </Package>
