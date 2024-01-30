@@ -73,6 +73,10 @@
 		<name>RecordType</name>
 	</types>
 	<types>
+		<members>Case</members>
+		<name>Workflow</name>
+	</types>
+	<types>
 		<members>Case.Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</members>
 		<name>WorkflowAlert</name>
 	</types>
