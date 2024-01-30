@@ -12,8 +12,6 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 gerarPedidosDo(resgate);
             }
 
-            this.log.salvar();
-
             if (!this.resgatesAAtualizar.isEmpty()) {
                 this.resgateRepo.atualizar(this.resgatesAAtualizar);
             }
@@ -21,7 +19,11 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 this.assetRepo.atualizar(this.ativosAAtualizar);
             }
         } catch (Exception ex) {
-            new Log().excecao(ex, resgateDaIteracao);
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            this.log.setContaId(resgateDaIteracao?.Conta__c);
+            this.log.setResgateId(resgateDaIteracao?.Id);
+            this.log.salvar();
         }
     }
 

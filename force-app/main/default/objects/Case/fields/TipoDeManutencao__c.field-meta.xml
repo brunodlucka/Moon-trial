@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TipoDeManutencao__c</fullName>
+    <description>26/01/2024 - Leonardo Barão
+
+Campo criado para armazenar os tipos de manutenção de assinatura, com a finalidade de utilizar no flow de manutenção de assinatura (redução de diárias).</description>
+    <externalId>false</externalId>
+    <label>Tipo de manutenção</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Permanente</fullName>
+                <default>false</default>
+                <label>Permanente</label>
+            </value>
+            <value>
+                <fullName>Temporária</fullName>
+                <default>false</default>
+                <label>Temporária</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

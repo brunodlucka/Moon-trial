@@ -49,6 +49,11 @@ Campo criado para definição do tipo de registro que será utilizado na abertur
                 <label>Retenção</label>
             </value>
             <value>
+                <fullName>Redução</fullName>
+                <default>false</default>
+                <label>Redução</label>
+            </value>
+            <value>
                 <fullName>Financeiro</fullName>
                 <default>false</default>
                 <label>Financeiro</label>

@@ -255,11 +255,15 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         public Decimal obterValorRealFatura() {
             Decimal valorRealFatura = 0;
-            for (Charge charge : this.charges) {
-                if (charge.status != 'paid' && charge.status != 'canceled' && String.isNotEmpty(charge.amount)) {
-                    valorRealFatura += Decimal.valueOf(charge.amount);
+
+            if (this.charges != null) {
+                for (Charge charge : this.charges) {
+                    if (charge.status != 'paid' && charge.status != 'canceled' && String.isNotEmpty(charge.amount)) {
+                        valorRealFatura += Decimal.valueOf(charge.amount);
+                    }
                 }
             }
+
             return valorRealFatura;
         }
 

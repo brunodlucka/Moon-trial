@@ -1101,7 +1101,10 @@ public without sharing class TestUtils {
                 Assunto__r.Name,
                 Vencimento_da_fatura__c,
                 Valor_da_Fatura__c,
-                Forma_de_pagamento__c
+                Forma_de_pagamento__c,
+                IsentarMulta__c,
+                Assinatura__c,
+                DiariasAlteradas__c
                 FROM Case 
                 LIMIT 1];
     }

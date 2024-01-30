@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>Admin</submitter>
+        <type>roleSubordinatesInternal</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>CreatedDate</field>
+        <field>Owner</field>
+        <field>CaseNumber</field>
+        <field>Categoria__c</field>
+        <field>Tema__c</field>
+        <field>Assunto__c</field>
+        <field>Multa_nao_compensatoria__c</field>
+        <field>Account</field>
+        <field>Assinatura__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>heitor.bresola@viagensmontreal.com.hm</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>leonardo.barao@viagensmontreal.com.hm</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Etapa 1</label>
+        <name>Etapa_1</name>
+    </approvalStep>
+    <description>14/12/2023 - Flávio Branco
+Processo de aprovação da isenção da multa não compensatória utilizado em casos de de redução de diárias . Ao atendeste marcar a opção de isentar multa não compensatória, esse desconto só será aplicado após a aprovação do gestor.</description>
+    <emailTemplate>unfiled$public/Email_para_aprovar_isencao_multa_nao_compensatoria</emailTemplate>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Case.Assunto_do_Caso__c</field>
+            <operation>equals</operation>
+            <value>Redução de diárias</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Finalizar_o_caso_aprovado</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Marcar_flag_de_isentar_multa</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Finalizar_o_caso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Processo de aprovação isenção multa</label>
+    <processOrder>2</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

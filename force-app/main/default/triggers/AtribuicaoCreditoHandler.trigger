@@ -10,6 +10,7 @@ trigger AtribuicaoCreditoHandler on Atribuicao_Credito_Event__e (after insert) {
           parametro.credito = event.Credito__c;
           parametro.precoLista = event.Preco_Lista__c;
           parametro.quantidade = Integer.valueOf(event.Quantidade__c.toPlainString());
+          parametro.reducao = event.Reducao__c;
 
           new AtribuicaoCreditoFacade(parametro).atribuir();
         }        

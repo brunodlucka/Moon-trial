@@ -1,13 +1,18 @@
+Log log = new Log();
+List<Resgate__c> resgates = new ResgateRepository().obterResgateDeReservasMontrealPorNumeroDaReserva(obterNumerosDaReserva());
+
 try {
-    List<Resgate__c> resgates = new ResgateRepository().obterResgateDeReservasMontrealPorNumeroDaReserva(obterNumerosDaReserva());
     new GerarPedidoReservaSAPUseCase(resgates).executar();
 } catch (Exception ex) {
-    new Log().excecao(ex);
+    log.excecaoSemSalvar(ex);
+    log.setResgateId(resgates[0].Id);
+    log.setContaId(resgates[0].Conta__c);
+    log.salvar();
 }
 
 // método que seleciona os números de reserva que serão processados
 public static Set<String> obterNumerosDaReserva() {
     return new Set<String> {
-        'RES040991-1749'
+        'RES049762-4529'
     };
 }

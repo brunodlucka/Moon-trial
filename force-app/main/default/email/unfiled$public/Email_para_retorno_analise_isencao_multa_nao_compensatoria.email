@@ -1,0 +1,6 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<div style="font-size: 12pt;"><br></div><font style=""><font face="arial" style="">Olá, {!Contact.FirstName}!</font></font><div style="color: rgb(0, 0, 0); font-family: arial;"><font face="arial"><br></font></div><div style=""><font face="arial" style="">A solicitação de isenção da multa de <b style="color: rgb(0, 0, 0); font-family: arial;">R$ {!Case.Multa_nao_compensatoria__c}</b>&nbsp;em função de {!Case.Assunto_do_Caso__c} foi&nbsp;</font><b style="color: rgb(0, 0, 0); font-family: arial;"><font face="arial" style="font-family: arial;">{!IF(Case.IsentarMulta__c = true, 'aprovada', 'reprovada</font><font style="font-family: arial;">')}.</font></b></div><div style="color: rgb(0, 0, 0); font-family: arial;"><font style="font-family: arial;"><br></font></div><div style="color: rgb(0, 0, 0); font-family: arial;"><font style="font-family: arial;">Até Logo,</font></div><div style="color: rgb(0, 0, 0); font-family: arial;"><font style="font-family: arial;">Montreal Viagens</font></div>]]></td>
+</tr>
+</table>
