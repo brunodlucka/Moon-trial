@@ -152,6 +152,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
 
     public class Resultado {
 
+        public Decimal multaNaoCompensatoriaIsentada { get; set; }
         public Decimal multaNaoCompensatoria {get;set;}
         public Decimal multaPermanenciaMinima {get;set;}
         public Decimal credito {get;set;}

@@ -71,7 +71,7 @@
             flowOutputs.converterDo(resultado);
             flowOutputsList.add(flowOutputs);
 
-            assinaturaCallout.salvarLogs(null);
+            if (flowInputs.processoAprovacao == null || !flowInputs.processoAprovacao) { assinaturaCallout.salvarLogs(null); }
         } catch (Exception e) {
             Log log = new Log();
             log.excecaoSemSalvar(e);
@@ -118,6 +118,9 @@
         public Decimal valorProdutoUpgrade;
         // específico upgrade
 
+        @InvocableVariable
+        public Boolean processoAprovacao;
+
     }
 
     global class FlowOutputs {
@@ -129,6 +132,9 @@
 
         @InvocableVariable (label = 'Multa não compensatória' required = true)
         public Decimal multaNaoCompensatoria;
+
+        @InvocableVariable (label = 'Multa não compensatória isentada' required = true)
+        public Decimal multaNaoCompensatoriaIsentada;
 
         @InvocableVariable (label = 'Multa permanência mínima' required = true)
         public Decimal multaPermanenciaMinima;
@@ -194,6 +200,7 @@
             this.cicloAtual = resultado.cicloAtual;
             this.totalCiclos = resultado.totalCiclos;
             this.multaNaoCompensatoria = resultado.multaNaoCompensatoria;
+            this.multaNaoCompensatoriaIsentada = resultado.multaNaoCompensatoriaIsentada;
             this.multaPermanenciaMinima = resultado.multaPermanenciaMinima;
             this.credito = resultado.credito;
             this.novaMensalidade = resultado.novaMensalidade;

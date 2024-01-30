@@ -20,6 +20,7 @@ public  class CalculadoraReducaoAssinaturaUseCase extends CalculadoraValoresAssi
         calcularValorTotalFaturasEmAberto();
 
         if(this.isentarMultaNaoCompensatoria) {
+            this.resultado.multaNaoCompensatoriaIsentada = this.resultado?.multaNaoCompensatoria == null ? 0 : this.resultado.multaNaoCompensatoria;
             this.resultado.multaNaoCompensatoria = 0;
         }
 
