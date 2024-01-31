@@ -628,7 +628,7 @@
         </mlSlotClasses>
         <name>Mel</name>
     </botMlDomain>
-    <botUser>leonardo.araujo@viagensmontreal.com.staging</botUser>
+    <botUser>wilson.vernay@viagensmontreal.com.hm</botUser>
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingSession</SObjectType>
