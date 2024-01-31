@@ -40,7 +40,7 @@ public class GerarParcelaTaxaProrrogacaoSAPUseCase {
         parcela.Comments = montarComentario();
 
         ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-        taxExtension.MainUsage = '32';
+        taxExtension.MainUsage = '32'; // FIXME: variável de ambiente hardcoded
         parcela.TaxExtension = taxExtension;  
 
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
