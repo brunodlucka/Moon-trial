@@ -82,6 +82,8 @@ public class EfetuarReducaoAssinaturaUseCase {
         casoReducao.Multa_nao_compensatoria__c = this.parametros.multaNaoCompensatoria > 0 ? this.parametros.multaNaoCompensatoria : this.parametros.multaNaoCompensatoriaIsentada;
         casoReducao.Multa_por_permanencia_minima__c = this.parametros.multaPermanenciaMinima;
         casoReducao.Saldo_Final__c = this.parametros.novoValorTotal;
+        casoReducao.DiariasAlteradas__c = this.parametros.diariasAlteradas;
+        casoReducao.TipoDeManutencao__c = this.parametros.tipoReducao;
         update casoReducao;
     }
 
