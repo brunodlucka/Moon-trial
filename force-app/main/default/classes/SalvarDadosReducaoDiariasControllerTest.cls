@@ -38,8 +38,6 @@ public class SalvarDadosReducaoDiariasControllerTest {
         SalvarDadosReducaoDiariasController.salvar(new List<SalvarDadosReducaoDiariasController.FlowInputs> { input });
         Test.stopTest();
 
-        System.debug('DEBUG LOG LB >>> ' + [SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]);
-
         Case casoReducao = [SELECT Id, Multa_nao_compensatoria__c, Status FROM Case LIMIT 1];
         List<Asset> ativosEmProcessamento = [SELECT Id, Status FROM Asset WHERE Status =: AssetPickListsValues.EM_PROCESSAMENTO];
 
