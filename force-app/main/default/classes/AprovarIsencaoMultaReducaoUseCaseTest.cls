@@ -252,8 +252,9 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         
         StaticResourceCalloutMock mock8 = new StaticResourceCalloutMock();
         mock8.setStaticResource('GetBillsReducaoDiariasResource');
+        String data = sub.CreatedDate.format('dd/MM/yyyy');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1270757+AND+status!=paid+AND+status!=canceled&per_page=50', mock8);
-        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E=30/01/2024&per_page=50', mock8);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857+AND+created_at%3E='+data+'&per_page=50', mock8);
 
         StaticResourceCalloutMock mock9 = new StaticResourceCalloutMock();
         mock9.setStaticResource('GetBillsResource');

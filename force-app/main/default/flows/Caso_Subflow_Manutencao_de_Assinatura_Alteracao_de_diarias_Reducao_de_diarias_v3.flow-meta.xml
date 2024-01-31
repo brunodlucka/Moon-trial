@@ -450,7 +450,9 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <formulas>
         <name>MultaTotal</name>
         <dataType>Number</dataType>
-        <expression>{!MultaNaoCompensatoria} + {!MultaNaoCompensatoriaIsentada} + {!MultaPermanenciaMinima}</expression>
+        <expression>IF(ISNULL({!MultaNaoCompensatoria}), 0, {!MultaNaoCompensatoria}) + 
+IF(ISNULL({!MultaNaoCompensatoriaIsentada}), 0, {!MultaNaoCompensatoriaIsentada}) + 
+IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Caso - Subflow - Manutenção de Assinatura - Alteração de diárias - Redução de diárias v3 {!$Flow.CurrentDateTime}</interviewLabel>
@@ -792,6 +794,9 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
     <variables>
         <name>MultaNaoCompensatoria</name>
