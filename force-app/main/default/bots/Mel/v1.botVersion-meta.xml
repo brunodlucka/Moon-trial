@@ -129,6 +129,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                 <stepIdentifier>034637b2-3328-43d5-be30-ae837e3b7dff</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>a77487c8-126b-4946-98a0-4ec01625b735</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -149,6 +150,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                 <stepIdentifier>9279d9f6-ecbd-49e7-97ed-79d725bbef59</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>3ba90e0b-5d0d-4ecb-99ea-128f3c07df00</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -177,6 +179,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                 <stepIdentifier>6d49e2f2-c973-d6cd-06db-2ae540847330</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>a376b015-c94d-4b45-af2b-8cab7195face</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -185,6 +188,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Welcome</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Boas-vindas</label>
         <mlIntent>Welcome</mlIntent>
         <mlIntentTrainingEnabled>true</mlIntentTrainingEnabled>
@@ -199,6 +203,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>SystemMessage</type>
         </botSteps>
         <developerName>Transfer_To_Agent</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Transferir para o agente</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -216,6 +221,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>Wait</type>
         </botSteps>
         <developerName>End_Chat</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Encerrar bate-papo</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -233,6 +239,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Confused</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Confuso</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -250,6 +257,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>Wait</type>
         </botSteps>
         <developerName>No_Agent_Available</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Sem agente</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -270,6 +278,7 @@ http://bit.ly/politica-privacidade-montreal</message>
             <type>SystemMessage</type>
         </botSteps>
         <developerName>Error_Handling</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Manipulador de erro</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -365,6 +374,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>b2cd5aef-94f8-4b9c-b791-ec49eb2d7772</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>b5c95890-18c1-4817-9c83-5f07e7dcc382</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -385,6 +395,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>ca6a8776-24f8-4533-b3ca-ea9b0ae7456f</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>139df2a2-4fa5-4e78-924a-defc9cf79748</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -405,6 +416,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>b2614a34-126f-4c5c-b473-1045ff4a28ff</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>9e4c4545-2698-4671-b770-30af6451be3d</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -425,6 +437,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>2217d26a-2693-4aed-adf6-3feb03378e4a</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>fa0644fc-f8a5-4ac3-be4c-031a629995dd</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -445,6 +458,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>4202de66-6707-4c09-b0b9-ce6cb5971c91</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>1eb54f1b-45dd-4bff-99c5-6c8818646e89</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -465,6 +479,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>686ca151-7e39-4d33-a067-b67aa512ccd7</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>f6695e81-f108-48a5-b65c-dee07497b668</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -485,6 +500,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>010836ab-0027-4fa5-b5e8-e760908cc5b1</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>e20090ad-4285-4a6a-913e-53c0caee96e3</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -493,6 +509,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Menu_do_Cliente</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Menu do Cliente</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -632,6 +649,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>01b9cbba-6d32-4184-ad9b-8ce4c54a59e5</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>977aa610-3726-4b60-8224-f3f73d135fe7</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -662,6 +680,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>78cfad8e-68e5-4a98-91b9-8eb91006c362</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>d9a70684-50b6-453d-8753-334b510eab3e</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -687,6 +706,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>14960f02-9b0e-4dde-98c1-00582880f13d</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>83acc777-1341-46e4-b4d1-e90b0798f057</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -712,6 +732,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>bd2da379-91a0-4977-960d-c9a2c2166e65</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>8b5ce92d-e7cc-4584-87dd-bfcb2d056ec3</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -737,6 +758,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>139f3f1f-bbcf-41b7-b4af-28860b849ea5</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>47f9c193-91c5-423f-a196-ce50c15cc707</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -746,6 +768,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
         </botSteps>
         <description>Diálogo para identificação do usuário que iniciou o chat.</description>
         <developerName>Busca_CPF</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Busca do CPF</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -865,6 +888,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>265bae9f-2f32-49e7-9776-e03e87f09e49</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>7354ede4-a587-493a-9510-2e720e19822e</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -885,6 +909,7 @@ Ahh, escolha uma opção de cada vez 😉</message>
                 <stepIdentifier>a44eb7a5-9302-4138-91d9-642e9043df42</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>4acd9ff5-ce45-4c9b-8ec7-b4e87d88aa64</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -915,6 +940,7 @@ Vamos gerar outro agora mesmo!</message>
                 <stepIdentifier>3e488666-08b4-4e27-8af5-7417566f2402</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>a20d014e-cfde-477a-b91a-87bf4f8beb91</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -949,6 +975,7 @@ Vamos gerar outro agora mesmo!</message>
                 <stepIdentifier>2f26509d-75e3-41f9-aea0-03ba3943aeb6</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>7771aa1e-55ed-4e7e-b4e0-2098a0f5b783</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -976,6 +1003,7 @@ Estou te encaminhando para um de nossos atendentes.</message>
                 <stepIdentifier>0efccb08-1917-4442-a639-8a1385104d05</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>a48acae0-ec20-4965-bfc8-714266ef2d14</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -985,6 +1013,7 @@ Estou te encaminhando para um de nossos atendentes.</message>
         </botSteps>
         <description>Diálogo criado para configurar atendimento do bot para clientes Montreal.</description>
         <developerName>Autenticacao_de_Token</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Autenticação de Token</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1036,6 +1065,7 @@ Estou te encaminhando para um de nossos atendentes.</message>
                 <stepIdentifier>fcdf8f84-38b0-4dd9-8098-7e099a217a74</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>db16e071-370f-4908-be55-8b2945cf98cb</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1045,6 +1075,7 @@ Estou te encaminhando para um de nossos atendentes.</message>
         </botSteps>
         <description>Diálogo criado para configurar atendimento do bot para clientes Montreal.</description>
         <developerName>Geracao_de_Token</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Geração de Token</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1064,6 +1095,7 @@ Estou te encaminhando para um de nossos atendentes.</message>
         </botSteps>
         <description>Diálogo para tratamento do Ex-cliente no bot.</description>
         <developerName>Ex_Cliente</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Ex-Cliente</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1189,6 +1221,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>9e9161ae-3c92-4566-9a0c-e49655ba2441</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>26fe181b-e9f4-4cf8-a36f-06da3fa51376</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1197,6 +1230,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Consulta_de_assinaturas</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta de assinaturas</label>
         <mlIntent>Consulta_de_assinaturas</mlIntent>
         <mlIntentTrainingEnabled>false</mlIntentTrainingEnabled>
@@ -1313,6 +1347,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>e495aebc-a7c2-435b-a27c-2b1b128dbf1b</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>0715df59-f914-4657-bfb9-c25703649abf</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1331,6 +1366,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>3481d4f9-e140-b2dc-99b0-e6dbd5d191c3</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>43aaac9b-bc36-4c3b-b680-cbedbad17898</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1451,6 +1487,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>528a6903-bfcc-4e83-a444-6fcab12a5793</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>3bdc075b-455a-4e0f-a87a-ff97e2931f8c</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1459,6 +1496,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Consulta_saldo_de_diarias</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta saldo de diárias</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1488,6 +1526,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>a3cb032f-c2cc-466f-87be-a710688cacc3</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>16cb7bb2-3ffc-4985-a353-be98f287fa27</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1547,6 +1586,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
         </botSteps>
         <description>Diálogo responsável pela criação de protocolo de atendimento.</description>
         <developerName>Geracao_de_Protocolo</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Geração de Protocolo</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1600,6 +1640,7 @@ Data Fim: {!assinaturaEscolhida.dataFinal}</message>
                 <stepIdentifier>c8e5f0fd-90d1-48c6-a602-6fceb1151524</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>32f1b17f-9ab6-4eb6-99ca-e48c41ae0e35</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1629,6 +1670,7 @@ Até logo!</message>
                 <stepIdentifier>aacbba48-c7d7-40c5-8a30-30b163aa4bb2</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>10cbe7a6-6a77-42d4-8b19-12f0474b9fac</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1638,6 +1680,7 @@ Até logo!</message>
         </botSteps>
         <description>Encerra o atendimento do Chat bot</description>
         <developerName>Finalizar_atendimento</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Finalizar atendimento</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -1707,6 +1750,7 @@ Até logo!</message>
                 <stepIdentifier>b4542bd5-4dad-45cb-9a07-0cd3b34caf47</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>955b841f-a0f9-4e95-bf26-a5f2ec348156</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1727,6 +1771,7 @@ Até logo!</message>
                 <stepIdentifier>ce7d2fb5-a1ea-4a29-b850-eaf84d2af8bd</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>d2386b7d-4a32-46ba-91d1-fdf8748fa9c3</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1747,6 +1792,7 @@ Até logo!</message>
                 <stepIdentifier>afaf8a2c-e1aa-4c5b-8d4c-6c44158d0c79</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>acc7d771-e08d-4f3c-a857-66d3066760c7</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1767,6 +1813,7 @@ Até logo!</message>
                 <stepIdentifier>84ae8643-03ec-4e68-a5f7-d353f6fd145b</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>2610accc-8c49-4327-b4d5-e00246d13077</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1787,6 +1834,7 @@ Até logo!</message>
                 <stepIdentifier>b31d151e-4864-4d66-a72a-7b247ec9c074</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>3851e2ea-f5b8-49c1-9908-19445048fcd5</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1796,6 +1844,7 @@ Até logo!</message>
         </botSteps>
         <description>Diálogo criado para disponibilizar as ações necessárias para assuntos financeiros;</description>
         <developerName>Menu_Financeiro</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Menu Financeiro</label>
         <mlIntent>Menu_Financeiro</mlIntent>
         <mlIntentTrainingEnabled>true</mlIntentTrainingEnabled>
@@ -1870,6 +1919,7 @@ Até logo!</message>
                 <stepIdentifier>554c92b1-8c36-ac5e-cf84-4c35334d7e24</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>7f5c8ef6-2de7-491d-b936-300f3a108cb1</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1888,6 +1938,7 @@ Até logo!</message>
                 <stepIdentifier>c72ee38a-bc40-6102-1f60-5d9cfbdf4c97</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>2523cbfb-a7a4-49b3-b963-346673d497c6</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1933,6 +1984,7 @@ Até logo!</message>
                 <stepIdentifier>ef0c2528-2768-45cd-a185-5f30c3f78376</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>9280d5f8-4f51-408d-a11e-781f238c11c8</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -1942,6 +1994,7 @@ Até logo!</message>
         </botSteps>
         <description>Realiza alteração da forma de pagamento do cliente</description>
         <developerName>Alteracao_de_forma_de_pagamento</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Alteração de forma de pagamento</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2038,6 +2091,7 @@ Até logo!</message>
                 <stepIdentifier>1b33d604-9b48-c7ec-ce36-4a8dc9d0d142</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>7e9840a7-6ca3-4434-9515-1c83ca151bae</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2056,6 +2110,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>27a78c82-47fc-36c9-356f-97deac1b483f</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>896d4a55-ea2f-4ee7-8064-d5b3899b9f13</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2101,6 +2156,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
             <type>Navigation</type>
         </botSteps>
         <developerName>Geracao_de_boleto</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Geração de boleto</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2173,6 +2229,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>808209ee-75ea-48e1-8290-f92fa715be22</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>1eb69b97-310d-4fce-9a62-af390741a74c</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2207,6 +2264,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>cf8f17ee-0fb2-46c9-88d8-d720e5449b0a</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>0b0b51c7-29cc-438d-b0d7-bcce004d180e</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2224,6 +2282,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>c84f45b1-bb58-9c55-0a02-ebac48d8f6a4</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>47d0bb28-68fa-400c-96b6-e7a04ec4d1aa</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2273,6 +2332,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>4ddc2126-b837-6caf-b21b-0748c195ba49</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>c0ac8c12-6358-40f0-92e5-eaf9e7bdd2f6</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2296,6 +2356,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>a21a55fa-6487-266f-0670-0d91c7e09d9f</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>83b37fc5-d980-43da-a7d0-61121eaeba60</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2370,6 +2431,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
         </botSteps>
         <description>Diálogo para realizar a alteração da data de vencimento do plano.</description>
         <developerName>Alteracao_da_data_de_vencimento</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Alteração da data de vencimento</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2416,6 +2478,7 @@ Para mais informações, entre contato com um de nossos atendentes.</message>
                 <stepIdentifier>ba127635-c03e-4c6f-af59-9d99ebfe9c58</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>0c6316b0-349b-4db5-963d-852154a66fd6</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2436,6 +2499,7 @@ Vamos resolver isso agora mesmo!</message>
                 <stepIdentifier>0c0ff249-7d3b-6b84-5528-747ca6357e53</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>57e5f671-1120-4fb7-9806-c836705b2ac7</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2482,6 +2546,7 @@ Vamos resolver isso agora mesmo!</message>
         </botSteps>
         <description>Diálogo para buscar oportunidades em aberto para consulta de status.</description>
         <developerName>Busca_proposta_em_aberto</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Busca proposta em aberto</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2539,6 +2604,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>6019b29e-295e-dc72-a797-0e0c44609afa</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>576e9a40-9b3e-4828-9d28-1ae3eb0d2082</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2559,6 +2625,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>40157f6d-55b8-416f-98e7-97c95a014643</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>b38130e7-5110-45ff-82af-8823627eb608</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2578,6 +2645,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>963f5983-f089-46c3-beba-92be3be0c8f6</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>b1e00520-b65a-4cdd-a4c8-78ac0a7fada4</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2598,6 +2666,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>1c17e182-031b-42b8-9714-d6c8b57f7216</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>e12dc543-9111-41cb-afac-3ff34317f0f6</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2607,6 +2676,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
         </botSteps>
         <description>Exibi as oportunidades em aberto ou fechadas nos últimos 15 dias</description>
         <developerName>Exibir_oportunidades</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Exibir oportunidades</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2664,6 +2734,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>10203577-4222-4907-8009-9fa1f348b29f</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>2c3ecbe8-e465-4354-a9c6-0196a2a852f6</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2682,6 +2753,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>d556f99f-4c65-21c9-2b0c-8b3167b3456b</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>50ab3ce5-6dda-4ee6-8964-b048b152218a</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2697,6 +2769,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
         </botSteps>
         <description>Consulta parcelas em aberto do cliente</description>
         <developerName>Consulta_parcelas_em_aberto</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta parcelas em aberto</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2750,6 +2823,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>61dca91c-e58e-40e9-ab70-989d2d2222b0</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>dd933a24-94f4-4442-9f68-4c090cb830a5</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2767,6 +2841,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>2651a580-b997-4033-8da0-0605c6b984f2</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>69f0d348-f5f6-40c6-a513-7a1e12b2f91c</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2776,6 +2851,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
         </botSteps>
         <description>Menu para encerramento do atendimento ao não cliente.</description>
         <developerName>Finalizar_atendimento_do_nao_cliente</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Finalizar atendimento do não cliente</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2844,6 +2920,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>278390f9-c5d7-a4f8-f521-074181bad0fc</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>3fa491ef-54ce-4992-a590-5345ba59593a</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2862,6 +2939,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>1d33cab5-d418-9cc7-eac1-e0d78b9fce7e</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>cd6223ff-85e6-49a7-a253-28d904c64378</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2876,6 +2954,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>8537e0da-35d9-469f-9bec-4d69207514e3</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>305178aa-0e58-42fa-aea1-118dcda317ff</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2885,6 +2964,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
         </botSteps>
         <description>Diálogo para consultar a carência do cliente.</description>
         <developerName>Consulta_de_Carencia</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta de Carência</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -2931,6 +3011,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>56579189-3744-4b45-96fa-defc02a8bb78</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>53ce4296-44e7-479e-b904-8b480b0f5e47</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -2982,6 +3063,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>26e27b9f-0b2b-40da-adb1-f5c43df284bb</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>0a008c05-dd1c-4f6a-99a3-49433254071b</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3002,6 +3084,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
                 <stepIdentifier>a49ad778-a8cc-4577-988e-115837e5512f</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>004f4b3d-9b4b-4dfc-8dfd-ba66019edb0f</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3011,6 +3094,7 @@ Valor:  {!oportunidadeEscolhida.valor}</message>
         </botSteps>
         <description>Diálogo para consultar ocorrências (casos) em aberto ou fechadas recentemente da conta.</description>
         <developerName>Consulta_de_ocorrencias</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta de ocorrências</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3068,6 +3152,7 @@ Data prevista de solução: {!casoEscolhido.dataFechamento}</message>
                 <stepIdentifier>801ab840-5f69-4561-f840-027422ec6528</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>fe719a1f-4664-4792-972f-0e2c624300af</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3123,6 +3208,7 @@ Data prevista de solução: {!casoEscolhido.dataFechamento}</message>
                 <stepIdentifier>e10a00e2-8e43-436e-ab79-6cac277cf4ea</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>93de4aba-9235-4933-a314-3a9e77b5b318</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3143,6 +3229,7 @@ Data prevista de solução: {!casoEscolhido.dataFechamento}</message>
                 <stepIdentifier>0a953b77-0db8-478e-a33a-fb7ba242c225</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>32216dac-299a-4308-9dc5-d2aad782ccf1</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3172,6 +3259,7 @@ Até logo!</message>
                 <stepIdentifier>76f628f1-7814-4fe5-9a10-ba6cda1d779f</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>428a0e46-1090-4e5d-a589-0674954a7961</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3181,6 +3269,7 @@ Até logo!</message>
         </botSteps>
         <description>Exibi os detalhes das ocorrências (casos de segundo nível) do cliente.</description>
         <developerName>Exibir_ocorrencias</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Exibir ocorrências</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3234,6 +3323,7 @@ Até logo!</message>
                 <stepIdentifier>907d0f9d-8a13-49f1-a208-f674333c0bea</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>56e54bfe-7458-4dd7-b258-ad48f323eb40</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3254,6 +3344,7 @@ Até logo!</message>
                 <stepIdentifier>91ac0f0d-0f40-48e7-8e85-837fa76221c5</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>b0c227b0-f935-4394-8080-c16ec5c1f5aa</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3262,6 +3353,7 @@ Até logo!</message>
             <type>Wait</type>
         </botSteps>
         <developerName>Segunda_via_de_contrato</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Segunda via de contrato</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3347,6 +3439,7 @@ Até logo!</message>
                 <stepIdentifier>3de921f2-c37b-4e8b-bffa-a76830f7c168</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>14febcbc-8105-46dd-9d19-15a14d2099de</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3375,6 +3468,7 @@ Até logo!</message>
                 <stepIdentifier>438c30bd-87cd-409a-a4cd-9b72faa59fd5</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>47e58bdd-f8e2-4342-92ce-ce96e2f6ec83</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3385,6 +3479,7 @@ Até logo!</message>
         <description>28/04/2022 - Iago Silva:
 Diálogo para envio dos contratos ativos do cliente, através da class&quot;EnviarContratobotcontroler&quot;</description>
         <developerName>Enviar_Segunda_via_de_contrato</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Enviar Segunda via de contrato</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3439,6 +3534,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>bdc88927-b211-4812-819a-a296c0f4d207</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>10a861ee-2251-412d-bd59-8dedb025b237</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3448,6 +3544,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         </botSteps>
         <description>Diálogo para verificar a situação de adimplência do cliente.</description>
         <developerName>Consulta_de_inadimplencia</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta de inadimplência</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3497,6 +3594,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>3f14ad86-1afc-b156-4a19-b0ad9178fd56</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>8a6fe581-9cd9-46af-9108-5d13e25a034f</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3515,6 +3613,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>615a0f5a-0e4b-e3f8-92a8-2f1de236d428</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>847db56f-c533-4b63-8c23-728c2e9835a0</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3601,6 +3700,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>25a20588-de0b-49a3-9283-ad371120e404</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>bf5e3ee7-bb4b-4a07-b9f1-0ebe942d5f60</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3652,6 +3752,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>6eb2619e-c32f-439b-9439-8bf007fe6be0</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>afb482ec-fe7b-4a75-a0e3-6ee4e56e2070</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3672,6 +3773,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>aa464bc9-b5e4-4844-b12e-f5928be43705</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>10c308bd-a738-4786-8942-f92896d45ced</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3681,6 +3783,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         </botSteps>
         <description>Diálogo para geração de PDF do extrato financeiro do cliente. Caso existam faturas em aberto, o bot perguntará ao cliente se ele deseja gerar boleto para estas faturas.</description>
         <developerName>Consulta_de_extrato_financeiro</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Consulta de extrato financeiro</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3816,6 +3919,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>6126c199-433c-40ff-b23d-0b3b69589ce1</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>df537fe6-e7a3-4162-b011-b797e9ee8182</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3844,6 +3948,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>9b90478f-633b-470f-b6d9-f6a542cb1026</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>2b9d4d93-e853-4728-aaf9-a0658c3a07e5</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3852,6 +3957,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
             <type>Wait</type>
         </botSteps>
         <developerName>Gerar_Extrato_de_diarias_Asinatura_unica</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Gerar Extrato de diarias - Asinatura unica</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -3909,6 +4015,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>c07f238d-21bd-488a-ab73-bd8345459436</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>03968760-65dd-470e-b479-0c90148531c4</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -3997,6 +4104,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>32dcf7e1-f4ff-46b5-891c-64a406b18168</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>df537fe6-e7a3-4162-b011-b797e9ee8182</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4025,6 +4133,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>0170eaeb-901c-4edb-ab3e-802f6df2d9ae</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>2b9d4d93-e853-4728-aaf9-a0658c3a07e5</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4033,6 +4142,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
             <type>Wait</type>
         </botSteps>
         <developerName>Gerar_Extrato_de_di_rias_Todas_Assinaturas</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Gerar Extrato de diárias - Todas Assinaturas</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -4126,6 +4236,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>d8103e61-cccc-4c05-bfb2-527abad42de7</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>3c796158-2a51-4207-aef4-a937af2a9b43</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4154,6 +4265,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>c69d77fe-5b7a-4c15-9d93-2df029e96e0e</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>b115d57f-e4ca-41e7-8794-ec991015dd23</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4174,6 +4286,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>54449135-9eb7-403e-b20d-a46c6bef5410</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>a9afc7d9-e29a-43b1-acf2-dbdd4cc07980</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4183,6 +4296,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         </botSteps>
         <description>Diálogo para consultar as parcelas em atraso em caso de inadimplência do cliente.</description>
         <developerName>Inadimplencia_Consultar_parcelas_em_atraso</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Inadimplência - Consultar parcelas em atraso</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -4233,6 +4347,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>efdb490f-ee03-14e5-8f10-dcf1d43f94e4</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>f396d68b-4f5f-4cc1-9301-758331866123</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4251,6 +4366,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                 <stepIdentifier>e9cf0769-7c9a-6190-c38e-6ad8f7165253</stepIdentifier>
                 <type>Message</type>
             </botSteps>
+            <conditionLogicType>And</conditionLogicType>
             <stepIdentifier>5668e06d-3e5f-4a7c-8c41-27f0e44c649f</stepIdentifier>
             <type>Group</type>
         </botSteps>
@@ -4266,6 +4382,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         </botSteps>
         <description>Este diálogo gera boletos de todas as parcelas em atraso e envia pro cliente por email</description>
         <developerName>Inadimplencia_Geracao_de_Boletos</developerName>
+        <isPlaceholderDialog>false</isPlaceholderDialog>
         <label>Inadimplência - Geração de Boletos</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
@@ -4561,6 +4678,9 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         <label>Token valido</label>
     </conversationVariables>
     <entryDialog>Welcome</entryDialog>
+    <intentDisambiguationEnabled>false</intentDisambiguationEnabled>
+    <intentV3Enabled>false</intentV3Enabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
     <mainMenuDialog>Menu_do_Cliente</mainMenuDialog>
     <nlpProviders>
         <language>pt_BR</language>
