@@ -21,13 +21,12 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);
         } finally {
-            this.log.setContaId(resgateDaIteracao?.Conta__c);
-            this.log.setResgateId(resgateDaIteracao?.Id);
             this.log.salvar();
         }
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
+       try {
         Boolean criouTodosOsPedidos = true;
         Integer AgreementRowNumber = 1;
 
@@ -76,5 +75,12 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 this.resgatesAAtualizar.add(resgateAAtualizar);
             }
         }
+       } catch (Exception ex) {
+        this.log.excecaoSemSalvar(ex);
+    } finally {
+        this.log.setContaId(resgate?.Conta__c);
+        this.log.setResgateId(resgate?.Id);
+        this.log.salvar();
+    }
     }
 }
