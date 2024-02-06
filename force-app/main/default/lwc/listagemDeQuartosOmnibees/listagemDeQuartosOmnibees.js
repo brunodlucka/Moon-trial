@@ -1,7 +1,6 @@
 import { LightningElement, api, track } from 'lwc';
 import { toastErro, toastAviso } from 'c/showToast';
 import consultaCarencia from '@salesforce/apex/VerificaCarenciaConfirmaQuartoController.emCarencia';
-import calcularPontuacaoTarifas from '@salesforce/apex/TelaDeResgateDiariasController.calcularPontuacaoTarifas';
 import { loadStyle } from 'lightning/platformResourceLoader';
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOmnibeesOverride';
 import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
@@ -25,7 +24,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     @api checkout;
     @api checkin;
     @api mostrarDetalhesDoHotelOmnibees = false;
-    @api pontostotaisquartosselecionados;
     @api imagemquartos = [];
     @track quartosDisponiveis = [];
     @track quartosEscolhidos = [];
@@ -42,15 +40,25 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
     labelShowMore = 'Show More'
     modo = 2;
     clienteComunidade;
-    marcandoReserva = false;
+    
     exibirTelaResgateDiariasEvent() {
-        let objetoParam = JSON.stringify({
-            totalPontosQuartos : this.pontostotaisquartosselecionados,
-            quartosEscolhidos : this.quartosEscolhidos,
-            spinner : true
+        let valorTotalReserva = 0;
+
+        this.quartosEscolhidos.forEach(quarto => {
+            quarto.tarifas.forEach(tarifa => {
+                valorTotalReserva += tarifa.TotalAfterTax;
+            });
         });
-        this.dispatchEvent(new CustomEvent("exibirtelaresgatediarias", { detail: objetoParam}));
+
+        let objetoParam = JSON.stringify({
+            quartosEscolhidos : this.quartosEscolhidos,
+            spinner : true,
+            valorTotalReserva
+        });
+
+        this.dispatchEvent(new CustomEvent("exibirtelaresgatediarias", { detail: objetoParam }));
     }
+    
     get options() {
         const opcoes = [];
         for (let quarto = 0; quarto < 1; quarto++) {
@@ -74,13 +82,7 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
             this.quartoRelacionado();
             this.obterListaDivididaDeComodidades();
             this.obterListaOcupacaoMaxima();
-            //this.obterQuantidadeIconesAdultos();
             this.quartoTemTarifa();
-            // this.informacoesadicionaisdohotel.quartos.forEach(quarto => {
-            //     quarto.UrlImg.forEach(imagem => {
-            //         this.imagemquartos.push(imagem);
-            //     });
-            // });
         } catch (erro) {
             console.error(erro);
             console.error(JSON.stringify(erro));
@@ -183,8 +185,8 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
                 if(response.emCarencia){
                     toastErro(MESSAGE_CARENCIA, this);
                 } else {
-                    this.marcandoReserva = true;
-                    this.calcularPontosTotaisQuartosSelecionados();
+                    this.exibirTelaResgateDiariasEvent();
+                    this.mostrarDetalhesDoHotelOmnibees = true;
                 }
             }).catch((error) => {
                 toastErro(error.body.message, this, error);
@@ -464,24 +466,6 @@ export default class ListagemDeQuartosOmnibees extends LightningElement {
         }
         return quartoEncontrado;
     }
-    calcularPontosTotaisQuartosSelecionados() {
-        this.pontostotaisquartosselecionados = 0;
-        calcularPontuacaoTarifas({
-            quartosEscolhidos: this.quartosEscolhidos,
-            dataCheckIn: this.checkin,
-            dataCheckOut: this.checkout,
-            idCaso: this.idDoCaso
-        }
-        ).then((response) => {
-            this.pontostotaisquartosselecionados = response;
-        }).catch((error) => {
-            toastErro(error.body.message, this, error);
-        }).finally(() => {
-            this.exibirTelaResgateDiariasEvent();
-            this.mostrarDetalhesDoHotelOmnibees = true;
-            this.marcandoReserva = false;
-        });
-     }
 
     botaoFacaSuaAssinaturaClick() {
         const novaAbaUrl = 'https://www.viagensmontreal.com/faca-parte';

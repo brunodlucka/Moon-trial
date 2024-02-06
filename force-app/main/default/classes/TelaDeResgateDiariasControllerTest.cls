@@ -76,26 +76,5 @@ public class TelaDeResgateDiariasControllerTest
 
         System.assertEquals(10, output.listaAssinaturas[0].diariasDisponiveis, 'A qtd de ativos é diferente de 10.');
         System.assertEquals('Básico Duplo', output.listaAssinaturas[0].nomeProduto, 'O Produto não é Básico Duplo');
-    }
-    @isTest 
-    static void sucessoCalcularPontuacaoTarifasTest()
-    {   
-        TelaDeResgateDiariasController.QuartoDTO quarto = new TelaDeResgateDiariasController.QuartoDTO();
-        
-        TelaDeResgateDiariasController.TarifaDTO tarifa = new TelaDeResgateDiariasController.TarifaDTO();
-        tarifa.classificacao = 'Completo Triplo';
-        tarifa.TotalAfterTax = 309.75 * 3;
-        tarifa.quantidade = 1;
-
-        quarto.tarifas = new List<TelaDeResgateDiariasController.TarifaDTO>{tarifa};
-        List<TelaDeResgateDiariasController.QuartoDTO> quartosEscolhidos = new List<TelaDeResgateDiariasController.QuartoDTO>{quarto};
-        Integer pontuacao = 0;
-
-        Test.startTest();
-        pontuacao = TelaDeResgateDiariasController.calcularPontuacaoTarifas(quartosEscolhidos, Datetime.now().addDays(7), Datetime.now().addDays(10), null);
-
-        Test.stopTest();
-
-        System.assertEquals(pontuacao, 1859814, 'A pontuação é diferente de 1859814: ');
-    }    
+    } 
 }

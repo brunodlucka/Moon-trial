@@ -233,7 +233,7 @@ public class SubscriptionRepository extends AbstractRepository {
         // US 2392210 - Benedito Reis Junior - 10/08/2022
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
-        SBQQ__Product__r.Pontos_Omnibees__c,
+        SBQQ__Product__r.Valor_Maximo__c,
         (
           SELECT Id, Data_Validade_Inicio__c, Data_Validade_Fim__c
           FROM SBQQ__CoveredAssets__r
@@ -286,7 +286,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Product__r.ProductCode,
         SBQQ__StartDate__c,
         SBQQ__EndDate__c,
-        SBQQ__Product__r.Pontos_Omnibees__c,
+        SBQQ__Product__r.Valor_Maximo__c,
         (
           SELECT
             Id,

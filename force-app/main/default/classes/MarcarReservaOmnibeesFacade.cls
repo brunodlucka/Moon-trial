@@ -63,11 +63,13 @@ public class MarcarReservaOmnibeesFacade {
 
                 Decimal fatorCambio = 1;
             
-                if(ratePlan.CurrencyCode != null) {	
+                if(ratePlan?.CurrencyCode != null) {	
                     fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(ratePlan.CurrencyCode)).Cambio__c;
                 }
 
-                valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
+                if (roomRate?.getTotalAfterTax() != null) {
+                    valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
+                }
 
                 if(roomType == null || ratePlan == null || roomRate == null) {
                     throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');

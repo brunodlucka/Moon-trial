@@ -14,15 +14,10 @@ public without sharing class ConfirmarReservaController
         CaseRepository casoRepository = new CaseRepository();
         Case caso = casoRepository.obterPorId(entrada.idDoCaso);
         Account conta = caso.Account;        
-
-        System.debug('KAISER-validacaoReserva-ENTRADA:'+JSON.SerializePretty(entrada));
         
         try
         {
             MarcarReservaOmnibeesUseCase.Input entradaUseCase = converterEntrada(entrada);
-
-            //1a Validacao (DIARIASINDISPONIVEIS) = Verificar se o cliente possui ativos com Status "Disponível" 
-            //(relacionados às assinaturas selecionadas em tela) e em quantidades iguais às selecionadas pelo usuário
             
             Map<Id, Integer> mapAssinaturasDiarias = new Map<Id, Integer>();
             Boolean diariaIndisponivel = false;
@@ -41,9 +36,6 @@ public without sharing class ConfirmarReservaController
                 Id idAssinatura = (Id) ativos.get('SBQQ__CurrentSubscription__c');
                 Integer totalDiariasAssinatura = mapAssinaturasDiarias.get(idAssinatura);
                 setIdAssSelecionadas.add(idAssinatura);
-            
-                system.debug('totalDiariasAssinatura: '+totalDiariasAssinatura);
-                system.debug('totalDiariasAtivos: '+totalDiariasAtivos);
             
                 if(totalDiariasAssinatura > totalDiariasAtivos){
                     diariaIndisponivel = true;
@@ -109,9 +101,8 @@ public without sharing class ConfirmarReservaController
                 marcarReservaOmnibeesUseCase.definirDataDeCheckIn(Date.valueOf(entrada.dataDeCheckIn.substringBefore('T')));
                 marcarReservaOmnibeesUseCase.definirDataDeCheckOut(Date.valueOf(entrada.dataDeCheckOut.substringBefore('T')));
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
-                marcarReservaOmnibeesUseCase.definirPontuacao(entrada.pontuacao);
                 
-                MarcarReservaOmnibeesUseCase.executar(entradaUseCase);
+                marcarReservaOmnibeesUseCase.executar(entradaUseCase);
             }catch(Exception e)
             {
                 String msgErro = e.getMessage();
@@ -142,7 +133,6 @@ public without sharing class ConfirmarReservaController
 
     }
 
-    //DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022
     @AuraEnabled
     public static String reservaEmProcessamento(Id idDoCaso, Boolean isCommunity, Boolean isRunning)
     {
@@ -168,7 +158,6 @@ public without sharing class ConfirmarReservaController
         }
         return 'SUCESSO';
     }
-    //Fim DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022
 
     @AuraEnabled
     public static Id criarProtocoloECaso()
@@ -182,20 +171,18 @@ public without sharing class ConfirmarReservaController
         system.debug('conta porta: '+conta);
         Contact contato = new ContactRepository().obterContatoPrincipalDa(conta);
 
-        //1. Criar registro de Protocolo
         Protocolo__c protocolo = new Protocolo__c();
         protocolo.Conta__c = conta.Id;
         protocolo.Contato__c = contato.Id;
         protocolo.Origem__c = 'Portal do Cliente';
         protoRepo.cadastrar(protocolo);
 
-        //2. Criar registro de Caso
         Administracao_de_Assuntos__c assunto = assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.MARCACAO_DE_RESERVA);
         Case caso = new Case();
         caso.Protocolo__c = protocolo.Id;
         caso.AccountId = conta.Id;
         caso.ContactId = contato.Id;
-        caso.Assunto__c = assunto?.Id; //Marcação de reserva.
+        caso.Assunto__c = assunto?.Id;
         caso.Origin = 'Portal do Cliente';
         caso.Status = CasePickListsValues.NOVO;
         caso.Categoria__c = 'Solicitação';
@@ -314,7 +301,7 @@ public without sharing class ConfirmarReservaController
         entradaUseCase.definirDataDeCheckOut(Date.valueOf(entradaController.dataDeCheckOut.substringBefore('T')));
         entradaUseCase.definirCodigoDoHotel(entradaController.codigoDoHotel);
         entradaUseCase.definirHospedesDosQuartos(converterHospedesDosQuartos(entradaController.hospedesDosQuartos));
-        entradaUseCase.definirQuartosTarifados(converterQuartosTarifados(entradaController.quartosEscolhidos));	//DEFEITO 2431555 - Kaiser - 30/08/2022
+        entradaUseCase.definirQuartosTarifados(converterQuartosTarifados(entradaController.quartosEscolhidos));
         entradaUseCase.definirMapaAssinaturasAtivas(converterAssinaturasAtivas(entradaController.assinaturasAtivas));
 
         return entradaUseCase;
@@ -328,7 +315,6 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public String dataDeCheckOut {get; set;}
         @AuraEnabled public String horarioDeCheckIn {get; set;}
         @AuraEnabled public String horarioDeCheckOut {get; set;}    
-        @AuraEnabled public Integer pontuacao {get; set;}
         @AuraEnabled public Integer quantidadeDeDiarias {get; set;}
         @AuraEnabled public List<HospedesDTO> hospedesDosQuartos {get; set;}
         @AuraEnabled public List<QuartosEscolhidosDTO> quartosEscolhidos {get; set;}

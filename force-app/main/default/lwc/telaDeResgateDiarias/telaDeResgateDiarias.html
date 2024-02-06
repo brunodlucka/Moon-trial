@@ -205,7 +205,7 @@
                                             <div class="slds-form-element__control centralizacaoTextoBotao">
                                                 <button data-id={assinaturaDTO.idBotaoDiminuir} class=" slds-button slds-button_icon slds-button_icon-small "
                                                     title="Decrementar contador" onclick={handleDecrement}
-                                                    name='decrementar' data-value={assinaturaDTO.pontosEquivalentes} disabled>
+                                                    name='decrementar' data-value={assinaturaDTO.valorMaximoProduto} disabled>
                                                     <lightning-icon icon-name="utility:ban"
                                                         alternative-text="Decrementar contador"
                                                         title="Decrementar contador" size="small" variant=""
@@ -265,11 +265,11 @@
                                     </h3>
                                     <br>
                                     <h3 class="pontosInsuficientes slds-text-align_center"
-                                        if:false={pontosSuficientesReserva} data-id="pontos-Insuficientes-Reserva">
+                                        if:false={valorSuficienteReserva} data-id="pontos-Insuficientes-Reserva">
                                         <b>{labels.telaDeResgateDiariasPontosInsuficientes}</b>
                                     </h3>
                                     <h3 class="pontosSuficientes slds-text-align_center"
-                                        if:true={pontosSuficientesReserva} data-id="pontos-Suficientes-Reserva">
+                                        if:true={valorSuficienteReserva} data-id="pontos-Suficientes-Reserva">
                                         <b>{labels.telaDeResgateDiariasPontosSuficientes}</b>
                                     </h3>
                                 </td>
@@ -288,11 +288,11 @@
                             -->
                         </h3>
                         <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small"
-                            if:false={pontosSuficientesReserva} data-id="pontos-Insuficientes-Reserva">
+                            if:false={valorSuficienteReserva} data-id="pontos-Insuficientes-Reserva">
                             <b>{labels.telaDeResgateDiariasPontosInsuficientes}</b>
                         </h3>
                         <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small"
-                            if:true={pontosSuficientesReserva} data-id="pontos-Suficientes-Reserva">
+                            if:true={valorSuficienteReserva} data-id="pontos-Suficientes-Reserva">
                             <b>{labels.telaDeResgateDiariasPontosSuficientes}</b>
                         </h3>
                     </div>

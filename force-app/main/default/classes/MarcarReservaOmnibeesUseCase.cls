@@ -19,11 +19,6 @@ public class MarcarReservaOmnibeesUseCase
 
     private Integer pontuacao;
 
-    // @TestVisible
-    // private static Integer calcularQuantidadeDeDiarias(Date dataDeCheckIn, Date dataDeCheckOut) {
-    //     return dataDeCheckIn.daysBetween(dataDeCheckOut);
-    // }
-
     private static void marcarAtivosComoReservados(Id idDoResgate, List<Asset> ativos) {
 
         for(Asset ativo : ativos) 
@@ -33,10 +28,6 @@ public class MarcarReservaOmnibeesUseCase
             ativo.Data_de_Utilizacao__c = Date.today();
         }
     }
-
-    /***********************************************/
-    /*   US 2392213 - Daniel Fehnle - 18/08/2022   */
-    /***********************************************/     
 
     public void definirHorarioDeCheckIn(String horarioDeCheckIn) {
         this.horarioDeCheckIn = horarioDeCheckIn;
@@ -53,14 +44,6 @@ public class MarcarReservaOmnibeesUseCase
     public void definirDataDeCheckOut(Date dataDeCheckOut) {
         this.dataDeCheckOut = dataDeCheckOut;
     }
-
-    public void definirPontuacao(Integer pontuacao) {
-        this.pontuacao = pontuacao;
-    }    
-
-    /***********************************************/
-    /* Fim US 2392213 - Daniel Fehnle - 18/08/2022 */
-    /***********************************************/ 
 
     public void definirResgateFactory(ResgateFactory resgateFactory) {
         this.resgateFactory = resgateFactory;
@@ -98,21 +81,7 @@ public class MarcarReservaOmnibeesUseCase
         this.marcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade;
     }
 
-    public void executar(Input entrada) {
-        /*
-         Integer quantidadeDeQuartosEscolhidos = entrada.obterQuartosTarifados().size();
-         Integer quantidadeDeConfiguracaoDeHospedes = entrada.obterHospedesDosQuartos().size();
-
-         if(quantidadeDeQuartosEscolhidos > quantidadeDeConfiguracaoDeHospedes) {
-             throw new MarcarReservaOmnibeesUseCaseException('A quantidade de quartos selecionados é superior à quantidade de quartos escolhidos na configuração de hóspedes.');
-         }
-
-         if(quantidadeDeQuartosEscolhidos < quantidadeDeConfiguracaoDeHospedes) {
-             throw new MarcarReservaOmnibeesUseCaseException('A quantidade de quartos selecionados é inferior à quantidade de quartos escolhidos na configuração de hóspedes.');
-         }
-        */
-		system.debug('kaiser-entrada: '+ JSON.serialize(entrada));
-        
+    public void executar(Input entrada) {        
         Case caso;
         Account conta;
         User usuario;
@@ -142,16 +111,6 @@ public class MarcarReservaOmnibeesUseCase
 
         Administracao_Hotelaria__c hotel = obterHotel(entrada.obterCodigoDoHotel());
 
-        // Integer quantidadeDeDiarias = calcularQuantidadeDeDiarias(
-        //     entrada.obterDataDeCheckIn(),
-        //     entrada.obterDataDeCheckOut()
-        // );
-
-        // List<Asset> ativos = obterAtivos(
-        //     quantidadeDeDiarias,
-        //     conta
-        // );
-
         List<Asset> ativos = obterAtivos(entrada.obterAssinaturasAtivas());
 
         String nomeDoHospedePrincipal = conta.Name;
@@ -165,8 +124,6 @@ public class MarcarReservaOmnibeesUseCase
         );
         
         MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade.marcar(entradaMarcarReservaOmnibeesFacade);
-
-        system.debug('KAISER-saidaMarcarReservaOmnibeesFacade:'+JSON.SerializePretty(saidaMarcarReservaOmnibeesFacade));
         
         mapaDeIds.put('Caso', idDoCaso);
         mapaDeIds.put('Conta', conta.Id);
@@ -199,15 +156,12 @@ public class MarcarReservaOmnibeesUseCase
             casoRepository.atualizar(caso);
         }
 
-        //DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022
         if(conta.Marcacao_De_Reserva_Em_Processamento__c)
         {
             conta.Marcacao_De_Reserva_Em_Processamento__c = false;
             new AccountRepository().atualizar(conta);
         }
-        //Fim DEFECT 2417445 - Marcação Duplicada - Daniel Fehnle 22/08/2022
 
-        // US 2399234 - PDF Voucher de reserva - Gabriel Oliveira - 23/08/2022
         enviarVoucher(resgate.Id);
     }
 
@@ -227,7 +181,6 @@ public class MarcarReservaOmnibeesUseCase
             new Log().excecao(ex);
         }
     }
-    // Fim US 2399234 - PDF Voucher de reserva - Gabriel Oliveira - 23/08/2022
 
     private User obterUsuarioAtual(){
         Id idDoUsuarioAtual = System.UserInfo.getUserId();
@@ -263,39 +216,20 @@ public class MarcarReservaOmnibeesUseCase
 
         entradaCriarResgate.definirStatusComoConfirmado();
         entradaCriarResgate.definirTipoDeRegistroComoResgate();
-
         entradaCriarResgate.definirIdDoCaso(mapaDeIds.get('Caso'));
         entradaCriarResgate.definiridDaConta(mapaDeIds.get('Conta'));
         entradaCriarResgate.definirNumeroDaReserva(saidaMarcarReservaOmnibeesFacade.obterNumeroDaReserva());
 		entradaCriarResgate.definirUniqueID(String.valueOf(mapaDeIds.get('UniqueId')));
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/ 
-
         entradaCriarResgate.definirDataCancelamentoGratis(saidaMarcarReservaOmnibeesFacade.obterDataCancelamentoGratis());
         entradaCriarResgate.definirDataDeCheckIn(dataDeCheckIn, horarioDeCheckIn);
         entradaCriarResgate.definirDataDeCheckOut(dataDeCheckOut, horarioDeCheckOut);
         entradaCriarResgate.definirIdDaAdministracaoHotelaria(mapaDeIds.get('Hotel'));
-        // entradaCriarResgate.definirPontuacaoDaReserva(saidaMarcarReservaOmnibeesFacade.obterValor());
-        entradaCriarResgate.definirValor(saidaMarcarReservaOmnibeesFacade.obterValor());
-        // entradaCriarResgate.definirValorDaReserva(saidaMarcarReservaOmnibeesFacade.obterValorDaReserva());
-
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
-        //US 2432396 - Daniel Fehnle - 20/09/2022 
-        entradaCriarResgate.definirPontuacaoDaReserva(pontuacao);                                               
-        //Fim US 2432396 - Daniel Fehnle - 20/09/2022 
+        entradaCriarResgate.definirValor(saidaMarcarReservaOmnibeesFacade.obterValor());                                        
 
         return resgateFactory.criarResgate(entradaCriarResgate);
     }
 
-    private List<Item_de_Resgate__c> criarItemDeResgate(Id idDoResgate, MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade) 
-    {        
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/         
+    private List<Item_de_Resgate__c> criarItemDeResgate(Id idDoResgate, MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade) {              
         List<ResgateFactory.CriarItemDeResgateInput> lstItemDeResgate = new List<ResgateFactory.CriarItemDeResgateInput>();
 
         for(marcarReservaOmnibeesFacade.ItemDeResgateOutput itemDeResgate: saidaMarcarReservaOmnibeesFacade.obterListaItemResgate())
@@ -309,24 +243,13 @@ public class MarcarReservaOmnibeesUseCase
             entradaCriarItemDeResgate.definirItemComoHospedagem();
             entradaCriarItemDeResgate.definirNomeDoQuarto(itemDeResgate.obterNomeDoQuarto());
             entradaCriarItemDeResgate.definirDescricaoDoQuarto(itemDeResgate.obterDescricaoDoQuarto());
-            entradaCriarItemDeResgate.definirPoliticaDeCancelamento(itemDeResgate.obterPoliticaDeCancelamento());	//DEFEITO 2431555 - Kaiser - 30/08/2022
-            entradaCriarItemDeResgate.definirRegimeDeAlimentacao(itemDeResgate.obterRegimeDeAlimentacao());	//DEFEITO 2431555 - Kaiser - 30/08/2022
+            entradaCriarItemDeResgate.definirPoliticaDeCancelamento(itemDeResgate.obterPoliticaDeCancelamento());
+            entradaCriarItemDeResgate.definirRegimeDeAlimentacao(itemDeResgate.obterRegimeDeAlimentacao());
             entradaCriarItemDeResgate.definirExtrasIncluidos(itemDeResgate.obterExtrasIncluidos());
             entradaCriarItemDeResgate.definirValor(itemDeResgate.obterValor());
             
-            lstItemDeResgate.add(entradaCriarItemDeResgate);
-
-		System.debug('itemDeResgate.obterRegimeDeAlimentacao(): + itemDeResgate.obterRegimeDeAlimentacao()');
-            
+            lstItemDeResgate.add(entradaCriarItemDeResgate);            
         }
-
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
-        // entradaCriarItemDeResgate.definirIdDaAdministracaoHotelaria(idDoHotel);
-        // entradaCriarItemDeResgate.definirDataDeCheckIn(dataDoCheckIn);
-        // entradaCriarItemDeResgate.definirDataDeCheckOut(dataDoCheckOut);
 
         return resgateFactory.criarItemDeResgate(lstItemDeResgate);
     }
@@ -355,7 +278,7 @@ public class MarcarReservaOmnibeesUseCase
                 entradaCriarHospede.definirIdDoResgate(idDoResgate);
                 entradaCriarHospede.definirNomeDoHospede(adultoNomeado.obterNome());
                 entradaCriarHospede.definirIdQuartoItemResgate(item.Id);
-                entradaCriarHospede.definirTipoRegistroReserva();  // tipo registro reserva -- Kaiser
+                entradaCriarHospede.definirTipoRegistroReserva();
                 entradasCriarHospede.add(entradaCriarHospede);
             }
 
@@ -369,7 +292,7 @@ public class MarcarReservaOmnibeesUseCase
                 entradaCriarHospede.definirIdade(criancaNomeada.obterIdade());
                 entradaCriarHospede.definirNomeDoHospede(criancaNomeada.obterNome());
                 entradaCriarHospede.definirIdQuartoItemResgate(item.Id);               
-                entradaCriarHospede.definirTipoRegistroReserva();  // tipo registro reserva -- Kaiser
+                entradaCriarHospede.definirTipoRegistroReserva();
                 entradasCriarHospede.add(entradaCriarHospede);
             }
 
@@ -405,23 +328,6 @@ public class MarcarReservaOmnibeesUseCase
         return caso;
     }
 
-    /***********************************************/
-    /*   US 2392213 - Daniel Fehnle - 23/08/2022   */
-    /***********************************************/  
-
-    // private List<Asset> obterAtivos(Integer quantidadeDeDiarias, Account conta) {
-    //     List<Asset> ativos = ativoRepository.obterDisponiveisPorContaComLimite(conta.Id, quantidadeDeDiarias);
-
-    //     Integer quantidadeDeAtivos = ativos.size();
-
-    //     if(quantidadeDeDiarias != quantidadeDeAtivos) {
-    //         throw new MarcarReservaOmnibeesUseCaseException('Deve existir pelo menos ' + quantidadeDeDiarias + ' ativo(s) para a conta `' + conta.Name + '`.');
-    //     }
-
-    //     return ativos;
-    // }
-
-    // Defect 2436436 - Ajuste: Botão confirmar reserva - Erro na baixa dos ativos selecionados - Gabriel Oliveira - 31/08/2022
     private List<Asset> obterAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas) {
         List<Asset> lstAtivos = new List<Asset>();
         System.debug('Map Assinaturas Ativas >>' + mapAssinaturasAtivas);
@@ -470,11 +376,6 @@ public class MarcarReservaOmnibeesUseCase
         }
         return assinaturaReturn;
     }
-    // Fim - Defect 2436436 - Ajuste: Botão confirmar reserva - Erro na baixa dos ativos selecionados - Gabriel Oliveira - 31/08/2022
-    
-    /***********************************************/
-    /* Fim US 2392213 - Daniel Fehnle - 23/08/2022 */
-    /***********************************************/   
 
     public class Input {
         private Id idDoCaso;

@@ -25,7 +25,6 @@ export default class TelaInformarHospedesReserva extends LightningElement {
     @track quartosComHospedes = [];
     @api idDoCaso;
     @api hospedes;
-    @api pontostotaisquartosselecionados;
     @api mostrarDetalhesDoHotelOmnibees;
     @api informacoesResgateDiarias;
     modo = 2;

@@ -52,8 +52,8 @@ public class ConfirmarReservaControllerTest
         insert DispHoteisOmnibeesCalloutFixtures.criarConfiguracaoObterDisponibilidadeDeHoteisOmnibees();
 
         Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ConsultaCobrancaVindi';
-        request.Endpoint__c = '/charges/';
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -152,12 +152,21 @@ public class ConfirmarReservaControllerTest
     @isTest
     static void testValidarReservaAdimplencia() 
     {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
         String retornoReserva;
 
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaInadimplenciaCartaoCredito');
-        mock.setStatusCode(200);
-        Test.setMock(HttpCalloutMock.class, mock);
+        FaturaVindiCalloutBuilderTest.declare()
+        .addBill(
+            FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
+            .hasStatus('pending')
+            )
+        .hasCustomerForAllBills(
+            FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
+            .hasName(conta.Name)
+            .hasId(Integer.valueOf(conta.Id_Vindi__c))
+        )
+        .configureHttpResouceMock();
 
         ConfirmarReservaController.EntradaDTO entrada = configurarEntradaDTO();
 
@@ -165,7 +174,7 @@ public class ConfirmarReservaControllerTest
         retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false, Date.today());
         Test.stopTest();
 
-        System.assertEquals(retornoReserva, 'CLIENTEINADIMPLENTE', 'Mensagem diferente de CLIENTEINADIMPLENTE');
+        System.assertEquals('CLIENTEINADIMPLENTE', retornoReserva, 'Mensagem diferente de CLIENTEINADIMPLENTE');
     }
 
     @isTest
@@ -181,8 +190,9 @@ public class ConfirmarReservaControllerTest
         retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false, Date.today());
         Test.stopTest();
 
-        System.assertEquals(retornoReserva, 'QUARTOINDISPONIVEL', 'Mensagem diferente de QUARTOINDISPONIVEL');
-        // System.assertEquals(retornoReserva, 'OUTROSERROS', 'Mensagem diferente de OUTROSERROS');
+        System.debug('DEBUG LB >>>>>> ' + [SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]);
+
+        System.assertEquals('QUARTOINDISPONIVEL', retornoReserva, 'Mensagem diferente de QUARTOINDISPONIVEL');
     }
 
     @isTest
