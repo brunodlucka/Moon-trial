@@ -6,7 +6,6 @@ import reservaEmProcessamento from '@salesforce/apex/ConfirmarReservaController.
 import validacaoReserva from '@salesforce/apex/ConfirmarReservaController.validacaoReserva';
 import obterPorIdCasoAndCheckinAndCheckout from '@salesforce/apex/ConfirmarReservaController.obterPorIdCasoAndCheckinAndCheckout';
 import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
-//import consultarInadimplencia from '@salesforce/apex/AvisoInadimplenciaController.consultarInadimplencia'; // vai ser tratado pela classe ConfirmarReservaController
 import obterIdContratoPai from '@salesforce/apex/AvisoInadimplenciaController.obterIdContratoPai';
 
 import msgProcessamentoMarcacaoReserva            from '@salesforce/label/c.msgProcessamentoMarcacaoReserva';
@@ -59,7 +58,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     @api informacoesadicionaisdohotel = {};
     @api checkin;
     @api checkout;
-    @api pontostotaisquartosselecionados;
     @api hospedes;
     @api quartosescolhidos = [];
     @api assinaturasAtivas = [];
@@ -213,7 +211,6 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
         }
 
         let paramEntrada = {
-            pontuacao: this.pontostotaisquartosselecionados,
             idDoCaso: this.idDoCaso,
             codigoDoHotel: this.hotel.hotelCode,
             quartosescolhidos: this.obterEstruturaQuartosTarifados(),

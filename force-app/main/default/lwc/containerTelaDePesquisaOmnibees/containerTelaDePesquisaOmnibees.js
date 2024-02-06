@@ -32,6 +32,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     destino;
     pontosTotaisQuartosSelecionados;
     quartosEscolhidos;
+    valorTotalReserva;
 
     grupoDeFiltrosSelecionados = {};
 
@@ -204,7 +205,7 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
     }
 
     botaoConfirmarQuartosFoiClicado(event){
-        this.definirPontosTotaisDosQuartosSelecionados(event.detail.pontosTotaisQuartosSelecionados);
+        this.definirValorTotalDaReserva(event.detail.valorTotalReserva);
         this.definirquartosEscolhidos(event.detail.quartosEscolhidos);
         this.definirTela(TELA_RESGATE_DIARIAS);
         this.adicionarCrumb();
@@ -271,8 +272,8 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.informacoesResgateDiarias.horarioSaida = hora;
     }
 
-    definirPontosTotaisDosQuartosSelecionados(pontosTotaisQuartosSelecionados){
-        this.pontosTotaisQuartosSelecionados = pontosTotaisQuartosSelecionados;
+    definirValorTotalDaReserva(valorTotalReserva){
+        this.valorTotalReserva = valorTotalReserva;
     }
     
     definirquartosEscolhidos(quartosEscolhidos) {

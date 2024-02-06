@@ -10,7 +10,7 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
     @api checkin;
     @api checkout;
     @api idDoCaso;
-    pontostotaisquartosselecionados;
+    valorTotalReserva;
     quartosescolhidos;
     @api camposParaPreenchimentoAutomaticoPesquisa;
     activeSections = ['A'];
@@ -32,7 +32,7 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
 
     exibirTelaResgateDiariasHandler(event) {
             let objectParam = JSON.parse(event.detail);
-            this.pontostotaisquartosselecionados = objectParam.totalPontosQuartos;
+            this.valorTotalReserva = objectParam.valorTotalReserva;
             this.quartosescolhidos = objectParam.quartosEscolhidos;
             this.enviarEventoProContainer();
     }
@@ -40,8 +40,8 @@ export default class TelaDeDetalhesDoHotelOmnibees extends LightningElement {
     enviarEventoProContainer(){
         this.dispatchEvent(new CustomEvent('exibirtelaresgatediarias', {
             detail: {
-                pontosTotaisQuartosSelecionados: this.pontostotaisquartosselecionados,
-                quartosEscolhidos: this.quartosescolhidos
+                quartosEscolhidos: this.quartosescolhidos,
+                valorTotalReserva: this.valorTotalReserva
             },
         }))
     }
