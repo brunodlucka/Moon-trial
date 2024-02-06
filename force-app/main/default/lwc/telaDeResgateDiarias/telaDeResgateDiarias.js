@@ -228,7 +228,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     verificarCheckboxDeAcordoDiarias() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
 
-        if (this.pontosSuficientesReserva) {
+        if (this.valorSuficienteReserva) {
             checkbox.disabled = false;
         } else {
             checkbox.checked = false;

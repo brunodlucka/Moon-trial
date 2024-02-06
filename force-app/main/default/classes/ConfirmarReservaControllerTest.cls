@@ -190,8 +190,6 @@ public class ConfirmarReservaControllerTest
         retornoReserva = ConfirmarReservaController.validacaoReserva(entrada, false, Date.today());
         Test.stopTest();
 
-        System.debug('DEBUG LB >>>>>> ' + [SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]);
-
         System.assertEquals('QUARTOINDISPONIVEL', retornoReserva, 'Mensagem diferente de QUARTOINDISPONIVEL');
     }
 
