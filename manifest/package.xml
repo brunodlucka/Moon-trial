@@ -7,6 +7,7 @@
 		<members>AssetRepository</members>
 		<members>AssetRepositoryTest</members>
 		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

@@ -115,8 +115,6 @@ public class AlterarDataReservaControllerTest
         AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.verificarDisponilidade(entrada);
         Test.stopTest();
 
-        System.debug('DEBUG LB >>>>>>> ' + [SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]);
-
         System.assert(String.isBlank(saida.msgErro), saida.msgErro);
     }
 
