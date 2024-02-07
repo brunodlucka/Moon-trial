@@ -337,8 +337,7 @@
                                     Assinatura_Renovada__c,
                                     Resgate__c,
                                     Data_de_Utilizacao__c,
-                                    Product2.Valor_Maximo__c,
-                                    Product2.Pontos_Omnibees__c
+                                    Valor_de_resgate__c
                             FROM Asset
                             WHERE Resgate__c IN: setResgateIds
                             AND Status IN: status
