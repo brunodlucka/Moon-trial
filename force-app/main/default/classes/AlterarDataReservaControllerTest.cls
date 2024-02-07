@@ -46,7 +46,7 @@ public class AlterarDataReservaControllerTest
         Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
         reserva.Check_in__c = Datetime.now().addDays(5);
         reserva.Check_out__c = Datetime.now().addDays(8);
-        reserva.Pontuacao_da_reserva__c = 100000;
+        reserva.Valor__c = 30000;
         insert reserva;
 
         List<Asset> ativos = TestUtils.criarListaDeAtivos(false, 10, conta, produto, assinatura);
@@ -112,9 +112,7 @@ public class AlterarDataReservaControllerTest
 
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
         Test.startTest();
-        
         AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.verificarDisponilidade(entrada);
-
         Test.stopTest();
 
         System.assert(String.isBlank(saida.msgErro), saida.msgErro);
@@ -139,7 +137,7 @@ public class AlterarDataReservaControllerTest
     {
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
-        entrada.diferencaPontuacao = 20000;
+        entrada.diferencaValorReserva = 20000;
         entrada.ativosDevolvidos = null;
 
         Test.startTest();
@@ -176,7 +174,7 @@ public class AlterarDataReservaControllerTest
     {
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
-        entrada.diferencaPontuacao = -20000;
+        entrada.diferencaValorReserva = -20000;
 
         Test.startTest();
         AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());

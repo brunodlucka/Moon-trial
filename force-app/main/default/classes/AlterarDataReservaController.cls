@@ -1,12 +1,10 @@
-public without sharing class AlterarDataReservaController
-{
-    @AuraEnabled
-    public static SaidaDTO executar(EntradaDTO entrada)
-    {
-        SaidaDTO saida = new SaidaDTO();
-        System.debug('entrada : ' + entrada);
+public without sharing class AlterarDataReservaController {
 
-        try{
+    @AuraEnabled
+    public static SaidaDTO executar(EntradaDTO entrada) {
+        SaidaDTO saida = new SaidaDTO();
+
+        try {
             // Define HospedesOmnibees para cada quarto do resgate
             List<HospedesOmnibees> hospedesOmnibees = gerarHospedesOmnibees(entrada.hospedes, Integer.valueof(entrada.numeroDoQuarto));
 
@@ -26,14 +24,13 @@ public without sharing class AlterarDataReservaController
 
             AlterarDataReservaUseCase.Entrada entradaData = new AlterarDataReservaUseCase.Entrada();
             entradaData.entradaUseCase = entradaUseCase;
-            entradaData.diferencaPontuacao = entrada.diferencaPontuacao;
+            entradaData.diferencaValorReserva = entrada.diferencaValorReserva;
             entradaData.ativosDevolvidos = entrada.ativosDevolvidos;
             entradaData.mapAssinaturasAtivas = converterAssinaturasAtivas(entrada.listaAssinaturas);
 
             AlterarDataReservaUseCase alterarData = new AlterarDataReservaUseCase(entrada.resgate);
             saida.converterDa(alterarData.executarAlteracao(entradaData));
-        }catch (Exception e) {
-            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
+        } catch (Exception e) {
             new Log().excecao(e);
             saida.msgErro = Label.msgAlterarReservaErroIntegracoes;
         }
@@ -42,10 +39,8 @@ public without sharing class AlterarDataReservaController
     }
 
     @AuraEnabled
-    public static SaidaDTO verificarDisponilidade(EntradaDTO entrada)
-    {
+    public static SaidaDTO verificarDisponilidade(EntradaDTO entrada) {
         SaidaDTO saida = new SaidaDTO();
-        System.debug('entrada : ' + entrada);
 
         try {
             // Define HospedesOmnibees para cada quarto do resgate
@@ -70,7 +65,6 @@ public without sharing class AlterarDataReservaController
             AlterarDataReservaUseCase alterarData = new AlterarDataReservaUseCase(entrada.resgate);
             saida.converterDa(alterarData.verificarDisponilidade(entradaData));
         } catch (Exception e) {
-            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
             new Log().excecao(e);
             saida.msgErro = Label.msgAlterarReservaErroIntegracoes;
         }
@@ -78,20 +72,19 @@ public without sharing class AlterarDataReservaController
         return saida;
     }
 
-    private static HospedesNomeadosOmnibees gerarHospedesNomeadosOmnibees(List<Hospede__c> hospedes, String nomeDaConta)
-    {
+    private static HospedesNomeadosOmnibees gerarHospedesNomeadosOmnibees(List<Hospede__c> hospedes, String nomeDaConta) {
         List<AdultoNomeadoOmnibees> adultoNomeadoOmnibees = new List<AdultoNomeadoOmnibees>();
         List<CriancaNomeadaOmnibees> criancaNomeadaOmnibees = new List<CriancaNomeadaOmnibees>();
 
-        for(Hospede__c hospede : hospedes) {
-            if(hospede.Tipo__c == 'Adulto') {
+        for (Hospede__c hospede : hospedes) {
+            if (hospede.Tipo__c == 'Adulto') {
                 AdultoNomeadoOmnibees adulto = new AdultoNomeadoOmnibees();
                 adulto.definirPrincipal(false);
-                if(hospede.Name == nomeDaConta)
-                {
+                adulto.definirNome(hospede.Name);
+
+                if(hospede.Name == nomeDaConta) {
                     adulto.definirPrincipal(true);
                 }
-                adulto.definirNome(hospede.Name);
 
                 adultoNomeadoOmnibees.add(adulto);
             } else {
@@ -110,24 +103,19 @@ public without sharing class AlterarDataReservaController
         return hospedeNomeado;
     }
 
-    private static List<HospedesOmnibees> gerarHospedesOmnibees(List<Hospede__c> hospedes, Integer quantidadeDeQuartos) 
-    {
+    private static List<HospedesOmnibees> gerarHospedesOmnibees(List<Hospede__c> hospedes, Integer quantidadeDeQuartos) {
         List<HospedesOmnibees> listaHospedesOmnibees = new List<HospedesOmnibees>();
         
         for (Integer index = 1; index <= quantidadeDeQuartos; index++) {
-            	Integer quantidadeDeAdultos = 0;
-            	List<Integer> idadeDasCriancas = new List<Integer>();
-                HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
+            Integer quantidadeDeAdultos = 0;
+            List<Integer> idadeDasCriancas = new List<Integer>();
+            HospedesOmnibees hospedeOmnibees = new HospedesOmnibees();
                 
-            for(Hospede__c hospede : hospedes) {
-                // system.debug('hospede: '+hospede);
-                if(hospede.Quarto__c == index)
-                {
-                    if(hospede.Tipo__c == 'Adulto') 
-                    {
+            for (Hospede__c hospede : hospedes) {
+                if(hospede.Quarto__c == index) {
+                    if (hospede.Tipo__c == 'Adulto') {
                         quantidadeDeAdultos += 1;
-                    } else if(hospede.Tipo__c == 'Criança') 
-                    {
+                    } else if (hospede.Tipo__c == 'Criança') {
                         idadeDasCriancas.add(hospede.Idade__c.intValue());
                     }
                 }
@@ -162,40 +150,33 @@ public without sharing class AlterarDataReservaController
 
     
     @AuraEnabled
-    public static SaidaDTO obterAssinaturasAtivas(String idConta, Datetime checkin) 
-    {
+    public static SaidaDTO obterAssinaturasAtivas(String idConta, Datetime checkin) {
         SaidaDTO saida = new SaidaDTO();          
+        
         try {
-
             Date checkinDate = checkin.date();
             List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdECheckin(idConta, checkinDate);
-
             saida.converterAssinaturaDTO(listaAssinaturasAtivas);
-			System.debug('==== saida'+saida);
             return saida;
-
         } catch (Exception e) {
-            System.debug('Exception : ' + e.getMessage() + ' - ' + e.getStackTraceString());
             new Log().excecao(e);
             saida.msgErro = Label.msgAlterarReservaErroIntegracoes;
         }
+
         return saida;
     } 
 
-    private static Map<Id,SubscriptionOmnibees> converterAssinaturasAtivas(List<AssinaturaDTO> assinaturaDTO)
-    {
+    private static Map<Id,SubscriptionOmnibees> converterAssinaturasAtivas(List<AssinaturaDTO> assinaturaDTO) {
         Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas = new Map<Id,SubscriptionOmnibees>();
-        system.debug('>>>>>>>>>>>>>>>>>>>>assinaturaDTO: '+assinaturaDTO);
-        for(AssinaturaDTO assinaturaAtivaDTO : assinaturaDTO)
-        {
+
+        for(AssinaturaDTO assinaturaAtivaDTO : assinaturaDTO) {
             SubscriptionOmnibees assinatura = new SubscriptionOmnibees();
             assinatura.idDaAssinatura       = assinaturaAtivaDTO.id;
             assinatura.nomeAssinatura       = assinaturaAtivaDTO.nomeAssinatura;
             assinatura.diariasSelecionadas  = assinaturaAtivaDTO.diariasSelecionadas;
             assinatura.diariasDisponiveis   = assinaturaAtivaDTO.diariasDisponiveis;
 
-            if(assinatura.diariasSelecionadas > 0)
-            {
+            if(assinatura.diariasSelecionadas > 0) {
                 mapAssinaturasAtivas.put(assinatura.idDaAssinatura, assinatura);
             }
         }
@@ -203,8 +184,7 @@ public without sharing class AlterarDataReservaController
         return mapAssinaturasAtivas;
     }    
 
-    public class EntradaDTO
-    {
+    public class EntradaDTO {
         @AuraEnabled public Resgate__c resgate                                  {get; set;}
         @AuraEnabled public Integer codigoDoHotel                               {get; set;}
         @AuraEnabled public Date dataDeCheckIn                                  {get; set;}
@@ -212,43 +192,35 @@ public without sharing class AlterarDataReservaController
         @AuraEnabled public String numeroDaReserva                              {get; set;}
         @AuraEnabled public String numeroDoQuarto                               {get; set;}
         @AuraEnabled public List<Hospede__c> hospedes                           {get; set;}
-        @AuraEnabled public Integer diferencaPontuacao                          {get; set;}
+        @AuraEnabled public Decimal diferencaValorReserva                       {get; set;}
         @AuraEnabled public List<Asset> ativosDevolvidos                        {get; set;}
         @AuraEnabled public List<AssinaturaDTO> listaAssinaturas                {get; set;}
     }
 
-    public class SaidaDTO
-    {
-        @AuraEnabled public Integer diferencaPontuacao              {get; set;}
-        @AuraEnabled public Decimal pontuacao                       {get; set;}
+    public class SaidaDTO {
+        @AuraEnabled public Decimal diferencaValorReserva           {get; set;}
+        @AuraEnabled public Decimal valorTotalReserva               {get; set;}
         @AuraEnabled public String msgAlteracao                     {get; set;}
         @AuraEnabled public String msgErro                          {get; set;}
         @AuraEnabled public List<AssinaturaDTO> listaAssinaturas    {get; set;}   
         @AuraEnabled public List<Asset> ativosDevolvidos            {get; set;}   
         
-        public SaidaDTO()
-        {
+        public SaidaDTO() {
             this.listaAssinaturas = new List<AssinaturaDTO>();
         }
 
-        public void converterDa(AlterarDataReservaUseCase.Output resposta) 
-        {
+        public void converterDa(AlterarDataReservaUseCase.Output resposta) {
             this.msgErro = resposta.msgErro;
-            this.diferencaPontuacao = resposta.diferencaPontuacao;
-            this.pontuacao = resposta.pontuacao;
+            this.diferencaValorReserva = resposta.diferencaValorReserva;
+            this.valorTotalReserva = resposta.valorTotalReserva;
             this.msgAlteracao = resposta.msgAlteracao;
             this.ativosDevolvidos = resposta.ativosDevolvidos;
         }
 
-        public void converterAssinaturaDTO(List<SBQQ__Subscription__c> assinaturasAtivas) 
-        {
+        public void converterAssinaturaDTO(List<SBQQ__Subscription__c> assinaturasAtivas) {
+            for (SBQQ__Subscription__c assinatura : assinaturasAtivas) {
+                if(assinatura.SBQQ__CoveredAssets__r.isEmpty()) { continue; }
 
-            for (SBQQ__Subscription__c assinatura : assinaturasAtivas) 
-            {
-                if(assinatura.SBQQ__CoveredAssets__r.isEmpty())
-                {
-                    continue;
-                }
                 AssinaturaDTO assinaturaDTO = new AssinaturaDTO();
                 assinaturaDTO.nomeAssinatura = assinatura.Name;
                 assinaturaDTO.nomeProduto = assinatura.SBQQ__ProductName__c;
@@ -256,8 +228,7 @@ public without sharing class AlterarDataReservaController
                 assinaturaDTO.diariasSelecionadas = 0;
                 assinaturaDTO.dataInicial = assinatura.SBQQ__StartDate__c.format();
                 assinaturaDTO.dataFinal = assinatura.SBQQ__EndDate__c.format();
-                assinaturaDTO.pontosEquivalentes = Integer.valueOf(assinatura.SBQQ__Product__r.Pontos_Omnibees__c);
-                assinaturaDTO.pontosEquivalentesPorAssinatura = 0;
+                assinaturaDTO.valorMaximoProduto = assinatura.SBQQ__Product__r.Valor_Maximo__c;
                 assinaturaDTO.Id = assinatura.Id;
                 assinaturaDTO.idBotaoSomar = assinaturaDTO.Id+'idBotaoSomar';
                 assinaturaDTO.idBotaoDiminuir = assinaturaDTO.Id+'idBotaoDiminuir';
@@ -265,11 +236,9 @@ public without sharing class AlterarDataReservaController
                 this.listaAssinaturas.add(assinaturaDTO);
             }
         }
-        
     }
 
-    public class AssinaturaDTO 
-    {
+    public class AssinaturaDTO {
         @AuraEnabled public String id {get; set;}
         @AuraEnabled public String nomeAssinatura {get; set;}
         @AuraEnabled public String nomeProduto {get; set;}
@@ -277,8 +246,7 @@ public without sharing class AlterarDataReservaController
         @AuraEnabled public Integer diariasSelecionadas {get; set;}
         @AuraEnabled public String dataInicial {get; set;}
         @AuraEnabled public String dataFinal {get; set;}
-        @AuraEnabled public Integer pontosEquivalentes {get; set;}
-        @AuraEnabled public Integer pontosEquivalentesPorAssinatura {get; set;}
+        @AuraEnabled public Decimal valorMaximoProduto {get; set;}
         @AuraEnabled public String idBotaoSomar {get; set;}
         @AuraEnabled public String idBotaoDiminuir {get; set;}
     } 

@@ -25,13 +25,10 @@ import FORM_FACTOR from '@salesforce/client/formFactor';
 
 import { LightningElement, api, track } from 'lwc';
 import obterAssinaturasAtivas from '@salesforce/apex/AlterarDataReservaController.obterAssinaturasAtivas';
-import { toastErro, toastAviso } from 'c/showToast';
+import { toastErro } from 'c/showToast';
 
-export default class TelaAlterarReservaPontuacao extends LightningElement 
-{
-
+export default class TelaAlterarReservaPontuacao extends LightningElement {
     @api informacoesDaReserva = [];
-
     @api hoteis = [];
     @api hotel = {};
     @api informacoesadicionaisdohotel = {};
@@ -41,12 +38,10 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     @api checkout;
     @api quartosescolhidos = [];
     @track assinaturasAtivasDTO  = [];
-    @api pontuacao; 
-    @api diferencaPontuacao; 
+    @api valorTotalReserva; 
+    @api diferencaValorReserva; 
     @track loadSpinner = false;
     @api mostrarDetalhesDoHotelOmnibees;
-    @api pontostotaisquartosselecionados;
-
     
     naoAceitouAcordo = true;
     modalAlterarReservaDataMsgIsOpen = false;
@@ -59,19 +54,15 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     @api hospedesCriancas;
     @api quantidadeQuartos;
     listaHospedesEQuartos;
-    pontostotaisquartosselecionadosformatado;
 
     varianteBotao = "success";
     testePropriedade = false;
     totalDiariasSelecionadas = 0;
     totalAssinaturasSelecionadas = 0;
-    pontosSuficientesReserva = false;
-    pontosEquivalentesPorAssinatura = 0;
-    pontosEquivalentesTotais = 0;
-    pontosEquivalentesTotaisFormatado;
+    valorSuficienteReserva = false;
+    valorConsumidoTotal = 0;
     totalDiariasNecessarias = 0;
-    labels = 
-    {telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
+    labels = { telaDeResgateDiariasTitulo, telaDeResgateDiariasPalavraAdultos,
         telaDeResgateDiariasPalavraCriancas, telaDeResgateDiariasPalavraQuartos, telaDeResgateDiariasPagamento, 
         telaAlterarReservaMensagemSuaReserva, telaDeResgateDiariasPalavraPontos, 
         telaDeResgateDiariasTabelaColunaAssinatura, telaDeResgateDiariasTabelaColunaPlano,
@@ -81,23 +72,30 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaAlterarReservaPontuacaoPontosInsuficientes, telaAlterarReservaPontuacaoPontosSuficientes,
         botaoAlterarReservaDatas, telaDeAlterarReservaTabelaColunaDiariasNecessarias
-     };
+    };
 
-     get isMobile() {
+    get isMobile() {
         return FORM_FACTOR === 'Small';
     }
 
     async connectedCallback() {
-        try
-        {
+        try {
+            console.log('NOVO VALOR DA RESERVA >>> ');
+            console.log(this.valorTotalReserva);
+            console.log('======');
+            console.log('VALOR DO RESGATE ATUAL >>> ');
+            console.log(this.resgate.Valor__c);
+            console.log('======');
+            console.log('DIFERENÇA >>> ');
+            console.log(this.diferencaValorReserva);
+            console.log('======');
+
             await this.obterAssinaturasAtivas();
             this.inserirDatasFormatadasEmPtBr();
             this.idDoCaso = this.informacoesDaReserva.Caso__c;
             this.buscarDiariasNecessariasAoIniciar();  
-
-        } 
-        catch(error) {
-            console.error('erro 79 ', error);
+        } catch(error) {
+            console.error(JSON.stringify(error));
             toastErro('Erro inesperado', this, error);
         }
     }
@@ -122,13 +120,12 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
  
     async obterAssinaturasAtivas() {
         this.loadSpinner = true;
-        await obterAssinaturasAtivas({idConta : this.informacoesDaReserva.idConta, checkin:this.checkin})
-        .then(result => 
-        {
+
+        await obterAssinaturasAtivas({ idConta: this.informacoesDaReserva.idConta, checkin: this.checkin })
+        .then(result => {
             this.assinaturasAtivasDTO = result;
-        })
-        .catch(error => {
-            console.error('erro 95 ', error);
+        }).catch(error => {
+            console.error(JSON.stringify(error));
             toastErro('Erro inesperado', this, error);
         }).finally(() => {
             this.loadSpinner = false;
@@ -141,25 +138,14 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
         let assinaturaId = event.target.dataset.id;
         let idBotaoSomar = assinaturaId+'idBotaoSomar';
         let botaoSomar = this.template.querySelector(`[data-id="${idBotaoSomar}"]`);
-        if(botaoSomar != null && botaoSomar)
-        {
+        if (botaoSomar != null && botaoSomar) {
             botaoSomar.disabled = false;
             let iconeBotao = botaoSomar.firstChild;
             iconeBotao.variant = "success";
         }
+
         this.calcularDiarias(event, false);
-
-        // const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
-        // let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-        // this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, false, event);
     }
-
-    // handleIncrement(event) {
-    //     let assinaturaId = event.target.dataset.id;
-    //     const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
-    //     let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
-    //     this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, true, event);
-    // }
 
     handleIncrement(event) {
         this.calcularDiarias(event, true);
@@ -168,75 +154,88 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     calcularDiarias(event, isSoma) {
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
+
         // recupera o item da lista ao qual o usuario clicou no botao de adicionar
         let assinatura = this.assinaturasAtivasDTO.listaAssinaturas[assinaturaIndex];
 
-        this.calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
+        this.calcularValorConsumidoPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
+
         this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
-            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
+            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaValorReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
+
             if(assinatura.totalDiariasNecessarias < 0){
                 assinatura.totalDiariasNecessarias = 0;
             }
+
             this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
         });
     }
 
-    calcularPontosEquivalentesPorAssinatura(assinatura, assinaturaIndex, isIncremento, event) {
-        if(!isIncremento && assinatura.diariasSelecionadas == 0) {
+    calcularValorConsumidoPorAssinatura(assinatura, assinaturaIndex, isIncremento, event) {
+        if (!isIncremento && assinatura.diariasSelecionadas == 0) {
             return;
         }
 
-        if(isIncremento) {
+        if (isIncremento) {
             if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
                 let iconeBotaoSomar = event.target; 
                 this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
-            }
-            else {
+            } else {
                 assinatura.diariasSelecionadas += 1;
             }
         } else {
             assinatura.diariasSelecionadas -= 1;
         }
 
-        assinatura.pontosEquivalentesPorAssinatura = (assinatura.pontosEquivalentes * assinatura.diariasSelecionadas).toLocaleString('pt-BR');
+        assinatura.valorProdutoConsumido = (assinatura.valorMaximoProduto * assinatura.diariasSelecionadas);
 
-        this.calcularPontosEquivalentesTotal();
+        this.calcularValorConsumidoTotal();
 
-        if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
+        console.log('=====');
+        console.log('ATUALIZANDO VALORES >>>> ');
+        console.log(assinatura.nomeProduto);
+        console.log('VALOR MAXIMO PRODUTO: ' + assinatura.valorMaximoProduto);
+        console.log('VALOR PRODUTO CONSUMIDO: ' + assinatura.valorProdutoConsumido);
+        console.log('VALOR CONSUMIDO TOTAL: ' + this.valorConsumidoTotal);
+        console.log('=====');
+
+        if (isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
             let iconeBotaoSomar = event.target; 
             this.desabilitarIndividualmenteBotaoSomarDiarias(iconeBotaoSomar);
         }
+
         this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
     }
 
-    calcularPontosEquivalentesTotal() {
-        this.pontosEquivalentesTotais = 0;
+    calcularValorConsumidoTotal() {
+        this.valorConsumidoTotal = 0;
+
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
-        let pontosPorAssinaturaStringMetodo = (assinatura.pontosEquivalentesPorAssinatura).toString();
-        let pontosSemString = pontosPorAssinaturaStringMetodo.replace(/[^0-9]/g, '');
-        let pontosNumber = parseInt(pontosSemString);
-        this.pontosEquivalentesTotais += pontosNumber;
+            this.valorConsumidoTotal += assinatura.valorProdutoConsumido;
         });
-        this.pontosEquivalentesTotaisFormatado = this.pontosEquivalentesTotais.toLocaleString('pt-BR');
-        this.verificarPontosSuficientesReserva();
+
+        this.verificarValorConsumidoSuficienteParaReserva();
     }
 
-    verificarPontosSuficientesReserva() {
-        if(parseInt(this.pontosEquivalentesTotais) >= parseInt(this.diferencaPontuacao)) {
-            this.pontosSuficientesReserva = true;
+    verificarValorConsumidoSuficienteParaReserva() {
+        if (this.valorConsumidoTotal >= this.diferencaValorReserva) {
+            this.valorSuficienteReserva = true;
             this.desabilitarTodosBotoesSomarDiarias();
         }
-        else{
-            this.pontosSuficientesReserva = false;  
+        else {
+            this.valorSuficienteReserva = false;  
         }
+
         this.calcularDiariasSelecionadasTotal();
     }
 
     calcularDiariasSelecionadasTotal() {
         this.totalDiariasSelecionadas = 0;
+
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
            this.totalDiariasSelecionadas += assinatura.diariasSelecionadas;
         });
+
         this.verificarCheckboxDeAcordoDiarias();
         this.calcularTotalAssinaturasSelecionadas();
     }
@@ -244,7 +243,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     verificarCheckboxDeAcordoDiarias() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
 
-        if(this.pontosSuficientesReserva){
+        if(this.valorSuficienteReserva){
             checkbox.disabled = false;
         } else {
             checkbox.checked = false;
@@ -299,7 +298,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
     }
 
     verificarQtdDiariasSelecionadasPorAssinatura(diariasSelecionadas, diariasDisponiveis, idBotaoSomar) {
-        if(diariasSelecionadas == diariasDisponiveis) {
+        if (diariasSelecionadas == diariasDisponiveis) {
             const botao = this.template.querySelector(`[data-id="${idBotaoSomar}"]`);
             botao.disabled = true;
             let iconeBotao = botao.firstChild;
@@ -310,13 +309,12 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
 
     inserirDatasFormatadasEmPtBr() {
         try {
-            this.pontostotaisquartosselecionadosformatado = this.diferencaPontuacao.toLocaleString('pt-BR');
             this.dataDeCheckIn = this.checkin;
             this.dataDeCheckOut = this.checkout;
             this.checkout = this.formatarData(this.checkout);
             this.checkin = this.formatarData(this.checkin);
         } catch (erro) {
-            console.error('erro 263 ', erro);
+            console.error(JSON.stringify(erro));
             toastErro("Erro inesperado", this, erro);
         }
     }
@@ -333,12 +331,12 @@ export default class TelaAlterarReservaPontuacao extends LightningElement
 
     buscarDiariasNecessariasAoIniciar(){
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
-            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaPontuacao - this.pontosEquivalentesTotais)/assinatura.pontosEquivalentes);
-            if(assinatura.totalDiariasNecessarias < 0){
+            assinatura.valorProdutoConsumido = 0;
+
+            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaValorReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
+            if (assinatura.totalDiariasNecessarias < 0) {
                 assinatura.totalDiariasNecessarias = 0;
             }
-        });   
-            
+        });         
     } 
-
 }
