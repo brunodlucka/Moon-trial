@@ -1,0 +1,54 @@
+.custom-card {
+    padding-bottom: 10px;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border-color: 1, #c9c9c9;
+    border-radius: 0.25rem;
+    border: var(
+            --slds-c-card-sizing-border,
+            var(--sds-c-card-sizing-border, 1px)
+        )
+        solid
+        var(
+            --slds-c-card-color-border,
+            var(
+                --sds-c-card-color-border,
+                var(--slds-g-color-border-base-1, #c9c9c9)
+            )
+        );
+}
+
+.parent-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.component-bottom-header {
+    padding-top: 35px;
+    padding-bottom: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.component-top-header {
+    padding-bottom: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.slds-form-element__label {
+    white-space: nowrap;
+    margin-right: 10px;
+}
+
+.slds-form-element__static {
+    margin-top: 5px;
+    text-align: right;
+}
+
+.valoresPositivos {
+    color: blue;
+}
+
+.valoresNegativos {
+    color: red;
+}

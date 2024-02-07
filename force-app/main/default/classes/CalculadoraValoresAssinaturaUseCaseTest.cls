@@ -6,25 +6,32 @@ public class CalculadoraValoresAssinaturaUseCaseTest extends CalculadoraValoresA
     @TestSetup
     static void makeData(){
         Account conta = TestUtils.criarConta(true);
+        
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        
         Id bookPadraoId = Test.getStandardPricebookId();
+        
         Contract contratoFilho = TestUtils.criarContratoFilho(true, conta, contratoPai, bookPadraoId);
+       
         Product2 produto = TestUtils.criarProdutoBasicoDuplo();
         insert produto;
+       
         PricebookEntry pricebookEntry = TestUtils.criarPricebookEntry(bookPadraoId, produto, 200);
         insert pricebookEntry;
-        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho);
-
+        
         Opportunity oportunidade = TestUtils.criarOportunidade(conta, FORMA_DE_PAGAMENTO, true);
         SBQQ__Quote__c cotacao = TestUtils.criarCotacaoComPricebookId(oportunidade, bookPadraoId, true);
         
         SBQQ__QuoteLine__c linhaCotacao = TestUtils.criarLinhaDeCotacao(cotacao, produto, pricebookEntry, DIARIAS);
         insert linhaCotacao;
-
+        
+        SBQQ__Subscription__c assinatura = TestUtils.criarAssinatura(true, conta, produto, contratoFilho);
+        
         Empresa__c empresa = new Empresa__c();
         empresa.Name = 'PercentualMultaNaoCompensatoria';
         empresa.Valor__c = '0.3';
         insert empresa;
+        
     }
 
     @isTest

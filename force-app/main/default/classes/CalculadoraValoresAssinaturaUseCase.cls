@@ -8,7 +8,7 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
     protected SBQQ__Subscription__c assinatura;
     protected Integer diariasAlteradas;
     protected Resultado resultado {get; protected set;}
-
+    protected AssinaturaVindiCallout.ProductItem productItem;
     protected FaturaVindiCallout faturaCallOut;
     protected SubscriptionRepository subscriptionRepo;
 
@@ -43,6 +43,22 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
 
     protected virtual void calcularNovaMensalidadeTotal() {}
 
+    protected void calcularValorTotal(){
+        Decimal descontoTotal = this.productItem.calcularDescontoTotalAssinatura();
+        Decimal valorMensalDiaria = valorMensalDiaria();
+        Integer ciclosRestantes = this.productItem.cycles - this.productItem.uses;
+        this.resultado.valorTotal = diariasContratadas() * valorMensalDiaria * ciclosRestantes - descontoTotal;
+    }
+
+    protected void calcularValorMensal(){
+        Decimal descontoMensal = this.productItem.calcularDescontoMensalAssinatura();
+        Decimal valorMensalDiaria = this.productItem.pricing_schema.price;
+        this.resultado.valorMensal = (diariasContratadas() * valorMensalDiaria) - descontoMensal;
+    }
+
+    protected Decimal valorMensalDiaria(){
+        return this.productItem.pricing_schema.price;
+    }
     protected void calcularNovoValorTotal() {
         this.resultado.novoValorTotal = this.resultado.novaMensalidade * (this.resultado.totalCiclos - this.resultado.cicloAtual);
     }
@@ -54,7 +70,13 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         antes da data que estava definida anteriormente na constante (14/01/2023) */
         String dataEmissao = cancelamentoDeLegado() ? DATA_ANTERIOR_CARGA_LEGADO : this.assinatura.CreatedDate.format().substringBefore(' ');
         String assinaturaVindiId = this.assinatura.SBQQ__Account__r.Id_Assinatura_Vindi__c;
-        return this.faturaCallOut.consultarFaturasPagas(assinaturaVindiId, dataEmissao);
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaVindiId });
+        
+        if (String.isNotEmpty(dataEmissao)) { 
+            consultaUrl += String.format('+AND+created_at%3E={0}', new String[] { dataEmissao }); 
+        }
+        
+        return this.faturaCallOut.consultarFaturasVindi(consultaUrl);
     }
 
     protected void verificarPagamentoDaAssinatura(FaturaVindiCallout.BillResponse billResponse) {
@@ -116,10 +138,13 @@ public virtual class CalculadoraValoresAssinaturaUseCase {
         public Decimal multaNaoCompensatoria {get;set;}
         public Decimal multaPermanenciaMinima {get;set;}
         public Decimal credito {get;set;}
+        public Decimal valorTotal {get;set;}
+        public Decimal valorMensal {get;set;}
         public Decimal novaMensalidade {get;set;}
         public Decimal novoValorTotal {get;set;}
         public Integer totalCiclos {get; set;}
         public Integer cicloAtual {get; set;}
+        public Boolean possuifaturasEmAberto {get; set;}
         
         //específico downgrade e upgrade
         public Decimal novaMensalidadePlanoAtual {get;set;}

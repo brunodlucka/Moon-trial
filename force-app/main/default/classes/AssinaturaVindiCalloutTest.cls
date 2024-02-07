@@ -246,13 +246,17 @@ global class AssinaturaVindiCalloutTest {
 		Test.stopTest();
 
         AssinaturaVindiCallout.ProductItem productItem1 = response.subscription.obterProduto(response.subscription.product_items.get(1).product.id);
-        Decimal valorDesconto1 = productItem1.valorTotalDesconto();
+        Decimal valorDesconto1 = productItem1.calcularDescontoMensalAssinatura();
+        Decimal valorTotalDesconto1 = productItem1.calcularDescontoTotalAssinatura();
         
         AssinaturaVindiCallout.ProductItem productItem2 = response.subscription.obterProduto(response.subscription.product_items.get(2).product.id);
-        Decimal valorDesconto2 = productItem2.valorTotalDesconto();
-        
+        Decimal valorDesconto2 = productItem2.calcularDescontoMensalAssinatura();
+        Decimal valorTotalDesconto2 = productItem2.calcularDescontoTotalAssinatura();
+    
         System.assertEquals(60, valorDesconto1);
+        System.assertEquals(540, valorTotalDesconto1);
         System.assertEquals(430.56, valorDesconto2);
+        System.assertEquals(3875.04, valorTotalDesconto2);
     }
     
     @isTest
@@ -342,7 +346,6 @@ global class AssinaturaVindiCalloutTest {
     @isTest
     static void obterProductItemsTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetProductItemSubscriptionResource');
         mock.setHeader('Total', '100');
