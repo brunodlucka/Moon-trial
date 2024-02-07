@@ -5,6 +5,10 @@
 		<name>AssignmentRule</name>
 	</types>
 	<types>
+		<members>Administracao_de_Assuntos__c.Fila__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
 		<members>Fila_Suporte_de_Vendas</members>
 		<name>Queue</name>
 	</types>

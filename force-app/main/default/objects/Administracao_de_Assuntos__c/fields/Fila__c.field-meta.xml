@@ -65,6 +65,11 @@
                 <default>false</default>
                 <label>Suporte ao Cliente</label>
             </value>
+            <value>
+                <fullName>Suporte de Vendas</fullName>
+                <default>false</default>
+                <label>Suporte de Vendas</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
