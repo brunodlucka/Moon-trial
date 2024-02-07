@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Tarefa_Padrao</members>
-		<name>FlexiPage</name>
+		<members>Case.Regra de Atribuição de Casos Montreal</members>
+		<name>AssignmentRule</name>
 	</types>
 	<types>
-		<members>Task-Layout de página - Tarefa - Gestão</members>
-		<members>Task-Layout de página - Tarefa - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Task.Impedir_edicao_de_campos</members>
-		<name>ValidationRule</name>
+		<members>Fila_Suporte_de_Vendas</members>
+		<name>Queue</name>
 	</types>
 	<version>58.0</version>
 </Package>
