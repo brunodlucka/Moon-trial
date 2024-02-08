@@ -95,4 +95,10 @@ public class CartaDeCreditoRepository extends AbstractRepository {
             FROM Carta_de_Credito__c WHERE Id IN :ids
         ];
     }
+
+    public List<AggregateResult> obterValorTotalCartaDeCreditoPorAssinatura(Id assinaturaId) {
+        return [SELECT SUM(Valor_inicial__c) valorTotal FROM Carta_de_Credito__c 
+                WHERE Caso__c != null AND Caso__r.Assinatura__c =: assinaturaId
+                AND Caso__r.Status =: CasePickListsValues.FINALIZADO];
+    }
 }
