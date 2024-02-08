@@ -203,8 +203,9 @@ export default class PaginaAceite extends LightningElement {
     }
 
     alterarTipoPagamentoHandle(event) {
-        this.planoPagamentoEscolhido = event.detail.value;
         
+        this.planoPagamentoEscolhido = event.target.value;
+
         if (this.planoPagamentoEscolhido.includes(CARTAO_CREDITO)) {
             this.mostrarTelaPagamentoCartao = true;
             this.mostrarTelaPagamentoDebito = false;
