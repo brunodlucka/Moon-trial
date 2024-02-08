@@ -328,14 +328,22 @@ public without sharing class AlterarDataReservaUseCase {
 
         public void converterDa(AlterarReservaOmnibeesUseCase.Output resposta) {
             this.msgErro = resposta.msgErro;
-            if(String.isBlank(msgErro)) {
+            if (String.isBlank(msgErro)) {
                 this.roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomStays());
                 this.roomRatesGetAvail = mapearRoomRates(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
 
                 this.valorTotalReserva = 0;
                 for (OmnibeesData.RoomRate rr : this.quartosDisponiveis) {
-                    this.valorTotalReserva += rr.getTotalAfterTax();
+                    Decimal fatorCambio = 1;
+            
+                    if (rr.obterCurrencyCode() != null) {	
+                        fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(rr.obterCurrencyCode())).Cambio__c;
+                    }
+    
+                    if (rr.getTotalAfterTax() != null) {
+                        this.valorTotalReserva += rr.getTotalAfterTax() * fatorCambio;
+                    }
                 }
             }
         }
