@@ -1,25 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlterarDataReservaController</members>
-		<members>AlterarDataReservaControllerTest</members>
-		<members>AlterarDataReservaUseCase</members>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
+		<members>AplicarDescontoAssinaturaVindiUCaseTest</members>
+		<members>AplicarDescontoAssinaturaVindiUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>msgAlterarReservaPontuacaoMenor</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>modalAlterarReservaEditarData</members>
-		<members>modalAlterarReservaEditarDataMensagem</members>
-		<members>telaAlterarReservaPontuacao</members>
-		<members>telaConsultaDetalhesReserva</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
