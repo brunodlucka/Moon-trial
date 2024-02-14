@@ -19,6 +19,7 @@ import telaAlterarReservaPontuacaoPontosInsuficientes from'@salesforce/label/c.t
 import telaAlterarReservaPontuacaoPontosSuficientes from'@salesforce/label/c.telaAlterarReservaPontuacaoPontosSuficientes'; 
 import botaoAlterarReservaDatas from'@salesforce/label/c.botaoAlterarReservaDatas'; 
 import telaDeAlterarReservaTabelaColunaDiariasNecessarias from'@salesforce/label/c.telaDeAlterarReservaTabelaColunaDiariasNecessarias';
+import msgAguardeCarregarSpinner from '@salesforce/label/c.msgAguardeCarregarSpinner';
 
  
 import FORM_FACTOR from '@salesforce/client/formFactor';
@@ -72,7 +73,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
         telaDeResgateDiariasMensagemEstouDeAcordo, telaDeResgateDiariasPalavraDiarias, 
         telaDeResgateDiariasMensagemMinhaAssinatura, telaDeResgateDiariasMensagemPontosTotais,
         telaAlterarReservaPontuacaoPontosInsuficientes, telaAlterarReservaPontuacaoPontosSuficientes,
-        botaoAlterarReservaDatas, telaDeAlterarReservaTabelaColunaDiariasNecessarias
+        botaoAlterarReservaDatas, telaDeAlterarReservaTabelaColunaDiariasNecessarias, msgAguardeCarregarSpinner
     };
 
     get isMobile() {
@@ -122,7 +123,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
     async obterAssinaturasAtivas() {
         this.loadSpinner = true;
 
-        await obterAssinaturasAtivas({ idConta: this.informacoesDaReserva.idConta, checkin: this.checkin })
+        await obterAssinaturasAtivas({ idConta: this.informacoesDaReserva.idConta, checkin: this.checkin, idResgate: this.resgate.Id })
         .then(result => {
             this.assinaturasAtivasDTO = result;
         }).catch(error => {
@@ -162,9 +163,9 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
         this.calcularValorConsumidoPorAssinatura(assinatura, assinaturaIndex, isSoma, event);
 
         this.assinaturasAtivasDTO.listaAssinaturas.forEach((assinatura, assinaturaIndex) => {
-            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaValorReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
+            assinatura.totalDiariasNecessarias = Math.ceil((this.valorTotalReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
 
-            if(assinatura.totalDiariasNecessarias < 0){
+            if (assinatura.totalDiariasNecessarias < 0) {
                 assinatura.totalDiariasNecessarias = 0;
             }
 
@@ -219,7 +220,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
     }
 
     verificarValorConsumidoSuficienteParaReserva() {
-        if (this.valorConsumidoTotal >= this.diferencaValorReserva) {
+        if (this.valorConsumidoTotal >= this.valorTotalReserva) {
             this.valorSuficienteReserva = true;
             this.desabilitarTodosBotoesSomarDiarias();
         }
@@ -334,7 +335,7 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
             assinatura.valorProdutoConsumido = 0;
 
-            assinatura.totalDiariasNecessarias = Math.ceil((this.diferencaValorReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
+            assinatura.totalDiariasNecessarias = Math.ceil((this.valorTotalReserva - this.valorConsumidoTotal) / assinatura.valorMaximoProduto);
             if (assinatura.totalDiariasNecessarias < 0) {
                 assinatura.totalDiariasNecessarias = 0;
             }

@@ -9,6 +9,8 @@ public without sharing class AlterarDataReservaUseCase {
     private ResgateRepository resgateRepo;
     private Resgate__c resgate;
     private ItemdeResgateRepository itemResgateRepo;
+    private SubscriptionRepository subRepo;
+    private ContratoPaiRepository contratoPaiRepo;
     Output output;
 
     public AlterarDataReservaUseCase(Resgate__c resgate) {
@@ -22,13 +24,15 @@ public without sharing class AlterarDataReservaUseCase {
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
         this.itemResgateRepo = new ItemdeResgateRepository();
+        this.subRepo = new SubscriptionRepository();
+        this.contratoPaiRepo = new ContratoPaiRepository();
         this.output = new Output();
     }
 
-    private Boolean isCommunity(){return Site.getSiteId() != null;}
+    private Boolean isCommunity() { return Site.getSiteId() != null; }
 
     public Output executarAlteracao(Entrada entrada) {
-        AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase (
+        AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase(
             new DisponibilidadeHoteisOmnibeesCallout(log), 
             new ObterReservaOmnibeesCallout(log), 
             new AlterarReservaOmnibeesCallout(log),
@@ -54,7 +58,7 @@ public without sharing class AlterarDataReservaUseCase {
 
         criarRegistros();
         if (entrada.diferencaValorReserva != 0) {
-            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.ativosDevolvidos, this.resgate.Id, entrada.entradaUseCase.dataDeCheckIn);
+            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.entradaUseCase.dataDeCheckIn);
         }
 
         this.resgate.Check_In__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckIn, horarios.obterHoraDeCheckIn());
@@ -72,6 +76,7 @@ public without sharing class AlterarDataReservaUseCase {
         return output;
     }
 
+    // TODO: mover isso pra classe de teste
     private void configurarCenarioDeTeste() {
         if(Test.isRunningTest()) {
             MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -131,65 +136,49 @@ public without sharing class AlterarDataReservaUseCase {
         }
     }
 
-    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, List<Asset> ativosDevolvidos, Id idDoResgate, Date dateCheckin) {
-        List<Asset> lstAtivos = new List<Asset>();
-        if(ativosDevolvidos == null || ativosDevolvidos.isEmpty()) {
-            Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas, dateCheckin);
+    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, Date dateCheckin) {
+        Map<Id, List<Asset>> subAtivosMap = new Map<Id, List<Asset>>();
+        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(this.resgate.Conta__c);
+        List<SBQQ__Subscription__c> lstAssinaturasAtivas = this.subRepo.obterPorAccountIdCheckinEAtivosReservadosDoResgate(this.resgate.Conta__c, dateCheckin, this.resgate.Id);
 
-            for(SubscriptionOmnibees assinatura : mapaDeListaDeAtivosPorAssinatura.keySet()) {
-                List<Asset> todosAtivosDeUmaAssinatura = mapaDeListaDeAtivosPorAssinatura.get(assinatura);
-                Integer qtdDiariasUtilizadasDeUmaAssinatura = assinatura.diariasSelecionadas;
-                Integer ativosAdicionados = 0;
-                for(Asset ativo : todosAtivosDeUmaAssinatura) {
-                    if(ativosAdicionados < qtdDiariasUtilizadasDeUmaAssinatura) {
-                        ativo.Status = AssetPickListsValues.RESERVADO;
-                        ativo.Resgate__c = idDoResgate;
-                        ativo.Data_de_Utilizacao__c = Date.today();
-                        lstAtivos.add(ativo);
-                        ativosAdicionados++;
-                    }
+        // realiza rollback dos ativos reservados no resgate alterado
+        for (SBQQ__Subscription__c subItem : lstAssinaturasAtivas) {
+            for (Asset ativoSub : subItem.SBQQ__CoveredAssets__r) {
+                if (ativoSub.Status == AssetPickListsValues.RESERVADO) {
+                    ativoSub.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                    ativoSub.Data_de_Utilizacao__c = null;
+                    ativoSub.Resgate__c = null;
                 }
             }
-        } 
-        else {
-            for(Asset ativo: ativosDevolvidos) {
-                ativo.Status = AssetPickListsValues.DISPONIVEL;
-                ativo.Data_de_Utilizacao__c = null;
-                ativo.Resgate__c = null;
-                lstAtivos.add(ativo);
+
+            subAtivosMap.put(subItem.Id, subItem.SBQQ__CoveredAssets__r);
+        }
+
+        // realiza o consumo dos ativos de assinaturas com diarias selecionadas
+        for (SubscriptionOmnibees subSelecionadaFront : mapAssinaturasAtivas.values()) {
+            Integer diariasConsumidas = 0;
+            if (subSelecionadaFront.diariasSelecionadas > 0) {
+                List<Asset> ativosRelacionados = subAtivosMap.get(subSelecionadaFront.idDaAssinatura);
+                for (Asset ativoConsumido : ativosRelacionados) {
+                    ativoConsumido.Status = AssetPickListsValues.RESERVADO;
+                    ativoConsumido.Resgate__c = this.resgate.Id;
+                    ativoConsumido.Data_de_Utilizacao__c = Date.today();
+
+                    diariasConsumidas++;
+                    if (subSelecionadaFront.diariasSelecionadas == diariasConsumidas) { break; }
+                }
+
+                subAtivosMap.put(subSelecionadaFront.idDaAssinatura, ativosRelacionados);
             }
         }
 
-        this.assetRepo.atualizar(lstAtivos);
-    }
-
-    private Map<SubscriptionOmnibees, List<Asset>> montarMapaDeListaDeAtivosPorAssinatura(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, Date dateCheckout) {
-        List<Asset> ativosDisponiveisDasAssinaturas = this.assetRepo.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet(), dateCheckout);
-
-        Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = new Map<SubscriptionOmnibees, List<Asset>>();
-
-        for(Asset ativo : ativosDisponiveisDasAssinaturas) {
-            SubscriptionOmnibees sub = obterAssinaturaDoAtivo(ativo, mapAssinaturasAtivas.values());
-            if(mapaDeListaDeAtivosPorAssinatura.containsKey(sub)) {
-                mapaDeListaDeAtivosPorAssinatura.get(sub).add(ativo);
-            }
-            else {
-                mapaDeListaDeAtivosPorAssinatura.put(sub, new List<Asset>{ativo});
-            }
+        // transforma o map de ativos por assinatura em uma lista de ativos para atualização DML
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+        for (List<Asset> listAtivos : subAtivosMap.values()) {
+            ativosParaAtualizar.addAll(listAtivos);
         }
 
-        return mapaDeListaDeAtivosPorAssinatura;
-    }
-    
-    private SubscriptionOmnibees obterAssinaturaDoAtivo(Asset asset, List<SubscriptionOmnibees> assinaturas) {
-        SubscriptionOmnibees assinaturaReturn;
-        for(SubscriptionOmnibees assinatura : assinaturas) {
-            if(assinatura.idDaAssinatura == asset.SBQQ__CurrentSubscription__c) {
-                assinaturaReturn = assinatura;
-                break;
-            }
-        }
-        return assinaturaReturn;
+        this.assetRepo.atualizar(ativosParaAtualizar);
     }
 
     private Protocolo__c criarProtocolo(Account conta, Contact contato) {
@@ -235,19 +224,16 @@ public without sharing class AlterarDataReservaUseCase {
 
         this.output.converterDa(alterarReserva.alteracaoDisponivel(entrada.entradaUseCase));
 
-        if(String.isBlank(output.msgErro)) {
-            if(this.output.quartosDisponiveis.size() != output.roomRatesGetBooking.size()) {
+        if (String.isBlank(output.msgErro)) {
+            if(this.output.quartosDisponiveis.size() != this.output.roomRatesGetBooking.size()) {
                 this.output.msgErro = Label.msgAlterarReservaQuartoIndisponivel;
             }
             else {
-                if (this.output?.valorTotalReserva == null || this.output.valorTotalReserva == 0 || resgate.Valor__c == null || resgate.Valor__c == 0) {
+                if (this.output?.valorTotalReserva == null || this.output.valorTotalReserva == 0 || this.resgate.Valor__c == null || this.resgate.Valor__c == 0) {
                     throw new GenericException('Não foi possível obter os valores da reserva');
                 }
 
-                this.output.diferencaValorReserva = this.output.valorTotalReserva - resgate.Valor__c;
-                Boolean isGreaterThanOrEqualZero = (this.output.diferencaValorReserva >= 0);
-                this.output.ativosDevolvidos = diariasASeremDevolvidas(this.output.diferencaValorReserva, isGreaterThanOrEqualZero);
-                this.output.msgAlteracao = validarDiferencaValorReserva(this.output.diferencaValorReserva, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
+                this.output.diferencaValorReserva = this.output.valorTotalReserva - this.resgate.Valor__c;
             }
         }
 
@@ -256,64 +242,13 @@ public without sharing class AlterarDataReservaUseCase {
         return this.output;
     }
 
-    private static Integer obterQuantidadeDeDias(DateTime dataHoraEntrada, DateTime dataHoraSaida) {
-        Date dataEntrada = dateTimeForDate(datahoraEntrada);
-        Date dataSaida = dateTimeForDate(datahoraSaida);
-        return dataEntrada.daysBetween(dataSaida);
-    }
-
-    private static Date dateTimeForDate(Datetime datahora) {
-        return Date.newInstance(datahora.year(), datahora.month(), datahora.day());
-    }
-
-    private List<Asset> diariasASeremDevolvidas(Decimal diferencaValorReserva, Boolean isNOKToRun) {
-        List<Asset> ativos = new List<Asset>();
-        if (isNOKToRun) {
-            return ativos;
-        }
-
-        Set<String> setIds = new Set<String> { this.resgate.Id };
-        Set<String> setStatus = new Set<String> { AssetPickListsValues.RESERVADO };
-
-        Decimal valorAtivos = 0;
-        List<Asset> ativosReservados = this.assetRepo.obterAtivosReservadosOrdenadosPorOrdemDeClassificacao(setIds, setStatus);
-
-        Decimal diferencaValorReservaAbsoluto = Math.abs(diferencaValorReserva);
-
-        for (Asset ativo : ativosReservados) {
-            if (diferencaValorReservaAbsoluto > valorAtivos) {
-                valorAtivos += ativo.Valor_de_resgate__c;
-                ativos.add(ativo);
-                continue;
-            }
-            break;
-        }
-
-        return ativos;
-    }
-
-    private static String validarDiferencaValorReserva(Decimal diferencaValorReserva, Boolean isGreaterThanOrEqualZero, Integer qtdDiariasDevolvidas) {
-        String msgRetorno;
-
-        if (!isGreaterThanOrEqualZero && diferencaValorReserva != 0) {
-            msgRetorno = String.format(Label.msgAlterarReservaPontuacaoMenor, 
-                        new List<String>{String.valueOf(Math.abs(diferencaValorReserva)), String.valueOf(qtdDiariasDevolvidas)});
-        } else if (diferencaValorReserva == 0) {
-            msgRetorno = Label.msgAlterarReservaPontuacaoIgual;
-        }
-
-        return msgRetorno;
-    }
-
     public class Entrada {
         public AlterarReservaOmnibeesUseCase.Entrada entradaUseCase {get; set;}
         public Decimal diferencaValorReserva                        {get; set;}
-        public List<Asset> ativosDevolvidos                         {get; set;}
         public Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas    {get; set;}
     }
 
     public class Output {
-        public String msgAlteracao                                    {get; set;}
         public String msgErro                                         {get; set;}
         public Decimal valorTotalReserva                              {get; set;}
         public Decimal diferencaValorReserva                          {get; set;}

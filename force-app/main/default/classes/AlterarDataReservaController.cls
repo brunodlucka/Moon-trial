@@ -25,7 +25,6 @@ public without sharing class AlterarDataReservaController {
             AlterarDataReservaUseCase.Entrada entradaData = new AlterarDataReservaUseCase.Entrada();
             entradaData.entradaUseCase = entradaUseCase;
             entradaData.diferencaValorReserva = entrada.diferencaValorReserva;
-            entradaData.ativosDevolvidos = entrada.ativosDevolvidos;
             entradaData.mapAssinaturasAtivas = converterAssinaturasAtivas(entrada.listaAssinaturas);
 
             AlterarDataReservaUseCase alterarData = new AlterarDataReservaUseCase(entrada.resgate);
@@ -150,12 +149,12 @@ public without sharing class AlterarDataReservaController {
 
     
     @AuraEnabled
-    public static SaidaDTO obterAssinaturasAtivas(String idConta, Datetime checkin) {
+    public static SaidaDTO obterAssinaturasAtivas(String idConta, Datetime checkin, String idResgate) {
         SaidaDTO saida = new SaidaDTO();          
         
         try {
             Date checkinDate = checkin.date();
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdECheckin(idConta, checkinDate);
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(idConta, checkinDate, idResgate);
             saida.converterAssinaturaDTO(listaAssinaturasAtivas);
             return saida;
         } catch (Exception e) {
@@ -193,17 +192,14 @@ public without sharing class AlterarDataReservaController {
         @AuraEnabled public String numeroDoQuarto                               {get; set;}
         @AuraEnabled public List<Hospede__c> hospedes                           {get; set;}
         @AuraEnabled public Decimal diferencaValorReserva                       {get; set;}
-        @AuraEnabled public List<Asset> ativosDevolvidos                        {get; set;}
         @AuraEnabled public List<AssinaturaDTO> listaAssinaturas                {get; set;}
     }
 
     public class SaidaDTO {
         @AuraEnabled public Decimal diferencaValorReserva           {get; set;}
         @AuraEnabled public Decimal valorTotalReserva               {get; set;}
-        @AuraEnabled public String msgAlteracao                     {get; set;}
         @AuraEnabled public String msgErro                          {get; set;}
         @AuraEnabled public List<AssinaturaDTO> listaAssinaturas    {get; set;}   
-        @AuraEnabled public List<Asset> ativosDevolvidos            {get; set;}   
         
         public SaidaDTO() {
             this.listaAssinaturas = new List<AssinaturaDTO>();
@@ -213,8 +209,6 @@ public without sharing class AlterarDataReservaController {
             this.msgErro = resposta.msgErro;
             this.diferencaValorReserva = resposta.diferencaValorReserva;
             this.valorTotalReserva = resposta.valorTotalReserva;
-            this.msgAlteracao = resposta.msgAlteracao;
-            this.ativosDevolvidos = resposta.ativosDevolvidos;
         }
 
         public void converterAssinaturaDTO(List<SBQQ__Subscription__c> assinaturasAtivas) {
