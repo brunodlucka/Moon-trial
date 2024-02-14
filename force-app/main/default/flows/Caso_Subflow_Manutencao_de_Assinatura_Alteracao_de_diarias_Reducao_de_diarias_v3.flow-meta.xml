@@ -388,7 +388,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>30/01/2024 - Leonardo Barão
+    <description>14/02/2024 - Flavio Branco
+Ajuste na mensagem sobre debitos pendentes
+
+30/01/2024 - Leonardo Barão
 Inclusão do caminho de aprovação quando a multa não compensatória for isentada.
 
 25/01/2024 - Flavio Branco
@@ -644,20 +647,13 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
         </fields>
         <fields>
             <name>DNC_MensagemPossuiDebitosPendentes</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;﻿Atenção!&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;Identificamos a existência de débitos pendentes no valor de &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 20, 20);&quot;&gt;R$ {!ValorTotalFaturasEmAberto}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt; para este cliente. Portanto, o crédito de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Credito}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;﻿Atenção!&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;&amp;nbsp;Identificamos a existência de débitos pendentes no valor de &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 20, 20);&quot;&gt;R$ {!ValorTotalFaturasEmAberto}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; para este cliente.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
                 <conditions>
                     <leftValueReference>ValorTotalFaturasEmAberto</leftValueReference>
                     <operator>GreaterThan</operator>
-                    <rightValue>
-                        <numberValue>0.0</numberValue>
-                    </rightValue>
-                </conditions>
-                <conditions>
-                    <leftValueReference>CreditoMenosValorTotalFaturasEmAberto</leftValueReference>
-                    <operator>EqualTo</operator>
                     <rightValue>
                         <numberValue>0.0</numberValue>
                     </rightValue>
@@ -665,8 +661,30 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
             </visibilityRule>
         </fields>
         <fields>
-            <name>DNC_MensagemPossuiDebitosPendentes2</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;﻿Atenção!&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;Identificamos a existência de débitos pendentes no valor de &lt;/span&gt;&lt;strong style=&quot;color: rgb(255, 20, 20); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!ValorTotalFaturasEmAberto}&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt; para este cliente. Portanto, o crédito de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Credito}&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas. O restante do valor do crédito &lt;/span&gt;&lt;strong style=&quot;color: rgb(39, 0, 255); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!CreditoMenosValorTotalFaturasEmAberto} &lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;será aplicado como desconto nas mensalidades futuras.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>DNC_MensagemPossuiDebitosPendente2</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Portanto, o crédito de&amp;nbsp;&lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Credito}&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&amp;nbsp;gerado nesta operação de redução de diárias será automaticamente aplicado como desconto nas faturas vencidas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Credito</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DNC_MensagemPossuiDebitosPendentes3</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;O restante do valor do crédito &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(39, 0, 255);&quot;&gt;R$ {!CreditoMenosValorTotalFaturasEmAberto} &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;será aplicado como desconto nas mensalidades futuras.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <visibilityRule>
                 <conditionLogic>and</conditionLogic>
@@ -679,6 +697,13 @@ IF(ISNULL({!MultaPermanenciaMinima}), 0, {!MultaPermanenciaMinima})</expression>
                 </conditions>
                 <conditions>
                     <leftValueReference>CreditoMenosValorTotalFaturasEmAberto</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <numberValue>0.0</numberValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Credito</leftValueReference>
                     <operator>GreaterThan</operator>
                     <rightValue>
                         <numberValue>0.0</numberValue>
