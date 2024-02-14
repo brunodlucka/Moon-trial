@@ -68,8 +68,6 @@
 
             CalculadoraValoresAssinaturaUseCase.Resultado resultado = calculadora.calcular();
 
-            resultado.possuifaturasEmAberto = consultarFaturasEmAberto(assinatura?.SBQQ__Account__r?.Id_Vindi__c);
-
             flowOutputs.converterDo(resultado);
             flowOutputsList.add(flowOutputs);
 
@@ -81,13 +79,6 @@
             log.salvar();
         }
         return flowOutputsList;
-    }
-
-    public static Boolean consultarFaturasEmAberto(String idClienteVindi){
-        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout();
-        faturaVindiCallout.BillResponse billResponse = faturaVindiCallout.consultarFaturasEmAberto(idClienteVindi);
-
-        return billResponse?.bills?.size() > 0;
     }
 
     global class FlowInputs {
@@ -156,10 +147,13 @@
         
         @InvocableVariable (label = 'Valor total' required = true)
         public Decimal valorTotal;
-
+        
         @InvocableVariable (label = 'Saldo devedor' required = false)
         public Decimal saldoDevedor;
-
+        
+        @InvocableVariable (label = 'Valor total faturas em aberto')
+        public Decimal valorTotalFaturasEmAberto;
+        
         // específico downgrade e upgrade
         @InvocableVariable (label = 'Nova mensalidade plano atual')
         public Decimal novaMensalidadePlanoAtual;
@@ -194,8 +188,6 @@
         @InvocableVariable (label = 'Ids das multas em aberto na Vindi')
         public List<String> idsMultasEmAberto;
 
-        @InvocableVariable (label = 'Possui faturas em aberto na Vindi')
-        public Boolean possuifaturasEmAberto;
         // específico cancelamento 
 
         public void converterDo(CalculadoraValoresAssinaturaUseCase.Resultado resultado) {
@@ -207,7 +199,7 @@
             this.novaMensalidade = resultado.novaMensalidade;
             this.novoValorTotal = resultado.novoValorTotal;
             this.saldoDevedor = resultado.saldoDevedor;
-            this.possuifaturasEmAberto = resultado.possuifaturasEmAberto;
+            this.valorTotalFaturasEmAberto = resultado.valorTotalFaturasEmAberto;
             this.valorTotal = resultado.valorTotal;
             this.valorMensal = resultado.valorMensal;
 
