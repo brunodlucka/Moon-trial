@@ -2,8 +2,6 @@ import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';  
 import executarAlteracao from '@salesforce/apex/AlterarDataReservaController.executar';
 import msgAlterarReservaPeriodoDisponibilidade from '@salesforce/label/c.msgAlterarReservaPeriodoDisponibilidade';
-import msgAlterarReservaPontuacaoMaiorSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoMaiorSucesso';
-import msgAlterarReservaPontuacaoMenorSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoMenorSucesso';
 import msgAlterarReservaPontuacaoIgualSucesso from '@salesforce/label/c.msgAlterarReservaPontuacaoIgualSucesso';
 import msgAlterarReservaTituloSucesso from '@salesforce/label/c.msgAlterarReservaTituloSucesso';
 import isCommunity from '@salesforce/apex/AvisoInadimplenciaController.isCommunity';
@@ -15,7 +13,6 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
     @api checkin;
     @api checkout;
     @api diferencaValorReserva;
-    @api ativosDevolvidos;
     @api assinaturasAtivas;
     @api totalDiariasSelecionadas;
     @api iniciarAcaoAlterarReserva;
@@ -100,7 +97,6 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
             hospedes: this.informacoesDaReserva.hospedes,
             resgate: this.informacoesDaReserva.resgate,
             diferencaValorReserva: this.diferencaValorReserva,
-            ativosDevolvidos: this.ativosDevolvidos,
             listaAssinaturas: this.listaAssinaturas
         };
 
@@ -124,12 +120,6 @@ export default class ModalAlterarReservaEditarDataMensagem extends NavigationMix
         else {
             this.msgFinal = msgAlterarReservaPontuacaoIgualSucesso;
             this.tituloFinal = this.formatLabel(msgAlterarReservaTituloSucesso, this.informacoesDaReserva.numeroDaReservaNoResgate); 
-
-            if (this.diferencaValorReserva < 0) {
-                this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMenorSucesso, this.ativosDevolvidos.length);
-            } else if (this.diferencaValorReserva > 0) {
-                this.msgFinal = this.formatLabel(msgAlterarReservaPontuacaoMaiorSucesso, this.totalDiariasSelecionadas);
-            }
         }
     }
 

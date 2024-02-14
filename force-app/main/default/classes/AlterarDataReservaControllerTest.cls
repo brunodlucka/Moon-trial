@@ -124,7 +124,7 @@ public class AlterarDataReservaControllerTest
         Account conta = [SELECT Id FROM Account LIMIT 1]; 
         Test.startTest();
         
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(conta.Id, Date.today());
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(conta.Id, Date.today(), null);
 
         Test.stopTest();
 
@@ -138,10 +138,9 @@ public class AlterarDataReservaControllerTest
         MultiHttpCalloutMock multiStaticMock = multiStaticMockResource();
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
         entrada.diferencaValorReserva = 20000;
-        entrada.ativosDevolvidos = null;
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now(), null);
         System.debug('debug teste: ' + saida);
         System.debug('Debug teste lista: '+ saida.listaAssinaturas);
         entrada.listaAssinaturas = saida.listaAssinaturas;
@@ -161,7 +160,7 @@ public class AlterarDataReservaControllerTest
         AlterarDataReservaController.EntradaDTO entrada = configurarEntrada();
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now(), entrada.resgate.Id);
         saida = AlterarDataReservaController.executar(entrada);
 
         Test.stopTest();
@@ -177,10 +176,9 @@ public class AlterarDataReservaControllerTest
         entrada.diferencaValorReserva = -20000;
 
         Test.startTest();
-        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now());
+        AlterarDataReservaController.SaidaDTO saida = AlterarDataReservaController.obterAssinaturasAtivas(entrada.resgate.Conta__c, DateTime.now(), entrada.resgate.Id);
         entrada.listaAssinaturas = saida.listaAssinaturas;
         entrada.listaAssinaturas[0].diariasSelecionadas = 0;
-        entrada.ativosDevolvidos = new AssetRepository().obterDisponiveisPorAssinatura(new Set<Id>{entrada.listaAssinaturas[0].Id});
 
         saida = AlterarDataReservaController.executar(entrada);
 

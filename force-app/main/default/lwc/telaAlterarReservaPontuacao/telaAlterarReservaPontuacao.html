@@ -1,4 +1,17 @@
 <template>
+    <template if:true={loadSpinner}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
+                    <div class="spinnerHolder">                     
+                        <lightning-spinner alternative-text="Loading" variant="brand" size="small"></lightning-spinner>
+                    </div>  
+                    {labels.msgAguardeCarregarSpinner}
+                </div> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
     <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
         class="slds-p-bottom_x-small" data-id="dados-Reserva">
         <lightning-layout multiple-rows>
@@ -39,6 +52,9 @@
     <br>
     <br>
     <br>
+    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">
+        <b>A sua modificação na reserva resultou em uma alteração nos valores. Por isso, pedimos que selecione novamente as diárias que farão parte da sua reserva.</b>
+    </h2>
     <br>
     <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
         <b>{labels.telaDeResgateDiariasPagamento}</b>

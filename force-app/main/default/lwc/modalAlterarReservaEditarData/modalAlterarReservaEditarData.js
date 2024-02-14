@@ -20,7 +20,6 @@ export default class ModalAlterarReservaEditarData extends LightningElement {
     msgAlteracao;
     valorTotalReserva;
     diferencaValorReserva;
-    ativosDevolvidos;
     showSpinner = false;
     showCloseButton = true;
     
@@ -71,16 +70,15 @@ export default class ModalAlterarReservaEditarData extends LightningElement {
                 } else {
                     this.valorTotalReserva = result.valorTotalReserva;
                     this.diferencaValorReserva = result.diferencaValorReserva;
-                    this.msgAlteracao = result.msgAlteracao;
-                    this.ativosDevolvidos = result.ativosDevolvidos;
-                    
-                    if (!this.msgAlteracao) {
+
+                    if (this.diferencaValorReserva && this.diferencaValorReserva != 0) {
                         this.showCloseButton = true;
                         this.telaAlterarReservaPontuacaoIsOpen = true;
                         this.template.querySelector('[data-id="modalAlterarData"]').classList.add('slds-modal_large');
                     } else {
+                        this.msgAlteracao = 'Não houve diferença de valores na alteração da sua reserva. Deseja prosseguir com a alteração?';
                         this.modalAlterarReservaDataMsgIsOpen = true;
-                    }                       
+                    }
                 }
             }).catch(error => {
                 console.error('erro:', error);
