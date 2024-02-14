@@ -49,6 +49,12 @@ public class AtualizarStageNameOportunidadeUseCase {
 
         for(SBQQ__Quote__c quote : newRecordList) {
             if(quote.SBQQ__Opportunity2__c == null) {return;}
+
+            if (upgradeFeitoPelaComunidade(quote) && cpqTerminouCalculos(quote)) {
+                publicarEventoAprovarCotacao(quote.Id);
+                return;
+            }
+
             Opportunity op = opportunitiesMap.get(quote.SBQQ__Opportunity2__c);
             Account conta = contasMap.get(quote.SBQQ__Account__c);
 
@@ -92,7 +98,9 @@ public class AtualizarStageNameOportunidadeUseCase {
         return 
             opt.Tipo_da_Oportunidade__c == OpportunityPickListsValues.UPGRADE_PLANO 
             && 
-            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA;
+            cotacao.SBQQ__Status__c == QuotePickListsValues.APROVADA
+            && 
+            opt.StageName != OpportunityPickListsValues.FECHADOGANHO && opt.StageName != OpportunityPickListsValues.FECHADOPERDIDO;
     }
     
     public Boolean verificarSeTipoDaOportunidadeEIgualAntecipacaoDeRenovacao(Opportunity opt, SBQQ__Quote__c cotacao) {
@@ -108,9 +116,7 @@ public class AtualizarStageNameOportunidadeUseCase {
     }
 
     public Boolean dataVigenteDaAnaliseDeCredito(Account conta) {
-        Date dataVencimentoDaAnalise = conta.Data_Ulitma_Analise_Credito__c.addYears(2);
-        Boolean resp = conta.Data_Ulitma_Analise_Credito__c <= dataVencimentoDaAnalise;
-        return conta.Data_Ulitma_Analise_Credito__c <= dataVencimentoDaAnalise;
+        return Date.today() <= conta.Data_Ulitma_Analise_Credito__c.addYears(2);
     }
 
     public Boolean cpqTerminouCalculos(SBQQ__Quote__c quote) {
@@ -132,5 +138,16 @@ public class AtualizarStageNameOportunidadeUseCase {
         op.StageName = OpportunityPickListsValues.ANALISE_CREDITO;
         op.CPF__c = conta.Numero_do_Documento_1__c;
         op.Parecer_do_Analista__c = '';
+    }
+
+    private Boolean upgradeFeitoPelaComunidade(SBQQ__Quote__c quote) {
+        // se for uma cotação do tipo upgrade e o usuário for de integração, não permite executar essa classe.
+        return quote.SBQQ__Type__c == QuotePickListsValues.UPGRADE && UserInfo.getName() == 'Usuário Integração';
+    }
+
+    private void publicarEventoAprovarCotacao(Id cotacaoId) {
+        Aprovar_cotacao_Event__e event = new Aprovar_cotacao_Event__e();
+        event.Cotacao_ID__c = cotacaoId;
+        EventBus.publish(event);
     }
 }

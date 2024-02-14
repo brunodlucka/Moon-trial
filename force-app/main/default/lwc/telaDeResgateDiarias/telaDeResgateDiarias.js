@@ -101,7 +101,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     async obterAssinaturasAtivas() {
-        console.log('checkin' + this.checkin);
         await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
         .then(result =>
         {
@@ -317,7 +316,6 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     handleSectionToggle(event) {
         const openSections = event.detail.openSections;
-        console.log('openSections ' + openSections);
 
         if (openSections.length === 0) {
             this.activeSectionsMessage = 'All sections are closed';

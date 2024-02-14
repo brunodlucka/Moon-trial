@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <decisions>
+        <name>Verifica_tipo_de_manutencao_escolhida</name>
+        <label>Verifica tipo de manutenção escolhida</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Comunidade_Screen_Flow_Upgrade_de_plano</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Upgrade</defaultConnectorLabel>
+        <rules>
+            <name>Adicionar_Diarias</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>VAR_tipoManutencao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ADICIONAR_DIARIAS</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</targetReference>
+            </connector>
+            <label>Adicionar Diárias</label>
+        </rules>
+    </decisions>
+    <description>13/12/2023 - Leonardo Barão
+Fluxo de tela utilizado na comunidade para realização de manutenção de assinatura.</description>
+    <environments>Default</environments>
+    <interviewLabel>Comunidade - Screen Flow - Manutenção de assinatura {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Comunidade - Screen Flow - Manutenção de assinatura</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>telaInicial_ManutencaoAssinatura</name>
+        <label>Tela Inicial - Manutenção de Assinatura</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Verifica_tipo_de_manutencao_escolhida</targetReference>
+        </connector>
+        <fields>
+            <name>lwc_manutencaoAssinatura</name>
+            <extensionName>c:comunidadeManutencaoAssinatura</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>tipoManutencao</name>
+                <value>
+                    <elementReference>VAR_tipoManutencao</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <outputParameters>
+                <assignToReference>VAR_tipoManutencao</assignToReference>
+                <name>tipoManutencao</name>
+            </outputParameters>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>telaInicial_ManutencaoAssinatura</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Comunidade_Screen_Flow_Upgrade_de_plano</name>
+        <label>Comunidade - Screen Flow - Upgrade de plano</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <flowName>Comunidade_Screen_Flow_Upgrade_de_plano</flowName>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</name>
+        <label>Screen Flow - Adição de diárias - Ciclos reduzidos</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <flowName>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</flowName>
+    </subflows>
+    <variables>
+        <name>VAR_tipoManutencao</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

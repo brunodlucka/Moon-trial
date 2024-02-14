@@ -43,7 +43,8 @@ public class AccountRepository extends AbstractRepository {
                                 Retorno_Serasa__c,
                                 Id_SAP__c,
                                 Data_de_Ativacao__c,
-                                Informacoes_complemt_desatualizadas__c
+                                Informacoes_complemt_desatualizadas__c,
+                                Marcacao_De_Reserva_Em_Processamento__c
         FROM Account
         WHERE Id =: accountId];
 

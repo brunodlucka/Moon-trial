@@ -19,6 +19,7 @@ public class LogTipo {
     public static final String TAREFAS_AGENDADAS ='Tarefas Agendadas';
     public static final String ERRO_AO_ENVIAR_EMAIL ='Erro ao Enviar E-mail';
     public static final String ADICAO_DIARIA_COMUNIDADE ='Adição diária comunidade';
+    public static final String UPGRADE_PLANO_COMUNIDADE ='Upgrade plano comunidade';
     public static final String CONSULTA_CLEAR_SALE = 'Consulta Clear Sale';
     public static final String PONTUACAO_RESERVA_OMNIBEES = 'Pontuação da reserva Omnibees';
 }

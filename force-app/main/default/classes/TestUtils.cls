@@ -233,7 +233,7 @@ public without sharing class TestUtils {
 
         SBQQ__Quote__c quote = new SBQQ__Quote__c();
         quote.SBQQ__Opportunity2__c = opp.Id;
-        quote.SBQQ__Account__c = opp.Account.Id;
+        quote.SBQQ__Account__c = opp.AccountId;
         quote.SBQQ__Primary__c = true;//
         quote.SBQQ__SubscriptionTerm__c = 12;
         quote.Forma_de_Pagamento__c = formaDePagamento;
@@ -1177,7 +1177,8 @@ public without sharing class TestUtils {
                         SBQQ__NetAmount__c,
                         SBQQ__Status__c,
                 		SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
-                        Forma_de_Pagamento__c
+                        Forma_de_Pagamento__c,
+                        SBQQ__Type__c
                 FROM SBQQ__Quote__c LIMIT 1];
     }
 
@@ -1284,7 +1285,8 @@ public without sharing class TestUtils {
                         IdVindiFatura__c,
                         Tipo_de_Pendencia__c,
                         Epoch_Vindi_Fatura__c,
-                        Banco__c
+                        Banco__c,
+                        Origem_da_oportunidade__c
                 FROM Opportunity LIMIT 1];
     }
 

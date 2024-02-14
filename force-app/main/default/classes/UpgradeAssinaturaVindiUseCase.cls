@@ -37,7 +37,9 @@ public class UpgradeAssinaturaVindiUseCase {
 
         ProdutoAssinaturaVindiCallout.ProductItemResponse itemResponse = inserirProdutoUpgradeCallout(parametros.linhaNovaCotacao, idAssinaturaVindi, this.parametros.mensalidadePlanoUpgrade);
 
-        inserirDescontoDeCreditoCallout(parametros.linhaNovaCotacao, itemResponse.product_item);
+        if (parametros.credito > 0) {
+            inserirDescontoDeCreditoCallout(parametros.linhaNovaCotacao, itemResponse.product_item);
+        }
 
         SBQQ__Subscription__c assinaturaUpgrade = subscriptionRepo.obterPorId(this.parametros.assinaturaId);
         Contract contrato = contractRepo.obterPor(assinaturaUpgrade.SBQQ__Contract__c);
@@ -55,12 +57,8 @@ public class UpgradeAssinaturaVindiUseCase {
     }
 
     private void vincularProductItemIdNaLinhaCotacao(ProdutoAssinaturaVindiCallout.ProductItemResponse itemResponse, SBQQ__QuoteLine__c linhaCotacaoUpgrade){
-
-        //SBQQ__QuoteLine__c quoteLineItem = new SBQQ__QuoteLine__c();
-        //quoteLineItem.Id = parametros.linhaNovaCotacao.Id;
         linhaCotacaoUpgrade.IdVindiItemAssinatura__c = itemResponse.product_item.id;
         quoteLineRepo.atualizar(linhaCotacaoUpgrade);
-
     }
 
     private void atualizarQuantidadeDoProdutoAtualCallout(SBQQ__Subscription__c assinaturaAntiga, SBQQ__QuoteLine__c quoteLineAtual) {
@@ -121,11 +119,11 @@ public class UpgradeAssinaturaVindiUseCase {
         }
 
         private Decimal calcularValor() {
-            if((linhaNovaCotacao.SBQQ__ListPrice__c/12) * (linhaNovaCotacao.SBQQ__Quantity__c) > (credito/ciclosRestantes())) {
-                return credito/ciclosRestantes();
-            }else{
-                return (linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) / ciclosRestantes();
+            if ((linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) > credito) {
+                return credito / ciclosRestantes();
             }
+
+            return (linhaNovaCotacao.SBQQ__ListPrice__c * linhaNovaCotacao.SBQQ__Quantity__c) / ciclosRestantes();
         }
     }
 }

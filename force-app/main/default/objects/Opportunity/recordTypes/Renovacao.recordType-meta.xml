@@ -30,29 +30,6 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Forma_de_Pagamento__c</picklist>
-        <values>
-            <fullName>BB Realiza</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Boleto</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Cartão de Crédito</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Débito em Conta</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>PIX</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
         <picklist>LeadSource</picklist>
         <values>
             <fullName>RD Station</fullName>
@@ -72,72 +49,49 @@
         </values>
     </picklistValues>
     <picklistValues>
-        <picklist>Parcelamento__c</picklist>
+        <picklist>Motivo_do_Insucesso__c</picklist>
         <values>
-            <fullName>1</fullName>
+            <fullName>Achou caro</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>10</fullName>
+            <fullName>Cancelamento do contrato filho</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>11</fullName>
+            <fullName>Desistência da compra</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>12</fullName>
+            <fullName>Esta oportunidade foi perdida em decorrência da criação de uma oportunidade pelo site%2E</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>2</fullName>
+            <fullName>Falha no processo de upgrade do plano</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>3</fullName>
+            <fullName>Inadimplência</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>4</fullName>
+            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>5</fullName>
+            <fullName>Não possui forma de pagamento válida</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>6</fullName>
+            <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site%2E</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>7</fullName>
+            <fullName>Recusado pelo Analista de Crédito</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>8</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>9</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>Recorrencia__c</picklist>
-        <values>
-            <fullName>Anual - BB Realiza</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Anual - Cartão de crédito</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Anual - PIX</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Mensal</fullName>
+            <fullName>Sem sucesso na sequência de contatos</fullName>
             <default>false</default>
         </values>
     </picklistValues>

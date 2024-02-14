@@ -15,6 +15,7 @@ public class AtualizarStageNameOptUseCaseTest {
         Account conta = TestUtils.criarConta(false);
         conta.Data_Ulitma_Analise_Credito__c = System.Today();
         conta.Limite_de_Credito__c = 15000;
+        conta.Type = AccountPickListsValues.CLIENTE;
         insert conta;
         
         TriggerFlow__c checkBoxTrigger = new TriggerFlow__c();
@@ -28,11 +29,42 @@ public class AtualizarStageNameOptUseCaseTest {
         cotacao.SBQQ__Account__c = conta.Id;
         insert cotacao;
 
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
+        Case caso = TestUtils.criarCaso(true, conta, contato, assunto);
+
         opt.SBQQ__PrimaryQuote__c = cotacao.Id;
         opt.Type = AccountPickListsValues.PROSPECT;
         opt.Bypass_Validacao__c = true;
         opt.StageName = OpportunityPickListsValues.NEGOCIACAO;
         opt.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO_DIARIAS;
+        opt.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
+        opt.Caso_de_Upgrade__c = caso.Id;
+        update opt;
+
+        Product2 produtoAtual = TestUtils.criarProdutoBasicoDuplo();
+        produtoAtual.IdVindi__c = '172758';
+        insert produtoAtual;
+
+        PricebookEntry pbeAntigo = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produtoAtual, 361.68);
+        insert pbeAntigo;
+
+        SBQQ__QuoteLine__c quoteLineAntigo = TestUtils.criarLinhaDeCotacao(cotacao, produtoAtual, pbeAntigo, 7);
+        quoteLineAntigo.IdVindiItemAssinatura__c = '799523';
+        insert quoteLineAntigo;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contratoFilho = TestUtils.criarContratoFilho(false, conta, contratoPai, Test.getStandardPricebookId());
+        contratoFilho.Id_Assinatura_SAP__c =  '999999';
+        insert contratoFilho;
+
+        SBQQ__Subscription__c assinaturaAtual = TestUtils.criarAssinatura(false, conta, produtoAtual, contratoFilho);
+        assinaturaAtual.SBQQ__QuoteLine__c = quoteLineAntigo.Id;
+        assinaturaAtual.SBQQ__OriginalQuoteLine__c = quoteLineAntigo.Id;
+        assinaturaAtual.DiariasUtilizadas__c = 0;
+        insert assinaturaAtual;
+
+        opt.Assinatura_para_Upgrade__c = assinaturaAtual.Id;
         update opt;
 
         Request_Parameters__c request = new Request_Parameters__c ();
@@ -109,15 +141,15 @@ public class AtualizarStageNameOptUseCaseTest {
 
     @isTest
     static void flowUpgradeDePlanosForaDoLimiteDeCredito_DeveEnviarOportunidadeParaAnaliseDeCreditoTest(){
-        List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{TestUtils.obterPrimeiraCotacaoEncontrada()};
-        cotacoes[0].SBQQ__Status__c = QuotePickListsValues.APROVADA;
-        update cotacoes[0];
         Account contaTeste = TestUtils.obterPrimeiraContaEncontrada();
         contaTeste.Limite_de_Credito__c = 50;
         update contaTeste;
         Opportunity oportunidadeTeste = TestUtils.obterPrimeiraOportunidadeEncontrada();
         oportunidadeTeste.Tipo_da_Oportunidade__c = OpportunityPickListsValues.UPGRADE_PLANO;
         update oportunidadeTeste;
+        List<SBQQ__Quote__c> cotacoes = new List<SBQQ__Quote__c>{TestUtils.obterPrimeiraCotacaoEncontrada()};
+        cotacoes[0].SBQQ__Status__c = QuotePickListsValues.APROVADA;
+        update cotacoes[0];
 
         AtualizarStageNameOportunidadeUseCase handler = new AtualizarStageNameOportunidadeUseCase(cotacoes);
 

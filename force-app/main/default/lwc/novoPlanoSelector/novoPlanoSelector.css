@@ -1,0 +1,54 @@
+.divPrincipal {
+    height: 41vh;
+    overflow-y: auto; 
+}
+
+.my-card {
+    cursor: pointer;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+    border-color: 1, #c9c9c9;
+    border-radius: 0.25rem;
+    border: var(--slds-c-card-sizing-border,var(--sds-c-card-sizing-border,1px)) solid var(--slds-c-card-color-border,var(--sds-c-card-color-border,var(--slds-g-color-border-base-1,#c9c9c9)));        
+}
+
+.cardBody {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardBodyItem {
+    flex-shrink: 0;
+    flex-grow: 1;
+    display: grid;
+    justify-content: center;
+}
+
+.titleCard {
+    color: #ea001e;
+}
+
+.cabecalhoCard {
+    background-color: whitesmoke;
+}
+
+.bordaSelecao {
+    border-radius: 0.25rem;
+    border: 3px solid #6495ed;
+}
+
+.rodapeCustom {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.textoAvisoNovoPlano {
+    font-size: initial;
+}
+
+@media only screen and (max-width: 600px) {
+    .divPrincipal {
+        height: 32vh;
+        overflow-y: auto; 
+    }
+}

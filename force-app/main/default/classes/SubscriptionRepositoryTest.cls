@@ -134,5 +134,36 @@ public class SubscriptionRepositoryTest {
         System.assert(assinaturasResposta.isEmpty());
     }
 
-    
+    @isTest 
+    static void obterAssinaturasVigentesPorContaTest() {
+        Account account = TestUtils.obterPrimeiraContaEncontrada();
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterAssinaturasVigentesPorConta(account.Id);
+        System.assert(assinaturas != null);
+    }
+
+    @isTest 
+    static void obterIdsAssinaturasProrrogadasPorContaTest() {
+        Account account = TestUtils.obterPrimeiraContaEncontrada();
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterIdsAssinaturasProrrogadasPorConta(account.Id);
+        System.assert(assinaturas != null);
+    }
+
+    @isTest 
+    static void obterAssinaturasComDiariasVigentesTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        Set<Id> assinaturaIds = new Set<Id> { assinatura.Id };
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterAssinaturasComDiariasVigentes(assinaturaIds);
+        System.assert(assinaturas != null);
+    }
+
+    @isTest
+    static void obterAssinaturaComAtivosExpiradosTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterAssinaturaComAtivosExpirados(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(assinaturas != null);
+    }
 }

@@ -75,7 +75,8 @@ public class SubscriptionRepository extends AbstractRepository {
         CreatedDate,
         SBQQ__OriginalQuoteLine__r.Ciclos_criados_Vindi__c,
         SBQQ__OriginalQuoteLine__r.Ciclos_passado_Legado__c,
-        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c
+        SBQQ__OriginalQuoteLine__r.Ciclos_totais_Legado__c,
+        SBQQ__OriginalQuoteLine__r.SBQQ__Quantity__c
       FROM SBQQ__Subscription__c
       WHERE Id IN :subscriptionIds
       ORDER BY SBQQ__Product__r.Valor_Maximo__c
@@ -504,6 +505,15 @@ public class SubscriptionRepository extends AbstractRepository {
     ];
   }
 
+  public List<SBQQ__Subscription__c> obterPorIdClienteVindi(String idClienteVindi) {
+    return [
+      SELECT Name, 
+      SBQQ__OriginalQuoteLine__r.IdVindiItemAssinatura__c  
+      FROM SBQQ__Subscription__c  
+      WHERE SBQQ__Contract__r.Account.Id_Vindi__c =: idClienteVindi
+    ];
+  }
+
   public List<SBQQ__Subscription__c> obterAssinaturasSemParcelasSap() {
     return [
       SELECT
@@ -528,4 +538,86 @@ public class SubscriptionRepository extends AbstractRepository {
       ORDER BY SBQQ__StartDate__c
     ];
   }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasVigentesPorConta(String idConta) {
+        return [SELECT 
+                    Id,
+                    Name,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    DiariasNaoUtilizadas__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                    SBQQ__RenewedDate__c,
+                    (
+                        SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
+                        FROM SBQQ__CoveredAssets__r
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Status__c =: SubscriptionPickListsValues.ATIVO
+                AND SBQQ__RenewedDate__c = null
+                AND SBQQ__Account__c =: idConta];
+    }
+
+    public List<SBQQ__Subscription__c> obterIdsAssinaturasProrrogadasPorConta(String idConta) {
+        return [SELECT 
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c
+                FROM SBQQ__Subscription__c
+                WHERE Status__c =: SubscriptionPickListsValues.ATIVO
+                AND SBQQ__RenewedDate__c = null
+                AND SBQQ__Account__c =: idConta
+                AND SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c != null
+                AND SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__r.Status__c =: SubscriptionPickListsValues.ATIVO];
+    }
+
+    public List<SBQQ__Subscription__c> obterAssinaturasComDiariasVigentes(Set<Id> assinaturaIds) {
+        return [SELECT 
+                    Id,
+                    Name,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    DiariasNaoUtilizadas__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                    SBQQ__RenewedDate__c,
+                    (
+                        SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Data_Validade_Fim__c >= TODAY
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id IN : assinaturaIds];
+    }
+
+    public List<SBQQ__Subscription__c> obterAssinaturaComAtivosExpirados(Id assinaturaId) {
+        return [SELECT 
+                    Id,
+                    Name,
+                    SBQQ__Account__c,
+                    SBQQ__ProductName__c,
+                    SBQQ__Quantity__c,
+                    DiariasNaoUtilizadas__c,
+                    SBQQ__ProductSubscriptionType__c,
+                    SBQQ__SubscriptionType__c,
+                    SBQQ__RenewalQuantity__c,
+                    SBQQ__OriginalQuoteLine__r.SBQQ__RenewedSubscription__c,
+                    SBQQ__RenewedDate__c,
+                    SBQQ__Account__r.Id_SAP__c,
+                    SBQQ__Product__r.IdSAP__c,
+                    SBQQ__Product__r.Categoria_SAP__c,
+                    SBQQ__Contract__r.ID_Assinatura_SAP__c,
+                    SBQQ__Contract__r.ContractNumber,
+                    (
+                        SELECT Id, Name, Status, Data_Validade_Inicio__c, Data_Validade_Fim__c, Valor_liquido_contabil__c
+                        FROM SBQQ__CoveredAssets__r
+                        WHERE Status =: AssetPickListsValues.EXPIRADO
+                        AND Data_Validade_Fim__c < LAST_N_DAYS:5
+                    )
+                FROM SBQQ__Subscription__c
+                WHERE Id =: assinaturaId];
+    }
 }

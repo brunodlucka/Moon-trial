@@ -43,6 +43,10 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
         CartaDeCreditoRepository cartaRepo;
         ResgateRepository resgateRepo;
         ResgateDeCreditoRepository resgateCreditoRepo;
+        UserRepository userRepo;
+        SObjectRepository sobjectRepo;
+
+        private final String ERRO_UPGRADE = 'Não foi possível finalizar o upgrade do seu plano. Tente novamente ou entre em contato com a nossa central de atendimento.';
 
         public RealizarUpgrade(String opportunityId, String idCasoUpgrade) {
             this.assetRepo = new AssetRepository();
@@ -56,6 +60,8 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             this.cartaRepo = new CartaDeCreditoRepository();
             this.resgateRepo = new ResgateRepository();
             this.resgateCreditoRepo = new ResgateDeCreditoRepository();
+            this.userRepo = new UserRepository();
+            this.sobjectRepo = new SObjectRepository();
         }
 
         private void obterObjetos(){
@@ -76,8 +82,15 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
                 this.log.salvar();
             }
             catch (Exception e) {
-                System.debug(e);
-                new Log().excecao(e);
+                // se for uma oportunidade de upgrade de origem Comunidade, notifica o cliente do erro e realiza rollback no SF do que foi criado parcialmente. 
+                if (oportunidadeOrigemComunidade()) {
+                    notificarUsuarioFalhaUpgrade();
+                    rollbackUpgrade();
+                }
+
+                this.log.excecaoSemSalvar(e);
+                this.log.setContaId(this.opportunityUpgrade?.AccountId);
+                this.log.salvar();
             }
         }
 
@@ -215,7 +228,87 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             SBQQ__Subscription__c novoSubscription = criarNovaAssinatura(outputsCalculo);
             cancelarAssetsAssinaturaAntiga();		
             lancarEventoDeAtribuicaoDeCredito(idCasoUpgrade, quoteLineUpgrade, outputsCalculo);
+            atualizarCasoUpgradeComunidade(novoSubscription.Id);
             new AssinaturaParaRenovacaoUseCase(subscriptionAntiga, novoSubscription, opportunityUpgrade).executar();
+        }
+
+        private void atualizarCasoUpgradeComunidade(Id assinaturaGeradaId) {
+            if (this.opportunityUpgrade.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE) {
+                Decimal valorDiariasUtilizadas = this.subscriptionAntiga.DiariasUtilizadas__c * this.subscriptionAntiga.SBQQ__NetPrice__c;
+                
+                Case c = new Case();
+                c.Id = idCasoUpgrade;
+                c.Assinatura_Gerada__c = assinaturaGeradaId;
+                c.Saldo_Final__c = c.Saldo_Final__c != null ? c.Saldo_Final__c + valorDiariasUtilizadas : valorDiariasUtilizadas;               
+                this.caseRepo.atualizar(c);
+            }
+        }
+
+        private void notificarUsuarioFalhaUpgrade() {
+            try {
+                CustomNotificationType notificationType = [SELECT Id FROM CustomNotificationType WHERE DeveloperName = 'Retorno_upgrade_plano'];
+        
+                Messaging.CustomNotification notification = new Messaging.CustomNotification();
+                notification.setTitle('Upgrade de plano');
+                notification.setBody(ERRO_UPGRADE);
+                notification.setNotificationTypeId(notificationType.Id);
+                notification.setTargetId('000000000000000AAA'); // fake ID para o cliente não ser redirecionado para uma página inválida.
+
+                User user = this.userRepo.obterUsuarioPeloIdDaConta(this.opportunityUpgrade.AccountId);
+                notification.send(new Set<String> { user.Id });
+            } catch (Exception ex) {
+                this.log.excecaoSemSalvar(ex);
+                this.log.setContaId(this.opportunityUpgrade?.AccountId);
+                this.log.salvar();
+            }
+        }
+
+        private void rollbackUpgrade() {
+            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(this.opportunityUpgrade?.AccountId);
+            Set<SObject> listaAtualizacoesSalesforce = new Set<SObject>();
+
+            // retorna sub pra ATIVO
+            SBQQ__Subscription__c subAntiga = new SBQQ__Subscription__c();
+            subAntiga.Id = this.subscriptionAntiga?.Id;
+            subAntiga.Status__c = SubscriptionPickListsValues.ATIVO;
+            listaAtualizacoesSalesforce.add(subAntiga);
+
+            // retorna ativos para DISPONIVEL
+            List<String> assetStatus = new List<String> { AssetPickListsValues.CANCELADO_POR_UPGRADE };
+            List<Asset> assetsRetornados =  this.assetRepo.obterPorManutencaoTemporaria((String)subscriptionAntiga.Id, assetStatus, (Integer)quoteLineUpgrade.SBQQ__Quantity__c);
+            List<Asset> assetsParaAtualizacao = new List<Asset>();
+            for (Asset assetParaRollback : assetsRetornados) {
+                Asset ativo = new Asset();
+                ativo.Id = assetParaRollback.Id;
+                ativo.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                assetsParaAtualizacao.add(ativo);
+            }
+
+            if (!assetsParaAtualizacao.isEmpty()) {
+                listaAtualizacoesSalesforce.addAll((List<SObject>) assetsParaAtualizacao);
+            }
+
+            // define a oportunidade criada como FECHADO PERDIDO
+            Opportunity opUp = new Opportunity();
+            opUp.Id = this.opportunityUpgrade.Id;
+            opUp.StageName = OpportunityPickListsValues.FECHADOPERDIDO;
+            opUp.Motivo_do_Insucesso__c = OpportunityPickListsValues.FALHA_PROCESSO_UPGRADE;
+            listaAtualizacoesSalesforce.add(opUp);
+
+            // finaliza o caso de upgrade
+            Case casoUp = new Case();
+            casoUp.Id = this.idCasoUpgrade;
+            casoUp.Description = 'Caso finalizado pois o tempo de execução do processo foi excedido.';
+            casoUp.Status = CasePickListsValues.FINALIZADO;
+            listaAtualizacoesSalesforce.add(casoUp);
+
+            List<SObject> listaOrganizada = new List<SObject> (listaAtualizacoesSalesforce);
+            listaOrganizada.sort();
+            sobjectRepo.atualizar(listaOrganizada);
+        }
+
+        private Boolean oportunidadeOrigemComunidade() {
+            return this.opportunityUpgrade.Origem_da_Oportunidade__c == OpportunityPickListsValues.COMUNIDADE;
         }
 
         private void lancarEventoDeAtribuicaoDeCredito(String casoId, SBQQ__QuoteLine__c quoteLineUpgrade, CalculadoraValoresAssinaturaUseCase.Resultado outputsCalculo) {
