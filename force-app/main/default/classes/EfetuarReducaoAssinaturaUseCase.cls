@@ -250,7 +250,7 @@ public class EfetuarReducaoAssinaturaUseCase {
             inserirProdutoMultaNaAssinatura(assinatura);
         }
 
-        new AplicarDescontoAssinaturaVindiUseCase(assinatura, this.log, this.parametros.credito, this.parametros.novaQuantidadeDiarias(), this.parametros.ciclosRestantes()).executar();
+        new AplicarDescontoAssinaturaVindiUseCase(assinatura, this.log, parametros).executar();
     }
 
     private void atualizarQuantidadeDeProdutos(SBQQ__Subscription__c assinatura) {

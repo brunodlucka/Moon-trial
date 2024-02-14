@@ -80,12 +80,16 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Log log = new Log();
-        Decimal credito = 100;
-        Integer novaQuantidadeDiarias = 1;
-        Integer ciclosRestantes = 2;
+
+        EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
+        parametroProcesso.credito = 100;
+        parametroProcesso.diariasContratadas = 2;
+        parametroProcesso.diariasAlteradas = 1;
+        parametroProcesso.totalCiclos = 3;
+        parametroProcesso.cicloAtual = 1;
 
         Test.startTest();
-        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, credito, novaQuantidadeDiarias, ciclosRestantes);
+        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, parametroProcesso);
         useCase.executar();
         Test.stopTest();
 
@@ -98,12 +102,16 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Log log = new Log();
-        Decimal credito = 296.45;
-        Integer novaQuantidadeDiarias = 1;
-        Integer ciclosRestantes = 2;
+
+        EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
+        parametroProcesso.credito = 296.45;
+        parametroProcesso.diariasContratadas = 2;
+        parametroProcesso.diariasAlteradas = 1;
+        parametroProcesso.totalCiclos = 3;
+        parametroProcesso.cicloAtual = 1;
 
         Test.startTest();
-        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, credito, novaQuantidadeDiarias, ciclosRestantes);
+        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, parametroProcesso);
         useCase.executar();
         Test.stopTest();
 
@@ -116,17 +124,23 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Log log = new Log();
-        Decimal credito = 500;
-        Integer novaQuantidadeDiarias = 1;
-        Integer ciclosRestantes = 2;
+
+        EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
+        Decimal creditoInicial = 500;
+        parametroProcesso.credito = creditoInicial;
+        parametroProcesso.diariasContratadas = 2;
+        parametroProcesso.diariasAlteradas = 1;
+        parametroProcesso.totalCiclos = 3;
+        parametroProcesso.cicloAtual = 1;
+        
 
         Test.startTest();
-        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, credito, novaQuantidadeDiarias, ciclosRestantes);
+        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, parametroProcesso);
         useCase.executar();
         Test.stopTest();
 
         Assert.isTrue(useCase.obterValorCredito() > 0, 'Deve sobrar crédito disponível após abatimento');
-        Assert.isTrue(credito > useCase.obterValorCredito(), 'Deve ter consumido crédito para abatimento');
+        Assert.isTrue(creditoInicial > useCase.obterValorCredito(), 'Deve ter consumido crédito para abatimento');
     }
 
     @isTest
@@ -139,16 +153,21 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
 
         SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
         Log log = new Log();
-        Decimal credito = 100;
-        Integer novaQuantidadeDiarias = 1;
-        Integer ciclosRestantes = 2;
+
+        EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
+        Decimal creditoInicial = 100;
+        parametroProcesso.credito = creditoInicial;
+        parametroProcesso.diariasContratadas = 2;
+        parametroProcesso.diariasAlteradas = 1;
+        parametroProcesso.totalCiclos = 3;
+        parametroProcesso.cicloAtual = 1;
 
         Test.startTest();
-        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, credito, novaQuantidadeDiarias, ciclosRestantes);
+        AplicarDescontoAssinaturaVindiUseCase useCase = new AplicarDescontoAssinaturaVindiUseCase(assinatura, log, parametroProcesso);
         useCase.executar();
         Test.stopTest();
 
-        Assert.areEqual(credito, useCase.obterValorCredito(), 'Não pode ter consumido crédito');
+        Assert.areEqual(creditoInicial, useCase.obterValorCredito(), 'Não pode ter consumido crédito');
         Assert.isTrue(log.logs.size() == 1, 'Deve conter apenas 1 registro de Log armazenado');
     }
 
@@ -158,7 +177,7 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         StaticResourceCalloutMock mockGetBills = new StaticResourceCalloutMock();
         mockGetBills.setStaticResource('GetBillsResource');
         mockGetBills.setStatusCode(200);
-        multiMock.addRequestMock('callout:Vindi/bills?query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mockGetBills);
+        multiMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&per_page=50', mockGetBills);
 
         StaticResourceCalloutMock mockDeleteBill = new StaticResourceCalloutMock();
         mockDeleteBill.setStaticResource('DeleteBillResource');
