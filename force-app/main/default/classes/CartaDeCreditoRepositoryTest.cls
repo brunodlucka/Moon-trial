@@ -85,4 +85,23 @@ public class CartaDeCreditoRepositoryTest {
 
         System.assert(!cartasDeCreditoEncontradas.isEmpty());
     }
+
+    @isTest
+    public static void obterValorTotalDeCartaDeCreditoPorAssinaturaTest() {
+        Account conta = criarConta();
+        insert conta;
+
+        Carta_de_Credito__c cartaDeCredito = criarCartaDeCredito(conta.Id);
+        insert cartaDeCredito;
+
+        SBQQ__Subscription__c sub = new SBQQ__Subscription__c();
+        sub.SBQQ__Quantity__c = 7;
+        insert sub;
+
+        Test.startTest();
+        AggregateResult[] resultQuery = new CartaDeCreditoRepository().obterValorTotalCartaDeCreditoPorAssinatura(sub.Id);
+        Test.stopTest();
+
+        System.assert(resultQuery == null || resultQuery[0].get('valorTotal') == null);
+    }
 }

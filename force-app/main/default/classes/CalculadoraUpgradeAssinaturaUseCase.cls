@@ -1,5 +1,6 @@
 public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssinaturaUseCase {
     Decimal valorProdutoUpgrade;
+    CartaDeCreditoRepository cartaDeCreditoRepo;
 
     public CalculadoraUpgradeAssinaturaUseCase(SBQQ__Subscription__c assinatura, Integer diariasAlteradas, Integer totalCiclos, Integer cicloAtual, Decimal valorProdutoUpgrade) {
         this.assinatura = assinatura;
@@ -11,6 +12,7 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
         this.fatura = new Fatura();
         this.subscriptionRepo = new SubscriptionRepository();
         this.faturaCallOut = new FaturaVindiCallout();
+        this.cartaDeCreditoRepo = new CartaDeCreditoRepository();
 
         atualizaCicloAtualETotalMigracao(assinatura, cicloAtual);
     }
@@ -35,7 +37,13 @@ public class CalculadoraUpgradeAssinaturaUseCase extends CalculadoraValoresAssin
     }
 
     protected override void calcularCredito() {
-        this.resultado.credito = this.fatura.valorPago / this.diariasContratadas() * this.diariasAlteradas;
+        AggregateResult[] resultQuery = this.cartaDeCreditoRepo.obterValorTotalCartaDeCreditoPorAssinatura(this.assinatura.Id);
+        Decimal valorTotalCartaDeCredito = !resultQuery.isEmpty() && resultQuery[0].get('valorTotal') != null ? (Decimal) resultQuery[0].get('valorTotal') : 0;
+        if ((this.fatura.valorPago - valorTotalCartaDeCredito) <= 0) { 
+            this.resultado.credito = 0;
+        } else {
+            this.resultado.credito = (this.fatura.valorPago - valorTotalCartaDeCredito) / this.diariasContratadas() * this.diariasAlteradas;
+        }
     }
 
     private void calcularNovaMensalidadeDoPlanoAtual() {

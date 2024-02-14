@@ -43,4 +43,8 @@ export default class UpgradeAssinaturaDetalhes extends LightningElement {
     get diariasRestantesContratadasDoPlanoAtual() {
         return this.assinaturaSelecionada.SBQQ__Quantity__c - this.assinaturaSelecionada.DiariasNaoUtilizadas__c;
     }
+
+    get quantidadeDiariasRenovacao() {
+        return this.assinaturaSelecionada.SBQQ__RenewalQuantity__c ? this.assinaturaSelecionada.SBQQ__RenewalQuantity__c : this.assinaturaSelecionada.SBQQ__Quantity__c;
+    }
 }
