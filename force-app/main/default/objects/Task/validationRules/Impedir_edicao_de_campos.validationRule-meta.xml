@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Impedir_edicao_de_campos</fullName>
+    <active>true</active>
+    <description>Regra criada para impedir a edição dos campos após a criação de um registro.</description>
+    <errorConditionFormula>AND
+(
+    NOT(ISNEW()),
+    NOT($Profile.Name = &quot;Administrador do sistema&quot;),
+    OR
+    (
+        ISCHANGED(Subject),
+        ISCHANGED(OwnerId),
+        ISCHANGED(Description),
+        ISCHANGED(Conta__c),
+        ISCHANGED(Gravacao__c),
+        ISCHANGED(WhoId)
+    )
+)</errorConditionFormula>
+    <errorMessage>Não é possível editar os campos deste registro.</errorMessage>
+</ValidationRule>
