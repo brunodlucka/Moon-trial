@@ -7,8 +7,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     Log log;
 
     SBQQ__Subscription__c assinatura;
-
-    Decimal credito;
     Integer novaQuantidadeDiarias;
     Integer ciclosRestantes;
 
@@ -19,13 +17,14 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallOut;
     FaturaVindiCallout faturaVindiCallout;
+    EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso;
 
-    public AplicarDescontoAssinaturaVindiUseCase(SBQQ__Subscription__c assinatura, Log log, Decimal credito, Integer novaQuantidadeDiarias, Integer ciclosRestantes) {
+    public AplicarDescontoAssinaturaVindiUseCase(SBQQ__Subscription__c assinatura, Log log, EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso) {
+        this.parametroProcesso = parametroProcesso;
         this.log = log;
         this.assinatura = assinatura;
-        this.credito = credito;
-        this.novaQuantidadeDiarias = novaQuantidadeDiarias;
-        this.ciclosRestantes = ciclosRestantes;
+        this.novaQuantidadeDiarias = parametroProcesso.novaQuantidadeDiarias();
+        this.ciclosRestantes = parametroProcesso.ciclosRestantes();
         this.mapFaturasEmAberto = new Map<String, FaturaVindiCallout.BillExtension>();
         this.mapFaturasValoresReais = new Map<String, Decimal>();
         this.mapFaturasValoresAbatidos = new Map<String, Decimal>();
@@ -113,11 +112,11 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     private void consumirCreditoParaAbatimentoDeFaturas() {
         for (String billId : this.mapFaturasValoresReais.keySet()) {
             Decimal valorRealFatura = this.mapFaturasValoresReais.get(billId);
-            Decimal valorAbatido = this.credito - valorRealFatura <= 0 ? this.credito : valorRealFatura;
-            this.credito -= valorAbatido;
+            Decimal valorAbatido = this.parametroProcesso.credito - valorRealFatura <= 0 ? this.parametroProcesso.credito : valorRealFatura;
+            this.parametroProcesso.credito -= valorAbatido;
 
             if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(billId, valorAbatido); }
-            if (this.credito == 0) { break; }
+            if (this.parametroProcesso.credito == 0) { break; }
         }
 
         System.debug('mapFaturasValoresAbatidos: ' + this.mapFaturasValoresAbatidos);
@@ -160,7 +159,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     }
 
     private Boolean possuiCredito() {
-        return this.credito > 0;
+        return this.parametroProcesso.credito > 0;
     }
 
     private Boolean possuiFaturasEmAberto() {
@@ -191,13 +190,13 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
     @TestVisible
     private Decimal obterValorCredito() {
-        return this.credito;
+        return this.parametroProcesso.credito;
     }
 
     // valor de desconto para as faturas futuras (caso sobre crédito para abatimento das faturas em aberto)
     private Decimal calcularValorDesconto() {
-        if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.credito / this.ciclosRestantes)) {
-            return this.credito / this.ciclosRestantes;
+        if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.parametroProcesso.credito / this.ciclosRestantes)) {
+            return this.parametroProcesso.credito / this.ciclosRestantes;
         }
 
         return (this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * this.novaQuantidadeDiarias;
