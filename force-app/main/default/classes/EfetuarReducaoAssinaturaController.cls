@@ -5,7 +5,7 @@ global class EfetuarReducaoAssinaturaController {
         try {
             FlowInputs input = inputs.get(0);
             EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametros = input.converterPara();
-            new EfetuarReducaoAssinaturaUseCase(parametros).iniciar(); //batatinha
+            new EfetuarReducaoAssinaturaUseCase(parametros).iniciar();
         } 
         catch (Exception e) {
             new Log().excecao(e);
@@ -63,6 +63,7 @@ global class EfetuarReducaoAssinaturaController {
             parametros.novoValorTotal = novoValorTotal;
             parametros.casoId = casoId;
             parametros.tipoReducao = tipoReducao;
+            parametros.processoAprovacao = false;
 
             return parametros;
         }

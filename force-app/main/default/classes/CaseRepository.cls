@@ -49,7 +49,10 @@ public class CaseRepository extends AbstractRepository {
                 Tipo_de_cancelamento__c,
                 Valor_pago_da_assinatura__c,
                 Valor__c,
-                Quant_de_meses_prorrogados__c
+                Quant_de_meses_prorrogados__c,
+                Assinatura__r.SBQQ__Quantity__c,
+                DiariasAlteradas__c,
+                TipoDeManutencao__c
             FROM Case 
             WHERE Id = :idDoCaso
         ];
@@ -63,7 +66,9 @@ public class CaseRepository extends AbstractRepository {
 
     public List<Case> obterPorIds(List<Id> casosIds) {
         return [SELECT Id,
+                        Assinatura__r.id,
                         CaseNumber,
+                        Assinatura__r.SBQQ__Contract__r.id,
                         AccountId,
                         Assinatura__c,
                         Assinatura_Gerada__c,

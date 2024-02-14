@@ -319,6 +319,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             event.Ciclo_Atual__c = outputsCalculo.cicloAtual;
             event.Total_Ciclos__c = outputsCalculo.totalCiclos;
             event.Quantidade__c = quoteLineUpgrade.SBQQ__Quantity__c;
+            event.Reducao__c = false;
             
             Database.SaveResult sr = EventBus.publish(event);    
         }

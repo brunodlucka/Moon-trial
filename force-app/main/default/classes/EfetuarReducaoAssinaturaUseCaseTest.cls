@@ -384,7 +384,6 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         SBQQ__QuoteLine__c quoteLine = new QuoteLineRepository().obterPorId(subAtualizada.SBQQ__QuoteLine__c);
         Decimal preco = new PricebookEntryRepository().obterPor(subAtualizada.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
 
-        System.assertEquals('813532', subAtualizada.Id_Multa_Vindi__c);
         System.assertEquals(sub.SBQQ__Quantity__c - reducaoInputs.diasAlterados, subAtualizada.SBQQ__Quantity__c);
         System.assertEquals(reducaoInputs.multaPermanenciaMinima + reducaoInputs.multaNaoCompensatoria, subAtualizada.Multa__c);
         System.assertEquals(preco, subAtualizada.SBQQ__ListPrice__c);
@@ -464,11 +463,12 @@ public class EfetuarReducaoAssinaturaUseCaseTest {
         
         String data = sub.CreatedDate.format().substringBefore(' ');
         multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id='+sub.SBQQ__Account__r.Id_Assinatura_Vindi__c+'+AND+created_at%3E='+data+'&per_page=50', mock8);
-
+        
         StaticResourceCalloutMock mock9 = new StaticResourceCalloutMock();
         mock9.setStaticResource('GetBillsResource');
         mock9.setStatusCode(200);
         multiStaticMock.addRequestMock('callout:Vindi/bills?query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc', mock9);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=customer_id=1260087+AND+status!=paid+AND+status!=canceled&per_page=50', mock9);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
     }

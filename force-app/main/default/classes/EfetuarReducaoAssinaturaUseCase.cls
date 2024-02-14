@@ -1,7 +1,7 @@
 public class EfetuarReducaoAssinaturaUseCase {
     public static final String CREDITO = 'Crédito';
     public static final String REDUCAO = 'Redução';
-    public static final String REDUCAO_TEMPORARIA = 'Redução temporária';
+    public static final String REDUCAO_TEMPORARIA = 'Temporária';
 
     SubscriptionRepository subscriptionRepo;
     AccountRepository accRepo;
@@ -17,9 +17,6 @@ public class EfetuarReducaoAssinaturaUseCase {
     AssinaturaSAPCallout assinaturaSAPCallout;
     ParametroProcesso parametros;
     Log log;
-    CartaDeCreditoRepository cartaRepo;
-    ResgateRepository resgateRepo;
-    ResgateDeCreditoRepository resgateCreditoRepo;
     TokenSAP token;
 
     public EfetuarReducaoAssinaturaUseCase(ParametroProcesso parametros) {
@@ -37,28 +34,28 @@ public class EfetuarReducaoAssinaturaUseCase {
         this.descontoAssinaturaVindiCallOut = new DescontoAssinaturaVindiCallout(log);
         this.assinaturaSAPCallout = new AssinaturaSAPCallout(log);
         this.caseRepo = new CaseRepository();
-        this.cartaRepo = new CartaDeCreditoRepository();
-        this.resgateRepo = new ResgateRepository();
-        this.resgateCreditoRepo = new ResgateDeCreditoRepository();
         this.token = new TokenSAP(this.log);
     }
 
     public void iniciar() {
         SBQQ__Subscription__c assinatura = subscriptionRepo.obterPorId(this.parametros.assinaturaId);
         SBQQ__QuoteLine__c linhaMulta = new SBQQ__QuoteLine__c();
-                           linhaMulta.SBQQ__Product__c = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA).Id;
+        linhaMulta.SBQQ__Product__c = productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_MULTA).Id;
+
         Contract contrato = contractRepo.obterPor(assinatura.SBQQ__Contract__c);
         realizarOperacoesVindi(assinatura);
         realizarOperacoesSap(assinatura, contrato, linhaMulta);
         realizarOperacoesSalesforce(assinatura, contrato, linhaMulta);
+        this.log.setCasoId(this.parametros.casoId);
+        this.log.setContaId(assinatura?.SBQQ__Account__c);
         this.log.salvar();
     }
 
-    private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta){
+    private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta) {
         try {
             consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
 
-            if(temValorDeMulta()){
+            if (temValorDeMulta()) {
                 montarParametrosEntradaDeGerarParcelaEEnviarParaSAP(contrato, assinatura, linhaMulta);
             }
         } catch (Exception ex) {
@@ -68,27 +65,48 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta) {
-        Case caso = caseRepo.obterPorId(this.parametros.casoId);
         SBQQ__QuoteLine__c linha = criarCotacao(assinatura, linhaMulta);
         permitirAlterarEstruturaDePacote(contrato);
-        atualizarAssinatura(assinatura, linha);
         cancelarAssets();
+        atualizarAssinatura(assinatura, linha);
+        atualizarCasoReducao();
+        lancarEventoDeAtribuicaoDeCredito(assinatura.SBQQ__ListPrice__c);
+    }
 
-        Carta_de_Credito__c cartaCredito = criarCartaDeCredito(caso, assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c);
+    private void atualizarCasoReducao() {
+        Case casoReducao = new Case();
+        casoReducao.Id = this.parametros.casoId;
+        casoReducao.Status = CasePickListsValues.FINALIZADO;
+        casoReducao.Assinatura__c = this.parametros.assinaturaId;
+        casoReducao.Credito__c = this.parametros.credito;
+        casoReducao.Multa_nao_compensatoria__c = this.parametros.multaNaoCompensatoria > 0 ? this.parametros.multaNaoCompensatoria : this.parametros.multaNaoCompensatoriaIsentada;
+        casoReducao.Multa_por_permanencia_minima__c = this.parametros.multaPermanenciaMinima;
+        casoReducao.Saldo_Final__c = this.parametros.novoValorTotal;
+        casoReducao.DiariasAlteradas__c = this.parametros.diariasAlteradas;
+        casoReducao.TipoDeManutencao__c = this.parametros.tipoReducao;
+        update casoReducao;
+    }
 
-        if(cartaCredito.Id != null) {
-            Resgate__c resgate = criarResgate(cartaCredito);
-            criarResgateDeCredito(cartaCredito, resgate, linha, assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c);
-        }
+    private void lancarEventoDeAtribuicaoDeCredito(Decimal precoLista) {
+        Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
+        event.CasoId__c = this.parametros.casoId;
+        event.Credito__c = this.parametros.credito;
+        event.Preco_Lista__c = precoLista;
+        event.Ciclo_Atual__c = this.parametros.cicloAtual;
+        event.Total_Ciclos__c = this.parametros.totalCiclos;
+        event.Quantidade__c = this.parametros.novaQuantidadeDiarias();
+        event.Reducao__c = true;
+        
+        Database.SaveResult sr = EventBus.publish(event);    
     }
 
     // *Alteramos o valor do campo SBQQ__PreserveBundleStructureUponRenewals__c para permitir realizar a atualização da Assinatura
-    private void permitirAlterarEstruturaDePacote(Contract contrato){
+    private void permitirAlterarEstruturaDePacote(Contract contrato) {
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contractRepo.atualizar(contrato);
     }
 
-    private Boolean temValorDeMulta(){
+    private Boolean temValorDeMulta() {
         return this.parametros.multa() > 0;
     }
 
@@ -118,11 +136,10 @@ public class EfetuarReducaoAssinaturaUseCase {
         AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
         List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
 
-        for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()){
-            if(item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c){
+        for (AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()) {
+            if (item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c) {
                 listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(this.parametros.novaQuantidadeDiarias(), item.UnitPrice, item.U_PriceBefDi, item));
-            }
-            else if(item.ItemNo == this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO).IdSAP__c){
+            } else if (item.ItemNo == this.productRepo.obterPorProductCode(ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO).IdSAP__c) {
                 listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(item.PlannedQuantity, this.parametros.multa(), this.parametros.multa(), item));
             }
         }
@@ -138,6 +155,10 @@ public class EfetuarReducaoAssinaturaUseCase {
         Decimal valorTotalLiquidoDaAssinaturaAntesDaAlteracao = assinatura.Valor_Total_Liquido_da_Assinatura__c;
         Decimal preco = new PricebookEntryRepository().obterPor(assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
         List<SBQQ__Subscription__c> assinaturasAtualizar = new List<SBQQ__Subscription__c>();
+
+        if (this.parametros.tipoReducao != REDUCAO_TEMPORARIA) {
+            assinatura.SBQQ__RenewalQuantity__c = this.parametros.novaQuantidadeDiarias();
+        }
 
         assinatura.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
         assinatura.Multa__c = this.parametros.multa();
@@ -157,50 +178,24 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void cancelarAssets() {
-        List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
-        List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, parametros.diariasAlteradas);
+        List<String> assetStatus = new List<String>();
+        
+        // se for uma redução vinda da aprovação, atualiza os ativos com status EM PROCESSAMENTO, se não atualiza os status DISPONIVEL e INDISPONIVEL.
+        if (this.parametros.processoAprovacao) { assetStatus = new List<String> { AssetPickListsValues.EM_PROCESSAMENTO }; }
+        else { assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL }; }
+
+        List<Asset> assets = this.assetRepo.obterPorManutencaoTemporaria(this.parametros.assinaturaId, assetStatus, this.parametros.diariasAlteradas);
+        List<Asset> ativosParaAtualizar = new List<Asset>();
 
         for (Asset asset : assets) {
-            asset.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
-            if (parametros.tipoReducao == REDUCAO_TEMPORARIA) { asset.Manutencao_temporaria__c = true; }
+            Asset ativo = new Asset();
+            ativo.Id = asset.Id;
+            ativo.Status = AssetPickListsValues.CANCELADO_POR_REDUCAO;
+            if (this.parametros.tipoReducao == REDUCAO_TEMPORARIA) { ativo.Manutencao_temporaria__c = true; }
+            ativosParaAtualizar.add(ativo);
         }
 
-        this.assetRepo.atualizar(assets);
-    }
-
-    private Carta_de_Credito__c criarCartaDeCredito(Case caso, Decimal precoDeListaProduto){
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametrosCartaDeCreditoReducao = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametrosCartaDeCreditoReducao.caso = caso;
-        parametrosCartaDeCreditoReducao.credito = this.parametros.credito;
-        parametrosCartaDeCreditoReducao.precoDeListaProduto = precoDeListaProduto;
-        parametrosCartaDeCreditoReducao.novaQntdContratada = this.parametros.novaQuantidadeDiarias();
-        parametrosCartaDeCreditoReducao.ciclosRestantes = this.parametros.ciclosRestantes();
-
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(parametrosCartaDeCreditoReducao);
-
-        if(carta.Valor_inicial__c != null && carta.Valor_inicial__c >0) {
-            cartaRepo.cadastrar(carta);
-        }
-        return carta;
-    }
-
-    private Resgate__c criarResgate(Carta_de_Credito__c cartaCredito) {
-        Resgate__c resgate = new ResgateFactory().criarResgate(cartaCredito);
-        resgateRepo.cadastrar(resgate);
-        return resgate;
-    }
-
-    private void criarResgateDeCredito(Carta_de_Credito__c cartaCredito, Resgate__c resgate, SBQQ__QuoteLine__c linhaCotacao, Decimal precoDeListaProduto) {
-        ResgateDeCreditoFactory.ParametrosResgateCredito parametrosResgateCredito = new ResgateDeCreditoFactory.ParametrosResgateCredito();
-        parametrosResgateCredito.cartaCredito = cartaCredito;
-        parametrosResgateCredito.resgate = resgate;
-        parametrosResgateCredito.precoDeListaProduto = precoDeListaProduto;
-        parametrosResgateCredito.novaQntdContratada = (Integer)linhaCotacao.SBQQ__Quantity__c;
-        parametrosResgateCredito.cicloAtual = this.parametros.cicloAtual;
-        parametrosResgateCredito.totalCiclos = this.parametros.totalCiclos;
-
-        Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCredito(parametrosResgateCredito);
-        resgateCreditoRepo.cadastrar(resgateCredito);
+        this.assetRepo.atualizar(ativosParaAtualizar);
     }
 
     private SBQQ__QuoteLine__c criarCotacao(SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta) {
@@ -211,7 +206,9 @@ public class EfetuarReducaoAssinaturaUseCase {
         cotacao.SBQQ__SubscriptionTerm__c = this.parametros.ciclosRestantes();
         cotacao.SBQQ__Type__c = REDUCAO;
         cotacao.SBQQ__Status__c = QuotePickListsValues.APROVADA;
-        quoteRepo.cadastrar(cotacao);
+        this.quoteRepo.cadastrar(cotacao);
+
+        List<SBQQ__QuoteLine__c> linhasDeCotacao = new List<SBQQ__QuoteLine__c>();
 
         SBQQ__QuoteLine__c linha = new SBQQ__QuoteLine__c();
         linha.SBQQ__PricebookEntryId__c = assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c;
@@ -222,29 +219,36 @@ public class EfetuarReducaoAssinaturaUseCase {
         linha.SBQQ__Number__c = 1;
         linha.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
         linha.SBQQ__AdditionalDiscountAmount__c = this.parametros.credito / this.parametros.novaQuantidadeDiarias();
-        quoteLineRepo.cadastrar(linha);
+        linhasDeCotacao.add(linha);
 
-        linhaMulta.SBQQ__NetPrice__c = this.parametros.multa();
-        linhaMulta.SBQQ__Quote__c = cotacao.Id;
-        linhaMulta.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
-        linhaMulta.SBQQ__Quantity__c = 1;
-        linhaMulta.SBQQ__Number__c = 2;
-        linhaMulta.IdVindiItemAssinatura__c = assinatura.Id_Multa_Vindi__c;
+        if (temValorDeMulta()) {
+            linhaMulta.SBQQ__ListPrice__c = this.parametros.multa();
+            linhaMulta.SBQQ__Quote__c = cotacao.Id;
+            linhaMulta.SBQQ__DefaultSubscriptionTerm__c = this.parametros.ciclosRestantes();
+            linhaMulta.SBQQ__Quantity__c = 1;
+            linhaMulta.SBQQ__Number__c = 2;
+            linhaMulta.IdVindiItemAssinatura__c = assinatura.Id_Multa_Vindi__c;
+    
+            linhasDeCotacao.add(linhaMulta);
+        }
 
-        quoteLineRepo.cadastrar(linhaMulta);
+        this.quoteLineRepo.cadastrar(linhasDeCotacao);
 
         return linha;
     }
 
     private Integer diariasNaoUtilizadas() {
-        List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL};
+        List<String> assetStatus = new List<String> { AssetPickListsValues.DISPONIVEL, AssetPickListsValues.INDISPONIVEL };
         List<Asset> assets = this.assetRepo.obterPor(this.parametros.assinaturaId, assetStatus, parametros.diariasContratadas);
-        return assets.size() - this.parametros.diariasAlteradas;
+        return assets.size();
     }
 
     private void realizarOperacoesVindi(SBQQ__Subscription__c assinatura) {
         atualizarQuantidadeDeProdutos(assinatura);
-        inserirProdutoMultaNaAssinatura(assinatura);
+
+        if (temValorDeMulta()) {
+            inserirProdutoMultaNaAssinatura(assinatura);
+        }
 
         new AplicarDescontoAssinaturaVindiUseCase(assinatura, this.log, this.parametros.credito, this.parametros.novaQuantidadeDiarias(), this.parametros.ciclosRestantes()).executar();
     }
@@ -278,15 +282,17 @@ public class EfetuarReducaoAssinaturaUseCase {
         public String assinaturaId {get; set;}
         public Integer diariasContratadas {get; set;}
         public Integer diariasAlteradas {get; set;}
-        public Decimal multaNaoCompensatoria;
-        public Decimal multaPermanenciaMinima;
-        public Decimal credito;
-        public Integer totalCiclos;
-        public Integer cicloAtual;
-        public Decimal novoValorTotal;
-        public Decimal novaMensalidade;
-        public String casoId;
-        public String tipoReducao;
+        public Decimal multaNaoCompensatoria {get; set;}
+        public Decimal multaNaoCompensatoriaIsentada {get; set;}
+        public Decimal multaPermanenciaMinima {get; set;}
+        public Decimal credito {get; set;}
+        public Integer totalCiclos {get; set;}
+        public Integer cicloAtual {get; set;}
+        public Decimal novoValorTotal {get; set;}
+        public Decimal novaMensalidade {get; set;}
+        public String casoId {get; set;}
+        public String tipoReducao {get; set;}
+        public Boolean processoAprovacao {get; set;}
 
         public Integer novaQuantidadeDiarias(){
             return diariasContratadas - diariasAlteradas;
@@ -301,7 +307,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         }
 
         public Decimal precoMultas(){
-            return this.multa()/this.ciclosRestantes();
+            return this.multa() / this.ciclosRestantes();
         }
     }
 }

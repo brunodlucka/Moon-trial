@@ -22,14 +22,20 @@ public class AtribuicaoCreditoFacade {
     }
 
     private Carta_de_Credito__c criarCartaDeCredito() {
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametrosCartaCreditoUpgrade = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametrosCartaCreditoUpgrade.caso = this.caseRepo.obterPorId(this.parametro.casoId);
-        parametrosCartaCreditoUpgrade.credito = this.parametro.credito;
-        parametrosCartaCreditoUpgrade.precoDeListaProduto = this.parametro.precoLista;
-        parametrosCartaCreditoUpgrade.novaQntdContratada = this.parametro.quantidade;
-        parametrosCartaCreditoUpgrade.ciclosRestantes = this.parametro.ciclosRestantes();
+        CartaDeCreditoFactory.ParametrosCartaDeCredito parametrosCartaCredito = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
+        parametrosCartaCredito.caso = this.caseRepo.obterPorId(this.parametro.casoId);
+        parametrosCartaCredito.credito = this.parametro.credito;
+        parametrosCartaCredito.precoDeListaProduto = this.parametro.precoLista;
+        parametrosCartaCredito.novaQntdContratada = this.parametro.quantidade;
+        parametrosCartaCredito.ciclosRestantes = this.parametro.ciclosRestantes();
 
-        Carta_de_Credito__c cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(parametrosCartaCreditoUpgrade);
+        Carta_de_Credito__c cartaCredito;
+        
+        if (this.parametro.reducao) {
+            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(parametrosCartaCredito);
+        } else {
+            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(parametrosCartaCredito);
+        }
 
         if(cartaCredito.Valor_inicial__c != null && cartaCredito.Valor_inicial__c > 0)
             cartaRepo.cadastrar(cartaCredito);
@@ -63,6 +69,7 @@ public class AtribuicaoCreditoFacade {
         public Integer cicloAtual {get;set;}
         public Integer totalCiclos {get;set;}
         public String casoId {get;set;}
+        public Boolean reducao {get;set;}
 
         public Integer ciclosRestantes() {
             return this.totalCiclos - this.cicloAtual;

@@ -73,29 +73,6 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return billResponse;
     }
 
-    public BillResponse consultarInadimplencia() {
-        String URL_API_CONSULTA_ADIMPLENCIA_VINDI = 'due_at={0}+AND+payment_method_id={1}+AND+status=pending';
-        Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto();
-        Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
-        String dataFormatada = dataDeValidacao.format();
-        String metodoPagamentoId = String.valueOf(ConfiguracaoEmpresaUtils.obterIdMetodoPagamento());
-
-        String parametroURL = String.format(URL_API_CONSULTA_ADIMPLENCIA_VINDI, new String[]{dataFormatada, metodoPagamentoId});
-        Map<String, String> params = new Map<String, String>();
-        params.put('query', parametroURL);
-
-        HttpRestBuilder builder = new HttpRestBuilder();
-        response = builder
-            .setCustomSettings('ConsultaFaturaVindi')
-            .setParams(params)
-            .send();
-
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-
-        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-        return billResponse;
-    }
-
     public FaturaAvulsaResponse consultarFatura(String faturaId) {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -114,12 +91,14 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         return faturaResponse;
     }
 
-    public BillResponse consultarFaturasPagas(String assinaturaId, String data) {
-        String url = String.format('status=paid+AND+subscription_id={0}', new String[] { assinaturaId });
-        if (String.isNotEmpty(data)) { url += String.format('+AND+created_at%3E={0}', new String[] { data }); }
+    public BillResponse consultarFaturasVindi(String consultaUrl) {
 
+        String quantidadeDeRegistros = '50';
         Map<String, String> paramsUrl = new Map<String, String>();
-        paramsUrl.put('query', url);
+        paramsUrl.put('sort_by', 'created_at');
+        paramsUrl.put('sort_order', 'desc');
+        paramsUrl.put('query', consultaUrl);
+        paramsUrl.put('per_page', quantidadeDeRegistros);
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -127,32 +106,37 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         .setParams(paramsUrl)
         .send();
 
-        if (erroServico())
+        if (erroServico()){
             throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
+        }
 
         this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
         BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
 
         // incluindo pesquisa paginada na API
-        Integer totalRegistros = response.getHeader('Total') != null ? Integer.valueOf(response.getHeader('Total')) : 0;
-        Integer totalPorPagina = response.getHeader('Per-Page') != null ? Integer.valueOf(response.getHeader('Per-Page')) : 0;
+        Decimal totalRegistros = response.getHeader('Total') != null ? Decimal.valueOf(response.getHeader('Total')) : 0;
+        Decimal totalPorPagina = response.getHeader('Per-Page') != null ? Decimal.valueOf(response.getHeader('Per-Page')) : 0;
 
         if (totalRegistros > totalPorPagina) {
-            Integer qtdPaginas = Integer.valueOf(Math.ceil(totalRegistros / totalPorPagina));
+            Decimal qtdPaginas = Math.ceil(totalRegistros / totalPorPagina);
 
             // começa na pagina 2, pois a pagina 1 já foi requisitada
             for (Integer pagina = 2; pagina <= qtdPaginas; pagina++) {
-                Map<String, String> paramsUrlOriginal = paramsUrl;
-                paramsUrlOriginal.put('page', String.valueOf(pagina));
 
-                response = builder.setParams(paramsUrlOriginal).send();
+                paramsUrl.put('page', String.valueOf(pagina));
+                
+                HttpRestBuilder builderUrlAddPage = new HttpRestBuilder();
+                response = builderUrlAddPage
+                .setCustomSettings('ConsultaFaturaVindi')
+                .setParams(paramsUrl)
+                .send();
 
                 if (erroServico()) {
                     throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
                 }
 
-                this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
+                this.log.add(builderUrlAddPage.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
 
                 BillResponse billResponsePaginado = (BillResponse) JSON.deserialize(response.getBody(), BillResponse.class);
 
@@ -166,27 +150,12 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
     }
 
     public BillResponse consultarFaturasEmAberto(String customerVindiId) {
-        String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled&sort_by=due_at&sort_order=asc';
+        String url = 'customer_id={0}+AND+status!=paid+AND+status!=canceled';
 
-        String parametro = String.format(url, new String[] { customerVindiId });
-
-        Map<String, String> paramsUrl = new Map<String, String>();
-        paramsUrl.put('query', parametro);
-
-        HttpRestBuilder builder = new HttpRestBuilder();
-        response = builder
-        .setCustomSettings('ConsultaFaturaVindi')
-        .setParams(paramsUrl)
-        .send();
-
-        if (erroServico())
-            throw new CallOutVindiException('endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Response body:' + response.getBody());
-
-        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_VINDI);
-
-        BillResponse billResponse = (BillResponse)JSON.deserialize(response.getBody(), BillResponse.class);
-
-        return billResponse;
+        String consultaUrl = String.format(url, new String[] { customerVindiId });
+        
+        return this.consultarFaturasVindi(consultaUrl);
+        
     }
 
     public BillResponse excluirFatura(String faturaId) {
@@ -265,6 +234,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public List<BillItem> bill_items { get; set; }
         public String url { get; set; }
         public Period period { get; set; }
+        public Datetime created_at { get; set; }
     }
 
     public class BillExtension extends Bill {
@@ -285,18 +255,32 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
 
         public Decimal obterValorRealFatura() {
             Decimal valorRealFatura = 0;
-            for (Charge charge : this.charges) {
-                if (charge.status != 'paid' && charge.status != 'canceled' && String.isNotEmpty(charge.amount)) {
-                    valorRealFatura += Decimal.valueOf(charge.amount);
+
+            if (this.charges != null) {
+                for (Charge charge : this.charges) {
+                    if (charge.status != 'paid' && charge.status != 'canceled' && String.isNotEmpty(charge.amount)) {
+                        valorRealFatura += Decimal.valueOf(charge.amount);
+                    }
                 }
             }
+
             return valorRealFatura;
+        }
+
+        public Charge getOriginalCharge() {
+
+            if(charges == null || charges.size() == 0) return null;
+
+            return charges.get(0);
         }
     }
 
     public class Period {
         public String id { get; set; }
         public String cycle { get; set; }
+        public DateTime billing_at { get; set; }
+        public DateTime start_at { get; set; }
+        public DateTime end_at { get; set; }
     }
 
     public class BillItem {
@@ -333,11 +317,18 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public LastTransaction last_transaction { get; set; }
 
         public Boolean isCobrancaBoleto() {
-            return this.payment_method.code == 'bank_slip';
+            return 
+            VindiUtils.PaymentTypeBankSlip.equalsIgnoreCase(payment_method.type) 
+            || 
+            VindiUtils.PaymentTypeOnlineBankSlip.equalsIgnoreCase(payment_method.type);
         }
 
         public Boolean isDebitoEmConta() {
             return VindiUtils.PaymentTypeBankDebit.equalsIgnoreCase(payment_method.type);
+        }
+
+        public Boolean isCartaoDeCredito() {
+            return VindiUtils.PaymentTypeCreditCard.equalsIgnoreCase(payment_method.type);
         }
     }
 
