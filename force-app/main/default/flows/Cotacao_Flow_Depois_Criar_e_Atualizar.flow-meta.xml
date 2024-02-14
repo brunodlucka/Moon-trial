@@ -4,8 +4,8 @@
     <decisions>
         <name>CotacaoAprovada</name>
         <label>Cotacão Aprovada?</label>
-        <locationX>581</locationX>
-        <locationY>338</locationY>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>VERDADEIRO</name>
@@ -47,8 +47,8 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado</label>
-        <locationX>376</locationX>
-        <locationY>339</locationY>
+        <locationX>248</locationX>
+        <locationY>431</locationY>
         <defaultConnector>
             <targetReference>CotacaoAprovada</targetReference>
         </defaultConnector>
@@ -64,7 +64,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Subflow_Atualizar_dados_de_envio</targetReference>
+                <targetReference>Cotacao_Subflow_Atualizar_Oportunidade</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -72,8 +72,8 @@
     <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>167</locationX>
-        <locationY>340</locationY>
+        <locationX>545</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>SIM</name>
@@ -91,7 +91,10 @@
             <label>SIM</label>
         </rules>
     </decisions>
-    <description>27/09/21 - Gabriel Oliveira
+    <description>09/01/24 - Heitor Bresola
+Removido Subflows para atualizar templetes da cotação 
+
+27/09/21 - Gabriel Oliveira
 Fluxo disparado na ação de criação ou atualização do Objeto Cotação (SBQQ__Quote__c)
 18/10/21 - Iago Silva
 Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__EmailTemplateId__c</description>
@@ -107,7 +110,7 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -118,8 +121,8 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>50</locationX>
-        <locationY>50</locationY>
+        <locationX>419</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Flow_Habilitado</targetReference>
         </connector>
@@ -129,45 +132,28 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     </start>
     <status>Active</status>
     <subflows>
-        <name>Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</name>
-        <label>Atualizar Fase da Oportunidade Para Proposta Enviada</label>
-        <locationX>381</locationX>
-        <locationY>701</locationY>
-        <flowName>Cotacao_Subflow_Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</flowName>
+        <name>Cotacao_Subflow_Atualizar_Oportunidade</name>
+        <label>Cotação - Subflow - Atualizar Oportunidade</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <flowName>Cotacao_Subflow_Atualizar_Oportunidade</flowName>
         <inputAssignments>
-            <name>idCotacao</name>
+            <name>RecordCotacao</name>
             <value>
-                <elementReference>$Record.Id</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <subflows>
         <name>Enviar_Link_da_Pagina_de_Aceite</name>
         <label>Enviar Link da Página de Aceite</label>
-        <locationX>793</locationX>
-        <locationY>334</locationY>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
         <flowName>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</flowName>
         <inputAssignments>
             <name>recordId</name>
             <value>
                 <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <description>Atualiza os campos responsávei pelo envio do email de cotação.</description>
-        <name>Subflow_Atualizar_dados_de_envio</name>
-        <label>Subflow - Atualizar dados de envio</label>
-        <locationX>384</locationX>
-        <locationY>540</locationY>
-        <connector>
-            <targetReference>Atualizar_Fase_da_Oportunidade_Para_Proposta_Enviada</targetReference>
-        </connector>
-        <flowName>Cota_o_Subflow_Atualizar_dados_de_envio</flowName>
-        <inputAssignments>
-            <name>Cotacao</name>
-            <value>
-                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
