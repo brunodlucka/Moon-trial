@@ -148,7 +148,6 @@ public class AlterarReservaOmnibeesUseCase
     {
         //2. Consultar GetHotelAvail. Caso sejam retornados elementos de RoomRate, a alteração é válida. Caso contrário, a alteração é inválida.
         ObterDisponibilidadeHoteisEntrada dispEntrada = new ObterDisponibilidadeHoteisEntrada();
-        //dispEntrada.definirIsModify(true);
         dispEntrada.definirCodigoDoHotel(entrada.codigoDoHotel);
         dispEntrada.definirDataDeCheckIn(entrada.dataDeCheckIn);
         dispEntrada.definirDataDeCheckOut(entrada.dataDeCheckOut);
