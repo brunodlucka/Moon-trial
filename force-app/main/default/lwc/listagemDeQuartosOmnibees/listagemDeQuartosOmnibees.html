@@ -1,18 +1,5 @@
 <template>
     <lightning-card>
-        <template if:true={marcandoReserva}>
-            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
-                <div class="slds-modal__container">
-                    <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
-                        <div class="spinnerHolder">                     
-                            <lightning-spinner alternative-text="Loading" variant="brand" size="small"></lightning-spinner>
-                        </div>  
-                        {label.msgAguardeCarregarSpinner}
-                    </div> 
-                </div>
-            </section>
-            <div class="slds-backdrop slds-backdrop_open"></div>
-        </template>
         <lightning-layout multiple-rows>
             <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"><!-- class="slds-show_medium" -->
                 <template if:false={mostrarDetalhesDoHotelOmnibees}> 

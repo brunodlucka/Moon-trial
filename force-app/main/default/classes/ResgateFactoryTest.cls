@@ -38,7 +38,6 @@ public class ResgateFactoryTest
         entradaCriarResgate.definirIdDaConta(conta.Id);
         entradaCriarResgate.definirNumeroDaReserva('RES769394-1305');
         entradaCriarResgate.definirValorDaReserva(123);
-        entradaCriarResgate.definirPontuacaoDaReserva(123);
         entradaCriarResgate.definirUniqueID('1234');
         entradaCriarResgate.definirCodigoHotel(1698);
         entradaCriarResgate.definirQuantidadeCiclosDescontados(2);

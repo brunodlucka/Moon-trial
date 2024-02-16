@@ -29,19 +29,14 @@ public class ResgateFactory {
         resgate.Check_in__c = entrada.obterDataDeCheckIn();
         resgate.Check_out__c = entrada.obterDataDeCheckOut();
         resgate.Administracao_Hotelaria__c = entrada.obterIdDaAdministracaoHotelaria();
-        resgate.Pontuacao_da_reserva__c = entrada.obterPontuacaoDaReserva();
         resgate.Valor__c = entrada.obterValor();
         resgate.Valor_da_reserva__c = entrada.obterValorDaReserva();
 		resgate.Quantidade_de_ciclos_descontados__c = entrada.obterQuantidadeCiclosDescontados();
+        
         return resgate;
     }
 
-    public List<Item_de_resgate__c> criarItemDeResgate(List<CriarItemDeResgateInput> entrada) 
-    {
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/   
-
+    public List<Item_de_resgate__c> criarItemDeResgate(List<CriarItemDeResgateInput> entrada) { 
         List<Item_de_resgate__c> lstItemDeResgate = new List<Item_de_resgate__c>();
         for(CriarItemDeResgateInput itemInput: entrada)
         {
@@ -60,10 +55,6 @@ public class ResgateFactory {
             lstItemDeResgate.add(itemDeResgate);
         }
 
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-
         return lstItemDeResgate;
     }
 
@@ -80,7 +71,6 @@ public class ResgateFactory {
         private Datetime dataDeCheckIn;
         private Datetime dataDeCheckOut;
         private Id idDaAdministracaoHotelaria;
-        private Decimal pontuacaoDaReserva;
         private Decimal valor;
         private Decimal valorDaReserva;
         private Integer codigoHotel;
@@ -164,11 +154,7 @@ public class ResgateFactory {
 
         private String obterStatus() {
             return status;
-        }
-
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/         
+        }     
 
         public void definirDataCancelamentoGratis(Date dataCancelamentoGratis) {
             this.dataCancelamentoGratis = dataCancelamentoGratis;
@@ -185,10 +171,6 @@ public class ResgateFactory {
         public void definirIdDaAdministracaoHotelaria(Id idDaAdministracaoHotelaria) {
             this.idDaAdministracaoHotelaria = idDaAdministracaoHotelaria;
         }             
-        
-        public void definirPontuacaoDaReserva(Integer pontuacaoDaReserva) {
-            this.pontuacaoDaReserva = pontuacaoDaReserva;
-        }
 
         public void definirValor(Decimal valor) {
             this.valor = valor;
@@ -214,21 +196,13 @@ public class ResgateFactory {
             return idDaAdministracaoHotelaria;
         }
 
-        private Decimal obterPontuacaoDaReserva() {
-            return pontuacaoDaReserva;
-        }        
-
         private Decimal obterValor() {
             return valor;
         }   
 
         private Decimal obterValorDaReserva() {
             return valorDaReserva;
-        }           
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/
-        
+        }                   
     }
 
     public class CriarItemDeResgateInput 
@@ -236,11 +210,6 @@ public class ResgateFactory {
         private Id idDoTipoDeRegistro;
         private Id idDoResgate;
         private String item;
-
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
-
         private String nomeDoQuarto;
         private String descricaoDoQuarto;
         private String politicaDeCancelamento;
@@ -248,11 +217,7 @@ public class ResgateFactory {
         private String extrasIncluidos;
         private Integer quantidadeQuartos;
         private Integer roomId;
-        private Decimal valor;
-        
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/        
+        private Decimal valor;   
 
         public void definirTipoDeRegistroComoHotelReservaClubeMontreal() {
             this.idDoTipoDeRegistro = ItemDeResgateTipoDeRegistro.HOTEL_RESERVA_CLUBE_MONTREAL;
@@ -265,11 +230,7 @@ public class ResgateFactory {
         public void definirItemComoHospedagem() {
             this.item = ItemDeResgatePickListsValues.ITEM_HOSPEDAGEM;
         } 
-
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
-
+        
         public void definirNomeDoQuarto(String nomeDoQuarto) {
             this.nomeDoQuarto = nomeDoQuarto;
         }
@@ -305,11 +266,6 @@ public class ResgateFactory {
             this.valor = valor;
         }
 
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/   
-
-
         private Id obterIdDoResgate() {
             return idDoResgate;
         }
@@ -329,10 +285,6 @@ public class ResgateFactory {
         private String obterItem() {
             return item;
         }
-
-        /***********************************************/
-        /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-        /***********************************************/
 
         private String obterNomeDoQuarto() {
             return nomeDoQuarto;
@@ -356,11 +308,7 @@ public class ResgateFactory {
 
         private Decimal obterValor() {
             return valor;
-        }
-
-        /***********************************************/
-        /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-        /***********************************************/           
+        }        
     }
 
 
