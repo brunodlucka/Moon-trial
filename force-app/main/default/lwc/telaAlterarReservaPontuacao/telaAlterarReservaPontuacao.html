@@ -1,4 +1,17 @@
 <template>
+    <template if:true={loadSpinner}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
+                    <div class="spinnerHolder">                     
+                        <lightning-spinner alternative-text="Loading" variant="brand" size="small"></lightning-spinner>
+                    </div>  
+                    {labels.msgAguardeCarregarSpinner}
+                </div> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
     <lightning-layout-item size="12" small-device-size="12" medium-device-size="10" large-device-size="10"
         class="slds-p-bottom_x-small" data-id="dados-Reserva">
         <lightning-layout multiple-rows>
@@ -36,26 +49,19 @@
             <br>
         </lightning-layout>
     </lightning-layout-item>
-
     <br>
     <br>
-
-    <!--
-    <h3 id="element-with-table-label" class="slds-text-heading_medium slds-m-bottom_xx-small">
-        <b>{labels.telaAlterarReservaMensagemSuaReserva} <span class="textoVermelho">{pontostotaisquartosselecionadosformatado} {labels.telaDeResgateDiariasPalavraPontos}</span></b>
-    </h3>
-    -->
-
     <br>
+    <h2 class="slds-text-heading_medium slds-m-bottom_xx-small">
+        <b>A sua modificação na reserva resultou em uma alteração nos valores. Por isso, pedimos que selecione novamente as diárias que farão parte da sua reserva.</b>
+    </h2>
     <br>
     <h3 class="slds-text-heading_medium slds-m-bottom_xx-small">
-        <!--<b>Como você gostaria de pagar?</b>-->
         <b>{labels.telaDeResgateDiariasPagamento}</b>
     </h3>
     <br>
     <div class="tabelaRolagemHorizontal">
-        <table class="slds-table table"
-            aria-labelledby="element-with-table-label other-element-with-table-label">
+        <table class="slds-table table" aria-labelledby="element-with-table-label other-element-with-table-label">
             <thead>
                 <tr class="slds-line-height_reset cabecalho">
                     <th scope="col">
@@ -84,7 +90,6 @@
                             <span style="position:relative; top:-5px;"> <lightning-helptext icon-name="utility:info" content="Selecione as diárias para pagamento da sua reserva"></lightning-helptext></span>  
                         </div>
                     </th>
-
                     <th scope="col" class="larguraUltimaColuna">
                         <div class="slds-truncate slds-text-align_center tabelaHead" title="Diárias Necessárias"> 
                             <b>{labels.telaDeAlterarReservaTabelaColunaDiariasNecessarias}</b>
@@ -92,14 +97,6 @@
                             O valor é atualizado conforme a seleção de diárias e varia de acordo com a categoria do plano."></lightning-helptext></span>
                         </div>
                     </th>
-                    <!--
-
-                        <th scope="col" class="larguraUltimaColuna">
-                            <div class="slds-truncate slds-text-align_center tabelaHead" title="Pontos equivalentes">
-                                <b>{labels.telaDeResgateDiariasTabelaColunaPontosEquivalentes}</b>
-                            </div>
-                        </th>
-                    -->
                 </tr>
             </thead>
             <tbody class="corpoTabela">
@@ -122,7 +119,7 @@
                                 <div class="slds-form-element__control centralizacaoTextoBotao">
                                     <button class=" slds-button slds-button_icon slds-button_icon-small "
                                         title="Decrementar contador" onclick={handleDecrement} name='decrementar'
-                                        data-value={assinaturaDTO.pontosEquivalentes}>
+                                        data-value={assinaturaDTO.valorMaximoProduto}>
                                         <lightning-icon icon-name="utility:ban" alternative-text="Decrementar contador"
                                             title="Decrementar contador" size="small" variant="error"
                                             data-diariasdisponiveis={assinaturaDTO.diariasDisponiveis}
@@ -136,7 +133,7 @@
                                     <button data-id={assinaturaDTO.idBotaoSomar}
                                         class="slds-button slds-button_icon slds-button_icon-small"
                                         title="Incrementar contador" onclick={handleIncrement} name='incrementar'
-                                        data-value={assinaturaDTO.pontosEquivalentes}>
+                                        data-value={assinaturaDTO.valorMaximoProduto}>
                                         <lightning-icon  icon-name="utility:new"
                                             alternative-text="Incrementar contador" title="Incrementar contador"
                                             size="small" variant="success"
@@ -147,18 +144,9 @@
                                 </div>
                             </div>
                         </td>
-                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Diárias necessárias" >
+                        <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Diárias necessárias">
                             {assinaturaDTO.totalDiariasNecessarias}
                         </td>
-
-
-                      
-                        <!--
-
-                            <td class="slds-cell-wrap slds-truncate slds-text-align_center" data-label="Pontos Equivalentes">
-                                {assinaturaDTO.pontosEquivalentesPorAssinatura}
-                            </td>
-                        -->
                     </tr>
                 </template>
 
@@ -169,52 +157,34 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    <!-- <td>
-                        <div class="slds-p-around_medium lgc-bg" style="display: flex;">      
-                            <span style="padding-top: 3px;  padding-right: 3px"> 
-                            <h3 class="textoInformativo">
-                                <b>{labels.telaDeResgateDiariasResumoInformativo}</b><br/>
-                                <b>{labels.telaDeResgateDiariasResumoInformativo2}</b>
-                            </h3>
-                            </span>
-                        </div>
-                    </td> -->
                     <td class="slds-cell-wrap">
                         <br>
-                        <h3 class="pontosInsuficientes slds-text-align_center" if:false={pontosSuficientesReserva}
+                        <h3 class="pontosInsuficientes slds-text-align_center" if:false={valorSuficienteReserva}
                             data-id="pontos-Insuficientes-Reserva">
                             <b>{labels.telaAlterarReservaPontuacaoPontosInsuficientes}</b>
                         </h3>
-                        <h3 class="pontosSuficientes slds-text-align_center" if:true={pontosSuficientesReserva}
+                        <h3 class="pontosSuficientes slds-text-align_center" if:true={valorSuficienteReserva}
                             data-id="pontos-Suficientes-Reserva">
                             <b>{labels.telaAlterarReservaPontuacaoPontosSuficientes}</b>
                         </h3>
                     </td>
-
-
                 </tr>
                 <!-- tablet e desktop -->
-
             </tbody>
         </table>
 
         <!-- somente mobile -->
         <div class="slds-hide_medium slds slds-p-top_medium" style="width: 100%;">
-            <!--
-
-                <h3 class="slds-text-align_center pontosTotais"><b>{labels.telaDeResgateDiariasMensagemPontosTotais} {pontosEquivalentesTotaisFormatado}</b></h3>
-            -->
-            <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small" if:false={pontosSuficientesReserva}
+            <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small" if:false={valorSuficienteReserva}
                 data-id="pontos-Insuficientes-Reserva">
                 <b>{labels.telaAlterarReservaPontuacaoPontosInsuficientes}</b>
             </h3>
-            <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small" if:true={pontosSuficientesReserva}
+            <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small" if:true={valorSuficienteReserva}
                 data-id="pontos-Suficientes-Reserva">
                 <b>{labels.telaAlterarReservaPontuacaoPontosSuficientes}</b>
             </h3>
         </div>
         <!-- somente mobile -->
-
     </div>
     <br>
     <div class="slds-form-element centralizacaoTextoBotao">
@@ -258,7 +228,7 @@
 
     <template if:true={modalAlterarReservaDataMsgIsOpen}>
         <c-modal-alterar-reserva-editar-data-mensagem erro={msgErro} informacoes-da-reserva={informacoesDaReserva}
-        checkin={dataDeCheckIn} checkout={dataDeCheckOut} onmodalmensagemevt={alterarReservaEvent} diferenca-pontuacao={diferencaPontuacao}
+        checkin={dataDeCheckIn} checkout={dataDeCheckOut} onmodalmensagemevt={alterarReservaEvent} diferenca-valor-reserva={diferencaValorReserva}
         total-diarias-selecionadas={totalDiariasSelecionadas} iniciar-acao-alterar-reserva={iniciarAcaoAlterarReserva}
         assinaturas-ativas={assinaturasAtivasDTO}>
         </c-modal-alterar-reserva-editar-data-mensagem>

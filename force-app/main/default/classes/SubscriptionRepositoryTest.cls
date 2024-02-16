@@ -47,7 +47,7 @@ public class SubscriptionRepositoryTest {
     @isTest 
     static void obterPorAccountIdCheckinTest() {
         Account account = TestUtils.obterPrimeiraContaEncontrada();
-        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorAccountIdECheckin(account.Id, Date.today());
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(account.Id, Date.today(), null);
         System.assert(!assinaturas.isEmpty());
     }
     

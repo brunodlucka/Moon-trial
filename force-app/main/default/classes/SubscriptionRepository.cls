@@ -273,9 +273,10 @@ public class SubscriptionRepository extends AbstractRepository {
         ORDER BY Name];
   }
 
-  public List<SBQQ__Subscription__c> obterPorAccountIdECheckin(
+  public List<SBQQ__Subscription__c> obterPorAccountIdCheckinEAtivosReservadosDoResgate(
     String accountId,
-    Date checkin
+    Date checkin,
+    String resgateId
   ) {
     return [
       SELECT
@@ -292,10 +293,17 @@ public class SubscriptionRepository extends AbstractRepository {
             Id,
             Data_Validade_Inicio__c,
             Data_Validade_Fim__c,
-            Data_de_validade_projetada__c
+            Data_de_validade_projetada__c,
+            Status,
+            Data_de_Utilizacao__c,
+            Resgate__c
           FROM SBQQ__CoveredAssets__r
           WHERE
-            (Status = :AssetPickListsValues.DISPONIVEL OR Status = :AssetPickListsValues.INDISPONIVEL)
+            (
+                Status = :AssetPickListsValues.DISPONIVEL OR 
+                Status = :AssetPickListsValues.INDISPONIVEL OR 
+                (Status =: AssetPickListsValues.RESERVADO AND Resgate__c =: resgateId)
+            )
             AND Data_de_validade_projetada__c >= :checkin
           ORDER BY Data_de_validade_projetada__c DESC
         )
@@ -304,7 +312,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Account__c = :accountId
         AND Status__c = :SubscriptionPickListsValues.ATIVO
     ];
-  }
+  }  
 
   public List<SBQQ__Subscription__c> obterPor(String accountId) {
     return obterPor(new List<Id>{ accountId });

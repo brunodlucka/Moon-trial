@@ -7,7 +7,7 @@ public without sharing class TelaDeResgateDiariasController {
             Output output = new Output();
             Id contaId = obterIdDaConta(idCaso);
             Date checkinDate = checkin.date();
-            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdECheckIn(contaId, checkinDate);
+            List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkinDate, null);
             output.converterDa(listaAssinaturasAtivas);
             return output;
         } catch (Exception e) {

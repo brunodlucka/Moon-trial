@@ -9,6 +9,8 @@ public without sharing class AlterarDataReservaUseCase {
     private ResgateRepository resgateRepo;
     private Resgate__c resgate;
     private ItemdeResgateRepository itemResgateRepo;
+    private SubscriptionRepository subRepo;
+    private ContratoPaiRepository contratoPaiRepo;
     Output output;
 
     public AlterarDataReservaUseCase(Resgate__c resgate) {
@@ -22,13 +24,15 @@ public without sharing class AlterarDataReservaUseCase {
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
         this.itemResgateRepo = new ItemdeResgateRepository();
+        this.subRepo = new SubscriptionRepository();
+        this.contratoPaiRepo = new ContratoPaiRepository();
         this.output = new Output();
     }
 
-    private Boolean isCommunity(){return Site.getSiteId() != null;}
+    private Boolean isCommunity() { return Site.getSiteId() != null; }
 
     public Output executarAlteracao(Entrada entrada) {
-        AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase (
+        AlterarReservaOmnibeesUseCase alterarReserva = new AlterarReservaOmnibeesUseCase(
             new DisponibilidadeHoteisOmnibeesCallout(log), 
             new ObterReservaOmnibeesCallout(log), 
             new AlterarReservaOmnibeesCallout(log),
@@ -53,15 +57,13 @@ public without sharing class AlterarDataReservaUseCase {
         HorariosDeHoteisOmnibees.IHorariosOmnibees horarios = horariosDeHoteisResponse.obterHorariosOmnibees();
 
         criarRegistros();
-        if(entrada.diferencaPontuacao != 0)
-        {
-            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.ativosDevolvidos, this.resgate.Id, entrada.entradaUseCase.dataDeCheckIn);
+        if (entrada.diferencaValorReserva != 0) {
+            atualizarAtivos(entrada.mapAssinaturasAtivas, entrada.entradaUseCase.dataDeCheckIn);
         }
 
         this.resgate.Check_In__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckIn, horarios.obterHoraDeCheckIn());
         this.resgate.Check_Out__c = ResgateFactory.convertDatetime(entrada.entradaUseCase.dataDeCheckOut, horarios.obterHoraDeCheckOut());
 
-        this.resgate.Pontuacao_da_reserva__c = this.resgate.Pontuacao_da_reserva__c + entrada.diferencaPontuacao;
         this.resgate.Data_Cancelamento_Gratis__c = entradaNova.dataCancelamentoGratis;
         this.resgate.Valor__c = entradaNova.valorTotalReservaAposTaxas;
         this.resgateRepo.atualizar(this.resgate);
@@ -74,6 +76,7 @@ public without sharing class AlterarDataReservaUseCase {
         return output;
     }
 
+    // TODO: mover isso pra classe de teste
     private void configurarCenarioDeTeste() {
         if(Test.isRunningTest()) {
             MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -133,65 +136,49 @@ public without sharing class AlterarDataReservaUseCase {
         }
     }
 
-    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, List<Asset> ativosDevolvidos, Id idDoResgate, Date dateCheckin) {
-        List<Asset> lstAtivos = new List<Asset>();
-        if(ativosDevolvidos == null || ativosDevolvidos.isEmpty()) {
-            Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = montarMapaDeListaDeAtivosPorAssinatura(mapAssinaturasAtivas, dateCheckin);
+    private void atualizarAtivos(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, Date dateCheckin) {
+        Map<Id, List<Asset>> subAtivosMap = new Map<Id, List<Asset>>();
+        Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(this.resgate.Conta__c);
+        List<SBQQ__Subscription__c> lstAssinaturasAtivas = this.subRepo.obterPorAccountIdCheckinEAtivosReservadosDoResgate(this.resgate.Conta__c, dateCheckin, this.resgate.Id);
 
-            for(SubscriptionOmnibees assinatura : mapaDeListaDeAtivosPorAssinatura.keySet()) {
-                List<Asset> todosAtivosDeUmaAssinatura = mapaDeListaDeAtivosPorAssinatura.get(assinatura);
-                Integer qtdDiariasUtilizadasDeUmaAssinatura = assinatura.diariasSelecionadas;
-                Integer ativosAdicionados = 0;
-                for(Asset ativo : todosAtivosDeUmaAssinatura) {
-                    if(ativosAdicionados < qtdDiariasUtilizadasDeUmaAssinatura) {
-                        ativo.Status = AssetPickListsValues.RESERVADO;
-                        ativo.Resgate__c = idDoResgate;
-                        ativo.Data_de_Utilizacao__c = Date.today();
-                        lstAtivos.add(ativo);
-                        ativosAdicionados++;
-                    }
+        // realiza rollback dos ativos reservados no resgate alterado
+        for (SBQQ__Subscription__c subItem : lstAssinaturasAtivas) {
+            for (Asset ativoSub : subItem.SBQQ__CoveredAssets__r) {
+                if (ativoSub.Status == AssetPickListsValues.RESERVADO) {
+                    ativoSub.Status = contratoPai?.Em_Carencia_Contratual__c ? AssetPickListsValues.INDISPONIVEL : AssetPickListsValues.DISPONIVEL;
+                    ativoSub.Data_de_Utilizacao__c = null;
+                    ativoSub.Resgate__c = null;
                 }
             }
-        } 
-        else {
-            for(Asset ativo: ativosDevolvidos) {
-                ativo.Status = AssetPickListsValues.DISPONIVEL;
-                ativo.Data_de_Utilizacao__c = null;
-                ativo.Resgate__c = null;
-                lstAtivos.add(ativo);
+
+            subAtivosMap.put(subItem.Id, subItem.SBQQ__CoveredAssets__r);
+        }
+
+        // realiza o consumo dos ativos de assinaturas com diarias selecionadas
+        for (SubscriptionOmnibees subSelecionadaFront : mapAssinaturasAtivas.values()) {
+            Integer diariasConsumidas = 0;
+            if (subSelecionadaFront.diariasSelecionadas > 0) {
+                List<Asset> ativosRelacionados = subAtivosMap.get(subSelecionadaFront.idDaAssinatura);
+                for (Asset ativoConsumido : ativosRelacionados) {
+                    ativoConsumido.Status = AssetPickListsValues.RESERVADO;
+                    ativoConsumido.Resgate__c = this.resgate.Id;
+                    ativoConsumido.Data_de_Utilizacao__c = Date.today();
+
+                    diariasConsumidas++;
+                    if (subSelecionadaFront.diariasSelecionadas == diariasConsumidas) { break; }
+                }
+
+                subAtivosMap.put(subSelecionadaFront.idDaAssinatura, ativosRelacionados);
             }
         }
 
-        this.assetRepo.atualizar(lstAtivos);
-    }
-
-    private Map<SubscriptionOmnibees, List<Asset>> montarMapaDeListaDeAtivosPorAssinatura(Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas, Date dateCheckout) {
-        List<Asset> ativosDisponiveisDasAssinaturas = this.assetRepo.obterDisponiveisPorAssinatura(mapAssinaturasAtivas.keySet(), dateCheckout);
-
-        Map<SubscriptionOmnibees, List<Asset>> mapaDeListaDeAtivosPorAssinatura = new Map<SubscriptionOmnibees, List<Asset>>();
-
-        for(Asset ativo : ativosDisponiveisDasAssinaturas) {
-            SubscriptionOmnibees sub = obterAssinaturaDoAtivo(ativo, mapAssinaturasAtivas.values());
-            if(mapaDeListaDeAtivosPorAssinatura.containsKey(sub)) {
-                mapaDeListaDeAtivosPorAssinatura.get(sub).add(ativo);
-            }
-            else {
-                mapaDeListaDeAtivosPorAssinatura.put(sub, new List<Asset>{ativo});
-            }
+        // transforma o map de ativos por assinatura em uma lista de ativos para atualização DML
+        List<Asset> ativosParaAtualizar = new List<Asset>();
+        for (List<Asset> listAtivos : subAtivosMap.values()) {
+            ativosParaAtualizar.addAll(listAtivos);
         }
 
-        return mapaDeListaDeAtivosPorAssinatura;
-    }
-    
-    private SubscriptionOmnibees obterAssinaturaDoAtivo(Asset asset, List<SubscriptionOmnibees> assinaturas) {
-        SubscriptionOmnibees assinaturaReturn;
-        for(SubscriptionOmnibees assinatura : assinaturas) {
-            if(assinatura.idDaAssinatura == asset.SBQQ__CurrentSubscription__c) {
-                assinaturaReturn = assinatura;
-                break;
-            }
-        }
-        return assinaturaReturn;
+        this.assetRepo.atualizar(ativosParaAtualizar);
     }
 
     private Protocolo__c criarProtocolo(Account conta, Contact contato) {
@@ -237,20 +224,16 @@ public without sharing class AlterarDataReservaUseCase {
 
         this.output.converterDa(alterarReserva.alteracaoDisponivel(entrada.entradaUseCase));
 
-        if(String.isBlank(output.msgErro)) {
-            if(this.output.quartosDisponiveis.size() != output.roomRatesGetBooking.size()) {
+        if (String.isBlank(output.msgErro)) {
+            if(this.output.quartosDisponiveis.size() != this.output.roomRatesGetBooking.size()) {
                 this.output.msgErro = Label.msgAlterarReservaQuartoIndisponivel;
             }
             else {
-                Integer qtdDias = obterQuantidadeDeDias(entrada.entradaUseCase.dataDeCheckIn, entrada.entradaUseCase.dataDeCheckOut);
-                Map<String, List<Product2>> mapProdutos = mapearProdutos();
-                String tipoProduto = this.assetRepo.obterTipoDeProdutoPorAssinatura(resgate.Id);
-                this.output.pontuacao = calcularPontuacao(output.quartosDisponiveis, qtdDias, mapProdutos.get(tipoProduto));
-                Decimal diferencaPontuacao = (output.pontuacao - resgate.Pontuacao_da_reserva__c);
-                Boolean isGreaterThanOrEqualZero = (diferencaPontuacao >= 0);
-                this.output.diferencaPontuacao = Integer.valueOf(diferencaPontuacao.setScale(1).setScale(0));
-                this.output.ativosDevolvidos = diariasASeremDevolvidas(output.diferencaPontuacao, isGreaterThanOrEqualZero);
-                this.output.msgAlteracao = validarPontuacao(this.output.diferencaPontuacao, isGreaterThanOrEqualZero, output.ativosDevolvidos.size());
+                if (this.output?.valorTotalReserva == null || this.output.valorTotalReserva == 0 || this.resgate.Valor__c == null || this.resgate.Valor__c == 0) {
+                    throw new GenericException('Não foi possível obter os valores da reserva');
+                }
+
+                this.output.diferencaValorReserva = this.output.valorTotalReserva - this.resgate.Valor__c;
             }
         }
 
@@ -259,114 +242,16 @@ public without sharing class AlterarDataReservaUseCase {
         return this.output;
     }
 
-    private static Integer obterQuantidadeDeDias(DateTime dataHoraEntrada, DateTime dataHoraSaida) {
-        Date dataEntrada = dateTimeForDate(datahoraEntrada);
-        Date dataSaida = dateTimeForDate(datahoraSaida);
-        return dataEntrada.daysBetween(dataSaida);
-    }
-
-    private static Date dateTimeForDate(Datetime datahora) {
-        return Date.newInstance(datahora.year(), datahora.month(), datahora.day());
-    }
-
-    private List<Asset> diariasASeremDevolvidas(Integer diferencaPontuacao, Boolean isNOKToRun) {
-        List<Asset> ativos = new List<Asset>();
-        if(isNOKToRun) {
-            return ativos;
-        }
-
-        Set<String> setIds = new Set<String>{this.resgate.Id};
-        Set<String> setStatus = new Set<String>{AssetPickListsValues.RESERVADO};
-
-        Integer pontuacaoAtivos = 0;
-        List<Asset> ativosReservados = this.assetRepo.obterAtivosReservadosOrdenadosPorOrdemDeClassificacao(setIds, setStatus);
-
-        Integer diferencaPontuacaoAbsoluto = Math.abs(diferencaPontuacao);
-
-        for(Asset ativo : ativosReservados) {
-            if(diferencaPontuacaoAbsoluto > pontuacaoAtivos) {
-                pontuacaoAtivos += Integer.valueOf(ativo.Product2.Pontos_Omnibees__c);
-                ativos.add(ativo);
-                continue;
-            }
-            break;
-        }
-
-        return ativos;
-    }
-
-    private static String validarPontuacao(Integer diferencaPontuacao, Boolean isGreaterThanOrEqualZero, Integer qtdDiariasDevolvidas) {
-        String msgRetorno;
-        if(!isGreaterThanOrEqualZero && diferencaPontuacao != 0) {
-            msgRetorno = String.format(Label.msgAlterarReservaPontuacaoMenor, 
-                        new List<String>{String.valueOf(Math.abs(diferencaPontuacao)), String.valueOf(qtdDiariasDevolvidas)});
-        }
-        else if(diferencaPontuacao == 0) {
-            msgRetorno = Label.msgAlterarReservaPontuacaoIgual;
-        }
-
-        return msgRetorno;
-    }
-
-    // TO-DO - Verificar possibilidade de unificar este cálculo com o realizado no processo de marcação de reserva
-    private Decimal calcularPontuacao(List<OmnibeesData.RoomRate> roomRates, Integer qtdDias, List<Product2> lstProduto) {
-        Decimal valorPontuacao = 0;
-
-        for(OmnibeesData.RoomRate tarifa: roomRates) {
-            Decimal fatorDeConversao = 1;
-
-            if(tarifa.Total.CurrencyCode != null) {
-                fatorDeConversao = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(tarifa.Total.CurrencyCode)).Cambio__c;
-            }
-
-            Decimal valorDoQuartoPorDiaria = (tarifa.Total.AmountAfterTax / qtdDias).setScale(2);
-
-            for(Product2 produto : lstProduto) {
-                Decimal valorMaximoProduto = produto.Valor_Maximo__c;
-
-                if((valorDoQuartoPorDiaria >= produto.Valor_Minimo__c && valorDoQuartoPorDiaria <= valorMaximoProduto) 
-                || 
-                (produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorDoQuartoPorDiaria > valorMaximoProduto)) //verificar
-                {
-                    valorPontuacao += valorMaximoProduto * qtdDias * fatorDeConversao * ConfiguracaoEmpresaUtils.fatorPontuacaoMontreal();
-                    break;
-                }
-            }
-        }
-        return valorPontuacao;
-    }
-
-    private static Map<String,List<Product2>> mapearProdutos() {
-        List<Product2> listaProdutos = new ProductRepository().obterTodosProdutosValidos();
-
-        Map<String, List<Product2>> mapProdutos = new Map<String, List<Product2>>();
-        for(Product2 produto: listaProdutos) {
-            String productCode = 'TRIPLO';
-            if(produto.ProductCode.contains('DUPLO')) {
-                productCode = 'DUPLO';
-            }
-            if(mapProdutos.containsKey(productCode)) {
-                mapProdutos.get(productCode).add(produto);
-            }
-            else {
-                mapProdutos.put(productCode,new List<Product2>{produto});
-            }
-        } 
-        return mapProdutos;
-    }
-
     public class Entrada {
         public AlterarReservaOmnibeesUseCase.Entrada entradaUseCase {get; set;}
-        public Integer diferencaPontuacao                           {get; set;}
-        public List<Asset> ativosDevolvidos                         {get; set;}
+        public Decimal diferencaValorReserva                        {get; set;}
         public Map<Id,SubscriptionOmnibees> mapAssinaturasAtivas    {get; set;}
     }
 
     public class Output {
-        public String msgAlteracao                                    {get; set;}
         public String msgErro                                         {get; set;}
-        public Decimal pontuacao                                      {get; set;}
-        public Integer diferencaPontuacao                             {get; set;}
+        public Decimal valorTotalReserva                              {get; set;}
+        public Decimal diferencaValorReserva                          {get; set;}
         public List<Asset> ativosDevolvidos                           {get; set;}
         public Map<String, OmnibeesData.RoomRate> roomRatesGetBooking {get; set;}
         public Map<String, OmnibeesData.RoomRate> roomRatesGetAvail   {get; set;}
@@ -378,10 +263,23 @@ public without sharing class AlterarDataReservaUseCase {
 
         public void converterDa(AlterarReservaOmnibeesUseCase.Output resposta) {
             this.msgErro = resposta.msgErro;
-            if(String.isBlank(msgErro)) {
+            if (String.isBlank(msgErro)) {
                 this.roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomStays());
                 this.roomRatesGetAvail = mapearRoomRates(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
+
+                this.valorTotalReserva = 0;
+                for (OmnibeesData.RoomRate rr : this.quartosDisponiveis) {
+                    Decimal fatorCambio = 1;
+            
+                    if (rr.obterCurrencyCode() != null) {	
+                        fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(rr.obterCurrencyCode())).Cambio__c;
+                    }
+    
+                    if (rr.getTotalAfterTax() != null) {
+                        this.valorTotalReserva += rr.getTotalAfterTax() * fatorCambio;
+                    }
+                }
             }
         }
         

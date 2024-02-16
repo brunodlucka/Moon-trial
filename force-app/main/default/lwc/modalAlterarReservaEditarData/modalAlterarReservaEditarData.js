@@ -1,14 +1,11 @@
 import { LightningElement, api } from 'lwc';
-import { toastAviso, toastErro } from 'c/showToast';
+import { toastAviso } from 'c/showToast';
 import modalAlterarReservaDataTitulo from'@salesforce/label/c.modalAlterarReservaDataTitulo';
 import verificarDisponilidade from '@salesforce/apex/AlterarDataReservaController.verificarDisponilidade';
 
 export default class ModalAlterarReservaEditarData extends LightningElement {
-    
-/*CONVERTER PARA LABEL */
-mensagemDeDataDeCheckInObrigatoria = 'Por favor, selecione a data de check-in.';
-mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.';
-/*CONVERTER PARA LABEL */
+    mensagemDeDataDeCheckInObrigatoria = 'Por favor, selecione a data de check-in.';
+    mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.';
 
     @api resgate;
     @api informacoesDaReserva;
@@ -21,9 +18,8 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
     dataDeCheckOut;
     msgErro;
     msgAlteracao;
-    pontuacao;
-    diferencaPontuacao;
-    ativosDevolvidos;
+    valorTotalReserva;
+    diferencaValorReserva;
     showSpinner = false;
     showCloseButton = true;
     
@@ -49,9 +45,7 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
     }    
 
     handleVerificarDisponibilidade() {
-        
-        if(this.validarDatas())
-        {
+        if(this.validarDatas()) {
             this.showSpinner = true;
             this.showCloseButton = false;
 
@@ -62,66 +56,57 @@ mensagemDeDataDeCheckOutObrigatoria = 'Por favor, selecione a data de check-out.
                 numeroDaReserva: this.informacoesDaReserva.numeroDaReservaNoResgate,
                 numeroDoQuarto: this.quantidadeQuartos,
                 hospedes: this.informacoesDaReserva.hospedes,
-                resgate: this.informacoesDaReserva.resgate
+                resgate: this.resgate
             };
-
+            
             verificarDisponilidade({entrada: paramEntrada})
-            .then(result => 
-            {
+            .then(result => {
                 this.msgAlteracao = null;
                 this.msgErro = null;
-                if(result.msgErro)
-                {
+                if (result.msgErro) {
                     this.msgErro = result.msgErro;
                     this.modalAlterarReservaDataMsgIsOpen = true;
                     return;              
+                } else {
+                    this.valorTotalReserva = result.valorTotalReserva;
+                    this.diferencaValorReserva = result.diferencaValorReserva;
 
-                }else
-                {
-                    this.pontuacao = result.pontuacao;
-                    this.diferencaPontuacao = result.diferencaPontuacao;
-                    this.msgAlteracao = result.msgAlteracao;
-                    this.ativosDevolvidos = result.ativosDevolvidos;
-                    if(!this.msgAlteracao)
-                    {
+                    if (this.diferencaValorReserva && this.diferencaValorReserva != 0) {
                         this.showCloseButton = true;
                         this.telaAlterarReservaPontuacaoIsOpen = true;
                         this.template.querySelector('[data-id="modalAlterarData"]').classList.add('slds-modal_large');
-                    }else
-                    {
+                    } else {
+                        this.msgAlteracao = 'Não houve diferença de valores na alteração da sua reserva. Deseja prosseguir com a alteração?';
                         this.modalAlterarReservaDataMsgIsOpen = true;
-                    }                       
+                    }
                 }
-            })
-            .catch(error => {
+            }).catch(error => {
                 console.error('erro:', error);
                 this.showCloseButton = true;
-            })
-            .finally(() => {
+            }).finally(() => {
                 this.showSpinner = false;
             });
         }
     }
 
     validarDatas() {
-
         if (this.dataDeCheckIn == null) {
             this.exibirMensagemDeDataDeCheckInObrigatoria();
-            
             return false;
         }
         
         if (this.dataDeCheckOut == null) {
             this.exibirMensagemDeDataDeCheckOutObrigatoria();
-            
             return false;
         }
+
         return true;
     }
 
     exibirMensagemDeDataDeCheckInObrigatoria() {
         toastAviso(this.mensagemDeDataDeCheckInObrigatoria, this);
     }    
+    
     exibirMensagemDeDataDeCheckOutObrigatoria() {
         toastAviso(this.mensagemDeDataDeCheckOutObrigatoria, this);
     }
