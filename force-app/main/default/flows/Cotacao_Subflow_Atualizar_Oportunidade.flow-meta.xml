@@ -8,7 +8,32 @@
             <stringValue>Cotação - Subflow - Atualizar o tipo</stringValue>
         </value>
     </constants>
-    <description>09/01/24 - Heitor Bresola
+    <decisions>
+        <name>desicao_verificaSeTipoDaCotacaoEstaPreenchido</name>
+        <label>O tipo da cotação esta preenchido?</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>atualizarOportunidade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RecordCotacao.SBQQ__Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>16/02/2024 - Heitor Bresola
+Inclusão de desição para atualizar oportunidades que não sejam do tipo &quot;Renovação&quot;
+
+09/01/24 - Heitor Bresola
 Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotação e o tipo da oportunidade conforme o tipo da conta do cliente.</description>
     <environments>Default</environments>
     <interviewLabel>Cotação - Subflow - Atualizar Oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
@@ -35,8 +60,8 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <recordUpdates>
         <name>atualizarDesativarBypass</name>
         <label>Desativar Bypass</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <locationX>308</locationX>
+        <locationY>350</locationY>
         <faultConnector>
             <targetReference>byPass_Log_Subflow_Excecao_de_flows</targetReference>
         </faultConnector>
@@ -59,8 +84,8 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <recordUpdates>
         <name>atualizarOportunidade</name>
         <label>Atualizar oportunidade</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <locationX>308</locationX>
+        <locationY>242</locationY>
         <connector>
             <targetReference>atualizarDesativarBypass</targetReference>
         </connector>
@@ -99,15 +124,15 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>atualizarOportunidade</targetReference>
+            <targetReference>desicao_verificaSeTipoDaCotacaoEstaPreenchido</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
         <name>byPass_Log_Subflow_Excecao_de_flows</name>
         <label>Log - Subflow - Exceção de flows</label>
-        <locationX>440</locationX>
-        <locationY>350</locationY>
+        <locationX>572</locationX>
+        <locationY>458</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -131,8 +156,8 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <subflows>
         <name>Log_Subflow_Excecao_de_flows</name>
         <label>Log - Subflow - Exceção de flows</label>
-        <locationX>704</locationX>
-        <locationY>242</locationY>
+        <locationX>836</locationX>
+        <locationY>350</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
