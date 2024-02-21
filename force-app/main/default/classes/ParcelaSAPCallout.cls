@@ -25,6 +25,47 @@ public class ParcelaSAPCallout extends BaseCallOut{
         System.debug('PARCELA API: ' + parcela);
         return parcela;
     }
+
+    public List<Parcela> recuperarParcelas(String filter, String selectProperties) {
+
+        Map<String,String> header = new Map<String,String>();
+        header.put('Cookie', this.token.obter());
+
+        Map<String, String> mapParams = new Map<String,String>();
+
+        if(filter != null) {
+            mapParams.put('$filter', filter);
+        }
+        
+        if(selectProperties != null) {
+            mapParams.put('$select', selectProperties);
+        }
+
+
+        HttpRestBuilder builder = new HttpRestBuilder();
+        response = builder
+            .setCustomSettings('CriarParcelaSAP')
+            .setMethod('GET')
+            .setParams(mapParams)
+            .setHeader(header)
+            .send();
+
+        if(!sucesso()) 
+        {
+            throw new CallOutSAPException('Houve um erro ao tentar consultar as parcelas');
+
+        }
+
+        ParcelaListResponse getResult = (ParcelaListResponse)JSON.deserialize(response.getBody(), ParcelaListResponse.class);
+        this.log.add(builder.getHttpRequest(), response, LogTipo.INTEGRACAO_PARCELA_SAP);
+       
+        return getResult?.value;
+    }
+
+    public List<Parcela> recuperarParcelas() {
+       return recuperarParcelas(null, null);
+    }
+
     
     public class Parcela {
         public String CardCode { get; set; }
@@ -62,5 +103,10 @@ public class ParcelaSAPCallout extends BaseCallOut{
 
     public class Tax {
         public String MainUsage { get; set; }
-    }    
+    }
+    
+    public class ParcelaListResponse {
+      
+        public List<Parcela> value {get; set;}
+    }
 }
