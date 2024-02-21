@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Cotacao_Subflow_Atualizar_Oportunidade</members>
-		<name>Flow</name>
+		<members>CallOutSAPException</members>
+		<members>GerarParcelaSAPScheduler</members>
+		<members>GerarParcelaSAPSchedulerTest</members>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<members>GetSAPInvoicesHttpCalloutMock</members>
+		<members>ParcelaSAPCallout</members>
+		<members>ParcelaSAPCalloutTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>58.0</version>
 </Package>

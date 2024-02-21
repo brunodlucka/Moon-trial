@@ -29,7 +29,6 @@ public class ParcelaSAPCalloutTest {
         insert requests;
     }
 
-
     @isTest
     static void criarParcelaTest() {
         Log log = new Log();
@@ -80,4 +79,151 @@ public class ParcelaSAPCalloutTest {
         System.assertEquals('7245385', parcelaCriada.TransNum);
         System.assertEquals(true, parcelaCriada.criada());
     }
+
+    @IsTest
+    static void deveConsultarInvoicesNoSap(){
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+        //consulta sem resultado;
+        String urlConsulta = 'callout:SAP/Invoices';
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
+        ParcelaSAPCallout parcelaSAPCallout  = new ParcelaSAPCallout(log, token);
+        Test.startTest();
+       List<ParcelaSAPCallout.Parcela> parcelas =  parcelaSAPCallout.recuperarParcelas();
+        Test.stopTest();
+        
+        Assert.isTrue(getInvoicesHttpCalloutMock.RequestCount == 1);
+        Assert.isNotNull(parcelas);
+        Assert.IsTrue(parcelas.size() == 0);
+
+    }
+
+    @IsTest
+    static void deveConsultarInvoicesNoSapComFiltro(){
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+        //consulta sem resultado;
+
+        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \'C0000034\'';
+        
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
+        ParcelaSAPCallout parcelaSAPCallout  = new ParcelaSAPCallout(log, token);
+        Test.startTest();
+       List<ParcelaSAPCallout.Parcela> parcelas =  parcelaSAPCallout.recuperarParcelas('CardCode eq \'C0000034\'', null);
+        Test.stopTest();
+        
+        Assert.isTrue(getInvoicesHttpCalloutMock.RequestCount == 1);
+        Assert.isNotNull(parcelas);
+       
+
+    }
+
+    @IsTest
+    static void deveConsultarInvoicesNoSapComSelectDePropriedades(){
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+        
+        ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+
+        parcela.CardCode = 'C0137586';
+        parcela.DocEntry = '9197980';
+        parcela.DocNum = '6533830';
+        parcela.TransNum = '14366394';
+        
+        getInvoicesHttpCalloutMock.addItemResult(parcela);
+
+        String urlConsulta = 'callout:SAP/Invoices?$select=CardCode,DocEntry,DocNum,TransNum';
+        
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
+        ParcelaSAPCallout parcelaSAPCallout  = new ParcelaSAPCallout(log, token);
+        Test.startTest();
+       List<ParcelaSAPCallout.Parcela> parcelas =  parcelaSAPCallout.recuperarParcelas(null, 'CardCode,DocEntry,DocNum,TransNum');
+        Test.stopTest();
+        
+        Assert.isTrue(getInvoicesHttpCalloutMock.RequestCount == 1);
+        Assert.isNotNull(parcelas);
+        Assert.isTrue(parcelas.size() == 1);
+
+        ParcelaSAPCallout.Parcela parcelaRecuperada = parcelas.get(0);
+
+        Assert.isNotNull(parcelaRecuperada.CardCode);
+        Assert.isNotNull(parcelaRecuperada.DocEntry);
+        Assert.isNotNull(parcelaRecuperada.DocNum);
+        Assert.isNotNull(parcelaRecuperada.TransNum);
+
+        Assert.isNull(parcelaRecuperada.DocDate);
+        Assert.isNull(parcelaRecuperada.DocDueDate);
+
+       
+
+    }
+
+    @IsTest
+    static void deveLancarExcessaoDoSapCasoNaoTenhaSucessoNaConsulta(){
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock()
+        .changeStatusCodeResponse(500);
+        //consulta sem resultado;
+        String urlConsulta = 'callout:SAP/Invoices';
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
+        try {
+            ParcelaSAPCallout parcelaSAPCallout  = new ParcelaSAPCallout(log, token);
+            Test.startTest();
+           List<ParcelaSAPCallout.Parcela> parcelas =  parcelaSAPCallout.recuperarParcelas();
+            Test.stopTest();
+
+            Assert.fail('deveria lançar um exceção do tipo CallOutSAPException');
+        } 
+        catch (CallOutSAPException ex) {
+            Assert.isTrue(ex != null);
+            Assert.areEqual('Houve um erro ao tentar consultar as parcelas', ex.getMessage());
+        }
+        catch (Exception ex) {
+            Assert.fail('Não deveria disparar nenhum outro tipo de exceção');
+        }
+
+        
+        
+    }
+
 }
