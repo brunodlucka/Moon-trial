@@ -1,43 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>59.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <constants>
-        <name>consNomeFluxo</name>
+        <name>consNomeDoFluxo</name>
         <dataType>String</dataType>
         <value>
             <stringValue>Cotação - Subflow - Atualizar o tipo</stringValue>
         </value>
     </constants>
-    <decisions>
-        <name>desicao_verificaSeTipoDaCotacaoEstaPreenchido</name>
-        <label>O tipo da cotação esta preenchido?</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
-        <defaultConnector>
-            <targetReference>atualizarOportunidade</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>RecordCotacao.SBQQ__Type__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <description>16/02/2024 - Heitor Bresola
+    <description>21/02/2024 - Leonardo Araujo
+Quando uma cotação é criada, a fase e o tipo da oportunidade relacionada são atualizados de acordo com os valores da cotação, contanto que a oportunidade não seja uma renovação.
+
+16/02/2024 - Heitor Bresola
 Inclusão de desição para atualizar oportunidades que não sejam do tipo &quot;Renovação&quot;
 
 09/01/24 - Heitor Bresola
 Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotação e o tipo da oportunidade conforme o tipo da conta do cliente.</description>
     <environments>Default</environments>
-    <interviewLabel>Cotação - Subflow - Atualizar Oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Cotação - Subflow - Atualizar Oportunidade</label>
+    <formulas>
+        <name>formulaFaseOportunidade</name>
+        <dataType>String</dataType>
+        <expression>IF(
+	3
+	&gt;
+	CASE(
+		TEXT({!Record.SBQQ__Opportunity2__r.StageName}),
+		&quot;Oportunidade Nova&quot;,
+		1,
+		&quot;Negociação&quot;,
+		2,
+		&quot;Cotação Criada&quot;,
+		3,
+		&quot;Aguardando Aceite&quot;,
+		4,
+		&quot;Análise de Crédito&quot;,
+		5,
+		&quot;Pendente&quot;,
+		6,
+		&quot;Validaçao de Dados Bancários&quot;,
+		7,
+		&quot;Fechado Ganho&quot;,
+		8,
+		&quot;Fechado Perdido&quot;,
+		9,
+		10
+		),
+	&quot;Cotação Criada&quot;,
+	TEXT({!Record.SBQQ__Opportunity2__r.StageName})
+	)</expression>
+    </formulas>
+    <interviewLabel>Cotação - Subflow - Atualização da fase e do tipo da oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Cotação - Subflow - Atualização da fase e do tipo da oportunidade</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -60,17 +73,24 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <recordUpdates>
         <name>atualizarDesativarBypass</name>
         <label>Desativar Bypass</label>
-        <locationX>308</locationX>
-        <locationY>350</locationY>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
         <faultConnector>
-            <targetReference>byPass_Log_Subflow_Excecao_de_flows</targetReference>
+            <targetReference>subflowCriarLog2</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>RecordCotacao.SBQQ__Opportunity2__c</elementReference>
+                <elementReference>Record.SBQQ__Opportunity2__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__Renewal__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <inputAssignments>
@@ -84,20 +104,27 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <recordUpdates>
         <name>atualizarOportunidade</name>
         <label>Atualizar oportunidade</label>
-        <locationX>308</locationX>
-        <locationY>242</locationY>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
         <connector>
             <targetReference>atualizarDesativarBypass</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>Log_Subflow_Excecao_de_flows</targetReference>
+            <targetReference>subflowCriarLog1</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>RecordCotacao.SBQQ__Opportunity2__c</elementReference>
+                <elementReference>Record.SBQQ__Opportunity2__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__Renewal__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <inputAssignments>
@@ -109,35 +136,36 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <inputAssignments>
             <field>StageName</field>
             <value>
-                <stringValue>Cotação Criada</stringValue>
+                <elementReference>formulaFaseOportunidade</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Tipo_da_Oportunidade__c</field>
             <value>
-                <elementReference>RecordCotacao.SBQQ__Type__c</elementReference>
+                <elementReference>Record.SBQQ__Type__c</elementReference>
             </value>
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>desicao_verificaSeTipoDaCotacaoEstaPreenchido</targetReference>
+            <targetReference>atualizarOportunidade</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
-        <name>byPass_Log_Subflow_Excecao_de_flows</name>
-        <label>Log - Subflow - Exceção de flows</label>
-        <locationX>572</locationX>
-        <locationY>458</locationY>
+        <name>subflowCriarLog1</name>
+        <label>Criar log</label>
+        <locationX>704</locationX>
+        <locationY>242</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
             <value>
-                <elementReference>RecordCotacao.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -149,20 +177,20 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <inputAssignments>
             <name>Nome_do_flow</name>
             <value>
-                <elementReference>consNomeFluxo</elementReference>
+                <elementReference>consNomeDoFluxo</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>Log_Subflow_Excecao_de_flows</name>
-        <label>Log - Subflow - Exceção de flows</label>
-        <locationX>836</locationX>
+        <name>subflowCriarLog2</name>
+        <label>Criar log</label>
+        <locationX>440</locationX>
         <locationY>350</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
             <value>
-                <elementReference>RecordCotacao.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -174,12 +202,12 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <inputAssignments>
             <name>Nome_do_flow</name>
             <value>
-                <elementReference>consNomeFluxo</elementReference>
+                <elementReference>consNomeDoFluxo</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <variables>
-        <name>RecordCotacao</name>
+        <name>Record</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
