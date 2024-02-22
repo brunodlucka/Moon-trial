@@ -121,7 +121,7 @@ public class ParcelaSAPCalloutTest {
         GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
         //consulta sem resultado;
 
-        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \'C0000034\'';
+        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode+eq+\'C0000034\'';
         
         multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 

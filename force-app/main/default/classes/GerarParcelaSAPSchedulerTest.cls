@@ -98,7 +98,9 @@ public class GerarParcelaSAPSchedulerTest {
     //consulta sem resultado;
     Account conta = TestUtils.obterPrimeiraContaEncontrada();
     Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
-    String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+
+    String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+    
     multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 
     Test.setMock(HttpCalloutMock.class, multiStaticMock);

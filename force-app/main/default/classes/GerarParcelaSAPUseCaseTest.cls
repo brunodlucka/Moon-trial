@@ -129,7 +129,7 @@ public class GerarParcelaSAPUseCaseTest {
 
         GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
         //consulta sem resultado;
-        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
         multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -185,8 +185,8 @@ public class GerarParcelaSAPUseCaseTest {
         
         getInvoicesHttpCalloutMock.addItemResult(parcelaEncontradaNaConsulta);
 
-
-        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        
         multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -253,7 +253,7 @@ public class GerarParcelaSAPUseCaseTest {
         
         getInvoicesHttpCalloutMock.addItemResult(parcelaQueDeveSerRelacionada);
 
-        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
         multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
@@ -303,7 +303,7 @@ public class GerarParcelaSAPUseCaseTest {
         GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock()
         .changeStatusCodeResponse(500);
         //consulta sem resultado;
-        String urlConsulta = 'callout:SAP/Invoices?$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
         multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
 
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
