@@ -19,11 +19,6 @@
                 <label>Adesão</label>
             </value>
             <value>
-                <fullName>Renovação</fullName>
-                <default>false</default>
-                <label>Renovação</label>
-            </value>
-            <value>
                 <fullName>Upsell</fullName>
                 <default>false</default>
                 <label>Upsell</label>
@@ -57,6 +52,11 @@
                 <fullName>Antecipação de renovação</fullName>
                 <default>false</default>
                 <label>Antecipação de renovação</label>
+            </value>
+            <value>
+                <fullName>Renewal</fullName>
+                <default>false</default>
+                <label>Renovação</label>
             </value>
         </valueSetDefinition>
     </valueSet>

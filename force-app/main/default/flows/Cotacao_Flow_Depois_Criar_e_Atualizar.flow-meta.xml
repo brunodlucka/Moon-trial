@@ -2,13 +2,13 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
     <decisions>
-        <name>CotacaoAprovada</name>
-        <label>Cotacão Aprovada?</label>
+        <name>decisaoCotacaoAprovada</name>
+        <label>Cotacão aprovada?</label>
         <locationX>446</locationX>
         <locationY>539</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>VERDADEIRO</name>
+            <name>sim_decisaoCotacaoAprovada</name>
             <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.SBQQ__Status__c</leftValueReference>
@@ -39,28 +39,28 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Enviar_Link_da_Pagina_de_Aceite</targetReference>
+                <targetReference>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</targetReference>
             </connector>
-            <label>VERDADEIRO</label>
+            <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>Criado_ou_Atualizado</name>
-        <label>Criado ou Atualizado</label>
+        <name>decisaoCriadoOuAtualizado</name>
+        <label>Criado ou atualizado?</label>
         <locationX>248</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>CotacaoAprovada</targetReference>
+            <targetReference>decisaoCotacaoAprovada</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
-            <name>Criado</name>
+            <name>Criado_decisaoCriadoOuAtualizado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record__Prior.Id</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>formulaRegistroCriado</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.Id</elementReference>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -70,13 +70,13 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Flow_Habilitado</name>
-        <label>Flow Habilitado?</label>
+        <name>decisaoFlowHabilitado</name>
+        <label>Flow habilitado?</label>
         <locationX>545</locationX>
         <locationY>323</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>SIM</name>
+            <name>sim_decisaoFlowHabilitado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Setup.TriggerFlow__c.Cotacao_Flow__c</leftValueReference>
@@ -86,9 +86,9 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Criado_ou_Atualizado</targetReference>
+                <targetReference>decisaoCriadoOuAtualizado</targetReference>
             </connector>
-            <label>SIM</label>
+            <label>Sim</label>
         </rules>
     </decisions>
     <description>09/01/24 - Heitor Bresola
@@ -99,6 +99,11 @@ Fluxo disparado na ação de criação ou atualização do Objeto Cotação (SBQ
 18/10/21 - Iago Silva
 Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__EmailTemplateId__c</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formulaRegistroCriado</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
     <interviewLabel>Cotação - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Flow - Depois Criar e Atualizar</label>
     <processMetadataValues>
@@ -124,7 +129,7 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
         <locationX>419</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Flow_Habilitado</targetReference>
+            <targetReference>decisaoFlowHabilitado</targetReference>
         </connector>
         <object>SBQQ__Quote__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
@@ -133,20 +138,20 @@ Subflow adicionado - Para atualizar os campos: SBQQ__DefaultTemplate__c/ SBQQ__E
     <status>Active</status>
     <subflows>
         <name>Cotacao_Subflow_Atualizar_Oportunidade</name>
-        <label>Cotação - Subflow - Atualizar Oportunidade</label>
+        <label>Cotação - Subflow - Atualização da fase e do tipo da oportunidade</label>
         <locationX>50</locationX>
         <locationY>539</locationY>
         <flowName>Cotacao_Subflow_Atualizar_Oportunidade</flowName>
         <inputAssignments>
-            <name>RecordCotacao</name>
+            <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>Enviar_Link_da_Pagina_de_Aceite</name>
-        <label>Enviar Link da Página de Aceite</label>
+        <name>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</name>
+        <label>Cotação - Subflow - Enviar Link da Página de Aceite</label>
         <locationX>314</locationX>
         <locationY>647</locationY>
         <flowName>Cotacao_Subflow_Enviar_Link_da_P_gina_de_Aceite</flowName>

@@ -68,7 +68,12 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <fullName>Falha no processo de upgrade do plano</fullName>
                 <default>false</default>
                 <label>Falha no processo de upgrade do plano</label>
-            </value>            
+            </value>
+            <value>
+                <fullName>Cliente cancelado</fullName>
+                <default>false</default>
+                <label>Cliente cancelado</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
