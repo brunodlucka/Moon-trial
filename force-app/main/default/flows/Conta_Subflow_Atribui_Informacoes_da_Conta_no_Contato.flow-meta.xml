@@ -1,40 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>55.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
+    <constants>
+        <name>consNomeDoFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Conta - Subflow - Atualização dos dados no contato principal</stringValue>
+        </value>
+    </constants>
     <decisions>
-        <name>Deve_Atualizar_Contato</name>
-        <label>Deve Atualizar Contato</label>
-        <locationX>771</locationX>
-        <locationY>212</locationY>
+        <name>decisaoContaAtualizada</name>
+        <label>Conta atualizada?</label>
+        <locationX>578</locationX>
+        <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim</name>
+            <name>sim_decisaoContaAtualizada</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>AtualizarContato</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>Record_Prior</leftValueReference>
+                <operator>NotEqualTo</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <elementReference>Record</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Obter_Assunto_Atualiza_o_de_Dados_Cadastrais</targetReference>
+                <targetReference>obterContatoPrincipal</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
+    <description>Leonardo Araujo - 20/02/2024
+Caso uma conta seja atualizada, alguns campos de interesse são atualizados no contato principal. Além disso, um protocolo e um caso são criados para indicar a alteração de dados.</description>
+    <environments>Default</environments>
     <formulas>
-        <name>PrimeiroNomedaConta</name>
+        <name>formulaPrimeiroNomeDaConta</name>
         <dataType>String</dataType>
-        <expression>LEFT({!Conta.Name}, FIND(&quot; &quot;, {!Conta.Name}))</expression>
+        <expression>LEFT({!Record.Name}, FIND(&quot; &quot;, {!Record.Name}))</expression>
     </formulas>
     <formulas>
-        <name>SobrenomedaConta</name>
+        <name>formulaSobrenomeDaConta</name>
         <dataType>String</dataType>
-        <expression>MID({!Conta.Name}, FIND(&quot; &quot;, {!Conta.Name}), LEN({!Conta.Name}))</expression>
+        <expression>MID({!Record.Name}, FIND(&quot; &quot;, {!Record.Name}), LEN({!Record.Name}))</expression>
     </formulas>
-    <interviewLabel>Conta- Subflow - Atribui Informações da Conta no Contato {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Conta- Subflow - Atribui Informações da Conta no Contato</label>
+    <interviewLabel>Conta - Subflow - Atualização dos dados no contato principal {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Conta - Subflow - Atualização dos dados no contato principal</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -44,7 +54,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -55,20 +65,23 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
-        <name>Criar_Caso</name>
-        <label>Criar Caso</label>
-        <locationX>1317</locationX>
-        <locationY>415</locationY>
+        <name>criarCaso</name>
+        <label>Criar caso</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <faultConnector>
+            <targetReference>subflowCriarLog3</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>Conta.Id</elementReference>
+                <elementReference>Record.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Assunto__c</field>
             <value>
-                <elementReference>Obter_Assunto_Atualiza_o_de_Dados_Cadastrais.Id</elementReference>
+                <elementReference>obterAssuntoAtualizacaoDadosCadastrais.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -80,7 +93,7 @@
         <inputAssignments>
             <field>ContactId</field>
             <value>
-                <elementReference>Obter_Contato.Id</elementReference>
+                <elementReference>obterContatoPrincipal.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -98,43 +111,46 @@
         <inputAssignments>
             <field>Protocolo__c</field>
             <value>
-                <elementReference>Criar_Protocolo</elementReference>
+                <elementReference>criarProtocolo</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
-        <name>Criar_Protocolo</name>
-        <label>Criar Protocolo</label>
-        <locationX>1199</locationX>
-        <locationY>416</locationY>
+        <name>criarProtocolo</name>
+        <label>Criar protocolo</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <connector>
-            <targetReference>Criar_Caso</targetReference>
+            <targetReference>obterAssuntoAtualizacaoDadosCadastrais</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>subflowCriarLog2</targetReference>
+        </faultConnector>
         <inputAssignments>
             <field>Conta__c</field>
             <value>
-                <elementReference>Conta.Id</elementReference>
+                <elementReference>Record.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Contato__c</field>
             <value>
-                <elementReference>Obter_Contato.Id</elementReference>
+                <elementReference>obterContatoPrincipal.Id</elementReference>
             </value>
         </inputAssignments>
         <object>Protocolo__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
-        <name>Obter_Assunto_Atualiza_o_de_Dados_Cadastrais</name>
-        <label>Obter Assunto Atualização de Dados Cadastrais</label>
-        <locationX>777</locationX>
-        <locationY>412</locationY>
+        <name>obterAssuntoAtualizacaoDadosCadastrais</name>
+        <label>Obter assunto de atualização de dados cadastrais</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Atualizar_Contato</targetReference>
+            <targetReference>criarCaso</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -146,44 +162,25 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Administracao_de_Assuntos__c</object>
-        <queriedFields>Id</queriedFields>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>Obter_Contato</name>
-        <label>Obter Contato</label>
-        <locationX>1069</locationX>
-        <locationY>417</locationY>
+        <name>obterContatoPrincipal</name>
+        <label>Obter contato principal</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Criar_Protocolo</targetReference>
+            <targetReference>atualizarContatoPrincipal</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Conta.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Atualizar_Contato</name>
-        <label>Atualizar Contato</label>
-        <locationX>921</locationX>
-        <locationY>416</locationY>
-        <connector>
-            <targetReference>Obter_Contato</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Conta.Id</elementReference>
+                <elementReference>Record.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -193,91 +190,193 @@
                 <booleanValue>true</booleanValue>
             </value>
         </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>atualizarContatoPrincipal</name>
+        <label>Atualizar contato principal</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>criarProtocolo</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>subflowCriarLog1</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>obterContatoPrincipal.Id</elementReference>
+            </value>
+        </filters>
         <inputAssignments>
             <field>Bairro__c</field>
             <value>
-                <elementReference>Conta.Bairro__c</elementReference>
+                <elementReference>Record.Bairro__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Complemento__c</field>
             <value>
-                <elementReference>Conta.Complemento__c</elementReference>
+                <elementReference>Record.Complemento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Email</field>
             <value>
-                <elementReference>Conta.Email__c</elementReference>
+                <elementReference>Record.Email__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>FirstName</field>
             <value>
-                <elementReference>PrimeiroNomedaConta</elementReference>
+                <elementReference>formulaPrimeiroNomeDaConta</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>LastName</field>
             <value>
-                <elementReference>SobrenomedaConta</elementReference>
+                <elementReference>formulaSobrenomeDaConta</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>MailingCity</field>
             <value>
-                <elementReference>Conta.BillingCity</elementReference>
+                <elementReference>Record.BillingCity</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>MailingPostalCode</field>
             <value>
-                <elementReference>Conta.BillingPostalCode</elementReference>
+                <elementReference>Record.BillingPostalCode</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>MailingState</field>
             <value>
-                <elementReference>Conta.BillingState</elementReference>
+                <elementReference>Record.BillingState</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>MailingStreet</field>
             <value>
-                <elementReference>Conta.BillingStreet</elementReference>
+                <elementReference>Record.BillingStreet</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>MobilePhone</field>
             <value>
-                <elementReference>Conta.Celular__c</elementReference>
+                <elementReference>Record.Celular__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Numero__c</field>
             <value>
-                <elementReference>Conta.Numero_Local__c</elementReference>
+                <elementReference>Record.Numero_Local__c</elementReference>
             </value>
         </inputAssignments>
         <object>Contact</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>650</locationX>
-        <locationY>48</locationY>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Deve_Atualizar_Contato</targetReference>
+            <targetReference>decisaoContaAtualizada</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>subflowCriarLog1</name>
+        <label>Criar log</label>
+        <locationX>842</locationX>
+        <locationY>458</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>consNomeDoFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subflowCriarLog2</name>
+        <label>Criar log</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>consNomeDoFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subflowCriarLog3</name>
+        <label>Criar log</label>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>consNomeDoFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
-        <name>AtualizarContato</name>
-        <dataType>Boolean</dataType>
+        <name>Record</name>
+        <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <objectType>Account</objectType>
     </variables>
     <variables>
-        <name>Conta</name>
+        <name>Record_Prior</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
