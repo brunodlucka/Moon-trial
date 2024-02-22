@@ -61,4 +61,11 @@ public with sharing class GetSAPInvoicesHttpCalloutMock implements HttpCalloutMo
 
         return this;
     }
+
+    public static string createAStaticUrlForInvoices(string queryParams) {
+
+       string urlConsulta = 'callout:SAP/Invoices' + (queryParams != null ? ('?' + queryParams.replaceAll(' ', '+')) : '');
+    
+        return urlConsulta;
+    }
 }

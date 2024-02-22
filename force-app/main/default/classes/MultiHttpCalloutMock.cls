@@ -27,7 +27,9 @@ public class MultiHttpCalloutMock implements HttpCalloutMock{
         HttpCalloutMock mock = mocks.get(endpoint);
         
         if (mock == null) {
+            Assert.fail('Endpoint `' + endpoint + '` was not mocked.');
             throw new CallOutMockException('Endpoint `' + endpoint + '` was not mocked.');
+
         }
 
         return mock.respond(request);

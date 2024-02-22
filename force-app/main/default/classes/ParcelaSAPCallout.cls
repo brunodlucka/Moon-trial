@@ -34,6 +34,9 @@ public class ParcelaSAPCallout extends BaseCallOut{
         Map<String, String> mapParams = new Map<String,String>();
 
         if(filter != null) {
+
+            filter = filter.replaceAll(' ', '+');
+
             mapParams.put('$filter', filter);
         }
         
