@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
-		<members>SBQQ__Quote__c.SBQQ__Type__c</members>
+		<members>Lead.CPFIndicante__c</members>
+		<members>Lead.Campanha__c</members>
+		<members>Lead.EmailIndicante__c</members>
+		<members>Lead.LeadScoring__c</members>
+		<members>Lead.NomeIndicante__c</members>
+		<members>Lead.Tag__c</members>
+		<members>Lead.URLReferencia__c</members>
+		<members>Lead.UTMParameters__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ContaSubflowPerdaDeOportunidadesNoCancelamentoDoCliente</members>
-		<members>Conta_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Conta_Subflow_Atribui_Informacoes_da_Conta_no_Contato</members>
-		<members>Conta_Subflow_Atualizar_Email_do_Contrato_Pai</members>
-		<members>Cotacao_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Cotacao_Subflow_Atualizar_Oportunidade</members>
-		<name>Flow</name>
+		<members>Pagina_de_registro_Lead_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>pt_BR</members>
-		<name>Translations</name>
+		<members>Lead_Flow_Antes_criar_e_atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
