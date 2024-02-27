@@ -2,6 +2,19 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>57.0</apiVersion>
     <assignments>
+        <name>atribuirContaIndicante</name>
+        <label>Atribuir conta indicante</label>
+        <locationX>182</locationX>
+        <locationY>1019</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Cliente_indicante__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>obterContaIndicante.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
         <name>Bloquear_criacao_do_lead_1</name>
         <label>Bloquear criação do lead</label>
         <locationX>50</locationX>
@@ -13,11 +26,14 @@
                 <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
+        <connector>
+            <targetReference>obterContaIndicante</targetReference>
+        </connector>
     </assignments>
     <assignments>
         <name>Bloquear_criacao_do_lead_2</name>
         <label>Bloquear criação do lead</label>
-        <locationX>578</locationX>
+        <locationX>490</locationX>
         <locationY>827</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
@@ -30,7 +46,7 @@
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>545</locationX>
+        <locationX>501</locationX>
         <locationY>395</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
@@ -55,7 +71,7 @@
     <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
-        <locationX>908</locationX>
+        <locationX>820</locationX>
         <locationY>503</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -79,6 +95,9 @@
         <label>Existem leads com mesmo email?</label>
         <locationX>182</locationX>
         <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>obterContaIndicante</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_existem_leads_com_mesmo_email_1</name>
@@ -99,7 +118,7 @@
     <decisions>
         <name>Existem_leads_com_mesmo_email_2</name>
         <label>Existem leads com mesmo email?</label>
-        <locationX>710</locationX>
+        <locationX>622</locationX>
         <locationY>719</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -121,7 +140,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>957</locationX>
+        <locationX>891</locationX>
         <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -207,7 +226,7 @@
     <recordLookups>
         <name>Obter_leads_com_mesmo_email_2</name>
         <label>Obter leads com mesmo email</label>
-        <locationX>710</locationX>
+        <locationX>622</locationX>
         <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -246,8 +265,52 @@
         <object>Lead</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>obterContaIndicante</name>
+        <label>Obter conta indicante</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>atribuirContaIndicante</targetReference>
+        </connector>
+        <filterLogic>(1 AND 2) OR (3 AND 4)</filterLogic>
+        <filters>
+            <field>Numero_do_Documento_1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CPFIndicante__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Numero_do_Documento_1__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Email__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.EmailIndicante__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Email__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <start>
-        <locationX>831</locationX>
+        <locationX>765</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
