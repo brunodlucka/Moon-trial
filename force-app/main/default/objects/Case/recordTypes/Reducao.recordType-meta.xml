@@ -8,23 +8,15 @@
     <picklistValues>
         <picklist>MotivoIsencaoMultaNaoCompensatoria__c</picklist>
         <values>
-            <fullName>Contenção de gastos</fullName>
+            <fullName>Cliente manteve outra assinatura ativa</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Desistência de diárias avulsas</fullName>
+            <fullName>Cliente realizou redução temporária</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>Erro no cadastramento da proposta</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Informações incorretas na venda</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Renovação com valores altos</fullName>
+            <fullName>Exceção devido ao tempo de base do cliente</fullName>
             <default>false</default>
         </values>
     </picklistValues>
@@ -166,17 +158,6 @@
         </values>
         <values>
             <fullName>User didn%27t attend training</fullName>
-            <default>false</default>
-        </values>
-    </picklistValues>
-    <picklistValues>
-        <picklist>TipoDeManutencao__c</picklist>
-        <values>
-            <fullName>Permanente</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Temporária</fullName>
             <default>false</default>
         </values>
     </picklistValues>

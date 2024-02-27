@@ -16,28 +16,48 @@ Campo utilizado para informar o motivo da isenção da multa não compensatória
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
+                <fullName>Cliente manteve outra assinatura ativa</fullName>
+                <default>false</default>
+                <label>Cliente manteve outra assinatura ativa</label>
+            </value>
+            <value>
+                <fullName>Cliente realizou redução temporária</fullName>
+                <default>false</default>
+                <label>Cliente realizou redução temporária</label>
+            </value>
+            <value>
+                <fullName>Exceção devido ao tempo de base do cliente</fullName>
+                <default>false</default>
+                <label>Exceção devido ao tempo de base do cliente</label>
+            </value>
+            <value>
                 <fullName>Contenção de gastos</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Contenção de gastos</label>
             </value>
             <value>
                 <fullName>Desistência de diárias avulsas</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Desistência de diárias avulsas</label>
             </value>
             <value>
                 <fullName>Erro no cadastramento da proposta</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Erro no cadastramento da proposta</label>
             </value>
             <value>
                 <fullName>Informações incorretas na venda</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Informações incorretas na venda</label>
             </value>
             <value>
                 <fullName>Renovação com valores altos</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Renovação com valores altos</label>
             </value>
         </valueSetDefinition>
