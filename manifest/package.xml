@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Case.MotivoIsencaoMultaNaoCompensatoria__c</members>
+		<members>Opportunity.ProprietarioAlterado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Case.Reducao</members>
-		<name>RecordType</name>
+		<members>Pagina_de_registro_Oportunidade_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>

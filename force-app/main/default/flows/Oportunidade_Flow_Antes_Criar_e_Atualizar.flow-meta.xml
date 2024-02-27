@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>57.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <assignments>
         <description>Marcação do campo Toggle como verdadeiro. Quando esse campo é marcado, a regra de validação VR01_OPP_ImpedirCriacaoDoRegistro é acionada, impedindo a criação do registro.</description>
         <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
@@ -33,7 +33,7 @@
         <name>atribuicao_Atualizar_data_da_analise</name>
         <label>Atualizar data da análise</label>
         <locationX>1304</locationX>
-        <locationY>611</locationY>
+        <locationY>911</locationY>
         <assignmentItems>
             <assignToReference>$Record.Data_da_Analise__c</assignToReference>
             <operator>Assign</operator>
@@ -63,10 +63,33 @@
         </connector>
     </assignments>
     <assignments>
+        <name>atribuirAtualizarFaseParaNegociacao</name>
+        <label>Atualizar fase para Negociação</label>
+        <locationX>1304</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Negociação</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.ProprietarioAlterado__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>decisao_Passou_por_analise_de_credito</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Contratar</name>
         <label>Contratar</label>
         <locationX>1106</locationX>
-        <locationY>1019</locationY>
+        <locationY>1319</locationY>
         <assignmentItems>
             <assignToReference>$Record.SBQQ__Contracted__c</assignToReference>
             <operator>Assign</operator>
@@ -81,7 +104,7 @@
         <locationX>941</locationX>
         <locationY>395</locationY>
         <defaultConnector>
-            <targetReference>decisao_Passou_por_analise_de_credito</targetReference>
+            <targetReference>decisaoProprietarioAlteradoPrimeiraVez</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -216,7 +239,7 @@
         <name>decisao_Passou_por_analise_de_credito</name>
         <label>Passou por análise de crédito?</label>
         <locationX>1436</locationX>
-        <locationY>503</locationY>
+        <locationY>803</locationY>
         <defaultConnector>
             <targetReference>Ganhou</targetReference>
         </defaultConnector>
@@ -238,10 +261,42 @@
         </rules>
     </decisions>
     <decisions>
+        <name>decisaoProprietarioAlteradoPrimeiraVez</name>
+        <label>Proprietário alterado pela primeira vez?</label>
+        <locationX>1436</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Passou_por_analise_de_credito</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoProprietarioAlteradoPrimeiraVez</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ProprietarioAlterado__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuirAtualizarFaseParaNegociacao</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Deve_ser_contratada</name>
         <label>Deve ser contratada?</label>
         <locationX>1238</locationX>
-        <locationY>911</locationY>
+        <locationY>1211</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Deve_Sim</name>
@@ -285,7 +340,7 @@
         <name>Ganhou</name>
         <label>Ganhou?</label>
         <locationX>1436</locationX>
-        <locationY>803</locationY>
+        <locationY>1103</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_Ganhou</name>
@@ -310,7 +365,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>07/06/2023 - Léo Araujo
+    <description>26/02/2024 - Léo Araujo e Heitor Bresola
+Adicionado: quando o proprietário de uma oportunidade for alterado pela primeira vez, sua fase é modificada para Negociação.
+
+07/06/2023 - Léo Araujo
 Adicionada uma árvore no caminho de criação de oportunidade. Quando uma oportunidade é criada, caso seja proveniente da conversão de um lead, sua origem é atribuída. Caso a oportunidade criada seja proveniente do site, é verificado se o cliente possui oportunidades em análise financeira. Se sim, a criação da oportunidade é bloqueada. Caso a oportunidade criada não seja proveniente do site, é verificado se o cliente possui oportunidades em aberto. Se sim, a criação da oportunidade é bloqueada.
 
 08/05/2023 - Léo Araujo
