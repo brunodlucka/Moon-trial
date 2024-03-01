@@ -18,10 +18,80 @@
             <name>sim_decisaoContaAtualizada</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Record_Prior</leftValueReference>
+                <leftValueReference>Record_Prior.Name</leftValueReference>
                 <operator>NotEqualTo</operator>
                 <rightValue>
-                    <elementReference>Record</elementReference>
+                    <elementReference>Record.Name</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Data_de_Nascimento__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Data_de_Nascimento__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Celular__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Celular__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Email__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Email__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.BillingStreet</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.BillingStreet</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.BillingCity</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.BillingCity</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.BillingState</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.BillingState</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.BillingPostalCode</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.BillingPostalCode</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Bairro__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Bairro__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Numero_Local__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Numero_Local__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Prior.Complemento__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record.Complemento__c</elementReference>
                 </rightValue>
             </conditions>
             <connector>
@@ -30,7 +100,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Leonardo Araujo - 20/02/2024
+    <description>Leonardo Barão - 01/03/2024
+Ajuste na decisão principal para considerar a comparação dos campos de cadastro ao invés do registro completo.
+
+Leonardo Araujo - 20/02/2024
 Caso uma conta seja atualizada, alguns campos de interesse são atualizados no contato principal. Além disso, um protocolo e um caso são criados para indicar a alteração de dados.</description>
     <environments>Default</environments>
     <formulas>
