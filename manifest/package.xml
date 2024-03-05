@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Conta_Subflow_Atribui_Informacoes_da_Conta_no_Contato</members>
-		<name>Flow</name>
+		<members>Administracao_Hotelaria__c.DataInicioContrato__c</members>
+		<members>Administracao_Hotelaria__c.DataTerminoContrato__c</members>
+		<members>Administracao_Hotelaria__c.PercentualReajuste__c</members>
+		<members>Administracao_Hotelaria__c.PrazoPagamento__c</members>
+		<members>Administracao_Hotelaria__c.QuantidadeBloqueios__c</members>
+		<members>Administracao_Hotelaria__c.TarifaAcordo__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<name>Layout</name>
 	</types>
 	<version>58.0</version>
 </Package>
