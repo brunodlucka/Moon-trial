@@ -2,6 +2,13 @@
 <Queue xmlns="http://soap.sforce.com/2006/04/metadata">
     <doesSendEmailToMembers>false</doesSendEmailToMembers>
     <name>Fila Suporte de Vendas</name>
+    <queueMembers>
+        <users>
+            <user>anderson.costa@viagensmontreal.com</user>
+            <user>bruno.freitas@viagensmontreal.com</user>
+            <user>heitor.bresola@viagensmontreal.com</user>
+        </users>
+    </queueMembers>
     <queueRoutingConfig>Roteamento_Casos</queueRoutingConfig>
     <queueSobject>
         <sobjectType>Case</sobjectType>
