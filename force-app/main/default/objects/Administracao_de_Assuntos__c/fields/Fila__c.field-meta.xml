@@ -16,6 +16,11 @@
                 <label>Agência de Viagens</label>
             </value>
             <value>
+                <fullName>Cobrança</fullName>
+                <default>false</default>
+                <label>Cobrança</label>
+            </value>
+            <value>
                 <fullName>Contas a Pagar</fullName>
                 <default>false</default>
                 <label>Contas a Pagar</label>
@@ -26,14 +31,9 @@
                 <label>Contas a Receber</label>
             </value>
             <value>
-                <fullName>Fila Cobrança</fullName>
+                <fullName>Gestor de Atendimento</fullName>
                 <default>false</default>
-                <label>Fila Cobrança</label>
-            </value>
-            <value>
-                <fullName>Gestor de cobrança</fullName>
-                <default>false</default>
-                <label>Gestor de cobrança</label>
+                <label>Gestor de Atendimento</label>
             </value>
             <value>
                 <fullName>Ouvidoria</fullName>
