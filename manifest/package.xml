@@ -9,7 +9,9 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+		<members>OportunidadeSubflowAtualizarBypassFaseNegociacao</members>
+        <members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+        <members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
 		<name>Flow</name>
 	</types>
 	<version>58.0</version>
