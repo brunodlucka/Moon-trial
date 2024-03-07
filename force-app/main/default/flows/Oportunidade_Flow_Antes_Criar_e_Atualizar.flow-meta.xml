@@ -68,6 +68,13 @@
         <locationX>1304</locationX>
         <locationY>611</locationY>
         <assignmentItems>
+            <assignToReference>$Record.Bypass_Validacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
             <assignToReference>$Record.StageName</assignToReference>
             <operator>Assign</operator>
             <value>
