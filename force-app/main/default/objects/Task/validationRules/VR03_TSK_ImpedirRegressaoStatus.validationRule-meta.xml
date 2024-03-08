@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_TSK_ImpedirRegressaoStatus</fullName>
+    <active>true</active>
+    <description>O status não pode ser alterado uma vez que a tarefa seja concluída.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(PRIORVALUE(Status)) = &apos;Completed&apos;</errorConditionFormula>
+    <errorMessage>Não é possível reabrir uma tarefa já concluída [VR03_TSK]</errorMessage>
+</ValidationRule>
