@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conclusao__c</fullName>
+    <description>Indica a descrição da devolutiva do trabalho de uma tarefa. Deve ser preenchido ao concluí-la.</description>
+    <externalId>false</externalId>
+    <label>Conclusão</label>
+    <required>false</required>
+    <type>TextArea</type>
+</CustomField>

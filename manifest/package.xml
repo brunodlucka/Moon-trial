@@ -1,18 +1,58 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.ProprietarioAlterado__c</members>
+		<members>Task.LayoutCompactoTarefaPadrao</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
+		<members>Activity.Conclusao__c</members>
+		<members>Activity.DataVencimento__c</members>
+		<members>Opportunity.Lead__c</members>
+		<members>TriggerFlow__c.Tarefa_Flow__c</members>
+		<members>TriggerFlow__c.Usuario_Flow__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Oportunidade_Padrao</members>
+		<members>PaginaDeRegistroOportunidadeGeral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>OportunidadeSubflowAtualizarBypassFaseNegociacao</members>
-        <members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
-        <members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+		<members>TarefaFlowAntesCriarAtualizar</members>
+		<members>UsuarioFlowAntesCriarAtualizar</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>Lead-Layout de página - Lead - Padrão</members>
+		<members>Opportunity-Layout de página - Oportunidade - Geral</members>
+		<members>Task-Layout de página - Tarefa - Chamada</members>
+		<members>Task-Layout de página - Tarefa - Geral</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>VisualizarEditarLeadsConvertidos</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Lead.NovaTarefa</members>
+		<name>QuickAction</name>
+	</types>
+	<types>
+		<members>Task.Chamada</members>
+		<members>Task.Geral</members>
+		<name>RecordType</name>
+	</types>
+	<types>
+		<members>TaskPriority</members>
+		<members>TaskStatus</members>
+		<members>TaskType</members>
+		<name>StandardValueSet</name>
+	</types>
+	<types>
+		<members>Task.VR01_TSK_ImpedirOutrosAssuntos</members>
+		<members>Task.VR02_TSK_ImpedirEdicao</members>
+		<members>Task.VR03_TSK_ImpedirRegressaoStatus</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>58.0</version>
 </Package>
