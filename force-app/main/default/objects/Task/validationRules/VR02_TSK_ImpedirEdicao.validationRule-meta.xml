@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_TSK_ImpedirEdicao</fullName>
+    <active>true</active>
+    <description>Os valores dos seguintes campos não podem ser alterados: data de vencimento, assunto, proprietário, prioridade, descrição.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; (ISCHANGED(ActivityDate) || ISCHANGED(Subject) || ISCHANGED(OwnerId) || ISCHANGED(Priority) || ISCHANGED(Description))</errorConditionFormula>
+    <errorMessage>Esse campo não pode ser alterado [VR02_TSK]</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataVencimento__c</fullName>
+    <description>Indica a data de vencimento de uma tarefa. Utilizado na ação de criação de tarefas, a fim de visualizá-las nos calendários.</description>
+    <externalId>false</externalId>
+    <label>Data de vencimento</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>
