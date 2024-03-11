@@ -78,12 +78,12 @@
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
-    <apiVersion>59.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <constants>
         <name>cons_QuantidadeMinimaDeDiariasParaPromocao</name>
         <dataType>Number</dataType>
         <value>
-            <numberValue>10.0</numberValue>
+            <numberValue>7.0</numberValue>
         </value>
     </constants>
     <decisions>
@@ -106,14 +106,14 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_OportunidadesEmAberto</targetReference>
+                <targetReference>obter_OportunidadesEmAnaliseDeCredito</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>decisao_HaOportunidadesEmAberto</name>
-        <label>Há oportunidades em aberto?</label>
+        <name>decisao_HaOportunidadesEmAnaliseDeCredito</name>
+        <label>Há oportunidades em análise de crédito?</label>
         <locationX>281</locationX>
         <locationY>674</locationY>
         <defaultConnector>
@@ -124,14 +124,14 @@
             <name>sim_decisao_HaOportunidadesEmAnaliseDeCredito</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obter_OportunidadesEmAberto</leftValueReference>
+                <leftValueReference>obter_OportunidadesEmAnaliseDeCredito</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>tela_HaOportunidadesEmAberto</targetReference>
+                <targetReference>tela_HaOportunidadesEmAnaliseDeCredito</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -186,11 +186,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>09/01/2024 - Heitor Bresola
-Alterado a condição para buscar oportunidades em aberto 
+    <description>11/03/2024 - Léo Araujo
+Adicionada a aplicação automática do desconto da promoção Mês do Consumidor 2024.
 
 06/11/2023 - Léo Araujo
-Adicionado a aplicação automática do desconto da promoção Black Travel 2023.
+Adicionada a aplicação automática do desconto da promoção Black Travel 2023.
 
 25/10/2023 - Léo Araujo
 Fluxo modificado, de modo a disponibilizar todos os planos e não somente aqueles iguais aos planos das Assinaturas vigentes do cliente.
@@ -207,11 +207,16 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <expression>&quot;/comunidade/s/consultar-faturas&quot;</expression>
     </formulas>
     <formulas>
+        <name>formula_CumpriuRequisitosParaPromocao</name>
+        <dataType>Boolean</dataType>
+        <expression>{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.Product2.SBQQ__SortOrder__c} &gt;= 3 &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao}</expression>
+    </formulas>
+    <formulas>
         <name>formula_IdCupom</name>
         <dataType>String</dataType>
         <expression>IF(
-	{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao},
-	{!obter_CupomBLACKTRAVEL15.Id},
+	{!formula_CumpriuRequisitosParaPromocao} = true,
+	{!obter_CupomCONSUMIDOR8OFF.Id},
 	&quot;&quot;
 	)</expression>
     </formulas>
@@ -231,8 +236,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>formula_ValorTotalLiquido</name>
         <dataType>Currency</dataType>
         <expression>IF(
-	{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao},
-	{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} * (1 - {!obter_CupomBLACKTRAVEL15.Qntde_desconto__c} / 100),
+	{!formula_CumpriuRequisitosParaPromocao} = true,
+	{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} * (1 - {!obter_CupomCONSUMIDOR8OFF.Qntde_desconto__c} / 100),
 	{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}
 	)</expression>
         <scale>2</scale>
@@ -316,8 +321,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_CupomBLACKTRAVEL15</name>
-        <label>Obter cupom BLACKTRAVEL15</label>
+        <name>obter_CupomCONSUMIDOR8OFF</name>
+        <label>Obter cupom CONSUMIDOR8OFF</label>
         <locationX>512</locationX>
         <locationY>1214</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
@@ -329,7 +334,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <field>Name</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>BLACKTRAVEL15</stringValue>
+                <stringValue>CONSUMIDOR8OFF</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -381,34 +386,27 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_OportunidadesEmAberto</name>
-        <label>Obter oportunidades em aberto</label>
+        <name>obter_OportunidadesEmAnaliseDeCredito</name>
+        <label>Obter oportunidades em análise de crédito</label>
         <locationX>281</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>decisao_HaOportunidadesEmAberto</targetReference>
+            <targetReference>decisao_HaOportunidadesEmAnaliseDeCredito</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Análise de Crédito</stringValue>
+            </value>
+        </filters>
         <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>obter_Conta.Id</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>StageName</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Fechado Ganho</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>StageName</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -517,13 +515,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>acao_ExecutarAdicaoDeDiarias</targetReference>
         </connector>
         <fields>
-            <name>image_BlackTravel_tela_ConfimeAdicao</name>
+            <name>image_MesConsumidor_tela_ConfimeAdicao</name>
             <extensionName>flowruntime:image</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>imageName</name>
                 <value>
-                    <stringValue>BlackTravel</stringValue>
+                    <stringValue>MesConsumidor</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -544,7 +542,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </fields>
         <fields>
             <name>txt_ConfimeAdicao_tela_ConfimeAdicao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Ao prosseguir, você declara estar ciente das condições e do &lt;/span&gt;&lt;a href=&quot;https://www.montrealguru.guru/regulamentos-promos/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px;&quot;&gt;&lt;strong&gt;regulamento&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; da promoção Black Travel 2023. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para concluir a soliticação, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Ao prosseguir, você declara estar ciente das condições e do &lt;/span&gt;&lt;a href=&quot;https://www.montrealguru.guru/regulamentos-promos/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(235, 32, 55);&quot;&gt;&lt;strong&gt;regulamento&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; da promoção Mês do Consumidor 2024. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para concluir a soliticação, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -564,13 +562,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>tela_ConfimeAdicao</targetReference>
         </connector>
         <fields>
-            <name>image_BlackTravel_tela_ConfiraOsValores</name>
+            <name>image_MesConsumidor_tela_ConfiraOsValores</name>
             <extensionName>flowruntime:image</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>imageName</name>
                 <value>
-                    <stringValue>BlackTravel</stringValue>
+                    <stringValue>MesConsumidor</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -591,7 +589,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </fields>
         <fields>
             <name>txt_ConfiraOsValores_tela_ConfiraOsValores</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -661,25 +659,25 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</leftValueReference>
-                            <operator>LessThan</operator>
+                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
+                            <operator>EqualTo</operator>
                             <rightValue>
-                                <elementReference>cons_QuantidadeMinimaDeDiariasParaPromocao</elementReference>
+                                <booleanValue>false</booleanValue>
                             </rightValue>
                         </conditions>
                     </visibilityRule>
                 </fields>
                 <fields>
                     <name>txt_ValorTotalPromocao_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!richtxt_ValorTotalDaAdicaoPromocaoBlackTravel}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
-                            <leftValueReference>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</leftValueReference>
-                            <operator>GreaterThanOrEqualTo</operator>
+                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
+                            <operator>EqualTo</operator>
                             <rightValue>
-                                <elementReference>cons_QuantidadeMinimaDeDiariasParaPromocao</elementReference>
+                                <booleanValue>true</booleanValue>
                             </rightValue>
                         </conditions>
                     </visibilityRule>
@@ -727,8 +725,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>tela_HaOportunidadesEmAberto</name>
-        <label>Há oportunidades em aberto</label>
+        <name>tela_HaOportunidadesEmAnaliseDeCredito</name>
+        <label>Há oportunidades em análise de crédito</label>
         <locationX>50</locationX>
         <locationY>782</locationY>
         <allowBack>false</allowBack>
@@ -752,16 +750,16 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>obter_CupomBLACKTRAVEL15</targetReference>
+            <targetReference>obter_CupomCONSUMIDOR8OFF</targetReference>
         </connector>
         <fields>
-            <name>image_BlackTravel_tela_IndiqueQuantidadeDeDiarias</name>
+            <name>image_MesConsumidor_tela_IndiqueQuantidadeDeDiarias</name>
             <extensionName>flowruntime:image</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>imageName</name>
                 <value>
-                    <stringValue>BlackTravel</stringValue>
+                    <stringValue>MesConsumidor</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -781,6 +779,11 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <storeOutputAutomatically>true</storeOutputAutomatically>
         </fields>
         <fields>
+            <name>txt_IndiqueDiarias_tela_IndiqueQuantidadeDeDiarias</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; Indique abaixo a quantidade de diárias que você deseja adicionar. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>tela_IndiqueQuantidadeDeDiarias_Section1</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
@@ -798,16 +801,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                 <name>tela_IndiqueQuantidadeDeDiarias_Section1_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>txt_IndiqueQuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
-                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(68, 68, 68);&quot;&gt;Indique a quantidade de diárias que você deseja adicionar:&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
                     <name>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
                     <dataType>Number</dataType>
-                    <defaultValue>
-                        <numberValue>0.0</numberValue>
-                    </defaultValue>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
@@ -918,13 +913,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>tela_IndiqueQuantidadeDeDiarias</targetReference>
         </connector>
         <fields>
-            <name>image_BlackTravel_tela_SelecionePlano</name>
+            <name>image_MesConsumidor_tela_SelecionePlano</name>
             <extensionName>flowruntime:image</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>imageName</name>
                 <value>
-                    <stringValue>BlackTravel</stringValue>
+                    <stringValue>MesConsumidor</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -945,7 +940,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </fields>
         <fields>
             <name>txt_SelecionePlano_tela_SelecionePlano</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Selecione abaixo o plano para o qual você﻿ deseja adicionar diárias.  Depois, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;﻿&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Selecione abaixo o plano para o qual você﻿ deseja adicionar diárias.  Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -1009,9 +1004,9 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
     </start>
     <status>Active</status>
     <textTemplates>
-        <name>richtxt_ValorTotalDaAdicaoPromocaoBlackTravel</name>
+        <name>richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>&lt;p&gt;De R$ &lt;s&gt;{!formula_ValorTotalBruto}&lt;/s&gt; por {!formula_ValorTotalLiquido}&lt;/p&gt;</text>
+        <text>&lt;p&gt;De &lt;s&gt;{!formula_ValorTotalBruto}&lt;/s&gt; por {!formula_ValorTotalLiquido}&lt;/p&gt;</text>
     </textTemplates>
     <variables>
         <name>var_ClienteAdimplente_acao_ExecutarAdicaoDeDiarias</name>
