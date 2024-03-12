@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>57.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
@@ -57,6 +57,9 @@
         <label>Email alterado?</label>
         <locationX>446</locationX>
         <locationY>839</locationY>
+        <defaultConnector>
+            <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_email_alterado</name>
@@ -77,7 +80,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>545</locationX>
+        <locationX>501</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -96,7 +99,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>09/05/2023 - Léo Araujo
+    <description>12/03/2024 - Léo Araujo
+Adicionado o subfluxo Lead - Subflow - Vinculação de lead na oportunidade.
+
+09/05/2023 - Léo Araujo
 Adicionada uma verificação da alteração do status do lead. Caso o status tenha sido alterado, o campo &quot;Data da última mudança de status&quot; é atualizado com a data atual.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -121,7 +127,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>419</locationX>
+        <locationX>375</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
@@ -185,6 +191,9 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>314</locationX>
         <locationY>947</locationY>
+        <connector>
+            <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
+        </connector>
         <flowName>Lead_Subflow_Atualizar_email_espelho</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
@@ -201,6 +210,19 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>LeadSubflowVinculacaoDeLeadNaOportunidade</name>
+        <label>Lead - Subflow - Vinculação de lead na oportunidade</label>
+        <locationX>446</locationX>
+        <locationY>1139</locationY>
+        <flowName>LeadSubflowVinculacaoDeLeadNaOportunidade</flowName>
+        <inputAssignments>
+            <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
             </value>
