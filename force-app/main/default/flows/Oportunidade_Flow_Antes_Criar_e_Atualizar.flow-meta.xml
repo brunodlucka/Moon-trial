@@ -6,7 +6,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
         <label>Alterar valor do toggle</label>
         <locationX>578</locationX>
-        <locationY>1343</locationY>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -20,7 +20,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Site</name>
         <label>Alterar valor do toggle</label>
         <locationX>50</locationX>
-        <locationY>1343</locationY>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -59,7 +59,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>obterLeadConvertido</targetReference>
+            <targetReference>decisao_Origem_igual_Site</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -90,22 +90,6 @@
         </assignmentItems>
         <connector>
             <targetReference>decisao_Passou_por_analise_de_credito</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>atribuirLeadConvertidoOportunidade</name>
-        <label>Atribuir lead convertido à oportunidade</label>
-        <locationX>314</locationX>
-        <locationY>827</locationY>
-        <assignmentItems>
-            <assignToReference>$Record.Lead__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>obterLeadConvertido.Id</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>decisao_Origem_igual_Site</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -151,7 +135,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>710</locationX>
-        <locationY>1235</locationY>
+        <locationY>1019</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
@@ -188,7 +172,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>182</locationX>
-        <locationY>1235</locationY>
+        <locationY>1019</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Site</name>
@@ -237,7 +221,7 @@
         <name>decisao_Origem_igual_Site</name>
         <label>Origem igual à &quot;Site&quot;?</label>
         <locationX>446</locationX>
-        <locationY>1019</locationY>
+        <locationY>803</locationY>
         <defaultConnector>
             <targetReference>obter_Oportunidades_em_aberto</targetReference>
         </defaultConnector>
@@ -388,7 +372,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>06/03/2024 - Léo Araujo
+    <description>12/03/2024 - Léo Araujo
+Removida a alteração do dia 06/03/2024.
+
+06/03/2024 - Léo Araujo
 Adicionada uma árvore no caminho de criação de oportunidade. Quando uma oportunidade é criada, caso seja proveniente da conversão de um lead, esse lead é vinculado à oportunidade.
 
 26/02/2024 - Léo Araujo e Heitor Bresola
@@ -431,7 +418,7 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>710</locationX>
-        <locationY>1127</locationY>
+        <locationY>911</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Nao_site</targetReference>
@@ -488,7 +475,7 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <name>obter_Oportunidades_em_analise_financeira</name>
         <label>Obter oportunidades em análise financeira</label>
         <locationX>182</locationX>
-        <locationY>1127</locationY>
+        <locationY>911</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Site</targetReference>
@@ -524,29 +511,6 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Opportunity</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>obterLeadConvertido</name>
-        <label>Obter lead convertido</label>
-        <locationX>314</locationX>
-        <locationY>719</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>atribuirLeadConvertidoOportunidade</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>ConvertedOpportunityId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Lead</object>
-        <sortField>CreatedDate</sortField>
-        <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
