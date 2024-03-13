@@ -7,7 +7,7 @@
         <locationX>402</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+            <targetReference>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -30,7 +30,7 @@
         <name>Fase_igual_a_Fechado_Ganho</name>
         <label>Fase igual a Fechado Ganho?</label>
         <locationX>622</locationX>
-        <locationY>539</locationY>
+        <locationY>755</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>VERDADEIRO</name>
@@ -97,7 +97,19 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>07/06/2023 - Léo Araujo
+    <description>06/03-2024 - Heitor Bresola
+Adicionado o subflow Oportunidade - Subflow - Atualizar bypass fase negociação
+
+23/11/2023 - Flávio Branco
+Remover o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
+
+10/11/2023 - Heitor
+Adicionado o subflow Oportunidade - Subflow - Criação de registros de Desempenho.
+
+27/09/2023 - Flávio Branco
+Adicionado o subflow Oportunidade - Subflow - Envio de email com proposta de renovação contratual
+
+07/06/2023 - Léo Araujo
 Adicionado o subflow Oportunidade - Subflow - Perda automática de oportunidades em aberto.
 
 08/05/2023 - Léo Araujo
@@ -165,7 +177,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Atualizar_Data_Inicial_da_Cotacao</name>
         <label>Atualizar Data Inicial da Cotação</label>
         <locationX>490</locationX>
-        <locationY>647</locationY>
+        <locationY>863</locationY>
         <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
         <inputAssignments>
             <name>idCotacao</name>
@@ -177,6 +189,28 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>OportunidadedeEntrada</name>
             <value>
                 <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</name>
+        <label>Oportunidade - Subflow - Atualizar bypass fase negociação</label>
+        <locationX>622</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</targetReference>
+        </connector>
+        <flowName>OportunidadeSubflowAtualizarBypassFaseNegociacao</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
@@ -212,6 +246,28 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>Nome_da_oportunidade</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</name>
+        <label>Oportunidade - Subflow - Criação de registros de Desempenho</label>
+        <locationX>622</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
+        </connector>
+        <flowName>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_Prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
