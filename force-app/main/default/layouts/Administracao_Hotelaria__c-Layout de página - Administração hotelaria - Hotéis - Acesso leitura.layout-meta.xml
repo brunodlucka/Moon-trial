@@ -32,8 +32,28 @@
                 <field>Hotel_Omnibees__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>Gerente_de_Contas_Usuario__c</field>
+                <behavior>Edit</behavior>
+                <field>DataInicioContrato__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>QuantidadeBloqueios__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DataTerminoContrato__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PercentualReajuste__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>PrazoPagamento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>TarifaAcordo__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>
@@ -44,9 +64,6 @@
             <layoutItems>
                 <behavior>Readonly</behavior>
                 <field>OwnerId</field>
-            </layoutItems>
-            <layoutItems>
-                <emptySpace>true</emptySpace>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
@@ -176,13 +193,21 @@
         <fields>NAME</fields>
         <relatedList>Resgate__c.Administracao_Hotelaria__c</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>DataDaVisita__c</fields>
+        <fields>Observacoes__c</fields>
+        <relatedList>VisitasTecnicas__c.Hotel__c</relatedList>
+        <sortField>DataDaVisita__c</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
     <showInteractionLogPanel>false</showInteractionLogPanel>
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00h87000000MyKE</masterLabel>
+        <masterLabel>00h8B000000Ef6C</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>
