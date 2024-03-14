@@ -30,7 +30,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Empresa__c valorIdMetodoPagamento = new Empresa__c();
         valorIdMetodoPagamento.Name = 'IdMetodoPagamento';
         valorIdMetodoPagamento.Valor__c = '6236';
-        insert valorIdMetodoPagamento;
+        insert valorIdMetodoPagamento; 
 
 
     }
