@@ -65,6 +65,15 @@ public class EfetuarProcessosAdesaoAssinaturaTest {
         request5.Method__c = 'POST';
         request5.TimeOut__c = 20000;
         requests.add(request5);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ReemiteCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
         
         Request_Parameters__c request6 = new Request_Parameters__c();
         request6.Name = 'CriarParcelaSAP';
@@ -109,6 +118,10 @@ public class EfetuarProcessosAdesaoAssinaturaTest {
         mockLogin.setStaticResource('LoginSapSucesso');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
 
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
+
         StaticResourceCalloutMock mockProductItems = new StaticResourceCalloutMock();
         mockProductItems.setStaticResource('GetSAPProductItemsResourceSucess');
         multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/items?$select=ItemCode,ItemName,Properties1&$filter=Properties1+eq+\'Y\'', mockProductItems);        
@@ -143,6 +156,8 @@ public class EfetuarProcessosAdesaoAssinaturaTest {
         Contrato_Pai__c contratoPai= TestUtils.obterPrimeiroContratoPaiEncontrado();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
         quote.SBQQ__Opportunity2__c = op.Id;
+        quote.Recorrencia__c = 'Anual - Cartão de crédito';
+        quote.Parcelamento__c = '12';
         update quote;
         Id bookPadraoId = Test.getStandardPricebookId();
 

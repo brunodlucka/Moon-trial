@@ -990,6 +990,7 @@ public without sharing class TestUtils {
                 TransNum__c,
                 SBQQ__Product__r.Control_Account__c,
                 SBQQ__NetPrice__c,
+                CiclosDePagamento__c,
                 Ciclos_totais_Legado__c,
                 Ciclos_passado_Legado__c,
                 Ciclos_criados_Vindi__c
@@ -1175,12 +1176,14 @@ public without sharing class TestUtils {
     public static SBQQ__Quote__c obterPrimeiraCotacaoEncontrada() {
         return [SELECT  Id, 
                         SBQQ__Account__c,
+                        CiclosDePagamento__c,
                         SBQQ__Opportunity2__c,
                         Dados_Pagamento_Enviado_a_Vindi__c,
                         SBQQ__NetAmount__c,
                         SBQQ__Status__c,
                 		SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         Forma_de_Pagamento__c,
+                        SBQQ__Opportunity2__r.id,
                         SBQQ__Type__c
                 FROM SBQQ__Quote__c LIMIT 1];
     }
@@ -1277,6 +1280,7 @@ public without sharing class TestUtils {
                         StageName,
                         AccountId,
                         IdVindiPerfilPagamento__c,
+                        CiclosDePagamento__c,
                         Tipo_da_Oportunidade__c,
                         Forma_de_Pagamento__c,
                         Data_de_Vencimento__c,

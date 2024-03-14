@@ -30,7 +30,7 @@ public class AprovarIsencaoMultaReducaoUseCase {
     private Boolean atendeRequisitosDeExecucao(Case caso) {
         return caso.Status == CasePickListsValues.FINALIZADO &&
                 this.oldRecordMap.get(caso.Id).Status == CasePickListsValues.AGUARDANDO_APROVACAO &&
-                caso.Assunto__c == this.admAssuntosRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.REDUCAO_DE_DIARIAS).Id;
+                caso.Assunto__c == this.admAssuntosRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.REDUCAO_DE_DIARIAS)?.Id;
     }
 
     @future(callout=true)

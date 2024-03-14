@@ -16,12 +16,18 @@ public class CartaCreditoPdfUseCaseTest {
     static void executarTest(){
         Case caso = [Select Id, AccountId From Case Limit 1];
         Carta_de_Credito__c cartaCredito = TestUtils.criarCartaDeCredito(caso, 50000);
+        
+        insert cartaCredito;
+        
+        Map<id, Carta_de_Credito__c> cartaCreditoMap = new Map <id, Carta_de_Credito__c>();
+        cartaCreditoMap.put(cartaCredito.id, cartaCredito);
 
         Test.startTest();
-        insert cartaCredito;
+        CartaCreditoPdfUseCase cartaCreditoPdfUseCase = new CartaCreditoPdfUseCase(cartaCreditoMap);
+        cartaCreditoPdfUseCase.executar();
         Test.stopTest();
 
-        ContentDocumentLink contentDocumentLinkTest = [Select Id From ContentDocumentLink Where LinkedEntityId =: cartaCredito.Id Limit 1];
+        ContentDocumentLink contentDocumentLinkTest = [Select Id From ContentDocumentLink Where LinkedEntityId = :cartaCredito.Id Limit 1];
 
         System.assert(contentDocumentLinkTest != null);
     }

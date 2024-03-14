@@ -60,6 +60,15 @@ public class EfetuarProcessosContratoCriadoUCTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.Name = 'ReemiteCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'CriarParcelaSAP';
         request.Endpoint__c = '/Invoices';
         request.Method__c = 'POST';
@@ -94,6 +103,15 @@ public class EfetuarProcessosContratoCriadoUCTest {
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ReemiteCobrancaVindi';
+        request.Endpoint__c = '/charges/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
         requests.add(request);
         
         request = new Request_Parameters__c();
@@ -178,6 +196,8 @@ public class EfetuarProcessosContratoCriadoUCTest {
     }
 
     static void setupAlteracaoAssinatura() {
+
+        
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         Opportunity opt = TestUtils.criarOportunidade(conta, contato, FORMA_DE_PAGAMENTO, false);
@@ -306,6 +326,10 @@ public class EfetuarProcessosContratoCriadoUCTest {
         mockAssinatura.setStaticResource('PostAssinaturaResource');
         multiStaticMock.addRequestMock('callout:Vindi/subscriptions', mockAssinatura);
 
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
+
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         Test.startTest();
@@ -344,6 +368,10 @@ public class EfetuarProcessosContratoCriadoUCTest {
         StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
         mockParcela.setStaticResource('PostParcelaSAPResource');
         multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
         
          StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
         mockObterAbsId.setStaticResource('ObterAbsIdResource');
@@ -359,6 +387,8 @@ public class EfetuarProcessosContratoCriadoUCTest {
         Contrato_Pai__c contratoPai= TestUtils.obterPrimeiroContratoPaiEncontrado();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
         quote.SBQQ__Opportunity2__c = op.Id;
+        quote.Recorrencia__c = 'Anual - Cartão de crédito';
+        quote.Parcelamento__c = '12';
         update quote;
         Id bookPadraoId = Test.getStandardPricebookId();
 
@@ -389,7 +419,13 @@ public class EfetuarProcessosContratoCriadoUCTest {
         Id catalogoId = Test.getStandardPricebookId();
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        op.CiclosDePagamento__c = 12;
+        update op;
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        quote.SBQQ__Opportunity2__c = op.Id;
+        quote.Recorrencia__c = 'Mensal';
+        quote.Parcelamento__c = '1';
+        update quote;
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);

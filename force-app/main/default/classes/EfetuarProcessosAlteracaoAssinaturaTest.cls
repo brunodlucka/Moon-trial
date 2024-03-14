@@ -15,6 +15,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         Opportunity opt = TestUtils.criarOportunidade(conta, contato, FORMA_DE_PAGAMENTO, false);
+        opt.CiclosDePagamento__c = 12;
         SBQQ__Quote__c cotacao = TestUtils.criarCotacao(opt, FORMA_DE_PAGAMENTO, false);
         cotacao.SBQQ__Account__c = conta.Id;
         insert cotacao;
@@ -108,7 +109,11 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         Id catalogoId = Test.getStandardPricebookId();
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        System.debug('flaviolog ==> op ' + op.id);
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        quote.SBQQ__Opportunity2__c = op.Id;
+        update quote;
+        System.debug('flaviolog ==> ' + quote.SBQQ__Opportunity2__r.id);
 
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
@@ -136,10 +141,15 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
     static void antecipacaoDeRenovacaoDentroDoLimiteTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
+        Opportunity opp = [SELECT Id, stagename FROM Opportunity WHERE AccountId = :conta.Id];
+        opp.StageName = OpportunityPickListsValues.FECHADOGANHO;
+        update opp;
+
         criarMocksDeSucesso();
         montarCenarioParaAntecipacaoDeRenovacao(conta);
 
         Opportunity oppAntecipacao = obterOportunidadeDaAntecipacaoRenovacao();
+
         SBQQ__Quote__c quote = [SELECT Id FROM SBQQ__Quote__c WHERE SBQQ__Opportunity2__c =: oppAntecipacao.Id];
         SBQQ__QuoteLine__c quoteLine = obterLinhaDeCotacao(quote.Id);
 
@@ -253,6 +263,8 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         oppAntecipacao.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
         insert oppAntecipacao;
 
+        System.debug(oppAntecipacao);
+
         SBQQ__Quote__c quote = TestUtils.criarCotacao(oppAntecipacao, FORMA_DE_PAGAMENTO, true);
 
         Product2 basico = TestUtils.criarProdutoBasicoDuplo();
@@ -275,8 +287,7 @@ public class EfetuarProcessosAlteracaoAssinaturaTest {
         SBQQ__Subscription__c assBasico = TestUtils.criarAssinatura(false, conta, basico, contratoFilho, linhaBasico);
         assBasico.DiariasNaoUtilizadas__c = 7;
         insert assBasico;
-
-        oppAntecipacao = obterOportunidadeDaAntecipacaoRenovacao();
+        
         oppAntecipacao.Assinatura_para_Antecipacao_de_Renovacao__c = assBasico.Id;
         update oppAntecipacao;
 

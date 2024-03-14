@@ -31,7 +31,7 @@ public class CarenciaContratualUseCase {
             contratoPaiRepo.atualizar(contratoPai);
         }
 
-        this.vindiCallout.salvarLogs(contratoPai.Id);
+        this.vindiCallout.salvarLogs(contratoPai.Conta__c);
         return resultado;
     }
 

@@ -124,10 +124,11 @@ public class CriarOppRenovacaoSchedulerTest {
         Test.stopTest();
 
         List<Contract> contratos = [SELECT Id,SBQQ__RenewalForecast__c FROM Contract WHERE SBQQ__RenewalForecast__c = true];
-        List<Opportunity> opts = [SELECT ID, Name FROM Opportunity WHERE Name =: 'Oportunidade de renovação'];
-        List<Log__c> logs = [SELECT ID FROM Log__c];
-        System.assertEquals(10, opts.size());
+        List<Opportunity> opts = [SELECT Name, Id FROM Opportunity where Tipo_da_Oportunidade__c ='Renovação'];
+        List<Log__c> logs = [SELECT Excecao__c FROM Log__c limit 200];
+        System.debug('flaviolog ==> ' + opts);
         System.assertEquals(10, contratos.size());
+        System.assertEquals(10, opts.size());
         System.assert(logs.size() != null);
     }
 
@@ -151,39 +152,4 @@ public class CriarOppRenovacaoSchedulerTest {
         System.assertEquals(0, contratosRenovaveis.size());
     }
     
-    /*@isTest
-    static void testeCPQ_Catch_Test() {
-        List<Empresa__c> configs = [SELECT Id, Name, Valor__c FROM Empresa__c]; 
-        delete configs;
-
-		configs = new List<Empresa__c>();
-        Empresa__c config = new Empresa__c();
-        config.Name = 'CriarOppRenovacaoSchedulerBatchSize';
-        config.Valor__c = '40';
-        configs.add(config);
-
-        config = new Empresa__c();
-        config.Name = 'CriarQuoteRenovacaoSchedulerBatchSize';
-        config.Valor__c = '40';
-        configs.add(config);
-        
-        config = new Empresa__c();
-        config.Name = 'GanharOppRenovacaoSchedulerBatchSize';
-        config.Valor__c = 'asd';
-        configs.add(config);
-        insert configs;
-
-        Test.startTest();
-        String jobId = System.schedule('Criar Oporutnidades Renovacao',CRON_EXP, new CriarOportunidadeRenovacaoScheduler());
-        CriarOportunidadeRenovacaoScheduler cc = new CriarOportunidadeRenovacaoScheduler();
-        Id jobidBatch= Database.executeBatch(cc);
-        Test.stopTest();
-
-        List<Contract> contratosRenovaveis = [SELECT Id,SBQQ__RenewalForecast__c FROM Contract WHERE SBQQ__RenewalForecast__c = true];
-        List<Opportunity> opts = [SELECT ID, Name FROM Opportunity WHERE Name =: 'Oportunidade de renovação'];
-        List<Log__c> logs = [SELECT ID FROM Log__c];
-        System.assertEquals(0, opts.size());
-        System.assertEquals(0, contratosRenovaveis.size());
-        System.assert(logs.size() != null);
-    }*/
 }

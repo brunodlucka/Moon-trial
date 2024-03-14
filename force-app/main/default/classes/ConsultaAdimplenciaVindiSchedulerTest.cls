@@ -94,7 +94,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];
-        System.assertEquals(casosCriados.size(), 2);
+        System.assertEquals(2, casosCriados.size());
         System.assertEquals(casosCriados[0].Protocolo__c, casosCriados[1].Protocolo__c);         
     }
 }

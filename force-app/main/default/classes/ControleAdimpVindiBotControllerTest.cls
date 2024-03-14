@@ -12,8 +12,22 @@ public class ControleAdimpVindiBotControllerTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
         Empresa__c empresa = new Empresa__c();
         empresa.Name = 'ConsultaAdimplenciaDias';
+        empresa.Valor__c = '3';
+        insert empresa;
+
+        empresa = new Empresa__c();
+        empresa.Name = 'ConsultaHorasCompensacaoBancaria';
         empresa.Valor__c = '3';
         insert empresa;
 
@@ -23,11 +37,11 @@ public class ControleAdimpVindiBotControllerTest {
     @isTest
     public static void clienteInadimplenteTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '5849059';
+        conta.Id_Vindi__c = '1270757';
         update conta;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStaticResource('GetBillsResource');
         mock.setStatusCode(200);
         Test.setMock(HttpCalloutMock.class, mock);
 
@@ -41,11 +55,11 @@ public class ControleAdimpVindiBotControllerTest {
     @isTest
     public static void clientAdimplenteTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
+        conta.Id_Vindi__c = '1270757';
         update conta;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaAdimplenciaVindi');
+        mock.setStaticResource('GetBillsEmpty');
         mock.setStatusCode(200);
         Test.setMock(HttpCalloutMock.class, mock);
 
