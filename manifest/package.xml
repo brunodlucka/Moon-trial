@@ -10,7 +10,6 @@
 		<members>CartaCreditoPdfUseCaseTest</members>
 		<members>CobrancaVindiCalloutTest</members>
 		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
-		<members>ControleAdimpVindiBotControllerTest</members>
 		<members>ControleAdimplenciaVindiControllerTest</members>
 		<members>ControleAdimplenciaVindiUseCaseTest</members>
 		<members>CriarOppRenovacaoSchedulerTest</members>

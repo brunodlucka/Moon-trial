@@ -30,7 +30,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
         Empresa__c valorIdMetodoPagamento = new Empresa__c();
         valorIdMetodoPagamento.Name = 'IdMetodoPagamento';
         valorIdMetodoPagamento.Valor__c = '6236';
-        insert valorIdMetodoPagamento; 
+        insert valorIdMetodoPagamento;
 
 
     }
@@ -94,7 +94,7 @@ public class ConsultaAdimplenciaVindiSchedulerTest {
 		Test.stopTest();
         
         List<Case> casosCriados = [SELECT Id, Protocolo__c FROM Case];
-        System.assertEquals(2, casosCriados.size());
+        System.assertEquals(casosCriados.size(), 2);
         System.assertEquals(casosCriados[0].Protocolo__c, casosCriados[1].Protocolo__c);         
     }
 }
