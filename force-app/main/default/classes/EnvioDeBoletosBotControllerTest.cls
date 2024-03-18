@@ -64,8 +64,8 @@ public class EnvioDeBoletosBotControllerTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         EnvioDeBoletosBotController.BotInputs input = new EnvioDeBoletosBotController.BotInputs();
-        input.conta = conta;
-        input.protocolo = protocolo;
+        input.contaId = conta.Id;
+        input.protocoloId = protocolo.Id;
 
         Test.startTest();
         List<EnvioDeBoletosBotController.BotOutputs> outputs = EnvioDeBoletosBotController.iniciar(new List<EnvioDeBoletosBotController.BotInputs>{input});
@@ -99,8 +99,8 @@ public class EnvioDeBoletosBotControllerTest {
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
         EnvioDeBoletosBotController.BotInputs input = new EnvioDeBoletosBotController.BotInputs();
-        input.conta = conta;
-        input.protocolo = protocolo;
+        input.contaId = conta.Id;
+        input.protocoloId = protocolo.Id;
 
         Test.startTest();
         List<EnvioDeBoletosBotController.BotOutputs> outputs = EnvioDeBoletosBotController.iniciar(new List<EnvioDeBoletosBotController.BotInputs>{input});

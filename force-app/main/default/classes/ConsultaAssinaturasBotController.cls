@@ -1,20 +1,27 @@
 global class ConsultaAssinaturasBotController {
 
     @InvocableMethod
-    public static List<BotOutputs> iniciar(List<Account> conta) {
+    public static List<BotOutputs> iniciar(List<BotInputs> inputs) {
         List<BotOutputs> botOutputs = new List<BotOutputs>();
         BotOutputs botOutput = new BotOutputs();
+        Log log = new Log();
 
         try {
-            ConsultaAssinaturasBotUseCase.DetalhesAssinatura detalhesAssinatura = new ConsultaAssinaturasBotUseCase(conta[0]).consultar();
+            ConsultaAssinaturasBotUseCase.DetalhesAssinatura detalhesAssinatura = new ConsultaAssinaturasBotUseCase(inputs[0].contaId).consultar();
             botOutput.converterDa(detalhesAssinatura);
             botOutputs.add(botOutput);
-
         } catch (Exception e) {
-            new Log().excecao(e);
+            log.excecaoSemSalvar(e);
+            log.setContaId(inputs.size() > 0 ? inputs[0].contaId : null);
+            log.salvar();
         }
 
         return botOutputs;
+    }
+
+    global class BotInputs {
+        @InvocableVariable (label = 'Id Conta')
+        global Id contaId;
     }
 
     global class BotOutputs {

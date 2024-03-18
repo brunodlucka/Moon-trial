@@ -38,7 +38,9 @@ public class EnviarContratoBotControllerTest {
     public static void enviarEmailComAnexoTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<Account>{conta});
+        EnviarContratoBotController.BotInputs input = new EnviarContratoBotController.BotInputs();
+        input.contaId = conta.Id;
+        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<EnviarContratoBotController.BotInputs> { input });
 
         System.assertEquals(true, outputs[0].enviadoComSucesso, 'Deveria ter enviado o email');
     }
@@ -50,14 +52,16 @@ public class EnviarContratoBotControllerTest {
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<Account>{conta});
+        EnviarContratoBotController.BotInputs input = new EnviarContratoBotController.BotInputs();
+        input.contaId = conta.Id;
+        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<EnviarContratoBotController.BotInputs> { input });
 
         System.assertEquals(false, outputs[0].enviadoComSucesso, 'Não deveria ter enviado o email pois não existem anexos');
     }
 
     @isTest
     public static void cenarioExcecaoTest() {
-        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<Account>());
+        List<EnviarContratoBotController.BotOutputs> outputs = EnviarContratoBotController.iniciar(new List<EnviarContratoBotController.BotInputs>());
 
         Log__c log = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
 

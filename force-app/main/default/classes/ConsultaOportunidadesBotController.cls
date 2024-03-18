@@ -13,7 +13,8 @@ public class ConsultaOportunidadesBotController {
             ConsultaOportunidadesBotUseCase useCase = new ConsultaOportunidadesBotUseCase();
 
             if(DETALHES.equalsIgnoreCase(input.tipoOperacao)) {
-                ConsultaOportunidadesBotUseCase.Output useCaseOutput = useCase.consultarDa(input.conta);
+                Account conta = new Account(Id = input.idConta);
+                ConsultaOportunidadesBotUseCase.Output useCaseOutput = useCase.consultarDa(conta);
                 output.converterDa(useCaseOutput);
                 outputs.add(output);
             }
@@ -34,8 +35,8 @@ public class ConsultaOportunidadesBotController {
         @InvocableVariable (label = 'Digite "CONSULTAR DETALHES" ou "VERIFICAR FASE"')
         public String tipoOperacao;
 
-        @InvocableVariable (label = 'Conta')
-        public Account conta;
+        @InvocableVariable (label = 'Id Conta')
+        public Id idConta;
 
         @InvocableVariable (label = 'Oportunidade escolhida; necessária para obter a fase da mesma')
         public ConsultaOportunidadesBotUseCase.Oportunidade oportunidadeEscolhida;

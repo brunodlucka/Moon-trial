@@ -6,7 +6,7 @@ public class EnvioDeBoletosBotController {
 
         try {
             BotInputs input = inputs.get(0);
-            new EnvioDeBoletosUseCase().executar(input.conta.Id, input.protocolo.Id);
+            new EnvioDeBoletosUseCase().executar(input.contaId, input.protocoloId);
             botOutput.enviadoComSucesso = true;
         }
         catch(Exception ex) {
@@ -23,10 +23,10 @@ public class EnvioDeBoletosBotController {
     }
 
     public class BotInputs {
-        @InvocableVariable (label = 'Conta' required = true)
-        public Account conta;
+        @InvocableVariable (label = 'Id Conta' required = true)
+        public Id contaId;
 
-        @InvocableVariable (label = 'Protocolo' required = true)
-        public Protocolo__c protocolo;
+        @InvocableVariable (label = 'Id Protocolo' required = true)
+        public Id protocoloId;
     }
 }

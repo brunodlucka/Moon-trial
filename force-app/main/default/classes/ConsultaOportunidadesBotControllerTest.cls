@@ -52,7 +52,7 @@ public class ConsultaOportunidadesBotControllerTest {
         insert linhas;
 
         ConsultaOportunidadesBotController.BotInput input = new ConsultaOportunidadesBotController.BotInput();
-        input.conta = conta;
+        input.idConta = conta.Id;
         input.tipoOperacao = 'CONSULTAR DETALHES';
 
         List<ConsultaOportunidadesBotController.BotOutput> outputs = ConsultaOportunidadesBotController.iniciar (

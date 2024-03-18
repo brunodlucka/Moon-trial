@@ -7,7 +7,7 @@ public class AvaliacaoDeAtendimentoBotController {
 
         try{
             BotInputs input = inputs.get(0);
-            new AvaliacaoDeAtendimentoUseCase(input.conta.Id, input.protocolo.Id, input.notaDoAtendimento, input.probabilidadeDeIndicacao).executar();
+            new AvaliacaoDeAtendimentoUseCase(input.contaId, input.protocoloId, Integer.valueOf(input.notaDoAtendimento), Integer.valueOf(input.probabilidadeDeIndicacao)).executar();
             botOutput.sucesso = true;
         }
         catch (Exception e) {
@@ -20,16 +20,16 @@ public class AvaliacaoDeAtendimentoBotController {
 
     public class BotInputs{
         @InvocableVariable
-        public Account conta;
+        public Id contaId;
 
         @InvocableVariable
-        public Protocolo__c protocolo;
+        public Id protocoloId;
 
         @InvocableVariable (label = '"Em uma escala de 1 a 10 qual a nota que você daria para esse atendimento?"')
-        public Integer notaDoAtendimento;
+        public String notaDoAtendimento;
 
         @InvocableVariable (label = '"Em uma escala de 1 a 10 o quanto você indicaria a Montreal para um amigo(a)?"')
-        public Integer probabilidadeDeIndicacao;
+        public String probabilidadeDeIndicacao;
     }
     
     public class BotOutputs{

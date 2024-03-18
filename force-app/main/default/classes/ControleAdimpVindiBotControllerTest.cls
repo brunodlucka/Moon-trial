@@ -4,8 +4,8 @@ public class ControleAdimpVindiBotControllerTest {
     @TestSetup
     public static void criarDadosTest() {
         Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ConsultaCobrancaVindi';
-        request.Endpoint__c = '/charges/';
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
@@ -17,23 +17,32 @@ public class ControleAdimpVindiBotControllerTest {
         empresa.Valor__c = '3';
         insert empresa;
 
+        empresa = new Empresa__c();
+        empresa.Name = 'ConsultaHorasCompensacaoBancaria';
+        empresa.Valor__c = '48';
+        insert empresa;
+
         Account conta = TestUtils.criarConta(true);
     }
 
     @isTest
     public static void clienteInadimplenteTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '5849059';
+        conta.Id_Vindi__c = '1270757';
         update conta;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaInadimplenciaVindi');
+        mock.setStaticResource('GetBillsResource');
         mock.setStatusCode(200);
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        ControleAdimplenciaVindiBotController.BotInputs input = new ControleAdimplenciaVindiBotController.BotInputs();
+        input.idConta = conta.Id;
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<ControleAdimplenciaVindiBotController.BotInputs> { input });
         Test.stopTest();
+
+        System.debug('DEBUG LB >>> ' + JSON.serialize([SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO ORDER BY Name DESC]));
 
         System.assertEquals(false, outputs[0].isAdimplente, 'O cliente deveria ser inadimplente');
     }
@@ -41,17 +50,21 @@ public class ControleAdimpVindiBotControllerTest {
     @isTest
     public static void clientAdimplenteTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        conta.Id_Vindi__c = '1283328';
+        conta.Id_Vindi__c = '1260087';
         update conta;
 
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('GetConsultaAdimplenciaVindi');
+        mock.setStaticResource('GetBillsEmpty');
         mock.setStatusCode(200);
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        ControleAdimplenciaVindiBotController.BotInputs input = new ControleAdimplenciaVindiBotController.BotInputs();
+        input.idConta = conta.Id;
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<ControleAdimplenciaVindiBotController.BotInputs> { input });
         Test.stopTest();
+
+        System.debug('DEBUG LB >>> ' + JSON.serialize([SELECT Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO ORDER BY Name DESC]));
 
         System.assertEquals(true, outputs[0].isAdimplente, 'O cliente deveria ser adimplente');
     }
@@ -67,7 +80,9 @@ public class ControleAdimpVindiBotControllerTest {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<Account>{conta});
+        ControleAdimplenciaVindiBotController.BotInputs input = new ControleAdimplenciaVindiBotController.BotInputs();
+        input.idConta = conta.Id;
+        List<ControleAdimplenciaVindiBotController.BotOutputs> outputs = ControleAdimplenciaVindiBotController.iniciar(new List<ControleAdimplenciaVindiBotController.BotInputs> { input });
         Test.stopTest();
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];

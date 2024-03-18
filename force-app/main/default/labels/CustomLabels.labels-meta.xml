@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>msgAlterarReservaPontuacaoMenor</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
+        <fullName>EM_Container_Base_ParticipantJoinText_04I880000000YZZ_8914192</fullName>
+        <categories>EmbeddedMessaging</categories>
+        <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Alteração da Reserva: Pontuação menor</shortDescription>
-        <value>Sua alteração custará R$ {0} a menos que sua reserva original. Por isso, {1} diárias serão devolvidas. Tem certeza que deseja prosseguir com a alteração?</value>
+        <shortDescription>EM_Container_Base_ParticipantJoinText_04I880000000YZZ_8914192</shortDescription>
+        <value>{0} entrou na conversa</value>
+    </labels>
+    <labels>
+        <fullName>EM_Container_Base_ParticipantLeaveText_04I880000000YZZ_3504048</fullName>
+        <categories>EmbeddedMessaging</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>EM_Container_Base_ParticipantLeaveText_04I880000000YZZ_3504048</shortDescription>
+        <value>{0} saiu da conversa</value>
     </labels>
 </CustomLabels>

@@ -1,37 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>54.0</apiVersion>
-    <decisions>
-        <name>Canal_de_entrada</name>
-        <label>Canal de entrada</label>
-        <locationX>752</locationX>
-        <locationY>395</locationY>
-        <defaultConnector>
+    <assignments>
+        <name>Atribuir_protocolo_criado</name>
+        <label>Atribuir protocolo criado</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <assignmentItems>
+            <assignToReference>protocolo</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_protocolo_criado</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>idConta</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>contato.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
             <targetReference>updateSessaodoMessaging</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Messaging</defaultConnectorLabel>
-        <rules>
-            <name>Chat</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Canaldeentrada</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Chat</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>updateTranscricaodeChat</targetReference>
-            </connector>
-            <label>Chat</label>
-        </rules>
-    </decisions>
-    <description>10/03/21 - Gabriel Oliveira
-Fluxo responsável por criar registro de Protocolo para o atendimento via ChatBot.
+        </connector>
+    </assignments>
+    <description>22/02/2024 - Leonardo Barão
+Criando fórmula de Origem para trocar o canal EmbeddedMessaging por Chat no protocolo criado. Retirando decisão de canal, pois com a utilização do &apos;Messaging for In App and Web&apos; não será mais utilizado o objeto Transcrição de Chat.
 
 06/04/2022 - Iago Silva
-Incluída identificação do canal de entrada</description>
+Incluída identificação do canal de entrada
+
+10/03/21 - Gabriel Oliveira
+Fluxo responsável por criar registro de Protocolo para o atendimento via ChatBot.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formulaOrigemProtocolo</name>
+        <dataType>String</dataType>
+        <expression>IF({!origem} == &apos;EmbeddedMessaging&apos;, &apos;Chat&apos;, {!origem})</expression>
+    </formulas>
     <interviewLabel>Chat {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Criar Protocolo de Atendimento</label>
     <processMetadataValues>
@@ -43,7 +49,7 @@ Incluída identificação do canal de entrada</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -56,11 +62,11 @@ Incluída identificação do canal de entrada</description>
     <recordCreates>
         <name>Criar_Protocolo</name>
         <label>Criar Protocolo</label>
-        <locationX>575</locationX>
-        <locationY>207</locationY>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
         <assignRecordIdToReference>protocoloId</assignRecordIdToReference>
         <connector>
-            <targetReference>Obter_Protocolo_criado</targetReference>
+            <targetReference>Obter_protocolo_criado</targetReference>
         </connector>
         <inputAssignments>
             <field>Conta__c</field>
@@ -77,19 +83,19 @@ Incluída identificação do canal de entrada</description>
         <inputAssignments>
             <field>Origem__c</field>
             <value>
-                <elementReference>origem</elementReference>
+                <elementReference>formulaOrigemProtocolo</elementReference>
             </value>
         </inputAssignments>
         <object>Protocolo__c</object>
     </recordCreates>
     <recordLookups>
-        <name>Obter_Protocolo_criado</name>
-        <label>Obter Protocolo criado</label>
-        <locationX>575</locationX>
-        <locationY>393</locationY>
+        <name>Obter_protocolo_criado</name>
+        <label>Obter protocolo criado</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Canal_de_entrada</targetReference>
+            <targetReference>Atribuir_protocolo_criado</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -99,18 +105,16 @@ Incluída identificação do canal de entrada</description>
                 <elementReference>protocoloId</elementReference>
             </value>
         </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Protocolo__c</object>
-        <outputReference>protocolo</outputReference>
-        <queriedFields>Id</queriedFields>
-        <queriedFields>Name</queriedFields>
-        <queriedFields>Conta__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
         <description>Atualiza a Sessão do Messaging responsável pela origem do atendimento no Bot.</description>
         <name>updateSessaodoMessaging</name>
-        <label>updateSessãodoMessaging</label>
-        <locationX>760</locationX>
-        <locationY>602</locationY>
+        <label>Atualizar Sessão do Messaging</label>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -119,6 +123,30 @@ Incluída identificação do canal de entrada</description>
                 <elementReference>routableId</elementReference>
             </value>
         </filters>
+        <inputAssignments>
+            <field>Conta__c</field>
+            <value>
+                <elementReference>contato.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contato__c</field>
+            <value>
+                <elementReference>contato.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email_Contato__c</field>
+            <value>
+                <elementReference>contato.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Id_Contato__c</field>
+            <value>
+                <elementReference>contato.Id</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Protocolo__c</field>
             <value>
@@ -127,49 +155,14 @@ Incluída identificação do canal de entrada</description>
         </inputAssignments>
         <object>MessagingSession</object>
     </recordUpdates>
-    <recordUpdates>
-        <description>Faz o vinculo do protocolo criado com a transcrição de chat que iniciou o atendimento.</description>
-        <name>updateTranscricaodeChat</name>
-        <label>updateTranscriçãodeChat</label>
-        <locationX>949</locationX>
-        <locationY>392</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>routableId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>ContactId</field>
-            <value>
-                <elementReference>contato.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Protocolo__c</field>
-            <value>
-                <elementReference>protocolo.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>LiveChatTranscript</object>
-    </recordUpdates>
     <start>
-        <locationX>449</locationX>
-        <locationY>48</locationY>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Criar_Protocolo</targetReference>
         </connector>
     </start>
     <status>Active</status>
-    <variables>
-        <name>Canaldeentrada</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-    </variables>
     <variables>
         <name>contato</name>
         <dataType>SObject</dataType>
@@ -177,6 +170,13 @@ Incluída identificação do canal de entrada</description>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
         <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>idConta</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
     </variables>
     <variables>
         <name>origem</name>

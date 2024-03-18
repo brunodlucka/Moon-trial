@@ -22,4 +22,5 @@ public class LogTipo {
     public static final String UPGRADE_PLANO_COMUNIDADE ='Upgrade plano comunidade';
     public static final String CONSULTA_CLEAR_SALE = 'Consulta Clear Sale';
     public static final String PONTUACAO_RESERVA_OMNIBEES = 'Pontuação da reserva Omnibees';
+    public static final String AGENTE_OMNI_CHANNEL = 'Agente Omni-Channel';
 }

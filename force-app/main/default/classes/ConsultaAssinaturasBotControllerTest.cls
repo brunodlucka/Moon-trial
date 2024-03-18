@@ -47,7 +47,9 @@ public class ConsultaAssinaturasBotControllerTest {
                                                 FROM SBQQ__Subscription__c 
                                                 WHERE SBQQ__Product__r.ProductCode = 'COMPLETODUPLO'];
 
-        List<ConsultaAssinaturasBotController.BotOutputs> outputs = ConsultaAssinaturasBotController.iniciar(new List<Account>{conta});
+        ConsultaAssinaturasBotController.BotInputs input = new ConsultaAssinaturasBotController.BotInputs();
+        input.contaId = conta.Id;
+        List<ConsultaAssinaturasBotController.BotOutputs> outputs = ConsultaAssinaturasBotController.iniciar(new List<ConsultaAssinaturasBotController.BotInputs> { input });
 
         System.assertEquals(2, outputs[0].assinaturas.size(), 'Deveria haver duas assinaturas');
 
@@ -70,7 +72,7 @@ public class ConsultaAssinaturasBotControllerTest {
 
     @isTest
     public static void cenarioExcecaoTest() {
-        List<ConsultaAssinaturasBotController.BotOutputs> outputs = ConsultaAssinaturasBotController.iniciar(new List<Account>());
+        List<ConsultaAssinaturasBotController.BotOutputs> outputs = ConsultaAssinaturasBotController.iniciar(new List<ConsultaAssinaturasBotController.BotInputs>());
 
         System.assert(outputs.isEmpty());
 
