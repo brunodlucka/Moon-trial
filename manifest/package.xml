@@ -106,10 +106,6 @@
 		<name>LightningMessageChannel</name>
 	</types>
 	<types>
-		<members>Web_Chat</members>
-		<name>MessagingChannel</name>
-	</types>
-	<types>
 		<members>SCRT</members>
 		<name>NamedCredential</name>
 	</types>
