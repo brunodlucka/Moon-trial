@@ -3,7 +3,7 @@ public class VincularFilaPeloBotControllerTest {
 
     @isTest
     public static void deveVincularFilaDoChatASessaoDoMessagingComSucesso() {
-        List<sObject> sessaoDoMessagingList = Test.loadData(MessagingSession.sObjectType, 'CSVMessagingSessionMock');
+        List<sObject> sessaoDoMessagingList = Test.loadData(MessagingSession.getSObjectType(), 'CSVMessagingSessionMock');
         MessagingSession ms = (MessagingSession) sessaoDoMessagingList[0];
 
         VincularFilaPeloBotController.BotInputs input = new VincularFilaPeloBotController.BotInputs();
@@ -22,7 +22,7 @@ public class VincularFilaPeloBotControllerTest {
 
     @isTest
     public static void deveOcorrerErroNaVinculacaoDaFilaInvalidaNaSessaoDoMessagingTest() {
-        List<sObject> sessaoDoMessagingList = Test.loadData(MessagingSession.sObjectType, 'CSVMessagingSessionMock');
+        List<sObject> sessaoDoMessagingList = Test.loadData(MessagingSession.getSObjectType(), 'CSVMessagingSessionMock');
         MessagingSession ms = (MessagingSession) sessaoDoMessagingList[0];
 
         VincularFilaPeloBotController.BotInputs input = new VincularFilaPeloBotController.BotInputs();
