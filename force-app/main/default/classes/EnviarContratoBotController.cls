@@ -11,11 +11,11 @@ global class EnviarContratoBotController {
             output.enviadoComSucesso = enviadoComSucesso;
         } catch (Exception ex) {
             log.excecaoSemSalvar(ex);
-            log.setContaId(inputs[0].contaId);
+            log.setContaId(inputs.size() > 0 ? inputs[0].contaId : null);
             log.salvar();
         }
 
-        return new List<BotOutputs>{output};
+        return new List<BotOutputs> { output };
     }
 
     global class BotInputs {
