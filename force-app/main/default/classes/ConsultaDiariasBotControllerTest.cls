@@ -54,7 +54,7 @@ public class ConsultaDiariasBotControllerTest {
         update ativos;
 
         ConsultaDiariasBotController.BotInputs input = new ConsultaDiariasBotController.BotInputs();
-        input.conta = conta;
+        input.contaId = conta.Id;
         input.tipoOperacao = 'CONTA';
 
         List<ConsultaDiariasBotController.BotOutputs> outputs = ConsultaDiariasBotController.iniciar(new List<ConsultaDiariasBotController.BotInputs>{input});
@@ -80,7 +80,7 @@ public class ConsultaDiariasBotControllerTest {
         update ativos;
 
         ConsultaDiariasBotController.BotInputs input = new ConsultaDiariasBotController.BotInputs();
-        input.conta = conta;
+        input.contaId = conta.Id;
         input.tipoOperacao = 'CONTA';
 
         List<ConsultaDiariasBotController.BotOutputs> outputs = ConsultaDiariasBotController.iniciar(new List<ConsultaDiariasBotController.BotInputs>{input});

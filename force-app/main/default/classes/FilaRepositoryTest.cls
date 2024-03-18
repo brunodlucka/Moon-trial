@@ -9,4 +9,13 @@ public class FilaRepositoryTest {
 
         System.assert(queue != null);
     }
+
+    @isTest
+    public static void deveConsultarRepositorioDeFilaInformandoONomeDaFilaAtreladoAoObjetoSessaoDoMessagingComSucessoTest() {
+        Test.startTest();
+        QueueSobject queue = new FilaRepository().obterFilaMessagingSession('Chat - Vendas');
+        Test.stopTest();
+
+        System.assert(queue != null);
+    }
 }

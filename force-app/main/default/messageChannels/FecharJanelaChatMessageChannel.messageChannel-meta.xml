@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>LMS utilizado para notificar o componente LWC conversationCustom para fechar a janela do Chat quando o componente Aura endChatCustom finalizar o trabalho do agente.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>FecharJanelaChatMessageChannel</masterLabel>
+</LightningMessageChannel>

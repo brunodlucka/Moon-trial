@@ -1,0 +1,19 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" description="Componente ouvinte dos eventos realizados pelo LWC conversationCustom">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:conversationToolkitAPI aura:id="conversationKit" />
+    <aura:handler event="lightning:conversationAgentSend" action="{!c.onAgentSend}" />
+
+    <lightning:omniToolkitAPI aura:id="omniToolkit" />
+    <lightning:messageChannel 
+        type="TransferenciaConversaMessageChannel__c"
+        aura:id="TransferenciaConversaMessageChannel"
+        onMessage="{!c.onAgentTransferConversation}"
+        scope="APPLICATION" />
+
+    <aura:attribute name="workIdClosed" type="String"/>
+    <aura:handler name="change" value="{!v.workIdClosed}" action="{!c.handleWorkIdClosed}"/>
+    <lightning:messageChannel 
+        type="FecharJanelaChatMessageChannel__c"
+        aura:id="FecharJanelaChatMessageChannel" 
+        scope="APPLICATION" />
+</aura:component>

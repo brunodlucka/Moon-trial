@@ -119,7 +119,7 @@ public class ExtratoDiariasControllerTest {
         Account conta = TestUtils.obterPrimeiraContaEncontrada(); 
        
         ExtratoDiariasController.BotInputs input = new ExtratoDiariasController.BotInputs();
-        input.conta = conta;
+        input.contaId = conta.Id;
         input.tipoOperacao = 'TODAS'; 
         List<ExtratoDiariasController.BotInputs> inputs = new List<ExtratoDiariasController.BotInputs>{input};
 

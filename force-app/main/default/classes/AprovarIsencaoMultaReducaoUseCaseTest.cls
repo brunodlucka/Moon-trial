@@ -163,7 +163,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         input.assinaturaId = assinatura.Id;
         input.casoId = caso.Id;
         input.diariasAlteradas = 3;
-        input.motivoIsencaoMultaNaoCompensatoria = 'Contenção de gastos';
+        input.motivoIsencaoMultaNaoCompensatoria = 'Cliente manteve outra assinatura ativa';
         input.multaNaoCompensatoria = 100;
         input.tipoReducao = 'Permanente';
         SalvarDadosReducaoDiariasController.salvar(new List<SalvarDadosReducaoDiariasController.FlowInputs> { input });
@@ -199,7 +199,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         input.assinaturaId = assinatura.Id;
         input.casoId = caso.Id;
         input.diariasAlteradas = 3;
-        input.motivoIsencaoMultaNaoCompensatoria = 'Contenção de gastos';
+        input.motivoIsencaoMultaNaoCompensatoria = 'Cliente manteve outra assinatura ativa';
         input.multaNaoCompensatoria = 100;
         input.tipoReducao = 'Permanente';
         SalvarDadosReducaoDiariasController.salvar(new List<SalvarDadosReducaoDiariasController.FlowInputs> { input });

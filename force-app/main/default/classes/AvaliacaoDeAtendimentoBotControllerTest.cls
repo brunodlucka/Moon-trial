@@ -27,13 +27,13 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
     public static void enviarPesquisaDeSatisfacaoPeloChatBot(){
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Protocolo__c protocolo = obterProtocolo();
-        Integer notaDoAtendimento = 8;
-        Integer probabilidadeDeIndicacao = 9;
+        String notaDoAtendimento = '8';
+        String probabilidadeDeIndicacao = '9';
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
 
         AvaliacaoDeAtendimentoBotController.BotInputs input = new AvaliacaoDeAtendimentoBotController.BotInputs();
-        input.conta = conta;
-        input.protocolo = protocolo;
+        input.contaId = conta.Id;
+        input.protocoloId = protocolo.Id;
         input.notaDoAtendimento = notaDoAtendimento;
         input.probabilidadeDeIndicacao = probabilidadeDeIndicacao;
 

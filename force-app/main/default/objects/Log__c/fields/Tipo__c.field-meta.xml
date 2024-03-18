@@ -131,9 +131,9 @@
                 <label>WebHook Cobrança Cancelada</label>
             </value>
             <value>
-                <fullName>Upgrade plano comunidade</fullName>
+                <fullName>Agente Omni-Channel</fullName>
                 <default>false</default>
-                <label>Upgrade plano comunidade</label>
+                <label>Agente Omni-Channel</label>
             </value>
         </valueSetDefinition>
     </valueSet>

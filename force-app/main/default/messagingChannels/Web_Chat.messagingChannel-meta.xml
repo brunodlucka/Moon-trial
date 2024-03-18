@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MessagingChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customParameters>
+        <actionParameterMappings>
+            <actionParameterName>UserId</actionParameterName>
+        </actionParameterMappings>
+        <externalParameterName>User_Id</externalParameterName>
+        <masterLabel>User Id</masterLabel>
+        <maxLength>20</maxLength>
+        <name>User_Id</name>
+        <parameterDataType>String</parameterDataType>
+    </customParameters>
+    <masterLabel>Web Chat</masterLabel>
+    <messagingChannelType>EmbeddedMessaging</messagingChannelType>
+    <sessionHandlerFlow>OmniFlowInboundRotearParaMel</sessionHandlerFlow>
+    <sessionHandlerQueue>Fila_do_Chat</sessionHandlerQueue>
+    <sessionHandlerType>Flow</sessionHandlerType>
+</MessagingChannel>

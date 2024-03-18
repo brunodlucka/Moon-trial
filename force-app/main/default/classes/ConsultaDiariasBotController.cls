@@ -13,7 +13,7 @@ global class ConsultaDiariasBotController {
             ConsultaDiariasBotUseCase.Resultado resultado;
 
             if(CONSULTAR_DA_CONTA.equalsIgnoreCase(input.tipoOperacao)) {
-                resultado = new ConsultaDiariasBotUseCase().consultarDa(input.conta);
+                resultado = new ConsultaDiariasBotUseCase().consultarDa(input.contaId);
             }
             else if(CONSULTAR_DA_ASSINATURA.equalsIgnoreCase(input.tipoOperacao)) {
                 resultado = new ConsultaDiariasBotUseCase().consultarDa(input.assinatura);
@@ -31,7 +31,7 @@ global class ConsultaDiariasBotController {
 
     global class BotInputs {
         @InvocableVariable
-        public Account conta;
+        public Id contaId;
 
         @InvocableVariable
         public ConsultaAssinaturasBotUseCase.Assinatura assinatura;

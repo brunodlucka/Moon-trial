@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IdFila__c</fullName>
+    <description>22/02/2024 - Leonardo Barão
+
+Campo criado para armazenar o ID da fila que será feito o roteamento pelo Omni-Flow &apos;Rotear de Mel&apos;.</description>
+    <externalId>false</externalId>
+    <label>Id Fila</label>
+    <length>20</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -56,7 +56,7 @@ public class GerenciaFaturaVindiBotControllerTest {
 
         GerenciaFaturaVindiBotController.BotInputs input = new GerenciaFaturaVindiBotController.BotInputs();
         input.tipoOperacao = 'CONSULTAR';
-        input.conta = conta;
+        input.idConta = conta.Id;
 
         Test.startTest();
         List<GerenciaFaturaVindiBotController.BotOutputs> botOutputs = GerenciaFaturaVindiBotController.iniciar(new List<GerenciaFaturaVindiBotController.BotInputs>{input});
@@ -84,7 +84,7 @@ public class GerenciaFaturaVindiBotControllerTest {
 
         GerenciaFaturaVindiBotController.BotInputs input = new GerenciaFaturaVindiBotController.BotInputs();
         input.tipoOperacao = 'BOLETO';
-        input.conta = conta;
+        input.idConta = conta.Id;
         input.faturaEscolhida = faturaEscolhida;
 
         Test.startTest();
@@ -112,7 +112,7 @@ public class GerenciaFaturaVindiBotControllerTest {
 
         GerenciaFaturaVindiBotController.BotInputs input = new GerenciaFaturaVindiBotController.BotInputs();
         input.tipoOperacao = 'BOLETO';
-        input.conta = conta;
+        input.idConta = conta.Id;
         input.faturaEscolhida = faturaEscolhida;
 
         Test.startTest();
@@ -128,7 +128,7 @@ public class GerenciaFaturaVindiBotControllerTest {
 
         GerenciaFaturaVindiBotController.BotInputs input = new GerenciaFaturaVindiBotController.BotInputs();
         input.tipoOperacao = 'EXTRATO';
-        input.conta = conta;
+        input.idConta = conta.Id;
 
         Test.startTest();
         List<GerenciaFaturaVindiBotController.BotOutputs> botOutputs = GerenciaFaturaVindiBotController.iniciar(new List<GerenciaFaturaVindiBotController.BotInputs>{input});

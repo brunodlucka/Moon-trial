@@ -1,15 +1,22 @@
 public class ConsultaAssinaturasBotUseCase {
 
+    Id contaId;
     Account conta;
     SubscriptionRepository subscriptionRepo;
 
     public ConsultaAssinaturasBotUseCase(Account conta) {
+        this.contaId = conta.Id;
         this.conta = conta;
         this.subscriptionRepo = new SubscriptionRepository();
     }
 
+    public ConsultaAssinaturasBotUseCase(Id contaId) {
+        this.contaId = contaId;
+        this.subscriptionRepo = new SubscriptionRepository();
+    }
+
     public DetalhesAssinatura consultar() {
-        List<SBQQ__Subscription__c> subscriptions = this.subscriptionRepo.obterPor(this.conta.Id);
+        List<SBQQ__Subscription__c> subscriptions = this.subscriptionRepo.obterPor(this.contaId);
 
         DetalhesAssinatura detalhesAssinatura = new DetalhesAssinatura();
         detalhesAssinatura.converterDa(subscriptions);

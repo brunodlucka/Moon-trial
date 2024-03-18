@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <botMlDomain>
+        <label>Mel</label>
+        <mlIntents>
+            <developerName>Boleto_com_parcela_em_atraso</developerName>
+            <label>Boleto com parcela em atraso</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Manda o boleto</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso do boleto de pagamento. Não sei porque foi recusado o débito automático esse mês</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso da minha fatura,  pfavor</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Pode enviar na conta a parcela q já vai ser autorizado</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Tentou descontar pode tentar de novo agora ?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Porfavor  pode  me enviar  o código  de barra  da minha  fatura  o nº valor</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Esse valor aberto é de qual mês ?</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Confused</developerName>
+            <label>Confuso</label>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Consulta_de_assinaturas</developerName>
+            <label>Consulta de assinaturas</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>quantas diarias para vwncer</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>.Meu saldo de diária</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Pra ver quantas diarias ainda tenho</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Gostaria de saber o vencimento para utilização dessas diárias</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>entao meu plano e completo duplo</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>diárias a vencer</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Consulta_de_extrato_de_pagamento</developerName>
+            <label>Consulta de extrato de pagamento</label>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Consulta_saldo_de_diarias</developerName>
+            <label>Consulta saldo de diárias</label>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Equipe_de_vendas</developerName>
+            <label>Equipe de vendas</label>
+            <relatedMlIntents>
+                <relatedMlIntent>Compra_de_planos_e_di_rias.Andamento_da_aquisi_o</relatedMlIntent>
+            </relatedMlIntents>
+            <relatedMlIntents>
+                <relatedMlIntent>Compra_de_planos_e_di_rias.Comprar_mais_di_rias</relatedMlIntent>
+            </relatedMlIntents>
+            <relatedMlIntents>
+                <relatedMlIntent>Compra_de_planos_e_di_rias.Comprar_um_plano</relatedMlIntent>
+            </relatedMlIntents>
+        </mlIntents>
+        <mlIntents>
+            <description>Encerra o atendimento do Chat bot</description>
+            <developerName>Finalizar_atendimento</developerName>
+            <label>Cliente - Finalizar atendimento</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Encerrar</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>encerrar</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Finalizar</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>finalizar</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <description>Diálogo criado para disponibilizar as ações necessárias para assuntos financeiros;</description>
+            <developerName>Menu_Financeiro</developerName>
+            <label>Menu Financeiro</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa noite tudo bem? Estou tentando emitir o boleto para realiza o pagamento mais não estou conseguindo, assim que possível me mandar a fatura por e-mail drielle.souza@hotmail.com ou pelo WhatsApp obrigada</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Eu pago a mensalidade do Montreal no Cartão de Crédito e no mês passado de março vocês não descontaram, o que aconteceu  ? não estou entendendo pagava 575,00.</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso pagar o boleto</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Enenviar boleto para meu whatsapp 062 974435649viar o boleto para o whatsap</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero do mês março</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>parcela 3</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Pagamento negado</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso negociar as parcelas</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Alterar a forma de pagamento</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia! Gostaria que me enviasse o boleto de pagamento</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Menu_Principal_Reserva</developerName>
+            <label>MP: Opção 01 - Reserva</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Gostaria de editar por favor</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Menu_Principal_Saldo_de_diarias</developerName>
+            <label>MP: Opção 04 - Saldo de diarias</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Teste</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Teste 1</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quando termina minha assinatura</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quantas diárias tenho</utterance>
+            </mlIntentUtterances>
+            <relatedMlIntents>
+                <relatedMlIntent>Aplicativo_e_Portal.Acesso_bloqueado</relatedMlIntent>
+            </relatedMlIntents>
+        </mlIntents>
+        <mlIntents>
+            <developerName>MenuPrincipal</developerName>
+            <label>MenuPrincipal</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>ok</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Sou cliente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Sim, quero retornar ao menu principal</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Negociar_valores</developerName>
+            <label>Negociar valores</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso pagar as pendências</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero negociar divida</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>quero negociar</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Qual valor ?</utterance>
+            </mlIntentUtterances>
+            <relatedMlIntents>
+                <relatedMlIntent>Financeiro.Negociar_d_bitos</relatedMlIntent>
+            </relatedMlIntents>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Precisa_de_ajuda_com_o_App_ou_Portal_de_Clientes</developerName>
+            <label>Precisa de ajuda com o App ou Portal de Clientes</label>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Reserva_Opcao_01_Dentro_do_Horario</developerName>
+            <label>Reserva Opção 01 - Dentro do Horario</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso alterar reserva</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Eu quero alterar o número de hospede na minha reserva</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso alterar o meu voucher</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso alterar hóspede</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Alterar hospede</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Transfer_To_Agent</developerName>
+            <label>Transferir para o agente</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Um humano poderia fazer um trabalho melhor</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero falar com atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Falar com agente agora!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Falar com pessoa real</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Conectar com pessoa real</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero um humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>falar com gerente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Posso perguntar pra um humano?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Posso falar com uma pessoa real no lugar do bot?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Não quero falar com bot</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Pode me transferir agora?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Falar com humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>não quero bot, quero pessoa</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>falar com humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>falar com supervisor</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>quero ajuda de uma pessoa de verdade</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Me conecta com um humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>falar com representante</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Uma pessoa pode me ajudar?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>me transfere pra um humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Como consigo falar com uma pessoa?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>transferir para humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>mel, quero falar com atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>gerente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Humanooo</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>ajuda de pessoa de verdade</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Como consigo falar com uma pessoa</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>na verdade eu prefiro falar com um humano mesmo</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Gostaria de falar com um atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Urgente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero falar com a atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Alguém pode me atender?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa tarde!\nPreciso marcar uma viagem</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero falar com um atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa noite.\n\nAlguém disponível?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Não consigo falar telefone</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Atendimento humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Chatice falar com máquina!!!!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>quero falar com um humano</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Qual solução foi tomada para os problemas?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Preciso falar com atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quero falar com pessoa</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Fala com atendente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Fale com atende</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>quero cancelar pedido de diarias</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Fala com consultora</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Verificar_status_do_pedido</developerName>
+            <label>Verificar status do pedido</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>por favor informe o status do meu pedido recente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Qual o status do meu pedido recente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Qual a expectativa de entrega</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>favor informe o status do meu pedido mais recente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>VERIFIQUE O STATUS DE MEU PEDIDO ANTERIOR QUE EU FIZ!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>PEDIDO</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Mel, Qual o status do meu pedido mais recente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>saber meu pedido</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Informe o status do meu pedido!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Quando receberei meu pedido da sua empresa?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Informe status do meu pedido</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>status de pedido</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>por favor informe o status do meu pedido enviado recentemente</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Posso ver o status de um pedido que fiz</utterance>
+            </mlIntentUtterances>
+            <relatedMlIntents>
+                <relatedMlIntent>My_First_Intent_Set.Order_Related</relatedMlIntent>
+            </relatedMlIntents>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Welcome</developerName>
+            <label>Boas-vindas</label>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Mel</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Olá boa tarde</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia.</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa tarde!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Tarde</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Oie</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Olá</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Oieee</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>oi</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa tarde</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa noite</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa tarde!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa noite!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Tudo bem?</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Olá!</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa tarde.</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boa noite.</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia.</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>996065</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom dia…</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom fia</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Boom dia</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Bom</utterance>
+            </mlIntentUtterances>
+            <mlIntentUtterances>
+                <language>pt_BR</language>
+                <utterance>Olá bom dia</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <description>Valida se o padrão do CPF digitado pelo usuário é válido</description>
+            <developerName>Formato_CPF</developerName>
+            <extractionRegex>([0-9]{2}[\.]?[0-9]{3}[\.]?[0-9]{3}[\/]?[0-9]{4}[-]?[0-9]{2})|([0-9]{3}[\.]?[0-9]{3}[\.]?[0-9]{3}[-]?[0-9]{2})</extractionRegex>
+            <extractionType>Pattern</extractionType>
+            <label>Formato_CPF</label>
+        </mlSlotClasses>
+        <name>BotMel</name>
+    </botMlDomain>
+    <botUser>usuario.automacao@viagensmontreal.com.hm</botUser>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Celular__c</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <dataType>Text</dataType>
+        <developerName>Celular</developerName>
+        <label>Celular</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingEndUser</SObjectType>
+            <fieldName>MessagingEndUser.ContactId</fieldName>
+            <messageType>Facebook</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingEndUser</SObjectType>
+            <fieldName>MessagingEndUser.ContactId</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingEndUser</SObjectType>
+            <fieldName>MessagingEndUser.ContactId</fieldName>
+            <messageType>EmbeddedMessaging</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>ContactId</developerName>
+        <label>ID do Contato</label>
+    </contextVariables>
+    <contextVariables>
+        <dataType>Text</dataType>
+        <developerName>CPF2</developerName>
+        <label>CPF2</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+            <messageType>Facebook</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+            <messageType>EmbeddedMessaging</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>EndUserId</developerName>
+        <label>ID de usuário final</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>Facebook</messageType>
+        </contextVariableMappings>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>EmbeddedMessaging</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>RoutableId</developerName>
+        <label>ID roteável</label>
+    </contextVariables>
+    <defaultOutboundFlow>OmniFlowOutboundRotearDaMel</defaultOutboundFlow>
+    <description>Um bot desde o princípio</description>
+    <label>Mel</label>
+    <logPrivateConversationData>true</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <sessionTimeout>480</sessionTimeout>
+</Bot>
