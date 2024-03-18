@@ -53,27 +53,10 @@
 		<name>Bot</name>
 	</types>
 	<types>
-		<members>EmbeddedServiceConfig_BrandingSet_18e1424607f</members>
-		<name>BrandingSet</name>
-	</types>
-	<types>
 		<members>Log__c.Tipo__c</members>
 		<members>MessagingSession.Agente__c</members>
 		<members>MessagingSession.IdFila__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>EM_Container_Base_ParticipantJoinText_04I880000000YZZ_8914192</members>
-		<members>EM_Container_Base_ParticipantLeaveText_04I880000000YZZ_3504048</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>ESW_Web_Chat_Deployment_1709732869066</members>
-		<name>CustomSite</name>
-	</types>
-	<types>
-		<members>Web_Chat_Deployment</members>
-		<name>EmbeddedServiceConfig</name>
 	</types>
 	<types>
 		<members>Pagina_de_registro_Sessao_do_messaging_Padrao</members>
