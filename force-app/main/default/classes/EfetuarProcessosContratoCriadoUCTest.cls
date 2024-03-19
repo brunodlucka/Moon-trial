@@ -60,6 +60,15 @@ public class EfetuarProcessosContratoCriadoUCTest {
         requests.add(request);
 
         request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
+        request = new Request_Parameters__c();
         request.Name = 'ReemiteCobrancaVindi';
         request.Endpoint__c = '/charges/';
         request.Content_Type__c = 'Application/json';
@@ -103,6 +112,15 @@ public class EfetuarProcessosContratoCriadoUCTest {
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
         requests.add(request);
 
         request = new Request_Parameters__c();
@@ -219,6 +237,15 @@ public class EfetuarProcessosContratoCriadoUCTest {
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
+        requests.add(request);
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
         requests.add(request);
 
         request = new Request_Parameters__c();
@@ -372,8 +399,8 @@ public class EfetuarProcessosContratoCriadoUCTest {
         StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
         mockReissue.setStaticResource('PostReissueResource');
         multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
-        
-         StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
+
+        StaticResourceCalloutMock mockObterAbsId = new StaticResourceCalloutMock();
         mockObterAbsId.setStaticResource('ObterAbsIdResource');
         multiStaticMock.addRequestMock('callout:SAP/SQLQueries(\'sql02\')/List?codibge=\'3505708\'', mockObterAbsId);
 
@@ -460,6 +487,10 @@ public class EfetuarProcessosContratoCriadoUCTest {
         StaticResourceCalloutMock addDescontos = new StaticResourceCalloutMock();
         addDescontos.setStaticResource('PostDiscountResource');
         multiStaticMock.addRequestMock('https://sandbox-app.vindi.com.br/api/v1/discounts', addDescontos);
+
+        StaticResourceCalloutMock mock2 = new StaticResourceCalloutMock();
+        mock2.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?query=subscription_id:566857&sort_by=created_at&sort_order=desc', mock2);
 
         StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
         mockLogin.setStaticResource('LoginSapSucesso');
