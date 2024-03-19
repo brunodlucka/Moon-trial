@@ -3,8 +3,7 @@ public class MessagingSessionRepositoryTest {
 
     @isTest
     public static void deveConsultarRepositorioDeSessaoDoMessagingTest() {
-        List<sObject> sessaoDoMessagingList = Test.loadData(MessagingSession.getSObjectType(), 'CSVMessagingSessionMock');
-        MessagingSession ms = (MessagingSession) sessaoDoMessagingList[0];
+        MessagingSession ms = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
         
         Test.startTest();
         MessagingSession result = new MessagingSessionRepository().obterSessaoDoMessagingPorId(ms.Id);
