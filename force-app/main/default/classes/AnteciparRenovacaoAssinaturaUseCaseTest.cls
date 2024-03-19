@@ -18,6 +18,9 @@ public class AnteciparRenovacaoAssinaturaUseCaseTest {
         Contact contato = TestUtils.criarContato(conta, true);
 
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
+        opp.StageName = OpportunityPickListsValues.FECHADOGANHO;
+        update opp;
+        
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
 
         Product2 basico = TestUtils.criarProdutoBasicoDuplo();

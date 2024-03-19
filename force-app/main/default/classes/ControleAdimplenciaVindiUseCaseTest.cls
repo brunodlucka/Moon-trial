@@ -71,6 +71,7 @@ public class ControleAdimplenciaVindiUseCaseTest {
             .hasStatus('pending')
             .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
             .hasDueAt(dataOndeClienteEstaAdimplente)
+            .hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder())
             )
         .hasCustomerForAllBills(
             FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
@@ -101,6 +102,7 @@ public class ControleAdimplenciaVindiUseCaseTest {
             .hasStatus('pending')
             .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
             .hasDueAt(dataDentroPrazoCompensacao)
+            .hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder())
             )
         .hasCustomerForAllBills(
             FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
@@ -162,6 +164,7 @@ public class ControleAdimplenciaVindiUseCaseTest {
             .hasStatus('pending')
             .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
             .hasDueAt(dataOndeClienteEstaAdimplente)
+            .hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder())
             )
         .hasCustomerForAllBills(
             FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
@@ -191,6 +194,7 @@ public class ControleAdimplenciaVindiUseCaseTest {
             .hasStatus('pending')
             .hasBankSlip(VindiUtils.BOLETO_CODE, 'Boleto Webservice Bradesco')
             .hasDueAt(dataDentroPrazoCompensacao)
+            .hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder())
             )
         .hasCustomerForAllBills(
             FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()

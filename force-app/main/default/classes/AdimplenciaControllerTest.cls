@@ -85,7 +85,7 @@ public class AdimplenciaControllerTest {
             FaturaVindiCalloutBuilderTest.declareBillDataBuilder() 
             .hasStatus('pending')
             .hasBankDebit(VindiUtils.BRADESCO_CODE, 'Débito em conta Bradesco')
-            .hasDueAt(dataOndeClienteEstaAdimplente)
+            .hasDueAt(dataOndeClienteEstaAdimplente).hasPeriod(FaturaVindiCalloutBuilderTest.declarePeriodDataBuilder())
             )
         .hasCustomerForAllBills(
             FaturaVindiCalloutBuilderTest.declareCustomerDataBuilder()
