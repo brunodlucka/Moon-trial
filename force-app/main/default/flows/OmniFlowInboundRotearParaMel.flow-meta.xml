@@ -48,7 +48,7 @@
         <inputParameters>
             <name>queueId</name>
             <value>
-                <stringValue>00G89000001KBErEAO</stringValue>
+                <stringValue>00G87000000MD7FEAW</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
@@ -60,7 +60,7 @@
         <inputParameters>
             <name>queueLabel</name>
             <value>
-                <stringValue>Fila do Chat Nova</stringValue>
+                <stringValue>Fila do Chat</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
