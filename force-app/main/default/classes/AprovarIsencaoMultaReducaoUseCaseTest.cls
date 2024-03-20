@@ -19,6 +19,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         insert assunto;
         Case caso = TestUtils.criarCaso(false, acc, c, assunto);
         caso.Status = CasePickListsValues.AGUARDANDO_APROVACAO;
+        caso.RecordTypeId = CasoTipoDeRegistro.REDUCAO;
         insert caso;
 
         Product2 produtoMulta = TestUtils.criarProdutoMulta();

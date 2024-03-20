@@ -8,6 +8,8 @@
 		<members>AvaliacaoDeAtendimentoBotControllerTest</members>
 		<members>CaseRepositoryTest</members>
 		<members>CaseTriggerHandler</members>
+		<members>CasoTipoDeRegistro</members>
+		<members>CasoTipoDeRegistroTest</members>
 		<members>ConsultaAssinaturasBotController</members>
 		<members>ConsultaAssinaturasBotControllerTest</members>
 		<members>ConsultaAssinaturasBotUseCase</members>
@@ -92,14 +94,6 @@
 	<types>
 		<members>SCRT</members>
 		<name>NamedCredential</name>
-	</types>
-	<types>
-		<members>Chat_Central_de_Atedimento</members>
-		<members>Chat_Financeiro_e_Cobrancas</members>
-		<members>Chat_Vendas</members>
-		<members>Fila_Whatsapp_Messenger</members>
-		<members>Fila_do_Chat</members>
-		<name>Queue</name>
 	</types>
 	<types>
 		<members>AgentAuthenticateResource</members>

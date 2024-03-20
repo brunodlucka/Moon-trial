@@ -14,6 +14,7 @@ public class CasoTipoDeRegistroTest {
         RecordType cobranca = obterTipoDeRegistro('Cobranca');
         RecordType manutencaoAssinatura = obterTipoDeRegistro('Manutencao_de_Assinatura');
         RecordType reserva = obterTipoDeRegistro('Reservas');
+        RecordType reducao = obterTipoDeRegistro('Reducao');
 
         System.assertEquals(CasoTipoDeRegistro.GERAL, geral.Id);
         System.assertEquals(CasoTipoDeRegistro.RETENCAO, retencao.Id);
@@ -21,5 +22,6 @@ public class CasoTipoDeRegistroTest {
         System.assertEquals(CasoTipoDeRegistro.COBRANCA, cobranca.Id);
         System.assertEquals(CasoTipoDeRegistro.MANUTENCAO_ASSINATURA, manutencaoAssinatura.Id);
         System.assertEquals(CasoTipoDeRegistro.RESERVA, reserva.Id);
+        System.assertEquals(CasoTipoDeRegistro.REDUCAO, reducao.Id);
     }
 }
