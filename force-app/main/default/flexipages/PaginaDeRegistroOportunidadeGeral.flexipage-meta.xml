@@ -23,6 +23,32 @@
                             </visibilityRule>
                         </valueListItems>
                         <valueListItems>
+                            <value>Opportunity.AbandonoCarrinhoManual</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND (3 OR 4)</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!Record.StageName}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Aguardando Aceite</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Origem_da_Oportunidade__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Site</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Gestão de Vendas</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Administrador do sistema</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Opportunity.Reenviar_para_validacao</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>

@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.CampanhaGlobal__c</members>
-		<members>Lead.UTMCampaign__c</members>
-		<members>Lead.UTMContent__c</members>
-		<members>Lead.UTMMedium__c</members>
-		<members>Lead.UTMParameters__c</members>
-		<members>Lead.UTMSource__c</members>
-		<members>Lead.UTMTerm__c</members>
-		<name>CustomField</name>
+		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
+		<members>OportunidadeScreenFlowAbandonoCarrinhoManual</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Opportunity.AbandonoCarrinhoManual</members>
+		<name>QuickAction</name>
 	</types>
 	<version>58.0</version>
 </Package>
