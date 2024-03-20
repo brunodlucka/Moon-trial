@@ -8,6 +8,8 @@
 		<members>AvaliacaoDeAtendimentoBotControllerTest</members>
 		<members>CaseRepositoryTest</members>
 		<members>CaseTriggerHandler</members>
+		<members>CasoTipoDeRegistro</members>
+		<members>CasoTipoDeRegistroTest</members>
 		<members>ConsultaAssinaturasBotController</members>
 		<members>ConsultaAssinaturasBotControllerTest</members>
 		<members>ConsultaAssinaturasBotUseCase</members>
