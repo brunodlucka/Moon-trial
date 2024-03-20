@@ -3,7 +3,7 @@
     <fullName>VR01_TSK_ImpedirOutrosAssuntos</fullName>
     <active>true</active>
     <description>O assunto deve, obrigatoriamente, ser igual a um dos valores da lista de opções.</description>
-    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; Subject &lt;&gt; &apos;Ligação&apos; &amp;&amp; Subject &lt;&gt; &apos;Email&apos; &amp;&amp; Subject &lt;&gt; &apos;Whatsapp&apos;</errorConditionFormula>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISBLANK(Gravacao__c) /* Tarefas criadas pela Genesys possuem assuntos dinâmicos */ &amp;&amp; Subject &lt;&gt; &apos;Chamada/Whatsapp&apos; &amp;&amp; Subject &lt;&gt; &apos;Google Meet/Teams&apos; &amp;&amp; Subject &lt;&gt; &apos;Email&apos; &amp;&amp; Subject &lt;&gt; &apos;Reunião presencial&apos;</errorConditionFormula>
     <errorDisplayField>Subject</errorDisplayField>
     <errorMessage>O assunto deve ser igual a um dos valores da lista de opções [VR01_TSK]</errorMessage>
 </ValidationRule>
