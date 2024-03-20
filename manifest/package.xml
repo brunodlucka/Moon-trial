@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>LeadPickListsValues</members>
-		<members>LeadPickListsValuesTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Lead.Padrão</members>
-		<name>BusinessProcess</name>
-	</types>
-	<types>
 		<members>Lead.CampanhaGlobal__c</members>
 		<members>Lead.UTMCampaign__c</members>
 		<members>Lead.UTMContent__c</members>
@@ -18,23 +9,6 @@
 		<members>Lead.UTMSource__c</members>
 		<members>Lead.UTMTerm__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Lead_Flow_Antes_criar_e_atualizar</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>LeadStatus</members>
-		<name>StandardValueSet</name>
-	</types>
-	<types>
-		<members>Lead.VR01_LEAD_ImpedirRegressaoStatus</members>
-		<members>Lead.VR02_LEAD_PreenchimentoMotivoInsucesso</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>58.0</version>
 </Package>
