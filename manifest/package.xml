@@ -10,5 +10,9 @@
 		<members>Lead.UTMTerm__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
+	</types>
 	<version>58.0</version>
 </Package>
