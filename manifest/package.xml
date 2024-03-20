@@ -27,8 +27,6 @@
 	<types>
 		<members>GetBillFailResource</members>
 		<name>StaticResource</name>
->StaticResource</name>
-e>StaticResource</name>
 	</types>
 	<version>58.0</version>
 </Package>
