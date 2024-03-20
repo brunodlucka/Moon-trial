@@ -16,7 +16,6 @@
                 		Credito__c,
                         SBQQ__SubscriptionStartDate__c,
                         SBQQ__SubscriptionEndDate__c,
-                        Assinatura_Renovada__c,
                         Data_de_Utilizacao__c,
                         Utilizacao__c,
                         CreatedDate,
@@ -38,7 +37,6 @@
                 		Credito__c,
                         SBQQ__SubscriptionStartDate__c,
                         SBQQ__SubscriptionEndDate__c,
-                        Assinatura_Renovada__c,
                         Data_de_Utilizacao__c,
                         Utilizacao__c,
                         CreatedDate,
@@ -64,7 +62,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Data_de_Utilizacao__c
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__c =: assinaturaId
@@ -87,7 +84,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Data_de_Utilizacao__c
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__c IN: assinaturasIds
@@ -110,7 +106,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Data_de_Utilizacao__c
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__r.SBQQ__Contract__c IN: contratosId
@@ -129,8 +124,7 @@
                                     Data_de_Utilizacao__c,
                                     Utilizacao__c,
                                     SBQQ__SubscriptionStartDate__c,
-                                    SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c
+                                    SBQQ__SubscriptionEndDate__c
                             FROM Asset
                             WHERE AccountId =: accountId
                             AND Status IN: status];
@@ -166,7 +160,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Data_de_Utilizacao__c
                             FROM Asset
                             WHERE Resgate__c =: resgate.Id
@@ -188,7 +181,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Resgate__c,
                                     Data_de_Utilizacao__c,
                                     Valor_de_resgate__c,
@@ -334,7 +326,6 @@
                                     Product2Id,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Resgate__c,
                                     Data_de_Utilizacao__c,
                                     Valor_de_resgate__c
@@ -406,7 +397,6 @@
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,
                                     SBQQ__SubscriptionEndDate__c,
-                                    Assinatura_Renovada__c,
                                     Data_de_Utilizacao__c
                             FROM Asset
                             WHERE SBQQ__CurrentSubscription__c =: assinaturaId
