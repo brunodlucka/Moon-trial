@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>57.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <assignments>
         <name>atribuirContaIndicante</name>
         <label>Atribuir conta indicante</label>
@@ -209,14 +209,14 @@
             <field>Status</field>
             <operator>NotEqualTo</operator>
             <value>
-                <stringValue>Fechado - Convertido</stringValue>
+                <stringValue>Convertido</stringValue>
             </value>
         </filters>
         <filters>
             <field>Status</field>
             <operator>NotEqualTo</operator>
             <value>
-                <stringValue>Fechado - Não Convertido</stringValue>
+                <stringValue>Não convertido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -251,14 +251,14 @@
             <field>Status</field>
             <operator>NotEqualTo</operator>
             <value>
-                <stringValue>Fechado - Convertido</stringValue>
+                <stringValue>Convertido</stringValue>
             </value>
         </filters>
         <filters>
             <field>Status</field>
             <operator>NotEqualTo</operator>
             <value>
-                <stringValue>Fechado - Não Convertido</stringValue>
+                <stringValue>Não convertido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

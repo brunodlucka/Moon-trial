@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR02_LEAD_PreenchimentoMotivoInsucesso</fullName>
+    <active>true</active>
+    <description>Para perder um lead, é necessário que o motivo do insucesso seja preenchido.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(Status) = &apos;Não convertido&apos; &amp;&amp; ISBLANK(TEXT(Motivo_do_Insucesso__c))</errorConditionFormula>
+    <errorMessage>Para perder o lead, é necessário que o motivo do insucesso seja preenchido [VR02_LEAD]</errorMessage>
+</ValidationRule>

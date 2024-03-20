@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR01_LEAD_ImpedirRegressaoStatus</fullName>
+    <active>true</active>
+    <description>O status de um lead não pode ser regredido.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; CASE(Status, &apos;Aberto&apos;, 1, &apos;Tentativa de contato&apos;, 2, &apos;Contatado&apos;, 3, &apos;Não convertido&apos;, 4, 5) &lt; CASE(PRIORVALUE(Status), &apos;Aberto&apos;, 1, &apos;Tentativa de contato&apos;, 2, &apos;Contatado&apos;, 3, &apos;Não convertido&apos;, 4, 5)</errorConditionFormula>
+    <errorMessage>O status do lead não pode ser regredido [VR01_LEAD]</errorMessage>
+</ValidationRule>

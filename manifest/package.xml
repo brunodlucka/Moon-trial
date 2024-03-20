@@ -1,30 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdimplenciaControllerTest</members>
-		<members>AnteciparRenovacaoAssControllerTest</members>
-		<members>AnteciparRenovacaoAssinaturaUseCaseTest</members>
-		<members>AprovarIsencaoMultaReducaoUseCase</members>
-		<members>AprovarIsencaoMultaReducaoUseCaseTest</members>
-		<members>CarenciaContratualUseCase</members>
-		<members>CartaCreditoPdfUseCaseTest</members>
-		<members>CobrancaVindiCalloutTest</members>
-		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
-		<members>ControleAdimplenciaVindiControllerTest</members>
-		<members>ControleAdimplenciaVindiUseCaseTest</members>
-		<members>CriarOppRenovacaoSchedulerTest</members>
-		<members>EfetuarProcessosAdesaoAssinaturaTest</members>
-		<members>EfetuarProcessosAlteracaoAssinaturaTest</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
-		<members>EfetuarProcessosContratoUpdateUCTest</members>
-		<members>ObterContratosCongelamentoControllerTest</members>
-		<members>SalvarDadosReducaoDiariasControllerTest</members>
-		<members>TestUtils</members>
+		<members>LeadPickListsValues</members>
+		<members>LeadPickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>GetBillFailResource</members>
-		<name>StaticResource</name>
+		<members>Lead.Padrão</members>
+		<name>BusinessProcess</name>
+	</types>
+	<types>
+		<members>Lead.CampanhaGlobal__c</members>
+		<members>Lead.UTMCampaign__c</members>
+		<members>Lead.UTMContent__c</members>
+		<members>Lead.UTMMedium__c</members>
+		<members>Lead.UTMParameters__c</members>
+		<members>Lead.UTMSource__c</members>
+		<members>Lead.UTMTerm__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Lead_Flow_Antes_criar_e_atualizar</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>LeadStatus</members>
+		<name>StandardValueSet</name>
+	</types>
+	<types>
+		<members>Lead.VR01_LEAD_ImpedirRegressaoStatus</members>
+		<members>Lead.VR02_LEAD_PreenchimentoMotivoInsucesso</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>58.0</version>
 </Package>
