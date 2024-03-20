@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UTMSource__c</fullName>
+    <description>Identifica a fonte do tráfego, como o nome do motor de busca, newsletter, ou outro domínio que está enviando visitantes. Exemplo: Google.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Identifica a fonte do tráfego, como o nome do motor de busca, newsletter, ou outro domínio que está enviando visitantes. Exemplo: Google.</inlineHelpText>
+    <label>UTM source</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

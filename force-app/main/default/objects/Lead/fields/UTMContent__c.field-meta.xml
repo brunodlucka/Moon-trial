@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UTMContent__c</fullName>
+    <description>Utilizado para diferenciar anúncios ou links que apontam para a mesma URL, mas que estão localizados em diferentes locais ou são textos diferentes. Isso é útil para testar a eficácia de diferentes versões de um anúncio ou CTA. Exemplo: formulario-topo.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Localização do texto ou CTA na página de anúncio pela qual o lead foi capturado.</inlineHelpText>
+    <label>UTM content</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

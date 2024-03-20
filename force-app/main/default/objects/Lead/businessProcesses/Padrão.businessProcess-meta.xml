@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Padrão</fullName>
+    <description>23/06/2022 João Bonini Processo de Lead criado para possibilitar filtragem de lista de opções da Origem do Lead</description>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Aberto</fullName>
+        <default>true</default>
+    </values>
+    <values>
+        <fullName>Contatado</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Convertido</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Não convertido</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Tentativa de contato</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>
