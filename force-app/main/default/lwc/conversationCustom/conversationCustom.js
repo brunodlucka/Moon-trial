@@ -8,7 +8,7 @@ import { publish, MessageContext, subscribe, unsubscribe, APPLICATION_SCOPE } fr
 import transferirConversaMC from "@salesforce/messageChannel/TransferenciaConversaMessageChannel__c";
 import fecharJanelaChatMC from "@salesforce/messageChannel/FecharJanelaChatMessageChannel__c";
 
-import { toastErro, toastSucesso } from 'c/showToast';
+import { toastErro } from 'c/showToast';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 import ID_FIELD from "@salesforce/schema/MessagingSession.Id";
@@ -21,9 +21,6 @@ import ID_AGENTE_FIELD from "@salesforce/schema/MessagingSession.Agente__c";
 import NAME_FIELD from '@salesforce/schema/MessagingSession.Name';
 import STATUS_FIELD from '@salesforce/schema/MessagingSession.Status';
 
-import lblDominioSalesforce from '@salesforce/label/c.DominioPublico_Salesforce';
-import lblSurveyIdChat from '@salesforce/label/c.SurveyId_AvaliacaoAtendimentoTelefoniaChat';
-
 export default class ConversationCustom extends LightningElement {
     @api recordId;
 
@@ -35,8 +32,8 @@ export default class ConversationCustom extends LightningElement {
 
     @wire(getRecord, {
         recordId: '$recordId',
-        fields: [ID_CONTATO_FIELD, ID_PROTOCOLO_FIELD, STATUS_FIELD, 
-                    ID_CONVERSATION_FIELD, ID_OWNER_FIELD, ID_CONTA_FIELD, NAME_FIELD]
+        fields: [ID_CONTATO_FIELD, ID_PROTOCOLO_FIELD, STATUS_FIELD, ID_CONVERSATION_FIELD, 
+                    ID_OWNER_FIELD, ID_AGENTE_FIELD, ID_CONTA_FIELD, NAME_FIELD]
     })
     messagingSession;
 
@@ -44,28 +41,15 @@ export default class ConversationCustom extends LightningElement {
     messageContext;
 
     get desabilitaAcoes() {
-        return getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Ended';
+        return (getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Ended') || 
+                (getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Active' && 
+                 getFieldValue(this.messagingSession.data, ID_AGENTE_FIELD));
     }
 
     connectedCallback() {
         console.log('entrou no connectedCallback...');
         this.subscribeToFecharJanelaChatMessageChannel();
         console.log(JSON.stringify(this.subscription));
-    }
-
-    renderedCallback() {
-        // console.log('procurando button group no renderedCallback...');
-        // const body = this.refs.conversationToolKit.body;
-        // console.log(body);
-    }
-
-    async enviarMensagemNPSHandler() {
-        const toolKit = this.refs.conversationToolKit;
-
-        await toolKit.sendTextMessage(this.recordId, { text: `Por favor, poderia avaliar o meu atendimento? Leva apenas alguns instantes, são apenas 2 perguntas. Sua opinião é muito importante para nós e nos ajuda a aprimorar nossos serviços na Montreal. Obrigado pela colaboração! 😀
-
-        ${lblDominioSalesforce}avaliacaodeatendimento/TakeSurvey?id=${lblSurveyIdChat}&cId=${getFieldValue(this.messagingSession.data, ID_CONTATO_FIELD)}&protoId=${getFieldValue(this.messagingSession.data, ID_PROTOCOLO_FIELD)}` 
-        });
     }
 
     transferirParaMelHandler() {
@@ -79,9 +63,11 @@ export default class ConversationCustom extends LightningElement {
                 this.updateMessagingSession();
             } else {
                 toastErro('Não foi possível realizar a transferência para a Mel', this, null);
+                this.loadSpinner = false;
             }
         }).catch(error => {
             toastErro('Não foi possível realizar a transferência para a Mel', this, error);
+            this.loadSpinner = false;
         });
     }
 
