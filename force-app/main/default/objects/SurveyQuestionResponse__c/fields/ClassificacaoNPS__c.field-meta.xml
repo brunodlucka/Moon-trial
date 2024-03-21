@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ClassificacaoNPS__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(RespostaNumerica__c, 10, &apos;Promotor&apos;, 9, &apos;Promotor&apos;, 8, &apos;Neutro&apos;, 7, &apos;Neutro&apos;, &apos;Detrator&apos;)</formula>
+    <label>Classificação NPS</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
