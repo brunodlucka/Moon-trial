@@ -39,5 +39,6 @@
     </quickActionLayout>
     <standardLabel>New</standardLabel>
     <targetObject>Task</targetObject>
+    <targetRecordType>Task.Geral</targetRecordType>
     <type>Create</type>
 </QuickAction>
