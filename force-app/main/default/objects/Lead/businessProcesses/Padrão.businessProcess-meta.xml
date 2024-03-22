@@ -8,35 +8,19 @@
         <default>true</default>
     </values>
     <values>
-        <fullName>Fechado - Convertido</fullName>
+        <fullName>Contatado</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Fechado - Não Convertido</fullName>
+        <fullName>Convertido</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Não atende</fullName>
+        <fullName>Não convertido</fullName>
         <default>false</default>
     </values>
     <values>
-        <fullName>Repescagem</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Tentativa 1</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Tentativa 2</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Tentativa 3</fullName>
-        <default>false</default>
-    </values>
-    <values>
-        <fullName>Trabalhando</fullName>
+        <fullName>Tentativa de contato</fullName>
         <default>false</default>
     </values>
 </BusinessProcess>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UTMTerm__c</fullName>
+    <description>Usado principalmente para campanhas de busca pagas para identificar as palavras-chave pelas quais o lead pesquisou. Isso ajuda a rastrear quais termos de pesquisa estão trazendo visitantes. Exemplo:resorts+praia.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Palavras-chave pelas quais o lead pesquisou.</inlineHelpText>
+    <label>UTM term</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

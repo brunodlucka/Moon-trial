@@ -5,7 +5,7 @@
         <name>atribuirContaIndicante</name>
         <label>Atribuir conta indicante</label>
         <locationX>182</locationX>
-        <locationY>1019</locationY>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>$Record.Cliente_indicante__c</assignToReference>
             <operator>Assign</operator>
@@ -15,10 +15,27 @@
         </assignmentItems>
     </assignments>
     <assignments>
+        <description>Visando permitir que o lead seja criado sem que o campo Empresa esteja disposto no layout, antes que o registro seja salvo no banco de dados, o campo é preenchido com um valor temporário (conforme abaixo). Após o registro ser salvo no banco, o campo é atualizado com o nome completo do lead.</description>
+        <name>atribuirDefinirEmpresa</name>
+        <label>Definir empresa</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Company</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>x</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Obter_leads_com_mesmo_email_1</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Bloquear_criacao_do_lead_1</name>
         <label>Bloquear criação do lead</label>
         <locationX>50</locationX>
-        <locationY>719</locationY>
+        <locationY>827</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
             <operator>Assign</operator>
@@ -63,7 +80,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Obter_leads_com_mesmo_email_1</targetReference>
+                <targetReference>atribuirDefinirEmpresa</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -94,7 +111,7 @@
         <name>Existem_leads_com_mesmo_email_1</name>
         <label>Existem leads com mesmo email?</label>
         <locationX>182</locationX>
-        <locationY>611</locationY>
+        <locationY>719</locationY>
         <defaultConnector>
             <targetReference>obterContaIndicante</targetReference>
         </defaultConnector>
@@ -185,7 +202,7 @@
         <name>Obter_leads_com_mesmo_email_1</name>
         <label>Obter leads com mesmo email</label>
         <locationX>182</locationX>
-        <locationY>503</locationY>
+        <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existem_leads_com_mesmo_email_1</targetReference>
@@ -269,7 +286,7 @@
         <name>obterContaIndicante</name>
         <label>Obter conta indicante</label>
         <locationX>182</locationX>
-        <locationY>911</locationY>
+        <locationY>1019</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>atribuirContaIndicante</targetReference>
