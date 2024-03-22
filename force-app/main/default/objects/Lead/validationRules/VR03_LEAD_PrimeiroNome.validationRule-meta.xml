@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR03_LEAD_PrimeiroNome</fullName>
+    <active>true</active>
+    <description>Quando a origem do lead for manual, o primeiro nome é de preenchimento obrigatório.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; TEXT(LeadSource) = &apos;Manual&apos; &amp;&amp; ISBLANK(FirstName)</errorConditionFormula>
+    <errorMessage>O primeiro nome deve ser preenchido [VR03_LEAD]</errorMessage>
+</ValidationRule>
