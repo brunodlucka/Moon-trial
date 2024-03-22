@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead_Automatico</members>
-		<members>Lead_Manual</members>
-		<name>PathAssistant</name>
+		<members>Lead.DetalhamentoOrigem__c</members>
+		<name>CustomField</name>
 	</types>
+	<types>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>LeadSource</members>
+		<name>StandardValueSet</name>
+	</types>    
 	<version>58.0</version>
 </Package>
