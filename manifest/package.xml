@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.VR03_LEAD_PrimeiroNome</members>
-		<name>ValidationRule</name>
+		<members>SurveyQuestionResponse__c.ClassificacaoNPS__c</members>
+		<members>SurveyQuestionResponse__c.Detrator__c</members>
+		<members>SurveyQuestionResponse__c.Neutro__c</members>
+		<members>SurveyQuestionResponse__c.Promotor__c</members>
+		<members>SurveyQuestionResponse__c.RespostaNumerica__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Survey_question_response_Flow_Antes_criar_e_atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
