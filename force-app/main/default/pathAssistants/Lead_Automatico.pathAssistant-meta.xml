@@ -6,8 +6,7 @@
     <masterLabel>Lead - Automático</masterLabel>
     <pathAssistantSteps>
         <fieldNames>Motivo_do_Insucesso__c</fieldNames>
-        <info>&lt;ul&gt;&lt;li&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Favor informar o motivo do insucesso da conversão do Lead.&lt;/strong&gt;&lt;/li&gt;&lt;/ul&gt;</info>
-        <picklistValueName>Fechado - Não Convertido</picklistValueName>
+        <picklistValueName>Não convertido</picklistValueName>
     </pathAssistantSteps>
     <recordTypeName>Lead_Automatico</recordTypeName>
 </PathAssistant>
