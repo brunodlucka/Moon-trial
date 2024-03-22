@@ -2,48 +2,48 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>58.0</apiVersion>
     <assignments>
-        <name>atrinuicao_ArmazenarRespostaDaPesquisaEmNumero</name>
-        <label>Armazenar resposta da pesquisa em número</label>
+        <name>atrinuicaoArmazenarRespostaNumerica</name>
+        <label>Armazenar resposta numérica</label>
         <locationX>50</locationX>
         <locationY>611</locationY>
         <assignmentItems>
-            <assignToReference>$Record.NPS__c</assignToReference>
+            <assignToReference>$Record.RespostaNumerica__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>formula_RespostaDaPesquisaTransformadaEmNumero</elementReference>
+                <elementReference>formulaRespostaDaPesquisaTransformadaEmNumero</elementReference>
             </value>
         </assignmentItems>
     </assignments>
     <decisions>
-        <name>decisao_CriadoOuAtualizado</name>
+        <name>decisaoCriadoOuAtualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>380</locationX>
         <locationY>395</locationY>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
-            <name>criado_decisao_CriadoOuAtualizado</name>
+            <name>criado_decisaoCriadoOuAtualizado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>formula_RegistroCriado</leftValueReference>
+                <leftValueReference>formulaRegistroCriado</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisao_RespostaDaPesquisaNPS</targetReference>
+                <targetReference>decisaoRespostaDaPesquisaNumerica</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
     </decisions>
     <decisions>
-        <name>decisao_FluxoHabilitado</name>
+        <name>decisaoFluxoHabilitado</name>
         <label>Fluxo habilitado?</label>
         <locationX>611</locationX>
         <locationY>287</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_decisao_FluxoHabilitado</name>
+            <name>sim_decisaoFluxoHabilitado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Setup.TriggerFlow__c.Survey_Question_Response_Flow__c</leftValueReference>
@@ -53,29 +53,29 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisao_CriadoOuAtualizado</targetReference>
+                <targetReference>decisaoCriadoOuAtualizado</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>decisao_RespostaDaPesquisaNPS</name>
-        <label>Resposta da pesquisa é NPS?</label>
+        <name>decisaoRespostaDaPesquisaNumerica</name>
+        <label>Resposta da pesquisa é numérica?</label>
         <locationX>182</locationX>
         <locationY>503</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_decisao_RespostaDaPesquisaNPS</name>
+            <name>sim_decisaoRespostaDaPesquisaNumerica</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>formula_RespostaDaPesquisaNPS</leftValueReference>
+                <leftValueReference>formulaRespostaNumerica</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>atrinuicao_ArmazenarRespostaDaPesquisaEmNumero</targetReference>
+                <targetReference>atrinuicaoArmazenarRespostaNumerica</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -84,20 +84,20 @@
 Este fluxo é responsável por identificar respostas númericas e armazená-las em um campo do tipo número, o qual, diferentemente do campo Response__c, pode ser utilizado em cálculos de relatórios.</description>
     <environments>Default</environments>
     <formulas>
-        <name>formula_RegistroCriado</name>
+        <name>formulaRegistroCriado</name>
         <dataType>Boolean</dataType>
         <expression>ISNEW()</expression>
     </formulas>
     <formulas>
-        <name>formula_RespostaDaPesquisaNPS</name>
-        <dataType>Boolean</dataType>
-        <expression>ISNUMBER({!$Record.Response__c})</expression>
-    </formulas>
-    <formulas>
-        <name>formula_RespostaDaPesquisaTransformadaEmNumero</name>
+        <name>formulaRespostaDaPesquisaTransformadaEmNumero</name>
         <dataType>Number</dataType>
         <expression>VALUE({!$Record.Response__c})</expression>
         <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>formulaRespostaNumerica</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNUMBER({!$Record.Response__c})</expression>
     </formulas>
     <interviewLabel>Survey question response - Flow - Antes criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Survey question response - Flow - Antes criar e atualizar</label>
@@ -124,7 +124,7 @@ Este fluxo é responsável por identificar respostas númericas e armazená-las 
         <locationX>485</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>decisao_FluxoHabilitado</targetReference>
+            <targetReference>decisaoFluxoHabilitado</targetReference>
         </connector>
         <object>SurveyQuestionResponse__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
