@@ -71,4 +71,19 @@
         <default>false</default>
         <label>Lead manual Indicação</label>
     </standardValue>
+    <standardValue>
+        <fullName>Retentativa Black Travel</fullName>
+        <default>false</default>
+        <label>Retentativa Black Travel</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Landing page</fullName>
+        <default>false</default>
+        <label>Landing page</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Abandono de carrinho</fullName>
+        <default>false</default>
+        <label>Abandono de carrinho</label>
+    </standardValue>
 </StandardValueSet>
