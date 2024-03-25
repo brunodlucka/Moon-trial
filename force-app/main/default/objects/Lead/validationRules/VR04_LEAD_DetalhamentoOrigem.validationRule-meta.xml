@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR04_LEAD_DetalhamentoOrigem</fullName>
+    <active>true</active>
+    <description>Quando a origem do lead for manual, o detalhamento da origem é de preenchimento obrigatório.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; TEXT(LeadSource) = &apos;Manual&apos; &amp;&amp; ISBLANK(TEXT(DetalhamentoOrigem__c))</errorConditionFormula>
+    <errorDisplayField>DetalhamentoOrigem__c</errorDisplayField>
+    <errorMessage>O detalhamento da origem deve ser preenchido [VR04_LEAD]</errorMessage>
+</ValidationRule>
