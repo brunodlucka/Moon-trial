@@ -17,6 +17,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0009';
         insert assunto;
+        
         Case caso = TestUtils.criarCaso(false, acc, c, assunto);
         caso.Status = CasePickListsValues.AGUARDANDO_APROVACAO;
         caso.RecordTypeId = CasoTipoDeRegistro.REDUCAO;
