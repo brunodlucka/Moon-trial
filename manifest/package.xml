@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.VR04_LEAD_DetalhamentoOrigem</members>
-		<name>ValidationRule</name>
+		<members>AdimplenciaControllerTest</members>
+		<members>AnteciparRenovacaoAssControllerTest</members>
+		<members>AnteciparRenovacaoAssinaturaUseCaseTest</members>
+		<members>AprovarIsencaoMultaReducaoUseCase</members>
+		<members>AprovarIsencaoMultaReducaoUseCaseTest</members>
+		<members>CarenciaContratualUseCase</members>
+		<members>CartaCreditoPdfUseCaseTest</members>
+		<members>CobrancaVindiCalloutTest</members>
+		<members>ConsultaAdimplenciaVindiSchedulerTest</members>
+		<members>ControleAdimplenciaVindiControllerTest</members>
+		<members>ControleAdimplenciaVindiUseCaseTest</members>
+		<members>CriarOppRenovacaoSchedulerTest</members>
+		<members>EfetuarProcessosAdesaoAssinaturaTest</members>
+		<members>EfetuarProcessosAlteracaoAssinaturaTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>EfetuarProcessosContratoUpdateUCTest</members>
+		<members>ObterContratosCongelamentoControllerTest</members>
+		<members>SalvarDadosReducaoDiariasControllerTest</members>
+		<members>TestUtils</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>GetBillsResource</members>
+		<name>StaticResource</name>
 	</types>
 	<version>58.0</version>
 </Package>
