@@ -6,6 +6,8 @@
 		<members>AnteciparRenovacaoAssinaturaUseCaseTest</members>
 		<members>AprovarIsencaoMultaReducaoUseCase</members>
 		<members>AprovarIsencaoMultaReducaoUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
 		<members>CarenciaContratualUseCase</members>
 		<members>CartaCreditoPdfUseCaseTest</members>
 		<members>CobrancaVindiCalloutTest</members>
