@@ -23,7 +23,7 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>GetBillFailResource</members>
+		<members>GetBillsResource</members>
 		<name>StaticResource</name>
 	</types>
 	<version>58.0</version>
