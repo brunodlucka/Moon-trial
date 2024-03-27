@@ -1,49 +1,57 @@
-import { toastAviso, toastErro } from 'c/showToast';
-import { LightningElement, track, wire } from 'lwc';
-import { getCardFlag } from 'c/bandeirasCartaoCredito';
-import { loadStyle } from 'lightning/platformResourceLoader';
 import { CurrentPageReference } from 'lightning/navigation';
+import { LightningElement, track, wire } from 'lwc';
+
+import { loadStyle } from 'lightning/platformResourceLoader';
 import { loadScript } from 'lightning/platformResourceLoader';
-import { cpfValido, cnpjValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
+
+import { getCardFlag } from 'c/bandeirasCartaoCredito';
+import { toastAviso, toastErro } from 'c/showToast';
 import { mascaraTelefone, mascaraCep, mascaraCartaoCredito, retirarMascara } from 'c/mascaras';
+import { cpfValido, cnpjValido, tokenizarCartaoDeCredito, converterParaFormatoAmericano } from 'c/utils';
+
 import enviarDadosBancarios from '@salesforce/apex/PaginaAceiteController.enviarDadosBancarios';
 import atualizarAntesDaIntegracao from '@salesforce/apex/PaginaAceiteController.atualizaContaEContatoAntesDaIntegracao';
 import obterInformacoesDoProcessoDeAssinaturaDoCliente from '@salesforce/apex/PaginaAceiteController.obterInformacoesDoProcessoDeAssinaturaDoCliente';
-import txtArrependimento from '@salesforce/label/c.txtArrependimento';
-import msgmDataDeDebitoEmConta from '@salesforce/label/c.msgmDataDeDebitoEmConta';
+
 import lightningCalendarCss from '@salesforce/resourceUrl/LightningCalendarOverride';
+
+import txtAjudaPix from '@salesforce/label/c.txtAjudaPix';
 import infoAssinatura from '@salesforce/label/c.txtTermosAceitesInfoAssinatura';
+import txtAjudaBBRealiza from '@salesforce/label/c.txtAjudaBBRealiza';
+import txtArrependimento from '@salesforce/label/c.txtArrependimento';
 import isencaoAssinatura from '@salesforce/label/c.txtTermosAceitesIsencaoAssinatura';
 import renovacaoAssinatura from '@salesforce/label/c.txtTermosAceitesRenovacaoAssinatura';
-import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeAssinatura';
+import txtAjudaDebitoConta from '@salesforce/label/c.txtAjudaDebitoConta';
 import utilizacaoAssinatura from '@salesforce/label/c.txtTermosAceitesUtilizacaoAssinatura';
+import validadecaoAssinatura from '@salesforce/label/c.txtTermosAceitesValidadeAssinatura';
+import msgmDataDeDebitoEmConta from '@salesforce/label/c.msgmDataDeDebitoEmConta';
+import txtAjudaCartaoCreditoParcelado from '@salesforce/label/c.txtAjudaCartaoCreditoParcelado';
 import lblPaginaAceiteCampoRecorrencia from '@salesforce/label/c.lblPaginaAceiteCampoRecorrencia';
+import txtAjudaCartaoCreditoRecorrente from '@salesforce/label/c.txtAjudaCartaoCreditoRecorrente';
 import lblPaginaAceiteCampoParcelamento from '@salesforce/label/c.lblPaginaAceiteCampoParcelamento';
 import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
-import txtAjudaDebitoConta from '@salesforce/label/c.txtAjudaDebitoConta';
-import txtAjudaCartaoCreditoRecorrente from '@salesforce/label/c.txtAjudaCartaoCreditoRecorrente';
-import txtAjudaCartaoCreditoParcelado from '@salesforce/label/c.txtAjudaCartaoCreditoParcelado';
-import txtAjudaPix from '@salesforce/label/c.txtAjudaPix';
-import txtAjudaBBRealiza from '@salesforce/label/c.txtAjudaBBRealiza';
+
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
 import jQueryUIV2 from '@salesforce/resourceUrl/jQueryUIV2';
 import jQueryMask from '@salesforce/resourceUrl/jQueryMask';
 
-const BB_REALIZA = 'BB Realiza';
 const PIX = 'PIX';
+const BB_REALIZA = 'BB Realiza';
 const DEBITO_CONTA = "Débito em Conta";
 const CARTAO_CREDITO = "Cartão de Crédito";
-const CARTAO_CREDITO_RECORRENTE = "Cartão de Crédito (Recorrente)";
 const CARTAO_CREDITO_PARCELADO = "Cartão de Crédito (Parcelado)";
+const CARTAO_CREDITO_RECORRENTE = "Cartão de Crédito (Recorrente)";
+
+const TEXTO_AJUDA_PIX = `${txtAjudaPix}`;
+const TEXTO_AJUDA_BB_REALIZA = `${txtAjudaBBRealiza}`;
 const TEXTO_AJUDA_DEBITO_CONTA = ` - ${txtAjudaDebitoConta}`;
-const TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE = ` - ${txtAjudaCartaoCreditoRecorrente}`;
-const TEXTO_AJUDA_PIX = ` - ${txtAjudaPix}`;
-const TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO = ` - ${txtAjudaCartaoCreditoParcelado}`;
-const TEXTO_AJUDA_BB_REALIZA = ` - ${txtAjudaBBRealiza}`;
+const TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE = `${txtAjudaCartaoCreditoRecorrente}`;
+const TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO = `${txtAjudaCartaoCreditoParcelado}`;
 
 const CICLO_ANUAL = 'Anual';
 const CICLO_MENSAL = 'Mensal';
+
 const RECORRENCIA_ANUAL = 'Anual - Cartão de crédito';
 const RECORRENCIA_MENSAL = 'Mensal';
 
@@ -63,42 +71,40 @@ const BANCO_DE_BRASILIA_VALUE = "banco_de_brasilia";
 const ERRO_INESPERADO_MSG = "Ocorreu um erro inesperado";
 
 export default class PaginaAceite extends LightningElement {
-    
     @track _infoAssinatura = infoAssinatura;
-    @track _renovacaoAssinatura = renovacaoAssinatura;
+    @track _txtArrependimento = txtArrependimento;
     @track _isencaoAssinatura = isencaoAssinatura;
+    @track _renovacaoAssinatura = renovacaoAssinatura;
     @track _utilizacaoAssinatura = utilizacaoAssinatura;
     @track _validadecaoAssinatura = validadecaoAssinatura;
-    @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
-    @track _txtArrependimento = txtArrependimento;
-    @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
     @track _lblPaginaAceiteCampoRecorrencia = lblPaginaAceiteCampoRecorrencia;
     @track _lblPaginaAceiteCampoParcelamento = lblPaginaAceiteCampoParcelamento;
+    @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
+    @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
 
+    @track tipoContaPJ = false;
+    @track dadosPagina;
+    @track lengthConta;
+    @track carregouDados = false;
+    @track lengthAgencia;
     @track dialogMessage;
     @track isDialogVisible;
+    @track dataVencimentoMinima;
+    @track dataVencimentoMaxima;
+    @track dataVencimentoDebConta;
     @track mostrarTelaPagamentoCartao = true;
     @track mostrarTelaPagamentoDebito = false;
     @track spinner = { mostrarSpinner: false };
-    @track carregouDados = false;
-    @track lengthAgencia;
-    @track lengthConta;
-    @track dadosPagina;
     @track botaoFinalizarDesabilitado = false;
-    @track dataVencimentoMinima;
-    @track dataVencimentoMaxima;
     @track respostaDosProcessosSalesforce = {};
-    @track dataVencimentoDebConta;
-    @track tipoContaPJ = false;
 
     quoteId = null;
+    activeSections = ['Dados de Pagamento'];
     tiposPagamento;
     parcelamentoOpcoes;
-    recorrenciaEscolhida = '';
-    parcelamentoEscolhido = '';
     currentPageReference = null;
+    parcelamentoEscolhido = '';
     planoPagamentoEscolhido;
-    activeSections = ['Dados de Pagamento'];
     quantidadeDigitosPorBancoMap = new Map();
     
     bancos = [
@@ -115,19 +121,27 @@ export default class PaginaAceite extends LightningElement {
     }
 
     get selecaoBancoPendente() {
-        
         if (this.dadosPagina.dadosPagamento.banco) {
             return false;
-        } else {
-            return true;
-        }
+        } 
+        
+        return true;
     }
 
     get validadeCartaoMin() {
         const date = new Date();
         const year = date.toLocaleString('default', { year: 'numeric' });
         const month = date.toLocaleString('default', { month: '2-digit' });
+
         return year + '-' + month;
+    }
+
+    @wire(CurrentPageReference)
+    getStateParameters(currentPageReference) {
+        if (currentPageReference) {
+            let urlStateParameters = currentPageReference.state;
+            this.quoteId = urlStateParameters.p;
+        }
     }
 
     connectedCallback() {
@@ -152,26 +166,14 @@ export default class PaginaAceite extends LightningElement {
         ])
         this.inserirMascaraNumeroDocumento();
     }
-    
-    @wire(CurrentPageReference)
-    getStateParameters(currentPageReference) {
-        
-        if (currentPageReference) {
-            let urlStateParameters = currentPageReference.state;
-            this.quoteId = urlStateParameters.p;
-        }
-    }
 
-    exibirMensagemDePrevisaoDeDebito() {
-        let diasASomar = this.diasASomarDebito(this.dadosPagina.dadosPagamento.banco);
-        let dataEscolhida = '';
-        let mensagemDaData = msgmDataDeDebitoEmConta;
-
-        dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
-        let dataEscolhidaFormatada = new Date(dataEscolhida.replace(/-/g, '/'));
-        let dataDoDebito = this.adicionarDias(dataEscolhidaFormatada, diasASomar);
-        let mensagem = mensagemDaData.replace('{0}', dataDoDebito.getDate());
-        this.template.querySelector(".mensagemDiaDoDebito").innerText = mensagem;
+    preecherMapaDeValidacoesPorBanco() {
+        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, {Agencia:4, Conta:10});
+        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, {Agencia:4, Conta:6});
+        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, {Agencia:4, Conta:6});
     }
 
     obterInformacoesDoProcessoDeAssinaturaDoCliente() {
@@ -190,20 +192,125 @@ export default class PaginaAceite extends LightningElement {
                 this.inserirMascaras();
                 this.botaoFinalizarDesabilitado = this.dadosPagina.dadosDePagamentoEnviado;
                 this.carregouDados = true;
-                this.montarLayoutInicialFormaDePagamento();
+                this.montarMapDeParcelas(12, 12);
+                if(this.dadosPagina.planoPagamentoEscolhido == null){
+                    this.montarLayoutInicialFormaDePagamento();
+                } else{
+                    this.montarLayoutPlanoPagamentoEscolhidoPreSelecionado();
+                }
             })
             .catch(error => {
                 console.error(error);
                 console.error(JSON.stringify(error));
-
                 toastErro(ERRO_INESPERADO_MSG, this, error);
             }).finally(() => {
                 this.spinner.mostrarSpinner = false;
             });
     }
 
-    alterarTipoPagamentoHandle(event) {
+    calcularIntervaloVencimentoDebito() {
+        let dataInicial = this.adicionarDias(new Date(), 10);
+        let dataFinal = this.adicionarDias(new Date(), 40);
+
+        this.dataVencimentoMinima = converterParaFormatoAmericano(dataInicial);
+        this.dataVencimentoMaxima = converterParaFormatoAmericano(dataFinal);
+    }
+
+    inserirMascaras() {
+        this.dadosPagina.dadosCadastrais.celular = mascaraTelefone(this.dadosPagina.dadosCadastrais.celular);
+        this.dadosPagina.dadosCadastrais.cep = mascaraCep(this.dadosPagina.dadosCadastrais.cep);
+    }
+
+    montarMapDeParcelas(minimoParcelas, maximoParcelas){
+        this.parcelamentoOpcoes = [];
         
+        for (let i = minimoParcelas; i <= maximoParcelas; i++) {
+            let parcela = i + 'x sem juros R$ ' +   (parseFloat(this.dadosPagina.totalGeral.replace(/[^\d,]/g, '')
+                                                    .replace(",", "."))/i)
+                                                    .toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                                    
+            let novaOpcao = {label : parcela, value: i.toString() };
+            this.parcelamentoOpcoes.push(novaOpcao);
+        }
+    }
+
+    montarLayoutInicialFormaDePagamento(){
+        this.tiposPagamento = [
+            { value: CARTAO_CREDITO_RECORRENTE, helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, checked: true },
+            { value: CARTAO_CREDITO_PARCELADO, helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO },
+            { value: DEBITO_CONTA, helpText: TEXTO_AJUDA_DEBITO_CONTA},
+            { value: PIX, helpText: TEXTO_AJUDA_PIX },
+            { value: BB_REALIZA, helpText: TEXTO_AJUDA_BB_REALIZA }
+        ]
+        
+        if(this.dadosPagina.origemOportunidade == 'Site'){
+            this.tiposPagamento = [
+                { value: CARTAO_CREDITO_RECORRENTE, helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, checked: true },
+                { value: CARTAO_CREDITO_PARCELADO, helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO },
+                { value: DEBITO_CONTA, helpText: TEXTO_AJUDA_DEBITO_CONTA },
+                { value: BB_REALIZA, helpText: TEXTO_AJUDA_BB_REALIZA }
+            ]
+        }
+    }
+
+    montarLayoutPlanoPagamentoEscolhidoPreSelecionado(){
+        this.parcelamentoEscolhido = this.dadosPagina.parcelamento;
+
+        if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
+            this.tiposPagamento = [
+                { value: CARTAO_CREDITO_RECORRENTE, helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, checked: true },
+                { value: CARTAO_CREDITO_PARCELADO, helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO }
+            ]
+
+            if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_MENSAL){
+                this.tiposPagamento = [
+                    { value: CARTAO_CREDITO_RECORRENTE, helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, checked: true }
+                ]
+            } else if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_ANUAL){
+                this.tiposPagamento = [
+                    { value: CARTAO_CREDITO_PARCELADO, helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, checked: true }
+                ]
+                this.montarMapDeParcelas(1, 12);
+            }    
+        } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
+            this.tiposPagamento = [
+                { value: DEBITO_CONTA, helpText: TEXTO_AJUDA_DEBITO_CONTA, checked: true }
+            ]
+            this.mostrarTelaPagamentoCartao = false;
+            this.mostrarTelaPagamentoDebito = true;
+        } else if (this.dadosPagina.planoPagamentoEscolhido == PIX){
+            this.tiposPagamento = [
+                { value: PIX ,helpText: TEXTO_AJUDA_PIX, checked: true }
+            ]
+            this.montarMapDeParcelas(1, 1); 
+            this.mostrarTelaPagamentoCartao = false;
+        } else if (this.dadosPagina.planoPagamentoEscolhido == BB_REALIZA){
+            this.tiposPagamento = [
+                { value: BB_REALIZA ,helpText: TEXTO_AJUDA_BB_REALIZA, checked: true}
+            ]
+            this.montarMapDeParcelas(1, 1); 
+            this.mostrarTelaPagamentoCartao = false;
+        }
+    }
+
+    adicionarDias(data, dias) {
+        const novaData = new Date(data)
+        novaData.setDate(data.getDate() + dias)
+
+        return novaData
+    }
+    
+    exibirMensagemDePrevisaoDeDebito() {
+        let diasASomar = this.diasASomarDebito(this.dadosPagina.dadosPagamento.banco);
+        let dataEscolhida = this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta;
+        let mensagemDaData = msgmDataDeDebitoEmConta;
+        let dataEscolhidaFormatada = new Date(dataEscolhida.replace(/-/g, '/'));
+        let dataDoDebito = this.adicionarDias(dataEscolhidaFormatada, diasASomar);
+        let mensagem = mensagemDaData.replace('{0}', dataDoDebito.getDate());
+        this.template.querySelector(".mensagemDiaDoDebito").innerText = mensagem;
+    }
+
+    alterarTipoPagamentoHandle(event) {
         this.planoPagamentoEscolhido = event.target.value;
 
         if (this.planoPagamentoEscolhido.includes(CARTAO_CREDITO)) {
@@ -237,16 +344,8 @@ export default class PaginaAceite extends LightningElement {
         } else if (this.planoPagamentoEscolhido == CARTAO_CREDITO_RECORRENTE || this.planoPagamentoEscolhido == DEBITO_CONTA){
             this.montarMapDeParcelas(12, 12);
         }
-    }
 
-    montarMapDeParcelas(minimoParcelas, maximoParcelas){
-        this.parcelamentoOpcoes = [];
-        
-        for (let i = minimoParcelas; i <= maximoParcelas; i++) {
-            let parcela = i + 'x sem juros R$ ' + (parseFloat(this.dadosPagina.totalGeral.replace(/[^\d,]/g, '').replace(",", "."))/i).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            let novaOpcao = {label : parcela, value: i.toString() };
-            this.parcelamentoOpcoes.push(novaOpcao);
-        }
+        this.selecionarPlanoPagamentoEscolhidoRadioGroup();
     }
 
     alterarParcelamentoHandleChange(event) {
@@ -295,9 +394,6 @@ export default class PaginaAceite extends LightningElement {
                 case "dataVencimentoDebitoConta":
                     this.dataVencimentoDebConta = value;
                     this.dadosPagina.dadosPagamento[name] = this.dataVencimentoDebConta;
-                    break;
-                case "codigoOperacao":
-                    this.dadosPagina.dadosPagamento[name] = event.target.value;
                     break;
                 default:
                     this.dadosPagina.dadosPagamento[name] = value;
@@ -409,7 +505,6 @@ export default class PaginaAceite extends LightningElement {
     }
 
     fecharModalClick(event) {
-        
         if (event.detail !== 1) {
             this.isDialogVisible = false;
         }
@@ -427,11 +522,6 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
-    inserirMascaras() {
-        this.dadosPagina.dadosCadastrais.celular = mascaraTelefone(this.dadosPagina.dadosCadastrais.celular);
-        this.dadosPagina.dadosCadastrais.cep = mascaraCep(this.dadosPagina.dadosCadastrais.cep);
-    }
-
     inserirMascaraNumeroDocumento() {
         const numDoc = this.template.querySelector('.numeroDocumento');
 
@@ -442,73 +532,10 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
-    montarLayoutInicialFormaDePagamento(){
-
-        this.planoPagamentoEscolhido = CARTAO_CREDITO_RECORRENTE; 
-
-        this.tiposPagamento = [
-            { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE },
-            { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO},
-            { label: DEBITO_CONTA , value: DEBITO_CONTA ,helpText: TEXTO_AJUDA_DEBITO_CONTA},
-            { label: PIX , value: PIX ,helpText: TEXTO_AJUDA_PIX},
-            { label: BB_REALIZA , value: BB_REALIZA,helpText: TEXTO_AJUDA_BB_REALIZA }
-        ]
-        
-        this.montarMapDeParcelas(12, 12); 
-
-        if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
-
-            this.tiposPagamento = [
-                { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE},
-                { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO }
-            ]
-            
-            if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_MENSAL){
-                this.montarMapDeParcelas(12, 12); 
-                this.tiposPagamento = [
-                    { label: CARTAO_CREDITO_RECORRENTE , value: CARTAO_CREDITO_RECORRENTE ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE}
-                ]
-                this.recorrenciaEscolhida = CICLO_MENSAL;
-                this.parcelamentoEscolhido = '12';
-            } else if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_ANUAL){
-                this.montarMapDeParcelas(1, 12); 
-                this.tiposPagamento = [
-                    { label: CARTAO_CREDITO_PARCELADO , value: CARTAO_CREDITO_PARCELADO ,helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO}
-                ]
-                this.planoPagamentoEscolhido = CARTAO_CREDITO_PARCELADO;
-                this.recorrenciaEscolhida = CICLO_ANUAL;
-                this.parcelamentoEscolhido = this.dadosPagina.parcelamento;
-            }    
-        } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
-            this.montarMapDeParcelas(12, 12); 
-            this.tiposPagamento = [
-                { label: DEBITO_CONTA, value: DEBITO_CONTA ,helpText: TEXTO_AJUDA_DEBITO_CONTA}
-            ]
-            this.planoPagamentoEscolhido = DEBITO_CONTA;
-            this.recorrenciaEscolhida = CICLO_MENSAL;
-            this.parcelamentoEscolhido = '12';
-            this.mostrarTelaPagamentoCartao = false;
-            this.mostrarTelaPagamentoDebito = true;
-        } else if (this.dadosPagina.planoPagamentoEscolhido == PIX){
-            this.montarMapDeParcelas(1, 1); 
-            this.tiposPagamento = [
-                { label: PIX, value: PIX ,helpText: TEXTO_AJUDA_PIX}
-            ]
-            this.planoPagamentoEscolhido = PIX;
-            this.recorrenciaEscolhida = CICLO_ANUAL;
-            this.parcelamentoEscolhido = '1';
-            this.mostrarTelaPagamentoCartao = false;
-            this.mostrarTelaPagamentoDebito = false;
-        } else if (this.dadosPagina.planoPagamentoEscolhido == BB_REALIZA){
-            this.montarMapDeParcelas(1, 1); 
-            this.tiposPagamento = [
-                { label: BB_REALIZA, value: BB_REALIZA ,helpText: TEXTO_AJUDA_BB_REALIZA }
-            ]
-            this.planoPagamentoEscolhido = BB_REALIZA;
-            this.recorrenciaEscolhida = CICLO_ANUAL;
-            this.parcelamentoEscolhido = '1';
-            this.mostrarTelaPagamentoCartao = false;
-            this.mostrarTelaPagamentoDebito = false;
+    selecionarPlanoPagamentoEscolhidoRadioGroup(){
+        for(let item of this.tiposPagamento) {
+            let selecionarRadio = (item.value === this.planoPagamentoEscolhido) ? true : false;
+            item.checked = selecionarRadio;
         }
     }
 
@@ -533,7 +560,6 @@ export default class PaginaAceite extends LightningElement {
         let elements = this.template.querySelectorAll('lightning-input, lightning-combobox, lightning-radio-group');
         
         elements.forEach(element => {
-            
             if (!element.checkValidity()) {
                 element.reportValidity();
                 camposObrigatoriosPreenchidos = false;
@@ -543,7 +569,6 @@ export default class PaginaAceite extends LightningElement {
         /*Validar o aceite dos termos.*/
         let checkAceites = this.template.querySelectorAll(".custom-check");
         checkAceites.forEach(element => {
-            
             if (!element.checked) {
                 element.setCustomValidity("Para continuar, aceite os termos.");
                 element.reportValidity();
@@ -565,19 +590,6 @@ export default class PaginaAceite extends LightningElement {
         }
     }
 
-    calcularIntervaloVencimentoDebito() {
-        let dataInicial = this.adicionarDias(new Date(), 10);
-        let dataFinal = this.adicionarDias(new Date(), 40);
-
-        this.dataVencimentoMinima = converterParaFormatoAmericano(dataInicial);
-        this.dataVencimentoMaxima = converterParaFormatoAmericano(dataFinal);
-    }
-
-    adicionarDias(data, dias) {
-        const novaData = new Date(data)
-        novaData.setDate(data.getDate() + dias)
-        return novaData
-    }
 
     diasASomarDebito(banco) {
         let diasASomar = 0;
@@ -597,16 +609,8 @@ export default class PaginaAceite extends LightningElement {
             default:
                 break;
         }        
-        return diasASomar;
-    }
 
-    preecherMapaDeValidacoesPorBanco() {
-        this.quantidadeDigitosPorBancoMap.set(ITAU_VALUE, {Agencia:4, Conta:6});
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DO_BRASIL_VALUE, {Agencia:4, Conta:6});
-        this.quantidadeDigitosPorBancoMap.set(SANTANDER_VALUE, {Agencia:4, Conta:10});
-        this.quantidadeDigitosPorBancoMap.set(BRADESCO_VALUE, {Agencia:4, Conta:6});
-        this.quantidadeDigitosPorBancoMap.set(CAIXA_VALUE, {Agencia:4, Conta:6});
-        this.quantidadeDigitosPorBancoMap.set(BANCO_DE_BRASILIA_VALUE, {Agencia:4, Conta:6});
+        return diasASomar;
     }
 
     definirLengthAgenciaEConta(digitos) {
@@ -622,7 +626,6 @@ export default class PaginaAceite extends LightningElement {
     }
 
     limparDadosDePagamentoTipo(tipoPagamento) {
-        
         if (tipoPagamento == CARTAO_CREDITO) {
             this.dadosPagina.dadosPagamento.nomeTitularCartao = "";
             this.dadosPagina.dadosPagamento.numeroCartao = "";
@@ -634,10 +637,7 @@ export default class PaginaAceite extends LightningElement {
             this.dadosPagina.dadosPagamento.conta = "";
             this.dadosPagina.dadosPagamento.dataVencimentoDebitoConta = "";
         }
-
     }
-
-    ocorreuExcecao(status) { return status == "EXCECAO"; }
 
     insereMascaraAgenciaConta() {
         const agencia = this.template.querySelector('.agencia');
@@ -715,7 +715,6 @@ export default class PaginaAceite extends LightningElement {
 
     cartaoExpirado(mesSelecionado) {
         const dataValidadeSelecionada = new Date(mesSelecionado + '-01');
-
         const dataAtual = new Date();
         const anoAtual = dataAtual.toLocaleString('default', { year: 'numeric' });
         const mesAtual = dataAtual.toLocaleString('default', { month: '2-digit' });
@@ -730,7 +729,6 @@ export default class PaginaAceite extends LightningElement {
     }
 
     validarAgencia(event) {
-        
         if (event.target.value.endsWith('-')) {
             event.target.value = event.target.value.replace('-', '');
         }
@@ -754,7 +752,6 @@ export default class PaginaAceite extends LightningElement {
     }
 
     validarContaCorrente(event) {
-        
         if (event.target.value.endsWith('-')) {
             event.target.value = event.target.value.replace('-', '');
         }
@@ -784,4 +781,6 @@ export default class PaginaAceite extends LightningElement {
             event.target.value = value.replace('-', '');
         }
     }
+
+    ocorreuExcecao(status) { return status == "EXCECAO"; }
 }
