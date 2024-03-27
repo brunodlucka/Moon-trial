@@ -146,6 +146,16 @@
         <label>Desistência diária avulsa</label>
     </customValue>
     <customValue>
+        <fullName>Plano acionista</fullName>
+        <default>false</default>
+        <label>Plano acionista</label>
+    </customValue>
+    <customValue>
+        <fullName>Plano funcional</fullName>
+        <default>false</default>
+        <label>Plano funcional</label>
+    </customValue>
+    <customValue>
         <fullName>Conteção de gastos</fullName>
         <default>false</default>
         <isActive>false</isActive>
