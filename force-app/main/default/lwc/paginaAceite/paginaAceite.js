@@ -45,7 +45,7 @@ const CARTAO_CREDITO_RECORRENTE = "Cartão de Crédito (Recorrente)";
 
 const TEXTO_AJUDA_PIX = `${txtAjudaPix}`;
 const TEXTO_AJUDA_BB_REALIZA = `${txtAjudaBBRealiza}`;
-const TEXTO_AJUDA_DEBITO_CONTA = ` - ${txtAjudaDebitoConta}`;
+const TEXTO_AJUDA_DEBITO_CONTA = `${txtAjudaDebitoConta}`;
 const TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE = `${txtAjudaCartaoCreditoRecorrente}`;
 const TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO = `${txtAjudaCartaoCreditoParcelado}`;
 
