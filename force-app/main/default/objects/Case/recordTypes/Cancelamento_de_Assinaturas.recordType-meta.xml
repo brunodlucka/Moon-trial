@@ -96,6 +96,14 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Plano acionista</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Plano funcional</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>Problema no atendimento da Montreal</fullName>
             <default>false</default>
         </values>
