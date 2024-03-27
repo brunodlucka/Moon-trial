@@ -104,7 +104,7 @@ export default class PaginaAceite extends LightningElement {
     parcelamentoOpcoes;
     currentPageReference = null;
     parcelamentoEscolhido = '';
-    planoPagamentoEscolhido;
+    planoPagamentoEscolhido = CARTAO_CREDITO_RECORRENTE;
     quantidadeDigitosPorBancoMap = new Map();
     
     bancos = [
@@ -255,6 +255,7 @@ export default class PaginaAceite extends LightningElement {
 
     montarLayoutPlanoPagamentoEscolhidoPreSelecionado(){
         this.parcelamentoEscolhido = this.dadosPagina.parcelamento;
+        this.planoPagamentoEscolhido = this.dadosPagina.planoPagamentoEscolhido;
 
         if (this.dadosPagina.planoPagamentoEscolhido == CARTAO_CREDITO){
             this.tiposPagamento = [
