@@ -418,6 +418,22 @@
         </value>
     </choices>
     <choices>
+        <name>optionPlanoAcionista</name>
+        <choiceText>Plano acionista</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Plano acionista</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>optionPlanoFuncional</name>
+        <choiceText>Plano funcional</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Plano funcional</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>optionProblemaNoAtendimentoDaMontreal</name>
         <choiceText>Problema no atendimento da Montreal</choiceText>
         <dataType>String</dataType>
@@ -574,7 +590,11 @@
             <label>Não</label>
         </rules>
     </decisions>
-    <description>02/10/2023 - Leonardo Barão
+    <description>27/03/2024 - Leonardo Barão
+
+Inclusão dos valores Plano acionista e Plano funcional no campo Motivo de cancelamento.
+
+02/10/2023 - Leonardo Barão
 
 Atualização dos valores do motivo de cancelamento, baseado na lista global de motivos de cancelamento parametrizados em Produção.
 
@@ -980,6 +1000,8 @@ Fluxo de tela utilizado para realizar cancelamento voluntário das assinaturas d
                     <choiceReferences>optionNaoConcordaComAMudancaParaOsNovosPlanos</choiceReferences>
                     <choiceReferences>optionNaoPretendeViajarNosProximosMeses</choiceReferences>
                     <choiceReferences>optionNaoRecebeBoletoOuDebitoNaoEfetuado</choiceReferences>
+                    <choiceReferences>optionPlanoAcionista</choiceReferences>
+                    <choiceReferences>optionPlanoFuncional</choiceReferences>
                     <choiceReferences>optionProblemaNoAtendimentoDaMontreal</choiceReferences>
                     <choiceReferences>optionProblemasDeSaude</choiceReferences>
                     <choiceReferences>optionQualidadeDosHoteis</choiceReferences>

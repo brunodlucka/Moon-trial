@@ -146,16 +146,14 @@
         <label>Desistência diária avulsa</label>
     </customValue>
     <customValue>
-        <fullName>Conteção de gastos</fullName>
+        <fullName>Plano acionista</fullName>
         <default>false</default>
-        <isActive>false</isActive>
-        <label>Conteção de gastos</label>
+        <label>Plano acionista</label>
     </customValue>
     <customValue>
-        <fullName>Sem pretensão de viajar</fullName>
+        <fullName>Plano funcional</fullName>
         <default>false</default>
-        <isActive>false</isActive>
-        <label>Sem pretensão de viajar</label>
+        <label>Plano funcional</label>
     </customValue>
     <customValue>
         <fullName>Óbito</fullName>
@@ -176,10 +174,22 @@
         <label>Dificuldade de contato com a cobrança</label>
     </customValue>
     <customValue>
+        <fullName>Conteção de gastos</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Conteção de gastos</label>
+    </customValue>
+    <customValue>
         <fullName>Valor de balcão ou internet mais vantajoso</fullName>
         <default>false</default>
         <isActive>false</isActive>
         <label>Valor de balcão ou internet mais vantajoso</label>
+    </customValue>
+    <customValue>
+        <fullName>Sem pretensão de viajar</fullName>
+        <default>false</default>
+        <isActive>false</isActive>
+        <label>Sem pretensão de viajar</label>
     </customValue>
     <description>08/02 - Fernando
 Picklist global com valores de motivo de cancelamento.</description>
