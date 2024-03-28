@@ -100,7 +100,7 @@
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Assinatura atual</stringValue>
+                <stringValue>Assinatura Atual</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -116,7 +116,7 @@
             <assignToReference>Assinatura_escolhida</assignToReference>
             <operator>Assign</operator>
             <value>
-                <stringValue>Assinatura do upgrade</stringValue>
+                <stringValue>Assinatura Upgrade/Downgrade</stringValue>
             </value>
         </assignmentItems>
         <connector>
@@ -1023,6 +1023,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
             <fieldText>Assinatura para renovação:</fieldText>
             <fieldType>DropdownBox</fieldType>
             <helpText>&lt;p&gt;Indique qual será a assinatura a ser renovada dentre a assinatura atual e a assinatura do upgrade.&lt;/p&gt;</helpText>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
@@ -1062,6 +1063,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
                     <dataType>Number</dataType>
                     <fieldText>Quantidade de diárias que sofrerão upgrade</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
