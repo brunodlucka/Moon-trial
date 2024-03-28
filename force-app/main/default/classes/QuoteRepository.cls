@@ -11,6 +11,7 @@ public class QuoteRepository extends AbstractRepository {
                         SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Account__c,
                         SBQQ__Opportunity2__c,
+                        SBQQ__Opportunity2__r.Origem_da_Oportunidade__c,
                         Forma_de_Pagamento__c,
                         SBQQ__NetAmount__c,
                         Cliente_deseja_ser_fidelizado__c,

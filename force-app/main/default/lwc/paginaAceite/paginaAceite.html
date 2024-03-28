@@ -134,7 +134,7 @@
                     <div class="radio-group-title">
                         <span class="required-indicator">*</span>Tipo de pagamento 
                     </div>
-                    <div class="custom-radio-group">
+                    <div class="custom-radio-group" >
                         <template for:each={tiposPagamento} for:item="item">
                             <div   key={item.value} class="radio-option">
                                 <input 
@@ -144,9 +144,10 @@
                                     name="radioGroup" 
                                     value={item.value} 
                                     onchange={alterarTipoPagamentoHandle} 
-                                    required />
-                                <label class="desktop-help-text" for={item.value}><b>{item.label}</b>{item.helpText}</label>
-                                <label class="radio-label" for={item.value}><b>{item.label}</b></label>
+                                    required
+                                    checked = {item.checked} />
+                                <label class="desktop-help-text" for={item.value}><b>{item.value}</b> - {item.helpText}</label>
+                                <label class="radio-label" for={item.value}><b>{item.value}</b></label>
                                 <lightning-helptext content={item.helpText}></lightning-helptext>
                             </div>
                         </template>

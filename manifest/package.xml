@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Caso_Screen_Flow_Cancelamento_de_assinaturas</members>
-		<name>Flow</name>
+		<members>PaginaAceiteController</members>
+		<members>PaginaAceiteControllerTest</members>
+		<members>QuoteRepository</members>
+		<members>QuoteRepositoryTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Motivo_do_cancelamento</members>
-		<name>GlobalValueSet</name>
-	</types>
-	<types>
-		<members>Case.Cancelamento_de_Assinaturas</members>
-		<name>RecordType</name>
+		<members>paginaAceite</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
