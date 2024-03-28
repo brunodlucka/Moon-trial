@@ -165,7 +165,7 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CampanhaGlobal__c</fieldItem>
+                <fieldItem>Record.EventoConversao__c</fieldItem>
                 <identifier>RecordCampanha_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -179,30 +179,10 @@
                 <identifier>RecordTag_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.URLReferencia__c</fieldItem>
-                <identifier>RecordURLReferencia_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-42f5d0fc-9bab-4015-8ea4-8880e19a5c5d</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.UTMParameters__c</fieldItem>
-                <identifier>RecordUTMParameters_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -259,8 +239,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Description</fieldItem>
-                <identifier>RecordDescriptionField</identifier>
+                <fieldItem>Record.URLReferencia__c</fieldItem>
+                <identifier>RecordURLReferencia_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-534fa814-a332-469f-960a-968dbc9bc54e</name>
@@ -288,6 +268,34 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-4b8880c6-69e6-4c77-9ba7-6b54513756bb</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-a6d025ef-3be0-47ce-8954-5c30d87eb6b9</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-a6d025ef-3be0-47ce-8954-5c30d87eb6b9</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-c2e25d36-2c7c-4ea8-89ec-c9b30dfebf8c</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -449,6 +457,24 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-c2e25d36-2c7c-4ea8-89ec-c9b30dfebf8c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Descrição do lead</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection2</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
