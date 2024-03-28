@@ -4,7 +4,7 @@ public class UpgradeAssinaturaVindiUseCaseTest{
     public static final Integer DIARIAS = 7;
 
     @TestSetup
-    static void makeData(){
+    static void makeData() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
 
@@ -76,44 +76,10 @@ public class UpgradeAssinaturaVindiUseCaseTest{
         request4.TimeOut__c = 20000;
         request4.Named_Credential__c = 'Vindi';
         insert request4;
-        
-        Request_Parameters__c request5 = new Request_Parameters__c();
-        request5.Name = 'CriarParcelaSAP';
-        request5.Endpoint__c = '/Invoices';
-        request5.Method__c = 'POST';
-        request5.TimeOut__c = 20000;
-        request5.Named_Credential__c = 'SAP';
-        request5.Content_Type__c = 'application/json';
-        insert request5;
-        
-        Request_Parameters__c request6 = new Request_Parameters__c();
-        request6.Name = 'LoginSAP';
-        request6.Endpoint__c = 'https://hana.clubemontreal.com.br:50000/b1s/v1/Login';
-        request6.Content_Type__c = 'Application/json';
-        request6.Method__c = 'POST';
-        request6.TimeOut__c = 20000;
-        request6.UserName_Login_SAP__c = 'SBOMONTREAL';
-        request6.Password_Login_SAP__c = 'Jarvis';
-        request6.Company_DB_Login_SAP__c = 'J@rv15@GM';
-        insert request6;
     }
+
     @isTest
-    static void atualizarQuantidadeDoProdutoAtualCalloutTest(){
-
-        Log log = new Log();
-
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-        SBQQ__QuoteLine__c quoteLine = TestUtils.obterPrimeiraQuoteLineEncontrada();
-        Product2 produtoCompletoDuplo = [SELECT Id, Name, ProductCode FROM Product2 WHERE ProductCode =: 'COMPLETODUPLO'];
-
-        UpgradeAssinaturaVindiUseCase.ParametrosProcesso parametros = new UpgradeAssinaturaVindiUseCase.ParametrosProcesso();
-        parametros.assinaturaId = assinatura.Id;
-        parametros.cicloAtual = 1;
-        parametros.credito = 300.0;
-        parametros.linhaNovaCotacao = quoteLine;
-        parametros.mensalidadePlanoUpgrade = 500.0;
-        parametros.totalCiclos = 12;
-
+    public static void atualizarQuantidadeDoProdutoAtualCalloutTest() {
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
         StaticResourceCalloutMock putProductItemsMock = new StaticResourceCalloutMock();
         putProductItemsMock.setStaticResource('PutProductItemsResource');
@@ -121,28 +87,57 @@ public class UpgradeAssinaturaVindiUseCaseTest{
         postProductItemsMock.setStaticResource('PostProductItemsResource');
         StaticResourceCalloutMock postDiscountMock = new StaticResourceCalloutMock();
         postDiscountMock.setStaticResource('PostDiscountResource');
-        StaticResourceCalloutMock mockLoginSAP = new StaticResourceCalloutMock();
-        mockLoginSAP.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLoginSAP);
-        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
-        mockParcela.setStaticResource('PostParcelaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
-
         multiStaticMock.addRequestMock('callout:Vindi/product_items/172758', putProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/product_items', postProductItemsMock);
         multiStaticMock.addRequestMock('callout:Vindi/discounts', postDiscountMock);
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
-        test.startTest();
-        new UpgradeAssinaturaVindiUseCase(parametros, log).iniciar();
-        test.stopTest();
-        
-        SBQQ__QuoteLine__c linhaCotacaoNovaAssinaturaUpgradeAposUpdate = [SELECT Id, TransNum__c, DocNum__c, DocEntry__c, Name, SBQQ__Quote__c, SBQQ__Product__c, SBQQ__DefaultSubscriptionTerm__c, IdVindiItemAssinatura__c FROM SBQQ__QuoteLine__c WHERE SBQQ__Product__c =: produtoCompletoDuplo.Id];
-		
-        System.assertEquals('5015660', linhaCotacaoNovaAssinaturaUpgradeAposUpdate.DocEntry__c);
-    	System.assertEquals('4319244', linhaCotacaoNovaAssinaturaUpgradeAposUpdate.DocNum__c);
-    	System.assertEquals('7245385', linhaCotacaoNovaAssinaturaUpgradeAposUpdate.TransNum__c);
+        Log log = new Log();
 
-        System.assert(log != null);
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+        SBQQ__QuoteLine__c quoteLine = obterQuoteLineUpgrade();
+        Product2 produtoCompletoDuplo = [SELECT Id, Name, ProductCode FROM Product2 WHERE ProductCode =: 'COMPLETODUPLO'];
+
+        UpgradeAssinaturaVindiUseCase.ParametrosProcesso parametros = new UpgradeAssinaturaVindiUseCase.ParametrosProcesso();
+        parametros.cicloAtual = 1;
+        parametros.credito = 300.0;
+        parametros.mensalidadePlanoUpgrade = 500.0;
+        parametros.totalCiclos = 12;
+
+        Test.startTest();
+        new UpgradeAssinaturaVindiUseCase(parametros, assinatura, quoteLine, log).executar();
+        Test.stopTest();
+
+        Assert.isNotNull(quoteLine.IdVindiItemAssinatura__c, 'O IdVindi do product item criado deve estar na linha de cotação');
+    }
+
+    private static SBQQ__QuoteLine__c obterQuoteLineUpgrade() {
+        Product2 produtoCompletoDuplo = [SELECT Id, Name, ProductCode FROM Product2 WHERE ProductCode =: 'COMPLETODUPLO'];
+
+        return [SELECT ID,
+                SBQQ__Quote__c,
+                SBQQ__Product__c,
+                SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                SBQQ__PricebookEntryId__c,
+                IdVindiItemAssinatura__c,
+                SBQQ__Quantity__c,
+                SBQQ__DefaultSubscriptionTerm__c,
+                SBQQ__Product__r.IdVindi__c,
+                SBQQ__Product__r.IdSAP__c,
+                SBQQ__TotalDiscountAmount__c,
+                SBQQ__ListPrice__c,
+                IdVindiItemAssinaturaDesconto__c,
+                SBQQ__Product__r.Categoria_SAP__c,
+                DocEntry__c,
+                DocNum__c,
+                TransNum__c,
+                SBQQ__Product__r.Control_Account__c,
+                SBQQ__NetPrice__c,
+                CiclosDePagamento__c,
+                Ciclos_totais_Legado__c,
+                Ciclos_passado_Legado__c,
+                Ciclos_criados_Vindi__c
+                FROM SBQQ__QuoteLine__c 
+                WHERE SBQQ__Product__c =: produtoCompletoDuplo.Id];
     }
 }
