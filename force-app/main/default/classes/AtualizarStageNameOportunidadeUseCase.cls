@@ -50,7 +50,7 @@ public class AtualizarStageNameOportunidadeUseCase {
         for(SBQQ__Quote__c quote : newRecordList) {
             if(quote.SBQQ__Opportunity2__c == null) {return;}
 
-            if (upgradeFeitoPelaComunidade(quote) && cpqTerminouCalculos(quote)) {
+            if (upgradeRealizadoPeloUsuario(quote) && cpqTerminouCalculos(quote)) {
                 publicarEventoAprovarCotacao(quote.Id);
                 return;
             }
@@ -140,9 +140,11 @@ public class AtualizarStageNameOportunidadeUseCase {
         op.Parecer_do_Analista__c = '';
     }
 
-    private Boolean upgradeFeitoPelaComunidade(SBQQ__Quote__c quote) {
-        // se for uma cotação do tipo upgrade e o usuário for de integração, não permite executar essa classe.
-        return quote.SBQQ__Type__c == QuotePickListsValues.UPGRADE && UserInfo.getName() == 'Usuário Integração';
+    private Boolean upgradeRealizadoPeloUsuario(SBQQ__Quote__c quote) {
+        // se for uma cotação do tipo upgrade e o save da cotação estiver sendo feito pelo cliente ou atendente, não permite atualizar fase da oportunidade.
+        // quando for cotação do tipo upgrade só pode mudar a fase quando for o usuário de processamento automático (evento de plataforma -> Aprovar_cotacao_Event).
+        User userAutoProc = new UserRepository().obterUsuarioProcessoAutomatico();
+        return quote.SBQQ__Type__c == QuotePickListsValues.UPGRADE && UserInfo.getUserId() != userAutoProc.Id;
     }
 
     private void publicarEventoAprovarCotacao(Id cotacaoId) {
