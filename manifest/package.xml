@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account.OrigemPrimeiraConversao__c</members>
-		<members>Account.OrigemUltimaConversao__c</members>
-		<members>Lead.EventoConversao__c</members>
-		<name>CustomField</name>
+		<members>Opportunity-Layout de página - Oportunidade - Geral</members>
+		<name>Layout</name>
 	</types>
 	<types>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
+		<members>Opportunity.NovaTarefa</members>
+		<name>QuickAction</name>
 	</types>
 	<version>58.0</version>
 </Package>
