@@ -16,11 +16,11 @@ public class AtribuicaoCreditoFacadeTest {
         event.Ciclos_Restantes__c = 11;
         event.Quantidade__c = 7;
         
-        
         Test.startTest();
         Database.SaveResult sr = EventBus.publish(event);
-        Test.getEventBus().deliver();
         Test.stopTest();
+
+        Test.getEventBus().deliver();
         
         List<Carta_de_Credito__c> cartas = [SELECT Id FROM Carta_de_Credito__c];
         System.assertEquals(1, cartas.size(), 'Deveria ter criado uma carta de crédito');
