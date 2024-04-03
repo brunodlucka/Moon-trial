@@ -1,3 +1,10 @@
+/**
+ * UseCase chamada pela trigger de Cotação. 
+ * Essa UseCase tem a finalidade de aprovar uma cotação de Downgrade para disparar as integrações com o SAP e Vindi. 
+ * No final do processo, os objetos são persistidos no SF.
+ * Autor: Leonardo Barão
+ * Data: 01/04/2024
+ */
 public class AprovarCotacaoDowngradeUseCase {
     public Map<Id, SBQQ__Quote__c> oldRecordMap;
     public List<SBQQ__Quote__c> newRecordList;
@@ -13,15 +20,11 @@ public class AprovarCotacaoDowngradeUseCase {
     public void executar() {
         for (SBQQ__Quote__c quote : newRecordList) {
             if (precisaAprovarCotacaoDeDowngrade(quote)) {
-                System.debug('publicando o evento..........');
-                System.debug(UserInfo.getName());
                 publicarEventoAprovarCotacao(quote.Id);
                 continue;
             }
 
             if (aprovouCotacaoDeDowngrade(quote)) {
-                System.debug('vai chamar o async job..........');
-                System.debug(UserInfo.getName());
                 realizarDowngradeAsync(quote.Id);
             }
         }
