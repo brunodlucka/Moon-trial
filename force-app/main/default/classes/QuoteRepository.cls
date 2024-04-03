@@ -11,6 +11,7 @@ public class QuoteRepository extends AbstractRepository {
                         SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Account__c,
                         SBQQ__Opportunity2__c,
+                        SBQQ__Opportunity2__r.Origem_da_Oportunidade__c,
                         Forma_de_Pagamento__c,
                         SBQQ__NetAmount__c,
                         Cliente_deseja_ser_fidelizado__c,
@@ -25,7 +26,9 @@ public class QuoteRepository extends AbstractRepository {
                         SBQQ__ExpirationDate__c, //expira em
                         SBQQ__TotalCustomerDiscountAmount__c, //valor total desconto cliente
                         Dados_Pagamento_Enviado_a_Vindi__c,
-                        SBQQ__Status__c
+                        SBQQ__Status__c,
+                        Recorrencia__c,
+                        Parcelamento__c
                 FROM SBQQ__Quote__c WHERE Id =: quoteId];
                 
             if(quotes.size() > 0)

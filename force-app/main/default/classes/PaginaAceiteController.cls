@@ -85,6 +85,8 @@ public without sharing class PaginaAceiteController {
         @AuraEnabled public String planoPagamentoEscolhido {get; set;}
         @AuraEnabled public String tipoDeRecorrencia {get; set;}
         @AuraEnabled public String parcelamento {get; set;}
+        @AuraEnabled public String origemOportunidade {get; set;}
+
 
 
         public PaginaAceiteDTO(){}
@@ -98,6 +100,7 @@ public without sharing class PaginaAceiteController {
             this.planoPagamentoEscolhido = cotacao.Forma_de_Pagamento__c;
             this.tipoDeRecorrencia = cotacao.Recorrencia__c;
             this.parcelamento = cotacao.Parcelamento__c;
+            this.origemOportunidade = cotacao.SBQQ__Opportunity2__r.Origem_da_Oportunidade__c; 
             this.dadosPagamento = new DadosPagamentoDTO();
         }
 
