@@ -1,12 +1,64 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity-Layout de página - Oportunidade - Geral</members>
-		<name>Layout</name>
+		<members>AprovarCotacaoDowngradeUseCase</members>
+		<members>AprovarCotacaoDowngradeUseCaseTest</members>
+		<members>AssetPickListsValues</members>
+		<members>AssetPickListsValuesTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>AssinaturaParaRenovacaoController</members>
+		<members>AssinaturaParaRenovacaoControllerTest</members>
+		<members>AssinaturaParaRenovacaoUseCase</members>
+		<members>AtribuicaoCreditoFacade</members>
+		<members>AtribuicaoCreditoFacadeTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
+		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>DowngradeAssinaturaSAPUseCase</members>
+		<members>DowngradeAssinaturaSAPUseCaseTest</members>
+		<members>DowngradeAssinaturaVindiUseCase</members>
+		<members>DowngradeAssinaturaVindiUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>IdExternoDeAdministracaodeAssuntos</members>
+		<members>IdExternoDeAdministracaodeAssuntosTest</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<members>ResgateDeCreditoFactory</members>
+		<members>ResgateDeCreditoFactoryTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Opportunity.NovaTarefa</members>
-		<name>QuickAction</name>
+		<members>AtribuicaoCreditoHandler</members>
+		<members>SBQQQuoteTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Atribuicao_Credito_Event__e.CasoId__c</members>
+		<members>Atribuicao_Credito_Event__e.Ciclo_Atual__c</members>
+		<members>Atribuicao_Credito_Event__e.Ciclos_Restantes__c</members>
+		<members>Atribuicao_Credito_Event__e.Credito__c</members>
+		<members>Atribuicao_Credito_Event__e.Preco_Lista__c</members>
+		<members>Atribuicao_Credito_Event__e.Quantidade__c</members>
+		<members>Atribuicao_Credito_Event__e.Reducao__c</members>
+		<members>Atribuicao_Credito_Event__e.Total_Ciclos__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Atribuicao_Credito_Event__e</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_Downgrade_de_plano_v3</members>
+		<members>Caso_Subflow_Manutencao_de_Assinatura_Alteracao_de_plano_v3</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>

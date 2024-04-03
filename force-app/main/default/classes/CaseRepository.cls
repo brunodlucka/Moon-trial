@@ -28,6 +28,7 @@ public class CaseRepository extends AbstractRepository {
                 Nivel_de_atendimento__c,
                 Tipo_de_atendimento__c,
                 Assunto__c,
+                Assunto__r.Id_externo__c,
                 Status,
                 Categoria__c,
                 Type,
@@ -270,5 +271,17 @@ public class CaseRepository extends AbstractRepository {
                 AND Protocolo__c =: caso.Protocolo__c
                 AND Assunto__r.Id_externo__c = 'AS-0083'
                 AND Status != 'Finalizado'];                
-    }       
+    }    
+    
+    public Case obterCasoRelacionadoPelaAssinaturaGerada(String assinaturaGeradaId) {
+        return [SELECT Id, 
+                        Multa_nao_compensatoria__c, 
+                        Multa_por_permanencia_minima__c,
+                        Assinatura__c,
+                        DiariasAlteradas__c,
+                        Credito__c
+                FROM Case 
+                WHERE Assinatura_Gerada__c =: assinaturaGeradaId 
+                LIMIT 1];
+    }
 }

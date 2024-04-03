@@ -6,6 +6,7 @@ public class AssetPickListsValuesTest {
         System.assertEquals(AssetPickListsValues.INDISPONIVEL, 'Indisponível');
         System.assertEquals(AssetPickListsValues.UTILIZADO, 'Utilizado');
         System.assertEquals(AssetPickListsValues.CANCELADO_POR_UPGRADE, 'Cancelado por Upgrade');
+        System.assertEquals(AssetPickListsValues.CANCELADO_POR_DOWNGRADE, 'Cancelado por Downgrade');
         System.assertEquals(AssetPickListsValues.CANCELADO_POR_REDUCAO, 'Cancelado por Redução');
         System.assertEquals(AssetPickListsValues.EM_CONVERSAO, 'Em conversão');
         System.assertEquals(AssetPickListsValues.CONVERTIDO, 'Convertido');

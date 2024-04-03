@@ -88,4 +88,15 @@ public class QuoteLineRepositoryTest {
 
         System.assert(!linhas.isEmpty(), 'A lista não deveria ser vazia');
     }
+
+    @isTest
+    public static void deveObterQuantidadeDeItemPrincipalTest() {
+        SBQQ__Quote__c cotacao = TestUtils.obterPrimeiraCotacaoEncontrada();
+
+        Test.startTest();
+        AggregateResult result = new QuoteLineRepository().obterQuantidadeDeItemPrincipal(cotacao.Id);
+        Test.stopTest();
+
+        System.assert(result != null);
+    }
 }

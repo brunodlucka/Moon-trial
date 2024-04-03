@@ -302,4 +302,15 @@ public class AssetRepositoryTest {
 
         System.assert(aggResult != null);
     }
+
+    @isTest
+    public static void deveObterAtivosDisponiveisEIndisponiveisPorAssinaturaTest() {
+        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
+
+        Test.startTest();
+        List<Asset> ativos = new AssetRepository().obterDisponiveisEIndisponiveisPorAssinatura(assinatura.Id);
+        Test.stopTest();
+
+        System.assert(ativos != null);
+    }
 }

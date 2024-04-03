@@ -41,6 +41,7 @@ public class SubscriptionRepository extends AbstractRepository {
         SBQQ__Contract__r.Id,
         SBQQ__Contract__r.ContractNumber,
         SBQQ__Contract__r.ID_Assinatura_SAP__c,
+        SBQQ__Contract__r.StartDate,
         SBQQ__Contract__r.EndDate,
         SBQQ__Contract__r.Meses_de_congelamento__c,
         SBQQ__Contract__r.Data_inicio_congelamento__c,

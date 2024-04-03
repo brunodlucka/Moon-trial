@@ -92,8 +92,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         event.CasoId__c = this.parametros.casoId;
         event.Credito__c = this.parametros.credito;
         event.Preco_Lista__c = precoLista;
-        event.Ciclo_Atual__c = this.parametros.cicloAtual;
-        event.Total_Ciclos__c = this.parametros.totalCiclos;
+        event.Ciclos_Restantes__c = this.parametros.totalCiclos - this.parametros.cicloAtual;
         event.Quantidade__c = this.parametros.novaQuantidadeDiarias();
         event.Reducao__c = true;
         

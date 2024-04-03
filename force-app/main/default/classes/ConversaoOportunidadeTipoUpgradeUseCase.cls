@@ -299,8 +299,7 @@ public class ConversaoOportunidadeTipoUpgradeUseCase {
             event.Preco_Lista__c = this.quoteLineUpgrade.SBQQ__ListPrice__c;
             event.Quantidade__c = this.quoteLineUpgrade.SBQQ__Quantity__c;
             event.Credito__c = outputsCalculo.credito;
-            event.Ciclo_Atual__c = outputsCalculo.cicloAtual;
-            event.Total_Ciclos__c = outputsCalculo.totalCiclos;
+            event.Ciclos_Restantes__c = outputsCalculo.totalCiclos - outputsCalculo.cicloAtual;
             event.Reducao__c = false;
             
             Database.SaveResult sr = EventBus.publish(event);    
