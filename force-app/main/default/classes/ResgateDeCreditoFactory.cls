@@ -7,7 +7,7 @@
 public class ResgateDeCreditoFactory {
 
     public Resgate_de_Credito__c criarResgateDeCredito(ParametrosResgateCredito parametros) {
-        Integer ciclosRestantes = calcularCiclosRestantes(parametros.cicloAtual,parametros.totalCiclos);
+        Integer ciclosRestantes = parametros.ciclosRestantes;
         Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c();
         resgateCredito.Conta__c = parametros.cartaCredito.Conta__c;
         resgateCredito.Carta_de_credito__c = parametros.cartaCredito.Id;
@@ -35,13 +35,8 @@ public class ResgateDeCreditoFactory {
         public Resgate__c resgate;
         public Decimal precoDeListaProduto;
         public Integer novaQntdContratada;
-        public Integer cicloAtual;
-        public Integer totalCiclos;
+        public Integer ciclosRestantes;
         public Decimal valorResgatado;
-    }
-
-    public Integer calcularCiclosRestantes(Integer cicloAtual, Integer totalCiclos) {
-        return totalCiclos - cicloAtual;
     }
 
     public Decimal calcularValorParaReducao(Decimal precoDeListaProduto, Integer novaQntdContratada, Decimal credito, Integer ciclosRestantes) {

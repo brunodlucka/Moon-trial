@@ -8,17 +8,18 @@ public class  AssinaturaParaRenovacaoUseCase {
     private SBQQ__Subscription__c assinaturaNova;
     private String tipoOperacao;
     private List<SBQQ__Subscription__c> assinaturasAAtualizar;
-    private double multaNaoCompensatoria;
-    private double multaPermanenciaMinima;
-    private double credito;
+    private Decimal multaNaoCompensatoria;
+    private Decimal multaPermanenciaMinima;
+    private Decimal credito;
     private String idCaso;
+    private Integer diariasAlteradas;
     private SubscriptionRepository assinaturaRepo;
     private CaseRepository casoRepo;
     private ContractRepository contratoRepo;
     private static final String ASSINATURA_ATUAL = 'Assinatura Atual';
     private static final String ASSINATURA_UPGRADE_DOWNGRADE = 'Assinatura Upgrade/Downgrade';
 
-    public AssinaturaParaRenovacaoUseCase(SBQQ__Subscription__c assinaturaAtual, SBQQ__Subscription__c assinaturaNova,String tipoOperacao, Double multaNaoCompensatoria, Double multaPermanenciaMinima, Double credito, String idCaso) {
+    public AssinaturaParaRenovacaoUseCase(SBQQ__Subscription__c assinaturaAtual, SBQQ__Subscription__c assinaturaNova,String tipoOperacao, Double multaNaoCompensatoria, Double multaPermanenciaMinima, Double credito, String idCaso, Integer diariasAlteradas) {
         this.tipoOperacao = tipoOperacao;
         this.assinaturaAtual = assinaturaAtual;
         this.assinaturaNova = assinaturaNova;
@@ -27,6 +28,7 @@ public class  AssinaturaParaRenovacaoUseCase {
         this.multaPermanenciaMinima = multaPermanenciaMinima;
         this.credito = credito;
         this.idCaso = idCaso;
+        this.diariasAlteradas = diariasAlteradas;
         this.assinaturaRepo = new SubscriptionRepository();
         this.casoRepo = new CaseRepository();
         this.contratoRepo = new ContractRepository();
@@ -82,6 +84,7 @@ public class  AssinaturaParaRenovacaoUseCase {
         caso.Assinatura__c = assinaturaAtual.Id;
         caso.Assinatura_Gerada__c = assinaturaNova.Id;
         caso.Credito__c = credito;
+        caso.DiariasAlteradas__c = this.diariasAlteradas;
         caso.Status = CasePickListsValues.FINALIZADO;
 
         SBQQ.TriggerControl.disable(); //Desabilita as triggers padrao do CPQ que não temos acesso.

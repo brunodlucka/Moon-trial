@@ -37,8 +37,7 @@ public class ResgateDeCreditoFactoryTest {
         parametros.resgate = resgate;
         parametros.precoDeListaProduto = PRECOLISTA;
         parametros.novaQntdContratada = QNTD_CONTRATADA;
-        parametros.cicloAtual = CICLO_ATUAL;
-        parametros.totalCiclos = TOTAL_CICLO;
+        parametros.ciclosRestantes = TOTAL_CICLO - CICLO_ATUAL;
         
 		Test.startTest();
         Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCredito(parametros);
@@ -78,8 +77,7 @@ public class ResgateDeCreditoFactoryTest {
         parametros.resgate = resgate;
         parametros.precoDeListaProduto = PRECOLISTA;
         parametros.novaQntdContratada = QNTD_CONTRATADA;
-        parametros.cicloAtual = CICLO_ATUAL;
-        parametros.totalCiclos = TOTAL_CICLO;
+        parametros.ciclosRestantes = TOTAL_CICLO - CICLO_ATUAL;
         
 		Test.startTest();
         Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCredito(parametros);

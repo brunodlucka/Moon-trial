@@ -13,8 +13,7 @@ public class AtribuicaoCreditoFacadeTest {
         event.CasoId__c = caso.Id;
         event.Credito__c = 200.00;
         event.Preco_Lista__c = 200.00;
-        event.Ciclo_Atual__c = 1;
-        event.Total_Ciclos__c = 12;
+        event.Ciclos_Restantes__c = 11;
         event.Quantidade__c = 7;
         
         
