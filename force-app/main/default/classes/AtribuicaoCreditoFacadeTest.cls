@@ -19,6 +19,7 @@ public class AtribuicaoCreditoFacadeTest {
         
         Test.startTest();
         Database.SaveResult sr = EventBus.publish(event);
+        Test.getEventBus().deliver();
         Test.stopTest();
         
         List<Carta_de_Credito__c> cartas = [SELECT Id FROM Carta_de_Credito__c];

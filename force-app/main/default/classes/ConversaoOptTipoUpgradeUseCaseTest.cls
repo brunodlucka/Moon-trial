@@ -208,6 +208,7 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         oportunidadeUpgrade.StageName = OpportunityPickListsValues.FECHADOGANHO;
         oportunidadeUpgrade.Origem_da_Oportunidade__c = OpportunityPickListsValues.COMUNIDADE;
         update oportunidadeUpgrade;
+        Test.getEventBus().deliver();
         Test.stopTest();
 
         List<Asset> assetCanceladoDeTeste = [SELECT Id, Name, Status FROM Asset WHERE Status =: AssetPickListsValues.CANCELADO_POR_UPGRADE];
