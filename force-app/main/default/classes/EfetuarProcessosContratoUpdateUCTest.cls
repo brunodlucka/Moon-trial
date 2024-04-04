@@ -23,6 +23,8 @@ public class EfetuarProcessosContratoUpdateUCTest {
 		insert tf;
 		
         Opportunity optAdesao = TestUtils.criarOportunidade(conta, contato, CARTAO_DE_CREDITO, true);
+        optAdesao.StageName = OpportunityPickListsValues.FECHADOGANHO;
+        update optAdesao;
 
         Opportunity optRenovacao = TestUtils.criarOportunidade(conta, contato, CARTAO_DE_CREDITO, false);
         			optRenovacao.Tipo_da_Oportunidade__c = RENOVACAO;

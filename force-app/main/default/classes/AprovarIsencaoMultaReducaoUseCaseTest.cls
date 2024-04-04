@@ -17,8 +17,10 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0009';
         insert assunto;
+        
         Case caso = TestUtils.criarCaso(false, acc, c, assunto);
         caso.Status = CasePickListsValues.AGUARDANDO_APROVACAO;
+        caso.RecordTypeId = CasoTipoDeRegistro.REDUCAO;
         insert caso;
 
         Product2 produtoMulta = TestUtils.criarProdutoMulta();
@@ -163,7 +165,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         input.assinaturaId = assinatura.Id;
         input.casoId = caso.Id;
         input.diariasAlteradas = 3;
-        input.motivoIsencaoMultaNaoCompensatoria = 'Contenção de gastos';
+        input.motivoIsencaoMultaNaoCompensatoria = 'Cliente manteve outra assinatura ativa';
         input.multaNaoCompensatoria = 100;
         input.tipoReducao = 'Permanente';
         SalvarDadosReducaoDiariasController.salvar(new List<SalvarDadosReducaoDiariasController.FlowInputs> { input });
@@ -199,7 +201,7 @@ public class AprovarIsencaoMultaReducaoUseCaseTest {
         input.assinaturaId = assinatura.Id;
         input.casoId = caso.Id;
         input.diariasAlteradas = 3;
-        input.motivoIsencaoMultaNaoCompensatoria = 'Contenção de gastos';
+        input.motivoIsencaoMultaNaoCompensatoria = 'Cliente manteve outra assinatura ativa';
         input.multaNaoCompensatoria = 100;
         input.tipoReducao = 'Permanente';
         SalvarDadosReducaoDiariasController.salvar(new List<SalvarDadosReducaoDiariasController.FlowInputs> { input });

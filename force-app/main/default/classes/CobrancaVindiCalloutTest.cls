@@ -8,7 +8,7 @@ public class CobrancaVindiCalloutTest {
 
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'ReemiteCobrancaVindi';
-        request.Endpoint__c = '/charges';
+        request.Endpoint__c = '/charges/';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
