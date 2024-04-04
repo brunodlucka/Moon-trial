@@ -50,6 +50,7 @@ public class AprovarCotacaoDowngradeUseCase {
         return quote.SBQQ__Status__c == QuotePickListsValues.DRAFT &&
                 quote.SBQQ__Type__c == QuotePickListsValues.DOWNGRADE &&
                 quote.SBQQ__NetAmount__c > 0 &&
+                quote.SBQQ__Uncalculated__c == false &&
                 totalLinhaProduto == 1;
     }
 
