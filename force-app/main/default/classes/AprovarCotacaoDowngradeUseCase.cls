@@ -42,15 +42,9 @@ public class AprovarCotacaoDowngradeUseCase {
     }
 
     private Boolean precisaAprovarCotacaoDeDowngrade(SBQQ__Quote__c quote) {
-        /** Como o item principal do novo plano é inserido por último no flow de Downgrade, 
-            * é verificado se a cotação possui linha de cotação com Number = 1 e se o valor dele (ListTotal) já está calculado  */
-        AggregateResult resultCount = this.quoteLineRepo.obterQuantidadeDeItemPrincipal(quote.Id);
-        Integer totalLinhaProduto = (Integer) resultCount.get('totalLinhaProduto');
-
         return quote.SBQQ__Status__c == QuotePickListsValues.DRAFT &&
                 quote.SBQQ__Type__c == QuotePickListsValues.DOWNGRADE &&
-                quote.SBQQ__NetAmount__c > 0 &&
-                totalLinhaProduto == 1;
+                quote.SBQQ__NetAmount__c > 0;
     }
 
     private void publicarEventoAprovarCotacao(Id cotacaoId) {

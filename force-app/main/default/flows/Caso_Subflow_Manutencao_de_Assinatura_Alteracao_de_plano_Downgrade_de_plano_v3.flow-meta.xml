@@ -1,75 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <description>Atualização por conta de Regras de Negócios fornecidas pela Montreal</description>
-        <name>Atualizar_caso_e_assinaturas_criadas</name>
-        <label>Atualizar caso e assinaturas criadas</label>
-        <locationX>578</locationX>
-        <locationY>2162</locationY>
-        <actionName>AssinaturaParaRenovacaoController</actionName>
-        <actionType>apex</actionType>
-        <connector>
-            <targetReference>Tela_Finalizar</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <flowTransactionModel>NewTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>assinaturaParaRenovacao</name>
-            <value>
-                <elementReference>Assinatura_escolhida</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>credito</name>
-            <value>
-                <elementReference>credito</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>diariasAlteradas</name>
-            <value>
-                <elementReference>Quantidade_de_diarias_que_sofrerao_downgrade</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>idAssinaturaAtual</name>
-            <value>
-                <elementReference>recordAssinatura.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>idAssinaturaNova</name>
-            <value>
-                <elementReference>Id_da_assinatura_downgrade_criada</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>idCaso</name>
-            <value>
-                <elementReference>Id_do_caso</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>multaNaoCompensatoria</name>
-            <value>
-                <elementReference>multaNaoCompensatoria</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>multaPermanenciaMinima</name>
-            <value>
-                <elementReference>multaPermanenciaMinima</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>AssinaturaParaRenovacaoController</nameSegment>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
         <name>Buscar_ciclos_e_calcular_valores</name>
         <label>Buscar ciclos e calcular valores</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <actionName>CalculoValoresAssinaturaController</actionName>
         <actionType>apex</actionType>
@@ -156,11 +90,119 @@
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
+    <actionCalls>
+        <name>Executar_DowngradeAssinaturaController</name>
+        <label>Executar DowngradeAssinaturaController</label>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
+        <actionName>DowngradeAssinaturaController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Downgrade_realizado_com_sucesso</targetReference>
+        </connector>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>assinaturaAtual</name>
+            <value>
+                <elementReference>recordAssinatura</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>assinaturaEscolhida</name>
+            <value>
+                <elementReference>Assinatura_escolhida</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>credito</name>
+            <value>
+                <elementReference>credito</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>diariasRestantesContratadasDoPlanoAtual</name>
+            <value>
+                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>diariasRestantesNaoUtilizadasDoPlanoAtual</name>
+            <value>
+                <elementReference>diariasRestantesNaoUtilizadasDoPlanoAtual</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>diferencaValorLiquido</name>
+            <value>
+                <elementReference>DiferencaValorLiquido</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>idDoCaso</name>
+            <value>
+                <elementReference>Id_do_caso</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>multaNaoCompensatoria</name>
+            <value>
+                <elementReference>multaNaoCompensatoria</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>multaPermanenciaMinima</name>
+            <value>
+                <elementReference>multaPermanenciaMinima</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>priceBookEntryNovoPlano</name>
+            <value>
+                <elementReference>recordPriceBookEntry</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>quantidadeDiariasDowngrade</name>
+            <value>
+                <elementReference>Quantidade_de_diarias_que_sofrerao_downgrade</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>saldoDevedor</name>
+            <value>
+                <elementReference>saldoDevedor</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>totalCiclosNovoPlano</name>
+            <value>
+                <elementReference>totalCiclosNovoPlano</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>valorLiquidoUnitarioPlanoAtualAlterado</name>
+            <value>
+                <elementReference>valorLiquidoUnitarioPlanoAtualAlterado</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>valorLiquidoUnitarioPlanoDowngrade</name>
+            <value>
+                <elementReference>valorLiquidoUnitarioPlanoDowngrade</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>DowngradeAssinaturaController</nameSegment>
+        <outputParameters>
+            <assignToReference>retornoDowngradeAssinaturaController</assignToReference>
+            <name>retorno</name>
+        </outputParameters>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>53.0</apiVersion>
     <assignments>
         <name>Atribuir_Assinatura_atual</name>
         <label>Atribuir &quot;Assinatura atual&quot;</label>
-        <locationX>446</locationX>
+        <locationX>50</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -176,7 +218,7 @@
     <assignments>
         <name>Atribuir_Assinatura_downgrade</name>
         <label>Atribuir &quot;Assinatura downgrade&quot;</label>
-        <locationX>710</locationX>
+        <locationX>314</locationX>
         <locationY>674</locationY>
         <assignmentItems>
             <assignToReference>Assinatura_escolhida</assignToReference>
@@ -207,46 +249,9 @@
         </value>
     </constants>
     <decisions>
-        <name>Assinatura_atual_ainda_possui_diarias</name>
-        <label>Assinatura atual ainda possui diárias?</label>
-        <locationX>578</locationX>
-        <locationY>1706</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Sim_assinatura_atual_ainda_possui_diarias</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>diariasRestantesNaoUtilizadasDoPlanoAtual</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <numberValue>0.0</numberValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_assinatura_atual</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-        <rules>
-            <name>Nao_assinatura_atual_ainda_possui_diarias</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>diariasRestantesNaoUtilizadasDoPlanoAtual</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <numberValue>0.0</numberValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_status_da_assinatura_atual_para_cancelado</targetReference>
-            </connector>
-            <label>Não</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Assinatura_para_renovacao_escolhida</name>
         <label>Assinatura para renovação escolhida</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <targetReference>Atribuir_Assinatura_downgrade</targetReference>
@@ -269,32 +274,32 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Possui_valor_de_multa</name>
-        <label>Possui valor de multa?</label>
-        <locationX>578</locationX>
-        <locationY>1190</locationY>
+        <name>Downgrade_realizado_com_sucesso</name>
+        <label>Downgrade realizado com sucesso?</label>
+        <locationX>182</locationX>
+        <locationY>1082</locationY>
         <defaultConnector>
-            <targetReference>Criar_linha_de_cotacao_do_novo_plano</targetReference>
+            <targetReference>Tela_Erro_Downgrade</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim_possuiMulta</name>
+            <name>Sim_DowngradeRealizado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>totalMultas</leftValueReference>
-                <operator>GreaterThan</operator>
+                <leftValueReference>retornoDowngradeAssinaturaController</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <numberValue>0.0</numberValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Obter_produto_Multa</targetReference>
+                <targetReference>Tela_Finalizar</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>02/04/2024 - Leonardo Barão
-Refatoração do flow de Downgrade, excluindo GETs desnecessários e transferindo as responsabilidades de integração para o Apex. A cotação de Downgrade é criada como &apos;Draft&apos; e a aprovação é feita pelo evento de plataforma. Dessa forma as integrações estão ocorrendo na Trigger da cotação, pela classe AprovarCotacaoDowngradeUseCase.
+    <description>05/04/2024 - Leonardo Barão
+Refatoração do flow de Downgrade, excluindo os GETs desnecessários e delegando as criações e atualizações dos objetos para a classe DowngradeAssinaturaController.
 
 29/05/2023 - Rafaela Silva
 Manutenção de assinaturas - Identificação de ativos cancelados temporariamente</description>
@@ -391,431 +396,17 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         </value>
     </processMetadataValues>
     <processType>Flow</processType>
-    <recordCreates>
-        <name>Criar_assinatura_downgrade</name>
-        <label>Criar assinatura downgrade</label>
-        <locationX>578</locationX>
-        <locationY>2054</locationY>
-        <assignRecordIdToReference>Id_da_assinatura_downgrade_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Atualizar_caso_e_assinaturas_criadas</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>SBQQ__Account__c</field>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Contract__c</field>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__Contract__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__ListPrice__c</field>
-            <value>
-                <elementReference>valorLiquidoUnitarioPlanoDowngrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__NetPrice__c</field>
-            <value>
-                <elementReference>valorLiquidoUnitarioPlanoDowngrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__OriginalQuoteLine__c</field>
-            <value>
-                <elementReference>Id_da_linha_de_cotacao_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Product__c</field>
-            <value>
-                <elementReference>recordPriceBookEntry.Product2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>Quantidade_de_diarias_que_sofrerao_downgrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__QuoteLine__c</field>
-            <value>
-                <elementReference>Id_da_linha_de_cotacao_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionEndDate__c</field>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__EndDate__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__SubscriptionStartDate__c</field>
-            <value>
-                <elementReference>hoje</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status__c</field>
-            <value>
-                <stringValue>Ativo</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Subscription__c</object>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_cotacao</name>
-        <label>Criar cotação</label>
-        <locationX>578</locationX>
-        <locationY>1082</locationY>
-        <assignRecordIdToReference>Id_da_cotacao_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Possui_valor_de_multa</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>Cliente_deseja_ser_fidelizado__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Account__c</field>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PriceBook__c</field>
-            <value>
-                <elementReference>recordPriceBookEntry.Pricebook2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookId__c</field>
-            <value>
-                <elementReference>recordPriceBookEntry.Pricebook2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PrimaryContact__c</field>
-            <value>
-                <elementReference>Obter_contato_principal.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Primary__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__StartDate__c</field>
-            <value>
-                <elementReference>hoje</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Status__c</field>
-            <value>
-                <stringValue>Draft</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Type__c</field>
-            <value>
-                <stringValue>Downgrade</stringValue>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Quote__c</object>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_linha_de_cotacao_de_Multa</name>
-        <label>Criar linha de cotação de Multa</label>
-        <locationX>446</locationX>
-        <locationY>1406</locationY>
-        <connector>
-            <targetReference>Criar_linha_de_cotacao_do_novo_plano</targetReference>
-        </connector>
-        <inputAssignments>
-            <field>SBQQ__DefaultSubscriptionTerm__c</field>
-            <value>
-                <elementReference>totalCiclosNovoPlano</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__ListPrice__c</field>
-            <value>
-                <elementReference>totalMultas</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Number__c</field>
-            <value>
-                <numberValue>2.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Product__c</field>
-            <value>
-                <elementReference>Obter_produto_Multa.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <numberValue>1.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quote__c</field>
-            <value>
-                <elementReference>Id_da_cotacao_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__QuoteLine__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordCreates>
-        <name>Criar_linha_de_cotacao_do_novo_plano</name>
-        <label>Criar linha de cotação do novo plano</label>
-        <locationX>578</locationX>
-        <locationY>1598</locationY>
-        <assignRecordIdToReference>Id_da_linha_de_cotacao_criada</assignRecordIdToReference>
-        <connector>
-            <targetReference>Assinatura_atual_ainda_possui_diarias</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>SBQQ__DefaultSubscriptionTerm__c</field>
-            <value>
-                <elementReference>totalCiclosNovoPlano</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__ListPrice__c</field>
-            <value>
-                <elementReference>valorLiquidoUnitarioPlanoDowngrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Number__c</field>
-            <value>
-                <numberValue>1.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookEntryId__c</field>
-            <value>
-                <elementReference>recordPriceBookEntry.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Product__c</field>
-            <value>
-                <elementReference>recordPriceBookEntry.Product2Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>Quantidade_de_diarias_que_sofrerao_downgrade</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quote__c</field>
-            <value>
-                <elementReference>Id_da_cotacao_criada</elementReference>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__QuoteLine__c</object>
-    </recordCreates>
-    <recordLookups>
-        <name>Obter_contato_principal</name>
-        <label>Obter contato principal</label>
-        <locationX>578</locationX>
-        <locationY>974</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Criar_cotacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Principal__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Obter_produto_Multa</name>
-        <label>Obter produto &quot;Multa&quot;</label>
-        <locationX>446</locationX>
-        <locationY>1298</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Criar_linha_de_cotacao_de_Multa</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>ProductCode</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>MULTA</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Product2</object>
-        <queriedFields>Id</queriedFields>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Atualizar_assinatura_atual</name>
-        <label>Atualizar assinatura atual</label>
-        <locationX>50</locationX>
-        <locationY>1814</locationY>
-        <connector>
-            <targetReference>Criar_assinatura_downgrade</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_assinatura</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>DiariasNaoUtilizadas__c</field>
-            <value>
-                <elementReference>diariasRestantesNaoUtilizadasDoPlanoAtual</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Multa__c</field>
-            <value>
-                <elementReference>totalMultas</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__NetPrice__c</field>
-            <value>
-                <elementReference>valorLiquidoUnitarioPlanoAtualAlterado</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>UnitPrice_SAP__c</field>
-            <value>
-                <elementReference>DiferencaValorLiquido</elementReference>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Subscription__c</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>Atualizar_status_da_assinatura_atual_para_cancelado</name>
-        <label>Atualizar status da assinatura atual para cancelado</label>
-        <locationX>578</locationX>
-        <locationY>1814</locationY>
-        <connector>
-            <targetReference>Criar_assinatura_downgrade</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Criar_log</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Id_da_assinatura</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>DiariasNaoUtilizadas__c</field>
-            <value>
-                <elementReference>diariasRestantesNaoUtilizadasDoPlanoAtual</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Multa__c</field>
-            <value>
-                <elementReference>totalMultas</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__NetPrice__c</field>
-            <value>
-                <elementReference>valorLiquidoUnitarioPlanoAtualAlterado</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Quantity__c</field>
-            <value>
-                <elementReference>diariasRestantesContratadasDoPlanoAtual</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Status__c</field>
-            <value>
-                <stringValue>Cancelado por Downgrade</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>UnitPrice_SAP__c</field>
-            <value>
-                <elementReference>saldoDevedor</elementReference>
-            </value>
-        </inputAssignments>
-        <object>SBQQ__Subscription__c</object>
-    </recordUpdates>
     <screens>
         <name>Tela_Confirmar_downgrade</name>
         <label>Confirmar downgrade</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>866</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>Obter_contato_principal</targetReference>
+            <targetReference>Executar_DowngradeAssinaturaController</targetReference>
         </connector>
         <fields>
             <name>Confirmacao</name>
@@ -829,7 +420,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Dados_da_nova_contratacao</name>
         <label>Dados da nova contratação</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>350</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -978,9 +569,25 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showHeader>false</showHeader>
     </screens>
     <screens>
+        <name>Tela_Erro_Downgrade</name>
+        <label>Tela Erro Downgrade</label>
+        <locationX>314</locationX>
+        <locationY>1190</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Texto_Mensagem_Erro_Downgrade</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 3, 3);&quot;&gt;Ocorreu um erro no processo de Downgrade. Favor entrar em contato com a equipe de tecnologia.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Tela_Escolha_da_assinatura_para_renovacao</name>
         <label>Escolha da assinatura para renovação</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1007,8 +614,8 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Finalizar</name>
         <label>Tela Finalizar</label>
-        <locationX>578</locationX>
-        <locationY>2270</locationY>
+        <locationX>50</locationX>
+        <locationY>1190</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1024,7 +631,7 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
     <screens>
         <name>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade</name>
         <label>Indique a quantidade de diárias que sofrerão downgrade</label>
-        <locationX>578</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1097,58 +704,14 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
-    <screens>
-        <name>Tela_Mensagem_de_Erro</name>
-        <label>Tela Mensagem de Erro</label>
-        <locationX>1370</locationX>
-        <locationY>2378</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <fields>
-            <name>Texto_MsgErro</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(253, 2, 2);&quot;&gt;Ocorreu um erro durante o processo de Downgrade. Contate a equipe de Tecnologia.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
     <start>
-        <locationX>452</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Tela_Indique_a_quantidade_de_diarias_que_sofrerao_downgrade</targetReference>
         </connector>
     </start>
     <status>Active</status>
-    <subflows>
-        <name>Criar_log</name>
-        <label>Criar log</label>
-        <locationX>1370</locationX>
-        <locationY>2270</locationY>
-        <connector>
-            <targetReference>Tela_Mensagem_de_Erro</targetReference>
-        </connector>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>recordAssinatura.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <stringValue>Caso - SubFlow - Downgrade de plano</stringValue>
-            </value>
-        </inputAssignments>
-    </subflows>
     <variables>
         <name>assetId</name>
         <dataType>String</dataType>
@@ -1375,6 +938,13 @@ Manutenção de assinaturas - Identificação de ativos cancelados temporariamen
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>SBQQ__QuoteLine__c</objectType>
+    </variables>
+    <variables>
+        <name>retornoDowngradeAssinaturaController</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <description>calculado na classe CalculadoraValoresAssinaturaUseCase</description>

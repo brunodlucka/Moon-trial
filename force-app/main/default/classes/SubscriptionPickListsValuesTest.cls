@@ -4,6 +4,7 @@ public class SubscriptionPickListsValuesTest {
     public static void acertarConstantesTest() {
         System.assertEquals(SubscriptionPickListsValues.ATIVO, 'Ativo');
         System.assertEquals(SubscriptionPickListsValues.CANCELADO_POR_UPGRADE, 'Cancelado por Upgrade');
+        System.assertEquals(SubscriptionPickListsValues.CANCELADO_POR_DOWNGRADE, 'Cancelado por Downgrade');
         System.assertEquals(SubscriptionPickListsValues.CANCELAMENTO_CREDITO, 'Cancelamento voluntário crédito');
         System.assertEquals(SubscriptionPickListsValues.CANCELAMENTO_DEBITO, 'Cancelamento voluntário débito');
         System.assertEquals(SubscriptionPickListsValues.CANCELAMENTO_QUITADO, 'Cancelamento voluntário quitado');

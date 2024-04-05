@@ -43,7 +43,8 @@ public class QuoteLineRepository extends AbstractRepository {
                         IdVindiItemAssinatura__c,
                         SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Quote__r.Recorrencia__c,
-                        SBQQ__Quote__r.Parcelamento__c
+                        SBQQ__Quote__r.Parcelamento__c,
+                        CiclosDePagamento__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }
@@ -152,13 +153,5 @@ public class QuoteLineRepository extends AbstractRepository {
                     SBQQ__PricebookEntryId__c
             FROM SBQQ__QuoteLine__c
             WHERE Id IN: quoteLineIds];
-    }
-
-    public AggregateResult obterQuantidadeDeItemPrincipal(Id quoteId) {
-        return [SELECT COUNT(Id) totalLinhaProduto
-                FROM SBQQ__QuoteLine__c
-                WHERE SBQQ__Quote__c =: quoteId
-                AND SBQQ__ListTotal__c > 0
-                AND SBQQ__Number__c = 1];
     }
 }

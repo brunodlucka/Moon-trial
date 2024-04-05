@@ -18,8 +18,12 @@
 		<members>CaseRepositoryTest</members>
 		<members>ConversaoOportunidadeTipoUpgradeUseCase</members>
 		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>DowngradeAssinaturaController</members>
+		<members>DowngradeAssinaturaControllerTest</members>
 		<members>DowngradeAssinaturaSAPUseCase</members>
 		<members>DowngradeAssinaturaSAPUseCaseTest</members>
+		<members>DowngradeAssinaturaUseCase</members>
+		<members>DowngradeAssinaturaUseCaseTest</members>
 		<members>DowngradeAssinaturaVindiUseCase</members>
 		<members>DowngradeAssinaturaVindiUseCaseTest</members>
 		<members>EfetuarReducaoAssinaturaUseCase</members>
@@ -31,6 +35,8 @@
 		<members>ResgateDeCreditoFactory</members>
 		<members>ResgateDeCreditoFactoryTest</members>
 		<members>SBQQQuoteTriggerHandler</members>
+		<members>SubscriptionPickListsValues</members>
+		<members>SubscriptionPickListsValuesTest</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
