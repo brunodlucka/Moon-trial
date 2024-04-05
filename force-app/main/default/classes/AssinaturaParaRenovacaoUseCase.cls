@@ -19,7 +19,7 @@ public class  AssinaturaParaRenovacaoUseCase {
     private static final String ASSINATURA_ATUAL = 'Assinatura Atual';
     private static final String ASSINATURA_UPGRADE_DOWNGRADE = 'Assinatura Upgrade/Downgrade';
 
-    public AssinaturaParaRenovacaoUseCase(SBQQ__Subscription__c assinaturaAtual, SBQQ__Subscription__c assinaturaNova,String tipoOperacao, Double multaNaoCompensatoria, Double multaPermanenciaMinima, Double credito, String idCaso, Integer diariasAlteradas) {
+    public AssinaturaParaRenovacaoUseCase(SBQQ__Subscription__c assinaturaAtual, SBQQ__Subscription__c assinaturaNova,String tipoOperacao, Decimal multaNaoCompensatoria, Decimal multaPermanenciaMinima, Decimal credito, String idCaso, Integer diariasAlteradas) {
         this.tipoOperacao = tipoOperacao;
         this.assinaturaAtual = assinaturaAtual;
         this.assinaturaNova = assinaturaNova;
