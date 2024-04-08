@@ -267,10 +267,12 @@ export default class PaginaAceite extends LightningElement {
                 this.tiposPagamento = [
                     { value: CARTAO_CREDITO_RECORRENTE, helpText: TEXTO_AJUDA_CARTAO_CREDITO_RECORRENTE, checked: true }
                 ]
+                this.planoPagamentoEscolhido = CARTAO_CREDITO_RECORRENTE;
             } else if (this.dadosPagina.tipoDeRecorrencia == RECORRENCIA_ANUAL){
                 this.tiposPagamento = [
                     { value: CARTAO_CREDITO_PARCELADO, helpText: TEXTO_AJUDA_CARTAO_CREDITO_PARCELADO, checked: true }
                 ]
+                this.planoPagamentoEscolhido = CARTAO_CREDITO_PARCELADO;
                 this.montarMapDeParcelas(1, 12);
             }    
         } else if (this.dadosPagina.planoPagamentoEscolhido == DEBITO_CONTA){
