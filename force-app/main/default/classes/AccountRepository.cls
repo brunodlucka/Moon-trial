@@ -201,4 +201,9 @@ public class AccountRepository extends AbstractRepository {
             return contas[0];
         return null;
     }
+
+    public Account obterPeloIdAssinaturaVindi(String subscriptionVindiId) {
+        List<Account> contas = [SELECT Id FROM Account WHERE Id_Assinatura_Vindi__c =: subscriptionVindiId LIMIT 1];
+        return contas.size() > 0 ? contas[0] : null;
+    }
 }

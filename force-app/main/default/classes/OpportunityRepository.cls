@@ -3,6 +3,7 @@ public class OpportunityRepository extends AbstractRepository {
     public Opportunity obterPorId(String opportunityId) {
         return [SELECT 
                         Id,
+                        Name,
                         AccountId,
                         ContactId,
                         Amount,
@@ -31,7 +32,8 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSale_Demografia__c,
                         ClearSale_Localidade__c,
                         CreatedDate,
-                        Origem_da_Oportunidade__c
+                        Origem_da_Oportunidade__c,
+                        SBQQ__PrimaryQuote__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
@@ -185,5 +187,14 @@ public class OpportunityRepository extends AbstractRepository {
             return null;
 
         return obterPorId(subscription.get(0).SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__c );
+    }
+
+    public List<Opportunity> buscarOportunidadeParaGanhar(String subscriptionVindiId) {
+        return [SELECT Id
+                FROM Opportunity 
+                WHERE Account.Id_Assinatura_Vindi__c =: subscriptionVindiId
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                LIMIT 1];
     }
 }

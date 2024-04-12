@@ -13,13 +13,11 @@ public class EfetuarProcessosContratoCriadoUseCase {
     public void executar() {
         try{
             List<Subscription_Integration_Event__e> events = new List<Subscription_Integration_Event__e>();
-             for(Contract contrato : contratos) {
+            for (Contract contrato : contratos) {
                 events.add(new Subscription_Integration_Event__e(ContractId__c = contrato.Id));
             }
             
-            System.debug('Publicando evento');
-            List<Database.SaveResult> srs = EventBus.publish(events);
-            System.debug('Save Result:' + srs);
+            EventBus.publish(events);
         }catch(Exception ex) {
             new Log().excecao(ex);
         }
@@ -27,14 +25,14 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
     @future(callout=true)
     public static void iniciar(String contractId) {
-        try{
+        try {
             Contract contrato = new ContractRepository().obterPor(contractId); 
-            if(adesaoOuReativacao(contrato)) {
+            if (adesaoOuReativacao(contrato)) {
                 new EfetuarProcessosAssinatura(contrato).iniciar();
-            }else if(adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
+            } else if (adicaoDiariasOuRenovacaoOuAntecipacaoDeRenovacao(contrato)) {
                 new EfetuarProcessosAlteracaoAssinatura(contrato).iniciar();
             }
-        }catch(Exception e){
+        } catch(Exception e) {
             new Log().excecao(e);
         }
     }
@@ -61,41 +59,29 @@ public class EfetuarProcessosContratoCriadoUseCase {
         public void iniciar() {
             try{
                 Account conta = this.accountRepository.obterPorId(contrato.AccountId);
-                SBQQ__Quote__c cotacao = this.quoteRepository.obterPorId(contrato.SBQQ__Quote__c);
-                List<SBQQ__QuoteLine__c> linhasCotacao = this.quoteLineRepository.obterPorCotacao(new List<String>{cotacao.Id});
-                CriarAssinaturaVindiUseCase assinaturaVindiUseCase = new CriarAssinaturaVindiUseCase(log, conta, cotacao, linhasCotacao);
 
-                AssinaturaVindiCallout.SubscriptionResponse subscriptionRespose = assinaturaVindiUseCase.iniciar();
+                if (conta?.Id_Assinatura_Vindi__c != null) {
+                    SBQQ__Quote__c cotacao = this.quoteRepository.obterPorId(contrato.SBQQ__Quote__c);
+                    List<SBQQ__QuoteLine__c> linhasCotacao = this.quoteLineRepository.obterPorCotacao(new List<String> { cotacao.Id });
 
-                if(subscriptionRespose.criouAssinaturaComSucesso()) {
-                    System.debug('log: '+ log + ' - - - ' + 'token: '+ token + 'conta: '+conta + 'cotacao: ' + cotacao);
-                    new CriarClienteSAPUseCase(log, token, conta, cotacao).iniciar();
+                    new CriarClienteSAPUseCase(this.log, this.token, conta, cotacao).iniciar();
                 
-                    if(clienteCriadoNoSAP(conta)) {
-                        new CriarAssinaturaSAPUseCase(log, token, contrato, conta, cotacao).iniciar();    
+                    if (clienteCriadoNoSAP(conta)) {
+                        new CriarAssinaturaSAPUseCase(this.log, this.token, this.contrato, conta, cotacao).iniciar();    
                     }
-                    assinaturaVindiUseCase.vincularAssinaturaVindiAConta();
                     
-                    if(assinaturaCriadaNoSAP(contrato)) {
-                    	System.debug('conta: '+ conta.Id_Assinatura_Vindi__c);
-                        new GerarParcelaSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();
-                        new GerarTaxaDeVerificacaoSAPUseCase(conta, linhasCotacao, contrato, log, token).iniciar();    
+                    if (assinaturaCriadaNoSAP()) {
+                        new GerarParcelaSAPUseCase(conta, linhasCotacao, this.contrato, this.log, this.token).iniciar();
                     }
-
-                    assinaturaVindiUseCase.vincularItemAssinaturaVindiALinhaCotacao();
-                    assinaturaVindiUseCase.setDataVencimentoDebito();
 
                     this.accountRepository.atualizar(conta);
-                    this.contractRepository.atualizar(contrato);
+                    this.contractRepository.atualizar(this.contrato);
                     this.quoteLineRepository.atualizar(linhasCotacao);
                 }
-
-                this.log.setCotacao(cotacao.Id);
-            }catch(Exception ex) {
-                System.debug(ex);
+            } catch(Exception ex) {
                 this.log.excecaoSemSalvar(ex);
             } finally {
-                this.log.setContaId(contrato.AccountId);
+                this.log.setContaId(this.contrato.AccountId);
                 this.log.salvar();
             }
         }
@@ -104,11 +90,9 @@ public class EfetuarProcessosContratoCriadoUseCase {
             return conta.Cliente_Inserido_no_SAP__c;
         }
         
-        private Boolean assinaturaCriadaNoSAP(Contract contrato) {
-            System.debug('contrato.Id_Assinatura_SAP__c' + contrato.Id_Assinatura_SAP__c);
-            return contrato.Id_Assinatura_SAP__c != null;
+        private Boolean assinaturaCriadaNoSAP() {
+            return this.contrato.Id_Assinatura_SAP__c != null;
         }
-
     }
 
     private class EfetuarProcessosAlteracaoAssinatura {

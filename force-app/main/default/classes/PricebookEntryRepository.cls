@@ -30,7 +30,7 @@ public class PricebookEntryRepository extends AbstractRepository {
                 FROM PricebookEntry
                 WHERE IsActive = true 
                 AND Pricebook2Id =: pricebookId
-                AND ProductCode !=: ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO];
+                AND Product2.SBQQ__SortOrder__c != null];
     }
 
     public PricebookEntry obterPor(Id pricebookId, String productCode) {

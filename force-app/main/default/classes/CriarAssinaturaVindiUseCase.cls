@@ -22,31 +22,38 @@ public class CriarAssinaturaVindiUseCase {
         return subscriptionResponse;
     }
     
-    public void vincularItemAssinaturaVindiALinhaCotacao() {                
-        for(AssinaturaVindiCallout.ProductItem item : this.subscriptionResponse.subscription.product_items) {
-            for(SBQQ__QuoteLine__c linha : linhas) {
-                if(linha.SBQQ__Product__r.IdVindi__c == item.product.id) {
-                    if(item.discounts.size() > 0) {
-                        linha.IdVindiItemAssinatura__c = String.valueOf(item.id);
-                        linha.IdVindiItemAssinaturaDesconto__c = String.valueof(item.discounts[0].id);
-                    } else {
-                        linha.IdVindiItemAssinatura__c = String.valueOf(item.id);
+    public void vincularItemAssinaturaVindiALinhaCotacao() {    
+        List<SBQQ__QuoteLine__c> linhasCotacaoUpdate = new List<SBQQ__QuoteLine__c>();
+                    
+        for (AssinaturaVindiCallout.ProductItem item : this.subscriptionResponse.subscription.product_items) {
+            for (SBQQ__QuoteLine__c linha : linhas) {
+                if (linha.SBQQ__Product__r.IdVindi__c == item.product.id) {
+                    SBQQ__QuoteLine__c quoteLine = new SBQQ__QuoteLine__c(Id = linha.Id);
+                    if (item.discounts.size() > 0) {
+                        quoteLine.IdVindiItemAssinaturaDesconto__c = String.valueof(item.discounts[0].id);
                     }
+
+                    quoteLine.IdVindiItemAssinatura__c = String.valueOf(item.id);
+                    linhasCotacaoUpdate.add(quoteLine);
                 }
             }
         }
+
+        if (!linhasCotacaoUpdate.isEmpty()) { update linhasCotacaoUpdate; }
     }
 
     public void vincularAssinaturaVindiAConta() {
-        this.conta.Type = AccountPickListsValues.CLIENTE;
-        this.conta.Data_de_Ativacao__c = Date.today();
-        this.conta.Id_Assinatura_Vindi__c = String.valueOf(this.subscriptionResponse.subscription.id);
+        Account acc = new Account(
+            Id = this.conta.Id,
+            Id_Assinatura_Vindi__c = String.valueOf(this.subscriptionResponse.subscription.id)
+        );
+        update acc;
     }
     
     public void setDataVencimentoDebito() {
-        if(quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA) {
+        if (this.quote.SBQQ__Opportunity2__r.Forma_de_Pagamento__c == OpportunityPickListsValues.DEBITO_CONTA) {
        		Contrato_Pai__c contratoPai = this.contratoPaiRepo.obterPor(this.conta.Id);
-            if(contratoPai != null) {
+            if (contratoPai != null) {
             	contratoPai.Data_Vencimento__c = Date.valueOf(this.subscriptionResponse.subscription.start_at);
             	this.contratoPaiRepo.atualizar(contratoPai);    
             }

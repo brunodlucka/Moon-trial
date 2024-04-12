@@ -246,11 +246,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         public String status { get; set; }
 
         public Date obterDataVencimento() {
-            if (this.due_at != null) {
-                return this.due_at.date();
-            }
-
-            return null;
+            return this.due_at != null ? this.due_at.date() : null;
         }
 
         public Decimal obterValorRealFatura() {
@@ -268,10 +264,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         }
 
         public Charge getOriginalCharge() {
-
-            if(charges == null || charges.size() == 0) return null;
-
-            return charges.get(0);
+            return (charges == null || charges.size() == 0) ? null : charges.get(0);
         }
     }
 

@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>DowngradeAssinaturaVindiController</members>
-		<members>DowngradeAssinaturaVindiControllerTest</members>
+		<members>FaturaCanceladaTaxaVerificUseCaseTest</members>
+		<members>FaturaCanceladaTaxaVerificacaoUseCase</members>
+		<members>FaturaCanceladaUseCase</members>
+		<members>FaturaCanceladaUseCaseAbstract</members>
+		<members>FaturaCanceladaUseCaseTest</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
+		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
+		<members>IWebhookFaturaPaga</members>
+		<members>OpportunityCallOut</members>
+		<members>OpportunityCallOutTest</members>
+		<members>TransacaoVerificacaoDebitoContaUseCase</members>
+		<members>TransacaoVerificacaoDebitoCtaUseCaseTest</members>
+		<members>WebHookFaturaCanceladaFactoryUseCase</members>
+		<members>WebhookFaturaPagaRecorrente</members>
+		<members>WebhookFaturaPagaTaxaVerificacao</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Atribuicao_Credito_Event__e.Ciclo_Atual__c</members>
-		<members>Atribuicao_Credito_Event__e.Total_Ciclos__c</members>
-		<name>CustomField</name>
 	</types>
 	<version>58.0</version>
 </Package>
