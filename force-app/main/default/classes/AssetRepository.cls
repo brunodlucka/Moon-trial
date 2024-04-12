@@ -409,4 +409,14 @@
     public AggregateResult[] obterAtivosExpiradosParaApropriacao() {
         return new List<AggregateResult>();
     }
+
+    public List<Asset> obterDisponiveisEIndisponiveisPorAssinatura(Id assinaturaId) {
+        return [SELECT Id, 
+                    Manutencao_temporaria__c,
+                    Status, 
+                    SBQQ__CurrentSubscription__c 
+                FROM Asset
+                WHERE SBQQ__CurrentSubscription__c =: assinaturaId
+                AND (Status =: AssetPickListsValues.DISPONIVEL OR Status =: AssetPickListsValues.INDISPONIVEL)];
+    }
 }

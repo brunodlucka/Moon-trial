@@ -10,7 +10,7 @@ public class AssinaturaParaRenovacaoController {
             SubscriptionRepository assinaturaRepo = new SubscriptionRepository();
             SBQQ__Subscription__c assinaturaAtual = assinaturaRepo.obterPorId(input.idAssinaturaAtual);
             SBQQ__Subscription__c assinaturaNova = assinaturaRepo.obterPorId(input.idAssinaturaNova);
-            new AssinaturaParaRenovacaoUseCase(assinaturaAtual, assinaturaNova, input.assinaturaParaRenovacao, input.multaNaoCompensatoria, input.multaPermanenciaMinima, input.credito, input.idCaso).executar();
+            new AssinaturaParaRenovacaoUseCase(assinaturaAtual, assinaturaNova, input.assinaturaParaRenovacao, input.multaNaoCompensatoria, input.multaPermanenciaMinima, input.credito, input.idCaso, input.diariasAlteradas).executar();
     }
 
     public class FlowInput {
@@ -34,5 +34,8 @@ public class AssinaturaParaRenovacaoController {
 
         @InvocableVariable(label='credito' description='Credito gerado para atualização no caso')
         public Double credito;
+
+        @InvocableVariable(label='Diarias alteradas' description='Quando de diarias que sofrerao downgrade')
+        public Integer diariasAlteradas;
     }
 }

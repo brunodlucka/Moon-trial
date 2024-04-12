@@ -43,7 +43,8 @@ public class QuoteLineRepository extends AbstractRepository {
                         IdVindiItemAssinatura__c,
                         SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Quote__r.Recorrencia__c,
-                        SBQQ__Quote__r.Parcelamento__c
+                        SBQQ__Quote__r.Parcelamento__c,
+                        CiclosDePagamento__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }

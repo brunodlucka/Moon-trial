@@ -5,11 +5,10 @@ trigger AtribuicaoCreditoHandler on Atribuicao_Credito_Event__e (after insert) {
           
           AtribuicaoCreditoFacade.ParametrosAtribuicaoCredito parametro = new AtribuicaoCreditoFacade.ParametrosAtribuicaoCredito();
           parametro.casoId = event.CasoId__c;
-          parametro.cicloAtual =  Integer.valueOf(event.Ciclo_Atual__c.toPlainString());
-          parametro.totalCiclos = Integer.valueOf(event.Total_Ciclos__c.toPlainString());
           parametro.credito = event.Credito__c;
           parametro.precoLista = event.Preco_Lista__c;
           parametro.quantidade = Integer.valueOf(event.Quantidade__c.toPlainString());
+          parametro.ciclosRestantes = Integer.valueOf(event.Ciclos_Restantes__c.toPlainString());
           parametro.reducao = event.Reducao__c;
 
           new AtribuicaoCreditoFacade(parametro).atribuir();

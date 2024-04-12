@@ -5,14 +5,15 @@
  * @Data: 13/12/2021
  */
 trigger SBQQQuoteTrigger on SBQQ__Quote__c (after update) {
-    if(!TriggerSupport.SBQQQuoteTriggerAtivada()){
+    if (!TriggerSupport.SBQQQuoteTriggerAtivada()) {
         return;
     }
 
     SBQQQuoteTriggerHandler handler = new SBQQQuoteTriggerHandler();
-    handler.newRecordList = trigger.new;
+    handler.newRecordList = Trigger.new;
+    handler.oldRecordMap = Trigger.oldMap;
 
-    if(Trigger.isAfter && Trigger.isUpdate){
+    if (Trigger.isAfter && Trigger.isUpdate) {
         handler.onAfterUpdate();
     }
 }

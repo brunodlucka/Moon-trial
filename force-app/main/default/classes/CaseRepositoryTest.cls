@@ -7,6 +7,10 @@ public class CaseRepositoryTest {
 
     @TestSetup
     static void criarDados(){
+        TriggerFlow__c triggerFlow = new TriggerFlow__c();
+        triggerFlow.Caso_Trigger__c = true;
+        insert triggerFlow;
+
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         Entitlement direito = TestUtils.criarDireito(true, conta);
@@ -244,5 +248,14 @@ public class CaseRepositoryTest {
         Test.stopTest();
 
         System.assert(!casosMesmoProtocolo.isEmpty());
+    }
+
+    @isTest
+    public static void deveObterCasoRelacionadoPelaAssinaturaGeradaTest() {
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoRelacionadoPelaAssinaturaGerada(null);
+        Test.stopTest();
+
+        System.assert(caso != null);
     }
 }

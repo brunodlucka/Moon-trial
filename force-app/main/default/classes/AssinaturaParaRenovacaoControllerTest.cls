@@ -70,35 +70,6 @@ public class AssinaturaParaRenovacaoControllerTest {
         System.assertEquals(SubscriptionPickListsValues.ONETIME, assinaturaResultado.SBQQ__ProductSubscriptionType__c);
         System.assert(casoResultado.Assinatura_Gerada__c != null);
     }
-/*
-    @isTest
-    public static void escolherAssinaturaAtualViaDowngrade_Falha_Test() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Product2 produto2 = TestUtils.criarProdutoBasicoDuplo();
-        produto2.IdVindi__c = ID_VINDI_FICTICIO2;
-        insert produto2;
-        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
-        SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto2, contratoFilho);
-        SBQQ__Subscription__c assinaturaAtual = obterAssinaturaComRenewQuantity();
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-        AssinaturaParaRenovacaoController.FlowInput input = new AssinaturaParaRenovacaoController.FlowInput();
-        input.assinaturaParaRenovacao = OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_ATUAL;
-        input.idAssinaturaAtual = ID_INEXISTENTE_PARA_FALHA;
-        input.idAssinaturaNova = assinaturaNova.Id;
-        input.idCaso = caso.Id;
-        input.multaNaoCompensatoria = MULTA_NAO_COMPENSATORIA_FICTICIA;
-        input.multaPermanenciaMinima = MULTA_PERMANENCIA_MINIMA_FICTICIA;
-        input.credito = CREDITO_FICTICIO;
-        List<AssinaturaParaRenovacaoController.FlowInput> listaInput = new List<AssinaturaParaRenovacaoController.FlowInput>();
-        listaInput.add(input);
-
-        Test.startTest();
-        AssinaturaParaRenovacaoController.executarFlow(listaInput);
-        Test.stopTest();
-
-        List<Log__c> logs = [SELECT ID FROM Log__c];
-        System.assertEquals(1, logs.size());
-    }*/
 
     @isTest
     public static void escolherAssinaturaUpgradeDowngradeViaDowngrade_Sucesso_Test() {
@@ -133,36 +104,6 @@ public class AssinaturaParaRenovacaoControllerTest {
         System.assertEquals(7 , assinaturaNovaResultado.SBQQ__RenewalQuantity__c);
         System.assert(casoResultado.Assinatura_Gerada__c != null);
     }
-/*
-    @isTest
-    public static void escolherAssinaturaUpgradeDowngradeViaDowngrade_Falha_Test() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Product2 produto2 = TestUtils.criarProdutoBasicoDuplo();
-        produto2.IdVindi__c = ID_VINDI_FICTICIO2;
-        insert produto2;
-        Contract contratoFilho = TestUtils.obterPrimeiroContratoEncontrado();
-        SBQQ__Subscription__c assinaturaNova = TestUtils.criarAssinatura(true, conta, produto2, contratoFilho);
-        SBQQ__Subscription__c assinaturaAtual = obterAssinaturaComRenewQuantity();
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-        AssinaturaParaRenovacaoController.FlowInput input = new AssinaturaParaRenovacaoController.FlowInput();
-        input.assinaturaParaRenovacao = OpportunityPickListsValues.ASSINATURA_RENOVACAO_ESCOLHIDA_UPGRADE_DOWNGRADE;
-        input.idAssinaturaAtual = null;
-        input.idAssinaturaNova = null;
-        input.idCaso = null;
-        input.multaNaoCompensatoria = MULTA_NAO_COMPENSATORIA_FICTICIA;
-        input.multaPermanenciaMinima = MULTA_PERMANENCIA_MINIMA_FICTICIA;
-        input.credito = CREDITO_FICTICIO;
-        List<AssinaturaParaRenovacaoController.FlowInput> listaInput = new List<AssinaturaParaRenovacaoController.FlowInput>();
-        listaInput.add(input);
-
-        Test.startTest();
-        AssinaturaParaRenovacaoController.executarFlow(listaInput);
-        Test.stopTest();
-
-        List<Log__c> logs = [SELECT ID FROM Log__c];
-        System.assertEquals(1, logs.size());
-    }*/
-//---------------------------------------------------------------------------------------------------------//
 
     @isTest
     public static void escolherAssinaturaUpgradeDowngradeViaUPGRADE_Sucesso_Test() {

@@ -152,7 +152,7 @@ public class CartaDeCreditoFactoryTest {
         parametros.caso = caso;
 
         Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgrade(parametros);
+        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngrade(parametros);
         Test.stopTest();
 
         System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.UPGRADE_PLANO);
@@ -174,7 +174,7 @@ public class CartaDeCreditoFactoryTest {
         parametros.ciclosRestantes = ciclos;
 
         Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(parametros);
+        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(parametros);
         Test.stopTest();
 
         System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.UPGRADE_PLANO, 'Deveria ter criado uma carta de origem upgrade');

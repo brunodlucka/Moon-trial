@@ -13,14 +13,14 @@ public class AtribuicaoCreditoFacadeTest {
         event.CasoId__c = caso.Id;
         event.Credito__c = 200.00;
         event.Preco_Lista__c = 200.00;
-        event.Ciclo_Atual__c = 1;
-        event.Total_Ciclos__c = 12;
+        event.Ciclos_Restantes__c = 11;
         event.Quantidade__c = 7;
-        
         
         Test.startTest();
         Database.SaveResult sr = EventBus.publish(event);
         Test.stopTest();
+
+        Test.getEventBus().deliver();
         
         List<Carta_de_Credito__c> cartas = [SELECT Id FROM Carta_de_Credito__c];
         System.assertEquals(1, cartas.size(), 'Deveria ter criado uma carta de crédito');

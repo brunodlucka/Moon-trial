@@ -27,14 +27,14 @@ public class AtribuicaoCreditoFacade {
         parametrosCartaCredito.credito = this.parametro.credito;
         parametrosCartaCredito.precoDeListaProduto = this.parametro.precoLista;
         parametrosCartaCredito.novaQntdContratada = this.parametro.quantidade;
-        parametrosCartaCredito.ciclosRestantes = this.parametro.ciclosRestantes();
+        parametrosCartaCredito.ciclosRestantes = this.parametro.ciclosRestantes;
 
         Carta_de_Credito__c cartaCredito;
         
         if (this.parametro.reducao) {
             cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(parametrosCartaCredito);
         } else {
-            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(parametrosCartaCredito);
+            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(parametrosCartaCredito);
         }
 
         if(cartaCredito.Valor_inicial__c != null && cartaCredito.Valor_inicial__c > 0)
@@ -55,8 +55,7 @@ public class AtribuicaoCreditoFacade {
         parametrosResgate.resgate = resgate;
         parametrosResgate.precoDeListaProduto = this.parametro.precoLista;
         parametrosResgate.novaQntdContratada = this.parametro.quantidade;
-        parametrosResgate.cicloAtual = this.parametro.cicloAtual;
-        parametrosResgate.totalCiclos = this.parametro.totalCiclos;
+        parametrosResgate.ciclosRestantes = this.parametro.ciclosRestantes;
 
         Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCredito(parametrosResgate);
         resgateCreditoRepo.cadastrar(resgateCredito);
@@ -66,13 +65,8 @@ public class AtribuicaoCreditoFacade {
         public Decimal precoLista {get;set;}
         public Decimal credito {get;set;}
         public Integer quantidade {get;set;}
-        public Integer cicloAtual {get;set;}
-        public Integer totalCiclos {get;set;}
+        public Integer ciclosRestantes {get;set;}
         public String casoId {get;set;}
         public Boolean reducao {get;set;}
-
-        public Integer ciclosRestantes() {
-            return this.totalCiclos - this.cicloAtual;
-        }
     }
 }

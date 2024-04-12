@@ -59,20 +59,25 @@ public class CartaDeCreditoFactory {
         return cartaDeCredito;
     }
 
-    public Carta_de_Credito__c criarCartaDeCreditoParaUpgrade(ParametrosCartaDeCredito parametros){
+    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeDowngrade(ParametrosCartaDeCredito parametros){
         cartaDeCredito.Caso__c = parametros.caso.Id;
         cartaDeCredito.Conta__c = parametros.caso.AccountId;
         cartaDeCredito.Data_de_emissao__c = Date.today();
-        cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
         cartaDeCredito.Valor_inicial__c = parametros.credito;
         cartaDeCredito.Data_de_emissao__c = Date.today();
         cartaDeCredito.Criado_No_SAP__c = false;
         
+        if (parametros.caso.Assunto__r.Id_externo__c == IdExternoDeAdministracaodeAssuntos.DOWNGRADE_PLANO) {
+            cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.DOWNGRADE_PLANO;
+        } else {
+            cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
+        }
+        
         return cartaDeCredito;
     }
 
-    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
-        Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaUpgrade(parametros);
+    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
+        Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaUpgradeDowngrade(parametros);
         cartaDeCredito.ReconcileAmount_SAP__c = new ResgateDeCreditoFactory().calcularValorParaUpgradeDowngrade(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.credito, parametros.ciclosRestantes);
         cartaDeCredito.Criado_No_SAP__c = false;
         

@@ -124,7 +124,10 @@
             <label>Upgrade de plano</label>
         </rules>
     </decisions>
-    <description>28/03/2024 - Leonardo Barão
+    <description>02/04/2024 - Leonardo Barão
+Enviando o registro completo da assinatura selecionada e do PricebookEntry selecionado (novo plano) para o subflow de Downgrade.
+
+28/03/2024 - Leonardo Barão
 Enviando o registro completo do PricebookEntry selecionado (novo plano) para o subflow de Upgrade.
 
 21/11/2023 - Leonardo Barão
@@ -551,9 +554,15 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção do pro
             </value>
         </inputAssignments>
         <inputAssignments>
-            <name>Id_do_pricebook_entry_selecionado</name>
+            <name>recordAssinatura</name>
             <value>
-                <elementReference>Id_do_pricebook_entry_selecionado</elementReference>
+                <elementReference>Obter_assinatura</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>recordPriceBookEntry</name>
+            <value>
+                <elementReference>Obter_pricebook_entry_do_plano_selecionado</elementReference>
             </value>
         </inputAssignments>
         <storeOutputAutomatically>true</storeOutputAutomatically>

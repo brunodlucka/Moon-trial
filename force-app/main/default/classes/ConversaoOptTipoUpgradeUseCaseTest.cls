@@ -210,6 +210,8 @@ public class ConversaoOptTipoUpgradeUseCaseTest {
         update oportunidadeUpgrade;
         Test.stopTest();
 
+        Test.getEventBus().deliver();
+
         List<Asset> assetCanceladoDeTeste = [SELECT Id, Name, Status FROM Asset WHERE Status =: AssetPickListsValues.CANCELADO_POR_UPGRADE];
 
         List<Log__c> log = [SELECT Excecao__c From Log__c];
