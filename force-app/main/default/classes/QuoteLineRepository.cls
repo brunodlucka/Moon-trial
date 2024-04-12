@@ -10,6 +10,7 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__Quote__c,
                         SBQQ__Quote__r.Cliente_deseja_ser_fidelizado__c,
                         SBQQ__Quote__r.SBQQ__Account__r.Id_Assinatura_Vindi__c,
+                        SBQQ__Quote__r.SBQQ__Account__r.Id_SAP__c,
                         SBQQ__Quote__r.SBQQ__Account__c,
                         SBQQ__Product__r.ProductCode,
                         SBQQ__ListTotal__c,
@@ -42,8 +43,7 @@ public class QuoteLineRepository extends AbstractRepository {
                         IdVindiItemAssinatura__c,
                         SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
                         SBQQ__Quote__r.Recorrencia__c,
-                        SBQQ__Quote__r.Parcelamento__c,
-                        CiclosDePagamento__c
+                        SBQQ__Quote__r.Parcelamento__c
         FROM SBQQ__QuoteLine__c
         WHERE SBQQ__Quote__c IN: quoteIds];
     }

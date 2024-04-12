@@ -87,4 +87,11 @@ public class UserRepositoryTest {
 
         System.assertNotEquals(null, usuario);
     }
+
+    @isTest
+    public static void deveObterUsuarioDeProcessoAutomaticoTest() {
+        User userAutoProc = new UserRepository().obterUsuarioProcessoAutomatico();
+
+        Assert.isNotNull(userAutoProc, 'Deve retornar um usuário de processo automático');
+    }
 }

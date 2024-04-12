@@ -33,4 +33,8 @@ public class UserRepository extends AbstractRepository{
             return usuarios[0];
         return null;
     }
+
+    public User obterUsuarioProcessoAutomatico() {
+        return [SELECT Id FROM User WHERE Alias = 'autoproc' LIMIT 1];
+    }
 }
