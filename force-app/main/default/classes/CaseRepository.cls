@@ -160,6 +160,7 @@ public class CaseRepository extends AbstractRepository {
 
     public Case obterCasoDeInadimplenciaViaIdFatura(String idFatura){
         List<Case> caso = [ SELECT ID,
+                        CaseNumber,
                         Status,
                         Id_Fatura_Vindi__c,
                         OwnerId,

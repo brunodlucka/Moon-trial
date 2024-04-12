@@ -664,25 +664,6 @@ public without sharing class TestUtils {
             SBQQ__AssetAmendmentBehavior__c = 'Default'
         );
     }
-
-    public static Product2 criarProdutoTaxaDeVerificacao(){
-        return new Product2(
-            Name = 'Taxa de Verificação',
-            ProductCode = ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO,
-            Family = 'Montreal Facilita',
-            SBQQ__DefaultQuantity__c = 1,
-            SBQQ__Component__c = true,
-            SBQQ__NonDiscountable__c = false,
-            IsActive = true,
-
-            SBQQ__AssetConversion__c = 'One per quote line',
-            SBQQ__BlockPricingField__c = 'Quantity',
-            SBQQ__OptionSelectionMethod__c = 'Click',
-            SBQQ__PricingMethod__c = 'List',
-            SBQQ__SubscriptionBase__c = 'List',
-            SBQQ__AssetAmendmentBehavior__c = 'Default'
-        );
-    }
     
     public static Product2 criarProdutoTaxaAdministrativo(){
         return new Product2(
@@ -1182,9 +1163,16 @@ public without sharing class TestUtils {
                         SBQQ__NetAmount__c,
                         SBQQ__Status__c,
                 		SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c,
+                        SBQQ__Opportunity2__r.Forma_de_Pagamento__c,
+                        SBQQ__Opportunity2__r.IdVindiPerfilPagamento__c,
+                        SBQQ__Opportunity2__r.Banco__c,
+                        SBQQ__Opportunity2__r.Data_de_Vencimento__c,
+                        SBQQ__Opportunity2__r.Recorrencia__c,
                         Forma_de_Pagamento__c,
                         SBQQ__Opportunity2__r.id,
-                        SBQQ__Type__c
+                        SBQQ__Type__c,
+                        Recorrencia__c,
+                        Parcelamento__c
                 FROM SBQQ__Quote__c LIMIT 1];
     }
 
@@ -1279,6 +1267,7 @@ public without sharing class TestUtils {
         return [SELECT  Id, 
                         StageName,
                         AccountId,
+                        Account.Id_Assinatura_Vindi__c,
                         IdVindiPerfilPagamento__c,
                         CiclosDePagamento__c,
                         Tipo_da_Oportunidade__c,

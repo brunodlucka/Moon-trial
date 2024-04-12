@@ -1,7 +1,6 @@
 public class ConfiguracaoEmpresaUtils {
     public static final String DIAS_PARA_CONSULTA_BOLETO = 'DiasParaConsultaBoleto';
     public static final String PRODUTO_TAXA_ADESAO = 'TAXADEADESAO';
-    public static final String PRODUTO_TAXA_VERIFICACAO = 'TAXAVERIFICACAO';
     public static final String PRODUTO_TAXA_CONVERSAO = 'TAXACONVERSAO';
     public static final String PRODUTO_TAXA_ADMINITRATIVO = 'TAXASADMINISTRATIVO';
     public static final String PRODUTO_TAXA_PRORROGACAO = 'TAXAPRORROGACAO';

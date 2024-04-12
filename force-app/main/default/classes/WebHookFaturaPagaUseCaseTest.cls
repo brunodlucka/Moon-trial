@@ -1,14 +1,14 @@
 @isTest
 public class WebHookFaturaPagaUseCaseTest {
 
-    @testSetup
-    public static void criarDadosTest() {
+    @TestSetup
+    static void criarDadosTest() {
         List<Request_Parameters__c> requests = new List<Request_Parameters__c>();
 
         Request_Parameters__c request = new Request_Parameters__c ();
-        request.Name = 'AtualizarOportunidade';
-        request.Endpoint__c = '/services/data/v51.0/sobjects/Opportunity/';
-        request.Method__c = 'PATCH';
+        request.Name = 'GanharOportunidade';
+        request.Endpoint__c = '/services/apexrest/v1/ganhar-oportunidade/';
+        request.Method__c = 'POST';
         request.TimeOut__c = 20000;
         requests.add(request);
 
@@ -25,21 +25,35 @@ public class WebHookFaturaPagaUseCaseTest {
 
         insert requests;
 
-        Account conta = TestUtils.criarConta(true);
-        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
+        Account conta = TestUtils.criarConta(false);
+        conta.Id_Assinatura_Vindi__c = '1';
+        insert conta;
+
+        Contact contato = TestUtils.criarContato(conta, true);
+        Entitlement direito = TestUtils.criarDireito(true, conta);
+
+        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
+        assunto.Name = 'Cobrança Manual';
+        insert assunto;
+
+        Case caso = TestUtils.criarCaso(false, conta, contato, assunto);
+        caso.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
+        caso.Id_Fatura_Vindi__c = '1';
+        insert caso;
+
+        Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, false);
+        opp.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
+        opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
+        insert opp;
+        
         TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
     }
 
     @isTest
-    public static void recebimentoWebHookFaturaPagaTaxaDeVerificacaoDeveGanharOportunidadeTest() {
+    public static void deveDispararWebHookDeFaturaPagaComSucessoTest() {
         Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        opp.Epoch_Vindi_Fatura__c = '1.637.083.956.628';
-        opp.IdVindiFatura__c = '3821392';
-        opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
-        opp.Bypass_Validacao__c = true;
-        update opp;
-
-        String payload = '{"event":{"type": "bill_paid","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id": 3821392,"code": "1.637.083.956.628","status": "paid","subscription": {"id": null,"code": "1.637.083.956.628","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}}';
+        String idassinaturavindi = opp.Account.Id_Assinatura_Vindi__c;
+        String payload = '{"event":{"type":"bill_paid","data":{"bill":{"payment_condition":null,"payment_profile":{"payment_company":{"code":"visa","name":"Visa","id":13},"created_at":"2024-04-10T17:22:58.000-03:00","token":"33104d69-7961-46b4-b758-86045ed2735e","card_renewed_at":null,"renewed_card":{"card_expiration":null,"card_number_last_four":null},"card_number_last_four":"4448","card_number_first_six":"444444","allow_as_fallback":null,"card_expiration":"2027-12-31T23:59:59.000-03:00","bank_account":null,"bank_branch":null,"registry_code":null,"holder_name":"TESTE LB WEBHOOK","id":1326244},"metadata":{},"subscription":{"customer":{"code":null,"email":"testelb@webhook.com","name":"Teste LB webhook","id":1},"plan":{"code":null,"name":"Montreal Viagens","id":63984},"code":null,"id":1},"period":{"duration":2591999,"end_at":"2024-05-09T23:59:59.000-03:00","start_at":"2024-04-10T00:00:00.000-03:00","cycle":1,"billing_at":"2024-04-10T00:00:00.000-03:00","id":12868556},"customer":{"code":null,"email":"testelb@webhook.com","name":"Teste LB webhook","id":1890535},"bill_affiliates":[],"charges":[{"payment_method":{"type":"PaymentMethod::CreditCard","code":"credit_card","name":"Cartão de crédito","public_name":"Cartão de crédito","id":6182},"last_transaction":{"payment_profile":{"payment_company":{"code":"visa","name":"Visa","id":13},"created_at":"2024-04-10T17:22:58.000-03:00","token":"33104d69-7961-46b4-b758-86045ed2735e","card_renewed_at":null,"renewed_card":{"card_expiration":null,"card_number_last_four":null},"card_number_last_four":"4448","card_number_first_six":"444444","allow_as_fallback":null,"card_expiration":"2027-12-31T23:59:59.000-03:00","bank_account":null,"bank_branch":null,"registry_code":null,"holder_name":"TESTE LB WEBHOOK","id":1326244},"gateway":{"connector":"fake","id":3130},"created_at":"2024-04-10T17:24:26.000-03:00","fraud_detector_id":null,"fraud_detector_status":null,"fraud_detector_score":null,"gateway_response_fields":{"nsu":"C57E1A187116BF22A628CA0FD45EAE3C"},"gateway_transaction_id":"7f6216d1-0345-4afd-b66f-1ff0fd577e63","gateway_authorization":"EC8D2856BAF77143E0A70D452A37BBAD","gateway_response_code":null,"gateway_message":"Transacao aprovada","installments":1,"amount":"382.69","status":"success","transaction_type":"charge","id":14625299},"updated_at":"2024-04-10T17:24:26.000-03:00","created_at":"2024-04-10T17:24:26.000-03:00","print_url":null,"next_attempt":null,"attempt_count":1,"installments":1,"paid_at":"2024-04-10T17:24:26.000-03:00","due_at":"2024-04-10T23:59:59.000-03:00","status":"paid","amount":"382.69","id":12354255}],"bill_items":[{"discount":null,"product_item":{"product":{"code":null,"name":"Ideal Duplo","id":172750},"id":1257960},"product":{"code":null,"name":"Ideal Duplo","id":172750},"pricing_schema":{"created_at":"2024-04-10T17:24:26.000-03:00","pricing_ranges":[],"schema_type":"per_unit","minimum_price":null,"price":"54.67","short_format":"R$ 54,67 / unidade","id":897429},"description":null,"pricing_range_id":null,"quantity":7,"amount":"382.69","id":21079456}],"updated_at":"2024-04-10T17:24:26.000-03:00","created_at":"2024-04-10T17:24:26.000-03:00","url":"https://sandbox-app.vindi.com.br/customer/bills/12775830?token=5b07684b-af3d-4b01-ac95-8e874ab7ba46","due_at":null,"billing_at":null,"seen_at":null,"status":"paid","installments":1,"amount":"382.69","code":null,"id":1}}}}';
 
         RestRequest request = new RestRequest();
         RestResponse response = new RestResponse();
@@ -60,7 +74,7 @@ public class WebHookFaturaPagaUseCaseTest {
         StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
         ganharOportunidade.setStaticResource('GanharOportunidadeResource');
         ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
+        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/apexrest/v1/ganhar-oportunidade/' + opp.Id, ganharOportunidade);
         
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
@@ -68,101 +82,8 @@ public class WebHookFaturaPagaUseCaseTest {
         WebHookController.handleNotification();
         Test.stopTest();
 
-        Log__c log = [SELECT Id, Cotacao__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_FATURA_PAGA];
-        System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Fatura Emitida');
-        System.assert(log.Cotacao__c != null, 'Deveria ter vinculado o log a cotação');
+        Case casoAtualizado = [SELECT Id, Status FROM Case LIMIT 1];
 
-        //Impossível testar. Alteração da fase é feita por integração
-        //opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        //System.assertEquals(OpportunityPickListsValues.FECHADOGANHO, opp.StageName);
-    }
-    
-    @isTest
-    public static void recebimentoWebHookFaturaPagaDeveFinalizarCasoTest() {
-        User u = new User(
-                FirstName = 'TestFN2',
-                LastName = 'TestLN2',
-                Email = 'testsf2@invalid.com',
-                ProfileId = [SELECT id, Name FROM Profile WHERE Name LIKE '%Administrador%' LIMIT 1].Id,
-                Username = 'testsf2vjkf2@invalidtest.com',
-                Title = 'TestTitle',
-                Alias = 'TeA2',
-                TimeZoneSidKey = 'America/Sao_Paulo',
-                LanguageLocaleKey = 'pt_BR',
-                LocaleSidKey = 'pt_BR',
-                EmailEncodingKey = 'UTF-8',
-                //ContactId = c.Id,
-                isActive = true
-            );
-            insert u;
-        
-        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
-        opp.Epoch_Vindi_Fatura__c = '1.637.083.956.628';
-        opp.IdVindiFatura__c = '3821392';
-        opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
-        opp.Bypass_Validacao__c = true;
-        update opp;
-
-		Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Contact contato = TestUtils.criarContato(conta,true);
-        Entitlement direito = TestUtils.criarDireito(true, conta);
-        Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(true, direito);
-		
-		Case caso = TestUtils.criarCaso(false, conta, contato, assunto);
-        caso.status = 'Novo';
-        caso.Id_Fatura_Vindi__c = '3821392';
-        caso.RecordTypeId = [SELECT ID, DeveloperName FROM RecordType WHERE SobjectType = 'Case' AND DeveloperName = 'Cobranca' LIMIT 1].id;
-        caso.OwnerId = u.id;
-        insert caso;
-
-        String payload = '{"event":{"type": "bill_paid","created_at": "2020-08-21T15:54:38.963-03:00","data": {"bill": {"id": 3821392,"code": "1.637.083.956.628","status": "paid","subscription": {"id": 38213922,"code": "1.637.083.956.628","bill_items": [{"amount": "-5.0","quantity": null,"pricing_range_id": null,"description": null,"pricing_schema": null,"product": {"id": 57690,"name": "curso 1","code": null},"discount": {"amount": null}}]}}}}}';
-
-        RestRequest request = new RestRequest();
-        RestResponse response = new RestResponse();
-
-        request.requestUri = '/services/apexrest/montreal/pushwebhook';
-        request.httpMethod = 'POST';
-        request.addHeader('Content-Type', 'application/json');
-        request.requestBody  = Blob.valueOf(payload);
-        RestContext.request = request;
-        RestContext.response = response;
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock token = new StaticResourceCalloutMock();
-        token.setStaticResource('TokenResource');
-        multiStaticMock.addRequestMock('https://test.salesforce.com/services/oauth2/token?grant_type=password&client_id=id&client_secret=secret&username=username&password=password', token);
-
-        StaticResourceCalloutMock ganharOportunidade = new StaticResourceCalloutMock();
-        ganharOportunidade.setStaticResource('GanharOportunidadeResource');
-        ganharOportunidade.setStatusCode(200);
-        multiStaticMock.addRequestMock(Url.getOrgDomainUrl().toExternalForm() + '/services/data/v51.0/sobjects/Opportunity/'+ opp.Id, ganharOportunidade);
-        
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-        WebHookController.handleNotification();
-        Test.stopTest();
-		List<Case> casos = [SELECT ID,Status FROM Case WHERE Status = 'Finalizado'];
-        Log__c log = [SELECT Id, Cotacao__c  FROM Log__c WHERE Tipo__c =: LogTipo.WEBHOOK_FATURA_PAGA];
-        System.assert(log != null, 'Deveria ter gerado um log do tipo WebHook Fatura Emitida');
-     
-        System.assert(casos.size()>0);
-    }
-
-    @isTest
-    public static void cobrirCamposGravadosNoLogTest() {
-
-        String payload = '{"bill": {"id":"444" ,"code": "5351","status": "paid", "installments":"install", "subscription":{"id":"5165", "code":"31"}}}';
-
-        WebHookFaturaPagaUseCase.Data data = (WebHookFaturaPagaUseCase.Data)Json.deserialize(payload, WebHookFaturaPagaUseCase.Data.class);
-
-        System.assert(data.bill != null);
-        System.assert(data.bill.id != null);
-        System.assert(data.bill.code != null);
-        System.assert(data.bill.status != null);
-        System.assert(data.bill.installments != null);
-        System.assert(data.bill.subscription.code != null);
-        System.assert(data.bill.subscription.id != null);
+        Assert.isTrue(casoAtualizado.Status == CasePickListsValues.FINALIZADO);
     }
 }
