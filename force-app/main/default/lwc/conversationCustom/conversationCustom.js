@@ -1,6 +1,6 @@
 import { LightningElement, api, wire, track } from 'lwc';
 import { getRecord, getFieldValue, updateRecord } from 'lightning/uiRecordApi';
-import { getFocusedTabInfo, closeTab } from 'lightning/platformWorkspaceApi';
+import { getFocusedTabInfo, refreshTab } from 'lightning/platformWorkspaceApi';
 import realizarTransferenciaConversa from '@salesforce/apex/TransferirConversaParaBotController.realizarTransferenciaConversa';
 
 // Import message service features required for publishing and the message channel
@@ -97,7 +97,7 @@ export default class ConversationCustom extends LightningElement {
         this.showToastSucesso(msg);
 
         getFocusedTabInfo().then((tabInfo) => {
-            closeTab(tabInfo.tabId);
+            refreshTab(tabInfo.tabId);
         }).catch((error) => {
             console.log(error);
         }).finally(() => {

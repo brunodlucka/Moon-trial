@@ -11254,44 +11254,6 @@ Até logo !!</message>
             <type>Message</type>
         </botSteps>
         <botSteps>
-            <botVariableOperation>
-                <askCollectIfSet>true</askCollectIfSet>
-                <messageDefinition>
-                    <messageDefinitionMappings>
-                        <parameterName>output</parameterName>
-                        <type>Output</type>
-                        <variableName>Nota_do_atendimento</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </messageDefinitionMappings>
-                    <messageDefinitionName>Pergunta_NPS_Atendimento_1</messageDefinitionName>
-                </messageDefinition>
-                <optionalCollect>false</optionalCollect>
-                <type>Collect</type>
-                <variableOperationIdentifier>d9b1bebf-5d22-49e6-acc7-d21f6735f0b9</variableOperationIdentifier>
-            </botVariableOperation>
-            <stepIdentifier>ed670a4a-c858-42e5-b2b3-d5aecc4eea88</stepIdentifier>
-            <type>VariableOperation</type>
-        </botSteps>
-        <botSteps>
-            <botVariableOperation>
-                <askCollectIfSet>true</askCollectIfSet>
-                <messageDefinition>
-                    <messageDefinitionMappings>
-                        <parameterName>output</parameterName>
-                        <type>Output</type>
-                        <variableName>Nota_de_indicacao</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </messageDefinitionMappings>
-                    <messageDefinitionName>Pergunta_NPS_Atendimento_2</messageDefinitionName>
-                </messageDefinition>
-                <optionalCollect>false</optionalCollect>
-                <type>Collect</type>
-                <variableOperationIdentifier>aaf8927c-e117-47e5-bebf-218ba0589441</variableOperationIdentifier>
-            </botVariableOperation>
-            <stepIdentifier>f348e0d2-9157-4ade-86ca-cdb25f34469a</stepIdentifier>
-            <type>VariableOperation</type>
-        </botSteps>
-        <botSteps>
             <botMessages>
                 <message>Obrigada por participar. 😉
 
@@ -11338,7 +11300,7 @@ Até logo!</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>24a3150a-a679-4c4f-9106-9072c3b456e8</variableOperationIdentifier>
+                <variableOperationIdentifier>1439b2f7-bb3a-4465-9405-7367a699bce9</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>481cb1fa-34d9-419b-acc7-f0437d52d8df</stepIdentifier>
             <type>VariableOperation</type>
@@ -11348,7 +11310,7 @@ Até logo!</message>
                 <conversationSystemMessage>
                     <type>EndChat</type>
                 </conversationSystemMessage>
-                <stepIdentifier>51b7884f-fd4f-4aad-99c9-b094b83e5bea</stepIdentifier>
+                <stepIdentifier>1693a424-f582-4d91-94fa-636e9bf47583</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>

@@ -2,11 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Celular__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(
-				LEN(MessagingEndUser.MessagingPlatformKey) = 22, 
-				MID(MessagingEndUser.MessagingPlatformKey, 13, 2)&amp;&quot;9&quot;&amp;RIGHT(MessagingEndUser.MessagingPlatformKey, 8),
-				RIGHT(MessagingEndUser.MessagingPlatformKey, 11)
-				)</formula>
+    <formula>IF
+(
+	LEN(MessagingEndUser.MessagingPlatformKey) = 13,
+	RIGHT(MessagingEndUser.MessagingPlatformKey, 11),
+	MID(MessagingEndUser.MessagingPlatformKey, 3, 2)&amp;&quot;9&quot;&amp;RIGHT(MessagingEndUser.MessagingPlatformKey, 8)
+)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Celular</label>
     <required>false</required>
