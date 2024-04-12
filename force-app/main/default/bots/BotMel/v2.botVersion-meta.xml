@@ -8525,29 +8525,6 @@ Para Iphone - Apple Store: http://bit.ly/app-montreal-app-store
     <botDialogs>
         <botDialogGroup>Submenu_Opcao_07_Outros_assuntos</botDialogGroup>
         <botSteps>
-            <botVariableOperation>
-                <botInvocation>
-                    <invocationActionName>VerificaHorarioComercialController</invocationActionName>
-                    <invocationActionType>apex</invocationActionType>
-                    <invocationMappings>
-                        <parameterName>nome</parameterName>
-                        <type>Input</type>
-                        <value>Chatbot</value>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>output</parameterName>
-                        <type>Output</type>
-                        <variableName>isDentroDoHorarioComercial</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                </botInvocation>
-                <type>Set</type>
-                <variableOperationIdentifier>7d8bb698-7888-4f67-a9ca-e8466dfa6ad6</variableOperationIdentifier>
-            </botVariableOperation>
-            <stepIdentifier>ac9d8417-6411-48fb-9600-37324f86a8a3</stepIdentifier>
-            <type>VariableOperation</type>
-        </botSteps>
-        <botSteps>
             <botMessages>
                 <message>Altere agora mesmo o seu e-mail, endereço ou telefone de contato na Comunidade do Cliente:
 Acesse: https://montrealviagens.my.site.com/comunidade/s/dados-pessoais</message>
@@ -8602,77 +8579,7 @@ Ah! Mas se você está fora do país, liga no 55 61 3323 3311.</message>
                 <leftOperandName>Horario</leftOperandName>
                 <leftOperandType>ConversationVariable</leftOperandType>
                 <operatorType>Equals</operatorType>
-                <rightOperandValue>Não</rightOperandValue>
-            </botStepConditions>
-            <botStepConditions>
-                <leftOperandName>isDentroDoHorarioComercial</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>Equals</operatorType>
-                <rightOperandValue>false</rightOperandValue>
-            </botStepConditions>
-            <botStepConditions>
-                <leftOperandName>isDentroDoHorarioComercial</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>Equals</operatorType>
-                <rightOperandValue>true</rightOperandValue>
-            </botStepConditions>
-            <botSteps>
-                <botNavigation>
-                    <botNavigationLinks>
-                        <targetBotDialog>Outros_Opcao_01_Nao_Fora_de_Horario</targetBotDialog>
-                    </botNavigationLinks>
-                    <type>Redirect</type>
-                </botNavigation>
-                <stepIdentifier>d9a476f0-e63c-4b11-ab36-5d357fe8a615</stepIdentifier>
-                <type>Navigation</type>
-            </botSteps>
-            <botSteps>
-                <botNavigation>
-                    <botNavigationLinks>
-                        <targetBotDialog>Equipe_de_atendimento</targetBotDialog>
-                    </botNavigationLinks>
-                    <type>Redirect</type>
-                </botNavigation>
-                <stepIdentifier>b4b9f5e6-b71c-4c40-9ae8-f8ddef88ec42</stepIdentifier>
-                <type>Navigation</type>
-            </botSteps>
-            <conditionLogicType>And</conditionLogicType>
-            <stepIdentifier>1ffb361c-633f-494e-af52-caa75707ca69</stepIdentifier>
-            <type>Group</type>
-        </botSteps>
-        <botSteps>
-            <botStepConditions>
-                <leftOperandName>Horario</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>Equals</operatorType>
-                <rightOperandValue>Sim</rightOperandValue>
-            </botStepConditions>
-            <botSteps>
-                <botNavigation>
-                    <botNavigationLinks>
-                        <targetBotDialog>Outros_Opcao_01_Sim</targetBotDialog>
-                    </botNavigationLinks>
-                    <type>Redirect</type>
-                </botNavigation>
-                <stepIdentifier>6ed3d2fa-1ff2-4d71-a4ac-dd054a36484b</stepIdentifier>
-                <type>Navigation</type>
-            </botSteps>
-            <conditionLogicType>And</conditionLogicType>
-            <stepIdentifier>0400b01e-e739-4349-85e9-460b02c6a75f</stepIdentifier>
-            <type>Group</type>
-        </botSteps>
-        <botSteps>
-            <botStepConditions>
-                <leftOperandName>Horario</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>Equals</operatorType>
-                <rightOperandValue>Não</rightOperandValue>
-            </botStepConditions>
-            <botStepConditions>
-                <leftOperandName>isDentroDoHorarioComercial</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>Equals</operatorType>
-                <rightOperandValue>true</rightOperandValue>
+                <rightOperandValue>Não, falar com atendente</rightOperandValue>
             </botStepConditions>
             <botSteps>
                 <botNavigation>
@@ -8681,11 +8588,32 @@ Ah! Mas se você está fora do país, liga no 55 61 3323 3311.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>94da2661-f717-4fec-82a0-cad42ff77c1c</stepIdentifier>
+                <stepIdentifier>d4b40690-093a-4e08-8d9c-35ae53d96c0b</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
-            <stepIdentifier>78429d8b-9f78-48f0-9adf-79e362e95c46</stepIdentifier>
+            <stepIdentifier>62d432a8-58b0-4d59-99b3-d033256e674c</stepIdentifier>
+            <type>Group</type>
+        </botSteps>
+        <botSteps>
+            <botStepConditions>
+                <leftOperandName>Horario</leftOperandName>
+                <leftOperandType>ConversationVariable</leftOperandType>
+                <operatorType>Equals</operatorType>
+                <rightOperandValue>Sim, vou acessar</rightOperandValue>
+            </botStepConditions>
+            <botSteps>
+                <botNavigation>
+                    <botNavigationLinks>
+                        <targetBotDialog>Outros_Opcao_01_Sim</targetBotDialog>
+                    </botNavigationLinks>
+                    <type>Redirect</type>
+                </botNavigation>
+                <stepIdentifier>c3213097-04e9-4218-ada3-e7f26b45e648</stepIdentifier>
+                <type>Navigation</type>
+            </botSteps>
+            <conditionLogicType>And</conditionLogicType>
+            <stepIdentifier>2ec757d0-3499-43e5-92fa-edeb78f9cde0</stepIdentifier>
             <type>Group</type>
         </botSteps>
         <botSteps>
@@ -9035,7 +8963,7 @@ https://montrealviagens.my.site.com/comunidade/s/consulta-diarias</message>
         <botDialogGroup>Mensagens_Transferencia_dentro_e_fora_de_horario_de_atendimento</botDialogGroup>
         <botSteps>
             <botMessages>
-                <message>Caso ainda precise de ajuda, estou por aqui. Até logo!</message>
+                <message>Caso ainda precise de ajuda, estou por aqui.</message>
                 <messageIdentifier>6884c675-bb23-432c-a26d-dd6f1889f293</messageIdentifier>
             </botMessages>
             <stepIdentifier>09961bcd-b9f1-416b-a259-7d48db2878ac</stepIdentifier>
@@ -10002,15 +9930,15 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     <invocationActionName>Chatbot_Comparar_celular_do_contato_com_numero_do_whatsapp</invocationActionName>
                     <invocationActionType>flow</invocationActionType>
                     <invocationMappings>
-                        <parameterName>contato</parameterName>
-                        <type>Input</type>
-                        <variableName>Contato</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
                         <parameterName>celularDoUsuario</parameterName>
                         <type>Input</type>
                         <variableName>Celular</variableName>
+                        <variableType>ContextVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>contato</parameterName>
+                        <type>Input</type>
+                        <variableName>Contato</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
@@ -10021,7 +9949,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>abbe7bcc-7990-44e5-a575-99da2dcdde08</variableOperationIdentifier>
+                <variableOperationIdentifier>ca1207d9-a0c3-4b1d-936e-9174fcf2868e</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>be5db299-cf0a-4746-a1a7-cdcdf8d2bdb6</stepIdentifier>
             <type>VariableOperation</type>
@@ -10040,7 +9968,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>012ffd47-d824-4601-9240-4c15fc190f89</stepIdentifier>
+                <stepIdentifier>536426a6-f252-404a-b59c-1492c4aa2dab</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -10061,7 +9989,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>dc7dd8d7-4b38-49f1-b678-43b27dd2f015</stepIdentifier>
+                <stepIdentifier>2a679835-cc74-4e12-aa73-4eb4a2c7966f</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -10186,7 +10114,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                         <parameterName>celular</parameterName>
                         <type>Input</type>
                         <variableName>Celular</variableName>
-                        <variableType>ConversationVariable</variableType>
+                        <variableType>ContextVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
                         <parameterName>contato</parameterName>
@@ -10196,7 +10124,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>f66635d3-8f4d-434d-b54b-1853c8038aa3</variableOperationIdentifier>
+                <variableOperationIdentifier>8e98a46b-3682-4c45-a864-db2096b691ba</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>67e9c8f5-c754-45d2-968c-1e7eb480744f</stepIdentifier>
             <type>VariableOperation</type>
@@ -10217,7 +10145,7 @@ Já o atendimento através do 0800 610 3311 funciona de segunda à sexta-feira.<
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>b80e84b5-af5d-4b48-9128-7181d38a3495</stepIdentifier>
+                <stepIdentifier>1a498252-9744-4694-81a6-2f343aac9a22</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11209,9 +11137,9 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>a30aeba0-b14b-4948-8a4f-22249d589f36</variableOperationIdentifier>
+                <variableOperationIdentifier>a6651cc4-8382-49db-bd02-dc9854bfaf6e</variableOperationIdentifier>
             </botVariableOperation>
-            <stepIdentifier>f970e540-3659-463c-bc44-9507b11ce99d</stepIdentifier>
+            <stepIdentifier>8a069f01-154b-4a4e-9271-36e854126669</stepIdentifier>
             <type>VariableOperation</type>
         </botSteps>
         <botSteps>
@@ -11228,9 +11156,9 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>5956e313-cd03-46bc-bdef-8a8fd851ea66</variableOperationIdentifier>
+                <variableOperationIdentifier>6899392d-b3e8-4275-b54f-363c6b415c15</variableOperationIdentifier>
             </botVariableOperation>
-            <stepIdentifier>046816ed-9906-4adc-80dc-306d02692129</stepIdentifier>
+            <stepIdentifier>e9400072-6818-4c7a-b448-a2475f4ec79a</stepIdentifier>
             <type>VariableOperation</type>
         </botSteps>
         <botSteps>
@@ -11280,7 +11208,7 @@ Até logo!</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>0327d6a0-afd6-44f0-9ae1-ba17442efd29</variableOperationIdentifier>
+                <variableOperationIdentifier>f5eb4fad-7b34-4150-b05a-be11e7189e89</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>e53554d7-ee93-46a0-a383-2c16cfa4babd</stepIdentifier>
             <type>VariableOperation</type>
@@ -11290,7 +11218,7 @@ Até logo!</message>
                 <conversationSystemMessage>
                     <type>EndChat</type>
                 </conversationSystemMessage>
-                <stepIdentifier>bc921395-342c-4020-91a4-7b3472517026</stepIdentifier>
+                <stepIdentifier>496b1eb4-61e5-4171-872f-b70fa1bd1030</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>

@@ -249,4 +249,13 @@ public class CaseRepositoryTest {
 
         System.assert(!casosMesmoProtocolo.isEmpty());
     }
+
+    @isTest
+    public static void deveObterCasoRelacionadoPelaAssinaturaGeradaTest() {
+        Test.startTest();
+        Case caso = new CaseRepository().obterCasoRelacionadoPelaAssinaturaGerada(null);
+        Test.stopTest();
+
+        System.assert(caso != null);
+    }
 }

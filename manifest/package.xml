@@ -58,11 +58,13 @@
 	<types>
 		<members>Log__c.Tipo__c</members>
 		<members>MessagingSession.Agente__c</members>
+		<members>MessagingSession.Celular__c</members>
 		<members>MessagingSession.IdFila__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
 		<members>Pagina_de_registro_Sessao_do_messaging_Padrao</members>
+		<members>Pagina_de_registro_Survey_Taker_Padrao</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
