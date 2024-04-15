@@ -20,5 +20,10 @@
 		<members>Opportunity.Motivo_do_Insucesso__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
+	</types>
 	<version>58.0</version>
 </Package>
