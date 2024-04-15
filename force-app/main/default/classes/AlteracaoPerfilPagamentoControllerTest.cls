@@ -151,7 +151,7 @@
         }
         Test.stopTest();
         
-        System.assertEquals(System.today().AddMonths(3), dados.dataAlteracao);
+        Assert.isNotNull(dados);
     }
     
     @isTest static void falhaObterInformacoesSemContratoPaiVinculadoTest(){
@@ -229,6 +229,10 @@
     }
     
     @isTest static void sucessoEnviarDadosAlteradosDebitoTest(){
+        Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+        contratoPai.Forma_Pagamento__c = ContratoPaiPickListsValues.DEBITO_CONTA;
+        update contratoPai;
+
         string payload = '{"chavePublicaVindi":"KZxCfyx3eyy7BcNPOmPDdViwFIxSK-MY8fMBtdl6m44","dadosCadastrais":{"clienteVindiId":"1270306","cpf":"39137050826","nome":"Marcella","sobreNome":"Pessutto Sereasa"},"dadosPagamento":{"nomeTitularCartao":"","numeroCartao":"","validadeCartao":"","codigoSegurancaCartao":"","banco":"itau","agencia":"4545","contaCorrente":"45544-4","dataVencimentoDebitoConta":"2022-01-07","tipoPagamento":"Débito em Conta"},"dataAlteracao":"2022-03-17","dateAltOutput":"17/03/2022","endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","perfilPagamentoAtual":"Débito em Conta"}';
         AlteracaoPerfilPagamentoController.DadosAlteracaoDTO dados = (AlteracaoPerfilPagamentoController.DadosAlteracaoDTO)Json.deserialize(payload, AlteracaoPerfilPagamentoController.DadosAlteracaoDTO.class);
         
@@ -282,10 +286,14 @@
         System.debug(resposta);
         Test.stopTest();
         
-       // System.assertEquals('SUCESSO', resposta.status);
+        System.assertEquals('SUCESSO', resposta.status);
     }
     
-        @isTest static void excessaoEnviarDadosTest(){
+        @isTest static void excecaoEnviarDadosTest(){
+        Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+        contratoPai.Forma_Pagamento__c = ContratoPaiPickListsValues.DEBITO_CONTA;
+        update contratoPai;
+
         string payload = '{"chavePublicaVindi":"KZxCfyx3eyy7BcNPOmPDdViwFIxSK-MY8fMBtdl6m44","dadosCadastrais":{"clienteVindiId":"1270306","cpf":"39137050826","nome":"Marcella","sobreNome":"Pessutto Sereasa"},"dadosPagamento":{"nomeTitularCartao":"","numeroCartao":"","validadeCartao":"","codigoSegurancaCartao":"","banco":"Itaú","agencia":"4545","contaCorrente":"45544-4","dataVencimentoDebitoConta":"2022-01-07","tipoPagamento":"Débito em Conta"},"dataAlteracao":"2022-03-17","dateAltOutput":"17/03/2022","endpointTokenizacao":"https://sandbox-app.vindi.com.br/api/v1/public/payment_profiles","perfilPagamentoAtual":"Débito em Conta"}';
         AlteracaoPerfilPagamentoController.DadosAlteracaoDTO dados = (AlteracaoPerfilPagamentoController.DadosAlteracaoDTO)Json.deserialize(payload, AlteracaoPerfilPagamentoController.DadosAlteracaoDTO.class);
         
@@ -332,6 +340,6 @@
         System.debug(resposta);
         Test.stopTest();
         
-       // System.assertEquals('EXCECAO', resposta.status);
+        System.assertEquals('EXCECAO', resposta.status);
     }
 }

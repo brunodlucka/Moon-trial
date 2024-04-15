@@ -23,12 +23,21 @@ public class GerarParcelaSAPUseCase {
     SBQQ__Subscription__c assinatura;
     String categoriaSap;
 
+    private Boolean checarSeExisteParcelaCriada = false;
+
     public GerarParcelaSAPUseCase(Account conta, List<SBQQ__QuoteLine__c> linhas, Contract contrato, Log log, TokenSap token) {
         this.conta = conta;
         this.linhas = linhas;
         this.contrato = contrato;
         this.log = log;
         this.parcelaSAPCallout = new ParcelaSAPCallout(log, token);
+    }
+
+    public GerarParcelaSAPUseCase habilitarConsultaDeParcelaCriada() {
+
+        checarSeExisteParcelaCriada = true;
+
+        return this;
     }
 
     public void iniciar() {
@@ -38,8 +47,11 @@ public class GerarParcelaSAPUseCase {
 
                 if(!linhaDeRecorrencia(linha)) 
                     continue;
+                    parcela = montarParcelaParaQuoteLine(linha, conta, contrato);
 
-                    parcela = this.parcelaSAPCallout.criarParcela(montarParcelaParaQuoteLine(linha, conta, contrato));
+                if(!verificarSeParcelaJaExiste(parcela)) {
+                    parcela = this.parcelaSAPCallout.criarParcela(parcela);
+                }
 
                 System.debug('Parcela' +  parcela);
                 if(parcela.criada()){
@@ -53,12 +65,49 @@ public class GerarParcelaSAPUseCase {
         }
     }
 
-    private void vincularLogsAoCaso(Case casoCancelamento) {
-        for(Log__c log : this.log.logs) {
-            if(log.Tipo__c == LogTipo.INTEGRACAO_PARCELA_SAP) {
-                log.Caso__c = casoCancelamento.Id;
+    private Boolean verificarSeParcelaJaExiste(ParcelaSAPCallout.Parcela parcela) {
+
+        if(checarSeExisteParcelaCriada) {
+
+            String filter = 'CardCode eq \'' + parcela.CardCode + '\' and NumAtCard eq \'' + parcela.NumAtCard + '\'';
+            String selectProperties = 'DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines';
+
+            List<ParcelaSAPCallout.Parcela> parcelas = parcelaSAPCallout.recuperarParcelas(filter, selectProperties);
+
+            if(parcelas.size() == 0) return false; // garante que nenhuma foi encontrada.
+
+            ParcelaSAPCallout.Parcela parcelaEncontrada = null;
+            if(parcelas.size() == 1) parcelaEncontrada = parcelas.get(0); // garante que a primeira é a encontrada
+
+            else { // garantir que pega a parcela quando for comprado mais de um produto no mesmo contrato
+                ParcelaSAPCallout.ItemParcela currentDocumentLine = parcela.DocumentLines.get(0);
+                for (ParcelaSAPCallout.Parcela invoice : parcelas) {
+                    
+                    for (ParcelaSAPCallout.ItemParcela documentLine : invoice.DocumentLines) {
+                    
+                        if(documentLine.U_Category == currentDocumentLine.U_Category 
+                        && documentLine.UnitPrice == currentDocumentLine.UnitPrice)
+                            {
+                                parcelaEncontrada = invoice;
+                                break;
+                            }
+                    }
+                }
+
+            }
+
+            // se objeto for nulo quer dizer que nenhuma das parcelas encontradas corresponde a compra!
+            if(parcelaEncontrada != null) {
+
+                parcela.DocEntry = parcelaEncontrada.DocEntry;
+                parcela.DocNum = parcelaEncontrada.DocNum;
+                parcela.TransNum = parcelaEncontrada.TransNum;
+
+                return true;
             }
         }
+
+        return false;
     }
 
     private ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
@@ -86,7 +135,7 @@ public class GerarParcelaSAPUseCase {
         ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
         item.ItemCode = ITEMCODE;
         item.Quantity = 1;
-        item.UnitPrice = linha.SBQQ__NetTotal__c;
+        item.UnitPrice = obterUnitPrice(linha);
         item.Usage = USAGE;
         item.AgreementNo = contrato.ID_Assinatura_SAP__c;
         item.AgreementRowNumber = UM;
@@ -106,4 +155,14 @@ public class GerarParcelaSAPUseCase {
         return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
     }
 
+    private Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
+        switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
+            when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                return linha.SBQQ__NetTotal__c;
+            }
+            when else {		  
+                return linha.SBQQ__ListTotal__c;
+            }
+        }
+    }
 }

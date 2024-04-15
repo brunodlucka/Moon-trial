@@ -93,6 +93,16 @@ public class GerarParcelaSAPSchedulerTest {
     mockParcela.setStaticResource('PostParcelaSAPResource');
     multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
 
+    
+    GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+    //consulta sem resultado;
+    Account conta = TestUtils.obterPrimeiraContaEncontrada();
+    Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+
+    String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+    
+    multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
     Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
     SBQQ__QuoteLine__c linha = obterLinhaDeCotacao();

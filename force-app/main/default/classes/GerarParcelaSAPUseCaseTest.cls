@@ -106,5 +106,286 @@ public class GerarParcelaSAPUseCaseTest {
         System.assertEquals('4319244', linhaComParcela[0].DocNum__c);
         System.assertEquals('7245385', linhaComParcela[0].TransNum__c);
     }
-   
+
+    @isTest
+    static void deveHabilitarConsultaDeParcelasAntesDeCriar() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+        //consulta sem resultado;
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token)
+        .habilitarConsultaDeParcelaCriada()
+        .iniciar();
+        update linhas;
+        Test.stopTest();
+        
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
+        System.debug('linhaComParcela: ' + linhaComParcela);
+        System.assertEquals('5015660', linhaComParcela[0].DocEntry__c);
+        System.assertEquals('4319244', linhaComParcela[0].DocNum__c);
+        System.assertEquals('7245385', linhaComParcela[0].TransNum__c);
+
+        System.assertEquals(1, getInvoicesHttpCalloutMock.RequestCount);
+    }
+
+    @isTest
+    static void deveSomenteAtualizarOCampoDalinhaQuandoUmRetornoForEncontrado() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+
+        ParcelaSAPCallout.Parcela parcelaEncontradaNaConsulta = montarParcelaParaQuoteLine(linhas.get(0), conta, contrato);
+
+        parcelaEncontradaNaConsulta.DocEntry = '5015658';
+        parcelaEncontradaNaConsulta.DocNum = '4319242'; 
+        parcelaEncontradaNaConsulta.TransNum = '7245383'; 
+        
+        getInvoicesHttpCalloutMock.addItemResult(parcelaEncontradaNaConsulta);
+
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token)
+        .habilitarConsultaDeParcelaCriada()
+        .iniciar();
+        update linhas;
+        Test.stopTest();
+        
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
+        System.debug('linhaComParcela: ' + linhaComParcela);
+        System.assertEquals(parcelaEncontradaNaConsulta.DocEntry, linhaComParcela[0].DocEntry__c);
+        System.assertEquals(parcelaEncontradaNaConsulta.DocNum, linhaComParcela[0].DocNum__c);
+        System.assertEquals(parcelaEncontradaNaConsulta.TransNum, linhaComParcela[0].TransNum__c);
+
+        System.assertEquals(1, getInvoicesHttpCalloutMock.RequestCount);
+    }
+
+    @isTest
+    static void deveSomenteAtualizarOCampoDalinhaQuandoMaisDeUmRetornoForEncontrado() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock();
+
+        ParcelaSAPCallout.Parcela outraParcelaDentroDoMesmoContrato = montarParcelaParaQuoteLine(linhas.get(0), conta, contrato);
+
+        outraParcelaDentroDoMesmoContrato.DocEntry = '5015657';
+        outraParcelaDentroDoMesmoContrato.DocNum = '4319241'; 
+        outraParcelaDentroDoMesmoContrato.TransNum = '7245382'; 
+
+        outraParcelaDentroDoMesmoContrato.DocumentLines[0].U_Category = '18';
+        outraParcelaDentroDoMesmoContrato.DocumentLines[0].UnitPrice = outraParcelaDentroDoMesmoContrato.DocumentLines[0].UnitPrice + 150;
+       
+        getInvoicesHttpCalloutMock.addItemResult(outraParcelaDentroDoMesmoContrato);
+
+        ParcelaSAPCallout.Parcela parcelaQueDeveSerRelacionada = montarParcelaParaQuoteLine(linhas.get(0), conta, contrato);
+
+        parcelaQueDeveSerRelacionada.DocEntry = '5015658';
+        parcelaQueDeveSerRelacionada.DocNum = '4319242'; 
+        parcelaQueDeveSerRelacionada.TransNum = '7245383'; 
+        
+        getInvoicesHttpCalloutMock.addItemResult(parcelaQueDeveSerRelacionada);
+
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token)
+        .habilitarConsultaDeParcelaCriada()
+        .iniciar();
+        update linhas;
+        Test.stopTest();
+        
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
+        System.debug('linhaComParcela: ' + linhaComParcela);
+        System.assertEquals(parcelaQueDeveSerRelacionada.DocEntry, linhaComParcela[0].DocEntry__c);
+        System.assertEquals(parcelaQueDeveSerRelacionada.DocNum, linhaComParcela[0].DocNum__c);
+        System.assertEquals(parcelaQueDeveSerRelacionada.TransNum, linhaComParcela[0].TransNum__c);
+
+        System.assertEquals(1, getInvoicesHttpCalloutMock.RequestCount);
+    }
+
+    
+    @isTest
+    static void naoDeveAtualizarCamposDaIntegracaoSeHouverErroNaConsultaDeParcelasNoSAP() {
+        Log log = new Log();
+        TokenSAP token = new TokenSAP(log);
+        
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        conta.Id_Assinatura_Vindi__c = '655103';
+        update conta;
+        List<SBQQ__QuoteLine__c> linhas =  TestUtils.obterQuoteLinesEncontradas();
+        Contract contrato = TestUtils.obterPrimeiroContratoEncontrado();
+        contrato.ID_Assinatura_SAP__c = '621703';
+        contrato.Data_do_ultimo_vencimento__c = Date.today();
+        update contrato;
+        
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
+        mockLogin.setStaticResource('LoginSapSucesso');
+        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
+
+        GetSAPInvoicesHttpCalloutMock getInvoicesHttpCalloutMock = new GetSAPInvoicesHttpCalloutMock()
+        .changeStatusCodeResponse(500);
+        //consulta sem resultado;
+        String urlConsulta = GetSAPInvoicesHttpCalloutMock.createAStaticUrlForInvoices('$filter=CardCode eq \''+ conta.Id_SAP__c +'\' and NumAtCard eq \'' + contrato.ContractNumber + '\'&$select=DocEntry,DocNum,TransNum,DocDate,DocDueDate,DocumentLines');
+        multiStaticMock.addRequestMock(urlConsulta, getInvoicesHttpCalloutMock);
+
+        StaticResourceCalloutMock mockParcela = new StaticResourceCalloutMock();
+
+        mockParcela.setStaticResource('PostParcelaSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/Invoices', mockParcela);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        new GerarParcelaSAPUseCase(conta, linhas, contrato, log, token)
+        .habilitarConsultaDeParcelaCriada()
+        .iniciar();
+        update linhas;
+        Test.stopTest();
+        
+        List<SBQQ__QuoteLine__c> linhaComParcela = [SELECT ID, DocEntry__c, DocNum__c, TransNum__c FROM SBQQ__QuoteLine__c];
+        System.debug('linhaComParcela: ' + linhaComParcela);
+        Assert.isNull(linhaComParcela[0].DocEntry__c);
+        Assert.isNull(linhaComParcela[0].DocNum__c);
+        Assert.isNull(linhaComParcela[0].TransNum__c);
+
+        Assert.isTrue(getInvoicesHttpCalloutMock.RequestCount > 0);
+    }
+
+    private static final String UM = '1';
+    private static final String DOC_TYPE = 'I';
+    private static final String SEQUENCECODE = '-2';
+    private static final String ITEMCODE = '000000';
+    private static final String USAGE = '22';
+    private static final String COSTING_CODE = '11212200';
+    // recortado de GerarParcelaSAPUseCase para facilitar a criação do teste
+    private static ParcelaSAPCallout.Parcela montarParcelaParaQuoteLine(SBQQ__QuoteLine__c linha, Account conta, Contract contrato) {
+        ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+        parcela.CardCode = conta.Id_SAP__c;
+        parcela.BPL_IDAssignedToInvoice = UM;
+        parcela.DocType = DOC_TYPE;
+
+        Set<Id> linhaDeCotacaoId = new Set<Id>();
+        linhaDeCotacaoId.add(linha.Id);
+        List<SBQQ__Subscription__c> assinaturas = new SubscriptionRepository().obterPorLinhasDeCotacao(linhaDeCotacaoId);
+        parcela.DocDate = !assinaturas.isEmpty() ? String.valueOf(assinaturas[0].CreatedDate) : null;
+
+        parcela.DocDueDate = String.valueOf(contrato.Data_do_ultimo_vencimento__c); 
+        parcela.NumAtCard = contrato.ContractNumber;
+        parcela.SequenceCode = SEQUENCECODE;
+        parcela.SequenceSerial = conta.Id_Assinatura_Vindi__c;// Depende se o cancelamento é debito ou crédito
+        parcela.Comments = montarComentario(contrato.ContractNumber, contrato.StartDate, contrato.endDate);
+        parcela.ControlAccount = String.valueOf(linha.SBQQ__Product__r.Control_Account__c);
+
+        ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
+        taxExtension.MainUsage = USAGE;
+        parcela.TaxExtension = taxExtension;        
+
+        ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
+        item.ItemCode = ITEMCODE;
+        item.Quantity = 1;
+        item.UnitPrice = obterUnitPrice(linha);
+        item.Usage = USAGE;
+        item.AgreementNo = contrato.ID_Assinatura_SAP__c;
+        item.AgreementRowNumber = UM;
+        item.U_Category = linha.SBQQ__Product__r.Categoria_SAP__c;
+        item.U_TypeId = UM;
+        item.CostingCode = COSTING_CODE;
+        parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela>{item};
+
+        return parcela;
+    }
+
+    private static String montarComentario(String numeroContrato, Date startDate, Date endDate) {
+        return 'Contrato filho ' +  numeroContrato + '. Validade de ' + startDate.format() + ' à ' + endDate.format();
+    }
+
+    private static Decimal obterUnitPrice(SBQQ__QuoteLine__c linha) {
+        switch on linha.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c {
+            when 'Adesão', 'Adição de Diárias', 'Renovação', 'Reativação' {		
+                return linha.SBQQ__NetTotal__c;
+            }
+            when else {		  
+                return linha.SBQQ__ListTotal__c;
+            }
+        }
+    }
+
 }
