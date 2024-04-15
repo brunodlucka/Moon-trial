@@ -1267,6 +1267,7 @@ public without sharing class TestUtils {
         return [SELECT  Id, 
                         StageName,
                         AccountId,
+                        Account.Id_Vindi__c,
                         Account.Id_Assinatura_Vindi__c,
                         IdVindiPerfilPagamento__c,
                         CiclosDePagamento__c,

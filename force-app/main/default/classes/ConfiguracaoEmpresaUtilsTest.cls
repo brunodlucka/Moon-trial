@@ -38,7 +38,8 @@ public class ConfiguracaoEmpresaUtilsTest {
             'ISOCountry' => 'BRA',
             'CodigoOptanteBradesco' => '271187',
             'DiasParaConsultaBoleto' => '30',
-            'ConsultaHorasCompensacaoBancaria' => '48'
+            'ConsultaHorasCompensacaoBancaria' => '48',
+            'DiasOportunidadePendente' => '5'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -98,5 +99,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(1, ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas());
         System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
         System.assertNotEquals(null, ConfiguracaoEmpresaUtils.obterConfigEmpresaCodigoOptanteBradesco());
+        System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
+        System.assertEquals(5, ConfiguracaoEmpresaUtils.obterDiasOportunidadePendente());
     }
 }

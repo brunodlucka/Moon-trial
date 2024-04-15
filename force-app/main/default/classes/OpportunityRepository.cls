@@ -197,4 +197,18 @@ public class OpportunityRepository extends AbstractRepository {
                 AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
                 LIMIT 1];
     }
+
+    public List<Opportunity> buscarOportunidadesInativasParaPerdaAutomatica() {
+        return [SELECT Id, 
+                        Name, 
+                        StageName, 
+                        AccountId, 
+                        Account.Id_Vindi__c, 
+                        Motivo_do_Insucesso__c
+                FROM Opportunity 
+                WHERE LastStageChangeInDays >=: ConfiguracaoEmpresaUtils.obterDiasOportunidadePendente()
+                AND Tipo_de_Pendencia__c =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.PENDENTE];
+    }
 }

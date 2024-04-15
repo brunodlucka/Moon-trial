@@ -59,6 +59,7 @@ public class OpportunityPickListsValues {
     //Motivo do Insucesso
     public static final String CANCELAMENTO_CONTRATO_FILHO = 'Cancelamento do contrato filho';
     public static final String FALHA_PROCESSO_UPGRADE = 'Falha no processo de upgrade do plano';
+    public static final String NAO_PAGAMENTO_PRIMEIRA_PARCELA = 'Não pagamento da primeira parcela';
     //Motivo do Insucesso
 
     //Recorrencia

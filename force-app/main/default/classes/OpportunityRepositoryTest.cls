@@ -19,6 +19,11 @@ public class OpportunityRepositoryTest {
         oportunidade.AccountId = conta.Id;
         oportunidade.SBQQ__RenewedContract__c = contrato.Id;
         insert oportunidade;
+
+        Empresa__c param = new Empresa__c();
+        param.Name = 'DiasOportunidadePendente';
+        param.Valor__c = '1';
+        insert param;
     }
 
     @isTest 
@@ -209,4 +214,12 @@ public class OpportunityRepositoryTest {
         return [SELECT ID FROM SBQQ__Subscription__c LIMIT 1].get(0);
     }
 
+    @isTest
+    static void obterOportunidadePendenteTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadesInativasParaPerdaAutomatica();
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());
+    }
 }

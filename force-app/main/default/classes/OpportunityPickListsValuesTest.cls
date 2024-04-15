@@ -38,5 +38,6 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Mensal', OpportunityPickListsValues.MENSAL);
         System.assertEquals('BB Realiza', OpportunityPickListsValues.BB_REALIZA);
         System.assertEquals('Anual - BB Realiza', OpportunityPickListsValues.ANUAL_BB_REALIZA);
+        System.assertEquals('Não pagamento da primeira parcela', OpportunityPickListsValues.NAO_PAGAMENTO_PRIMEIRA_PARCELA);
     }
 }

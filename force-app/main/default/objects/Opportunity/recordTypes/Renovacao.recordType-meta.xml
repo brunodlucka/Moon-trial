@@ -49,6 +49,65 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Motivo_do_Insucesso__c</picklist>
+        <values>
+            <fullName>Achou caro</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelamento do contrato filho</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cliente cancelado</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Desistência da compra</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Esta oportunidade foi perdida em decorrência da criação de uma oportunidade pelo site%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Falha no processo de upgrade do plano</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inadimplência</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Limpeza de pipeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não pagamento da primeira parcela</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Não possui forma de pagamento válida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recusado pelo Analista de Crédito</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sem sucesso na sequência de contatos</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Type</picklist>
         <values>
             <fullName>Existing Business</fullName>
@@ -59,51 +118,4 @@
             <default>false</default>
         </values>
     </picklistValues>
-    <picklistValues>
-        <picklist>Motivo_do_Insucesso__c</picklist>
-        <values>
-            <fullName>Não gostou do conceito de Clube de Hospedagem</fullName>
-            <default>false</default>
-        </values>        
-        <values>
-            <fullName>Achou caro</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Sem sucesso na sequência de contatos</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Não possui forma de pagamento válida</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Desistência da compra</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Esta oportunidade foi perdida em decorrência da criação de uma oportunidade pelo site.</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Recusado pelo Analista de Crédito</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Cancelamento do contrato filho</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Inadimplência</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</fullName>
-            <default>false</default>
-        </values>   
-        <values>
-            <fullName>Falha no processo de upgrade do plano</fullName>
-            <default>false</default>
-        </values>                                                                                   
-    </picklistValues>      
 </RecordType>
