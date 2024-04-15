@@ -43,6 +43,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
     private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
     private static final String CODIGO_OPTANTE_BRADESCO = 'CodigoOptanteBradesco';
+    private static final String DIAS_OPORTUNIDADE_PENDENTE = 'DiasOportunidadePendente';
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -218,5 +219,9 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Empresa__c obterConfigEmpresaCodigoOptanteBradesco() {
         return Empresa__c.getInstance(CODIGO_OPTANTE_BRADESCO);
+    }
+
+    public static Integer obterDiasOportunidadePendente() {
+        return Integer.valueOf(Empresa__c.getInstance(DIAS_OPORTUNIDADE_PENDENTE)?.Valor__c);
     }
 }
