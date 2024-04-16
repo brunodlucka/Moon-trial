@@ -1,29 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ConfiguracaoEmpresaUtils</members>
-		<members>ConfiguracaoEmpresaUtilsTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>PerderOportunidadePendenteBatch</members>
-		<members>PerderOportunidadePendenteBatchTest</members>
-		<members>PerderOportunidadePendenteJob</members>
-		<members>PerderOportunidadePendenteJobTest</members>
-		<members>PerderOportunidadePendenteUseCase</members>
-		<members>PerderOportunidadePendenteUseCaseTest</members>
-		<members>TestUtils</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Opportunity.Motivo_do_Insucesso__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
+		<members>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</members>
+		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
+		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
