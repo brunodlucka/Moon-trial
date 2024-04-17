@@ -4,5 +4,13 @@
     "**/bower_components": true,
     "**/.sfdx": true
   },
-  "salesforcedx-vscode-core.show-cli-success-msg": false
+"salesforcedx-vscode-core.show-cli-success-msg": false,
+"salesforce.einsteinForDevelopers.enable": false,
+"salesforce.einsteinForDevelopers.enableAutocompletions": false,
+"salesforce.einsteinForDevelopers.enableAutocompletionsByFileType": {
+    "apex": false,
+    "javascript": true,
+    "css": true,
+    "html": true
+}
 }

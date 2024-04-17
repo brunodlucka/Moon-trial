@@ -66,9 +66,12 @@ public class OpportunityRepositoryTest {
     @isTest 
     static void obterPorContaETiposTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        List<String> tipos = new List<String>();
-        tipos.add(OpportunityPickListsValues.ADESAO);
-        List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, tipos);
+        
+        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        op.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
+        update op;
+
+        List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, new List<String> { OpportunityPickListsValues.ADESAO });
         System.assertEquals(1, listaOpt.size());
     }
 
