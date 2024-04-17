@@ -8,9 +8,8 @@ public class DeletaClienteVindiUseCaseTest {
         insert checkBoxTrigger;
         
         Account conta = TestUtils.criarConta(true);
-        
-        Contact contato = TestUtils.criarContato(conta, true);
-        Opportunity oportunidade = TestUtils.criarOportunidade(conta, contato,OpportunityPickListsValues.DEBITO_CONTA, true);
+
+        Opportunity oportunidade = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.DEBITO_CONTA, true);
 
         Request_Parameters__c request = new Request_Parameters__c();
         request.Name = 'DeletarClienteVindi';
