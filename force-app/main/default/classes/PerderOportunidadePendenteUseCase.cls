@@ -4,7 +4,7 @@
  * Autor: Leonardo Barão
  * Data: 12/04/2024
  */
-public class PerderOportunidadePendenteUseCase {
+public class PerderOportunidadePendenteUseCase implements Queueable, Database.AllowsCallouts {
     Opportunity oportunidade;
     Log log;
 
@@ -16,7 +16,7 @@ public class PerderOportunidadePendenteUseCase {
         this.clienteVindiCallOut = new ClienteVindiCallout(this.log);
     }
 
-    public void executar() {
+    public void execute(QueueableContext context) {
         try {
             inativarClienteVindi();
             perderOportunidade();

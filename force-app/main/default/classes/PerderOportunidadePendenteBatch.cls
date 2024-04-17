@@ -19,7 +19,7 @@ public class PerderOportunidadePendenteBatch implements Database.Batchable<sObje
         if (!oportunidades.isEmpty()) {
             Opportunity oportunidade = oportunidades.get(0);
             System.debug('Oportunidade ' + oportunidade.Name + ' iniciando processamento de perda...');
-            new PerderOportunidadePendenteUseCase(oportunidade).executar();
+            System.enqueueJob(new PerderOportunidadePendenteUseCase(oportunidade));
         }
     }   
     

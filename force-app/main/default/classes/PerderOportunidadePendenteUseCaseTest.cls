@@ -16,7 +16,7 @@ public class PerderOportunidadePendenteUseCaseTest {
 
         Empresa__c param = new Empresa__c();
         param.Name = 'DiasOportunidadePendente';
-        param.Valor__c = '1';
+        param.Valor__c = '0';
         insert param;
     }
 
@@ -29,7 +29,7 @@ public class PerderOportunidadePendenteUseCaseTest {
         Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
 
         Test.startTest();
-        new PerderOportunidadePendenteUseCase(opp).executar();
+        System.enqueueJob(new PerderOportunidadePendenteUseCase(opp));
         Test.stopTest();
 
         Opportunity oppInativada = [SELECT Id, StageName FROM Opportunity LIMIT 1];
