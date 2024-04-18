@@ -2,6 +2,13 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>58.0</apiVersion>
     <constants>
+        <name>cons_NomeFluxo</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oportunidade - Screen Flow - Reenviar para validação de dados bancários</stringValue>
+        </value>
+    </constants>
+    <constants>
         <name>cons_PrazoMaximo</name>
         <dataType>Number</dataType>
         <value>
@@ -16,41 +23,16 @@
         </value>
     </constants>
     <decisions>
-        <name>decisao_DataAtualMaiorQueVencimentoOportunidade</name>
-        <label>Vencimento da oportunidade é maior que a data atual?</label>
-        <locationX>308</locationX>
-        <locationY>242</locationY>
-        <defaultConnector>
-            <targetReference>tela_EscolherNovaDataVencimento</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>Sim_VencimentoOportunidadeMaiorDataAtual</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>formula_DataVencimento</leftValueReference>
-                <operator>GreaterThan</operator>
-                <rightValue>
-                    <elementReference>$Flow.CurrentDate</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>tela_Confirmacao</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>decisao_FormaDePagamentoDiferenteDeBebitoEmConta</name>
-        <label>Forma de pagamento diferente de débito em conta?</label>
+        <name>decisao_FormaDePagamentoDebitoEmConta</name>
+        <label>Forma de pagamento débito em conta?</label>
         <locationX>176</locationX>
         <locationY>134</locationY>
         <defaultConnector>
-            <targetReference>decisao_DataAtualMaiorQueVencimentoOportunidade</targetReference>
+            <targetReference>decisao_OportunidadeVencida</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
         <rules>
-            <name>Sim_FormaDePagamentoDiferenteDeBebitoEmConta</name>
+            <name>Nao_FormaDePagamentoBebitoEmConta</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>recordId.Forma_de_Pagamento__c</leftValueReference>
@@ -69,7 +51,32 @@
             <connector>
                 <targetReference>tela_Confirmacao</targetReference>
             </connector>
-            <label>Sim</label>
+            <label>Não</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_OportunidadeVencida</name>
+        <label>Oportunidade vencida?</label>
+        <locationX>308</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>tela_NovaDataVencimento</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>Nao_VencimentoOportunidadeMaiorDataAtual</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_DataVencimento</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>tela_Confirmacao</targetReference>
+            </connector>
+            <label>Não</label>
         </rules>
     </decisions>
     <description>17/04/2024 - Heitor Bresola
@@ -92,12 +99,6 @@ Esse fluxo de tela é acionado pela ação &quot;Reenviar para validação&quot;
         <name>formula_DataVencimento</name>
         <dataType>Date</dataType>
         <expression>DATEVALUE({!recordId.Data_de_Vencimento__c})</expression>
-    </formulas>
-    <formulas>
-        <name>formula_ValidacaoDataSelecionada</name>
-        <dataType>Date</dataType>
-        <expression>IF(
-DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMinimo}) || DATETIMEVALUE({!data_NovoVencimento}) &gt; DATETIMEVALUE({!formula_CurrentDateMaximo}), DATETIMEVALUE({!data_NovoVencimento}), NULL)</expression>
     </formulas>
     <formulas>
         <name>formula_VencimentoReal</name>
@@ -137,10 +138,9 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <name>atualizar_Bypass_para_false</name>
         <label>Atualizar Bypass para &quot;false&quot;</label>
         <locationX>176</locationX>
-        <locationY>950</locationY>
+        <locationY>1190</locationY>
         <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>subflow_Criar_log</targetReference>
+            <targetReference>CriarLog</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -166,6 +166,9 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <connector>
             <targetReference>tela_Confirmacao</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>CriarLogAtualizacaoVencimento</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -186,7 +189,7 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <name>atualizar_FaseDaOportunidade</name>
         <label>Atualizar fase da oportunidade</label>
         <locationX>176</locationX>
-        <locationY>842</locationY>
+        <locationY>1082</locationY>
         <connector>
             <targetReference>atualizar_Bypass_para_false</targetReference>
         </connector>
@@ -220,7 +223,7 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <name>tela_Confirmacao</name>
         <label>Tela de confirmação</label>
         <locationX>176</locationX>
-        <locationY>734</locationY>
+        <locationY>974</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -237,52 +240,141 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>tela_EscolherNovaDataVencimento</name>
-        <label>Tela escolher nova data de vencimento</label>
+        <name>tela_NovaDataVencimento</name>
+        <label>Tela nova data de vencimento</label>
         <locationX>396</locationX>
         <locationY>350</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>atualizar_dataVencimento</targetReference>
         </connector>
         <fields>
             <name>texto_CabecalhoTela</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;A data de vencimento desta oportunidade já expirou. Por favor, &lt;/span&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;selecione uma nova data de vencimento&lt;/strong&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt; que esteja dentro do intervalo abaixo: &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;{!formula_CurrentDateMinimo}&lt;/strong&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt; até &lt;/span&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-family: Söhne, ui-sans-serif, system-ui, -apple-system, &amp;quot;Segoe UI&amp;quot;, Roboto, Ubuntu, Cantarell, &amp;quot;Noto Sans&amp;quot;, sans-serif, &amp;quot;Helvetica Neue&amp;quot;, Arial, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;, &amp;quot;Noto Color Emoji&amp;quot;; font-size: 16px; background-color: rgb(255, 255, 255);&quot;&gt;{!formula_CurrentDateMaximo}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;A data de vencimento desta oportunidade já expirou. Por favor, &lt;/span&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;selecione uma nova data de vencimento&lt;/strong&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; que esteja dentro do intervalo abaixo: &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;{!formula_CurrentDateMinimo}&lt;/strong&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; até &lt;/span&gt;&lt;strong style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;{!formula_CurrentDateMaximo}&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>data_NovoVencimento</name>
-            <dataType>Date</dataType>
-            <defaultValue>
-                <elementReference>formula_CurrentDateMinimo</elementReference>
-            </defaultValue>
-            <fieldText>Data do novo vencimento:</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>true</isRequired>
-            <validationRule>
-                <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(238, 7, 7);&quot;&gt;A data selecioanda está fora do intervalo permitido, por favor, selecione uma nova data dentro do intervalo indicado acima.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                <formulaExpression>{!data_NovoVencimento} &gt;= {!formula_CurrentDateMinimo} &amp;&amp;
+            <name>tela_NovaDataVencimento_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_NovaDataVencimento_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_NovaDataVencimento_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>data_NovoVencimento</name>
+                    <dataType>Date</dataType>
+                    <defaultValue>
+                        <elementReference>formula_CurrentDateMinimo</elementReference>
+                    </defaultValue>
+                    <fieldText>Data do novo vencimento:</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(238, 7, 7);&quot;&gt;A data selecioanda está fora do intervalo permitido, por favor, selecione uma nova data dentro do intervalo indicado acima.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!data_NovoVencimento} &gt;= {!formula_CurrentDateMinimo} &amp;&amp;
 {!data_NovoVencimento} &lt;= {!formula_CurrentDateMaximo}</formulaExpression>
-            </validationRule>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_NovaDataVencimento_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
+        <showHeader>false</showHeader>
     </screens>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>decisao_FormaDePagamentoDiferenteDeBebitoEmConta</targetReference>
+            <targetReference>decisao_FormaDePagamentoDebitoEmConta</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
-        <name>subflow_Criar_log</name>
+        <name>CriarLog</name>
         <label>Criar log</label>
         <locationX>924</locationX>
-        <locationY>950</locationY>
+        <locationY>1298</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>CriarLogAtualizacaoVencimento</name>
+        <label>Criar log</label>
+        <locationX>660</locationX>
+        <locationY>566</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>cons_NomeFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subflow_Criar_log</name>
+        <label>Criar log</label>
+        <locationX>1188</locationX>
+        <locationY>1190</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -299,7 +391,7 @@ DATETIMEVALUE({!data_NovoVencimento}) &lt; DATETIMEVALUE({!formula_CurrentDateMi
         <inputAssignments>
             <name>Nome_do_flow</name>
             <value>
-                <stringValue>Oportunidade - Screen Flow - Reenviar para validação de dados bancários</stringValue>
+                <elementReference>cons_NomeFluxo</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
