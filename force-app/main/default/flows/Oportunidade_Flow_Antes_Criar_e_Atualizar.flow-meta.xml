@@ -6,7 +6,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
         <label>Alterar valor do toggle</label>
         <locationX>578</locationX>
-        <locationY>1127</locationY>
+        <locationY>1643</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -20,7 +20,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Site</name>
         <label>Alterar valor do toggle</label>
         <locationX>50</locationX>
-        <locationY>1127</locationY>
+        <locationY>1643</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -50,7 +50,7 @@
         <name>atribuicao_Definir_origem_da_oportunidade</name>
         <label>Definir origem da oportunidade</label>
         <locationX>314</locationX>
-        <locationY>611</locationY>
+        <locationY>1127</locationY>
         <assignmentItems>
             <assignToReference>$Record.Origem_da_Oportunidade__c</assignToReference>
             <operator>Assign</operator>
@@ -125,7 +125,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisao_Oportunidade_convertida_de_lead</targetReference>
+                <targetReference>decisao_TipoDaOportunidadeNulo</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -135,7 +135,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>710</locationX>
-        <locationY>1019</locationY>
+        <locationY>1535</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
@@ -172,7 +172,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>182</locationX>
-        <locationY>1019</locationY>
+        <locationY>1535</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Site</name>
@@ -195,7 +195,7 @@
         <name>decisao_Oportunidade_convertida_de_lead</name>
         <label>Oportunidade convertida de lead?</label>
         <locationX>446</locationX>
-        <locationY>503</locationY>
+        <locationY>1019</locationY>
         <defaultConnector>
             <targetReference>decisao_Origem_igual_Site</targetReference>
         </defaultConnector>
@@ -221,7 +221,7 @@
         <name>decisao_Origem_igual_Site</name>
         <label>Origem igual à &quot;Site&quot;?</label>
         <locationX>446</locationX>
-        <locationY>803</locationY>
+        <locationY>1319</locationY>
         <defaultConnector>
             <targetReference>obter_Oportunidades_em_aberto</targetReference>
         </defaultConnector>
@@ -263,6 +263,31 @@
             </conditions>
             <connector>
                 <targetReference>atribuicao_Atualizar_data_da_analise</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_TipoDaOportunidadeNulo</name>
+        <label>Tipo da oportunidade é nulo?</label>
+        <locationX>446</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>decisao_Oportunidade_convertida_de_lead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_TipoDaOportunidadeNulo</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_ContratoPai</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -372,7 +397,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>12/03/2024 - Léo Araujo
+    <description>16/04/2024 - Heitor Bresola
+Inclusão da decisão &apos;Tipo da oportunidade é nulo?&apos; para atualização do campo &apos;Tipo da Oportunidade&apos;.
+
+12/03/2024 - Léo Araujo
 Removida a alteração do dia 06/03/2024.
 
 06/03/2024 - Léo Araujo
@@ -387,6 +415,27 @@ Adicionada uma árvore no caminho de criação de oportunidade. Quando uma oport
 08/05/2023 - Léo Araujo
 Adicionada a atualização da data da análise de crédito na Oportunidade.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formula_AtualizarTipoPagamento</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    TEXT({!$Record.Account.Type}) = &quot;Cliente&quot;,
+    TEXT({!$Record.Forma_de_Pagamento__c}),
+     {!formaPagamento}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_tipoOportunidade</name>
+        <dataType>String</dataType>
+        <expression>IF(
+{!$Record.SBQQ__Renewal__c} = True &amp;&amp; TEXT({!$Record.Account.Type}) = &quot;Cliente&quot;,  &quot;Renovação&quot;,
+CASE(TEXT({!$Record.Account.Type}),
+&quot;Prospect&quot;, &quot;Adesão&quot;,
+&quot;Ex-Cliente&quot;, &quot;Reativação&quot;,
+&quot;Adição de Diárias&quot;
+)
+)</expression>
+    </formulas>
     <formulas>
         <name>Novo_valor_do_toggle</name>
         <dataType>Boolean</dataType>
@@ -414,11 +463,41 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <name>obter_ContratoPai</name>
+        <label>Obter contrato pai</label>
+        <locationX>314</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>atualizar_TipoDaOportunidade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <object>Contrato_Pai__c</object>
+        <outputAssignments>
+            <assignToReference>formaPagamento</assignToReference>
+            <field>Forma_Pagamento__c</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordLookups>
         <description>Obtenção das oportunidades cujas fases sejam diferentes de fechado ganho, fechado perdido e em renovação.</description>
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>710</locationX>
-        <locationY>911</locationY>
+        <locationY>1427</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Nao_site</targetReference>
@@ -475,7 +554,7 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <name>obter_Oportunidades_em_analise_financeira</name>
         <label>Obter oportunidades em análise financeira</label>
         <locationX>182</locationX>
-        <locationY>911</locationY>
+        <locationY>1427</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Site</targetReference>
@@ -513,6 +592,38 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>atualizar_FormaDePagamentoOportunidade</name>
+        <label>Atualizar forma de pagamento oportunidade</label>
+        <locationX>314</locationX>
+        <locationY>827</locationY>
+        <connector>
+            <targetReference>decisao_Oportunidade_convertida_de_lead</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Forma_de_Pagamento__c</field>
+            <value>
+                <elementReference>formula_AtualizarTipoPagamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>atualizar_TipoDaOportunidade</name>
+        <label>Atualizar tipo da oportunidade</label>
+        <locationX>314</locationX>
+        <locationY>719</locationY>
+        <connector>
+            <targetReference>atualizar_FormaDePagamentoOportunidade</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Tipo_da_Oportunidade__c</field>
+            <value>
+                <elementReference>formula_tipoOportunidade</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
     <start>
         <locationX>1293</locationX>
         <locationY>0</locationY>
@@ -539,5 +650,12 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>formaPagamento</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
