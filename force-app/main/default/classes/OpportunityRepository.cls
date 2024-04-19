@@ -211,4 +211,13 @@ public class OpportunityRepository extends AbstractRepository {
                 AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
                 AND StageName =: OpportunityPickListsValues.PENDENTE];
     }
+
+    public List<Opportunity> buscarOportunidadeParaPendenciar(String customerVindiId) {
+        return [SELECT Id, Name, Tipo_da_Oportunidade__c, AccountId
+                FROM Opportunity 
+                WHERE Account.Id_Vindi__c =: customerVindiId
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                LIMIT 1];
+    }
 }
