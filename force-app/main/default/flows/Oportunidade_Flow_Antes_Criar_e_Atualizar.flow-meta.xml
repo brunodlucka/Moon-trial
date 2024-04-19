@@ -6,7 +6,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Nao_site</name>
         <label>Alterar valor do toggle</label>
         <locationX>578</locationX>
-        <locationY>1643</locationY>
+        <locationY>1535</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -20,7 +20,7 @@
         <name>atribuicao_Alterar_valor_do_toggle_Site</name>
         <label>Alterar valor do toggle</label>
         <locationX>50</locationX>
-        <locationY>1643</locationY>
+        <locationY>1535</locationY>
         <assignmentItems>
             <assignToReference>$Record.Toggle__c</assignToReference>
             <operator>Assign</operator>
@@ -50,7 +50,7 @@
         <name>atribuicao_Definir_origem_da_oportunidade</name>
         <label>Definir origem da oportunidade</label>
         <locationX>314</locationX>
-        <locationY>1127</locationY>
+        <locationY>1019</locationY>
         <assignmentItems>
             <assignToReference>$Record.Origem_da_Oportunidade__c</assignToReference>
             <operator>Assign</operator>
@@ -135,7 +135,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>710</locationX>
-        <locationY>1535</locationY>
+        <locationY>1427</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Nao_site</name>
@@ -172,7 +172,7 @@
         <name>decisao_Bloquear_criacao_da_oportunidade_Site</name>
         <label>Bloquear criação da oportunidade?</label>
         <locationX>182</locationX>
-        <locationY>1535</locationY>
+        <locationY>1427</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_decisao_Bloquear_criacao_da_oportunidade_Site</name>
@@ -195,7 +195,7 @@
         <name>decisao_Oportunidade_convertida_de_lead</name>
         <label>Oportunidade convertida de lead?</label>
         <locationX>446</locationX>
-        <locationY>1019</locationY>
+        <locationY>911</locationY>
         <defaultConnector>
             <targetReference>decisao_Origem_igual_Site</targetReference>
         </defaultConnector>
@@ -221,7 +221,7 @@
         <name>decisao_Origem_igual_Site</name>
         <label>Origem igual à &quot;Site&quot;?</label>
         <locationX>446</locationX>
-        <locationY>1319</locationY>
+        <locationY>1211</locationY>
         <defaultConnector>
             <targetReference>obter_Oportunidades_em_aberto</targetReference>
         </defaultConnector>
@@ -420,8 +420,8 @@ Adicionada a atualização da data da análise de crédito na Oportunidade.</des
         <dataType>String</dataType>
         <expression>IF(
     TEXT({!$Record.Account.Type}) = &quot;Cliente&quot;,
-    TEXT({!$Record.Forma_de_Pagamento__c}),
-     {!formaPagamento}
+     {!formaPagamento},
+     TEXT({!$Record.Forma_de_Pagamento__c})
 )</expression>
     </formulas>
     <formulas>
@@ -469,7 +469,7 @@ CASE(TEXT({!$Record.Account.Type}),
         <locationY>611</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>atualizar_TipoDaOportunidade</targetReference>
+            <targetReference>atualizar_TipoFormaPagamentoDaOportunidade</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -497,7 +497,7 @@ CASE(TEXT({!$Record.Account.Type}),
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>710</locationX>
-        <locationY>1427</locationY>
+        <locationY>1319</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Nao_site</targetReference>
@@ -554,7 +554,7 @@ CASE(TEXT({!$Record.Account.Type}),
         <name>obter_Oportunidades_em_analise_financeira</name>
         <label>Obter oportunidades em análise financeira</label>
         <locationX>182</locationX>
-        <locationY>1427</locationY>
+        <locationY>1319</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Bloquear_criacao_da_oportunidade_Site</targetReference>
@@ -593,10 +593,10 @@ CASE(TEXT({!$Record.Account.Type}),
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>atualizar_FormaDePagamentoOportunidade</name>
-        <label>Atualizar forma de pagamento oportunidade</label>
+        <name>atualizar_TipoFormaPagamentoDaOportunidade</name>
+        <label>Atualizar tipo e forma de pagamento da oportunidade</label>
         <locationX>314</locationX>
-        <locationY>827</locationY>
+        <locationY>719</locationY>
         <connector>
             <targetReference>decisao_Oportunidade_convertida_de_lead</targetReference>
         </connector>
@@ -606,16 +606,6 @@ CASE(TEXT({!$Record.Account.Type}),
                 <elementReference>formula_AtualizarTipoPagamento</elementReference>
             </value>
         </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>atualizar_TipoDaOportunidade</name>
-        <label>Atualizar tipo da oportunidade</label>
-        <locationX>314</locationX>
-        <locationY>719</locationY>
-        <connector>
-            <targetReference>atualizar_FormaDePagamentoOportunidade</targetReference>
-        </connector>
         <inputAssignments>
             <field>Tipo_da_Oportunidade__c</field>
             <value>
@@ -657,5 +647,8 @@ CASE(TEXT({!$Record.Account.Type}),
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <value>
+            <stringValue>Cartão de Crédito</stringValue>
+        </value>
     </variables>
 </Flow>
