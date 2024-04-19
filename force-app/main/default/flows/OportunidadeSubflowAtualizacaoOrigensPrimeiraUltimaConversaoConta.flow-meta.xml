@@ -204,10 +204,10 @@ Responsável por atualizar os campos &apos;Origem da primeira conversão&apos; e
         </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>OrigemPrimeiraConversao__c</field>
+            <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue></stringValue>
+                <elementReference>Record.AccountId</elementReference>
             </value>
         </filters>
         <inputAssignments>
