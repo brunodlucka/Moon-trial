@@ -18,4 +18,13 @@ public class FilaRepositoryTest {
 
         System.assert(queue != null);
     }
+
+    @isTest
+    public static void deveConsultarRepositorioDeFilaInformandoONomeDaFilaEONomeDoObjetoComSucessoTest() {
+        Test.startTest();
+        QueueSobject queue = new FilaRepository().obterFila('Fila Cobrança', 'Case');
+        Test.stopTest();
+
+        System.assert(queue != null);
+    }
 }

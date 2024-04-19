@@ -225,4 +225,22 @@ public class OpportunityRepositoryTest {
 
         Assert.isTrue(oportunidades.isEmpty());
     }
+
+    @isTest
+    static void obterOportunidadeParaGanharTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaGanhar('fake_id');
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());    
+    }
+
+    @isTest
+    static void obterOportunidadeParaPendenciarTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaPendenciar('fake_id');
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());
+    }
 }

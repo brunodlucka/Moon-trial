@@ -175,6 +175,7 @@ public without sharing class TestUtils {
         opp.Produto_de_Interesse__c = 'Plano Básico';
         opp.CloseDate = Date.today().addMonths(12);
         opp.StageName = 'Oportunidade Nova';
+        opp.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
         opp.Bypass_Validacao__c = true;
         opp.Forma_de_Pagamento__c = formaDePagamento;
         opp.Recorrencia__c = OpportunityPickListsValues.MENSAL;

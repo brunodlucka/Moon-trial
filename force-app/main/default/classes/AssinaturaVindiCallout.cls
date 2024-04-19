@@ -6,6 +6,7 @@
 
  public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
   Log log;
+  String comments;
 
   public AssinaturaVindiCallout() {
       this.log = new Log();
@@ -13,6 +14,11 @@
   
   public AssinaturaVindiCallout(Log log) {
     this.log = log;
+  }
+
+  public AssinaturaVindiCallout(Log log, String comments) {
+    this.log = log;
+    this.comments = comments;
   }
 
   public SubscriptionResponse cadastrar(SBQQ__Quote__c quote, Account conta) {
@@ -174,10 +180,13 @@
   }
 
   public SubscriptionResponse deletarAssinatura(String assinaturaId){
+    String path = assinaturaId + '?cancel_bills=true';
+    if (!String.isEmpty(this.comments)) { path += '&comments=' + this.comments; }
+
     HttpRestBuilder builder = new HttpRestBuilder();
     response = builder
       .setCustomSettings('DeletaAssinaturaVindi')
-      .addPath(assinaturaId + '?cancel_bills=true')
+      .addPath(path)
       .send();
     SubscriptionResponse subscriptionResponse = ((SubscriptionResponse)JSON.deserialize(response.getBody(), SubscriptionResponse.class));
 
