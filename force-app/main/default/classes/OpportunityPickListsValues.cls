@@ -45,6 +45,7 @@ public class OpportunityPickListsValues {
     
     //Tipo de Pendência//
     public static final String ANALISE_DE_CREDITO = 'Análise de Crédito';
+    public static final String FALHA_VINDI = 'Falha na Vindi';
     //Tipo de Pendência//
 
     //Parecer do Analista//
