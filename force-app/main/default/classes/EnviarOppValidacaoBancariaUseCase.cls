@@ -69,6 +69,7 @@ public class EnviarOppValidacaoBancariaUseCase {
                     pendenciarOportunidade();
                 }
             } catch (Exception e) {
+                pendenciarOportunidade();
                 this.log.excecaoSemSalvar(e);
             } finally {
                 this.log.setContaId(this.oportunidade?.AccountId);
