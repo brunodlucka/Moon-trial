@@ -1,5 +1,5 @@
 @isTest
-public class AprovarAnaliseCreditoOppUseCaseTest {
+public class EnviarOppValidacaoBancariaUseCaseTest {
     
     @TestSetup
     static void makeData() {
@@ -7,11 +7,10 @@ public class AprovarAnaliseCreditoOppUseCaseTest {
 		checkBoxTrigger.Oportunidade_Trigger__c = true;
         insert checkBoxTrigger;
 
-        User user = [SELECT Id, Ignorar_regras_de_validacao__c FROM User WHERE Id =: UserInfo.getUserId()];
-        user.Ignorar_regras_de_validacao__c = true;
-        update user;
+        Account conta = TestUtils.criarConta(false);
+        conta.Id_Assinatura_Vindi__c = null;
+        insert conta;
 
-        Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
         
         Opportunity opp = TestUtils.criarOportunidadeEmAnaliseDeCredito(conta.Id, contato, false);
@@ -48,7 +47,7 @@ public class AprovarAnaliseCreditoOppUseCaseTest {
     }
 
     @isTest
-    public static void deveExecutarProcedimentoDeAprovacaoDeAnaliseDeCreditoDaOportunidadeComSucessoTest() {
+    public static void deveEnviarOppParaValidacaoBancariaComSucessoTest() {
         Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
 
         MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
@@ -68,11 +67,43 @@ public class AprovarAnaliseCreditoOppUseCaseTest {
         opp.Limite_de_Credito__c = 10000;
         opp.Data_da_Analise__c = Date.today();
         opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
+        opp.Bypass_Validacao__c = true;
         update opp;
         Test.stopTest();
 
         Account contaAtualizada = [SELECT Id, Id_Assinatura_Vindi__c FROM Account LIMIT 1];
 
         Assert.isNotNull(contaAtualizada.Id_Assinatura_Vindi__c);
+    }
+
+    @isTest
+    public static void devePendenciarOportunidadeComFalhaNaVindiTest() {
+        Opportunity opp = TestUtils.obterPrimeiraOportunidadeEncontrada();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+        
+        StaticResourceCalloutMock mockAssinatura = new StaticResourceCalloutMock();
+        mockAssinatura.setStaticResource('GetBillResource'); // mock invalid response
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions', mockAssinatura);
+
+        StaticResourceCalloutMock mockReissue = new StaticResourceCalloutMock();
+        mockReissue.setStaticResource('PostReissueResource');
+        multiStaticMock.addRequestMock('callout:Vindi/charges/5579190/reissue', mockReissue);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        opp.Parecer_do_Analista__c = 'Aprovado';
+        opp.Carencia__c = '1 parcela';
+        opp.Limite_de_Credito__c = 10000;
+        opp.Data_da_Analise__c = Date.today();
+        opp.StageName = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
+        opp.Bypass_Validacao__c = true;
+        update opp;
+        Test.stopTest();
+
+        Opportunity opPendenciada = [SELECT Id, StageName, Tipo_de_Pendencia__c FROM Opportunity LIMIT 1];
+
+        Assert.isTrue(opPendenciada.StageName == OpportunityPickListsValues.PENDENTE);
+        Assert.isTrue(opPendenciada.Tipo_de_Pendencia__c == OpportunityPickListsValues.FALHA_VINDI);
     }
 }

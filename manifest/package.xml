@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>FilaRepository</members>
-		<members>FilaRepositoryTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>WebHookCobrancaRejeitadaUseCase</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>EnviarOppValidacaoBancariaUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
+		<members>OpportunityTriggerHandler</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Opportunity.Tipo_de_Pendencia__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
 </Package>
