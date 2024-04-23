@@ -229,7 +229,7 @@ public class OpportunityRepositoryTest {
     @isTest
     static void obterOportunidadeParaGanharTest() {
         Test.startTest();
-        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaGanhar('fake_id');
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaGanhar('fake_id', 'fake_id');
         Test.stopTest();
 
         Assert.isTrue(oportunidades.isEmpty());    

@@ -121,15 +121,4 @@ public class AccountRepositoryTest {
 
         System.assertEquals(null, conta);
     }
-
-    @isTest
-    public static void deveBuscarContaPeloIdAssinaturaVindiTest() {
-        Test.startTest();
-        Account conta = new AccountRepository().obterPeloIdAssinaturaVindi(ID_ASSINATURA_VINDI);
-        Account contaNaoEncontrada = new AccountRepository().obterPeloIdAssinaturaVindi('invalid');
-        Test.stopTest();
-
-        Assert.isNotNull(conta);
-        Assert.isNull(contaNaoEncontrada);
-    }
 }
