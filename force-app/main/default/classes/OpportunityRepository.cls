@@ -189,10 +189,10 @@ public class OpportunityRepository extends AbstractRepository {
         return obterPorId(subscription.get(0).SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__c );
     }
 
-    public List<Opportunity> buscarOportunidadeParaGanhar(String subscriptionVindiId) {
+    public List<Opportunity> buscarOportunidadeParaGanhar(String subscriptionVindiId, String customerVindiId) {
         return [SELECT Id
                 FROM Opportunity 
-                WHERE Account.Id_Assinatura_Vindi__c =: subscriptionVindiId
+                WHERE (Account.Id_Assinatura_Vindi__c =: subscriptionVindiId OR Account.Id_Vindi__c =: customerVindiId)
                 AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
                 AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
                 LIMIT 1];

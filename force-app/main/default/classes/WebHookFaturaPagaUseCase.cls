@@ -22,12 +22,12 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
 
     public void execute(WebHookData webhookData) {
         Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
-        Account conta = this.accountRepo.obterPeloIdAssinaturaVindi(data.bill.subscription.id);
+        Account conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
         List<String> retornoProcessos = new List<String>();
 
         try {
             if (data.bill.period.cycle == 1) {
-                List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id);
+                List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
                 if (!opAdesaoOuReativacao.isEmpty()) {
                     Boolean sucessoGanharOp = this.ganharOpCallout.ganharOportunidade(opAdesaoOuReativacao[0].Id);
                     if (sucessoGanharOp) {
@@ -71,6 +71,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         public String id { get; set; }
         public Subscription subscription { get; set; }
         public Period period { get; set; }
+        public Customer customer { get; set; }
     }
 
     public class Period {
@@ -78,6 +79,10 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     }
 
     public class Subscription {
+        public String id { get; set; }
+    }
+
+    public class Customer {
         public String id { get; set; }
     }
 }
