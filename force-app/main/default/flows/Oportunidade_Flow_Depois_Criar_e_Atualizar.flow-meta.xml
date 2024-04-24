@@ -88,7 +88,7 @@ Verifica o perfil do usuário.</description>
                 <leftValueReference>$Record.Owner.Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Parceiro de negócio</stringValue>
+                    <stringValue>Parceiros de Negócios</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -97,7 +97,11 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>15/04/2024 - Heitor Bresola
+    <description>24/042024 - Heitor Bresola 
+Correção do nome do perfil na decisão &quot;VerificaUsuario&quot;. 
+
+
+15/04/2024 - Heitor Bresola
 Adicionado o subflow Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta
 
 
