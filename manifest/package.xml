@@ -1,27 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>FilaRepository</members>
-		<members>FilaRepositoryTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>PendenciarOportunidadeUseCase</members>
-		<members>PendenciarOportunidadeUseCaseTest</members>
-		<members>ReRunWebHookVindiEventHandlerTest</members>
-		<members>TestUtils</members>
-		<members>WebHookCobrancaRejeitadaUseCase</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ReRunWebHookVindiEventHandler</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>ReRun_WebHook_Vindi__e</members>
-		<name>CustomObject</name>
+		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
