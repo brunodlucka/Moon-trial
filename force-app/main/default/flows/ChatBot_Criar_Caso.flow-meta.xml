@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>54.0</apiVersion>
-    <description>15/03/2022 - Iago Silva
+    <description>15/03/2024 - Leonardo Barão
+Trocando os parâmetros de entrada de objeto por ID.
+
+15/03/2022 - Iago Silva
 Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável por registrar as solicitações e/ou auto-serviços realizado pelo participante do chat.</description>
+    <environments>Default</environments>
     <interviewLabel>Chat {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Criar Caso</label>
     <processMetadataValues>
@@ -29,11 +33,11 @@ Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável
         <name>createCaso</name>
         <label>createCaso</label>
         <locationX>176</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <inputAssignments>
             <field>AccountId</field>
             <value>
-                <elementReference>contaBot.Id</elementReference>
+                <elementReference>contaId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -51,7 +55,7 @@ Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável
         <inputAssignments>
             <field>ContactId</field>
             <value>
-                <elementReference>cotatoBot.Id</elementReference>
+                <elementReference>contatoId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -63,7 +67,7 @@ Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável
         <inputAssignments>
             <field>Protocolo__c</field>
             <value>
-                <elementReference>protocoloBot.Id</elementReference>
+                <elementReference>protocoloId</elementReference>
             </value>
         </inputAssignments>
         <object>Case</object>
@@ -74,7 +78,7 @@ Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável
         <name>getAsssunto</name>
         <label>getAsssunto</label>
         <locationX>176</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>createCaso</targetReference>
@@ -100,23 +104,18 @@ Fluxo criado para ser acionado durante atendimentos do Chatbot Mel, responsável
     </start>
     <status>Active</status>
     <variables>
-        <description>Conta do participante do chatbot.
-Quando participante for igual a um dependente a conta informada será do titular da assinatura.</description>
-        <name>contaBot</name>
-        <dataType>SObject</dataType>
+        <name>contaId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>Account</objectType>
     </variables>
     <variables>
-        <description>Contato do participante do bot.</description>
-        <name>cotatoBot</name>
-        <dataType>SObject</dataType>
+        <name>contatoId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>Contact</objectType>
     </variables>
     <variables>
         <description>Id Externo informado através do ChatBot, a partir das solicitações do cliente.</description>
@@ -127,12 +126,10 @@ Quando participante for igual a um dependente a conta informada será do titular
         <isOutput>false</isOutput>
     </variables>
     <variables>
-        <description>Protocolo de atendimento gerado e informado pelo chatbot</description>
-        <name>protocoloBot</name>
-        <dataType>SObject</dataType>
+        <name>protocoloId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>Protocolo__c</objectType>
     </variables>
 </Flow>

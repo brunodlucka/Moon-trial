@@ -2,10 +2,10 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>54.0</apiVersion>
     <assignments>
-        <name>Define_origem_Chat</name>
-        <label>Define origem Chat</label>
-        <locationX>320</locationX>
-        <locationY>446</locationY>
+        <name>Atribuir_canal_de_entrada_Chat</name>
+        <label>Atribuir canal de entrada Chat</label>
+        <locationX>182</locationX>
+        <locationY>758</locationY>
         <assignmentItems>
             <assignToReference>Canaldeentrada</assignToReference>
             <operator>Assign</operator>
@@ -14,46 +14,96 @@
             </value>
         </assignmentItems>
     </assignments>
+    <assignments>
+        <name>Atribuir_conta_e_contato_nas_vari_veis_de_sa_da</name>
+        <label>Atribuir conta e contato nas variáveis de saída</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>contato</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>contaId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>tipoConta</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato.Account.Type</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>emailMask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>contato.Account.Email__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atribuir_canal_de_entrada_Chat</targetReference>
+        </connector>
+    </assignments>
     <decisions>
-        <description>Caso na primeira busca não seja encontrado um registro de Transcrição de chat, então o fluxo deve buscar pelo registro no objeto de Sessões do Messaging.</description>
-        <name>Registro_encontrado</name>
-        <label>Registro encontrado?</label>
-        <locationX>584</locationX>
-        <locationY>326</locationY>
-        <defaultConnectorLabel>Não encontrado</defaultConnectorLabel>
+        <name>Objeto_de_Sessao_do_Messaging_possui_contato</name>
+        <label>Objeto de Sessão do Messaging possui contato?</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Atribuir_canal_de_entrada_Chat</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>LiveChat_Encontrado</name>
+            <name>Sim_possuiContato</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>liveChatTranscriptId</leftValueReference>
+                <leftValueReference>userId</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Define_origem_Chat</targetReference>
+                <targetReference>Obter_contato</targetReference>
             </connector>
-            <label>LiveChat Encontrado</label>
+            <label>Sim</label>
         </rules>
+    </decisions>
+    <decisions>
+        <name>Verifica_se_o_canal_EmbeddedMessaging</name>
+        <label>O canal de entrada é EmbeddedMessaging?</label>
+        <locationX>336</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>SessionMessaging_Encontrado</name>
+            <name>Sim_EmbeddedMessaging</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>liveChatTranscriptId</leftValueReference>
-                <operator>IsNull</operator>
+                <leftValueReference>Canaldeentrada</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <booleanValue>true</booleanValue>
+                    <stringValue>EmbeddedMessaging</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>getMessagingSession</targetReference>
+                <targetReference>Objeto_de_Sessao_do_Messaging_possui_contato</targetReference>
             </connector>
-            <label>SessionMessaging Encontrado</label>
+            <label>Sim</label>
         </rules>
     </decisions>
-    <description>06/04/2022 - Iago Silva
+    <description>22/02/2024 - Leonardo Barão
+Obtendo canal de entrada apenas pelo objeto Sessão de Messaging. Caso o tipo de canal seja &apos;EmbeddedMessaging&apos; será repassado para o Bot o valor &apos;Chat&apos;.
+
+06/04/2022 - Iago Silva
 Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (WhatsApp/Facebook/Chat)</description>
+    <environments>Default</environments>
     <interviewLabel>Chatbot - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Obter canal de entrada</label>
     <processMetadataValues>
@@ -65,7 +115,7 @@ Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (Wh
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -76,36 +126,14 @@ Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (Wh
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <description>Busca pelo registro de Transcrição de Chat responsável por acionar o atendimento do Bot.</description>
-        <name>getLiveChatTranscript</name>
-        <label>getLiveChatTranscript</label>
-        <locationX>584</locationX>
-        <locationY>206</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Registro_encontrado</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>routableId</elementReference>
-            </value>
-        </filters>
-        <object>LiveChatTranscript</object>
-        <outputAssignments>
-            <assignToReference>liveChatTranscriptId</assignToReference>
-            <field>Id</field>
-        </outputAssignments>
-    </recordLookups>
-    <recordLookups>
-        <description>Obtém o registro de Sessão do Messager que originou o atendimento no Bot.</description>
         <name>getMessagingSession</name>
-        <label>getMessagingSession</label>
-        <locationX>848</locationX>
-        <locationY>446</locationY>
+        <label>Obter Sessão do Messaging</label>
+        <locationX>336</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Verifica_se_o_canal_EmbeddedMessaging</targetReference>
+        </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -124,15 +152,40 @@ Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (Wh
             <field>ChannelType</field>
         </outputAssignments>
         <outputAssignments>
+            <assignToReference>userId</assignToReference>
+            <field>EndUserContactId</field>
+        </outputAssignments>
+        <outputAssignments>
             <assignToReference>messagingSessionId</assignToReference>
             <field>Id</field>
         </outputAssignments>
     </recordLookups>
-    <start>
-        <locationX>458</locationX>
-        <locationY>48</locationY>
+    <recordLookups>
+        <name>Obter_contato</name>
+        <label>Obter contato</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>getLiveChatTranscript</targetReference>
+            <targetReference>Atribuir_conta_e_contato_nas_vari_veis_de_sa_da</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>userId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getMessagingSession</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -153,8 +206,22 @@ Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (Wh
         <isOutput>true</isOutput>
     </variables>
     <variables>
-        <description>Id da sessão de chat que iniciou o Bot.</description>
-        <name>liveChatTranscriptId</name>
+        <name>contaId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>contato</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>emailMask</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -174,6 +241,20 @@ Fluxo para identificar o canal de entrada que acionou o atendimento no Bot.  (Wh
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>tipoConta</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>userId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
 </Flow>

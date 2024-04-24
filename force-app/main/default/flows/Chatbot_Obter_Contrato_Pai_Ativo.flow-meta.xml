@@ -35,8 +35,12 @@
             </value>
         </assignmentItems>
     </assignments>
-    <description>28/03/22 - Gabriel Oliveira
+    <description>15/03/2024 - Leonardo Barão
+Trocando o parâmetro de entrada de objeto para ID.
+
+28/03/22 - Gabriel Oliveira
 Fluxo para buscar o Contrato Pai ativo da Conta pelo chatbot</description>
+    <environments>Default</environments>
     <interviewLabel>Chatbot - Obter Contrato Pai Ativo {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Obter Contrato Pai Ativo</label>
     <processMetadataValues>
@@ -72,7 +76,7 @@ Fluxo para buscar o Contrato Pai ativo da Conta pelo chatbot</description>
             <field>Conta__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>conta.Id</elementReference>
+                <elementReference>contaId</elementReference>
             </value>
         </filters>
         <filters>
@@ -99,12 +103,11 @@ Fluxo para buscar o Contrato Pai ativo da Conta pelo chatbot</description>
     </start>
     <status>Active</status>
     <variables>
-        <name>conta</name>
-        <dataType>SObject</dataType>
+        <name>contaId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>Account</objectType>
     </variables>
     <variables>
         <name>contratoPai</name>

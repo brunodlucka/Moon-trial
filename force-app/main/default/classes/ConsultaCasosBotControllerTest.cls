@@ -39,9 +39,12 @@ public class ConsultaCasosBotControllerTest {
         casoAFinalizar.Status = 'Finalizado';
         update casoAFinalizar;
 
-        List<Account> contas = new List<Account>{conta};
+        ConsultaCasosBotController.BotInputs input = new ConsultaCasosBotController.BotInputs();
+        input.idConta = conta.Id;
 
-        List<ConsultaCasosBotController.BotOutputs> outputs =  ConsultaCasosBotController.iniciar(contas);
+        List<ConsultaCasosBotController.BotInputs> inputs = new List<ConsultaCasosBotController.BotInputs> { input };
+
+        List<ConsultaCasosBotController.BotOutputs> outputs =  ConsultaCasosBotController.iniciar(inputs);
 
         // ConsultaCasosBotController.BotOutputs output = outputs[0]; //extraindo elemento da lista de outputs
 
@@ -74,8 +77,8 @@ public class ConsultaCasosBotControllerTest {
   
     @isTest
     public static void cenarioExcecaoTest() {
-        List<Account> contas = new List<Account>();
-        List<ConsultaCasosBotController.BotOutputs> outputs =  ConsultaCasosBotController.iniciar(contas);
+        List<ConsultaCasosBotController.BotInputs> inputs = new List<ConsultaCasosBotController.BotInputs>();
+        List<ConsultaCasosBotController.BotOutputs> outputs =  ConsultaCasosBotController.iniciar(inputs);
         System.assert(outputs.isEmpty());
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];

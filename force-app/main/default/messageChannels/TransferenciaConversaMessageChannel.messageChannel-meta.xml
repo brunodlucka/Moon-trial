@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>LMS utilizado para notificar o componente Aura endChatCustom quando o LWC conversationCustom invocar uma transferência de conversa do agente para o BOT.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>TransferenciaConversaMessageChannel</masterLabel>
+</LightningMessageChannel>

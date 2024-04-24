@@ -39,7 +39,7 @@ global class ExtratoDiariasController {
             BotInputs input = inputs.get(0);
             Boolean enviadoComSucesso; 
             if (CONSULTAR_TODAS_ASSINATURAS_ATIVAS.equalsIgnoreCase(input.tipoOperacao)) {
-                Account conta = input.conta;
+                Account conta = new AccountRepository().obterPorId(input.contaId);
 
                 enviadoComSucesso = new ExtratoDiariasUseCase().enviarDiariasDeTodasAsAssinaturasAtivasDa(conta);
                 output.enviadoComSucesso = enviadoComSucesso;
@@ -62,7 +62,7 @@ global class ExtratoDiariasController {
 
     global class BotInputs {
         @InvocableVariable
-        public Account conta;
+        public Id contaId;
 
         @InvocableVariable
         public ConsultaAssinaturasBotUseCase.Assinatura assinatura;

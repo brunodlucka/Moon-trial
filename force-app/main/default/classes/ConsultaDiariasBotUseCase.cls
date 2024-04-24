@@ -8,13 +8,13 @@ public class ConsultaDiariasBotUseCase {
         this.resultado = new Resultado();
     }
 
-    public Resultado consultarDa(Account conta) {
+    public Resultado consultarDa(Id contaId) {
         List<String> assetStatus = new List<String>{AssetPickListsValues.DISPONIVEL,
                                                     AssetPickListsValues.INDISPONIVEL,
                                                     AssetPickListsValues.UTILIZADO,
                                                     AssetPickListsValues.CONVERTIDO};
 
-        List<Asset> ativos = this.assetRepo.obterPor(conta.Id, assetStatus);
+        List<Asset> ativos = this.assetRepo.obterPor(contaId, assetStatus);
 
         return this.resultado.preencher(ativos);
     }

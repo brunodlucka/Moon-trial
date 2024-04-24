@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>55.0</apiVersion>
-    <description>24/08/2022 - Gabriel Oliveira
+    <description>15/03/2024 - Leonardo Barão
+Trocando o parâmetro de entrada de objeto para ID.
+
+24/08/2022 - Gabriel Oliveira
 Fluxo para exibir no chatbot todas as reservas de uma conta com status &quot;Confirmada&quot;.</description>
+    <environments>Default</environments>
     <interviewLabel>ChatBot - Obter reservas confirmadas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Obter reservas confirmadas</label>
     <processMetadataValues>
@@ -71,7 +75,7 @@ Fluxo para exibir no chatbot todas as reservas de uma conta com status &quot;Con
             <field>Conta__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>conta.Id</elementReference>
+                <elementReference>contaId</elementReference>
             </value>
         </filters>
         <filters>
@@ -96,12 +100,11 @@ Fluxo para exibir no chatbot todas as reservas de uma conta com status &quot;Con
     </start>
     <status>Active</status>
     <variables>
-        <name>conta</name>
-        <dataType>SObject</dataType>
+        <name>contaId</name>
+        <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>Account</objectType>
     </variables>
     <variables>
         <name>reservasConfirmadas</name>

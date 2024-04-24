@@ -11,7 +11,7 @@ global class GerenciaFaturaVindiBotController {
 
         try {
             BotInputs input = inputs.get(0);
-            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(input.conta.Id);
+            Contrato_Pai__c contratoPai = new ContratoPaiRepository().obterPor(input.idConta);
             GerenciaFaturaVindiUseCase faturaVindiUseCase = new GerenciaFaturaVindiUseCase();
 
             if(CONSULTAR.equalsIgnoreCase(input.tipoOperacao)) {
@@ -29,7 +29,8 @@ global class GerenciaFaturaVindiBotController {
             }
 
             else if(EXTRATO.equalsIgnoreCase(input.tipoOperacao)) {
-                Boolean enviadoComSucesso = faturaVindiUseCase.enviarExtratoPorEmail(input.conta);
+                Account conta = new AccountRepository().obterPorId(input.idConta);
+                Boolean enviadoComSucesso = faturaVindiUseCase.enviarExtratoPorEmail(conta);
                 botOutput.enviadoComSucesso = enviadoComSucesso;
                 botOutputs.add(botOutput);
             }
@@ -43,7 +44,7 @@ global class GerenciaFaturaVindiBotController {
 
     global class BotInputs {
         @InvocableVariable
-        public Account conta;
+        public Id idConta;
 
         @InvocableVariable (label = 'Digite CONSULTAR, BOLETO ou EXTRATO')
         public String tipoOperacao;

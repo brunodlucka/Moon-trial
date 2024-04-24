@@ -1,18 +1,26 @@
 global class EnviarContratoBotController {
 
     @InvocableMethod
-    public static List<BotOutputs> iniciar(List<Account> conta) {
+    public static List<BotOutputs> iniciar(List<BotInputs> inputs) {
         BotOutputs output = new BotOutputs();
+        Log log = new Log();
 
         try {
-            Boolean enviadoComSucesso = new EnviarContratoBotUseCase(conta[0]).executar();
+            Account conta = new AccountRepository().obterPorId(inputs[0].contaId);
+            Boolean enviadoComSucesso = new EnviarContratoBotUseCase(conta).executar();
             output.enviadoComSucesso = enviadoComSucesso;
-
         } catch (Exception ex) {
-            new Log().excecao(ex);
+            log.excecaoSemSalvar(ex);
+            log.setContaId(inputs.size() > 0 ? inputs[0].contaId : null);
+            log.salvar();
         }
 
-        return new List<BotOutputs>{output};
+        return new List<BotOutputs> { output };
+    }
+
+    global class BotInputs {
+        @InvocableVariable (label = 'Id Conta')
+        global Id contaId;
     }
 
     global class BotOutputs {

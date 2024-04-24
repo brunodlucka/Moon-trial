@@ -53,7 +53,7 @@ public class ConsultaDiariasBotUseCaseTest {
         }
         update ativos;
 
-        ConsultaDiariasBotUseCase.Resultado resultado = new ConsultaDiariasBotUseCase().consultarDa(conta);
+        ConsultaDiariasBotUseCase.Resultado resultado = new ConsultaDiariasBotUseCase().consultarDa(conta.Id);
 
         System.assertEquals(17, resultado.ativos.size(), 'Deveria ter um total de 17 ativos');
         System.assertEquals(17, resultado.numAtivosDisponiveis, 'Deveria ter 17 ativos disponíveis');
@@ -75,7 +75,7 @@ public class ConsultaDiariasBotUseCaseTest {
         }
         update ativos;
 
-        ConsultaDiariasBotUseCase.Resultado resultado = new ConsultaDiariasBotUseCase().consultarDa(conta);
+        ConsultaDiariasBotUseCase.Resultado resultado = new ConsultaDiariasBotUseCase().consultarDa(conta.Id);
 
         System.assertEquals(17, resultado.ativos.size(), 'Deveria ter um total de 17 ativos');
         System.assertEquals(9, resultado.numAtivosDisponiveis, 'Deveria ter 9 ativos disponíveis');

@@ -24,5 +24,7 @@ public class LogTipoTest {
         System.assertEquals('Adição diária comunidade', LogTipo.ADICAO_DIARIA_COMUNIDADE);
         System.assertEquals('Upgrade plano comunidade', LogTipo.UPGRADE_PLANO_COMUNIDADE);
         System.assertEquals('Pontuação da reserva Omnibees', LogTipo.PONTUACAO_RESERVA_OMNIBEES);
+        System.assertEquals('Agente Omni-Channel', LogTipo.AGENTE_OMNI_CHANNEL);
+        System.assertEquals('Ganhar Oportunidade', LogTipo.GANHAR_OPORTUNIDADE);
     }
 }
