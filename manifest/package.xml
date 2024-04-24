@@ -1,42 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>ConfiguracaoEmpresaUtils</members>
-		<members>ConfiguracaoEmpresaUtilsTest</members>
-		<members>CriarAssinaturaVindiUseCase</members>
-		<members>CriarAssinaturaVindiUseCaseTest</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GanharOportunidadeCallOut</members>
-		<members>GanharOportunidadeCallOutTest</members>
-		<members>GanharOportunidadeController</members>
-		<members>GanharOportunidadeControllerTest</members>
-		<members>LogTipo</members>
-		<members>LogTipoTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>PricebookEntryRepository</members>
-		<members>PricebookEntryRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>WebHookActionFactory</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<members>WebHookFaturaPagaUseCase</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Log__c.Tipo__c</members>
-		<name>CustomField</name>
+		<members>VoucherReservaPdf</members>
+		<name>ApexPage</name>
 	</types>
 	<version>58.0</version>
 </Package>
