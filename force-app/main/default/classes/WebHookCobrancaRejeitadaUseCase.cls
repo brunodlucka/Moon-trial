@@ -43,7 +43,7 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             this.conta = this.accountRepo.obterPorIdVindi(this.data.charge.customer.id);
             
             try {
-                verificaOportunidadeParaPendenciar();
+                pendenciarOportunidade();
                 criarCasoDeInadimplencia();
                 this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), String.join(this.retornoProcessos, ' '));
             } catch (Exception ex) {
@@ -55,39 +55,20 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             }
         }
 
-        private void verificaOportunidadeParaPendenciar() {
+        private void pendenciarOportunidade() {
             List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaPendenciar(this.conta.Id_Vindi__c);
             if (!opAdesaoOuReativacao.isEmpty()) {
-                Opportunity opRetornada = opAdesaoOuReativacao[0];
-                Boolean cancelouAssinaturaVindi = deletarAssinaturaVindi(this.conta.Id_Assinatura_Vindi__c);
-                if (cancelouAssinaturaVindi) {
-                    pendenciarOportunidade(opRetornada);
-                    this.retornoProcessos.add(String.format('A oportunidade {0} de {1} foi pendenciada com sucesso.', new List<String> { opRetornada.Name, opRetornada.Tipo_da_Oportunidade__c }));
-                } else {
-                    this.retornoProcessos.add('Não foi possível pendenciar a oportunidade.');
-                }
+                /** Dispara evento de plataforma para pendenciar oportunidade no SF e deletar assinatura na Vindi */
+                ReRun_WebHook_Vindi__e event = new ReRun_WebHook_Vindi__e();
+                event.Tentativa__c = 1;
+                event.TipoWebHook__c = WebHookEventType.CHARGE_REJECTED;
+                event.CustomerId__c = this.conta.Id_Vindi__c;
+                event.JSONWebHook__c = JSON.serialize(this.data);
+                EventBus.publish(event);    
+                this.retornoProcessos.add(String.format('Foi criado um evento de plataforma para pendenciar a Oportunidade {0}.', new List<String> { opAdesaoOuReativacao[0].Name }));      
             } else {
-                this.retornoProcessos.add('Não foi encontrada nenhuma oportunidade para pendenciar.');
+                this.retornoProcessos.add('Não possui oportunidade de Adesão/Reativação para pendeciar.');
             }
-        }
-    
-        private Boolean deletarAssinaturaVindi(String subscriptionVindiId) {
-            String comentariosVindi = EncodingUtil.urlEncode('Assinatura cancelada automaticamente devido ao não-pagamento da primeira parcela', 'UTF-8');
-            AssinaturaVindiCallout.SubscriptionResponse deletarAssinaturaVindiResponse = new AssinaturaVindiCallout(this.log, comentariosVindi).deletarAssinatura(subscriptionVindiId);
-            return !deletarAssinaturaVindiResponse.falhaNaChamada();
-        }
-    
-        private void pendenciarOportunidade(Opportunity op) {
-            op.StageName = OpportunityPickListsValues.PENDENTE;
-            op.Tipo_de_Pendencia__c = OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS;
-            op.Retorno_Vindi__c = this.data.charge.last_transaction.gateway_message;
-            op.Bypass_Validacao__c = true;
-            this.opportunityRepo.atualizar(op);
-    
-            this.opportunityRepo.atualizar(new Opportunity(Id = op.Id, Bypass_Validacao__c = false));
-    
-            Account acc = new Account(Id = op.AccountId, Id_Assinatura_Vindi__c = null);
-            this.accountRepo.atualizar(acc);
         }
     
         private void criarCasoDeInadimplencia() {
