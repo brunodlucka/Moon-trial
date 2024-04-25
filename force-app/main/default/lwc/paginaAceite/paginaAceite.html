@@ -183,9 +183,6 @@
                     </div>
                 </div>
                 <div if:true={mostrarTelaPagamentoDebito}>
-                    <div if:true={dadosPagina.clienteFidelizado} class="mensagemValidacaoContainer">
-                        <label class="mensagemValidacao">{_mensagemCobrancaValidacaoDadosBancarios}</label>
-                    </div>
                     <lightning-combobox class="banco dados-pagamento-iten-medium" name="banco" label="Banco"
                         placeholder="selecione o Banco" options={bancos} onchange={alterarBancoHandle} required>
                     </lightning-combobox>
