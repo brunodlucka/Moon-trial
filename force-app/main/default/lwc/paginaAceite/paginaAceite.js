@@ -29,7 +29,6 @@ import txtAjudaCartaoCreditoParcelado from '@salesforce/label/c.txtAjudaCartaoCr
 import lblPaginaAceiteCampoRecorrencia from '@salesforce/label/c.lblPaginaAceiteCampoRecorrencia';
 import txtAjudaCartaoCreditoRecorrente from '@salesforce/label/c.txtAjudaCartaoCreditoRecorrente';
 import lblPaginaAceiteCampoParcelamento from '@salesforce/label/c.lblPaginaAceiteCampoParcelamento';
-import mensagemCobrancaValidacaoDadosBancarios from '@salesforce/label/c.msgDisplayValorTaxaVerificacao';
 import labelPaginaAceiteDataProvavelVencimento from '@salesforce/label/c.labelPaginaAceiteDataProvavelVencimento';
 
 import jQueryV2 from '@salesforce/resourceUrl/jQueryV2';
@@ -79,7 +78,6 @@ export default class PaginaAceite extends LightningElement {
     @track _validadecaoAssinatura = validadecaoAssinatura;
     @track _lblPaginaAceiteCampoRecorrencia = lblPaginaAceiteCampoRecorrencia;
     @track _lblPaginaAceiteCampoParcelamento = lblPaginaAceiteCampoParcelamento;
-    @track _mensagemCobrancaValidacaoDadosBancarios = mensagemCobrancaValidacaoDadosBancarios;
     @track _labelPaginaAceiteDataProvavelVencimento = labelPaginaAceiteDataProvavelVencimento;
 
     @track tipoContaPJ = false;
