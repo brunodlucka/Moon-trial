@@ -36,21 +36,26 @@ public class TransferirConversaParaBotUseCaseTest {
     public static void deveRealizarATransferenciaDaConversaComSucessoTest() {
         mockarApisDeAgente();
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        MessagingSession ms = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
 
         Test.startTest();
-        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase('conversationIdFake', conta.Id);
+        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase(ms.Id, 'conversationIdFake', conta.Id);
         Boolean retorno = useCase.executarTransferencia();
         Test.stopTest();
 
+        MessagingSession sessaoAtualizada = [SELECT Id, Agente__c FROM MessagingSession LIMIT 1];
+
         Assert.isTrue(retorno, 'Deve retornar verdadeiro/sucesso');
+        Assert.isNotNull(sessaoAtualizada.Agente__c);
     }
 
     @isTest
     public static void deveOcorrerErroNaTransferenciaDaConversaTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        MessagingSession ms = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
 
         Test.startTest();
-        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase('conversationIdFake', conta.Id);
+        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase(ms.Id, 'conversationIdFake', conta.Id);
         Boolean retorno = useCase.executarTransferencia();
         Test.stopTest();
 

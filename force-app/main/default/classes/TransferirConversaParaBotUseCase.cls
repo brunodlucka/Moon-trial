@@ -5,6 +5,7 @@
  * Data: 08/03/2024
  */
 public class TransferirConversaParaBotUseCase {
+    String messagingSessionId;
     String tokenAgente;
     String conversationId;
     String contaId;
@@ -16,7 +17,8 @@ public class TransferirConversaParaBotUseCase {
     /* API Name do flow utilizado para rotear Sessão do Messaging para o BOT */
     private static final String API_NAME_FLOW = 'OmniFlowInboundRotearParaMel';
 
-    public TransferirConversaParaBotUseCase(String conversationId, String contaId) {
+    public TransferirConversaParaBotUseCase(String messagingSessionId, String conversationId, String contaId) {
+        this.messagingSessionId = messagingSessionId;
         this.conversationId = conversationId;
         this.contaId = contaId;
         this.log = new Log();
@@ -29,12 +31,12 @@ public class TransferirConversaParaBotUseCase {
 
         try {
             obterTokenAgente();
-
             transferenciaConcluida = transferirConversaDoAgenteParaOBot();
-
             if (transferenciaConcluida) {
                 removerAgenteDaConversa();
             }
+
+            atualizarAgenteNaSessaoDoMessaging();
         } catch (Exception ex) {
             transferenciaConcluida = false;
             this.log.excecaoSemSalvar(ex);
@@ -57,5 +59,10 @@ public class TransferirConversaParaBotUseCase {
 
     private Boolean removerAgenteDaConversa() {
         return this.agenteOmniCallout.removerParticipanteConversa(this.factoryRequest.montarObjetoRemoverParticipanteConversaRequest(this.conversationId, UserInfo.getUserId().substring(0, 15)), this.tokenAgente);
+    }
+
+    private void atualizarAgenteNaSessaoDoMessaging() {
+        MessagingSession msgSession = new MessagingSession(Id = this.messagingSessionId, Agente__c = UserInfo.getUserId());
+        update msgSession;
     }
 }

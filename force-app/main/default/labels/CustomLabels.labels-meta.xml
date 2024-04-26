@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>EM_Container_Base_ParticipantJoinText_04I880000000YZZ_8914192</fullName>
-        <categories>EmbeddedMessaging</categories>
+        <fullName>labelBotaoEncerrarChatComNPS</fullName>
+        <categories>Sessão do Messaging</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>EM_Container_Base_ParticipantJoinText_04I880000000YZZ_8914192</shortDescription>
-        <value>{0} entrou na conversa</value>
-    </labels>
-    <labels>
-        <fullName>EM_Container_Base_ParticipantLeaveText_04I880000000YZZ_3504048</fullName>
-        <categories>EmbeddedMessaging</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>EM_Container_Base_ParticipantLeaveText_04I880000000YZZ_3504048</shortDescription>
-        <value>{0} saiu da conversa</value>
+        <shortDescription>Label do botão customizado de encerrar chat da Sessão do Msg</shortDescription>
+        <value>Encerrar chat com pesquisa NPS</value>
     </labels>
 </CustomLabels>
