@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>decisao_CriadoAtualizado</name>
+        <label>Criado ou Atualizado?</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>Criado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_RegistroCriado</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_FlowHabilitado</name>
+        <label>Flow habilitado?</label>
+        <locationX>380</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_FlowHabilitado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.TriggerFlow__c.Tarefa_Flow__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisao_CriadoAtualizado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>25/04/24 - Heitor Bresola
+Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&apos;. Adicionado o subfluxo &apos;Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado&apos; para atualizar o proprietário do lead gerado a partir da tarefa.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_RegistroCriado</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Tarefa - Flow - Depois de criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Tarefa - Flow - Depois criar e atualizar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisao_FlowHabilitado</targetReference>
+        </connector>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</name>
+        <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <flowName>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>
