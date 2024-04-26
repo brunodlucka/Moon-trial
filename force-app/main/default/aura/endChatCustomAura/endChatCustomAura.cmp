@@ -1,4 +1,4 @@
-<aura:component implements="flexipage:availableForAllPageTypes" access="global" description="Componente ouvinte dos eventos realizados pelo LWC conversationCustom">
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" description="Componente ouvinte dos eventos realizados pelo LWC conversationCustom">    
     <lightning:conversationToolkitAPI aura:id="conversationKit" />
     <lightning:omniToolkitAPI aura:id="omniToolkit" />
 

@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TarefaFlowDepoisCriarAtualizar</members>
-		<members>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</members>
+		<members>MessagingSessionTestFactory</members>
+		<members>TransferirConversaParaBotController</members>
+		<members>TransferirConversaParaBotControllerTest</members>
+		<members>TransferirConversaParaBotUseCase</members>
+		<members>TransferirConversaParaBotUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>endChatCustomAura</members>
+		<name>AuraDefinitionBundle</name>
+	</types>
+	<types>
+		<members>labelBotaoEncerrarChatComNPS</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>conversationCustom</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>

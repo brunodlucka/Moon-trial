@@ -12,7 +12,7 @@ public without sharing class MessagingSessionTestFactory {
         Conversation conversation = (Conversation) listSObject[0];
         
         /** Recupera um canal de mensagem previamente inserido na ORG */
-        MessagingChannel mc = [SELECT Id, DeveloperName FROM MessagingChannel LIMIT 1];
+        MessagingChannel mc = [SELECT Id, DeveloperName FROM MessagingChannel WHERE DeveloperName = 'Web_Chat' LIMIT 1];
     
         /** Cria usuário final para vincular na Sessão do Messaging */
         MessagingEndUser endUser = new MessagingEndUser();

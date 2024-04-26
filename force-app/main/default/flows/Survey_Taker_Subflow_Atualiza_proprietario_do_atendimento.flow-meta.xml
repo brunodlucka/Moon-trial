@@ -4,7 +4,7 @@
     <assignments>
         <name>Atribuir_OwnerId_dinamico</name>
         <label>Atribuir OwnerId dinâmico</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>registro_SurveyTaker.OwnerId</assignToReference>
@@ -14,13 +14,13 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Atualizar_owner_do_survey_taker</targetReference>
+            <targetReference>Possui_OwnerId_para_atribui_o</targetReference>
         </connector>
     </assignments>
     <decisions>
         <name>Atende_os_criterios_de_entrada</name>
         <label>Atende os critérios de entrada?</label>
-        <locationX>512</locationX>
+        <locationX>578</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -68,9 +68,31 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Possui_OwnerId_para_atribui_o</name>
+        <label>Possui OwnerId para atribuição?</label>
+        <locationX>314</locationX>
+        <locationY>650</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_possuiOwnerId</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>registro_SurveyTaker.OwnerId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Atualizar_owner_do_survey_taker</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Verifica_a_origem_da_survey</name>
         <label>Verifica a origem da survey</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Obter_caso_de_2_nivel</targetReference>
@@ -141,11 +163,11 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <recordLookups>
         <name>Obter_caso_de_2_nivel</name>
         <label>Obter caso de 2º Nível</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Atualizar_owner_do_survey_taker</targetReference>
+            <targetReference>Possui_OwnerId_para_atribui_o</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -173,7 +195,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <recordLookups>
         <name>Obter_sessao_do_messaging_do_protocolo</name>
         <label>Obter sessão do messaging do protocolo</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -194,8 +216,8 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <recordUpdates>
         <name>Atualizar_owner_do_survey_taker</name>
         <label>Atualizar owner do survey taker</label>
-        <locationX>182</locationX>
-        <locationY>650</locationY>
+        <locationX>50</locationX>
+        <locationY>758</locationY>
         <faultConnector>
             <targetReference>Criar_log</targetReference>
         </faultConnector>
@@ -203,7 +225,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>386</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Atende_os_criterios_de_entrada</targetReference>
@@ -213,8 +235,8 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <subflows>
         <name>Criar_log</name>
         <label>Criar log</label>
-        <locationX>578</locationX>
-        <locationY>758</locationY>
+        <locationX>314</locationX>
+        <locationY>866</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
