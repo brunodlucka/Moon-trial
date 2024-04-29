@@ -4,7 +4,7 @@
         <name>Enviar_pesquisa_NPS</name>
         <label>Enviar pesquisa NPS</label>
         <locationX>50</locationX>
-        <locationY>431</locationY>
+        <locationY>731</locationY>
         <actionName>MessagingSession.Email_para_atendimento_humano_finalizado_WhatsApp_Facebook</actionName>
         <actionType>emailAlert</actionType>
         <connector>
@@ -25,10 +25,7 @@
         <name>Verifica_envio_de_e_mail_da_pesquisa_NPS</name>
         <label>Verifica envio de e-mail da pesquisa NPS</label>
         <locationX>182</locationX>
-        <locationY>323</locationY>
-        <defaultConnector>
-            <targetReference>Verifica_proprietario_da_sessao</targetReference>
-        </defaultConnector>
+        <locationY>623</locationY>
         <defaultConnectorLabel>Não atende condição de envio</defaultConnectorLabel>
         <rules>
             <name>Atende_condicao_de_envio</name>
@@ -64,7 +61,10 @@
         <name>Verifica_proprietario_da_sessao</name>
         <label>Verifica proprietário da sessão</label>
         <locationX>182</locationX>
-        <locationY>731</locationY>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Verifica_envio_de_e_mail_da_pesquisa_NPS</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Não precisa atualizar proprietário</defaultConnectorLabel>
         <rules>
             <name>Precisa_atualizar_proprietario</name>
@@ -125,10 +125,7 @@ Flow de registro acionado depois de atualizar um registro da Sessão do Messagin
         <name>Atualizar_Data_Envio_NPS</name>
         <label>Atualizar Data Envio NPS</label>
         <locationX>50</locationX>
-        <locationY>539</locationY>
-        <connector>
-            <targetReference>Verifica_proprietario_da_sessao</targetReference>
-        </connector>
+        <locationY>839</locationY>
         <inputAssignments>
             <field>Data_Envio_NPS__c</field>
             <value>
@@ -141,7 +138,10 @@ Flow de registro acionado depois de atualizar um registro da Sessão do Messagin
         <name>Atualizar_Owner</name>
         <label>Atualizar Owner</label>
         <locationX>50</locationX>
-        <locationY>839</locationY>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Verifica_envio_de_e_mail_da_pesquisa_NPS</targetReference>
+        </connector>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
@@ -154,7 +154,7 @@ Flow de registro acionado depois de atualizar um registro da Sessão do Messagin
         <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Verifica_envio_de_e_mail_da_pesquisa_NPS</targetReference>
+            <targetReference>Verifica_proprietario_da_sessao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -162,6 +162,13 @@ Flow de registro acionado depois de atualizar um registro da Sessão do Messagin
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Ended</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Agente__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <object>MessagingSession</object>

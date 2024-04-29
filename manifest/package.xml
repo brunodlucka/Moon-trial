@@ -13,11 +13,21 @@
 		<name>AuraDefinitionBundle</name>
 	</types>
 	<types>
+		<members>BotMel</members>
+		<name>Bot</name>
+	</types>
+	<types>
 		<members>labelBotaoEncerrarChatComNPS</members>
 		<name>CustomLabel</name>
 	</types>
 	<types>
-        <members>OmniFlowOutboundRotearDaMel</members>
+		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_WhatsApp_Facebook</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
+		<members>ChatBot_Criar_Protocolo_de_Atendimento</members>
+		<members>OmniFlowOutboundRotearDaMel</members>
+		<members>SessaoDoMessagingFlowDepoisDeAtualizar</members>
 		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
 		<name>Flow</name>
 	</types>
@@ -25,9 +35,5 @@
 		<members>conversationCustom</members>
 		<name>LightningComponentBundle</name>
 	</types>
-	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_WhatsApp_Facebook</members>
-		<name>EmailTemplate</name>
-	</types>   
 	<version>58.0</version>
 </Package>
