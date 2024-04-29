@@ -1994,6 +1994,12 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
+                        <parameterName>protocoloId</parameterName>
+                        <type>Output</type>
+                        <variableName>Id_Protocolo</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
                         <parameterName>protocolo</parameterName>
                         <type>Output</type>
                         <variableName>protocolo</variableName>
@@ -2001,7 +2007,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>ee0ca082-32cd-4c64-a3e9-d856697443c8</variableOperationIdentifier>
+                <variableOperationIdentifier>4470f4e9-a402-4f6b-ad30-cd5c6dc07a29</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>bfe78087-a445-478d-81e6-a9e8bcab8c02</stepIdentifier>
             <type>VariableOperation</type>
@@ -2033,7 +2039,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>1e022371-ccbf-41dc-a132-821570be30ca</stepIdentifier>
+                <stepIdentifier>d5b06e0e-aaca-4a26-b3cc-3ca581f40812</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -2067,7 +2073,7 @@ Fim da vigência: {!assinaturaEscolhida.dataFinal}</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>395c2176-e7a7-429b-9356-8277b8785170</stepIdentifier>
+                <stepIdentifier>ac48e8b8-dbec-47c4-a221-b18dfc04a5b5</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -4398,41 +4404,34 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
         <botSteps>
             <botVariableOperation>
                 <botInvocation>
-                    <invocationActionName>ChatBot_Criar_Protocolo_de_Atendimento</invocationActionName>
-                    <invocationActionType>flow</invocationActionType>
-                    <invocationMappings>
-                        <parameterName>origem</parameterName>
-                        <type>Input</type>
-                        <variableName>Canal_de_entrada</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>contato</parameterName>
-                        <type>Input</type>
-                        <variableName>Contato</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>routableId</parameterName>
-                        <type>Input</type>
-                        <variableName>RoutableId</variableName>
-                        <variableType>ContextVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>protocolo</parameterName>
-                        <type>Output</type>
-                        <variableName>protocolo</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
+                    <invocationActionName>GerenciaFaturaVindiBotController</invocationActionName>
+                    <invocationActionType>apex</invocationActionType>
                     <invocationMappings>
                         <parameterName>idConta</parameterName>
-                        <type>Output</type>
+                        <type>Input</type>
                         <variableName>Id_Conta</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>tipoOperacao</parameterName>
+                        <type>Input</type>
+                        <value>CONSULTAR</value>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>faturas</parameterName>
+                        <type>Output</type>
+                        <variableName>faturas</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>faturasEmAberto</parameterName>
+                        <type>Output</type>
+                        <variableName>faturasEmAberto</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>819b37d9-4920-4db6-a473-3fc1966a3f59</variableOperationIdentifier>
+                <variableOperationIdentifier>8ceea088-9b63-4966-9e26-8e55b47335bb</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>916c423b-ddef-4528-b5e6-5696e0791375</stepIdentifier>
             <type>VariableOperation</type>
@@ -4486,7 +4485,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>6907f8d3-e7d0-46b3-bf6b-87b727dbfad8</stepIdentifier>
+                <stepIdentifier>10c0e506-ab55-4846-84ff-5e250054b863</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -4502,7 +4501,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
             </botStepConditions>
             <botSteps>
                 <botMessages>
-                    <message>Okay, vou te mostrar todas suas parcelas em atraso. Por favor, escolha uma das opções e será gerado um boleto apenas para a parcela escolhida.</message>
+                    <message>OK, vou te mostrar todas suas parcelas em atraso. Por favor, escolha uma das opções e será gerado um boleto apenas para a parcela escolhida.</message>
                     <messageIdentifier>66d62900-8a97-4337-9f78-987fc0b94e9b</messageIdentifier>
                 </botMessages>
                 <stepIdentifier>9feada4b-7705-4846-8754-f9a18f5c266d</stepIdentifier>
@@ -4515,7 +4514,7 @@ Diálogo para envio dos contratos ativos do cliente, através da class&quot;Envi
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>66be5f6f-6a4f-4f4b-b608-aff5aeef01dd</stepIdentifier>
+                <stepIdentifier>491b5e18-a67b-4672-9730-c703df01360c</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -4546,7 +4545,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>b8eab9a9-52fa-483f-8233-c0788a9b293b</stepIdentifier>
+                <stepIdentifier>a4908d9a-625c-46c6-aa15-2a48252fab4d</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -4756,15 +4755,15 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     <invocationActionName>EnvioDeBoletosBotController</invocationActionName>
                     <invocationActionType>apex</invocationActionType>
                     <invocationMappings>
-                        <parameterName>protocoloId</parameterName>
-                        <type>Input</type>
-                        <variableName>Id_Protocolo</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
                         <parameterName>contaId</parameterName>
                         <type>Input</type>
                         <variableName>Id_Conta</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>protocoloId</parameterName>
+                        <type>Input</type>
+                        <variableName>Id_Protocolo</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
@@ -4775,7 +4774,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>65eb496c-fb80-4576-b4c6-cb41efd3fa47</variableOperationIdentifier>
+                <variableOperationIdentifier>337b40ec-601a-4b4e-9d34-bb9a366792fe</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>48b36daf-f5ea-4267-91ca-131d603faf81</stepIdentifier>
             <type>VariableOperation</type>
@@ -4802,7 +4801,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>9f64465c-954f-47e8-82d3-3faedae05654</stepIdentifier>
+                <stepIdentifier>c31549ca-124c-4748-b677-dbab5909a0b9</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -4831,7 +4830,7 @@ Em breve faremos a baixa do seu pagamento em nossos sistemas.</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>8c198cbc-4b03-4871-874d-ada881aa40db</stepIdentifier>
+                <stepIdentifier>08ae96c2-c014-42bc-8469-03fc2497840f</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11117,7 +11116,7 @@ Até logo !!</message>
         <botDialogGroup>NPS_Pesquisa_de_satisfacao</botDialogGroup>
         <botSteps>
             <botMessages>
-                <message>Antes de encerrar, poderia responder nossa pesquisa de satisfação? São apenas duas perguntinhas e sua opinião é muito importante para nós.</message>
+                <message>Olá, aqui é a Mel novamente. Antes de encerrarmos, poderia responder nossa pesquisa de satisfação? São apenas duas perguntinhas e sua opinião é muito importante para nós.</message>
                 <messageIdentifier>24ec3ec6-7f0e-48ba-a3c9-6d00e2c23417</messageIdentifier>
             </botMessages>
             <stepIdentifier>dfe1f64d-2282-4a06-af63-3ec6c527b687</stepIdentifier>
@@ -11137,7 +11136,7 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>a6651cc4-8382-49db-bd02-dc9854bfaf6e</variableOperationIdentifier>
+                <variableOperationIdentifier>bd34de97-fd55-42e1-accb-9cf6b9a6ed26</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>8a069f01-154b-4a4e-9271-36e854126669</stepIdentifier>
             <type>VariableOperation</type>
@@ -11156,7 +11155,7 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>6899392d-b3e8-4275-b54f-363c6b415c15</variableOperationIdentifier>
+                <variableOperationIdentifier>8bf1dc43-3051-444a-9b12-e24a17553df5</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>e9400072-6818-4c7a-b448-a2475f4ec79a</stepIdentifier>
             <type>VariableOperation</type>
@@ -11208,7 +11207,7 @@ Até logo!</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>f5eb4fad-7b34-4150-b05a-be11e7189e89</variableOperationIdentifier>
+                <variableOperationIdentifier>fba3155b-fed1-4592-93d1-c735f97fe54e</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>e53554d7-ee93-46a0-a383-2c16cfa4babd</stepIdentifier>
             <type>VariableOperation</type>
@@ -11218,7 +11217,7 @@ Até logo!</message>
                 <conversationSystemMessage>
                     <type>EndChat</type>
                 </conversationSystemMessage>
-                <stepIdentifier>496b1eb4-61e5-4171-872f-b70fa1bd1030</stepIdentifier>
+                <stepIdentifier>4419a39d-3536-400a-8a72-f6f16a8a2d13</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>

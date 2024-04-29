@@ -198,7 +198,7 @@ Fluxo responsável por criar registro de Protocolo para o atendimento via ChatBo
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
-        <isOutput>false</isOutput>
+        <isOutput>true</isOutput>
     </variables>
     <variables>
         <description>Id do roteável gerado pelo chat bot</description>
