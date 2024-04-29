@@ -28,7 +28,7 @@
         <name>FormaDePagamentoValidaParaAlterarVencimento</name>
         <label>Forma de Pagamento Valida para Alterar Vencimento?</label>
         <locationX>578</locationX>
-        <locationY>350</locationY>
+        <locationY>242</locationY>
         <defaultConnector>
             <targetReference>ErroFormaDePagamento</targetReference>
         </defaultConnector>
@@ -51,7 +51,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>TerminouPeriodoDeEsperaParaAlterarVencimento</targetReference>
+                <targetReference>AlterarVencimento</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -69,7 +69,7 @@
             <name>simTerminou</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>podeAlterarVencimento</leftValueReference>
+                <leftValueReference>ObterContratoPai.PodeAlterarDiaVencimento__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -81,8 +81,12 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Alteração - 09-11-23 - Flávio Branco
+    <description>29/04/2024 - Heitor Bresola
+Ajustado o flow para olhar a regra de negócio no contrato pai.  
+
+Alteração - 09-11-23 - Flávio Branco
 Refatoração do flow para otimizar as decisões e exibição das mensagens de sucesso e erro.
+
 Alteração - 17/08/23 - André Pereira
 Alteração realizada no fluxo para modificar o comportamento do fluxo de alteração de dia de vencimento para atenuar as eventuais dúvidas dos usuários quanto à diferença entre dia de envio ao banco e dia de cobrança. A partir dessa alteração, quando se tratar de Débito Bancário, será adicionado ao dia de vencimento os dias de processamento de cada banco.</description>
     <environments>Default</environments>
@@ -102,19 +106,12 @@ DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempo
         <scale>0</scale>
     </formulas>
     <formulas>
-        <name>podeAlterarVencimento</name>
-        <dataType>Boolean</dataType>
-        <expression>OR( ISNULL({!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c}),AND(NOT(ISNULL({!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c})),
-TODAY() &gt;= ADDMONTHS({!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c},3)))</expression>
-    </formulas>
-    <formulas>
         <name>tempoProcessarPagamento</name>
         <dataType>Number</dataType>
         <expression>IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;caixa&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;santander&apos;), ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_De_brasilia&apos;)), 3, IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;bradesco&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_do_brasil&apos;)), 4, IF(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;itau&apos;), 6, 0)))</expression>
         <scale>0</scale>
     </formulas>
     <interviewLabel>Contrato Pai - {!$Flow.CurrentDateTime}</interviewLabel>
-    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>Contrato Pai - Alterar Dia de Vencimento</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -142,7 +139,7 @@ TODAY() &gt;= ADDMONTHS({!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c}
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>AlterarVencimento</targetReference>
+            <targetReference>FormaDePagamentoValidaParaAlterarVencimento</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -173,13 +170,13 @@ TODAY() &gt;= ADDMONTHS({!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c}
     <screens>
         <name>AlterarVencimento</name>
         <label>Alterar Vencimento</label>
-        <locationX>578</locationX>
-        <locationY>242</locationY>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>FormaDePagamentoValidaParaAlterarVencimento</targetReference>
+            <targetReference>TerminouPeriodoDeEsperaParaAlterarVencimento</targetReference>
         </connector>
         <fields>
             <name>AV_Cabecalho</name>
@@ -282,7 +279,7 @@ CEILING({!AV_DiaDoProvavelVencimento}) - {!AV_DiaDoProvavelVencimento} = 0)</for
         <name>ErroFormaDePagamento</name>
         <label>Erro Forma de Pagamento</label>
         <locationX>842</locationX>
-        <locationY>458</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
