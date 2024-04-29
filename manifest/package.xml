@@ -17,6 +17,7 @@
 		<name>CustomLabel</name>
 	</types>
 	<types>
+        <members>OmniFlowOutboundRotearDaMel</members>
 		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
 		<name>Flow</name>
 	</types>
@@ -24,5 +25,9 @@
 		<members>conversationCustom</members>
 		<name>LightningComponentBundle</name>
 	</types>
+	<types>
+		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_WhatsApp_Facebook</members>
+		<name>EmailTemplate</name>
+	</types>   
 	<version>58.0</version>
 </Package>
