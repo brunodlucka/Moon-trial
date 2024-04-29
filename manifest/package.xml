@@ -1,39 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>MessagingSessionTestFactory</members>
-		<members>TransferirConversaParaBotController</members>
-		<members>TransferirConversaParaBotControllerTest</members>
-		<members>TransferirConversaParaBotUseCase</members>
-		<members>TransferirConversaParaBotUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>endChatCustomAura</members>
-		<name>AuraDefinitionBundle</name>
-	</types>
-	<types>
-		<members>BotMel</members>
-		<name>Bot</name>
-	</types>
-	<types>
-		<members>labelBotaoEncerrarChatComNPS</members>
-		<name>CustomLabel</name>
-	</types>
-	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_WhatsApp_Facebook</members>
-		<name>EmailTemplate</name>
-	</types>
-	<types>
-		<members>ChatBot_Criar_Protocolo_de_Atendimento</members>
-		<members>OmniFlowOutboundRotearDaMel</members>
-		<members>SessaoDoMessagingFlowDepoisDeAtualizar</members>
-		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
+		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>conversationCustom</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
