@@ -21,7 +21,7 @@ public class GerarPedidosConversaoSAPUseCaseTest {
 
         for (Asset ativo : ativos) {
             ativo.Resgate__c = resgate.Id;
-            ativo.Status = AssetPickListsValues.CONVERTIDO;
+            ativo.Status = AssetPickListsValues.EM_CONVERSAO;
         }
 
         update ativos;
@@ -77,12 +77,13 @@ public class GerarPedidosConversaoSAPUseCaseTest {
         useCase.executar();
         Test.stopTest();
 
-        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c, DocEntry_PC__c FROM Asset];
+        List<Asset> ativosAtualizados = [SELECT Id, DocEntry__c, DocEntry_PC__c, Status FROM Asset];
         Resgate__c resgateAtualizado = TestUtils.obterPrimeiroResgateEncontrado();
 
         for (Asset ativo : ativosAtualizados) {
             Assert.isNotNull(ativo.DocEntry__c, 'O DocEntry de PV deve estar preenchido');
             Assert.isNotNull(ativo.DocEntry_PC__c, 'O DocEntry de PC deve estar preenchido');
+            Assert.areEqual(AssetPickListsValues.CONVERTIDO, ativo.Status, 'O status do ativo deve ser convertido');
         }
 
         Assert.isTrue(resgateAtualizado.CriadoNoSAP__c, 'O flag CriadoNoSAP deve estar marcado');

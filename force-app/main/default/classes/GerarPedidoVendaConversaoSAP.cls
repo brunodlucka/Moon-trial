@@ -7,7 +7,7 @@ public class GerarPedidoVendaConversaoSAP extends GerarPedidoSAPAbstract {
         Resgate__c resgateDaIteracao;
 
         try {
-            this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
+            this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String> { AssetPickListsValues.EM_CONVERSAO });
             this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
             this.itensDeResgate = this.itemResgateRepo.obterPorResgates(getResgatesIds());
             this.itensPorResgateMap = obterItensPorResgate();
@@ -49,6 +49,8 @@ public class GerarPedidoVendaConversaoSAP extends GerarPedidoSAPAbstract {
             for (Asset ativo : diariasUtilizadasDaAssinatura) {
                 Asset ativoAAtualizar = new Asset(Id = ativo.Id);
                 ativoAAtualizar.DocEntry__c = pedido.DocEntry;
+                ativoAAtualizar.Status = AssetPickListsValues.CONVERTIDO;
+                ativoAAtualizar.Data_de_Utilizacao__c = Date.today();
                 this.ativosAAtualizar.add(ativoAAtualizar);
             }                         
         }
