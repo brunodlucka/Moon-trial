@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
-		<name>Flow</name>
+		<members>TarefaTipoDeRegistro</members>
+		<members>TarefaTipoDeRegistroTest</members>
+		<members>TaskTriggerHandler</members>
+		<members>TaskTriggerHandlerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>TaskTrigger</members>
+		<name>ApexTrigger</name>
 	</types>
 	<version>58.0</version>
 </Package>
