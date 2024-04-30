@@ -25,26 +25,24 @@ public class FinalizarProcessoConversaoUseCase {
     public void executar() {
         Map<Id,Case> casosMap = new Map<Id,Case>(this.caseRepo.obterPorIds(obterCasosIds()));
         List<Case> casosAAtualizar = new List<Case>();
-        List<Asset> assetsAAtualizar = new List<Asset>();
-        List<Asset> assets = this.assetRepo.obterPorResgates(obterResgatesIds(), new List<String>{AssetPickListsValues.EM_CONVERSAO});
+        List<Asset> assets = this.assetRepo.obterPorResgates(obterResgatesIds(), new List<String> { AssetPickListsValues.EM_CONVERSAO });
 
-        for(Resgate__c resgate : this.newRecordList) {
-            if(String.isBlank(resgate.Caso__c)) {return;}
+        for (Resgate__c resgate : this.newRecordList) {
+            if(String.isBlank(resgate.Caso__c)) { return; }
             Case caso = casosMap.get(resgate.Caso__c);
 
-            if(atendeRequisitosParaFinalizarResgate(resgate, this.oldRecordMap)) {
-                if(!atendeRequisitoParaConverterDiarias(resgate, assets)) {
+            if (atendeRequisitosParaFinalizarResgate(resgate, this.oldRecordMap)) {
+                if (!atendeRequisitoParaConverterDiarias(resgate, assets)) {
                     resgate.addError('Atenção! Foram convertidas mais diárias que o necessário.');
                 }
 
                 resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-                assetsAAtualizar = converterAssets(assets);
                 caso.Status = CasePickListsValues.FINALIZADO;
                 casosAAtualizar.add(caso);
             }
         }
+        
         this.caseRepo.atualizar(casosAAtualizar);
-        this.assetRepo.atualizar(assetsAAtualizar);
     }
 
     private Boolean atendeRequisitosParaFinalizarResgate(Resgate__c resgate, Map<Id, Resgate__c> oldRecordMap) {
@@ -85,13 +83,5 @@ public class FinalizarProcessoConversaoUseCase {
             resgatesIds.add(resgate.Id);
         }
         return resgatesIds;
-    }
-
-    public List<Asset> converterAssets(List<Asset> assets) {
-        for (Asset asset : assets) {
-            asset.Status = AssetPickListsValues.CONVERTIDO;
-            asset.Data_de_Utilizacao__c = Date.today();
-        }
-        return assets;
     }
 }
