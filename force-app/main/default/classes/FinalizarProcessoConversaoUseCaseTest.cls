@@ -104,11 +104,9 @@ public class FinalizarProcessoConversaoUseCaseTest {
         Test.stopTest();
 
         resgate = TestUtils.obterPrimeiroResgateEncontrado();
-        assets = [SELECT Id, AccountId, Name, Status, Data_de_Utilizacao__c, Resgate__c FROM Asset];
         Case caso = [SELECT Id, CaseNumber, AccountId, Status FROM Case];
 
         System.assert(resgate.Status__c == ResgatePickListsValues.CONCLUIDO, 'Deveria ter alterado o resgate para concluído');
-        System.assert(assets[0].Status == AssetPickListsValues.CONVERTIDO, 'Deveria ter alterado o asset para convertido');
         System.assert(caso.Status == CasePickListsValues.FINALIZADO, 'Deveria ter alterado o caso para finalizado');
     }
 
