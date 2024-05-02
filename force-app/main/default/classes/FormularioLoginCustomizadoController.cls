@@ -22,7 +22,6 @@ public without sharing class FormularioLoginCustomizadoController {
             return new Sucesso(lgn?.getUrl());
         }
         catch (Exception ex) {
-            new Log().excecao(ex);
             return new Falha();
         }
     }
