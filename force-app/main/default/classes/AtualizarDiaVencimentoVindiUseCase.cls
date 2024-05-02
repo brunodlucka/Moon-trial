@@ -25,23 +25,37 @@ public class AtualizarDiaVencimentoVindiUseCase {
         ContratoPaiRepository contratoPaiRepo;
         Contrato_Pai__c contratoPai;
         AssinaturaVindiCallout assinaturaVindiCallout;
+        PeriodoVindiCallout periodoVindiCallout;
 
         public AtualizarVencimento(Contrato_Pai__c contratoPai) {
             this.contratoPaiRepo = new ContratoPaiRepository();
             this.contratoPai = contratoPai;
             this.assinaturaVindiCallout = new AssinaturaVindiCallout();
+            this.periodoVindiCallout = new PeriodoVindiCallout();
         }
 
         public void execute(QueueableContext context) {
             try{
                 contratoPai = contratoPaiRepo.obterPorId(contratoPai.Id);
-                AssinaturaVindiCallout.SubscriptionUpdateDueDay subDueDay = montarSubscriptionUpdateDueDay(contratoPai);
-                AssinaturaVindiCallout.SubscriptionResponse subResponse = assinaturaVindiCallout.atualizarDataVencimento(subDueDay, contratoPai.Id_Assinatura_Vindi__c);
-                System.debug('SUB->' + subResponse);
-                if(subResponse?.subscription != null){
-                    contratoPai.Ultima_Atualizacao_Dia_Vencimento__c = Date.today();
-                    contratoPaiRepo.atualizar(contratoPai);
+
+                List<PeriodoVindiCallout.Period> periods =  this.periodoVindiCallout.ListarPeriodosPeloIdAssinatura(contratoPai.Id_Assinatura_Vindi__c);
+
+                if(periods.size() == 0 ) return;
+    
+                PeriodoVindiCallout.Period last = periods.get(0);
+
+                PeriodoVindiCallout.UpdatePeriodCommand updateCommand = calcularDataPeriodo(contratoPai, last);
+
+                if(updateCommand != null ){
+
+                    PeriodoVindiCallout.Period subResponse = periodoVindiCallout.AtualisarPeriodo(last.id, updateCommand);
+                    System.debug('SUB->' + subResponse);
+                    if(subResponse != null){
+                        contratoPai.Ultima_Atualizacao_Dia_Vencimento__c = Date.today();
+                        contratoPaiRepo.atualizar(contratoPai);
+                    }
                 }
+
                 AssinaturaVindiCallout.salvarLogs(null);
             }
             catch(Exception e){
@@ -49,14 +63,25 @@ public class AtualizarDiaVencimentoVindiUseCase {
             }
         }
 
-        private assinaturaVindiCallout.SubscriptionUpdateDueDay montarSubscriptionUpdateDueDay(Contrato_Pai__c contratoPai){
+        private PeriodoVindiCallout.UpdatePeriodCommand calcularDataPeriodo(Contrato_Pai__c contratoPai, PeriodoVindiCallout.Period period){
+            
+            PeriodoVindiCallout.UpdatePeriodCommand command = period.CreateUpdateCommand();
+            Integer diaVencimento = Integer.valueOf(contratoPai.Dia_Vencimento__c);
 
-            AssinaturaVindiCallout.SubscriptionUpdateDueDay subDueDay = new AssinaturaVindiCallout.SubscriptionUpdateDueDay();
-            subDueDay.payment_method_code = VindiUtils.obterPaymentMethodsCodeDo(contratoPai.Banco__c);
-            subDueDay.billing_trigger_type = 'day_of_month';
-            subDueDay.billing_trigger_day = contratoPai.Dia_Vencimento__c;
+            Date endAt = Date.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
+        
+            if(endAt < period.end_at) {
+                endAt = endAt.addMonths(1);
+            }
 
-            return subDueDay;
+            // atualizar data para n dias antes da cobrança
+
+            endAt = endAt.addDays(-1);
+
+            command.ChangeEndAt(endAt);
+
+
+            return command;
 
         }
 

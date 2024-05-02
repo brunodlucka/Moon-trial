@@ -183,12 +183,14 @@ public class PeriodoVindiCalloutTests {
 
     public class MockPeriodUpdateRequest implements HttpCalloutMock {
         public List<HttpResponse> responses {get; private set;}
+        public List<PeriodoVindiCallout.UpdatePeriodCommand> comands {get; private set;}
         private PeriodoVindiCallout.Period targetPeriod;
         public Integer httpStatusCode {get; private set;}
 
-        private MockPeriodUpdateRequest(PeriodoVindiCallout.Period targetPeriod, Integer httpStatusCode) {
+        public MockPeriodUpdateRequest(PeriodoVindiCallout.Period targetPeriod, Integer httpStatusCode) {
             
             this.responses = new List<HttpResponse>();
+            this.comands = new List<PeriodoVindiCallout.UpdatePeriodCommand>(); 
             this.targetPeriod = targetPeriod;
             this.httpStatusCode = httpStatusCode;
         }
@@ -196,6 +198,9 @@ public class PeriodoVindiCalloutTests {
         public System.HttpResponse respond(System.HttpRequest httpRequest) {
 
             PeriodoVindiCallout.UpdatePeriodCommand command =  (PeriodoVindiCallout.UpdatePeriodCommand) JSON.deserialize(httpRequest.getBody(), PeriodoVindiCallout.UpdatePeriodCommand.class);
+          
+            this.comands.add(command);
+          
             HttpResponse res =  new HttpResponse();
 
             res.setHeader('Content-Type', 'application/json');
