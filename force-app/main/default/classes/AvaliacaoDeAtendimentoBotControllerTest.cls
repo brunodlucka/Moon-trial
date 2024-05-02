@@ -25,15 +25,20 @@ public class AvaliacaoDeAtendimentoBotControllerTest {
 
     @isTest
     public static void enviarPesquisaDeSatisfacaoPeloChatBot(){
+        MessagingSession sessaoMsg = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
+
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Protocolo__c protocolo = obterProtocolo();
         String notaDoAtendimento = '8';
         String probabilidadeDeIndicacao = '9';
         Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
 
+        sessaoMsg.Conta__c = conta.Id;
+        sessaoMsg.Protocolo__c = protocolo.Id;
+        update sessaoMsg;
+
         AvaliacaoDeAtendimentoBotController.BotInputs input = new AvaliacaoDeAtendimentoBotController.BotInputs();
-        input.contaId = conta.Id;
-        input.protocoloId = protocolo.Id;
+        input.messagingSessionId = sessaoMsg.Id;
         input.notaDoAtendimento = notaDoAtendimento;
         input.probabilidadeDeIndicacao = probabilidadeDeIndicacao;
 

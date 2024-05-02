@@ -51,8 +51,6 @@ export default class ConversationCustom extends LightningElement {
 
     get desabilitaAcoes() {
         return (getFieldValue(this.messagingSession.data, STATUS_FIELD) !== 'Active') || 
-                !getFieldValue(this.messagingSession.data, ID_PROTOCOLO_FIELD) ||
-                !getFieldValue(this.messagingSession.data, ID_CONTATO_FIELD) ||
                 (getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Active' && 
                  getFieldValue(this.messagingSession.data, ID_OWNER_FIELD) != this.userId);
     }

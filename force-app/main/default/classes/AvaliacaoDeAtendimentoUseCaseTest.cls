@@ -68,6 +68,39 @@ public class AvaliacaoDeAtendimentoUseCaseTest {
     }
 
     @isTest
+    public static void deveCriarSurveyTakerESurveyQuestionResponseComSucessoPeloConstrutorSecundarioTest(){
+        MessagingSession sessaoMsg = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
+
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Protocolo__c protocolo = TestUtils.obterPrimeiroProtocoloEncontrado();
+        Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
+        Survey__c survey = TestUtils.obterPrimeiraSurveyTelefoniaEChatEncontrada();
+        Integer notaDoAtendimento = 10;
+        Integer probabilidadeDeIndicacao = 9;
+
+        sessaoMsg.Conta__c = conta.Id;
+        sessaoMsg.Protocolo__c = protocolo.Id;
+        update sessaoMsg;
+
+        Test.startTest();
+        new AvaliacaoDeAtendimentoUseCase(sessaoMsg.Id, notaDoAtendimento, probabilidadeDeIndicacao).executar();
+        Test.stopTest();
+
+        SurveyTaker__c surveyTaker = obterSurveyTaker();
+
+        System.assertEquals(survey.Id, surveyTaker.Survey__c,  'Deveria ter preenchido o campo de referência Survey__c');
+        System.assertEquals(protocolo.id, surveyTaker.Protocolo__c, 'Deveria ter preenchido o campo de referência Protocolo__c');
+        System.assertEquals(contato.Id, surveyTaker.Contact__c,  'Deveria ter preenchido o campo de referência Contact__c');
+        System.assertEquals(UserInfo.getUserId(), surveyTaker.User__c,  'Deveria ter preenchido o campo de referência User__c');
+        System.assertEquals(true, surveyTaker.Completed__c,  'Deveria ter preenchido o campo booleano Completed__c');
+
+        List<Survey_Question__c> questions = obterSurveyQuestion();
+
+        List<SurveyQuestionResponse__c> responses = obterSurveyQuestionResponse();
+        System.assertEquals(2, responses.size(), 'Deveria ter criado 2 respostas.');
+    }    
+
+    @isTest
     public static void deveLancarExcecaoQuandoNaoEncontrarAConta(){
         String idDeContaFalso = '012WW97ACCOUNTFAKE';
         Protocolo__c protocolo = TestUtils.obterPrimeiroProtocoloEncontrado();
