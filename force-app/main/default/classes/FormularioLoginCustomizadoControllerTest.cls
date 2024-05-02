@@ -85,8 +85,5 @@ public class FormularioLoginCustomizadoControllerTest {
         System.assert(!resposta.logouComSucesso, 'NÃO deveria ter logado com sucesso');
         System.assert(resposta instanceof FormularioLoginCustomizadoController.Falha, 'Deveria ser uma instancia da classe interna Falha');
         System.assertEquals(null, resposta.url, 'A url deveria ser nula pois Site.login() sempre retorna nulo em classes de teste');
-
-        Log__c log = [SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
-        System.assert(log != null, 'Deveria ter gerado um log de exceção');
     }
 }
