@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Lead.JaUtilizouAlgumClubeDeHospedagem__c</members>
-		<members>Lead.QuaisMesesDoAnoVocePrefereViajar__c</members>
-		<members>Lead.QuaisTiposDeAcomodacoesVocePrefere__c</members>
-		<members>Lead.QuaisTiposDeDestinosVocePrefere__c</members>
-		<members>Lead.QualSeuOrcamentoParaHospedagem__c</members>
-		<members>Lead.QuantasDiariasVoceUtilizaPorViagem__c</members>
-		<members>Lead.QuantasPessoasViajamJuntoComVoce__c</members>
-		<members>Lead.QuantasVezesVoceViajaPorAno__c</members>
+		<members>AtualizarDiaVencimentoVindiScheduler</members>
+		<members>AtualizarDiaVencimentoVindiUseCase</members>
+		<members>ContratoPaiRepository</members>
+		<members>CustomDate</members>
+		<members>PeriodoVindiCallout</members>
+		<members>TestUtils</members>
+		<members>CSUtils</members>
+		<members>AtualizarDiaVencVindiSchedulerTest</members>
+		<members>AtualizarDiaVencimentoVindiUseCaseTest</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>CustomDateHandlerTest</members>
+		<members>PeriodoVindiCalloutTest</members>
+		<members>GerenciaFaturaVindiUseCaseTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Contrato_Pai__c.Data_de_Agendamento_Dia_Vencimento__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Lead.VR05_LEAD_QualificacaoQuantPessoas</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>58.0</version>
 </Package>
