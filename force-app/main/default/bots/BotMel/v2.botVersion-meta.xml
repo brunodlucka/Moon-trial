@@ -124,6 +124,12 @@
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
+                        <parameterName>agenteId</parameterName>
+                        <type>Output</type>
+                        <variableName>Id_Agente</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
                         <parameterName>protocoloId</parameterName>
                         <type>Output</type>
                         <variableName>Id_Protocolo</variableName>
@@ -131,19 +137,14 @@
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>afdfaa52-7c77-42f8-adc4-ce7e65688748</variableOperationIdentifier>
+                <variableOperationIdentifier>756b2979-4087-45da-96a8-935c10a2644f</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>b91602e2-d84d-44b0-954e-a3c2016d0427</stepIdentifier>
             <type>VariableOperation</type>
         </botSteps>
         <botSteps>
             <botStepConditions>
-                <leftOperandName>IdContato</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>IsSet</operatorType>
-            </botStepConditions>
-            <botStepConditions>
-                <leftOperandName>Id_Protocolo</leftOperandName>
+                <leftOperandName>Id_Agente</leftOperandName>
                 <leftOperandType>ConversationVariable</leftOperandType>
                 <operatorType>IsSet</operatorType>
             </botStepConditions>
@@ -154,7 +155,7 @@
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>4c70348e-0b2d-4607-8ef0-40366eeddd0e</stepIdentifier>
+                <stepIdentifier>e49ff449-b81f-4e62-9ebb-18bd128077e7</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -224,7 +225,7 @@
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>0cb804d2-951c-4fc7-95b7-b1ef75788e7d</variableOperationIdentifier>
+                <variableOperationIdentifier>fd79a41b-2610-4b2c-a2c4-e8bdff06b93e</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>c0ab0563-1e6b-4d25-8bdf-58236cbb6e18</stepIdentifier>
             <type>VariableOperation</type>
@@ -251,7 +252,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>02e5df41-d872-481a-a3d7-b29fd4e44d91</stepIdentifier>
+                <stepIdentifier>08d506dd-8b39-4ad7-a91d-e64d7f19c093</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -271,7 +272,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>73bf44ab-4480-4c4c-9732-694e6ba3448c</stepIdentifier>
+                <stepIdentifier>0d4037f5-ed2e-4671-b0c0-d24f5a56b3cc</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -10546,27 +10547,21 @@ Até logo!</message>
                     <invocationActionName>AvaliacaoDeAtendimentoBotController</invocationActionName>
                     <invocationActionType>apex</invocationActionType>
                     <invocationMappings>
-                        <parameterName>notaDoAtendimento</parameterName>
-                        <type>Input</type>
-                        <variableName>Nota_do_atendimento</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
                         <parameterName>probabilidadeDeIndicacao</parameterName>
                         <type>Input</type>
                         <variableName>Nota_de_indicacao</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>protocoloId</parameterName>
+                        <parameterName>messagingSessionId</parameterName>
                         <type>Input</type>
-                        <variableName>Id_Protocolo</variableName>
-                        <variableType>ConversationVariable</variableType>
+                        <variableName>RoutableId</variableName>
+                        <variableType>ContextVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>contaId</parameterName>
+                        <parameterName>notaDoAtendimento</parameterName>
                         <type>Input</type>
-                        <variableName>Id_Conta</variableName>
+                        <variableName>Nota_do_atendimento</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
@@ -10577,7 +10572,7 @@ Até logo!</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>123040f4-956f-4961-81b0-b6b3de3bbd5e</variableOperationIdentifier>
+                <variableOperationIdentifier>b5495a2f-2909-4972-9b32-6c7eefe90bc3</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>1be393e0-a695-424b-b14e-e7ddf6e31c8f</stepIdentifier>
             <type>VariableOperation</type>
@@ -10587,7 +10582,7 @@ Até logo!</message>
                 <conversationSystemMessage>
                     <type>EndChat</type>
                 </conversationSystemMessage>
-                <stepIdentifier>88937b01-7f14-45e5-b81a-61a2ced19358</stepIdentifier>
+                <stepIdentifier>4d266765-5901-4fe0-ae9e-3eb7c3a78e35</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11136,7 +11131,7 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>bd34de97-fd55-42e1-accb-9cf6b9a6ed26</variableOperationIdentifier>
+                <variableOperationIdentifier>b5a8bb2a-b06e-4bb0-87b3-57c00fb7f421</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>8a069f01-154b-4a4e-9271-36e854126669</stepIdentifier>
             <type>VariableOperation</type>
@@ -11155,7 +11150,7 @@ Até logo !!</message>
                 </messageDefinition>
                 <optionalCollect>false</optionalCollect>
                 <type>Collect</type>
-                <variableOperationIdentifier>8bf1dc43-3051-444a-9b12-e24a17553df5</variableOperationIdentifier>
+                <variableOperationIdentifier>2c55154d-ece6-40ea-8487-d7f8cd8170d7</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>e9400072-6818-4c7a-b448-a2475f4ec79a</stepIdentifier>
             <type>VariableOperation</type>
@@ -11176,27 +11171,21 @@ Até logo!</message>
                     <invocationActionName>AvaliacaoDeAtendimentoBotController</invocationActionName>
                     <invocationActionType>apex</invocationActionType>
                     <invocationMappings>
-                        <parameterName>notaDoAtendimento</parameterName>
-                        <type>Input</type>
-                        <variableName>Nota_do_atendimento</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>contaId</parameterName>
-                        <type>Input</type>
-                        <variableName>Id_Conta</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
                         <parameterName>probabilidadeDeIndicacao</parameterName>
                         <type>Input</type>
                         <variableName>Nota_de_indicacao</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>protocoloId</parameterName>
+                        <parameterName>messagingSessionId</parameterName>
                         <type>Input</type>
-                        <variableName>Id_Protocolo</variableName>
+                        <variableName>RoutableId</variableName>
+                        <variableType>ContextVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>notaDoAtendimento</parameterName>
+                        <type>Input</type>
+                        <variableName>Nota_do_atendimento</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
@@ -11207,7 +11196,7 @@ Até logo!</message>
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>fba3155b-fed1-4592-93d1-c735f97fe54e</variableOperationIdentifier>
+                <variableOperationIdentifier>ba26377f-9d0c-4f0a-b7bc-5f4c74fd13d8</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>e53554d7-ee93-46a0-a383-2c16cfa4babd</stepIdentifier>
             <type>VariableOperation</type>
@@ -11217,7 +11206,7 @@ Até logo!</message>
                 <conversationSystemMessage>
                     <type>EndChat</type>
                 </conversationSystemMessage>
-                <stepIdentifier>4419a39d-3536-400a-8a72-f6f16a8a2d13</stepIdentifier>
+                <stepIdentifier>0fabec45-f8d8-4de3-bc05-7cf1d8ba4d5c</stepIdentifier>
                 <type>SystemMessage</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11432,6 +11421,11 @@ Até logo!</message>
         <dataType>Text</dataType>
         <developerName>IdUsuario</developerName>
         <label>Id Usuario</label>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <developerName>Id_Agente</developerName>
+        <label>Id Agente</label>
     </conversationVariables>
     <conversationVariables>
         <dataType>Id</dataType>

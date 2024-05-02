@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Sessao_do_messaging_Padrao</members>
-		<name>FlexiPage</name>
+		<members>AvaliacaoDeAtendimentoBotController</members>
+		<members>AvaliacaoDeAtendimentoBotControllerTest</members>
+		<members>AvaliacaoDeAtendimentoUseCase</members>
+		<members>AvaliacaoDeAtendimentoUseCaseTest</members>
+		<members>MessagingSessionRepository</members>
+		<members>MessagingSessionRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>BotMel</members>
+		<name>Bot</name>
+	</types>
+	<types>
+		<members>SurveyTaker__c.SessaoDoMessaging__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>ChatBotObterSessaoDoMessaging</members>
+		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>conversationCustom</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>58.0</version>
 </Package>
