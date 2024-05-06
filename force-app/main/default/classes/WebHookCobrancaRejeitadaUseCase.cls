@@ -42,16 +42,18 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             this.data = (Data) JSON.deserialize(this.jsonWebHook, Data.class);
             this.conta = this.accountRepo.obterPorIdVindi(this.data.charge.customer.id);
             
-            try {
-                pendenciarOportunidade();
-                criarCasoDeInadimplencia();
-                this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), String.join(this.retornoProcessos, ' '));
-            } catch (Exception ex) {
-                System.debug('Exception WebHookCobrancaRejeitadaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
-                this.log.excecaoSemSalvar(ex);
-            } finally {
-                this.log.setContaId(this.conta?.Id);
-                this.log.salvar();
+            if (this.conta != null) {
+                try {
+                    pendenciarOportunidade();
+                    criarCasoDeInadimplencia();
+                    this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), String.join(this.retornoProcessos, ' '));
+                } catch (Exception ex) {
+                    System.debug('Exception WebHookCobrancaRejeitadaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
+                    this.log.excecaoSemSalvar(ex);
+                } finally {
+                    this.log.setContaId(this.conta?.Id);
+                    this.log.salvar();
+                }
             }
         }
 
