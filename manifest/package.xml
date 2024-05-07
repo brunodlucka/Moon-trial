@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>TarefaFlowDepoisCriarAtualizar</members>
-		<members>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</members>
-		<name>Flow</name>
+		<members>unfiled$public/Di_ria_Bonificada_Indica_o_de_Amigos</members>
+		<name>EmailTemplate</name>
 	</types>
 	<types>
-		<members>Task-Layout de página - Tarefa - Chamada</members>
-		<members>Task-Layout de página - Tarefa - Geral</members>
-		<name>Layout</name>
+		<members>Indique_Ganhe</members>
+		<name>Letterhead</name>
 	</types>
 	<version>58.0</version>
 </Package>
