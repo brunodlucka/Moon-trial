@@ -67,7 +67,7 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
                 event.CustomerId__c = this.conta.Id_Vindi__c;
                 event.JSONWebHook__c = JSON.serialize(this.data);
                 EventBus.publish(event);    
-                this.retornoProcessos.add(String.format('Foi criado um evento de plataforma para pendenciar a Oportunidade {0}.', new List<String> { opAdesaoOuReativacao[0].Name }));      
+                this.retornoProcessos.add(String.format('Foi criado um evento de plataforma para pendenciar a Oportunidade {0} de {1}.', new List<String> { opAdesaoOuReativacao[0].Name, opAdesaoOuReativacao[0].Tipo_da_Oportunidade__c }));      
             } else {
                 this.retornoProcessos.add('Não possui oportunidade de Adesão/Reativação para pendeciar.');
             }

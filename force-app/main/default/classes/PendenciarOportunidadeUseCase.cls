@@ -62,11 +62,8 @@ public class PendenciarOportunidadeUseCase {
                         event.CustomerId__c = this.conta.Id_Vindi__c;
                         event.JSONWebHook__c = this.jsonWebHook;
                         EventBus.publish(event);
-
-                        this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), 'Retentativa por falta de Id Assinatura Vindi na conta: ' + String.valueOf(this.tentativa));
                     }
                 } catch (Exception ex) {
-                    this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), 'Retentativa por falha na Vindi: ' + String.valueOf(this.tentativa));
                     this.log.excecaoSemSalvar(ex);
                 } finally {
                     this.log.setContaId(this.conta.Id);
@@ -95,7 +92,6 @@ public class PendenciarOportunidadeUseCase {
                 
                 if (cancelouAssinaturaVindi) {
                     pendenciarOportunidade(opRetornada);
-                    this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), String.format('A oportunidade {0} de {1} foi pendenciada com sucesso.', new List<String> { opRetornada.Name, opRetornada.Tipo_da_Oportunidade__c }));
                 }
             }
         }
