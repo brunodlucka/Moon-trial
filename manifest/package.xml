@@ -1,12 +1,56 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>unfiled$public/Di_ria_Bonificada_Indica_o_de_Amigos</members>
-		<name>EmailTemplate</name>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>AprovarCotacaoDowngradeUseCaseTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ConfiguracaoEmpresaUtils</members>
+		<members>ConfiguracaoEmpresaUtilsTest</members>
+		<members>CriarAssinaturaVindiUseCase</members>
+		<members>CriarAssinaturaVindiUseCaseTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>GanharOportunidadeCallOut</members>
+		<members>GanharOportunidadeCallOutTest</members>
+		<members>GanharOportunidadeController</members>
+		<members>GanharOportunidadeControllerTest</members>
+		<members>LogTipo</members>
+		<members>LogTipoTest</members>
+		<members>OpportunityPickListsValues</members>
+		<members>OpportunityPickListsValuesTest</members>
+		<members>OpportunityRepository</members>
+		<members>OpportunityRepositoryTest</members>
+		<members>OpportunityTriggerHandler</members>
+		<members>PricebookEntryRepository</members>
+		<members>PricebookEntryRepositoryTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>TestUtils</members>
+		<members>WebHookActionFactory</members>
+		<members>WebHookFaturaCanceladaUseCase</members>
+		<members>WebHookFaturaCanceladaUseCaseTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Indique_Ganhe</members>
-		<name>Letterhead</name>
+		<members>SBQQQuoteTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Log__c.Tipo__c</members>
+		<members>Opportunity.Tipo_de_Pendencia__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Opportunity.Padrao</members>
+		<members>Opportunity.Renovacao</members>
+		<name>RecordType</name>
 	</types>
 	<version>58.0</version>
 </Package>
