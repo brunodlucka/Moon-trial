@@ -24,6 +24,13 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>obter_Lead.Owner:Group.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Queue</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>atualizar_ProprietarioDoLead</targetReference>
             </connector>
@@ -69,13 +76,6 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Record.WhoId</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Status</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Aberto</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
