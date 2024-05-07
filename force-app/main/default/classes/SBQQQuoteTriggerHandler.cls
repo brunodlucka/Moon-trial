@@ -11,4 +11,13 @@ public class SBQQQuoteTriggerHandler {
         new AprovarCotacaoDowngradeUseCase(oldRecordMap, newRecordList).executar();
         new AtualizarStageNameOportunidadeUseCase(newRecordList).executar();
     }
+
+    public void onBeforeUpsert() {
+        // persiste a data atual se a data de inicio estiver vazia
+        for (SBQQ__Quote__c quote : this.newRecordList) {
+            if (quote.SBQQ__StartDate__c == null) {
+                quote.SBQQ__StartDate__c = Date.today();
+            }
+        }
+    }
 }
