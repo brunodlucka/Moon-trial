@@ -5,5 +5,10 @@
 		<members>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Task-Layout de página - Tarefa - Chamada</members>
+		<members>Task-Layout de página - Tarefa - Geral</members>
+		<name>Layout</name>
+	</types>
 	<version>58.0</version>
 </Package>
