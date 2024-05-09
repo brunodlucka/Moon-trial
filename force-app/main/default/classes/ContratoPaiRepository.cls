@@ -160,6 +160,7 @@ public class ContratoPaiRepository extends AbstractRepository {
     public List<Contrato_Pai__c> obterContratoComAgendamentoDeAlteracaoDiaVencimentoParaHoje() {
         return [SELECT  Id,
                         Dia_Vencimento__c,
+                        Id_Assinatura_Vindi__c,
                         Data_de_Agendamento_Dia_Vencimento__c,
                         Conta__c,
                         Data_Ultima_Alteracao_Forma_Pagamento__c
