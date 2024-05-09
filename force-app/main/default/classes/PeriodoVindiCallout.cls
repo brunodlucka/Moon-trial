@@ -1,4 +1,3 @@
-
 // AtualizarPeriodoVindi - Configuração para path de períodos onde se pode 
 // ConsultarPeridosVindi - Configuração para path de perídos onde se pode consultar períodos
 
@@ -75,7 +74,10 @@ public class PeriodoVindiCallout extends BaseCallOut {
 
         public Boolean isCurrent() {
 
-            return Date.today() >= start_at && Date.today() <= end_at;
+            Date currentToday = CustomDate.today();
+
+
+            return currentToday >= start_at && currentToday <= end_at;
         }
     }
 

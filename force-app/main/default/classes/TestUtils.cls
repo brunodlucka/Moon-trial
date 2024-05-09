@@ -1103,7 +1103,8 @@ public without sharing class TestUtils {
                     Status__c,
                     Data_Encerramento__c,
                     Forma_Pagamento__c,
-                    Id_Assinatura_Vindi__c
+                    Id_Assinatura_Vindi__c,
+                    Data_de_Agendamento_Dia_Vencimento__c
                 FROM Contrato_Pai__c LIMIT 1];
     }
 

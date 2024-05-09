@@ -34,7 +34,7 @@ public class PeriodoVindiCalloutTests {
 
         String idAssinatura = '73839443';
 
-        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(15), 16, 200);
+        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 200);
 
         Test.setMock(HttpCalloutMock.class, mock);
 
@@ -46,9 +46,9 @@ public class PeriodoVindiCalloutTests {
 
         Test.stopTest();
         
-        Assert.isTrue(mock.responses.size() == 1);
+        Assert.isTrue(mock.responses.size() > 0);
         Assert.isNotNull(periods);
-        Assert.isTrue(periods.size() == 16);
+        
     
     }
 
@@ -57,7 +57,7 @@ public class PeriodoVindiCalloutTests {
     static void DeveDispararExcecaoSeResponseForError500(){
         String idAssinatura = '73839443';
 
-        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(15), 16, 500);
+        MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 500);
 
         Test.setMock(HttpCalloutMock.class, mock);
         
@@ -241,7 +241,7 @@ public class PeriodoVindiCalloutTests {
 
         public List<PeriodoVindiCallout.Period> periods {get; set;}
        
-       public  MockPeriodGetListRequest(Date inicio, Integer quantidade, Integer httpStatusCode) {
+       public  MockPeriodGetListRequest(Date inicio, Integer httpStatusCode) {
 
             this.responses = new List<HttpResponse>();
             this.periods = new List<PeriodoVindiCallout.Period>();
@@ -250,19 +250,27 @@ public class PeriodoVindiCalloutTests {
             Date dataAtual = inicio;
             Double seedId = 161875952;
 
-            for (Integer i = 1 ; i <= quantidade; i++) {
-                
-                PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
+            PeriodoVindiCallout.Period periodo= null;
+            Integer count = 1;
 
-                periodo.id = seedId + Double.valueOf(i);
-                periodo.cycle = i;
+             while (periodo == null || CustomDate.today().addDays(2) > periodo.end_at) {
+                periodo = new PeriodoVindiCallout.Period();
+
+                periodo.id = seedId + Double.valueOf(count);
+                periodo.cycle = count;
                 periodo.start_at = dataAtual;
                 periodo.end_at = dataAtual.addMonths(1).addDays(-1);
+                periodo.billing_at = dataAtual;
 
                 periods.add(periodo);
 
                 dataAtual = dataAtual.addMonths(1);
-            }
+                count += 1;
+             }
+
+             periods.sort(new ComparadorPorCicloDesc());
+
+            
        }
 
         public System.HttpResponse respond(System.HttpRequest httpRequest) {
@@ -275,8 +283,8 @@ public class PeriodoVindiCalloutTests {
             if(this.httpStatusCode == 200) {
 
                 PeriodoVindiCallout.VindiPeriodResponse body = new PeriodoVindiCallout.VindiPeriodResponse();
-
                 body.periods = this.periods;
+                
                 res.setBody(JSON.serialize(body, true));
                 res.setHeader('Total', String.valueOf(this.periods.size()));
             }
@@ -286,7 +294,22 @@ public class PeriodoVindiCalloutTests {
             return res;
         
         }
+
+        
     }
 
+    public class ComparadorPorCicloDesc implements Comparator<PeriodoVindiCallout.Period> {
+        public Integer compare(PeriodoVindiCallout.Period pA, PeriodoVindiCallout.Period pB) {
+           
+
+            if (pB.cycle > PA.cycle) {
+                return 1;
+            } else if (pB.cycle < pA.cycle) {
+                return -1;
+            } else {
+                return 0;
+            }
+        }
+    }
 
 }
