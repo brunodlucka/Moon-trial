@@ -49,6 +49,7 @@
 	</types>
 	<types>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
 		<name>Flow</name>
 	</types>
 	<types>
