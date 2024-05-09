@@ -48,6 +48,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<name>Flow</name>
+	</types>
+	<types>
 		<members>Opportunity.Padrao</members>
 		<members>Opportunity.Renovacao</members>
 		<name>RecordType</name>
