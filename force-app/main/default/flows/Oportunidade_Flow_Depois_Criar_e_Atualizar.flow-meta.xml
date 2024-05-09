@@ -4,7 +4,7 @@
     <decisions>
         <name>Criado_ou_Atualizado</name>
         <label>Criado ou Atualizado</label>
-        <locationX>402</locationX>
+        <locationX>336</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</targetReference>
@@ -27,31 +27,9 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Fase_igual_a_Fechado_Ganho</name>
-        <label>Fase igual a Fechado Ganho?</label>
-        <locationX>622</locationX>
-        <locationY>755</locationY>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>VERDADEIRO</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.StageName</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Fechado Ganho</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atualizar_Data_Inicial_da_Cotacao</targetReference>
-            </connector>
-            <label>VERDADEIRO</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Flow_Habilitado</name>
         <label>Flow Habilitado?</label>
-        <locationX>710</locationX>
+        <locationX>545</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
@@ -78,7 +56,7 @@ Verifica o perfil do usuário.</description>
         <locationX>182</locationX>
         <locationY>539</locationY>
         <defaultConnector>
-            <targetReference>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</targetReference>
+            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não parceiro</defaultConnectorLabel>
         <rules>
@@ -88,7 +66,7 @@ Verifica o perfil do usuário.</description>
                 <leftValueReference>$Record.Owner.Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Parceiros de Negócios</stringValue>
+                    <stringValue>Parceiro de negócio</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -97,13 +75,8 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>24/042024 - Heitor Bresola 
-Correção do nome do perfil na decisão &quot;VerificaUsuario&quot;. 
-
-
-15/04/2024 - Heitor Bresola
-Adicionado o subflow Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta
-
+    <description>09/05/2024 - Leonardo Barão
+Retirada da decisão de atualizar data inicial da cotação relacionada a oportunidade.
 
 06/03-2024 - Heitor Bresola
 Adicionado o subflow Oportunidade - Subflow - Atualizar bypass fase negociação
@@ -160,7 +133,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <locationX>50</locationX>
         <locationY>647</locationY>
         <connector>
-            <targetReference>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</targetReference>
+            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
         </connector>
         <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
@@ -171,7 +144,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <inputReference>$Record</inputReference>
     </recordUpdates>
     <start>
-        <locationX>584</locationX>
+        <locationX>419</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_Habilitado</targetReference>
@@ -182,28 +155,9 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
     </start>
     <status>Active</status>
     <subflows>
-        <name>Atualizar_Data_Inicial_da_Cotacao</name>
-        <label>Atualizar Data Inicial da Cotação</label>
-        <locationX>490</locationX>
-        <locationY>863</locationY>
-        <flowName>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</flowName>
-        <inputAssignments>
-            <name>idCotacao</name>
-            <value>
-                <elementReference>$Record.SBQQ__PrimaryQuote__r.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>OportunidadedeEntrada</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
         <name>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</name>
         <label>Oportunidade - Subflow - Atualizar bypass fase negociação</label>
-        <locationX>622</locationX>
+        <locationX>490</locationX>
         <locationY>539</locationY>
         <connector>
             <targetReference>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</targetReference>
@@ -226,7 +180,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</name>
         <label>Oportunidade - Subflow - Perda automática de oportunidades em aberto</label>
         <locationX>182</locationX>
-        <locationY>1055</locationY>
+        <locationY>947</locationY>
         <flowName>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</flowName>
         <inputAssignments>
             <name>Record</name>
@@ -239,7 +193,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</name>
         <label>Oportunidade - Subflow - Remover Hífen da Oportunidade</label>
         <locationX>182</locationX>
-        <locationY>947</locationY>
+        <locationY>839</locationY>
         <connector>
             <targetReference>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</targetReference>
         </connector>
@@ -258,29 +212,10 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</name>
-        <label>Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta</label>
-        <locationX>182</locationX>
-        <locationY>839</locationY>
-        <connector>
-            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
-        </connector>
-        <flowName>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</flowName>
-        <inputAssignments>
-            <name>Record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
         <name>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</name>
         <label>Oportunidade - Subflow - Criação de registros de Desempenho</label>
-        <locationX>622</locationX>
+        <locationX>490</locationX>
         <locationY>647</locationY>
-        <connector>
-            <targetReference>Fase_igual_a_Fechado_Ganho</targetReference>
-        </connector>
         <flowName>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</flowName>
         <inputAssignments>
             <name>Record</name>
