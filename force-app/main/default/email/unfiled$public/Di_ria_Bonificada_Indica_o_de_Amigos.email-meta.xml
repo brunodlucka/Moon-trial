@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>03/05/2024 - Rafael Tibery - Email para resposta de casos indique e ganhe</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Indique_Ganhe</letterhead>
+    <name>Diária Bonificada - Indicação de Amigos</name>
+    <style>freeForm</style>
+    <subject>Parabéns! Você ganhou uma diária!</subject>
+    <textOnly>Olá, {!Contact.Name} Tudo bem?
+
+Sua diária bonificada do programa Indique e Ganhe já está disponível para uso!
+Seguem os dados para confirmação:
+
+Assinatura: xxxxxxxx
+Validade: xx/xx/xxxx
+Categoria da diária: xxxxxx
+Quantidade: x
+
+Reserve sua próxima hospedagem dentro da validade do benefício e aproveite!
+
+Ah, se você gostou do programa de indicações e quer ganhar mais diárias, fique à vontade para indicar quantos amigos quiser!
+
+QUERO MAIS DIÁRIAS</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
