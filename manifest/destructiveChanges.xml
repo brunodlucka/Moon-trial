@@ -22,5 +22,17 @@
 		<members>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</members>
 		<name>Flow</name>
 	</types>    
+	<types>
+		<members>Opportunity.Em_Analise_de_Credito__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Opportunity.Desmarcar_Em_Analise_de_Credito</members>
+		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_Rejeicao</members>
+		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_cred</members>
+		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_credito</members>
+		<members>Opportunity.Desmarcar_checkbox_Em_Analise_de_Credito</members>
+		<name>WorkflowFieldUpdate</name>
+	</types>    
 	<version>58.0</version>
 </Package>
