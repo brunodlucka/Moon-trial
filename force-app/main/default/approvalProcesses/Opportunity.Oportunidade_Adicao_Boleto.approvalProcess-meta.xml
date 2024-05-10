@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <allowedSubmitters>
+        <submitter>deloitte@montrealviagens.com</submitter>
+        <type>user</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>Tipo_da_Oportunidade__c</field>
+        <field>Amount</field>
+        <field>Forma_de_Pagamento__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>drielly.souza@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>raquel.miranda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>thiago.silva@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <entryCriteria>
+            <criteriaItems>
+                <field>Opportunity.StageName</field>
+                <operation>equals</operation>
+                <value>Análise de Crédito</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Opportunity.Forma_de_Pagamento__c</field>
+                <operation>equals</operation>
+                <value>Boleto</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Opportunity.Tipo_da_Oportunidade__c</field>
+                <operation>equals</operation>
+                <value>Adição de Diárias</value>
+            </criteriaItems>
+        </entryCriteria>
+        <ifCriteriaNotMet>RejectRecord</ifCriteriaNotMet>
+        <label>Oportunidade Adição - Débito em Conta</label>
+        <name>Oportunidade_Adicao_Debito_em_Conta</name>
+    </approvalStep>
+    <description>19/01/2022 - Álvaro Silva - Processo criado para tratamento do legado.
+Este processo de aprovação será criado quando uma oportunidade do tipo=Adição de Diárias e com forma de pagamento=Boleto tiver sua fase alterada para Análise de Crédito.</description>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Opportunity.Tipo_da_Oportunidade__c</field>
+            <operation>equals</operation>
+            <value>Adição de Diárias</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Forma_de_Pagamento__c</field>
+            <operation>equals</operation>
+            <value>Boleto</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>Análise de Crédito</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Aceitar_Cliente</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Aceitar_Cliente_CC</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>AtualizarFaseFechadoGanho</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Bypass_Falso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Atualizar_Fase_para_Fechado_Perdido</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Preencher_Motivo_do_Insucesso</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>Oportunidade Adição - Boleto Bancário</label>
+    <processOrder>7</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
