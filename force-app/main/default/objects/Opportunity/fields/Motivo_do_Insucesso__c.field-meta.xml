@@ -8,7 +8,6 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>true</trackHistory>
-    <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
@@ -73,6 +72,16 @@ Campo criado para registrar motivo do insucesso no ganho de uma Oportunidade.</d
                 <fullName>Cliente cancelado</fullName>
                 <default>false</default>
                 <label>Cliente cancelado</label>
+            </value>
+            <value>
+                <fullName>Limpeza de pipeline</fullName>
+                <default>false</default>
+                <label>Limpeza de pipeline</label>
+            </value>
+            <value>
+                <fullName>Não pagamento da primeira parcela</fullName>
+                <default>false</default>
+                <label>Não pagamento da primeira parcela</label>
             </value>
             <value>
                 <fullName>Segurança</fullName>
