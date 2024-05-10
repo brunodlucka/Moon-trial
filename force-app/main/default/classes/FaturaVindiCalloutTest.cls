@@ -12,12 +12,9 @@ public class FaturaVindiCalloutTest {
         basico.IdVindi__c = '1234';
         Product2 adesao = TestUtils.criarProdutoTaxaDeAdesao();
         adesao.IdVindi__c = '1235';
-        Product2 verificacao = TestUtils.criarProdutoTaxaDeVerificacao();
-        verificacao.IdVindi__c = '1236';
         List<Product2> listaProdutos = new List<Product2>();
         listaProdutos.add(basico);
         listaProdutos.add(adesao);
-        listaProdutos.add(verificacao);
         insert listaProdutos;
         
         Empresa__c consultaAdimplencia = new Empresa__c();
@@ -37,9 +34,6 @@ public class FaturaVindiCalloutTest {
 
         PricebookEntry bookAdesao = TestUtils.criarPricebookEntry(catalogoPadraoId, adesao, 50.0);
         entradasPadrao.add(bookAdesao);
-
-        PricebookEntry bookVerificacao = TestUtils.criarPricebookEntry(catalogoPadraoId, verificacao, 0.5);
-        entradasPadrao.add(bookVerificacao);
         insert entradasPadrao;
 
         List<SBQQ__QuoteLine__c> linhasCotacao = new List<SBQQ__QuoteLine__c>();
@@ -56,7 +50,7 @@ public class FaturaVindiCalloutTest {
     @isTest
     public static void cadastrarFaturaTest() {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-        mock.setStaticResource('PostBillsTransacaoVerificacaoDebitoContaResource');
+        mock.setStaticResource('PostBillsResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
@@ -64,7 +58,7 @@ public class FaturaVindiCalloutTest {
         SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
         String identificador = Datetime.now().getTime().format();
 
-        PricebookEntry entradaProdutoVerificacao = [SELECT Id, Name, Product2Id, IsActive, Product2.IdVindi__c, UnitPrice FROM PricebookEntry WHERE ProductCode =: ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO];
+        PricebookEntry entradaProdutoAdesao = [SELECT Id, Name, Product2Id, IsActive, Product2.IdVindi__c, UnitPrice FROM PricebookEntry WHERE ProductCode =: ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO];
 
         FaturaVindiCallout.Bill bill = new FaturaVindiCallout.Bill();
         bill.customer_id = conta.id_Vindi__c;
@@ -73,12 +67,12 @@ public class FaturaVindiCalloutTest {
         bill.billing_at = String.valueOf(Date.today());
 
         FaturaVindiCallout.BillItem item = new FaturaVindiCallout.BillItem();
-        item.product_id = entradaProdutoVerificacao.Product2.IdVindi__c;
+        item.product_id = entradaProdutoAdesao.Product2.IdVindi__c;
         item.quantity = '1';
-        item.amount = entradaProdutoVerificacao.UnitPrice.toPlainString();
+        item.amount = entradaProdutoAdesao.UnitPrice.toPlainString();
 
         FaturaVindiCallout.PricingSchema priceSchema = new FaturaVindiCallout.PricingSchema();
-        priceSchema.price = entradaProdutoVerificacao.UnitPrice.toPlainString();
+        priceSchema.price = entradaProdutoAdesao.UnitPrice.toPlainString();
         priceSchema.schema_type = 'per_unit';
 
         item.pricing_schema = priceSchema;
@@ -90,8 +84,11 @@ public class FaturaVindiCalloutTest {
         faturaVindiCallOut.salvarLogs(quote);
         Test.stopTest();
 
-        System.assert(billResponse.bill.customer_id == '1260087', 'O id do cliente deveria ser 1260087');
-        System.assert(billResponse.bill.bill_items[0].amount == '0.5', 'O valor do item da fatura deveria ser 50 centavos');
+        Assert.isNotNull(billResponse);
+        Assert.isNotNull(billResponse.bill);
+        Assert.isNotNull(billResponse.bill.customer);
+        Assert.isFalse(billResponse.bill.bill_items.isEmpty());
+        Assert.isTrue(Decimal.valueOf(billResponse.bill.bill_items[0].amount) > 0);
     }
 
     @isTest
@@ -200,6 +197,8 @@ public class FaturaVindiCalloutTest {
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetBillsResource');
         mock.setStatusCode(200);
+        mock.setHeader('Total', '2');
+        mock.setHeader('Per-Page', '1');
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();

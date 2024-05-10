@@ -21,7 +21,7 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <name>formulaFaseOportunidade</name>
         <dataType>String</dataType>
         <expression>IF(
-	3
+	4
 	&gt;
 	CASE(
 		TEXT({!Record.SBQQ__Opportunity2__r.StageName}),
@@ -29,21 +29,9 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
 		1,
 		&quot;Negociação&quot;,
 		2,
-		&quot;Cotação Criada&quot;,
-		3,
-		&quot;Aguardando Aceite&quot;,
-		4,
-		&quot;Análise de Crédito&quot;,
-		5,
 		&quot;Pendente&quot;,
-		6,
-		&quot;Validaçao de Dados Bancários&quot;,
-		7,
-		&quot;Fechado Ganho&quot;,
-		8,
-		&quot;Fechado Perdido&quot;,
-		9,
-		10
+		3,
+		4
 		),
 	&quot;Cotação Criada&quot;,
 	TEXT({!Record.SBQQ__Opportunity2__r.StageName})

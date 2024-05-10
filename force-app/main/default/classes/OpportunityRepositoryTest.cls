@@ -19,6 +19,11 @@ public class OpportunityRepositoryTest {
         oportunidade.AccountId = conta.Id;
         oportunidade.SBQQ__RenewedContract__c = contrato.Id;
         insert oportunidade;
+
+        Empresa__c param = new Empresa__c();
+        param.Name = 'DiasOportunidadePendente';
+        param.Valor__c = '1';
+        insert param;
     }
 
     @isTest 
@@ -61,9 +66,12 @@ public class OpportunityRepositoryTest {
     @isTest 
     static void obterPorContaETiposTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        List<String> tipos = new List<String>();
-        tipos.add(OpportunityPickListsValues.ADESAO);
-        List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, tipos);
+        
+        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        op.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
+        update op;
+
+        List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, new List<String> { OpportunityPickListsValues.ADESAO });
         System.assertEquals(1, listaOpt.size());
     }
 
@@ -209,4 +217,30 @@ public class OpportunityRepositoryTest {
         return [SELECT ID FROM SBQQ__Subscription__c LIMIT 1].get(0);
     }
 
+    @isTest
+    static void obterOportunidadePendenteTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadesInativasParaPerdaAutomatica();
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());
+    }
+
+    @isTest
+    static void obterOportunidadeParaGanharTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaGanhar('fake_id', 'fake_id');
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());    
+    }
+
+    @isTest
+    static void obterOportunidadeParaPendenciarTest() {
+        Test.startTest();
+        List<Opportunity> oportunidades = new OpportunityRepository().buscarOportunidadeParaPendenciar('fake_id');
+        Test.stopTest();
+
+        Assert.isTrue(oportunidades.isEmpty());
+    }
 }

@@ -5,8 +5,7 @@
     <label>Tipo de Pendência</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>true</trackHistory>
-    <trackTrending>false</trackTrending>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>
@@ -21,6 +20,11 @@
                 <fullName>Validação de Dados Bancários</fullName>
                 <default>false</default>
                 <label>Validação de Dados Bancários</label>
+            </value>
+            <value>
+                <fullName>Falha na Vindi</fullName>
+                <default>false</default>
+                <label>Falha na Vindi</label>
             </value>
         </valueSetDefinition>
     </valueSet>

@@ -475,7 +475,43 @@ public class EfetuarProcessosContratoCriadoUCTest {
         System.assertEquals('620783', contratoAtualizado.ID_Assinatura_SAP__c);
     }
 
+    @isTest
+    public static void deveEfetuarProcessoDeAlteracaoDeAntecipacaoDeRetonacaoTest() {
+        setupAlteracaoAssinatura();
+        criarMocksDeSucessoAlteracaoAssinatura();
 
+        Id catalogoId = Test.getStandardPricebookId();
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+        Opportunity op = TestUtils.obterPrimeiraOportunidadeEncontrada();
+        SBQQ__Quote__c quote = TestUtils.obterPrimeiraCotacaoEncontrada();
+        quote.SBQQ__Opportunity2__c = op.Id;
+        quote.Recorrencia__c = 'Mensal';
+        quote.Parcelamento__c = '1';
+        update quote;
+
+        Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
+        Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
+        contrato.SBQQ__Opportunity__c = op.Id;
+        contrato.SBQQ__Quote__c = quote.Id;
+        insert contrato;
+
+        Product2 produto = TestUtils.criarProdutoCompletoDuplo();
+        insert produto;
+
+        SBQQ__Subscription__c assinaturaRenovacao = TestUtils.criarAssinatura(true, conta, produto, contrato);
+        op.Assinatura_para_Antecipacao_de_Renovacao__c = assinaturaRenovacao.Id;
+        op.CiclosDePagamento__c = 12;
+        op.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ANTECIPACAO_RENOVACAO;
+        update op;
+
+        Test.startTest();
+        EfetuarProcessosContratoCriadoUseCase.iniciar(contrato.Id);
+        Test.stopTest();
+
+        SBQQ__Subscription__c assinaturaAtualizada = [SELECT Id FROM SBQQ__Subscription__c LIMIT 1];
+
+        Assert.isNotNull(assinaturaAtualizada);
+    }
 
 
     private static void criarMocksDeSucessoAlteracaoAssinatura() {

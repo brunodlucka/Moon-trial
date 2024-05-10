@@ -3,13 +3,10 @@
     <actionCalls>
         <name>acao_EnviarParaAprovacaoAssincrono</name>
         <label>Enviar para aprovação</label>
-        <locationX>974</locationX>
+        <locationX>710</locationX>
         <locationY>384</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
-        <connector>
-            <targetReference>atualizar_OportunidadeAssincrono</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>subfluxo_CriarLog3</targetReference>
         </faultConnector>
@@ -43,9 +40,6 @@
         <locationY>384</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
-        <connector>
-            <targetReference>atualizar_OportunidadeSincrono</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>subfluxo_CriarLog1</targetReference>
         </faultConnector>
@@ -72,7 +66,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
-    <apiVersion>59.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <constants>
         <name>cons_NomeDoFluxo</name>
         <dataType>String</dataType>
@@ -83,7 +77,7 @@
     <decisions>
         <name>decisao_OportunidadeDeAntecipacaoDeRenovacaoAssincrono</name>
         <label>Oportunidade de antecipação de renovação?</label>
-        <locationX>1370</locationX>
+        <locationX>974</locationX>
         <locationY>276</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -124,7 +118,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>12/12/2023 - Leonardo Barão
+    <description>09/05/2024 - Leonardo Araujo
+Removidas as referências ao campo &quot;Em análise de crédito&quot;.
+
+12/12/2023 - Leonardo Barão
 A fórmula que determina o processo de aprovação foi alterada para considerar a forma de pagamento BB Realiza.
 
 30/10/2023 - Léo Araujo
@@ -202,7 +199,7 @@ Apenas foi adicionado o processo de Upgrade.</description>
 	&quot;Oportunidade_Antecipacao_de_Renovacao&quot;
 	)</expression>
     </formulas>
-    <interviewLabel>Oportunidade - Sub Flow - Processos de Aprovação {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel>Oportunidade - Flow - Processos de aprovação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Flow - Processos de aprovação</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -223,51 +220,18 @@ Apenas foi adicionado o processo de Upgrade.</description>
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordUpdates>
-        <name>atualizar_OportunidadeAssincrono</name>
-        <label>Atualizar oportunidade</label>
-        <locationX>974</locationX>
-        <locationY>492</locationY>
-        <faultConnector>
-            <targetReference>subfluxo_CriarLog4</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>Em_Analise_de_Credito__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>atualizar_OportunidadeSincrono</name>
-        <label>Atualizar oportunidade</label>
-        <locationX>182</locationX>
-        <locationY>492</locationY>
-        <faultConnector>
-            <targetReference>subfluxo_CriarLog2</targetReference>
-        </faultConnector>
-        <inputAssignments>
-            <field>Em_Analise_de_Credito__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>584</locationX>
+        <locationX>386</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_OportunidadeDeAntecipacaoDeRenovacaoSincrono</targetReference>
         </connector>
-        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Em_Analise_de_Credito__c</field>
-            <operator>EqualTo</operator>
+            <field>StageName</field>
+            <operator>IsChanged</operator>
             <value>
-                <booleanValue>false</booleanValue>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <filters>
@@ -291,33 +255,8 @@ Apenas foi adicionado o processo de Upgrade.</description>
     <subflows>
         <name>subfluxo_CriarLog1</name>
         <label>Criar log</label>
-        <locationX>710</locationX>
-        <locationY>492</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>$Record.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>cons_NomeDoFluxo</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subfluxo_CriarLog2</name>
-        <label>Criar log</label>
         <locationX>446</locationX>
-        <locationY>600</locationY>
+        <locationY>492</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -341,33 +280,8 @@ Apenas foi adicionado o processo de Upgrade.</description>
     <subflows>
         <name>subfluxo_CriarLog3</name>
         <label>Criar log</label>
-        <locationX>1502</locationX>
+        <locationX>974</locationX>
         <locationY>492</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>$Record.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>cons_NomeDoFluxo</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subfluxo_CriarLog4</name>
-        <label>Criar log</label>
-        <locationX>1238</locationX>
-        <locationY>600</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

@@ -1,6 +1,6 @@
 public class ConfiguracaoEmpresaUtils {
+    public static final String DIAS_PARA_CONSULTA_BOLETO = 'DiasParaConsultaBoleto';
     public static final String PRODUTO_TAXA_ADESAO = 'TAXADEADESAO';
-    public static final String PRODUTO_TAXA_VERIFICACAO = 'TAXAVERIFICACAO';
     public static final String PRODUTO_TAXA_CONVERSAO = 'TAXACONVERSAO';
     public static final String PRODUTO_TAXA_ADMINITRATIVO = 'TAXASADMINISTRATIVO';
     public static final String PRODUTO_TAXA_PRORROGACAO = 'TAXAPRORROGACAO';
@@ -19,6 +19,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String DIAS_BUSCAR_OPORTUNIDADES_FECHADAS = 'QtdDiasParaBuscarOportunidadesFechadas';
     private static final String PLAN_ID_VINDI = 'PlanId';
     private static final String CONSULTA_ADIMPLENCIA_DIAS = 'ConsultaAdimplenciaDias';
+    private static final String CONSULTA_HORAS_COMPENSACAO_BANCARIA = 'ConsultaHorasCompensacaoBancaria';
     private static final String DIAS_PARA_COMPENSACAO_BOLETO = 'DiasParaCompensacaoBoleto';
     private static final String TENTATIVA_CONSULTA_CREDITO_WEBHOOK = 'TentativaConsultaCartaoCredito';
     private static final String TENTATIVA_CONSULTA_DEBITO_WEBHOOK = 'TentativaConsultaCartaoDebito';
@@ -42,6 +43,7 @@ public class ConfiguracaoEmpresaUtils {
     private static final String QTD_MAXIMA_DE_HOTEIS_POR_PAGINA = 'QtdMaximaDeHoteisPorPagina';
     private static final String PERCENTUAL_MULTA_NAO_COMPENSATORIA = 'PercentualMultaNaoCompensatoria';
     private static final String CODIGO_OPTANTE_BRADESCO = 'CodigoOptanteBradesco';
+    private static final String DIAS_OPORTUNIDADE_PENDENTE = 'DiasOportunidadePendente';
 
     public static Integer obterDiasArmazenamentoLog(){
         String diasArmazenamento = Empresa__c.getInstance(DIAS_ARMAZENAMENTO_LOG)?.Valor__c;
@@ -96,9 +98,17 @@ public class ConfiguracaoEmpresaUtils {
     public static Integer obterDiaParaConsultarAdimplencia() {
         return Integer.valueOf(Empresa__c.getInstance(CONSULTA_ADIMPLENCIA_DIAS)?.Valor__c);
     }
+    
+    public static Integer obterHorasParaCompensacaoBancaria() {
+        return Integer.valueOf(Empresa__c.getInstance(CONSULTA_HORAS_COMPENSACAO_BANCARIA)?.Valor__c);
+    }
 
     public static Integer obterDiasParaCompensacaoBoleto() {
         return Integer.valueOf(Empresa__c.getInstance(DIAS_PARA_COMPENSACAO_BOLETO)?.Valor__c);
+    }
+
+    public static Integer obterDiasParaConsultaBoleto() {
+        return Integer.valueOf(Empresa__c.getInstance(DIAS_PARA_CONSULTA_BOLETO)?.Valor__c);
     }
 
     public static Integer obterIdMetodoPagamento() {
@@ -209,5 +219,9 @@ public class ConfiguracaoEmpresaUtils {
 
     public static Empresa__c obterConfigEmpresaCodigoOptanteBradesco() {
         return Empresa__c.getInstance(CODIGO_OPTANTE_BRADESCO);
+    }
+
+    public static Integer obterDiasOportunidadePendente() {
+        return Integer.valueOf(Empresa__c.getInstance(DIAS_OPORTUNIDADE_PENDENTE)?.Valor__c);
     }
 }

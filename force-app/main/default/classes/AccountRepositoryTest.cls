@@ -5,11 +5,13 @@ public class AccountRepositoryTest {
     private static final String CPF_NAO_CADASTRADO = '01253343896';
     private static final String EMAIL_NAO_CADASTRADO = 'messi@psg.com';
     private static final String ID_VINDI_NAO_CADASTRADO = '30';
+    private static final String ID_ASSINATURA_VINDI = '1';
 
     @TestSetup 
     static void criarDados() {
         Account conta = TestUtils.criarConta(false);
         conta.Id_Vindi__c = ID_VINDI;
+        conta.Id_Assinatura_Vindi__c = ID_ASSINATURA_VINDI;
         insert conta;
     }
 

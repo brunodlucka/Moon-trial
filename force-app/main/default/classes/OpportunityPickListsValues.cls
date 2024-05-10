@@ -45,6 +45,7 @@ public class OpportunityPickListsValues {
     
     //Tipo de Pendência//
     public static final String ANALISE_DE_CREDITO = 'Análise de Crédito';
+    public static final String FALHA_VINDI = 'Falha na Vindi';
     //Tipo de Pendência//
 
     //Parecer do Analista//
@@ -59,6 +60,7 @@ public class OpportunityPickListsValues {
     //Motivo do Insucesso
     public static final String CANCELAMENTO_CONTRATO_FILHO = 'Cancelamento do contrato filho';
     public static final String FALHA_PROCESSO_UPGRADE = 'Falha no processo de upgrade do plano';
+    public static final String NAO_PAGAMENTO_PRIMEIRA_PARCELA = 'Não pagamento da primeira parcela';
     //Motivo do Insucesso
 
     //Recorrencia

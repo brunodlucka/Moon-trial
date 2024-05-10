@@ -195,7 +195,7 @@ public class AccountRepository extends AbstractRepository {
                                 Id_Assinatura_Vindi__c,
                                 (SELECT Id FROM Contacts WHERE RecordType.DeveloperName = 'Principal' LIMIT 1)
         FROM Account
-        WHERE Type !=: AccountPickListsValues.EX_CLIENTE AND Id_Vindi__c =: idVindi];
+        WHERE Id_Vindi__c =: idVindi];
 
         if(contas.size() > 0)
             return contas[0];

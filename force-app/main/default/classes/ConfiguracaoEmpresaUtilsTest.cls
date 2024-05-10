@@ -36,7 +36,10 @@ public class ConfiguracaoEmpresaUtilsTest {
             'LimiteMáximoDeCheckOut' => '30',
             'DiasParaConsultarCheckOutReserva' => '1',
             'ISOCountry' => 'BRA',
-            'CodigoOptanteBradesco' => '271187'
+            'CodigoOptanteBradesco' => '271187',
+            'DiasParaConsultaBoleto' => '30',
+            'ConsultaHorasCompensacaoBancaria' => '48',
+            'DiasOportunidadePendente' => '5'
         };
 
         List<Empresa__c> listaDeConfiguracoesDaEmpresa = new List<Empresa__c>();
@@ -57,8 +60,8 @@ public class ConfiguracaoEmpresaUtilsTest {
 
     @isTest
     public static void validarConfigs() {
+        System.assertEquals(30, ConfiguracaoEmpresaUtils.obterDiasParaConsultaBoleto());
         System.assertEquals('TAXADEADESAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADESAO);
-        System.assertEquals('TAXAVERIFICACAO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_VERIFICACAO);
         System.assertEquals('TAXASADMINISTRATIVO', ConfiguracaoEmpresaUtils.PRODUTO_TAXA_ADMINITRATIVO);
         System.assertEquals('abcd', ConfiguracaoEmpresaUtils.obterChavePublicaVindi());
         System.assertEquals('www.tokenvindi.com.br', ConfiguracaoEmpresaUtils.obterEndpointTokenizacaoVindi());
@@ -81,6 +84,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto());
         System.assertEquals(105, ConfiguracaoEmpresaUtils.obterTempoDoLimiteVencimentoDaFaturaMaisAntiga());
         System.assertEquals(4, ConfiguracaoEmpresaUtils.obterDiasParaCompensacaoBoleto());
+        System.assertEquals(48, ConfiguracaoEmpresaUtils.obterHorasParaCompensacaoBancaria());
         System.assertEquals('naoresponda@empresa.com.br', ConfiguracaoEmpresaUtils.obterRemetente());
         System.assertEquals('[Montreal Viagens] Segunda via de boleto', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeBoletos());
         System.assertEquals('[Montreal Viagens] Extrato financeiro', ConfiguracaoEmpresaUtils.obterAssuntoDoEmailDeExtratoFinanceiro());
@@ -95,5 +99,7 @@ public class ConfiguracaoEmpresaUtilsTest {
         System.assertEquals(1, ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas());
         System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
         System.assertNotEquals(null, ConfiguracaoEmpresaUtils.obterConfigEmpresaCodigoOptanteBradesco());
+        System.assertEquals('BRA', ConfiguracaoEmpresaUtils.obterIsoCountry());
+        System.assertEquals(5, ConfiguracaoEmpresaUtils.obterDiasOportunidadePendente());
     }
 }

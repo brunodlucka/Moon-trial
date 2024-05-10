@@ -3,6 +3,7 @@ public class OpportunityRepository extends AbstractRepository {
     public Opportunity obterPorId(String opportunityId) {
         return [SELECT 
                         Id,
+                        Name,
                         AccountId,
                         ContactId,
                         Amount,
@@ -13,7 +14,6 @@ public class OpportunityRepository extends AbstractRepository {
                         Credito_de_Upgrade__c,
                         Assinatura_para_Upgrade__c,
                         Caso_de_Upgrade__c,
-                        Em_Analise_de_Credito__c,
                         Bypass_Validacao__c,
                         Data_de_Vencimento__c,
                         Parecer_do_Analista__c,
@@ -31,7 +31,8 @@ public class OpportunityRepository extends AbstractRepository {
                         ClearSale_Demografia__c,
                         ClearSale_Localidade__c,
                         CreatedDate,
-                        Origem_da_Oportunidade__c
+                        Origem_da_Oportunidade__c,
+                        SBQQ__PrimaryQuote__c
                 FROM Opportunity
                 WHERE Id =: opportunityId];
     }
@@ -44,7 +45,6 @@ public class OpportunityRepository extends AbstractRepository {
                         StageName,
                         IdVindiPerfilPagamento__c,
                         Forma_de_Pagamento__c,
-                        Em_Analise_de_Credito__c,
                         Bypass_Validacao__c,
                         Data_de_Vencimento__c,
                         Parecer_do_Analista__c,
@@ -63,7 +63,6 @@ public class OpportunityRepository extends AbstractRepository {
                                     AccountId,
                                     IdVindiPerfilPagamento__c,
                                     Forma_de_Pagamento__c,
-                                    Em_Analise_de_Credito__c,
                                     Bypass_Validacao__c,
                                     Data_de_Vencimento__c,
                                     CPF__c,
@@ -84,7 +83,6 @@ public class OpportunityRepository extends AbstractRepository {
                                                     StageName,
                                                     IdVindiPerfilPagamento__c,
                                                     Forma_de_Pagamento__c,
-                                                    Em_Analise_de_Credito__c,
                                                     Bypass_Validacao__c,
                                                     Data_de_Vencimento__c,
                                                     CPF__c
@@ -112,7 +110,6 @@ public class OpportunityRepository extends AbstractRepository {
                                                 SBQQ__PrimaryQuote__c,
                                                 IdVindiPerfilPagamento__c,
                                                 Forma_de_Pagamento__c,
-                                                Em_Analise_de_Credito__c,
                                                 Bypass_Validacao__c,
                                                 Data_de_Vencimento__c,
                                                 Tipo_da_Oportunidade__c
@@ -132,7 +129,6 @@ public class OpportunityRepository extends AbstractRepository {
                     SBQQ__PrimaryQuote__c,
                     IdVindiPerfilPagamento__c,
                     Forma_de_Pagamento__c,
-                    Em_Analise_de_Credito__c,
                     Bypass_Validacao__c,
                     CloseDate,
                     Tipo_da_Oportunidade__c,
@@ -185,5 +181,37 @@ public class OpportunityRepository extends AbstractRepository {
             return null;
 
         return obterPorId(subscription.get(0).SBQQ__QuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__c );
+    }
+
+    public List<Opportunity> buscarOportunidadeParaGanhar(String subscriptionVindiId, String customerVindiId) {
+        return [SELECT Id
+                FROM Opportunity 
+                WHERE (Account.Id_Assinatura_Vindi__c =: subscriptionVindiId OR Account.Id_Vindi__c =: customerVindiId)
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                LIMIT 1];
+    }
+
+    public List<Opportunity> buscarOportunidadesInativasParaPerdaAutomatica() {
+        return [SELECT Id, 
+                        Name, 
+                        StageName, 
+                        AccountId, 
+                        Account.Id_Vindi__c, 
+                        Motivo_do_Insucesso__c
+                FROM Opportunity 
+                WHERE LastStageChangeInDays >=: ConfiguracaoEmpresaUtils.obterDiasOportunidadePendente()
+                AND Tipo_de_Pendencia__c =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.PENDENTE];
+    }
+
+    public List<Opportunity> buscarOportunidadeParaPendenciar(String customerVindiId) {
+        return [SELECT Id, Name, Tipo_da_Oportunidade__c, AccountId
+                FROM Opportunity 
+                WHERE Account.Id_Vindi__c =: customerVindiId
+                AND (Tipo_da_Oportunidade__c =: OpportunityPickListsValues.ADESAO OR Tipo_da_Oportunidade__c =: OpportunityPickListsValues.REATIVACAO)
+                AND StageName =: OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS
+                LIMIT 1];
     }
 }

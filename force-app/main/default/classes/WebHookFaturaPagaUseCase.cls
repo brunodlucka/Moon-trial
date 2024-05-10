@@ -1,56 +1,88 @@
+/**
+ * UseCase utilizada pelo WebHook da Vindi de Fatura Paga (bill_paid).
+ * Essa UseCase tem a finalidade de chamar uma API para ganhar a oportunidade de Adesão/Reativação quando o ciclo for = 1.
+ * Também é verificado se possui algum caso de inadimplencia com esse Id de fatura para ser finalizado.
+ * Autor: Leonardo Barão
+ * Data: 10/04/2024
+ */
 public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
-    private static final String PAID = 'paid';
-    private OpportunityRepository opportunityRepo;
-    private OpportunityCallOut oppCallOut;
-    private CaseRepository caseRepo;
-    private Data data;
+    AccountRepository accountRepo;
+    OpportunityRepository opportunityRepo;
+    CaseRepository caseRepo;
+    GanharOportunidadeCallOut ganharOpCallout;
     Log log;
 
     public WebHookFaturaPagaUseCase() {
         this.log = new Log();
-        this.oppCallOut = new OpportunityCallOut(this.log);
+        this.ganharOpCallout = new GanharOportunidadeCallOut(this.log);
+        this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.caseRepo = new CaseRepository();
     }
 
     public void execute(WebHookData webhookData) {
-        data = (Data)Json.deserialize(webhookData.event.data, Data.class);
-        factory()?.execute(data);
-    }
+        Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
+        Account conta = this.accountRepo.obterPorIdVindi(data.bill.customer.id);
+        List<String> retornoProcessos = new List<String>();
 
-    public IWebhookFaturaPaga factory() {
-        IWebhookFaturaPaga faturaPagaAction;
-        if(data.isPagamentoDeFaturaRecorrente()) {
-            faturaPagaAction = new WebhookFaturaPagaRecorrente();
+        try {
+            if (data.bill.period.cycle == 1) {
+                List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
+                if (!opAdesaoOuReativacao.isEmpty()) {
+                    Boolean sucessoGanharOp = this.ganharOpCallout.ganharOportunidade(opAdesaoOuReativacao[0].Id);
+                    if (sucessoGanharOp) {
+                        retornoProcessos.add('Oportunidade ganha com sucesso.');
+                    } else {
+                        retornoProcessos.add('Não foi possível ganhar a oportunidade.');
+                    }
+                } else {
+                    retornoProcessos.add('Não foi encontrada nenhuma oportunidade para ganhar.');
+                }
+            }
+
+            Case casoAbertoDeInadimplencia = this.caseRepo.obterCasoDeInadimplenciaViaIdFatura(data.bill.id);
+
+            if (casoAbertoDeInadimplencia != null) {
+                casoAbertoDeInadimplencia.Status = CasePickListsValues.FINALIZADO;
+                casoAbertoDeInadimplencia.Caso_finalizado_pelo_webhook__c = true;
+                casoAbertoDeInadimplencia.OwnerId = casoAbertoDeInadimplencia?.OwnerId ?? new UserRepository().obterUsuarioParaFinalizarCaso().Id;
+                this.caseRepo.atualizar(casoAbertoDeInadimplencia);
+
+                retornoProcessos.add(String.format('O caso {0} de inadimplência foi finalizado com sucesso.', new List<String> { casoAbertoDeInadimplencia.CaseNumber }));
+            } else {
+                retornoProcessos.add('Não foi encontrado nenhum caso de inadimplência em aberto para finalização.');
+            }
+
+            this.log.add(LogTipo.WEBHOOK_FATURA_PAGA, webhookData.event.data, String.join(retornoProcessos, ' '));
+        } catch (Exception ex) {
+            System.debug('Exception WebHookFaturaPagaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            this.log.setContaId(conta?.Id);
+            this.log.salvar();
         }
-        else if(data.isPagamentoDeTaxaVerificacao()) {
-            faturaPagaAction = new WebhookFaturaPagaTaxaVerificacao();
-        }
-        return faturaPagaAction;
     }
 
     public class Data {
-        public Bill bill;
-
-        public Boolean isPagamentoDeTaxaVerificacao() {
-            return !String.isBlank(bill?.id) && !String.isBlank(bill?.code) && String.isBlank(bill?.subscription?.id); // && sub null
-        }
-
-        public Boolean isPagamentoDeFaturaRecorrente(){
-            return !String.isBlank(bill?.subscription?.id);
-        }
+        public Bill bill { get; set; }
     }
 
     public class Bill {
         public String id { get; set; }
-        public String code { get; set; }
-        public String status { get; set; }
-        public String installments { get; set; }
-        public Subscription subscription {get; set;}
+        public Subscription subscription { get; set; }
+        public Period period { get; set; }
+        public Customer customer { get; set; }
+    }
+
+    public class Period {
+        public Integer cycle { get; set; }
     }
 
     public class Subscription {
         public String id { get; set; }
-        public String code { get; set; }
+    }
+
+    public class Customer {
+        public String id { get; set; }
     }
 }
