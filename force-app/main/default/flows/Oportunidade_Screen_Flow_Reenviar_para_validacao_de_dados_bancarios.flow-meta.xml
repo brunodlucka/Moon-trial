@@ -1,10 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>58.0</apiVersion>
-    <description>06/07/2023 - André Pereira
+    <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>atribuirBypass</name>
+        <label>Atribuir bypass</label>
+        <locationX>336</locationX>
+        <locationY>1250</locationY>
+        <assignmentItems>
+            <assignToReference>recordId.Bypass_Validacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>atualizarOportunidadeBypass</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>atribuirDataVencimento</name>
+        <label>Atribuir data de vencimento</label>
+        <locationX>204</locationX>
+        <locationY>842</locationY>
+        <assignmentItems>
+            <assignToReference>recordId.Data_de_Vencimento__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>formulaNovaDataVencimento</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>atribuirFaseEBypass</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>atribuirFaseEBypass</name>
+        <label>Atribuir fase e bypass</label>
+        <locationX>336</locationX>
+        <locationY>1034</locationY>
+        <assignmentItems>
+            <assignToReference>recordId.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Validação de Dados Bancários</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>recordId.Bypass_Validacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>atualizarOportunidade</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>consNomeFluxo</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oportunidade - Screen Flow - Reenviar para validação de dados bancários</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>consNomeProcesso</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>reenvio para validação de dados bancários</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>consPrazoMaximo</name>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>40.0</numberValue>
+        </value>
+    </constants>
+    <constants>
+        <name>consPrazoMinimo</name>
+        <dataType>Number</dataType>
+        <value>
+            <numberValue>10.0</numberValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>decisaoAtualizarDataVencimento</name>
+        <label>Atualizar data de vencimento?</label>
+        <locationX>336</locationX>
+        <locationY>734</locationY>
+        <defaultConnector>
+            <targetReference>atribuirFaseEBypass</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoAtualizarDataVencimento</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varNovaDataVencimento_telaNovaDataVencimento</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuirDataVencimento</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoDataVencimentoExpirada</name>
+        <label>Data de vencimento expirada?</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>telaReenviarValidacaoDadosBancarios</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoDataVencimentoExpirada</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formulaDataVencimentoAtualFormatada</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>telaNovaDataVencimento</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoFormaPagamentoDebitoConta</name>
+        <label>Forma de pagamento débito em conta?</label>
+        <locationX>336</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>telaReenviarValidacaoDadosBancarios</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoFormaPagamentoDebitoConta</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId.Forma_de_Pagamento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Débito em Conta</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisaoDataVencimentoExpirada</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>17/04/2024 - Heitor Bresola
+Incluída uma verificação da forma de pagamento e data de vencimento. Caso a oportunidade esteja com a data de vencimento expirada, o usuário deverá indicar uma nova data.
+
+06/07/2023 - André Pereira
 Esse fluxo de tela é acionado pela ação &quot;Reenviar para validação&quot; e é responsável por alterar a fase da oportunidade de &quot;Pendente&quot; para &quot;Validação de dados bancários&quot;.</description>
     <environments>Default</environments>
-    <interviewLabel>Oportunidade - Screen Flow - {!$Flow.CurrentDateTime}</interviewLabel>
+    <formulas>
+        <name>formulaDataVencimentoAtualFormatada</name>
+        <dataType>Date</dataType>
+        <expression>DATEVALUE({!recordId.Data_de_Vencimento__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formulaDiasProcessamentoBancario</name>
+        <dataType>Number</dataType>
+        <expression>CASE(TEXT({!recordId.Banco__c}), &quot;bradesco&quot;, 4, &quot;banco_do_brasil&quot;, 4, &quot;itau&quot;, 6, 3)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>formulaNovaDataVencimento</name>
+        <dataType>String</dataType>
+        <expression>LEFT(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProcessamentoBancario}),4) &amp;
+&quot;-&quot; &amp;
+MID(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProcessamentoBancario}), 6, 2) &amp;
+&quot;-&quot; &amp;
+RIGHT(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProcessamentoBancario}), 2)</expression>
+    </formulas>
+    <formulas>
+        <name>formulaNovaDataVencimentoMaximo</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + {!consPrazoMaximo}</expression>
+    </formulas>
+    <formulas>
+        <name>formulaNovaDataVencimentoMinimo</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + {!consPrazoMinimo}</expression>
+    </formulas>
+    <interviewLabel>Oportunidade - Screen Flow - Reenviar para validação de dados bancários {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Screen Flow - Reenviar para validação de dados bancários</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -26,100 +217,118 @@ Esse fluxo de tela é acionado pela ação &quot;Reenviar para validação&quot;
     </processMetadataValues>
     <processType>Flow</processType>
     <recordUpdates>
-        <name>atualizar_Bypass_para_false</name>
-        <label>Atualizar Bypass para &quot;false&quot;</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>subflow_Criar_log</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>atualizar_Bypass_para_true</name>
-        <label>Atualizar Bypass para &quot;true&quot;</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
+        <name>atualizarOportunidade</name>
+        <label>Atualizar oportunidade</label>
+        <locationX>336</locationX>
+        <locationY>1142</locationY>
         <connector>
-            <targetReference>atualizar_Fase_da_oportunidade</targetReference>
+            <targetReference>atribuirBypass</targetReference>
         </connector>
         <faultConnector>
-            <targetReference>subflow_Criar_log</targetReference>
+            <targetReference>subfluxoCriarLog1</targetReference>
         </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
+        <inputReference>recordId</inputReference>
     </recordUpdates>
     <recordUpdates>
-        <name>atualizar_Fase_da_oportunidade</name>
-        <label>Atualizar fase da oportunidade</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
-        <connector>
-            <targetReference>atualizar_Bypass_para_false</targetReference>
-        </connector>
+        <name>atualizarOportunidadeBypass</name>
+        <label>Atualizar oportunidade - Bypass</label>
+        <locationX>336</locationX>
+        <locationY>1358</locationY>
         <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>subflow_Criar_log</targetReference>
+            <targetReference>subfluxoCriarLog2</targetReference>
         </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>StageName</field>
-            <value>
-                <stringValue>Validação de Dados Bancários</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
+        <inputReference>recordId</inputReference>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>tela_Confirmacao</name>
-        <label>Tela de confirmação</label>
-        <locationX>176</locationX>
-        <locationY>134</locationY>
+        <name>telaNovaDataVencimento</name>
+        <label>Informe uma nova data de vencimento</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>atualizar_Bypass_para_true</targetReference>
+            <targetReference>telaReenviarValidacaoDadosBancarios</targetReference>
         </connector>
         <fields>
-            <name>txt_Confirmacao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Para reenviar a oportunidade para validação de dados bancários, clique em &quot;&lt;/span&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Reenviar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>txtNovaDataVencimento_telaNovaDataVencimento</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(13, 13, 13); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;A data de vencimento ({!formulaDataVencimentoAtualFormatada}) indicada pelo cliente expirou. Por favor, informe uma nova data de vencimento que esteja entre os dias {!formulaNovaDataVencimentoMinimo} e {!formulaNovaDataVencimentoMaximo}. Para continuar, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>telaNovaDataVencimento_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>telaNovaDataVencimento_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>telaNovaDataVencimento_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>varNovaDataVencimento_telaNovaDataVencimento</name>
+                    <dataType>Date</dataType>
+                    <defaultValue>
+                        <elementReference>formulaNovaDataVencimentoMinimo</elementReference>
+                    </defaultValue>
+                    <fieldText>Data de vencimento</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(238, 7, 7);&quot;&gt;A data selecionada está fora do intervalo permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!varNovaDataVencimento_telaNovaDataVencimento} &gt;= {!formulaNovaDataVencimentoMinimo} &amp;&amp;
+{!varNovaDataVencimento_telaNovaDataVencimento} &lt;= {!formulaNovaDataVencimentoMaximo}</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>telaNovaDataVencimento_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>telaReenviarValidacaoDadosBancarios</name>
+        <label>Reenviar para validação de dados bancários</label>
+        <locationX>336</locationX>
+        <locationY>626</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>decisaoAtualizarDataVencimento</targetReference>
+        </connector>
+        <fields>
+            <name>txtReenviar_telaReenviarValidacaoDadosBancarios</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para reenviar a oportunidade para validação de dados bancários, clique em REENVIAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <nextOrFinishButtonLabel>Reenviar</nextOrFinishButtonLabel>
@@ -127,18 +336,18 @@ Esse fluxo de tela é acionado pela ação &quot;Reenviar para validação&quot;
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>210</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>tela_Confirmacao</targetReference>
+            <targetReference>decisaoFormaPagamentoDebitoConta</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
-        <name>subflow_Criar_log</name>
+        <name>subfluxoCriarLog1</name>
         <label>Criar log</label>
-        <locationX>968</locationX>
-        <locationY>350</locationY>
+        <locationX>930</locationX>
+        <locationY>1250</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -155,26 +364,47 @@ Esse fluxo de tela é acionado pela ação &quot;Reenviar para validação&quot;
         <inputAssignments>
             <name>Nome_do_flow</name>
             <value>
-                <stringValue>Oportunidade - Screen Flow - Reenviar para validação de dados bancários</stringValue>
+                <elementReference>consNomeFluxo</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <name>Nome_do_processo</name>
             <value>
-                <elementReference>Nome_do_processo</elementReference>
+                <elementReference>consNomeProcesso</elementReference>
             </value>
         </inputAssignments>
     </subflows>
-    <variables>
-        <name>Nome_do_processo</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <value>
-            <stringValue>reenvio para validação de dados bancários</stringValue>
-        </value>
-    </variables>
+    <subflows>
+        <name>subfluxoCriarLog2</name>
+        <label>Criar log</label>
+        <locationX>666</locationX>
+        <locationY>1466</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>recordId.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>consNomeFluxo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <elementReference>consNomeProcesso</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>recordId</name>
         <dataType>SObject</dataType>
