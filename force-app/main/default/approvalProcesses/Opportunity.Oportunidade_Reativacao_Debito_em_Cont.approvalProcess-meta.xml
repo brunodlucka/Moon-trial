@@ -13,11 +13,15 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>analistadecredito@viagensmontreal.com</name>
+                <name>drielly.souza@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
-                <name>deloitte@montrealviagens.com</name>
+                <name>raquel.miranda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>thiago.silva@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
@@ -65,15 +69,11 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Reativ
     </entryCriteria>
     <finalApprovalActions>
         <action>
-            <name>Atualizar_Fase_para_Validacao_de_Dados_B</name>
+            <name>Atualizar_Fase_para_Validacao_bancaria</name>
             <type>FieldUpdate</type>
         </action>
         <action>
             <name>Bypass_Falso</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
             <type>FieldUpdate</type>
         </action>
     </finalApprovalActions>
@@ -84,17 +84,13 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Reativ
             <type>FieldUpdate</type>
         </action>
         <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
             <name>Preencher_Motivo_do_Insucesso</name>
             <type>FieldUpdate</type>
         </action>
     </finalRejectionActions>
     <finalRejectionRecordLock>false</finalRejectionRecordLock>
     <label>Oportunidade Reativação - Débito em Cont</label>
-    <processOrder>6</processOrder>
+    <processOrder>13</processOrder>
     <recordEditability>AdminOrCurrentApprover</recordEditability>
     <showApprovalHistory>true</showApprovalHistory>
 </ApprovalProcess>

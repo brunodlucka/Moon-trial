@@ -1,61 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AccountRepository</members>
-		<members>AccountRepositoryTest</members>
-		<members>AprovarCotacaoDowngradeUseCaseTest</members>
-		<members>CaseRepository</members>
-		<members>CaseRepositoryTest</members>
-		<members>ConfiguracaoEmpresaUtils</members>
-		<members>ConfiguracaoEmpresaUtilsTest</members>
-		<members>CriarAssinaturaVindiUseCase</members>
-		<members>CriarAssinaturaVindiUseCaseTest</members>
-		<members>EfetuarProcessosContratoCriadoUCTest</members>
-		<members>EfetuarProcessosContratoCriadoUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCase</members>
-		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>GanharOportunidadeCallOut</members>
-		<members>GanharOportunidadeCallOutTest</members>
-		<members>GanharOportunidadeController</members>
-		<members>GanharOportunidadeControllerTest</members>
-		<members>LogTipo</members>
-		<members>LogTipoTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>OpportunityTriggerHandler</members>
-		<members>PricebookEntryRepository</members>
-		<members>PricebookEntryRepositoryTest</members>
-		<members>SBQQQuoteTriggerHandler</members>
-		<members>TestUtils</members>
-		<members>WebHookActionFactory</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<members>WebHookFaturaPagaUseCase</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>SBQQQuoteTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Log__c.Tipo__c</members>
-		<members>Opportunity.Tipo_de_Pendencia__c</members>
-		<name>CustomField</name>
+		<members>Opportunity.OportunidadeAdesaoBBRealiza</members>
+		<members>Opportunity.OportunidadeAdesaoPIX</members>
+		<members>Opportunity.OportunidadeAdicaoBBRealiza</members>
+		<members>Opportunity.OportunidadeAdicaoPIX</members>
+		<members>Opportunity.OportunidadeReativacaoBBRealiza</members>
+		<members>Opportunity.OportunidadeReativacaoPIX</members>
+		<members>Opportunity.OportunidadeUpgradeBBRealiza</members>
+		<members>Opportunity.OportunidadeUpgradePIX</members>
+		<members>Opportunity.Oportunidade_Adesao_Cartao_de_Credito</members>
+		<members>Opportunity.Oportunidade_Adesao_Debito_em_Conta</members>
+		<members>Opportunity.Oportunidade_Adicao_Boleto</members>
+		<members>Opportunity.Oportunidade_Adicao_Cartao_de_Credito</members>
+		<members>Opportunity.Oportunidade_Adicao_Debito_em_Conta</members>
+		<members>Opportunity.Oportunidade_Antecipacao_de_Renovacao</members>
+		<members>Opportunity.Oportunidade_Reativacao_Cartao_de_Cred</members>
+		<members>Opportunity.Oportunidade_Reativacao_Debito_em_Cont</members>
+		<members>Opportunity.Oportunidade_Upgrade_Cartao_de_Credito</members>
+		<members>Opportunity.Oportunidade_Upgrade_Debito_em_Conta</members>
+		<name>ApprovalProcess</name>
 	</types>
 	<types>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Oportunidade_Sub_Flow_Processos_de_Aprovacao</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Opportunity.Padrao</members>
-		<members>Opportunity.Renovacao</members>
-		<name>RecordType</name>
+		<members>Opportunity.AtualizarFaseFechadoGanho</members>
+		<members>Opportunity.Atualizar_Fase_para_Validacao_bancaria</members>
+		<name>WorkflowFieldUpdate</name>
 	</types>
 	<version>58.0</version>
 </Package>

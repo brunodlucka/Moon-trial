@@ -13,11 +13,15 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>analistadecredito@viagensmontreal.com</name>
+                <name>drielly.souza@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
-                <name>deloitte@montrealviagens.com</name>
+                <name>raquel.miranda@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>thiago.silva@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
@@ -69,7 +73,7 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Upgrad
             <type>FieldUpdate</type>
         </action>
         <action>
-            <name>Atualizar_Fase_para_Fechado_Ganho</name>
+            <name>AtualizarFaseFechadoGanho</name>
             <type>FieldUpdate</type>
         </action>
     </finalApprovalActions>
@@ -80,17 +84,13 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Upgrad
             <type>FieldUpdate</type>
         </action>
         <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
             <name>Preencher_Motivo_do_Insucesso</name>
             <type>FieldUpdate</type>
         </action>
     </finalRejectionActions>
     <finalRejectionRecordLock>false</finalRejectionRecordLock>
     <label>Oportunidade Upgrade - Débito em Conta</label>
-    <processOrder>8</processOrder>
+    <processOrder>10</processOrder>
     <recordEditability>AdminOrCurrentApprover</recordEditability>
     <showApprovalHistory>true</showApprovalHistory>
 </ApprovalProcess>

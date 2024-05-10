@@ -1,38 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>FaturaCanceladaTaxaVerificUseCaseTest</members>
-		<members>FaturaCanceladaTaxaVerificacaoUseCase</members>
-		<members>FaturaCanceladaUseCase</members>
-		<members>FaturaCanceladaUseCaseAbstract</members>
-		<members>FaturaCanceladaUseCaseTest</members>
-		<members>GerarTaxaDeVerificacaoSAPUseCase</members>
-		<members>GerarTaxaDeVerificacaoSAPUseCaseTest</members>
-		<members>IWebhookFaturaPaga</members>
-		<members>OpportunityCallOut</members>
-		<members>OpportunityCallOutTest</members>
-		<members>TransacaoVerificacaoDebitoContaUseCase</members>
-		<members>TransacaoVerificacaoDebitoCtaUseCaseTest</members>
-		<members>WebHookFaturaCanceladaFactoryUseCase</members>
-		<members>WebhookFaturaPagaRecorrente</members>
-		<members>WebhookFaturaPagaTaxaVerificacao</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Oportunidade_Subflow_Atualizar_Data_Inicial_da_Cotacao</members>
-		<name>Flow</name>
-	</types>    
-	<types>
-		<members>Opportunity.Em_Analise_de_Credito__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Opportunity.Desmarcar_Em_Analise_de_Credito</members>
-		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_Rejeicao</members>
-		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_cred</members>
-		<members>Opportunity.Desmarcar_Em_Analise_de_Credito_credito</members>
-		<members>Opportunity.Desmarcar_checkbox_Em_Analise_de_Credito</members>
+		<members>Opportunity.Atualizar_Fase_para_Validacao_de_Dados_B</members>
 		<name>WorkflowFieldUpdate</name>
-	</types>    
+	</types>
 	<version>58.0</version>
 </Package>
