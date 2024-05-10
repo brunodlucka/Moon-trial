@@ -26,6 +26,10 @@
 		<name>Flow</name>
 	</types>
 	<types>
+		<members>Opportunity</members>
+		<name>Workflow</name>
+	</types>
+	<types>
 		<members>Opportunity.AtualizarFaseFechadoGanho</members>
 		<members>Opportunity.Atualizar_Fase_para_Validacao_bancaria</members>
 		<name>WorkflowFieldUpdate</name>
