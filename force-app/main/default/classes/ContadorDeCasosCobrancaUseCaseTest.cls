@@ -44,7 +44,7 @@ public class ContadorDeCasosCobrancaUseCaseTest {
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
         Entitlement direito = TestUtils.criarDireito(true, conta);
         Contrato_Pai__c contrato = TestUtils.obterPrimeiroContratoPaiEncontrado();
-        contrato.Contador_de_casos_de_inadimplencia__c = null;
+        contrato.Contador_de_casos_de_inadimplencia__c = 0;
         update contrato;
         Administracao_de_Assuntos__c assunto = TestUtils.criarAssunto(false, direito);
         assunto.Id_externo__c = 'AS-0083';

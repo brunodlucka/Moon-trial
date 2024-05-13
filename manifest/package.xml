@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Survey_Taker_Subflow_Atualiza_proprietario_do_atendimento</members>
-		<name>Flow</name>
+		<members>ContadorDeCasosCobrancaUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>58.0</version>
 </Package>
