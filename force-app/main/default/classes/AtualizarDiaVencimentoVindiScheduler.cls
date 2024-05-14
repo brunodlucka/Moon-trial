@@ -8,7 +8,7 @@ public class AtualizarDiaVencimentoVindiScheduler implements Schedulable, Databa
     }
 
     public void execute(SchedulableContext ctx) {
-        Database.executeBatch(this, 20); // não alterar o BatchSize
+        Database.executeBatch(this, 1); // não alterar o BatchSize
       }
     
       public List<Contrato_Pai__c> start(Database.BatchableContext bc) {

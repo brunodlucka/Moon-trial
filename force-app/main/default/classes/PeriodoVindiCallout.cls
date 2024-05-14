@@ -1,6 +1,3 @@
-// AtualizarPeriodoVindi - Configuração para path de períodos onde se pode 
-// ConsultarPeridosVindi - Configuração para path de perídos onde se pode consultar períodos
-
 public class PeriodoVindiCallout extends BaseCallOut {
    
     Log log;
@@ -9,7 +6,7 @@ public class PeriodoVindiCallout extends BaseCallOut {
         this.log = new Log();
     }
     
-    public List<Period> ListarPeriodosPeloIdAssinatura(String idAssinatura) {
+    public List<Period> listarPeriodosPeloIdAssinatura(String idAssinatura) {
         
         Map<String, String> mapParams = new Map<String, String> {
             'query' => 'subscription_id=' + idAssinatura,
@@ -19,7 +16,7 @@ public class PeriodoVindiCallout extends BaseCallOut {
         
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
-        .setCustomSettings('ConsultarPeridosVindi')
+        .setCustomSettings('ConsultarPeriodosVindi')
         .setParams(mapParams)
         .send();
         
@@ -66,9 +63,9 @@ public class PeriodoVindiCallout extends BaseCallOut {
         public Date start_at { get; set; }
         public Date end_at { get; set; }
 
-        public UpdatePeriodCommand CreateUpdateCommand() {
+        public UpdatePeriodCommand createUpdateCommand() {
 
-            return new UpdatePeriodCommand((Date)billing_at, (Date)end_at);
+            return new UpdatePeriodCommand((Date)end_at);
             
         }
 
@@ -82,18 +79,10 @@ public class PeriodoVindiCallout extends BaseCallOut {
     }
 
     public class UpdatePeriodCommand {
-        public string billing_at {get; private set;} 
         public string end_at {get; private set;} 
 
-        public UpdatePeriodCommand(Date billing_at, Date end_at) {
-            this.billing_at = CSUtils.formatDateTimeUTC(billing_at);
+        public UpdatePeriodCommand(Date end_at) {
             this.end_at = CSUtils.formatDateTimeUTC(end_at);
-        }
-
-        public UpdatePeriodCommand changeBillingAt(Date billing_at) {
-            this.billing_at = CSUtils.formatDateTimeUTC(billing_at);
-
-            return this;
         }
 
         public UpdatePeriodCommand changeEndAt(Date end_at) {

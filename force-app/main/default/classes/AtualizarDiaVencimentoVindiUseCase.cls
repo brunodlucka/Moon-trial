@@ -36,7 +36,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
             try{
                 contratoPai = contratoPaiRepo.obterPorId(contratoPai.Id);
 
-                List<PeriodoVindiCallout.Period> periods =  this.periodoVindiCallout.ListarPeriodosPeloIdAssinatura(contratoPai.Id_Assinatura_Vindi__c);
+                List<PeriodoVindiCallout.Period> periods =  this.periodoVindiCallout.listarPeriodosPeloIdAssinatura(contratoPai.Id_Assinatura_Vindi__c);
 
                 if(periods.size() == 0 ) return;
     
@@ -80,7 +80,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
 
         private PeriodoVindiCallout.UpdatePeriodCommand calcularDataPeriodo(Contrato_Pai__c contratoPai, PeriodoVindiCallout.Period period){
             
-            PeriodoVindiCallout.UpdatePeriodCommand command = period.CreateUpdateCommand();
+            PeriodoVindiCallout.UpdatePeriodCommand command = period.createUpdateCommand();
             Integer diaVencimento = Integer.valueOf(contratoPai.Dia_Vencimento__c);
 
             Date endAt = Date.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);

@@ -17,7 +17,7 @@ public class PeriodoVindiCalloutTests {
         atualizaVindiPeriodRequest.Named_Credential__c = 'Vindi';
         
         Request_Parameters__c consultarPeriodosVindiRequest = new Request_Parameters__c ();
-        consultarPeriodosVindiRequest.Name = 'ConsultarPeridosVindi';
+        consultarPeriodosVindiRequest.Name = 'ConsultarPeriodosVindi';
         consultarPeriodosVindiRequest.Endpoint__c = '/periods';
         consultarPeriodosVindiRequest.Content_Type__c = 'Application/json';
         consultarPeriodosVindiRequest.Method__c = 'GET';
@@ -42,7 +42,7 @@ public class PeriodoVindiCalloutTests {
 
         PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
 
-        List<PeriodoVindiCallout.Period> periods = vindiCallOut.ListarPeriodosPeloIdAssinatura(idAssinatura);
+        List<PeriodoVindiCallout.Period> periods = vindiCallOut.listarPeriodosPeloIdAssinatura(idAssinatura);
 
         Test.stopTest();
         
@@ -66,7 +66,7 @@ public class PeriodoVindiCalloutTests {
             
             PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
             
-            List<PeriodoVindiCallout.Period> periods = vindiCallOut.ListarPeriodosPeloIdAssinatura(idAssinatura);
+            List<PeriodoVindiCallout.Period> periods = vindiCallOut.listarPeriodosPeloIdAssinatura(idAssinatura);
             
             Test.stopTest();
 
@@ -91,11 +91,10 @@ public class PeriodoVindiCalloutTests {
         periodo.billing_at = Date.today().addMonths(-1);
 
         Test.startTest();
-        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand();
+        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.createUpdateCommand();
         Test.stopTest();
 
         Assert.isNotNull(command);
-        Assert.areEqual(CSUtils.formatDateTimeUTC(periodo.billing_at), command.billing_at);
         Assert.areEqual(CSUtils.formatDateTimeUTC(periodo.end_at), command.end_at);
         
     }
@@ -115,33 +114,10 @@ public class PeriodoVindiCalloutTests {
         Date dataEsperada = Date.today().addDays(1);
 
         Test.startTest();
-        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().changeEndAt(dataEsperada);
+        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.createUpdateCommand().changeEndAt(dataEsperada);
         Test.stopTest();
 
         Date actual = Date.valueOf(command.end_at);
-
-        Assert.areEqual(dataEsperada, actual);
-
-    }
-
-    @IsTest
-    static void deveAlterarDataCobrancaCorretamente(){
-        
-        PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
-
-        periodo.id = 1;
-        periodo.start_at = Date.today().addMonths(-1);
-        periodo.end_at = Date.today();
-        periodo.cycle = 1;
-        periodo.billing_at = Date.today().addMonths(-1);
-
-        Date dataEsperada = periodo.billing_at.addDays(5);
-
-        Test.startTest();
-        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().changeBillingAt(dataEsperada);
-        Test.stopTest();
-
-        Date actual = Date.valueOf(command.billing_at);
 
         Assert.areEqual(dataEsperada, actual);
 
@@ -160,7 +136,7 @@ public class PeriodoVindiCalloutTests {
 
         Date dataEsperada = periodoTarget.end_at.addDays(5);
 
-        PeriodoVindiCallout.UpdatePeriodCommand updateCommand = periodoTarget.CreateUpdateCommand();
+        PeriodoVindiCallout.UpdatePeriodCommand updateCommand = periodoTarget.createUpdateCommand();
 
         updateCommand.changeEndAt(dataEsperada);
 
@@ -213,10 +189,8 @@ public class PeriodoVindiCalloutTests {
                 period.cycle = targetPeriod.cycle;
                 period.id = targetPeriod.id;
                 period.start_at = targetPeriod.start_at;
+                period.billing_at = targetPeriod.billing_at;
 
-                if(command.billing_at != null) {
-                    period.billing_at = Date.valueOf(command.billing_at);
-                }
 
                 if(command.end_at != null) {
                     period.end_at = Date.valueOf(command.end_at);

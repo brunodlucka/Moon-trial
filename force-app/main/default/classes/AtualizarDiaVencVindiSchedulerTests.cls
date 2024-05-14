@@ -28,7 +28,7 @@ public class AtualizarDiaVencVindiSchedulerTests {
         atualizaVindiPeriodRequest.Named_Credential__c = 'Vindi';
         
         Request_Parameters__c consultarPeriodosVindiRequest = new Request_Parameters__c ();
-        consultarPeriodosVindiRequest.Name = 'ConsultarPeridosVindi';
+        consultarPeriodosVindiRequest.Name = 'ConsultarPeriodosVindi';
         consultarPeriodosVindiRequest.Endpoint__c = '/periods';
         consultarPeriodosVindiRequest.Content_Type__c = 'Application/json';
         consultarPeriodosVindiRequest.Method__c = 'GET';
