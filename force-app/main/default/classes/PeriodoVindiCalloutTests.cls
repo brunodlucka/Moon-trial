@@ -29,7 +29,7 @@ public class PeriodoVindiCalloutTests {
     }
 
     @IsTest
-    static void DeveConsultarUmaListaDePeriodosComSucesso(){
+    static void deveConsultarUmaListaDePeriodosComSucesso(){
         
 
         String idAssinatura = '73839443';
@@ -54,7 +54,7 @@ public class PeriodoVindiCalloutTests {
 
 
     @IsTest
-    static void DeveDispararExcecaoSeResponseForError500(){
+    static void deveDispararExcecaoSeResponseForError500(){
         String idAssinatura = '73839443';
 
         MockPeriodGetListRequest mock = new MockPeriodGetListRequest(Date.today().addMonths(-15), 500);
@@ -80,7 +80,7 @@ public class PeriodoVindiCalloutTests {
     }
 
     @IsTest
-    static void DeveInstanciarCorretamenteUmComandodeUpdateParaPeriodo(){
+    static void deveInstanciarCorretamenteUmComandodeUpdateParaPeriodo(){
         
         PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
 
@@ -102,7 +102,7 @@ public class PeriodoVindiCalloutTests {
    
 
     @IsTest
-    static void DeveAlterarDataFimDePeriodo(){
+    static void deveAlterarDataFimDePeriodo(){
         
         PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
 
@@ -115,7 +115,7 @@ public class PeriodoVindiCalloutTests {
         Date dataEsperada = Date.today().addDays(1);
 
         Test.startTest();
-        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().ChangeEndAt(dataEsperada);
+        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().changeEndAt(dataEsperada);
         Test.stopTest();
 
         Date actual = Date.valueOf(command.end_at);
@@ -125,7 +125,7 @@ public class PeriodoVindiCalloutTests {
     }
 
     @IsTest
-    static void DeveAlterarDataCobrancaCorretamente(){
+    static void deveAlterarDataCobrancaCorretamente(){
         
         PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
 
@@ -138,7 +138,7 @@ public class PeriodoVindiCalloutTests {
         Date dataEsperada = periodo.billing_at.addDays(5);
 
         Test.startTest();
-        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().ChangeBillingAt(dataEsperada);
+        PeriodoVindiCallout.UpdatePeriodCommand command = periodo.CreateUpdateCommand().changeBillingAt(dataEsperada);
         Test.stopTest();
 
         Date actual = Date.valueOf(command.billing_at);
@@ -162,7 +162,7 @@ public class PeriodoVindiCalloutTests {
 
         PeriodoVindiCallout.UpdatePeriodCommand updateCommand = periodoTarget.CreateUpdateCommand();
 
-        updateCommand.ChangeEndAt(dataEsperada);
+        updateCommand.changeEndAt(dataEsperada);
 
         MockPeriodUpdateRequest mock = new MockPeriodUpdateRequest(periodoTarget, 200);
 
@@ -171,7 +171,7 @@ public class PeriodoVindiCalloutTests {
         Test.startTest();
             PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
 
-            PeriodoVindiCallout.Period result = vindiCallOut.AtualisarPeriodo(periodoTarget.id, updateCommand);
+            PeriodoVindiCallout.Period result = vindiCallOut.atualizarPeriodo(periodoTarget.id, updateCommand);
 
         Test.stopTest();
 

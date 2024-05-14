@@ -33,7 +33,7 @@ public class PeriodoVindiCallout extends BaseCallOut {
         return periodResponse?.periods;
     }
     
-    public Period AtualisarPeriodo(Double periodId, UpdatePeriodCommand updateCommand) {
+    public Period atualizarPeriodo(Double periodId, UpdatePeriodCommand updateCommand) {
         
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
@@ -90,13 +90,13 @@ public class PeriodoVindiCallout extends BaseCallOut {
             this.end_at = CSUtils.formatDateTimeUTC(end_at);
         }
 
-        public UpdatePeriodCommand ChangeBillingAt(Date billing_at) {
+        public UpdatePeriodCommand changeBillingAt(Date billing_at) {
             this.billing_at = CSUtils.formatDateTimeUTC(billing_at);
 
             return this;
         }
 
-        public UpdatePeriodCommand ChangeEndAt(Date end_at) {
+        public UpdatePeriodCommand changeEndAt(Date end_at) {
             this.end_at = CSUtils.formatDateTimeUTC(end_at);
             return this;
         }

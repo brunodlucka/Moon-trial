@@ -54,7 +54,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
                 }
                 else {
                         if(updateCommand != null ){
-                        PeriodoVindiCallout.Period subResponse = periodoVindiCallout.AtualisarPeriodo(last.id, updateCommand);
+                        PeriodoVindiCallout.Period subResponse = periodoVindiCallout.atualizarPeriodo(last.id, updateCommand);
                         System.debug('SUB->' + subResponse);
                         if(subResponse != null){
                             contratoPai.Ultima_Atualizacao_Dia_Vencimento__c = CustomDate.today();
@@ -91,7 +91,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
 
             endAt = endAt.addDays(-1);
 
-            command.ChangeEndAt(endAt);
+            command.changeEndAt(endAt);
 
 
             return command;

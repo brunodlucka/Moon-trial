@@ -39,7 +39,7 @@ public class AtualizarDiaVencVindiSchedulerTests {
     }
 
     @IsTest
-    static void DeveRequisitarAtualizacaoDiaVencimentoAgendadoParaHoje(){
+    static void deveRequisitarAtualizacaoDiaVencimentoAgendadoParaHoje(){
         
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();

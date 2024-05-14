@@ -9,14 +9,6 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
     @TestSetup
     static void criarDados(){
 
-        /**
-         * Configuração da today() do Custom data para que os testes não quebrem por motivos negociais
-         */
-
-         CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 8));
-
-
-
         Account conta = TestUtils.criarConta(true);
 
         conta.Id_Assinatura_Vindi__c = '193234132';
@@ -54,6 +46,7 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
 
     @isTest
     static void deveAtualizarCorretamenteADataDaProximaCobranca(){
+
 
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
@@ -105,6 +98,8 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
     @isTest
     static void naoDeveAlterarDiaCobrancaAtualCasoClienteAtualizeNoPeriodoDeAjusteVindi(){
 
+        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 8));
+        
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
@@ -152,6 +147,7 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
     @isTest
     static void falhaDeIntegracaoVindiDeveRegistrarLogSeNaoConsultarListaDePeriodosTest(){
 
+        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 8));
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
@@ -185,8 +181,9 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
     }
 
     @IsTest
-    static void DeveAtualizarCampoDeAgendamentoParaClienteSemFaturamentoNoMesAtual(){
+    static void deveAtualizarCampoDeAgendamentoParaClienteSemFaturamentoNoMesAtual(){
         
+        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 8));
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
