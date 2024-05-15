@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ContadorDeCasosCobrancaUseCaseTest</members>
+		<members>AccountRepository</members>
+		<members>AccountRepositoryTest</members>
+		<members>WebHookCobrancaRejeitadaUseCase</members>
+		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>58.0</version>
