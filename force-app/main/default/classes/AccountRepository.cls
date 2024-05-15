@@ -87,7 +87,7 @@ public class AccountRepository extends AbstractRepository {
                                 Id_SAP__c,
                                 Validade_da_Analise_de_Credito__c,
                                 Retorno_Serasa__c,
-                                (SELECT Id, RecordType.DeveloperName, firstName FROM Contacts WHERE RecordType.DeveloperName = 'Principal')
+                                (SELECT Id, RecordType.DeveloperName, firstName FROM Contacts WHERE Principal__c = true)
 
         FROM Account
         WHERE Id IN : accountIds];
@@ -193,7 +193,7 @@ public class AccountRepository extends AbstractRepository {
                                 Type,
                                 Extensao__c,
                                 Id_Assinatura_Vindi__c,
-                                (SELECT Id FROM Contacts WHERE RecordType.DeveloperName = 'Principal' LIMIT 1)
+                                (SELECT Id FROM Contacts WHERE Principal__c = true LIMIT 1)
         FROM Account
         WHERE Id_Vindi__c =: idVindi];
 
