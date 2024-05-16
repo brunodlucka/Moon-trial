@@ -4,7 +4,7 @@
  * @Data: 02/12/2021
  */
 
-public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.EmitirFaturaNoPeriodoCallout {
+public class FaturaVindiCallout extends BaseCallOut {
     Log log;
     
     public FaturaVindiCallout() {
@@ -213,7 +213,7 @@ public class FaturaVindiCallout extends BaseCallOut implements AnteciparParcelas
         this.log.salvar();
     }
 
-    public class BillResponse implements AnteciparParcelasUseCase.EmitirFaturaNoPeriodoResponse {
+    public class BillResponse {
         public BillExtension bill {get; set;}
         public List<BillExtension> bills { get; set; }
         public List<Error> errors { get; set; }

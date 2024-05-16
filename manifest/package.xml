@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchSincronizacaoHoteisSAP</members>
-		<members>BatchSincronizacaoHoteisSAPTest</members>
-		<members>ClienteSAPCallout</members>
-		<members>ClienteSAPCalloutTest</members>
+		<members>AnteciparParcelasController</members>
+		<members>AnteciparParcelasControllerTest</members>
+		<members>AnteciparParcelasUseCase</members>
+		<members>AnteciparParcelasUseCaseTest</members>
+		<members>AssinaturaVindiCallout</members>
+		<members>AssinaturaVindiCalloutTest</members>
+		<members>CalcAntecipacaoParcelasControllerTest</members>
+		<members>CalcAntecipacaoParcelasUseCaseTest</members>
+		<members>CalculadoraAntecipacaoDeParcelasUseCase</members>
+		<members>CalculadoraAntecipacaoParcelasController</members>
+		<members>FaturaVindiCallout</members>
+		<members>FaturaVindiCalloutTest</members>
+		<members>ProdutoAssinaturaVindiCallout</members>
+		<members>ProdutoAssinaturaVindiCalloutTest</members>
+		<members>QuantMaxAntecipParcelasControllerTest</members>
+		<members>QuantMaxAntecipacaoParcelasController</members>
+		<members>QuantMaxAntecipacaoParcelasUseCase</members>
+		<members>QuantMaxAntecipacaoParcelasUseCaseTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Caso_Antecipacao_Parcelas</members>
+		<name>Flow</name>
 	</types>
 	<version>58.0</version>
 </Package>
