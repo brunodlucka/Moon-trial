@@ -16,7 +16,6 @@ public class CalcAntecipacaoParcelasUseCaseTest {
         insert request;
 
         Account conta = TestUtils.criarConta(true);
-        insert conta;
 
         Integer quantidadeParaAntecipar = 2;
 
