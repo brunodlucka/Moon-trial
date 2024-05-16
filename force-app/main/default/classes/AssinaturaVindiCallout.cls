@@ -4,7 +4,7 @@
  * @Data: 29/09/2021 
  */
 
- public class AssinaturaVindiCallout extends BaseCallOut implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaCallout {
+ public class AssinaturaVindiCallout extends BaseCallOut {
   Log log;
   String comments;
 
@@ -225,7 +225,7 @@
 
   
 
-  public class SubscriptionResponse implements AnteciparParcelasUseCase.GerarPeriodoNaAssinaturaResponse {
+  public class SubscriptionResponse {
       public Subscription subscription { get; set; }
       public List <Subscription> subscriptions { get; set; }
       public Period period { get; set; }

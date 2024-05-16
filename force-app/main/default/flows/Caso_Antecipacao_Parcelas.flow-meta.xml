@@ -4,13 +4,19 @@
         <name>Antecipar_Parcelas</name>
         <label>Antecipar Parcelas</label>
         <locationX>446</locationX>
-        <locationY>1358</locationY>
+        <locationY>1214</locationY>
         <actionName>AnteciparParcelasController</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Status_da_Antecipacao</targetReference>
         </connector>
-        <flowTransactionModel>Automatic</flowTransactionModel>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>contaId</name>
+            <value>
+                <elementReference>ObterCaso.AccountId</elementReference>
+            </value>
+        </inputParameters>
         <inputParameters>
             <name>idDaAssinaturaVindi</name>
             <value>
@@ -23,19 +29,24 @@
                 <elementReference>entradaQuantidadeParcelas</elementReference>
             </value>
         </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <nameSegment>AnteciparParcelasController</nameSegment>
+        <outputParameters>
+            <assignToReference>retornoAntecipacao</assignToReference>
+            <name>sucesso</name>
+        </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Calcular_Antecipacao_Parcelas</name>
         <label>Calcular Antecipação de Parcelas</label>
         <locationX>248</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <actionName>CalculadoraAntecipacaoParcelasController</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Verificar_Mensagem_Erro</targetReference>
         </connector>
-        <flowTransactionModel>Automatic</flowTransactionModel>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>idDaConta</name>
             <value>
@@ -48,6 +59,7 @@
                 <elementReference>entradaQuantidadeParcelas</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>CalculadoraAntecipacaoParcelasController</nameSegment>
         <outputParameters>
             <assignToReference>mensagemErro</assignToReference>
             <name>mensagemDeErro</name>
@@ -60,35 +72,38 @@
             <assignToReference>valorProximaMensalidade</assignToReference>
             <name>valorTotalDaProximaParcela</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>Quantidade_maxima_de_antecipacao_de_parcelas</name>
         <label>Quantidade máxima de antecipação de parcelas</label>
         <locationX>825</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <actionName>QuantMaxAntecipacaoParcelasController</actionName>
         <actionType>apex</actionType>
         <connector>
             <targetReference>Cliente_tem_parcelas_disponiveis</targetReference>
         </connector>
-        <flowTransactionModel>Automatic</flowTransactionModel>
+        <flowTransactionModel>NewTransaction</flowTransactionModel>
         <inputParameters>
             <name>idsDeConta</name>
             <value>
                 <elementReference>ObterCaso.Account.Id</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>QuantMaxAntecipacaoParcelasController</nameSegment>
         <outputParameters>
             <assignToReference>Quantidade_maxima</assignToReference>
             <name>output</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>55.0</apiVersion>
     <decisions>
         <name>Cliente_tem_parcelas_disponiveis</name>
         <label>Cliente tem parcelas disponíveis?</label>
         <locationX>825</locationX>
-        <locationY>518</locationY>
+        <locationY>458</locationY>
         <defaultConnector>
             <targetReference>Atualizar_Caso_Insucesso</targetReference>
         </defaultConnector>
@@ -113,7 +128,7 @@
         <name>PossuiConta</name>
         <label>PossuiConta</label>
         <locationX>1097</locationX>
-        <locationY>278</locationY>
+        <locationY>242</locationY>
         <defaultConnector>
             <targetReference>TelaNaoPossuiConta</targetReference>
         </defaultConnector>
@@ -138,7 +153,7 @@
         <name>Quantidade_Parcelas_Informada</name>
         <label>Quantidade de Parcelas Informada?</label>
         <locationX>545</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <defaultConnector>
             <targetReference>Tela_Obrigatorio_Informar_Parcelas</targetReference>
         </defaultConnector>
@@ -163,7 +178,7 @@
         <name>Status_da_Antecipacao</name>
         <label>Status da Antecipação</label>
         <locationX>446</locationX>
-        <locationY>1478</locationY>
+        <locationY>1322</locationY>
         <defaultConnector>
             <targetReference>TelaErro</targetReference>
         </defaultConnector>
@@ -172,7 +187,7 @@
             <name>Sucesso</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Antecipar_Parcelas.sucesso</leftValueReference>
+                <leftValueReference>retornoAntecipacao</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -188,7 +203,7 @@
         <name>Verificar_Mensagem_Erro</name>
         <label>Verificar Mensagem de Erro</label>
         <locationX>248</locationX>
-        <locationY>998</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Telo_Sucesso_Calculo_de_Parcelas</targetReference>
         </defaultConnector>
@@ -209,6 +224,7 @@
             <label>Possui Erro</label>
         </rules>
     </decisions>
+    <environments>Default</environments>
     <interviewLabel>Caso - Antecipacão de Parcelas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Antecipação de Parcelas</label>
     <processMetadataValues>
@@ -234,7 +250,7 @@
         <name>ObterCaso</name>
         <label>ObterCaso</label>
         <locationX>1097</locationX>
-        <locationY>158</locationY>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>PossuiConta</targetReference>
@@ -255,7 +271,7 @@
         <name>Atualizar_Caso_Insucesso</name>
         <label>Atualizar Caso Insucesso</label>
         <locationX>1106</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <connector>
             <targetReference>TelaClienteNaoPossuiParcelasAntecipacao</targetReference>
         </connector>
@@ -285,7 +301,7 @@
         <name>Atualizar_Caso_Sucesso</name>
         <label>Atualizar Caso Sucesso</label>
         <locationX>314</locationX>
-        <locationY>1598</locationY>
+        <locationY>1430</locationY>
         <connector>
             <targetReference>TelaSucesso</targetReference>
         </connector>
@@ -315,7 +331,7 @@
         <name>Tela_Double_Check</name>
         <label>Tela de Double Check</label>
         <locationX>446</locationX>
-        <locationY>1238</locationY>
+        <locationY>1106</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -336,7 +352,7 @@
         <name>Tela_Numero_Parcelas</name>
         <label>Tela de Número de Parcelas</label>
         <locationX>545</locationX>
-        <locationY>638</locationY>
+        <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -406,7 +422,7 @@
         <name>Tela_Obrigatorio_Informar_Parcelas</name>
         <label>Tela Obrigatório Informar Parcelas</label>
         <locationX>842</locationX>
-        <locationY>878</locationY>
+        <locationY>782</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -427,7 +443,7 @@
         <name>TelaClienteNaoPossuiParcelasAntecipacao</name>
         <label>Tela Cliente Não Possui Parcelas Antecipacao</label>
         <locationX>1106</locationX>
-        <locationY>758</locationY>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -444,7 +460,7 @@
         <name>TelaErro</name>
         <label>TelaErro</label>
         <locationX>578</locationX>
-        <locationY>1598</locationY>
+        <locationY>1430</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -461,7 +477,7 @@
         <name>TelaMensagemErro</name>
         <label>TelaMensagemErro</label>
         <locationX>50</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -482,7 +498,7 @@
         <name>TelaNaoPossuiConta</name>
         <label>Tela Não possui Conta</label>
         <locationX>1370</locationX>
-        <locationY>398</locationY>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -499,7 +515,7 @@
         <name>TelaSucesso</name>
         <label>TelaSucesso</label>
         <locationX>314</locationX>
-        <locationY>1718</locationY>
+        <locationY>1538</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -516,7 +532,7 @@
         <name>Telo_Sucesso_Calculo_de_Parcelas</name>
         <label>Telo de Sucesso de Calculo de Parcelas</label>
         <locationX>446</locationX>
-        <locationY>1118</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -623,6 +639,13 @@ Valor total da antecipação: R$ {!valorTotalAntecipacaoParcelas}.</text>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>retornoAntecipacao</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
     <variables>

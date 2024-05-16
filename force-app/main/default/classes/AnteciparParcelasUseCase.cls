@@ -1,52 +1,41 @@
 public class AnteciparParcelasUseCase {
-    private GerarPeriodoNaAssinaturaCallout gerarPeriodoNaAssinaturaCallout;
-    private EmitirFaturaNoPeriodoCallout emitirFaturaNoPeriodoCallout;
+    Id contaId;
+    String idDaAssinaturaVindi;
+    Integer quantidadeDeParcelas;
+    Log log;
 
-    public AnteciparParcelasUseCase (
-        GerarPeriodoNaAssinaturaCallout gerarPeriodoNaAssinaturaCallout,
-        EmitirFaturaNoPeriodoCallout emitirFaturaNoPeriodoCallout
-    ) {
-        this.gerarPeriodoNaAssinaturaCallout = gerarPeriodoNaAssinaturaCallout;
-        this.emitirFaturaNoPeriodoCallout = emitirFaturaNoPeriodoCallout;
+    AssinaturaVindiCallout assinaturaVindiCallout;
+    FaturaVindiCallout faturaVindiCallout;
+
+    public AnteciparParcelasUseCase(Id contaId, String idDaAssinaturaVindi, Integer quantidadeDeParcelas) {
+        this.contaId = contaId;
+        this.idDaAssinaturaVindi = idDaAssinaturaVindi;
+        this.quantidadeDeParcelas = quantidadeDeParcelas;
+        this.log = new Log();
+        this.assinaturaVindiCallout = new AssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
     }
 
-    public void executar (
-        String idDaAssinaturaVindi,
-        Integer quantidadeDeParcelas
-    ) {
+    public Boolean executar() {
+        Boolean retornoAntecipar;
+
         try {
-            for (Integer parcelaAtual = 0; parcelaAtual < quantidadeDeParcelas; parcelaAtual++) {
-                GerarPeriodoNaAssinaturaResponse assinatura = gerarPeriodoNaAssinaturaCallout.gerarPeriodoNaAssinatura(idDaAssinaturaVindi);
+            for (Integer parcelaAtual = 0; parcelaAtual < this.quantidadeDeParcelas; parcelaAtual++) {
+                AssinaturaVindiCallout.SubscriptionResponse assinatura = this.assinaturaVindiCallout.gerarPeriodoNaAssinatura(this.idDaAssinaturaVindi);
 
                 String idDoPeriodoVindi = assinatura.obterIdDoPeriodo();
     
-                EmitirFaturaNoPeriodoResponse fatura = emitirFaturaNoPeriodoCallout.emitirFaturaNoPeriodo(idDoPeriodoVindi);
+                this.faturaVindiCallout.emitirFaturaNoPeriodo(idDoPeriodoVindi);
             }
+            retornoAntecipar = true;
         } catch (Exception ex) {
-            throw new AnteciparParcelasException('Não foi possível antecipar as parcelas da assinatura ' + idDaAssinaturaVindi, ex);
+            retornoAntecipar = false;
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            this.log.setContaId(this.contaId);
+            this.log.salvar();
         }
+
+        return retornoAntecipar;
     }
-
-    public void salvarLogs () {
-        gerarPeriodoNaAssinaturaCallout.salvarLogs();
-        emitirFaturaNoPeriodoCallout.salvarLogs();
-    }
-
-    public interface GerarPeriodoNaAssinaturaCallout {
-        void salvarLogs();
-        GerarPeriodoNaAssinaturaResponse gerarPeriodoNaAssinatura(String idDaAssinaturaVindi);
-    }
-
-    public interface GerarPeriodoNaAssinaturaResponse {
-        String obterIdDoPeriodo();
-    }
-
-    public interface EmitirFaturaNoPeriodoCallout {
-        void salvarLogs();
-        EmitirFaturaNoPeriodoResponse emitirFaturaNoPeriodo(String idDoPeriodoVindi);
-    }
-
-    public interface EmitirFaturaNoPeriodoResponse {}
-
-    class AnteciparParcelasException extends Exception {}
 }

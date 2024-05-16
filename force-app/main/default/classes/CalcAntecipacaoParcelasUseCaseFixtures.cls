@@ -38,7 +38,7 @@ public class CalcAntecipacaoParcelasUseCaseFixtures {
         );
     }
 
-    public class ObterItensDeProdutoPorAssinaturaCalloutStub implements CalculadoraAntecipacaoDeParcelasUseCase.ObterItensDeProdutoPorAssinaturaCallout {
+    public class ObterItensDeProdutoPorAssinaturaCalloutStub {
         private ObterItensDeProdutoPorAssinaturaResponseStub resposta;
 
         public ObterItensDeProdutoPorAssinaturaCalloutStub (ObterItensDeProdutoPorAssinaturaResponseStub resposta) {
@@ -50,7 +50,7 @@ public class CalcAntecipacaoParcelasUseCaseFixtures {
         }
     }
 
-    public class ObterItensDeProdutoPorAssinaturaResponseStub implements CalculadoraAntecipacaoDeParcelasUseCase.ObterItensDeProdutoPorAssinaturaResponse {
+    public class ObterItensDeProdutoPorAssinaturaResponseStub {
         private List<ItemDeProduto> itensDeProduto;
 
         public ObterItensDeProdutoPorAssinaturaResponseStub (List<ItemDeProduto> itensDeProduto) {
@@ -62,7 +62,7 @@ public class CalcAntecipacaoParcelasUseCaseFixtures {
         }
     }
     
-    public class ItemDeProduto implements CalculadoraAntecipacaoDeParcelasUseCase.ItemDeProduto {
+    public class ItemDeProduto {
         private Decimal valorDaParcela;
         private Integer quantidadeDeParcelasRestantes;
 

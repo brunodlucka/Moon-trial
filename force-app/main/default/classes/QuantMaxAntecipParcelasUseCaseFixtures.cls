@@ -37,7 +37,7 @@ public class QuantMaxAntecipParcelasUseCaseFixtures {
         );
     }
 
-    public class ObterItensDeProdutoPorAssinaturaCalloutStub implements QuantMaxAntecipacaoParcelasUseCase.ObterItensDeProdutoPorAssinaturaCallout {
+    public class ObterItensDeProdutoPorAssinaturaCalloutStub {
         private ObterItensDeProdutoPorAssinaturaResponseStub resposta;
 
         private ObterItensDeProdutoPorAssinaturaCalloutStub (ObterItensDeProdutoPorAssinaturaResponseStub resposta) {
@@ -49,7 +49,7 @@ public class QuantMaxAntecipParcelasUseCaseFixtures {
         }
     }
 
-    public class ObterItensDeProdutoPorAssinaturaResponseStub implements QuantMaxAntecipacaoParcelasUseCase.ObterItensDeProdutoPorAssinaturaResponse {
+    public class ObterItensDeProdutoPorAssinaturaResponseStub {
         private List<ItemDeProduto> itensDeProduto;
 
         private ObterItensDeProdutoPorAssinaturaResponseStub (List<ItemDeProduto> itensDeProduto) {
@@ -61,7 +61,7 @@ public class QuantMaxAntecipParcelasUseCaseFixtures {
         }
     }
 
-    public class ItemDeProduto implements QuantMaxAntecipacaoParcelasUseCase.ItemDeProduto {
+    public class ItemDeProduto {
         private Integer quantidadeDeParcelasRestantes;
 
         private void definirQuantidadeDeParcelasRestantes (Integer quantidadeDeParcelasRestantes) {

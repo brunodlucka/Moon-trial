@@ -29,8 +29,8 @@ public class CalcAntecipacaoParcelasControllerTest {
     private static CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput criarEntrada (Id idDaConta) {
         CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput entrada = new CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput();
 
-        entrada.definirIdDaConta(idDaConta);
-        entrada.definirQuantidadeDeParcelas(2);
+        entrada.idDaConta = idDaConta;
+        entrada.quantidadeDeParcelas = 2;
 
         return entrada;
     }
@@ -60,9 +60,9 @@ public class CalcAntecipacaoParcelasControllerTest {
         System.assertEquals(1, saidas.size());
 
         for (CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasOutput saida : saidas) {
-            System.assertEquals(null, saida.obterMensagemDeErro());
-            System.assertEquals(664.20, saida.obterValorTotalDaProximaParcela());
-            System.assertEquals(1328.40, saida.obterValorTotalDaAntecipacao());
+            System.assertEquals(null, saida.mensagemDeErro);
+            System.assertEquals(664.20, saida.valorTotalDaProximaParcela);
+            System.assertEquals(1328.40, saida.valorTotalDaAntecipacao);
         }
     }
 }
