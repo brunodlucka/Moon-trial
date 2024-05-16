@@ -176,7 +176,7 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
         List<Log__c> testeLogs = [SELECT Id FROM Log__c];
 
         System.assertEquals(null, conPai.Ultima_Atualizacao_Dia_Vencimento__c);
-        System.assertEquals(1, testeLogs.size());
+        Assert.isTrue(testeLogs.size() > 0);
 
     }
 

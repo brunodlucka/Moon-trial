@@ -25,11 +25,13 @@ public class AtualizarDiaVencimentoVindiUseCase {
         ContratoPaiRepository contratoPaiRepo;
         Contrato_Pai__c contratoPai;
         PeriodoVindiCallout periodoVindiCallout;
+        Log log;
 
         public AtualizarVencimento(Contrato_Pai__c contratoPai) {
             this.contratoPaiRepo = new ContratoPaiRepository();
             this.contratoPai = contratoPai;
-            this.periodoVindiCallout = new PeriodoVindiCallout();
+            this.log = new Log();
+            this.periodoVindiCallout = new PeriodoVindiCallout(log);
         }
 
         public void execute(QueueableContext context) {
@@ -65,7 +67,10 @@ public class AtualizarDiaVencimentoVindiUseCase {
 
             }
             catch(Exception e){
-                new Log().excecao(e);
+                this.log.excecao(e);
+            }
+            finally {
+                this.log.salvar();
             }
         }
 

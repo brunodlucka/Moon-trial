@@ -40,7 +40,7 @@ public class PeriodoVindiCalloutTests {
 
         Test.startTest();
 
-        PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
+        PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
 
         List<PeriodoVindiCallout.Period> periods = vindiCallOut.listarPeriodosPeloIdAssinatura(idAssinatura);
 
@@ -64,7 +64,7 @@ public class PeriodoVindiCalloutTests {
         try {
             Test.startTest();
             
-            PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
+            PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
             
             List<PeriodoVindiCallout.Period> periods = vindiCallOut.listarPeriodosPeloIdAssinatura(idAssinatura);
             
@@ -145,7 +145,7 @@ public class PeriodoVindiCalloutTests {
         Test.setMock(HttpCalloutMock.class, mock);
 
         Test.startTest();
-            PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout();
+            PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
 
             PeriodoVindiCallout.Period result = vindiCallOut.atualizarPeriodo(periodoTarget.id, updateCommand);
 

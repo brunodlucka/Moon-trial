@@ -2,12 +2,14 @@ public class PeriodoVindiCallout extends BaseCallOut {
    
     Log log;
    
-    public PeriodoVindiCallout() {
-        this.log = new Log();
+    public PeriodoVindiCallout(Log log) {
+        this.log = log;
     }
     
     public List<Period> listarPeriodosPeloIdAssinatura(String idAssinatura) {
-        
+
+        try {
+                    
         Map<String, String> mapParams = new Map<String, String> {
             'query' => 'subscription_id=' + idAssinatura,
             'sort_by' => 'cycle',
@@ -28,17 +30,24 @@ public class PeriodoVindiCallout extends BaseCallOut {
         VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
         
         return periodResponse?.periods;
+        } catch (CallOutVindiException ex) {
+
+            this.log.excecao(ex);
+            throw ex;
+        }
+
     }
     
     public Period atualizarPeriodo(Double periodId, UpdatePeriodCommand updateCommand) {
         
+       try {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
         .setCustomSettings('AtualizarPeriodoVindi')
         .setBody(JSON.serialize(updateCommand, true))
         .mergeEndpointField('{id}', String.valueOf(periodId))
         .send();
-        
+
         if(erroServico())
         throw new  CallOutVindiException('endpoint:' + builder.getHttpRequest().getendpoint() + '  -  Request body:' + builder.getHttpRequest().getBody() +'  -  Response body:'+ response.getBody());
         
@@ -46,6 +55,10 @@ public class PeriodoVindiCallout extends BaseCallOut {
         VindiPeriodResponse periodResponse = (VindiPeriodResponse) JSON.deserialize(response.getBody(), VindiPeriodResponse.class);
 
         return periodResponse?.period;
+       } catch (CallOutVindiException ex) {
+        this.log.excecao(ex);
+        throw ex;
+       }
     }
 
     public class VindiPeriodResponse {
