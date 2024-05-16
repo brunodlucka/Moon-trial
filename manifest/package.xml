@@ -8,7 +8,6 @@
 		<members>AssinaturaVindiCallout</members>
 		<members>AssinaturaVindiCalloutTest</members>
 		<members>CalcAntecipacaoParcelasControllerTest</members>
-		<members>CalcAntecipacaoParcelasUseCaseFixtures</members>
 		<members>CalcAntecipacaoParcelasUseCaseTest</members>
 		<members>CalculadoraAntecipacaoDeParcelasUseCase</members>
 		<members>CalculadoraAntecipacaoParcelasController</members>
@@ -17,7 +16,6 @@
 		<members>ProdutoAssinaturaVindiCallout</members>
 		<members>ProdutoAssinaturaVindiCalloutTest</members>
 		<members>QuantMaxAntecipParcelasControllerTest</members>
-		<members>QuantMaxAntecipParcelasUseCaseFixtures</members>
 		<members>QuantMaxAntecipacaoParcelasController</members>
 		<members>QuantMaxAntecipacaoParcelasUseCase</members>
 		<members>QuantMaxAntecipacaoParcelasUseCaseTest</members>

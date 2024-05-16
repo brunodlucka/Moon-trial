@@ -15,8 +15,7 @@ public class QuantMaxAntecipacaoParcelasUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
-        Account conta = QuantMaxAntecipParcelasUseCaseFixtures.criarConta();
-        insert conta;
+        Account conta = TestUtils.criarConta(true);
 
         Test.startTest();
         QuantMaxAntecipacaoParcelasUseCase useCase = new QuantMaxAntecipacaoParcelasUseCase(conta.Id);
@@ -28,8 +27,7 @@ public class QuantMaxAntecipacaoParcelasUseCaseTest {
 
     @IsTest
     public static void deveObterQuantidadeMaximaComoZeroQuandoNaoHouverItemDeProduto () {
-        Account conta = QuantMaxAntecipParcelasUseCaseFixtures.criarConta();
-        insert conta;
+        Account conta = TestUtils.criarConta(true);
 
         Test.startTest();
         QuantMaxAntecipacaoParcelasUseCase useCase = new QuantMaxAntecipacaoParcelasUseCase(conta.Id);

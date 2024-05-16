@@ -15,7 +15,7 @@ public class CalcAntecipacaoParcelasUseCaseTest {
         request.Named_Credential__c = 'Vindi';
         insert request;
 
-        Account conta = CalcAntecipacaoParcelasUseCaseFixtures.criarConta();
+        Account conta = TestUtils.criarConta(true);
         insert conta;
 
         Integer quantidadeParaAntecipar = 2;
