@@ -1,5 +1,5 @@
 @IsTest
-public class AtualizarDiaVencVindiSchedulerTests {
+public class AtualizarDiaVencVindiSchedulerTest {
     
     @TestSetup
     static void makeData(){
@@ -45,13 +45,13 @@ public class AtualizarDiaVencVindiSchedulerTests {
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
        
         
-        PeriodoVindiCalloutTests.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTests.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
 
         mock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + conPai.Id_Assinatura_Vindi__c + '&sort_by=cycle&sort_order=desc', mockListPeriodos);
 
         PeriodoVindiCallout.Period targetPeriod =  mockListPeriodos.periods.get(0);
 
-        PeriodoVindiCalloutTests.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTests.MockPeriodUpdateRequest(targetPeriod, 200);
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(targetPeriod, 200);
 
         mock.addRequestMock('callout:Vindi/periods/' + targetPeriod.id, mockUpdateRequest);
 
@@ -89,13 +89,13 @@ public class AtualizarDiaVencVindiSchedulerTests {
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
         
-        PeriodoVindiCalloutTests.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTests.MockPeriodGetListRequest(Date.today().addMonths(-5), 500);
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-5), 500);
 
         mock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + conPai.Id_Assinatura_Vindi__c + '&sort_by=cycle&sort_order=desc', mockListPeriodos);
 
         PeriodoVindiCallout.Period targetPeriod =  mockListPeriodos.periods.get(0);
 
-        PeriodoVindiCalloutTests.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTests.MockPeriodUpdateRequest(targetPeriod, 200);
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(targetPeriod, 200);
 
         mock.addRequestMock('callout:Vindi/periods/' + targetPeriod.id, mockUpdateRequest);
 
@@ -111,7 +111,7 @@ public class AtualizarDiaVencVindiSchedulerTests {
         List<Log__c> testeLogs = [SELECT Id FROM Log__c];
 
         System.assertEquals(null, conPai.Ultima_Atualizacao_Dia_Vencimento__c);
-        System.assertEquals(1, testeLogs.size());
+        System.assertEquals(2, testeLogs.size());
 
     }
 
@@ -127,13 +127,13 @@ public class AtualizarDiaVencVindiSchedulerTests {
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
         
-        PeriodoVindiCalloutTests.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTests.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
 
         mock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + conPai.Id_Assinatura_Vindi__c + '&sort_by=cycle&sort_order=desc', mockListPeriodos);
 
         PeriodoVindiCallout.Period targetPeriod =  mockListPeriodos.periods.get(0);
 
-        PeriodoVindiCalloutTests.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTests.MockPeriodUpdateRequest(targetPeriod, 200);
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(targetPeriod, 200);
 
         mock.addRequestMock('callout:Vindi/periods/' + targetPeriod.id, mockUpdateRequest);
 
@@ -163,13 +163,13 @@ public class AtualizarDiaVencVindiSchedulerTests {
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
         
-        PeriodoVindiCalloutTests.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTests.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(Date.today().addMonths(-5), 200);
 
         mock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + conPai.Id_Assinatura_Vindi__c + '&sort_by=cycle&sort_order=desc', mockListPeriodos);
 
         PeriodoVindiCallout.Period targetPeriod =  mockListPeriodos.periods.get(0);
 
-        PeriodoVindiCalloutTests.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTests.MockPeriodUpdateRequest(targetPeriod, 200);
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(targetPeriod, 200);
 
         mock.addRequestMock('callout:Vindi/periods/' + targetPeriod.id, mockUpdateRequest);
 

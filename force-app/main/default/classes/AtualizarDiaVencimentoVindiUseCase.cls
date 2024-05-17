@@ -49,7 +49,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
                 
                 if(!podeAtualizarDataAgora(last, Integer.valueOf(contratoPai.Dia_Vencimento__c))) {
                     
-                    Date dataAgendamento = last.end_at.addDays(1);
+                    Date dataAgendamento = Date.newInstance(CustomDate.today().year(), CustomDate.today().month(), last.billing_at.dayGmt());
                     
                     contratoPai.Data_de_Agendamento_Dia_Vencimento__c = dataAgendamento;
                     contratoPaiRepo.atualizar(contratoPai);
@@ -88,7 +88,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
             PeriodoVindiCallout.UpdatePeriodCommand command = period.createUpdateCommand();
             Integer diaVencimento = Integer.valueOf(contratoPai.Dia_Vencimento__c);
 
-            Date endAt = Date.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
+            Datetime endAt = Datetime.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
         
             if(endAt < period.end_at) {
                 endAt = endAt.addMonths(1);

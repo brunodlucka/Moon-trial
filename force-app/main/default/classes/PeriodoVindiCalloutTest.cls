@@ -1,10 +1,7 @@
 
 @isTest
-public class PeriodoVindiCalloutTests {
-    public PeriodoVindiCalloutTests() {
-
-    }
-
+public class PeriodoVindiCalloutTest {
+   
     @TestSetup
     static void makeData(){
         
@@ -26,6 +23,23 @@ public class PeriodoVindiCalloutTests {
 
         insert new List<Request_Parameters__c> {atualizaVindiPeriodRequest , consultarPeriodosVindiRequest};
 
+    }
+
+    @IsTest
+    static void deveDeserializarCorretamenteOObjetoDaClassePeriodDoCallout(){
+        
+
+        String jsonString = '{"id":12971563,"billing_at":"2024-04-23T00:00:00.000-03:00","cycle":1,"start_at":"2024-04-27T00:00:00.000-03:00","end_at":"2024-05-26T23:59:59.000-03:00","duration":2591999,"subscription":{"id":913756,"code":null,"plan":{"id":63984,"name":"Montreal Viagens","code":null},"customer":{"id":1894021,"name":"Converter Clientes 4","email":"converter@cliente4.com","code":null}},"created_at":"2024-04-23T12:15:39.000-03:00","updated_at":"2024-04-23T12:16:15.000-03:00"}';
+        PeriodoVindiCallout.Period periodoEsperado = null;
+        try {
+            Test.startTest();
+            periodoEsperado = (PeriodoVindiCallout.Period)JSON.deserialize(jsonString, PeriodoVindiCallout.Period.class);
+            Test.stopTest();
+        } catch (Exception ex) {
+            Assert.fail(ex.getMessage());
+        }
+       
+        Assert.isNotNull(periodoEsperado, 'O período não deveira ser nulo');
     }
 
     @IsTest
@@ -85,41 +99,40 @@ public class PeriodoVindiCalloutTests {
         PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
 
         periodo.id = 1;
-        periodo.start_at = Date.today().addMonths(-1);
-        periodo.end_at = Date.today();
+        periodo.start_at = CSUtils.convertDateToDatetime(Date.today().addMonths(-1));
+        periodo.end_at = CSUtils.convertDateToDatetime(Date.today());
         periodo.cycle = 1;
-        periodo.billing_at = Date.today().addMonths(-1);
+        periodo.billing_at = CSUtils.convertDateToDatetime(Date.today().addMonths(-1));
 
         Test.startTest();
         PeriodoVindiCallout.UpdatePeriodCommand command = periodo.createUpdateCommand();
         Test.stopTest();
 
         Assert.isNotNull(command);
-        Assert.areEqual(CSUtils.formatDateTimeUTC(periodo.end_at), command.end_at);
+        Assert.areEqual(Json.serialize(periodo.end_at), command.end_at);
         
     }
    
 
     @IsTest
-    static void deveAlterarDataFimDePeriodo(){
+    static void deveAlterarDataFimDePeriodo() {
         
         PeriodoVindiCallout.Period periodo = new PeriodoVindiCallout.Period();
 
         periodo.id = 1;
-        periodo.start_at = Date.today().addMonths(-1);
-        periodo.end_at = Date.today();
+        periodo.start_at = CSUtils.convertDateToDatetime(Date.today().addMonths(-1));
+        periodo.end_at = CSUtils.convertDateToDatetime(Date.today());
         periodo.cycle = 1;
-        periodo.billing_at = Date.today().addMonths(-1);
+        periodo.billing_at = CSUtils.convertDateToDatetime(Date.today().addMonths(-1));
 
-        Date dataEsperada = Date.today().addDays(1);
+        Datetime dataEsperada = (Datetime)Datetime.now().addDays(1).date();
 
         Test.startTest();
         PeriodoVindiCallout.UpdatePeriodCommand command = periodo.createUpdateCommand().changeEndAt(dataEsperada);
         Test.stopTest();
 
-        Date actual = Date.valueOf(command.end_at);
 
-        Assert.areEqual(dataEsperada, actual);
+        Assert.areEqual(Json.serialize(dataEsperada), command.end_at);
 
     }
 
@@ -134,7 +147,7 @@ public class PeriodoVindiCalloutTests {
         periodoTarget.cycle = 1;
         periodoTarget.billing_at = Date.today().addMonths(-1);
 
-        Date dataEsperada = periodoTarget.end_at.addDays(5);
+        Datetime dataEsperada = Datetime.valueOf(periodoTarget.end_at.addDays(5));
 
         PeriodoVindiCallout.UpdatePeriodCommand updateCommand = periodoTarget.createUpdateCommand();
 
@@ -193,7 +206,7 @@ public class PeriodoVindiCalloutTests {
 
 
                 if(command.end_at != null) {
-                    period.end_at = Date.valueOf(command.end_at);
+                    period.end_at = (DateTime)JSON.deserialize(command.end_at, Datetime.class);
                 }
 
                 body.period = period;
@@ -215,13 +228,13 @@ public class PeriodoVindiCalloutTests {
 
         public List<PeriodoVindiCallout.Period> periods {get; set;}
        
-       public  MockPeriodGetListRequest(Date inicio, Integer httpStatusCode) {
+       public  MockPeriodGetListRequest(Datetime inicio, Integer httpStatusCode) {
 
             this.responses = new List<HttpResponse>();
             this.periods = new List<PeriodoVindiCallout.Period>();
             this.httpStatusCode = httpStatusCode;
 
-            Date dataAtual = inicio;
+            Datetime dataAtual = inicio;
             Double seedId = 161875952;
 
             PeriodoVindiCallout.Period periodo= null;
