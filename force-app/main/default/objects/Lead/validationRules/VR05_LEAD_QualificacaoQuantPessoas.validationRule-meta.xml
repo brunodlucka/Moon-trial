@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR05_LEAD_QualificacaoQuantPessoas</fullName>
+    <active>true</active>
+    <description>Impede que haja mais de 2 seleções. Também, caso haja exatamente 2 seleções, impede que ambos os selecionados sejam adultos e que ambos os selecionados sejam crianças.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c
+
+&amp;&amp;
+
+(
+				/* Verifica se há mais de 2 seleções */
+				PICKLISTCOUNT(QuantasPessoasViajamJuntoComVoce__c) &gt; 2
+
+				||
+
+				/* Verifica se, quando há 2 seleções, elas são de categorias diferentes (um adulto e uma criança) */
+				(
+								PICKLISTCOUNT(QuantasPessoasViajamJuntoComVoce__c) = 2
+								&amp;&amp;
+								(
+												/* Caso em que ambos os selecionados são adultos */
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 adulto&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 adulto&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 adulto&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 adulto&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 adultos&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 adultos&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 adultos&quot;)) ||
+
+												/* Caso em que ambos os selecionados são crianças */
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 criança&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 criança&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 criança&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;1 criança&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;2 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;3 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 crianças&quot;)) ||
+												(INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;4 crianças&quot;) &amp;&amp; INCLUDES(QuantasPessoasViajamJuntoComVoce__c, &quot;5 crianças&quot;))
+								)
+				)
+)</errorConditionFormula>
+    <errorMessage>Selecione no máximo um valor para adultos e um valor para crianças [VR05_LEAD]</errorMessage>
+</ValidationRule>

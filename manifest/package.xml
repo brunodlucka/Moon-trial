@@ -1,29 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AnteciparParcelasController</members>
-		<members>AnteciparParcelasControllerTest</members>
-		<members>AnteciparParcelasUseCase</members>
-		<members>AnteciparParcelasUseCaseTest</members>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>CalcAntecipacaoParcelasControllerTest</members>
-		<members>CalcAntecipacaoParcelasUseCaseTest</members>
-		<members>CalculadoraAntecipacaoDeParcelasUseCase</members>
-		<members>CalculadoraAntecipacaoParcelasController</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>QuantMaxAntecipParcelasControllerTest</members>
-		<members>QuantMaxAntecipacaoParcelasController</members>
-		<members>QuantMaxAntecipacaoParcelasUseCase</members>
-		<members>QuantMaxAntecipacaoParcelasUseCaseTest</members>
-		<name>ApexClass</name>
+		<members>Lead.JaUtilizouAlgumClubeDeHospedagem__c</members>
+		<members>Lead.QuaisMesesDoAnoVocePrefereViajar__c</members>
+		<members>Lead.QuaisTiposDeAcomodacoesVocePrefere__c</members>
+		<members>Lead.QuaisTiposDeDestinosVocePrefere__c</members>
+		<members>Lead.QualSeuOrcamentoParaHospedagem__c</members>
+		<members>Lead.QuantasDiariasVoceUtilizaPorViagem__c</members>
+		<members>Lead.QuantasPessoasViajamJuntoComVoce__c</members>
+		<members>Lead.QuantasVezesVoceViajaPorAno__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Caso_Antecipacao_Parcelas</members>
-		<name>Flow</name>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Lead.VR05_LEAD_QualificacaoQuantPessoas</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>58.0</version>
 </Package>
