@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>QuantasPessoasViajamJuntoComVoce__c</fullName>
+    <externalId>false</externalId>
+    <inlineHelpText>Incluindo você, quantas pessoas normalmente viajam juntas em suas viagens?</inlineHelpText>
+    <label>Quantas pessoas viajam junto com você?</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 adulto</fullName>
+                <default>false</default>
+                <label>1 adulto</label>
+            </value>
+            <value>
+                <fullName>2 adultos</fullName>
+                <default>false</default>
+                <label>2 adultos</label>
+            </value>
+            <value>
+                <fullName>3 adultos</fullName>
+                <default>false</default>
+                <label>3 adultos</label>
+            </value>
+            <value>
+                <fullName>4 adultos</fullName>
+                <default>false</default>
+                <label>4 adultos</label>
+            </value>
+            <value>
+                <fullName>5 adultos</fullName>
+                <default>false</default>
+                <label>5 adultos</label>
+            </value>
+            <value>
+                <fullName>1 criança</fullName>
+                <default>false</default>
+                <label>1 criança</label>
+            </value>
+            <value>
+                <fullName>2 crianças</fullName>
+                <default>false</default>
+                <label>2 crianças</label>
+            </value>
+            <value>
+                <fullName>3 crianças</fullName>
+                <default>false</default>
+                <label>3 crianças</label>
+            </value>
+            <value>
+                <fullName>4 crianças</fullName>
+                <default>false</default>
+                <label>4 crianças</label>
+            </value>
+            <value>
+                <fullName>5 crianças</fullName>
+                <default>false</default>
+                <label>5 crianças</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>
