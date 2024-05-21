@@ -53,6 +53,16 @@
                 <default>false</default>
                 <label>Web</label>
             </value>
+            <value>
+                <fullName>Atendimento presencial</fullName>
+                <default>false</default>
+                <label>Atendimento presencial</label>
+            </value>
+            <value>
+                <fullName>Correspondência</fullName>
+                <default>false</default>
+                <label>Correspondência</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
