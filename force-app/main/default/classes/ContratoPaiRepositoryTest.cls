@@ -111,4 +111,42 @@ public class ContratoPaiRepositoryTest {
         System.debug('ContratoPai obtido: ' + obterContratoPai);
         System.assert(obterContratoPai != null);
     }
+
+    @IsTest
+    static void deveObterContratoPaiComAgendamentoParaAlteracaoDiaCobrancaNaVindiParaHoje(){
+        Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+
+        contratoPai.Data_de_Agendamento_Dia_Vencimento__c = Date.today();
+
+        update contratoPai;
+
+
+        Test.startTest();
+        List<Contrato_Pai__c> actualResult = new ContratoPaiRepository().obterContratoComAgendamentoDeAlteracaoDiaVencimentoParaHoje();
+        Test.stopTest();
+
+        Assert.isNotNull(actualResult, 'Não deveria ser nulo o resultado');
+        Assert.isTrue(actualResult.size() > 0, 'Deveria possuir resultado');
+
+        for (Contrato_Pai__c cp : actualResult) {
+            
+            Assert.areEqual(Date.today(), cp.Data_de_Agendamento_Dia_Vencimento__c, 'Deveria ser a data Atual');
+
+        }
+        
+    }
+
+    @IsTest
+    static void naoDeveTerResultadoSeNaoExistirContratosComAgendamntoParaHoje(){
+        
+        Contrato_Pai__c contratoPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+
+
+        Test.startTest();
+        List<Contrato_Pai__c> actualResult = new ContratoPaiRepository().obterContratoComAgendamentoDeAlteracaoDiaVencimentoParaHoje();
+        Test.stopTest();
+
+        Assert.isTrue(actualResult?.size() == 0);
+        
+    }
 }
