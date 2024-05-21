@@ -6,7 +6,7 @@ Este campo é populado pelo fluxo &quot;Survey question response - Flow - Antes 
     <externalId>false</externalId>
     <inlineHelpText>Responsável por armazenar respostas númericas, as quais podem ser utilizadas em cálculos de relatórios.</inlineHelpText>
     <label>Resposta numérica</label>
-    <precision>2</precision>
+    <precision>18</precision>
     <required>false</required>
     <scale>0</scale>
     <trackTrending>false</trackTrending>
