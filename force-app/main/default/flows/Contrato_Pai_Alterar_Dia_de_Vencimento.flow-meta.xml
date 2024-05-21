@@ -1,145 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionCalls>
-        <name>Aviso_sobre_mudanca_no_dia_de_vencimento</name>
-        <label>Aviso sobre mudança no dia de vencimento</label>
-        <locationX>1070</locationX>
-        <locationY>367</locationY>
-        <actionName>c:mensagemToastParaFlow</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>TipoMsg</name>
-            <value>
-                <numberValue>2.0</numberValue>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>Mensagem</name>
-            <value>
-                <elementReference>$Label.mensagemAvisoMudancaDiaVencimentoCasoParcelaEstejaFaturamento</elementReference>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Erro_de_forma_de_pagamento</name>
-        <label>Erro de forma de pagamento</label>
-        <locationX>754</locationX>
-        <locationY>144</locationY>
-        <actionName>c:mensagemToastParaFlow</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>TipoMsg</name>
-        </inputParameters>
-        <inputParameters>
-            <name>Mensagem</name>
-            <value>
-                <stringValue>O dia de vencimento só pode ser alterado quando a forma de pagamento for: débito em conta ou boleto</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <actionCalls>
-        <name>Erro_de_prazo</name>
-        <label>Erro de prazo</label>
-        <locationX>397</locationX>
-        <locationY>79</locationY>
-        <actionName>c:mensagemToastParaFlow</actionName>
-        <actionType>component</actionType>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>TipoMsg</name>
-        </inputParameters>
-        <inputParameters>
-            <name>Mensagem</name>
-            <value>
-                <stringValue>Alteração não permitida, pois foi feita num período menor de 3 meses da última modificação.</stringValue>
-            </value>
-        </inputParameters>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </actionCalls>
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>59.0</apiVersion>
     <assignments>
-        <name>Atribuir_Novo_Dia_de_Vencimento</name>
-        <label>Atribuir Novo Dia de Vencimento</label>
-        <locationX>789</locationX>
-        <locationY>371</locationY>
+        <name>AtribuirNovoVencimento</name>
+        <label>Atribuir Novo Vencimento</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
-            <assignToReference>Obter_Contrato_Pai.Dia_Vencimento__c</assignToReference>
+            <assignToReference>ObterContratoPai.Dia_Vencimento__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>diaVencimentoTexto</elementReference>
+                <elementReference>calcularNovoVencimento</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Atualizar_Contrato_Pai</targetReference>
+            <targetReference>Atualizar_contrato_pai</targetReference>
         </connector>
     </assignments>
     <decisions>
-        <name>O_contrato_possui_uma_das_formas_de_pagamento_permitidas</name>
-        <label>O contrato possui uma das formas de pagamento permitidas?</label>
-        <locationX>618</locationX>
-        <locationY>375</locationY>
+        <name>FormaDePagamentoValidaParaAlterarVencimento</name>
+        <label>Forma de Pagamento Valida para Alterar Vencimento?</label>
+        <locationX>578</locationX>
+        <locationY>242</locationY>
         <defaultConnector>
-            <targetReference>Erro_de_forma_de_pagamento</targetReference>
+            <targetReference>ErroFormaDePagamento</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim2</name>
+            <name>simValida</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
-                <leftValueReference>Obter_Contrato_Pai.Forma_Pagamento__c</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>ObterContratoPai.Forma_Pagamento__c</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Cartão de Crédito</stringValue>
+                    <stringValue>Débito em Conta</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ObterContratoPai.Forma_Pagamento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Boleto</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Atribuir_Novo_Dia_de_Vencimento</targetReference>
+                <targetReference>AlterarVencimento</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <description>Verifica se o campo fórmula PodeAlterarDiaVencimento__c no Contrato Pai é verdadeiro</description>
-        <name>Pode_alterar_dia_de_vencimento</name>
-        <label>Pode alterar dia de vencimento?</label>
-        <locationX>439</locationX>
-        <locationY>261</locationY>
+        <name>TerminouPeriodoDeEsperaParaAlterarVencimento</name>
+        <label>Terminou Período de Espera para Alterar Vencimento?</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
         <defaultConnector>
-            <targetReference>Erro_de_prazo</targetReference>
+            <targetReference>ErroPrazoAlterarVencimento</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>Sim</name>
+            <name>simTerminou</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Obter_Contrato_Pai.PodeAlterarDiaVencimento__c</leftValueReference>
+                <leftValueReference>ObterContratoPai.PodeAlterarDiaVencimento__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>O_contrato_possui_uma_das_formas_de_pagamento_permitidas</targetReference>
+                <targetReference>AtribuirNovoVencimento</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Alteração - 29/03/22 - Gabriel Oliveira
-Alteração realizada no fluxo para verificar se é possível alterar a data de vencimento de acordo com um campo fórmula e não mais por uma fórmula criada dentro do próprio fluxo, facilitando assim, futuras manutenções, ou seja, caso seja necessário alterar o prazo, esta alteração pode ser feita apenas editando o campo fórmula.</description>
+    <description>29/04/2024 - Heitor Bresola
+Ajustado o flow para olhar a regra de negócio no contrato pai.  
+
+Alteração - 09-11-23 - Flávio Branco
+Refatoração do flow para otimizar as decisões e exibição das mensagens de sucesso e erro.
+
+Alteração - 17/08/23 - André Pereira
+Alteração realizada no fluxo para modificar o comportamento do fluxo de alteração de dia de vencimento para atenuar as eventuais dúvidas dos usuários quanto à diferença entre dia de envio ao banco e dia de cobrança. A partir dessa alteração, quando se tratar de Débito Bancário, será adicionado ao dia de vencimento os dias de processamento de cada banco.</description>
+    <environments>Default</environments>
     <formulas>
-        <name>diaVencimentoDoContratoEmNumero</name>
+        <name>calcularNovoVencimento</name>
         <dataType>Number</dataType>
-        <expression>VALUE(TEXT({!Obter_Contrato_Pai.Dia_Vencimento__c}))</expression>
+        <expression>IF(  ( {!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento} ) &lt; 1,
+DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempoProcessarPagamento}),
+{!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento}
+)</expression>
         <scale>0</scale>
     </formulas>
     <formulas>
-        <name>diaVencimentoTexto</name>
-        <dataType>String</dataType>
-        <expression>TEXT({!Dia_de_Vencimento})</expression>
+        <name>diaVencimentoContrato</name>
+        <dataType>Number</dataType>
+        <expression>VALUE(TEXT({!ObterContratoPai.Dia_Vencimento__c}))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>tempoProcessarPagamento</name>
+        <dataType>Number</dataType>
+        <expression>IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;caixa&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;santander&apos;), ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_De_brasilia&apos;)), 3, IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;bradesco&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_do_brasil&apos;)), 4, IF(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;itau&apos;), 6, 0)))</expression>
+        <scale>0</scale>
     </formulas>
     <interviewLabel>Contrato Pai - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contrato Pai - Alterar Dia de Vencimento</label>
@@ -152,7 +122,7 @@ Alteração realizada no fluxo para verificar se é possível alterar a data de 
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -163,13 +133,13 @@ Alteração realizada no fluxo para verificar se é possível alterar a data de 
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>Obter_Contrato_Pai</name>
+        <name>ObterContratoPai</name>
         <label>Obter Contrato Pai</label>
-        <locationX>163</locationX>
-        <locationY>230</locationY>
+        <locationX>578</locationX>
+        <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Alterar_Dia_de_Vencimento</targetReference>
+            <targetReference>FormaDePagamentoValidaParaAlterarVencimento</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -184,36 +154,40 @@ Alteração realizada no fluxo para verificar se é possível alterar a data de 
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>Atualizar_Contrato_Pai</name>
-        <label>Atualizar Contrato Pai</label>
-        <locationX>933</locationX>
-        <locationY>261</locationY>
+        <name>Atualizar_contrato_pai</name>
+        <label>Atualizar contrato pai</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <connector>
-            <targetReference>Aviso_sobre_mudanca_no_dia_de_vencimento</targetReference>
+            <targetReference>SucessoAlterarVencimento</targetReference>
         </connector>
-        <inputReference>Obter_Contrato_Pai</inputReference>
+        <faultConnector>
+            <targetReference>CriarLog</targetReference>
+        </faultConnector>
+        <inputReference>ObterContratoPai</inputReference>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>Alterar_Dia_de_Vencimento</name>
-        <label>Alterar Dia de Vencimento</label>
-        <locationX>307</locationX>
-        <locationY>184</locationY>
+        <name>AlterarVencimento</name>
+        <label>Alterar Vencimento</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Pode_alterar_dia_de_vencimento</targetReference>
+            <targetReference>TerminouPeriodoDeEsperaParaAlterarVencimento</targetReference>
         </connector>
         <fields>
-            <name>Aviso</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Para &lt;/span&gt;&lt;b style=&quot;font-size: 16px;&quot;&gt;alterar o dia de vencimento&lt;/b&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;, informe um dia e clique em &quot;Concluir&quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>AV_Cabecalho</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Para &lt;/span&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;alterar o dia de vencimento&lt;/strong&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;, informe um dia entre &lt;/span&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;1&lt;/strong&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt; e &lt;/span&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;31&lt;/strong&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt; e clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>Alterar_Dia_de_Vencimento_Section1</name>
+            <name>AlterarVencimento_Section1</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Alterar_Dia_de_Vencimento_Section1_Column1</name>
+                <name>AlterarVencimento_Section1_Column1</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
@@ -227,69 +201,369 @@ Alteração realizada no fluxo para verificar se é possível alterar a data de 
             <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <fields>
-            <name>Alterar_Dia_de_Vencimento_Section2</name>
+            <name>AlterarVencimento_Section2</name>
             <fieldType>RegionContainer</fieldType>
             <fields>
-                <name>Alterar_Dia_de_Vencimento_Section2_Column1</name>
+                <name>AlterarVencimento_Section2_Column1</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Alterar_Dia_de_Vencimento_Section2_Column2</name>
+                <name>AlterarVencimento_Section2_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Dia_de_Vencimento</name>
+                    <name>AV_DiaDoProvavelVencimento</name>
                     <dataType>Number</dataType>
                     <defaultValue>
-                        <elementReference>diaVencimentoDoContratoEmNumero</elementReference>
+                        <elementReference>diaVencimentoContrato</elementReference>
                     </defaultValue>
-                    <fieldText>Dia de Vencimento</fieldText>
+                    <fieldText>Dia do Provável Vencimento</fieldText>
                     <fieldType>InputField</fieldType>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
-                        <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;O Dia de Vencimento tem que ser preenchido com um valor entre 1 e 31 e não pode ser igual ao Dia de Vencimento atual.&lt;/span&gt;&lt;/p&gt;</errorMessage>
-                        <formulaExpression>AND(1 &lt;= {!Dia_de_Vencimento},  {!Dia_de_Vencimento} &lt;= 31, TEXT({!Obter_Contrato_Pai.Dia_Vencimento__c}) != TEXT({!Dia_de_Vencimento}),
-CEILING({!Dia_de_Vencimento}) - {!Dia_de_Vencimento} = 0)</formulaExpression>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;O Dia de Vencimento deve ser um valor entre 1 e 31 e diferente do dia atual de vencimento.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>AND(1 &lt;= {!AV_DiaDoProvavelVencimento},  {!AV_DiaDoProvavelVencimento} &lt;= 31, TEXT({!ObterContratoPai.Dia_Vencimento__c}) != TEXT({!AV_DiaDoProvavelVencimento}),
+CEILING({!AV_DiaDoProvavelVencimento}) - {!AV_DiaDoProvavelVencimento} = 0)</formulaExpression>
                     </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>2</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Alterar_Dia_de_Vencimento_Section2_Column3</name>
+                <name>AlterarVencimento_Section2_Column3</name>
                 <fieldType>Region</fieldType>
                 <fields>
-                    <name>Data_Ultima_Alteracao</name>
-                    <fieldText>&lt;p&gt;Última Alteração do Dia de Vencimento: {!Obter_Contrato_Pai.Ultima_Atualizacao_Dia_Vencimento__c}&lt;/p&gt;</fieldText>
+                    <name>AV_DataUltimaAlteracao</name>
+                    <fieldText>&lt;p&gt;Última Alteração do Dia de Vencimento: {!ObterContratoPai.Ultima_Atualizacao_Dia_Vencimento__c}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>2</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
             </fields>
             <fields>
-                <name>Alterar_Dia_de_Vencimento_Section2_Column4</name>
+                <name>AlterarVencimento_Section2_Column4</name>
                 <fieldType>Region</fieldType>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>3</stringValue>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>ErroFormaDePagamento</name>
+        <label>Erro Forma de Pagamento</label>
+        <locationX>842</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErroFormaDePagamento_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ErroFormaDePagamento_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroFormaDePagamento_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ERP_Cabecalho</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Ah não!&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroFormaDePagamento_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ErroFormaDePagamento_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ErroFormaDePagamento_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroFormaDePagamento_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>ERP_Mensagem</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;O dia de vencimento só pode ser alterado quando a forma de pagamento atual for: &lt;strong&gt;Débito em conta ou Boleto&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroFormaDePagamento_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Concluir</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>ErroPrazoAlterarVencimento</name>
+        <label>Erro Prazo Alterar Vencimento</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErroPrazoAlterarVencimento_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>EPAV_Cabecalho</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Ah não!﻿&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>ErroPrazoAlterarVencimento_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>EPAV_Mesnagem</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Alteração não realizada!&lt;/strong&gt; Data da ultima alteração inferior a &lt;strong&gt;três &lt;/strong&gt;meses.&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ErroPrazoAlterarVencimento_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Concluir</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>SucessoAlterarVencimento</name>
+        <label>Sucesso Alterar Vencimento</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>SucessoAlterarVencimento_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>SucessoAlterarVencimento_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>SucessoAlterarVencimento_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SAV_Cabecalho</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Sucesso!&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>SucessoAlterarVencimento_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <fields>
+            <name>SucessoAlterarVencimento_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>SucessoAlterarVencimento_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>SucessoAlterarVencimento_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>SAV_Mensagem</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;{!$Label.mensagemAvisoMudancaDiaVencimentoCasoParcelaEstejaFaturamento}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>SucessoAlterarVencimento_Section2_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -302,13 +576,44 @@ CEILING({!Dia_de_Vencimento}) - {!Dia_de_Vencimento} = 0)</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
-        <locationY>50</locationY>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Obter_Contrato_Pai</targetReference>
+            <targetReference>ObterContratoPai</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
+    <subflows>
+        <name>CriarLog</name>
+        <label>Criar Log</label>
+        <locationX>314</locationX>
+        <locationY>782</locationY>
+        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>ObterContratoPai.Conta__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <stringValue>Contrato Pai - Alterar Dia de Vencimento</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_processo</name>
+            <value>
+                <stringValue>alteração de dia do vencimento</stringValue>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
