@@ -268,10 +268,6 @@ public without sharing class AlterarDataReservaUseCase {
                 this.roomRatesGetAvail = mapearRoomRatesGetHotelAvailCustom(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
 
-                System.debug('DEBUG MW GetBookings >>> ' + JSON.serializePretty(this.roomRatesGetBooking));
-                System.debug('DEBUG MW GetAvailable >>> ' + JSON.serializePretty(this.roomRatesGetAvail));
-                System.debug('DEBUG MW QuartosDisponiveis >>> ' + JSON.serializePretty(this.quartosDisponiveis));
-
                 this.valorTotalReserva = 0;
                 for (OmnibeesData.RoomRate rr : this.quartosDisponiveis) {
                     Decimal fatorCambio = 1;
