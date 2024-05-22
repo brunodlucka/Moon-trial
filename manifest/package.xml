@@ -5,6 +5,10 @@
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_pos_hospedagem</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
 		<members>LeadSubflowGerarLeadAPartirDaPesquisaNPS</members>
 		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
 		<name>Flow</name>
