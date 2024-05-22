@@ -102,7 +102,7 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
                 casoInadimplencia.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
                 casoInadimplencia.Assunto__c = assunto.Id;
                 casoInadimplencia.AccountId = this.conta.Id;
-                casoInadimplencia.ContactId = this.conta.Contacts[0].Id;
+                casoInadimplencia.ContactId = (this.conta.Contacts.size() > 0 ? this.conta.Contacts[0].Id : null);
                 casoInadimplencia.Id_Fatura_Vindi__c = this.data.charge.bill.id;
                 casoInadimplencia.Valor_da_Fatura__c = Decimal.valueOf(this.data.charge.amount);
                 casoInadimplencia.Vencimento_da_fatura__c = this.data.charge.due_at.date();
