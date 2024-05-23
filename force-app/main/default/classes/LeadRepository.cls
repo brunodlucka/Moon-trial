@@ -16,4 +16,17 @@ public class LeadRepository extends AbstractRepository {
         return leads;
     }
 
+    public AggregateResult[] obterLeadsEmAbertoPorProprietario(Set<Id> userIds, Id leadId) {
+        String[] statusFechado = new String[] { LeadPickListsValues.STATUS_FECHADO_CONVERTIDO, LeadPickListsValues.STATUS_FECHADO_NAO_CONVERTIDO };
+
+        return [SELECT
+                    OwnerId,
+                    COUNT(Id) Total,
+                    MIN(CreatedDate) DataLeadMaisAntigo
+                FROM Lead 
+                WHERE Status NOT IN: statusFechado
+                AND OwnerId IN: userIds
+                AND Id !=: leadId
+                GROUP BY OwnerId];
+    }
 }
