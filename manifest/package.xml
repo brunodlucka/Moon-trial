@@ -1,17 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SurveyQuestionResponse__c.RespostaNumerica__c</members>
+		<members>AtualizarDiaVencimentoVindiScheduler</members>
+		<members>AtualizarDiaVencimentoVindiUseCase</members>
+		<members>ContratoPaiRepository</members>
+		<members>CustomDate</members>
+		<members>PeriodoVindiCallout</members>
+		<members>TestUtils</members>
+		<members>CSUtils</members>
+		<members>AtualizarDiaVencVindiSchedulerTest</members>
+		<members>AtualizarDiaVencimentoVindiUseCaseTest</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>CustomDateHandlerTest</members>
+		<members>PeriodoVindiCalloutTest</members>
+		<members>GerenciaFaturaVindiUseCaseTest</members>
+		<members>CSUtilsTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Contrato_Pai__c.Data_de_Agendamento_Dia_Vencimento__c</members>
 		<name>CustomField</name>
 	</types>
-	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_pos_hospedagem</members>
-		<name>EmailTemplate</name>
-	</types>
-	<types>
-		<members>LeadSubflowGerarLeadAPartirDaPesquisaNPS</members>
-		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
-		<name>Flow</name>
-	</types>
-	<version>60.0</version>
+	<version>58.0</version>
 </Package>
