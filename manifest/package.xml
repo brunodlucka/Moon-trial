@@ -9,6 +9,7 @@
 		<members>LeadTriggerHandler</members>
 		<members>TaskRepository</members>
 		<members>TaskRepositoryTest</members>
+		<members>TaskTestFactory</members>
 		<members>UserRepository</members>
 		<members>UserRepositoryTest</members>
 		<name>ApexClass</name>
