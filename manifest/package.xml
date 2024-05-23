@@ -19,6 +19,7 @@
 	</types>
 	<types>
 		<members>Activity.LeadVinculado__c</members>
+		<members>Lead.DistribuicaoAutomatica__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
