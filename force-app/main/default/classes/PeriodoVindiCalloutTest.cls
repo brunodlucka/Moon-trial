@@ -170,6 +170,48 @@ public class PeriodoVindiCalloutTest {
         
     }
 
+    @IsTest
+    static void deveEnviarCorretamenteOIddePeriodoNaAtualizacaodeDataFim(){
+
+        String idEsperado = '13215302';
+        
+        PeriodoVindiCallout.Period periodoTarget = new PeriodoVindiCallout.Period();
+
+        periodoTarget.id = Integer.valueOf(idEsperado);
+        periodoTarget.start_at = Date.today().addMonths(-1);
+        periodoTarget.end_at = Date.today();
+        periodoTarget.cycle = 1;
+        periodoTarget.billing_at = Date.today().addMonths(-1);
+
+        Datetime dataEsperada = Datetime.valueOf(periodoTarget.end_at.addDays(5));
+
+        PeriodoVindiCallout.UpdatePeriodCommand updateCommand = periodoTarget.createUpdateCommand();
+
+        updateCommand.changeEndAt(dataEsperada);
+
+        MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
+
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(periodoTarget, 200);
+
+        mock.addRequestMock('callout:Vindi/periods/' + idEsperado, mockUpdateRequest);
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        Test.startTest();
+            PeriodoVindiCallout vindiCallOut = new PeriodoVindiCallout(new Log());
+
+            PeriodoVindiCallout.Period result = vindiCallOut.atualizarPeriodo(periodoTarget.id, updateCommand);
+
+        Test.stopTest();
+
+        Assert.isTrue(mockUpdateRequest.responses.size() == 1, 'Deveria requisitar a atualização do período com id ' + idEsperado);
+
+
+        Assert.isNotNull(result);
+        Assert.areEqual(dataEsperada, result.end_at);
+        
+    }
+
     public class MockPeriodUpdateRequest implements HttpCalloutMock {
         public List<HttpResponse> responses {get; private set;}
         public List<PeriodoVindiCallout.UpdatePeriodCommand> comands {get; private set;}
@@ -235,7 +277,7 @@ public class PeriodoVindiCalloutTest {
             this.httpStatusCode = httpStatusCode;
 
             Datetime dataAtual = inicio;
-            Double seedId = 161875952;
+            Integer seedId = 161875952;
 
             PeriodoVindiCallout.Period periodo= null;
             Integer count = 1;
@@ -243,7 +285,7 @@ public class PeriodoVindiCalloutTest {
              while (periodo == null || CustomDate.today().addDays(2) > periodo.end_at) {
                 periodo = new PeriodoVindiCallout.Period();
 
-                periodo.id = seedId + Double.valueOf(count);
+                periodo.id = seedId + count;
                 periodo.cycle = count;
                 periodo.start_at = dataAtual;
                 periodo.end_at = dataAtual.addMonths(1).addDays(-1);

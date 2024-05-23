@@ -38,14 +38,14 @@ public class PeriodoVindiCallout extends BaseCallOut {
 
     }
     
-    public Period atualizarPeriodo(Double periodId, UpdatePeriodCommand updateCommand) {
+    public Period atualizarPeriodo(Integer periodId, UpdatePeriodCommand updateCommand) {
         
        try {
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
         .setCustomSettings('AtualizarPeriodoVindi')
         .setBody(JSON.serialize(updateCommand, true))
-        .mergeEndpointField('{id}', String.valueOf(periodId))
+        .mergeEndpointField('{id}', JSON.serialize(periodId))
         .send();
 
         if(erroServico())
@@ -70,7 +70,7 @@ public class PeriodoVindiCallout extends BaseCallOut {
     }
 
     public class Period {
-        public Double id { get; set; }
+        public Integer id { get; set; }
         public Integer cycle { get; set; }
         public Datetime billing_at { get; set; }
         public Datetime start_at { get; set; }
