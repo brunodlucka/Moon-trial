@@ -90,7 +90,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
 
             Datetime endAt = Datetime.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
         
-            if(endAt < period.end_at) {
+            if(endAt < period.end_at && CustomDate.today().month() == endAt.month()) {
                 endAt = endAt.addMonths(1);
             }
 
