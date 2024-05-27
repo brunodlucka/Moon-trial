@@ -4,7 +4,7 @@
     <decisions>
         <name>decisao_CriadoAtualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>431</locationY>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -18,7 +18,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+                <targetReference>decisao_TarefaVinculadaLead</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -26,7 +26,7 @@
     <decisions>
         <name>decisao_FlowHabilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>380</locationX>
+        <locationX>611</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -45,13 +45,43 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>25/04/24 - Heitor Bresola
+    <decisions>
+        <name>decisao_TarefaVinculadaLead</name>
+        <label>Tarefa vinculada a um lead?</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_TarefaVinculadaLead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Lead</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>27/05/2024 - Heitor Bresola
+Fluxo ajustado para ser acionar o subflow &apos;Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado&apos; somente quando o registro for vinculado a um lead. 
+
+25/04/24 - Heitor Bresola
 Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&apos;. Adicionado o subfluxo &apos;Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado&apos; para atualizar o proprietário do lead gerado a partir da tarefa.</description>
     <environments>Default</environments>
     <formulas>
         <name>formula_RegistroCriado</name>
         <dataType>Boolean</dataType>
         <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>Lead</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!$Record.WhoId}, &apos;00Q&apos;)</expression>
     </formulas>
     <interviewLabel>Tarefa - Flow - Depois de criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Tarefa - Flow - Depois criar e atualizar</label>
@@ -75,7 +105,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>254</locationX>
+        <locationX>485</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_FlowHabilitado</targetReference>
@@ -89,7 +119,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
         <name>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</name>
         <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
         <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <flowName>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</flowName>
         <inputAssignments>
             <name>Record</name>
