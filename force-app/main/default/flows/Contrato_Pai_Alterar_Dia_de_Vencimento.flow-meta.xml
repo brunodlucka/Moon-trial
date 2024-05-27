@@ -88,7 +88,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>24/05/2024 - Heitor Bresola
+    <description>27/05/2024 - Leonardo Barão
+Editando fórmula &quot;tempoProcessarPagamento&quot; para olhar a quantidade de dias na configuração personalizada DiasDebitoAdd__c.
+
+24/05/2024 - Heitor Bresola
 Incluído na decisão &apos;Forma de Pagamento Valida para Alterar Vencimento?&apos; a forma de pagamento &apos;Cartão de crédito&apos;. 
 
 29/04/2024 - Heitor Bresola
@@ -118,29 +121,29 @@ DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempo
     <formulas>
         <name>tempoProcessarPagamento</name>
         <dataType>Number</dataType>
-        <expression>IF(
-    OR(
-        ISPICKVAL({!ObterContratoPai.Banco__c},&apos;caixa&apos;),
-        ISPICKVAL({!ObterContratoPai.Banco__c},&apos;santander&apos;),
-        ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_De_brasilia&apos;)
-    ), 
-    3, 
-    IF(
-        OR(
-            ISPICKVAL({!ObterContratoPai.Banco__c},&apos;bradesco&apos;),
-            ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_do_brasil&apos;)
-        ), 
-        4,
-        IF(
-            ISPICKVAL({!ObterContratoPai.Forma_Pagamento__c},&apos;Cartão de Crédito&apos;),
-            0,  
-            IF(
-                ISPICKVAL({!ObterContratoPai.Banco__c},&apos;itau&apos;),
-                6, 
-                0
-            )
-        )
-    )
+        <expression>CASE
+(
+	{!ObterContratoPai.Banco__c},
+	
+	&apos;caixa&apos;,
+	{!$Setup.DiasDebitoAdd__c.Caixa__c},
+	
+	&apos;santander&apos;,
+	{!$Setup.DiasDebitoAdd__c.Santander__c},
+	
+	&apos;banco_de_brasilia&apos;,
+	{!$Setup.DiasDebitoAdd__c.BancoDeBrasilia__c},
+	
+	&apos;bradesco&apos;,
+	{!$Setup.DiasDebitoAdd__c.Bradesco__c},
+
+	&apos;banco_do_brasil&apos;,
+	{!$Setup.DiasDebitoAdd__c.BancoDoBrasil__c},
+
+	&apos;itau&apos;,
+	{!$Setup.DiasDebitoAdd__c.Itau__c},
+	
+	0
 )</expression>
         <scale>0</scale>
     </formulas>
