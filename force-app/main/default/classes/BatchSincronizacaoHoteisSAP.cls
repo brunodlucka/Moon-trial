@@ -6,8 +6,6 @@
 *  -------------------------------------------------------------------------
 */ 
 public without sharing class BatchSincronizacaoHoteisSAP implements Database.Batchable<sObject>, Database.AllowsCallouts{
-    
-    private Log log;
     public class BatchSincronizacaoHoteisSAPException extends Exception {}    
 
     public List<Administracao_Hotelaria__c> start(Database.BatchableContext bc) {
@@ -18,51 +16,47 @@ public without sharing class BatchSincronizacaoHoteisSAP implements Database.Bat
 
     public void execute(Database.BatchableContext bc, List<Administracao_Hotelaria__c> listHoteis) {  
         System.debug('Execute =====================');
-        
-		AdministracaoHotelariaRepository administracaoHotelariaRepository;
+
         List<Administracao_Hotelaria__c> listaHoteisAtualizacao = new List<Administracao_Hotelaria__c>(); 
-        ClienteSAPCallout servicoBusinessPartners = new ClienteSAPCallout();
+        Log log = new Log();
+        TokenSAP tokenSAP = new TokenSAP(log);
+        ClienteSAPCallout servicoBusinessPartners = new ClienteSAPCallout(log, tokenSAP);
                                 
-        for(Administracao_Hotelaria__c hotel : listHoteis) {
-            
+        for (Administracao_Hotelaria__c hotel : listHoteis) {
             Boolean registroInseridoSAP = hotel.Registro_inserido_SAP__c;
             Administracao_Hotelaria__c registroHotel = hotel;
            
             Boolean retornoServico = false;
 
-            try
-            {
-                if(registroInseridoSAP)
-                {
+            try {
+                if (registroInseridoSAP) {
                     retornoServico = servicoBusinessPartners.atualizarHotel(hotel);
-                }else
-                {
+                } else {
                     retornoServico = servicoBusinessPartners.cadastrarHotel(hotel);
                 }
-                if(retornoServico)
-                {
+
+                if (retornoServico) {
                     registroHotel.Pendente_sincronizacao_SAP__c = false;
                     registroHotel.Registro_inserido_SAP__c = true;
                     listaHoteisAtualizacao.add(registroHotel);
-                }else
-                {
-                    System.debug('O Serviço SAP (Business Partners) está indisponível.');
                 }
-            }
-            catch (Exception ex)
-            {
-                new Log().excecao(ex);
-                System.debug('ex.getMessage() '+ex.getMessage());
-                throw new BatchSincronizacaoHoteisSAPException('Não foi possível inserir/atualizar os hotéis.', ex);
+            } catch (Exception ex) {
+                Log__c logException = new Log__c();
+
+                logException.Tipo__c = LogTipo.EXCECAO;
+                logException.Dados_Requisicao__c = String.format('Erro no processamento do hotel ID: {0} ({1})', new List<String> { hotel.Id, hotel.Hotel_Omnibees__c});
+                logException.Excecao__c = 'Message:' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString();
+                log.add(logException);
             }
 	   	}
-        if(!listaHoteisAtualizacao.isEmpty()){
+
+        log.salvar();
+
+        if (!listaHoteisAtualizacao.isEmpty()) {
             try {
                 new administracaoHotelariaRepository().inserirOuAtualizarPorCodigoDoHotel(listaHoteisAtualizacao);
-
             } catch (Exception ex) {
                 new Log().excecao(ex);
-                throw new BatchSincronizacaoHoteisSAPException('Não foi possível inserir/atualizar os hotéis.', ex);
             }
         }
     }

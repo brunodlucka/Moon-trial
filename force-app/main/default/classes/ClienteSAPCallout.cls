@@ -403,8 +403,13 @@ public class ClienteSAPCallout extends BaseCallOut {
             enderecoBilling.City = cidadeEndereco;
             enderecoBilling.County = COUNTY;
             enderecoBilling.Country = hotel?.Localizacao__r?.Localizacao__r?.Localizacao__r?.Pais_Omnibees__c.length() < 3 ? hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c : null;
-            String estadoEndereco = hotel?.Localizacao__r?.Localizacao__r?.Sigla_do_estado_Omnibees__c.length() < 4 ? hotel?.Localizacao__r?.Localizacao__r?.Sigla_do_estado_Omnibees__c : null;
-            enderecoBilling.State = enderecoBilling.Country == null? null: estadoEndereco;
+            
+            if (!String.isEmpty(enderecoBilling.Country)) {
+                if (!String.isEmpty(hotel?.Localizacao__r?.Localizacao__r?.Sigla_do_estado_Omnibees__c) && hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c.length() < 4) {
+                    enderecoBilling.State = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c;
+                }                
+            }
+
             enderecoBilling.BuildingFloorRoom = BUILDING_FLOOR_ROOM;
             enderecoBilling.AddressType = ENDERECO_COBRANCA;
             enderecoBilling.StreetNo = STREET_NUMBER;
