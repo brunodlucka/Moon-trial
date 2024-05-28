@@ -47,10 +47,14 @@ public class AtualizarDiaVencimentoVindiUseCase {
                 PeriodoVindiCallout.UpdatePeriodCommand updateCommand = calcularDataPeriodo(contratoPai, last);
 
                 
-                if(!podeAtualizarDataAgora(last, Integer.valueOf(contratoPai.Dia_Vencimento__c))) {
+                if(checarAgendamentoAlteracao(last,updateCommand, Integer.valueOf(contratoPai.Dia_Vencimento__c))) {
                     
                     Date dataAgendamento = Date.newInstance(CustomDate.today().year(), CustomDate.today().month(), last.billing_at.dayGmt());
                     
+                    if(dataAgendamento <= CustomDate.today()) {
+                        dataAgendamento = dataAgendamento.addMonths(1);
+                    }
+
                     contratoPai.Data_de_Agendamento_Dia_Vencimento__c = dataAgendamento;
                     contratoPaiRepo.atualizar(contratoPai);
                 }
@@ -74,14 +78,17 @@ public class AtualizarDiaVencimentoVindiUseCase {
             }
         }
 
-        private Boolean podeAtualizarDataAgora(PeriodoVindiCallout.Period period, Integer diaVencimento) {
-            Boolean podeAgendar = period.isCurrent() && period.billing_at.month() != CustomDate.today().month() && diaVencimento < period.billing_at.day();
+        private Boolean checarAgendamentoAlteracao(PeriodoVindiCallout.Period period, PeriodoVindiCallout.UpdatePeriodCommand command, Integer diaVencimento) {
+            
+            Datetime novaDataFimPeriodo = (Datetime)JSON.deserialize(command.end_at, Datetime.class);
+
+            if(novaDataFimPeriodo <= CustomDate.today()) return true;
+            
+            return period.isCurrent() && period.billing_at.month() != CustomDate.today().month() && diaVencimento < period.billing_at.day();
            
-          return !podeAgendar;
 
         }
 
-       
 
         private PeriodoVindiCallout.UpdatePeriodCommand calcularDataPeriodo(Contrato_Pai__c contratoPai, PeriodoVindiCallout.Period period){
             
@@ -92,6 +99,17 @@ public class AtualizarDiaVencimentoVindiUseCase {
         
             if(endAt < period.end_at && CustomDate.today().month() == endAt.month()) {
                 endAt = endAt.addMonths(1);
+            }
+
+            /**
+             * Acrescenta mês caso a data provável para verificação tem que ser no próximo mês
+             */
+            Date diaProvavelVencimento = contratoPai.DataDoProvavelVencimento__c.month() == CustomDate.today().month() 
+                                        ? contratoPai.DataDoProvavelVencimento__c.addMonths(1)
+                                        : contratoPai.DataDoProvavelVencimento__c;
+
+            if(period.isCurrent() && diaProvavelVencimento < endAt) {
+                endAt = endAt.addMonths(-1);
             }
 
             endAt = endAt.addDays(-1);
