@@ -62,7 +62,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
-                <field>DiaDoProvavelVencimento__c</field>
+                <field>DataDoProvavelVencimento__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>

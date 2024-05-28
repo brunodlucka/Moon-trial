@@ -89,7 +89,7 @@
         </rules>
     </decisions>
     <description>27/05/2024 - Leonardo Barão
-Editando fórmula &quot;tempoProcessarPagamento&quot; para olhar a quantidade de dias na configuração personalizada DiasDebitoAdd__c.
+Editando fórmula &quot;tempoProcessarPagamento&quot; para checar a forma de pagamento a quantidade de dias na configuração personalizada DiasDebitoAdd__c.
 
 24/05/2024 - Heitor Bresola
 Incluído na decisão &apos;Forma de Pagamento Valida para Alterar Vencimento?&apos; a forma de pagamento &apos;Cartão de crédito&apos;. 
@@ -121,29 +121,39 @@ DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempo
     <formulas>
         <name>tempoProcessarPagamento</name>
         <dataType>Number</dataType>
-        <expression>CASE
+        <expression>IF 
 (
-	{!ObterContratoPai.Banco__c},
-	
-	&apos;caixa&apos;,
-	{!$Setup.DiasDebitoAdd__c.Caixa__c},
-	
-	&apos;santander&apos;,
-	{!$Setup.DiasDebitoAdd__c.Santander__c},
-	
-	&apos;banco_de_brasilia&apos;,
-	{!$Setup.DiasDebitoAdd__c.BancoDeBrasilia__c},
-	
-	&apos;bradesco&apos;,
-	{!$Setup.DiasDebitoAdd__c.Bradesco__c},
+	TEXT({!ObterContratoPai.Forma_Pagamento__c}) = &apos;Boleto&apos;,
+	3,
+	IF
+	(
+		TEXT({!ObterContratoPai.Forma_Pagamento__c}) = &apos;Débito em Conta&apos;,
+		CASE
+		(
+			TEXT({!ObterContratoPai.Banco__c}),
+			
+			&apos;caixa&apos;,
+			{!$Setup.DiasDebitoAdd__c.Caixa__c},
+			
+			&apos;santander&apos;,
+			{!$Setup.DiasDebitoAdd__c.Santander__c},
+			
+			&apos;banco_de_brasilia&apos;,
+			{!$Setup.DiasDebitoAdd__c.BancoDeBrasilia__c},
+			
+			&apos;bradesco&apos;,
+			{!$Setup.DiasDebitoAdd__c.Bradesco__c},
 
-	&apos;banco_do_brasil&apos;,
-	{!$Setup.DiasDebitoAdd__c.BancoDoBrasil__c},
+			&apos;banco_do_brasil&apos;,
+			{!$Setup.DiasDebitoAdd__c.BancoDoBrasil__c},
 
-	&apos;itau&apos;,
-	{!$Setup.DiasDebitoAdd__c.Itau__c},
-	
-	0
+			&apos;itau&apos;,
+			{!$Setup.DiasDebitoAdd__c.Itau__c},
+			
+			0
+		),
+		0		
+	)
 )</expression>
         <scale>0</scale>
     </formulas>

@@ -194,8 +194,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.DiaDoProvavelVencimento__c</fieldItem>
-                <identifier>RecordDiaDoProvavelVencimento_cField</identifier>
+                <fieldItem>Record.DataDoProvavelVencimento__c</fieldItem>
+                <identifier>RecordDataDoProvavelVencimento_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
