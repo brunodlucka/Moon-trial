@@ -2,7 +2,7 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
 		<members>Contrato_Pai__c.Data_Vencimento__c</members>
-		<members>Contrato_Pai__c.DiaDoProvavelVencimento__c</members>
+		<members>Contrato_Pai__c.DataDoProvavelVencimento__c</members>
 		<members>Contrato_Pai__c.Dia_Vencimento__c</members>
 		<name>CustomField</name>
 	</types>
