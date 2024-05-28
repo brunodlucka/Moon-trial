@@ -1,23 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Contrato_Pai__c.Data_Vencimento__c</members>
-		<members>Contrato_Pai__c.DataDoProvavelVencimento__c</members>
-		<members>Contrato_Pai__c.Dia_Vencimento__c</members>
+		<members>DistribuirLeadsAutomaticoUseCase</members>
+		<members>DistribuirLeadsAutomaticoUseCaseTest</members>
+		<members>LeadRepository</members>
+		<members>LeadRepositoryTest</members>
+		<members>LeadTestFactory</members>
+		<members>LeadTriggerHandler</members>
+		<members>TaskRepository</members>
+		<members>TaskRepositoryTest</members>
+		<members>TaskTestFactory</members>
+		<members>UserRepository</members>
+		<members>UserRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>LeadTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Activity.LeadVinculado__c</members>
+		<members>Lead.DistribuicaoAutomatica__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>DiasDebitoAdd__c</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Contrato_pai_Admin</members>
-		<members>Pagina_de_registro_Contrato_pai_Padrao</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Contrato_Pai_Alterar_Dia_de_Vencimento</members>
-		<name>Flow</name>
+		<members>Lead.Controle_Dono_do_Lead</members>
+		<name>ValidationRule</name>
 	</types>
 	<types>
 		<members>Contrato_Pai__c-Layout de página - Contrato pai - Administrador</members>

@@ -35,11 +35,6 @@ public class DistribuirLeadsAutomaticoUseCaseTest {
     public static void deveDistribuirLeadParaFilaDeLeadsDisponiveisTest() {
         Lead leadExistente = LeadTestFactory.criar(true);
 
-        Task tarefaFutura = TaskTestFactory.criar(false);
-        tarefaFutura.DataVencimento__c = Datetime.now().addDays(5);
-        tarefaFutura.WhoId = leadExistente.Id;
-        insert tarefaFutura;
-
         Test.startTest();
         Lead lead = LeadTestFactory.criar(false);
         lead.DistribuicaoAutomatica__c = true;
@@ -91,6 +86,7 @@ public class DistribuirLeadsAutomaticoUseCaseTest {
         update usuarioComQtdIgual2;
 
         List<Lead> leadsCriadosPreviamenteOutrosUsuarios = new List<Lead>();
+        List<Task> tarefasCriadasPreviamenteOutrosUsuarios = new List<Task>();
         
         for (Integer i = 0; i < 10; i++) {
             Lead lead = LeadTestFactory.criar(false);
@@ -119,6 +115,17 @@ public class DistribuirLeadsAutomaticoUseCaseTest {
         for (Lead leadPrevio : leadsCriadosPreviamente) {
             Test.setCreatedDate(leadPrevio.Id, Datetime.now().addDays(-1));
         }
+
+        leadsCriadosPreviamenteOutrosUsuarios.addAll(leadsCriadosPreviamente);
+
+        for (Lead leadPrev : leadsCriadosPreviamenteOutrosUsuarios) {
+            Task tarefaOutroUsuario = TaskTestFactory.criar(false);
+            tarefaOutroUsuario.WhoId = leadPrev.Id;
+            tarefaOutroUsuario.DataVencimento__c = Date.today().addDays(5);
+            tarefasCriadasPreviamenteOutrosUsuarios.add(tarefaOutroUsuario);
+        }
+
+        insert tarefasCriadasPreviamenteOutrosUsuarios;
 
         Test.startTest();
         Lead novoLead = LeadTestFactory.criar(false);
