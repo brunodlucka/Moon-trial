@@ -8,6 +8,8 @@ public class LeadRepositoryTest {
         Lead lead = LeadTestFactory.criar(false);
         lead.Email = email;
         insert lead;
+
+        Lead lead2 = LeadTestFactory.criar(true);
     }
 
     @isTest 
@@ -21,14 +23,26 @@ public class LeadRepositoryTest {
     }
 
     @isTest 
-    public static void obterLeadsEmAbertoPorProprietarioDesprezandoLeadIdDaTriggerTest() {
+    public static void obterTotalDeLeadsEmAbertoPorProprietarioTest() {
         Set<Id> userIds = new Set<Id> { UserInfo.getUserId() };
         Lead leadExistente = LeadTestFactory.obterPrimeiro();
 
         Test.startTest();
-        AggregateResult[] aggResults = new LeadRepository().obterLeadsEmAbertoPorProprietario(userIds, leadExistente.Id);
+        AggregateResult[] aggResults = new LeadRepository().obterTotalDeLeadsEmAbertoPorProprietario(userIds, leadExistente.Id);
         Test.stopTest();
         
-        System.assert(aggResults.isEmpty());
+        Assert.isFalse(aggResults.isEmpty());
+    }
+
+    @isTest 
+    public static void obterTotalDeLeadsEmAbertoSemTarefaFuturaPorProprietarioTest() {
+        Set<Id> userIds = new Set<Id> { UserInfo.getUserId() };
+        Lead leadExistente = LeadTestFactory.obterPrimeiro();
+
+        Test.startTest();
+        AggregateResult[] aggResults = new LeadRepository().obterTotalDeLeadsEmAbertoSemTarefaFuturaPorProprietario(userIds, leadExistente.Id);
+        Test.stopTest();
+        
+        Assert.isFalse(aggResults.isEmpty());
     }
 }

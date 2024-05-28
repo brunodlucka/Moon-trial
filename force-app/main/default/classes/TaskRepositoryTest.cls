@@ -13,10 +13,12 @@ public class TaskRepositoryTest {
 
     @isTest
     public static void obterQtdDeTarefasFuturasDeLeadPorProprietarioTest() {
+        Lead lead = LeadTestFactory.obterPrimeiro();
+
         Test.startTest();
-        List<AggregateResult> aggResults = new TaskRepository().obterQtdDeTarefasFuturasDeLeadPorProprietario(new Set<Id> { UserInfo.getUserId() });
+        Set<Id> leadsComTarefasFuturasIds = new TaskRepository().obterLeadsComTarefasFuturas(new Set<Id> { lead.Id });
         Test.stopTest();
 
-        Assert.isTrue(!aggResults.isEmpty());
+        Assert.isFalse(leadsComTarefasFuturasIds.isEmpty());
     }
 }

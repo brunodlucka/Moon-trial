@@ -45,7 +45,7 @@ public class DistribuirLeadsAutomaticoUseCase {
         Set<Id> setUsuariosInsideSales;
         Map<Id, Decimal> mapQtdLeadsAbertosPorUsuario;
         Map<Id, Datetime> mapLeadMaisAntigoPorUsuario;
-        Map<Id, Decimal> mapQtdTarefasFuturasPorUsuario;
+        Map<Id, Decimal> mapQtdLeadsAbertosSemTarefasFuturasPorUsuario;
 
         public DistribuirLeadAutomatico(Id leadId) {
             this.leadId = leadId;
@@ -57,7 +57,7 @@ public class DistribuirLeadsAutomaticoUseCase {
             this.setUsuariosInsideSales = new Set<Id>();
             this.mapQtdLeadsAbertosPorUsuario = new Map<Id, Decimal>();
             this.mapLeadMaisAntigoPorUsuario = new Map<Id, Datetime>();
-            this.mapQtdTarefasFuturasPorUsuario = new Map<Id, Decimal>();
+            this.mapQtdLeadsAbertosSemTarefasFuturasPorUsuario = new Map<Id, Decimal>();
         }
 
         public void iniciar() {
@@ -78,7 +78,7 @@ public class DistribuirLeadsAutomaticoUseCase {
         }
 
         private void montarMapasDeLead() {
-            AggregateResult[] aggResults = this.leadRepo.obterLeadsEmAbertoPorProprietario(this.setUsuariosInsideSales, this.leadId);
+            AggregateResult[] aggResults = this.leadRepo.obterTotalDeLeadsEmAbertoPorProprietario(this.setUsuariosInsideSales, this.leadId);
 
             for (AggregateResult aggResult : aggResults) {                
                 Id ownerId = (Id) aggResult.get('OwnerId');
@@ -94,25 +94,25 @@ public class DistribuirLeadsAutomaticoUseCase {
         }
 
         private void desprezarUsuariosInelegiveis() {
-            AggregateResult[] aggResults = this.taskRepo.obterQtdDeTarefasFuturasDeLeadPorProprietario(this.setUsuariosInsideSales);
+            AggregateResult[] aggResults = this.leadRepo.obterTotalDeLeadsEmAbertoSemTarefaFuturaPorProprietario(this.setUsuariosInsideSales, this.leadId);
 
             for (AggregateResult aggResult : aggResults) {
                 Id ownerId = (Id) aggResult.get('OwnerId');
-                Decimal totalTarefas = (Decimal) aggResult.get('Total');
+                Decimal totalLeadsSemTarefa = (Decimal) aggResult.get('Total');
                 Decimal totalLeads = this.mapQtdLeadsAbertosPorUsuario.get(ownerId) ?? 0;
 
-                // despreza usuarios que possuem mais de 10% de tarefas futuras em relação ao total de leads em aberto
-                if (totalLeads == 0 || ((totalTarefas / totalLeads) * 100) > PORCENTAGEM_LIMITE_TAREFAS_FUTURAS) {
+                // despreza usuarios que possuem mais de 10% de leads em aberto sem tarefas futuras
+                if (totalLeadsSemTarefa / totalLeads * 100 > PORCENTAGEM_LIMITE_TAREFAS_FUTURAS) {
                     this.setUsuariosInsideSales.remove(ownerId);
 
-                    System.debug(String.format('Removendo usuário {0} por exceder 10% de tarefas futuras. Total leads: {1}. Total Tarefas: {2}', 
-                                                new String[] { ownerId, String.valueOf(totalLeads), String.valueOf(totalTarefas) }));
+                    System.debug(String.format('Removendo usuário {0} por exceder 10% de leads sem tarefas futuras. Total leads: {1}. Total leads sem tarefa futura: {2}', 
+                                                new String[] { ownerId, String.valueOf(totalLeads), String.valueOf(totalLeadsSemTarefa) }));
                 }
 
-                this.mapQtdTarefasFuturasPorUsuario.put(ownerId, totalTarefas);
+                this.mapQtdLeadsAbertosSemTarefasFuturasPorUsuario.put(ownerId, totalLeadsSemTarefa);
             }
 
-            System.debug('Total de tarefas futuras por Usuário: ' + JSON.serializePretty(this.mapQtdTarefasFuturasPorUsuario));
+            System.debug('Total de leads sem tarefas futuras por Usuário: ' + JSON.serializePretty(this.mapQtdLeadsAbertosSemTarefasFuturasPorUsuario));
         }
 
         private void atribuirNovoProprietario() {
