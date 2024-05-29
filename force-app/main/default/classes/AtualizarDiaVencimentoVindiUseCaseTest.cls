@@ -167,11 +167,11 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
-        Integer diaEsperado = 27;
+        Integer diaEsperado = 25;
 
-        Date diaInicio = Date.newInstance(2024, 5, 15);
+        Date diaInicio = Date.newInstance(2024, 5, 23);
 
-        Date dataAgendamentoEsperado = Date.newInstance(2024, 6, 15);
+        Date dataAgendamentoEsperado = Date.newInstance(2024, 6, 23);
 
         
         PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(diaInicio, 200);
