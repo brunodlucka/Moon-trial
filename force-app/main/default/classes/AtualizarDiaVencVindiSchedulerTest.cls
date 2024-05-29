@@ -4,7 +4,7 @@ public class AtualizarDiaVencVindiSchedulerTest {
     @TestSetup
     static void makeData(){
 
-        Integer diaVencimento = Date.today().addDays(5).month() == Date.today().month() ?  Date.today().day() - 5 :  Date.today().addDays(5).day();
+        Integer diaVencimento = Date.today().addDays(5).month() != Date.today().month() ?  Date.today().addDays(5).day() + 2 :  Date.today().addDays(5).day();
 
         Account conta = TestUtils.criarConta(true);
 
@@ -36,6 +36,8 @@ public class AtualizarDiaVencVindiSchedulerTest {
         consultarPeriodosVindiRequest.Named_Credential__c = 'Vindi';
 
         insert new List<Request_Parameters__c> {atualizaVindiPeriodRequest , consultarPeriodosVindiRequest};
+
+        AtualizarDiaVencimentoVindiUseCaseTest.insertConfiguracaoSlaProcessamentoBancario();
     }
 
     @IsTest
@@ -73,8 +75,6 @@ public class AtualizarDiaVencVindiSchedulerTest {
         PeriodoVindiCallout.VindiPeriodResponse actual = (PeriodoVindiCallout.VindiPeriodResponse) JSON.deserialize(response, PeriodoVindiCallout.VindiPeriodResponse.class);
 
         Assert.areEqual(targetPeriod.id, actual?.period.id, 'Deveria ter o mesmo id');
-
-        Assert.isTrue(actual.period.end_at > targetPeriod.end_at, 'Dia fim do período tem que ser sempre superior ao atual');
 
         Assert.isTrue(actual.period.end_at.day() == Integer.valueOf(conPai.Dia_Vencimento__c) - 1, 'Dia fim do período deveria ser anterior ao dia do vencimento no contrato Pai');
 
