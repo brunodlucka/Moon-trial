@@ -12,7 +12,7 @@
         <name>decisao_LeadObtido</name>
         <label>Lead obtido?</label>
         <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_LeadObtido</name>
@@ -37,9 +37,36 @@
             <label>Sim</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>decisao_TarefaVinculadaLead</name>
+        <label>Tarefa vinculada a um lead?</label>
+        <locationX>578</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_TarefaVinculadaLead</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_VerificaWhoIdLead</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_Lead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description>25/04/2024 - Heitor Bresola
 Responsável por atribuir o proprietário da tarefa como o proprietário do lead associado.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formula_VerificaWhoIdLead</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!Record.WhoId}, &apos;00Q&apos;)</expression>
+    </formulas>
     <interviewLabel>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
     <processMetadataValues>
@@ -65,7 +92,7 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <name>obter_Lead</name>
         <label>Obter lead</label>
         <locationX>314</locationX>
-        <locationY>134</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_LeadObtido</targetReference>
@@ -86,7 +113,7 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <name>atualizar_ProprietarioDoLead</name>
         <label>Atualizar proprietário do lead</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <faultConnector>
             <targetReference>LogSubflowExcecaoDeFlows</targetReference>
         </faultConnector>
@@ -107,10 +134,10 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <object>Lead</object>
     </recordUpdates>
     <start>
-        <locationX>188</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>obter_Lead</targetReference>
+            <targetReference>decisao_TarefaVinculadaLead</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -118,7 +145,7 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <name>LogSubflowExcecaoDeFlows</name>
         <label>Log - Subflow - Exceção de flows</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
