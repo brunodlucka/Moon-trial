@@ -1,35 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>DistribuirLeadsAutomaticoUseCase</members>
-		<members>DistribuirLeadsAutomaticoUseCaseTest</members>
-		<members>LeadRepository</members>
-		<members>LeadRepositoryTest</members>
-		<members>LeadTestFactory</members>
-		<members>LeadTriggerHandler</members>
-		<members>TaskRepository</members>
-		<members>TaskRepositoryTest</members>
-		<members>TaskTestFactory</members>
-		<members>UserRepository</members>
-		<members>UserRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>LeadTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Lead.DistribuicaoAutomatica__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Lead.Controle_Dono_do_Lead</members>
-		<name>ValidationRule</name>
-	</types>
-	<types>
-		<members>Contrato_Pai__c-Layout de página - Contrato pai - Administrador</members>
-		<members>Contrato_Pai__c-Layout de página - Contrato pai - Padrão</members>
-		<name>Layout</name>
+		<members>TarefaFlowDepoisCriarAtualizar</members>
+		<members>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</members>
+		<name>Flow</name>
 	</types>
 	<version>60.0</version>
 </Package>
