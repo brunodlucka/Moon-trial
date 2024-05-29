@@ -162,12 +162,12 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
     @isTest
     static void deveAgendarAlteracaoQuandoDiaDeCobrancaForMenorQueDiaAtualEDataPrevistaDeProximaCobrancaPermiteACobranca(){
 
-        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 28));
+        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 5, 29));
 
         Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
         MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
 
-        Integer diaEsperado = 25;
+        Integer diaEsperado = 28;
 
         Date diaInicio = Date.newInstance(2024, 5, 23);
 
