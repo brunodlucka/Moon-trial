@@ -5,7 +5,7 @@
         <name>Atribuir_OwnerId_dinamico</name>
         <label>Atribuir OwnerId dinâmico</label>
         <locationX>182</locationX>
-        <locationY>458</locationY>
+        <locationY>650</locationY>
         <assignmentItems>
             <assignToReference>registro_SurveyTaker.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -14,18 +14,18 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Possui_OwnerId_para_atribui_o</targetReference>
+            <targetReference>Possui_OwnerId_para_atribuicao_e_nao_e_Fila</targetReference>
         </connector>
     </assignments>
     <decisions>
         <name>Atende_os_criterios_de_entrada</name>
         <label>Atende os critérios de entrada?</label>
-        <locationX>578</locationX>
+        <locationX>644</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_AtendeRequisitosEntrada</name>
-            <conditionLogic>1 AND (2 OR 3 OR 4 OR 5)</conditionLogic>
+            <conditionLogic>1 AND (2 OR 3 OR 4 OR 5 OR 6)</conditionLogic>
             <conditions>
                 <leftValueReference>registro_SurveyTaker.Survey__r.Name</leftValueReference>
                 <operator>Contains</operator>
@@ -61,6 +61,13 @@
                     <stringValue>Telefonia</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>registro_SurveyTaker.SessaoDoMessaging__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Verifica_a_origem_da_survey</targetReference>
             </connector>
@@ -68,10 +75,10 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Possui_OwnerId_para_atribui_o</name>
-        <label>Possui OwnerId para atribuição?</label>
-        <locationX>314</locationX>
-        <locationY>650</locationY>
+        <name>Possui_OwnerId_para_atribuicao_e_nao_e_Fila</name>
+        <label>Possui OwnerId para atribuição e não é Fila?</label>
+        <locationX>380</locationX>
+        <locationY>842</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_possuiOwnerId</name>
@@ -83,6 +90,13 @@
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Fila</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>Atualizar_owner_do_survey_taker</targetReference>
             </connector>
@@ -90,9 +104,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Sessao_do_Messaging_esta_preenchido</name>
+        <label>Sessão do Messaging está preenchido?</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Obter_sessao_do_messaging_do_protocolo</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_sessaoPreenchida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>registro_SurveyTaker.SessaoDoMessaging__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_sessao_do_messaging_da_pesquisa</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Verifica_a_origem_da_survey</name>
         <label>Verifica a origem da survey</label>
-        <locationX>314</locationX>
+        <locationX>380</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Obter_caso_de_2_nivel</targetReference>
@@ -122,22 +161,41 @@
                     <stringValue>Chat</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>registro_SurveyTaker.SessaoDoMessaging__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
             <connector>
-                <targetReference>Obter_sessao_do_messaging_do_protocolo</targetReference>
+                <targetReference>Sessao_do_Messaging_esta_preenchido</targetReference>
             </connector>
             <label>Whatsapp ou Facebook ou Chat</label>
         </rules>
     </decisions>
-    <description>13/03/2024 - Leonardo Barão
+    <description>13/05/2024 - Junior Zandrowski
+Validação para não atualizar o Owner quando for Fila.
+
+02/05/2024 - Leonardo Barão
+Adicionando a busca pelo proprietário usando o ID da Sessão do Messaging quando houver (para pesquisas enviadas para não clientes).
+
+13/03/2024 - Leonardo Barão
 Ajuste na lógica para considerar o campo Agente__c como proprietário do Survey Taker ao invés do OwnerId da Sessão do Messaging.
 
 09/11/2023 - Leonardo Barão
 Subflow responsável por atualizar o proprietário do Survey Taker de acordo com o canal de atendimento.</description>
     <environments>Default</environments>
     <formulas>
+        <description>Verifica se o Owner é uma fila</description>
+        <name>Fila</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!registro_SurveyTaker.OwnerId}, &apos;00G&apos;)</expression>
+    </formulas>
+    <formulas>
         <name>messagingSessionOwnerId</name>
         <dataType>String</dataType>
-        <expression>IF(ISNULL({!Obter_sessao_do_messaging_do_protocolo.Agente__c}), {!Obter_sessao_do_messaging_do_protocolo.OwnerId}, {!Obter_sessao_do_messaging_do_protocolo.Agente__c})</expression>
+        <expression>IF(ISNULL({!registro_MessagingSession.Agente__c}), {!registro_MessagingSession.OwnerId}, {!registro_MessagingSession.Agente__c})</expression>
     </formulas>
     <interviewLabel>Survey Taker - Subflow - Atualiza proprietário do atendimento {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Survey Taker - Subflow - Atualiza proprietário do atendimento</label>
@@ -163,11 +221,11 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <recordLookups>
         <name>Obter_caso_de_2_nivel</name>
         <label>Obter caso de 2º Nível</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Possui_OwnerId_para_atribui_o</targetReference>
+            <targetReference>Possui_OwnerId_para_atribuicao_e_nao_e_Fila</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -193,10 +251,33 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
         <sortOrder>Asc</sortOrder>
     </recordLookups>
     <recordLookups>
+        <name>Obter_sessao_do_messaging_da_pesquisa</name>
+        <label>Obter sessão do messaging da pesquisa</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Atribuir_OwnerId_dinamico</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>registro_SurveyTaker.SessaoDoMessaging__c</elementReference>
+            </value>
+        </filters>
+        <object>MessagingSession</object>
+        <outputReference>registro_MessagingSession</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Agente__c</queriedFields>
+        <queriedFields>OwnerId</queriedFields>
+    </recordLookups>
+    <recordLookups>
         <name>Obter_sessao_do_messaging_do_protocolo</name>
         <label>Obter sessão do messaging do protocolo</label>
-        <locationX>182</locationX>
-        <locationY>350</locationY>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atribuir_OwnerId_dinamico</targetReference>
@@ -209,15 +290,17 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
                 <elementReference>registro_SurveyTaker.Protocolo__c</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>MessagingSession</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <outputReference>registro_MessagingSession</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Agente__c</queriedFields>
+        <queriedFields>OwnerId</queriedFields>
     </recordLookups>
     <recordUpdates>
         <name>Atualizar_owner_do_survey_taker</name>
         <label>Atualizar owner do survey taker</label>
-        <locationX>50</locationX>
-        <locationY>758</locationY>
+        <locationX>116</locationX>
+        <locationY>950</locationY>
         <faultConnector>
             <targetReference>Criar_log</targetReference>
         </faultConnector>
@@ -225,7 +308,7 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>452</locationX>
+        <locationX>518</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Atende_os_criterios_de_entrada</targetReference>
@@ -235,8 +318,8 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
     <subflows>
         <name>Criar_log</name>
         <label>Criar log</label>
-        <locationX>314</locationX>
-        <locationY>866</locationY>
+        <locationX>380</locationX>
+        <locationY>1058</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -257,6 +340,14 @@ Subflow responsável por atualizar o proprietário do Survey Taker de acordo com
             </value>
         </inputAssignments>
     </subflows>
+    <variables>
+        <name>registro_MessagingSession</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>MessagingSession</objectType>
+    </variables>
     <variables>
         <name>registro_SurveyTaker</name>
         <dataType>SObject</dataType>

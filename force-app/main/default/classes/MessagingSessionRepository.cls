@@ -5,6 +5,6 @@
  */
 public class MessagingSessionRepository extends AbstractRepository {
     public MessagingSession obterSessaoDoMessagingPorId(String sessaoId) {
-        return [SELECT Id, Conta__c, IdFila__c from MessagingSession WHERE Id =: sessaoId LIMIT 1];
+        return [SELECT Id, Conta__c, IdFila__c, Protocolo__c, Agente__c from MessagingSession WHERE Id =: sessaoId LIMIT 1];
     }
 }
