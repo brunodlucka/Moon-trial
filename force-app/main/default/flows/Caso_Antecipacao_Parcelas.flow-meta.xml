@@ -378,7 +378,6 @@ Removendo as referências do valor total da antecipação, pois a consulta do us
                     <name>entradaQuantidadeParcelas</name>
                     <dataType>Number</dataType>
                     <fieldType>InputField</fieldType>
-                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <scale>0</scale>
                     <validationRule>
