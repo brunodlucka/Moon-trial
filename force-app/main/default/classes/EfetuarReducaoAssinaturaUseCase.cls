@@ -52,6 +52,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void realizarOperacoesSap(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta) {
+
         try {
             consultarEAtualizarAssinaturaNoSAP(assinatura, contrato);
 
@@ -65,6 +66,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void realizarOperacoesSalesforce(SBQQ__Subscription__c assinatura, Contract contrato, SBQQ__QuoteLine__c linhaMulta) {
+
         SBQQ__QuoteLine__c linha = criarCotacao(assinatura, linhaMulta);
         permitirAlterarEstruturaDePacote(contrato);
         cancelarAssets();
@@ -74,6 +76,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void atualizarCasoReducao() {
+
         Case casoReducao = new Case();
         casoReducao.Id = this.parametros.casoId;
         casoReducao.Status = CasePickListsValues.FINALIZADO;
@@ -88,6 +91,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void lancarEventoDeAtribuicaoDeCredito(Decimal precoLista) {
+
         Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
         event.CasoId__c = this.parametros.casoId;
         event.Credito__c = this.parametros.credito;
@@ -101,6 +105,7 @@ public class EfetuarReducaoAssinaturaUseCase {
 
     // *Alteramos o valor do campo SBQQ__PreserveBundleStructureUponRenewals__c para permitir realizar a atualização da Assinatura
     private void permitirAlterarEstruturaDePacote(Contract contrato) {
+
         contrato.SBQQ__PreserveBundleStructureUponRenewals__c = false;
         contractRepo.atualizar(contrato);
     }
@@ -151,6 +156,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void atualizarAssinatura(SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linha){
+
         Decimal valorTotalLiquidoDaAssinaturaAntesDaAlteracao = assinatura.Valor_Total_Liquido_da_Assinatura__c;
         Decimal preco = new PricebookEntryRepository().obterPor(assinatura.SBQQ__QuoteLine__r.SBQQ__PricebookEntryId__c).UnitPrice;
         List<SBQQ__Subscription__c> assinaturasAtualizar = new List<SBQQ__Subscription__c>();
@@ -177,6 +183,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private void cancelarAssets() {
+
         List<String> assetStatus = new List<String>();
         
         // se for uma redução vinda da aprovação, atualiza os ativos com status EM PROCESSAMENTO, se não atualiza os status DISPONIVEL e INDISPONIVEL.
@@ -198,6 +205,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     }
 
     private SBQQ__QuoteLine__c criarCotacao(SBQQ__Subscription__c assinatura, SBQQ__QuoteLine__c linhaMulta) {
+
         SBQQ__Quote__c cotacao = new SBQQ__Quote__c();
         cotacao.SBQQ__PricebookId__c = this.pricebookRepo.obterPricebookPadrao().Id;
         cotacao.SBQQ__Account__c = assinatura.SBQQ__Account__c;
@@ -292,6 +300,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         public String casoId {get; set;}
         public String tipoReducao {get; set;}
         public Boolean processoAprovacao {get; set;}
+        public Decimal creditoAposAbater {get; set;}
 
         public Integer novaQuantidadeDiarias(){
             return diariasContratadas - diariasAlteradas;
