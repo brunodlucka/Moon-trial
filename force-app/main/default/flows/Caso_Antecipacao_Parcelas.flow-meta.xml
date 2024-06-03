@@ -588,7 +588,7 @@ Removendo as referências do valor total da antecipação, pois a consulta do us
             <targetReference>ObterCaso</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <textTemplates>
         <name>Descricao_do_caso_insucesso</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
