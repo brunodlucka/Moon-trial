@@ -22,6 +22,11 @@
                 <default>false</default>
                 <label>Desconto_cupom__c</label>
             </value>
+            <value>
+                <fullName>NomeCupom__c</fullName>
+                <default>false</default>
+                <label>NomeCupom__c</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>

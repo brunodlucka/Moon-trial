@@ -22,6 +22,11 @@
                 <default>false</default>
                 <label>Qntde_desconto__c</label>
             </value>
+            <value>
+                <fullName>Name</fullName>
+                <default>false</default>
+                <label>Name</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
