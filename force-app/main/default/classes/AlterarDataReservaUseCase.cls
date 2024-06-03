@@ -264,8 +264,8 @@ public without sharing class AlterarDataReservaUseCase {
         public void converterDa(AlterarReservaOmnibeesUseCase.Output resposta) {
             this.msgErro = resposta.msgErro;
             if (String.isBlank(msgErro)) {
-                this.roomRatesGetBooking = mapearRoomRates(resposta.obterReservaResponse.obterRoomStays());
-                this.roomRatesGetAvail = mapearRoomRates(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
+                this.roomRatesGetBooking = mapearRoomRatesGetBookings(resposta.obterReservaResponse.obterRoomStays());
+                this.roomRatesGetAvail = mapearRoomRatesGetHotelAvailCustom(resposta.disponibilidadeResponse.obterEstadiaEmQuartos());
                 this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
 
                 this.valorTotalReserva = 0;
@@ -283,36 +283,46 @@ public without sharing class AlterarDataReservaUseCase {
             }
         }
         
-        public void mapearNovosRoomRates (
+        public void mapearNovosRoomRates(
             AlterarReservaOmnibeesUseCase.IObterReservaOmnibeesResponse obterReservaResponse,
             AlterarReservaOmnibeesUseCase.IDisponibilidadeAlteracaoOmnibeesResponse disponibilidadeResponse
         ) {
-            this.roomRatesGetBooking = mapearRoomRates(obterReservaResponse.obterRoomStays());
-            this.roomRatesGetAvail = mapearRoomRates(disponibilidadeResponse.obterEstadiaEmQuartos());
+            this.roomRatesGetBooking = mapearRoomRatesGetBookings(obterReservaResponse.obterRoomStays());
+            this.roomRatesGetAvail = mapearRoomRatesGetHotelAvailCustom(disponibilidadeResponse.obterEstadiaEmQuartos());
             this.quartosDisponiveis = verificarQuartosDisponiveis(roomRatesGetBooking, roomRatesGetAvail);
         }
 
-        private Map<String, OmnibeesData.RoomRate> mapearRoomRates(List<OmnibeesData.RoomStay> roomStays) {
+        private Map<String, OmnibeesData.RoomRate> mapearRoomRatesGetBookings(List<OmnibeesData.RoomStay> roomStays) {
             Map<String, OmnibeesData.RoomRate> mapRoomRate = new Map<String, OmnibeesData.RoomRate>();
 
-            for(OmnibeesData.RoomStay quarto : roomStays) {
-                for(OmnibeesData.RoomRate tarifa : quarto.RoomRates) {
-                    mapRoomRate.put(getKeyMap(tarifa, quarto.GuestCountsType), tarifa);
+            for (OmnibeesData.RoomStay quarto : roomStays) {
+                for (OmnibeesData.RoomRate tarifa : quarto.RoomRates) {
+                    mapRoomRate.put(getKeyMap(tarifa, quarto.GuestCountsType, String.valueOf(quarto.RPH)), tarifa);
                 }
             }
 
             return mapRoomRate;
         }
 
-        private List<OmnibeesData.RoomRate> verificarQuartosDisponiveis (
+        private Map<String, OmnibeesData.RoomRate> mapearRoomRatesGetHotelAvailCustom(List<OmnibeesData.RoomStay> roomStays) {
+            Map<String, OmnibeesData.RoomRate> mapRoomRate = new Map<String, OmnibeesData.RoomRate>();
+
+            for (OmnibeesData.RoomStay quarto : roomStays) {
+                for (OmnibeesData.RoomRate tarifa : quarto.RoomRates) {
+                    mapRoomRate.put(getKeyMap(tarifa, quarto.GuestCountsType, String.valueOf(tarifa.RoomStayCandidateRPH)), tarifa);
+                }
+            }
+
+            return mapRoomRate;
+        }
+
+        private List<OmnibeesData.RoomRate> verificarQuartosDisponiveis(
             Map<String, OmnibeesData.RoomRate> roomRatesGetBooking, 
             Map<String, OmnibeesData.RoomRate> roomRatesGetAvail
         ) {
             List<OmnibeesData.RoomRate> quartosDisponiveis = new List<OmnibeesData.RoomRate>();
-            for(OmnibeesData.RoomRate tarifa: roomRatesGetAvail.values())
-            {
-                if(roomRatesGetBooking.containsKey(getKeyMap(tarifa, null)))
-                {
+            for (OmnibeesData.RoomRate tarifa : roomRatesGetAvail.values()) {
+                if (roomRatesGetBooking.containsKey(getKeyMap(tarifa, null, String.valueOf(tarifa.RoomStayCandidateRPH)))) {
                     quartosDisponiveis.add(tarifa);
                 }
             }
@@ -321,26 +331,21 @@ public without sharing class AlterarDataReservaUseCase {
         }
     }
 
-    private static String getKeyMap(OmnibeesData.RoomRate tarifa, OmnibeesData.GuestCountsType guestCountsType) {
+    private static String getKeyMap(OmnibeesData.RoomRate tarifa, OmnibeesData.GuestCountsType guestCountsType, String rph) {
         Integer adulto = 0;
         Integer crianca = 0;
-        if(tarifa.TPA_Extensions != null){
+
+        if (guestCountsType != null) {
+            for (OmnibeesData.GuestCount guest : guestCountsType.GuestCounts) {
+                if (guest.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_CHILD) { crianca += guest.Count; }
+                else if (guest.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_ADULT) { adulto += guest.Count; }
+            }
+        } else if (tarifa.TPA_Extensions?.OccupationFor != null) {
             OmnibeesData.OccupationFor ocupacao = tarifa.TPA_Extensions.OccupationFor;
             adulto = ocupacao.Adults;
             crianca = ocupacao.Childs;
-        }else if(guestCountsType != null) {
-            for(OmnibeesData.GuestCount guest: guestCountsType.GuestCounts)
-            {
-                if(guest.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_CHILD)
-                {
-                    crianca += guest.Count;
-                }else if(guest.AgeQualifyCode == OmnibeesData.AGE_QUALIFY_CODE_ADULT)
-                {
-                    adulto += guest.Count;
-                }
-            }
         }
 
-        return String.valueOf(tarifa.RoomID + '_' + tarifa.RatePlanID + '_' + adulto + '_' + crianca);
+        return String.valueOf(tarifa.RoomID + '_' + tarifa.RatePlanID + '_' + adulto + '_' + crianca + '_' + rph);
     }
 }

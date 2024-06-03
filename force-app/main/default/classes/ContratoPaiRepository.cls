@@ -70,7 +70,8 @@ public class ContratoPaiRepository extends AbstractRepository {
                                                 Conta__r.Id_Vindi__c,
                                                 Carencia__c,
                                                 Em_Carencia_Contratual__c,
-                                                Isento_Taxa_Adesao__c
+                                                Isento_Taxa_Adesao__c,
+                                                DataDoProvavelVencimento__c
                                             FROM Contrato_Pai__c
                                             WHERE Id =: id
                                             AND Status__c =: ContratoPaiPickListsValues.ATIVO];
@@ -155,5 +156,18 @@ public class ContratoPaiRepository extends AbstractRepository {
                 FROM Contrato_Pai__c
                 WHERE  Contador_de_casos_de_inadimplencia__c =: limiteDeCobranca
                 AND Status__c !=: ContratoPaiPickListsValues.CANCELADO];
+    }
+
+    public List<Contrato_Pai__c> obterContratoComAgendamentoDeAlteracaoDiaVencimentoParaHoje() {
+        return [SELECT  Id,
+                        Dia_Vencimento__c,
+                        Id_Assinatura_Vindi__c,
+                        Data_de_Agendamento_Dia_Vencimento__c,
+                        Conta__c,
+                        Data_Ultima_Alteracao_Forma_Pagamento__c,
+                        DataDoProvavelVencimento__c
+    FROM Contrato_Pai__c
+    WHERE  Data_de_Agendamento_Dia_Vencimento__c = TODAY];
+    
     }
 }

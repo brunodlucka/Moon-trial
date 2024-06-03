@@ -231,6 +231,9 @@ public with sharing class CSUtils {
 		return dt.format(format);
 	}
 
+	
+
+
 	/**
 	 * Format a DateTime as UTC format (e.g., 2010-03-12T19:44:00Z).
 	 */
@@ -241,12 +244,21 @@ public with sharing class CSUtils {
 	}
 
 	/**
-	 * Convert a DateTime object to a Date object.
+	 * Convert a Date object to a Datetime object.
 	 */
 	public static Date convertDateTimeToDate(DateTime dt) {
 		if (dt == null) return null;
 
 		return Date.newInstance(dt.year(), dt.month(), dt.day());
+	}
+
+	/**
+	 * Convert a DateTime object to a Date object.
+	 */
+	public static Datetime convertDateToDatetime(Date dt) {
+		if (dt == null) return null;
+
+		return Datetime.newInstance(dt.year(), dt.month(), dt.day(), 0, 0, 0);
 	}
 
 	/**

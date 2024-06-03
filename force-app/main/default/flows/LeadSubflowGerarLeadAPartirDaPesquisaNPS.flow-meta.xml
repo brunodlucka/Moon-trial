@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>atribuirCelularIndicado</name>
+        <label>Atribuir celular indicado</label>
+        <locationX>666</locationX>
+        <locationY>1490</locationY>
+        <assignmentItems>
+            <assignToReference>varTelefoneLead</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loopAtribuirRespostas.Response__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loopAtribuirRespostas</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>atribuirIdPergunta</name>
+        <label>Atribuir id pergunta</label>
+        <locationX>402</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>varNomeIndicacaoId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loopColecaoPerguntaIndicacaoAmigo.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loopColecaoPerguntaIndicacaoAmigo</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>atribuirIdPerguntaTelefone</name>
+        <label>Atribuir id pergunta</label>
+        <locationX>402</locationX>
+        <locationY>974</locationY>
+        <assignmentItems>
+            <assignToReference>varCelularIndicacaoId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loopColecaoPerguntaCelularDoIndicado.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loopColecaoPerguntaCelularDoIndicado</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>atribuirNomeAmigoIndicado</name>
+        <label>Atribuir amigo indicado</label>
+        <locationX>402</locationX>
+        <locationY>1490</locationY>
+        <assignmentItems>
+            <assignToReference>varNomeLead</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loopAtribuirRespostas.Response__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loopAtribuirRespostas</targetReference>
+        </connector>
+    </assignments>
+    <collectionProcessors>
+        <name>filtroPerguntaCelularDoIndicado</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filtro pergunta celular do indicado</label>
+        <locationX>314</locationX>
+        <locationY>758</locationY>
+        <assignNextValueToReference>currentItem_filtroPerguntaCelularDoIndicado</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>obterPerguntasSurveyQuestions</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_filtroPerguntaCelularDoIndicado.IdExterno__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>SQAC-0004</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>loopColecaoPerguntaCelularDoIndicado</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <name>filtroPerguntaIndicacaoAmigo</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Filtro pergunta indicação de amigo</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <assignNextValueToReference>currentItem_filtroPerguntaIndicacaoAmigo</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>obterPerguntasSurveyQuestions</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_filtroPerguntaIndicacaoAmigo.IdExterno__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>SQAC-0003</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>loopColecaoPerguntaIndicacaoAmigo</targetReference>
+        </connector>
+    </collectionProcessors>
+    <constants>
+        <name>consDescricaoLead</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>O(a) cliente abaixo, ao responder ao formulário de avaliação pós-hospedagem, indicou um amigo(a). Entre em contato com o amigo indicado.</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>consNomeFluxo</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Flow...</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>decisaoClienteRealizouIndicacao</name>
+        <label>Cliente realizou indicação?</label>
+        <locationX>314</locationX>
+        <locationY>1766</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_ClienteRealizouIndicacao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varNomeLead</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varTelefoneLead</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterFilaLead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoNpsPosHospedagem</name>
+        <label>NPS pós hospedagem?</label>
+        <locationX>578</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_pesquisaPosHospedagem</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record.Survey__r.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Avaliação de pós-hospedagem</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterPerguntasSurveyQuestions</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>verificarRespostasIndicacao</name>
+        <label>Verificar respostas de indicação</label>
+        <locationX>666</locationX>
+        <locationY>1382</locationY>
+        <defaultConnector>
+            <targetReference>loopAtribuirRespostas</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>resposta_AmigoIndicado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loopAtribuirRespostas.Survey_Question__r.Id</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>varNomeIndicacaoId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuirNomeAmigoIndicado</targetReference>
+            </connector>
+            <label>Amigo indicado</label>
+        </rules>
+        <rules>
+            <name>resposta_CelularIndicado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>loopAtribuirRespostas.Survey_Question__r.Id</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>varCelularIndicacaoId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuirCelularIndicado</targetReference>
+            </connector>
+            <label>Celular indicado</label>
+        </rules>
+    </decisions>
+    <description>17-05-2024 Heitor Bresola
+Este fluxo tem como objetivo automatizar a criação de leads a partir da coleta de indicações de amigos ou familiares por parte de clientes ao responderem a pesquisa de NPS pós hospedagem.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formRemocaoCaracEspNome</name>
+        <dataType>String</dataType>
+        <expression>/* Formula para limpar a variável, removendo qualquer caractere que não seja letra.*/
+/*1*/SUBSTITUTE 
+/*2*/ (SUBSTITUTE 
+/*3*/   (SUBSTITUTE
+/*4*/     (SUBSTITUTE
+/*5*/       (SUBSTITUTE
+/*6*/         (SUBSTITUTE
+/*7*/           (SUBSTITUTE
+/*8*/             (SUBSTITUTE
+/*9*/               (SUBSTITUTE({!varNomeLead},  
+/*1*/ &quot;;&quot;, &quot;&quot;), 
+/*2*/ &quot;,&quot;, &quot;&quot;), 
+/*3*/ &quot;(&quot;, &quot;&quot;), 
+/*4*/ &quot;)&quot;, &quot;&quot;), 
+/*5*/ &quot;[&quot;, &quot;&quot;),
+/*6*/  &quot;]&quot;, &quot;&quot;),
+/*7*/ &quot;-&quot;, &quot;&quot;),
+/*8*/  &quot;+&quot;, &quot;&quot;),
+/*9*/ &quot;:&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>formRemocaoCaracEspTelefone</name>
+        <dataType>String</dataType>
+        <expression>/* Formula para limpar a variável, removendo caracteres especiais que não sejam números.*/
+/*1*/SUBSTITUTE 
+/*2*/ (SUBSTITUTE 
+/*3*/   (SUBSTITUTE
+/*4*/     (SUBSTITUTE
+/*5*/       (SUBSTITUTE
+/*6*/         (SUBSTITUTE
+/*7*/           (SUBSTITUTE
+/*8*/             (SUBSTITUTE
+/*9*/               (SUBSTITUTE
+/*10*/               (SUBSTITUTE({!varTelefoneLead},  
+/*1*/ &quot; &quot;, &quot;&quot;),
+/*2*/ &quot;,&quot;, &quot;&quot;), 
+/*3*/ &quot;(&quot;, &quot;&quot;), 
+/*4*/ &quot;)&quot;, &quot;&quot;), 
+/*5*/ &quot;[&quot;, &quot;&quot;),
+/*6*/  &quot;]&quot;, &quot;&quot;),
+/*7*/ &quot;-&quot;, &quot;&quot;),
+/*8*/  &quot;+&quot;, &quot;&quot;),
+/*9*/ &quot;:&quot;, &quot;&quot;),
+/*10*/ &quot;;&quot;, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>formTelefonePadronizado</name>
+        <dataType>String</dataType>
+        <expression>/* Caso o número informado pelo usuário for MENOR que 10, o telefone do lead será preenchido com o valor &apos;99999999999&apos; */
+IF(
+    LEN({!formRemocaoCaracEspTelefone}) &lt; 10,
+    &apos;99999999999&apos;,
+/* Caso o número informado pelo usuário for IGUAL a 10, será incluído um &apos;9&apos; após o segundo elemento */
+    IF(
+        LEN({!formRemocaoCaracEspTelefone}) = 10, 
+        LEFT({!formRemocaoCaracEspTelefone}, 2) + &apos;9&apos; + MID({!formRemocaoCaracEspTelefone}, 3, LEN({!formRemocaoCaracEspTelefone}) - 2),
+/* Caso o número informado pelo usuário for MAIOR a 11, será considerado os últimos 11 caracteres */
+        IF(
+            LEN({!formRemocaoCaracEspTelefone}) &gt; 11,
+            RIGHT({!formRemocaoCaracEspTelefone}, 11),
+            {!formRemocaoCaracEspTelefone}
+        )
+    )
+)</expression>
+    </formulas>
+    <interviewLabel>Lead - Subflow - Gerar Lead a partir da Pesquisa NPS {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead - Subflow - Gerar lead a partir da pesquisa NPS pós hospedagem</label>
+    <loops>
+        <name>loopAtribuirRespostas</name>
+        <label>Loop atribuir respostas</label>
+        <locationX>314</locationX>
+        <locationY>1274</locationY>
+        <collectionReference>obterRespostasSurvey</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>verificarRespostasIndicacao</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>decisaoClienteRealizouIndicacao</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>loopColecaoPerguntaCelularDoIndicado</name>
+        <label>Loop coleção pergunta celular do indicado</label>
+        <locationX>314</locationX>
+        <locationY>866</locationY>
+        <collectionReference>filtroPerguntaCelularDoIndicado</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>atribuirIdPerguntaTelefone</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>obterRespostasSurvey</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>loopColecaoPerguntaIndicacaoAmigo</name>
+        <label>Loop coleção pergunta indicação de amigo</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <collectionReference>filtroPerguntaIndicacaoAmigo</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>atribuirIdPergunta</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>filtroPerguntaCelularDoIndicado</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>criarLead</name>
+        <label>Criar lead</label>
+        <locationX>50</locationX>
+        <locationY>1982</locationY>
+        <faultConnector>
+            <targetReference>Criar_Log</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>CPFIndicante__c</field>
+            <value>
+                <elementReference>Record.Contact__r.Account.Numero_do_Documento_1__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Cliente_indicante__c</field>
+            <value>
+                <elementReference>Record.Contact__r.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>consDescricaoLead</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EmailIndicante__c</field>
+            <value>
+                <elementReference>Record.Contact__r.Account.Email__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EventoConversao__c</field>
+            <value>
+                <stringValue>Avaliação de pós-hospedagem</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>formRemocaoCaracEspNome</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LeadSource</field>
+            <value>
+                <stringValue>Indicação</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>MobilePhone</field>
+            <value>
+                <elementReference>formTelefonePadronizado</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NomeIndicante__c</field>
+            <value>
+                <elementReference>Record.Contact__r.Account.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>obterFilaLead.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Aberto</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tag__c</field>
+            <value>
+                <stringValue>Lead-criado-por-evento-sf</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Lead</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>obterFilaLead</name>
+        <label>Obter fila lead</label>
+        <locationX>50</locationX>
+        <locationY>1874</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>criarLead</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Fila Leads Disponíveis</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>obterPerguntasSurveyQuestions</name>
+        <label>Obter perguntas do survey questions</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>filtroPerguntaIndicacaoAmigo</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Survey__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.Survey__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Survey_Question__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>obterRespostasSurvey</name>
+        <label>Obter respostas do survey</label>
+        <locationX>314</locationX>
+        <locationY>1166</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loopAtribuirRespostas</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SurveyTaker__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>SurveyQuestionResponse__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisaoNpsPosHospedagem</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Criar_Log</name>
+        <label>Criar Log</label>
+        <locationX>314</locationX>
+        <locationY>2090</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.Contact__r.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>consNomeFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>currentItem_filtroPerguntaCelularDoIndicado</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Survey_Question__c</objectType>
+    </variables>
+    <variables>
+        <name>currentItem_filtroPerguntaIndicacaoAmigo</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Survey_Question__c</objectType>
+    </variables>
+    <variables>
+        <name>Record</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SurveyTaker__c</objectType>
+    </variables>
+    <variables>
+        <name>varCelularIndicacaoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNomeIndicacaoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNomeLead</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varTelefoneLead</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

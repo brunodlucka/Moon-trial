@@ -50,6 +50,13 @@
                     <stringValue>Boleto</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>ObterContratoPai.Forma_Pagamento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cartão de Crédito</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>AlterarVencimento</targetReference>
             </connector>
@@ -81,7 +88,13 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>29/04/2024 - Heitor Bresola
+    <description>27/05/2024 - Leonardo Barão
+Editando fórmula &quot;tempoProcessarPagamento&quot; para checar a forma de pagamento a quantidade de dias na configuração personalizada DiasDebitoAdd__c.
+
+24/05/2024 - Heitor Bresola
+Incluído na decisão &apos;Forma de Pagamento Valida para Alterar Vencimento?&apos; a forma de pagamento &apos;Cartão de crédito&apos;. 
+
+29/04/2024 - Heitor Bresola
 Ajustado o flow para olhar a regra de negócio no contrato pai.  
 
 Alteração - 09-11-23 - Flávio Branco
@@ -93,9 +106,14 @@ Alteração realizada no fluxo para modificar o comportamento do fluxo de altera
     <formulas>
         <name>calcularNovoVencimento</name>
         <dataType>Number</dataType>
-        <expression>IF(  ( {!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento} ) &lt; 1,
-DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempoProcessarPagamento}),
-{!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento}
+        <expression>IF
+(  
+    ( {!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento} ) &lt; 1,
+    DAY(
+            ADDMONTHS(
+                        DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}),1
+                     ) - {!tempoProcessarPagamento}),
+    {!AV_DiaDoProvavelVencimento} - {!tempoProcessarPagamento}
 )</expression>
         <scale>0</scale>
     </formulas>
@@ -108,7 +126,40 @@ DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempo
     <formulas>
         <name>tempoProcessarPagamento</name>
         <dataType>Number</dataType>
-        <expression>IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;caixa&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;santander&apos;), ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_De_brasilia&apos;)), 3, IF(OR(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;bradesco&apos;),ISPICKVAL({!ObterContratoPai.Banco__c},&apos;banco_do_brasil&apos;)), 4, IF(ISPICKVAL({!ObterContratoPai.Banco__c},&apos;itau&apos;), 6, 0)))</expression>
+        <expression>IF 
+(
+	TEXT({!ObterContratoPai.Forma_Pagamento__c}) = &apos;Boleto&apos;,
+	3,
+	IF
+	(
+		TEXT({!ObterContratoPai.Forma_Pagamento__c}) = &apos;Débito em Conta&apos;,
+		CASE
+		(
+			TEXT({!ObterContratoPai.Banco__c}),
+			
+			&apos;caixa&apos;,
+			{!$Setup.DiasDebitoAdd__c.Caixa__c},
+			
+			&apos;santander&apos;,
+			{!$Setup.DiasDebitoAdd__c.Santander__c},
+			
+			&apos;banco_de_brasilia&apos;,
+			{!$Setup.DiasDebitoAdd__c.BancoDeBrasilia__c},
+			
+			&apos;bradesco&apos;,
+			{!$Setup.DiasDebitoAdd__c.Bradesco__c},
+
+			&apos;banco_do_brasil&apos;,
+			{!$Setup.DiasDebitoAdd__c.BancoDoBrasil__c},
+
+			&apos;itau&apos;,
+			{!$Setup.DiasDebitoAdd__c.Itau__c},
+			
+			0
+		),
+		0		
+	)
+)</expression>
         <scale>0</scale>
     </formulas>
     <interviewLabel>Contrato Pai - {!$Flow.CurrentDateTime}</interviewLabel>
@@ -225,6 +276,7 @@ DAY(DATE(YEAR(TODAY()), MONTH(TODAY()), {!AV_DiaDoProvavelVencimento}) - {!tempo
                     </defaultValue>
                     <fieldText>Dia do Provável Vencimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
