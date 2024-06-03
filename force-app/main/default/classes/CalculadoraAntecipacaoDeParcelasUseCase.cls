@@ -1,14 +1,12 @@
 public class CalculadoraAntecipacaoDeParcelasUseCase {
     Id contaId;
-    Integer quantidadeParcelas;
     Log log;
     
     AccountRepository accountRepo;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
 
-    public CalculadoraAntecipacaoDeParcelasUseCase(Log log, Id contaId, Integer quantidadeParcelas) {
+    public CalculadoraAntecipacaoDeParcelasUseCase(Log log, Id contaId) {
         this.contaId = contaId;
-        this.quantidadeParcelas = quantidadeParcelas;
         this.accountRepo = new AccountRepository();
         this.log = log;
         this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
@@ -42,16 +40,12 @@ public class CalculadoraAntecipacaoDeParcelasUseCase {
         try {
             String idDaAssinaturaVindi = obterIdDaAssinaturaVindi();
             List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto = obterItensDeProduto(idDaAssinaturaVindi);
-            CalculadoraDeAntecipacaoDeParcelas calculadora = new CalculadoraDeAntecipacaoDeParcelas(itensDeProduto, this.quantidadeParcelas);
+            CalculadoraDeAntecipacaoDeParcelas calculadora = new CalculadoraDeAntecipacaoDeParcelas(itensDeProduto);
     
             saida.definirValorTotalDaProximaParcela(calculadora.calcularValorTotalDaProximaParcela());
-            saida.definirValorTotalDaAntecipacao(calculadora.calcularValorTotalDaAntecipacao());
         } catch (Exception ex) {
             System.debug('Exception CalculadoraAntecipacaoDeParcelasUseCase: ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
-            this.log.excecaoSemSalvar(ex);
-        } finally {
-            this.log.setContaId(this.contaId);
-            this.log.salvar();
+            throw ex;
         }
 
         return saida;
@@ -59,11 +53,9 @@ public class CalculadoraAntecipacaoDeParcelasUseCase {
     
     private class CalculadoraDeAntecipacaoDeParcelas {
         private List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto;
-        private Integer quantidadeDeParcelasParaAntecipar;
 
-        public CalculadoraDeAntecipacaoDeParcelas(List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto, Integer quantidadeDeParcelasParaAntecipar) {
-           this.itensDeProduto = itensDeProduto; 
-           this.quantidadeDeParcelasParaAntecipar = quantidadeDeParcelasParaAntecipar;
+        public CalculadoraDeAntecipacaoDeParcelas(List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto) {
+           this.itensDeProduto = itensDeProduto;
         }
 
         private Decimal calcularValorTotalDaProximaParcela() {
@@ -77,40 +69,17 @@ public class CalculadoraAntecipacaoDeParcelasUseCase {
     
             return valorTotalDaProximaParcela;
         }
-
-        private Decimal calcularValorTotalDaAntecipacao() {
-            Decimal valorTotalDasParcelas = 0.0;
-    
-            for (ProdutoAssinaturaVindiCallout.ProductItem itemDeProduto : itensDeProduto) {
-                Integer quantidadeDeParcelasRestantes = itemDeProduto.obterQuantidadeDeParcelasRestantes();
-    
-                for (Integer parcelaAtual = 0; parcelaAtual < quantidadeDeParcelasRestantes && parcelaAtual < quantidadeDeParcelasParaAntecipar; parcelaAtual++) {
-                    valorTotalDasParcelas += itemDeProduto.obterValorDaParcela();
-                }
-            }
-    
-            return valorTotalDasParcelas;
-        }
     }
 
     public class CalculadoraAntecipacaoDeParcelasOutput {
         private Decimal valorTotalDaProximaParcela;
-        private Decimal valorTotalDaAntecipacao;
 
         private void definirValorTotalDaProximaParcela(Decimal valorTotalDaProximaParcela) {
             this.valorTotalDaProximaParcela = valorTotalDaProximaParcela;
         }
 
-        private void definirValorTotalDaAntecipacao(Decimal valorTotalDaAntecipacao) {
-            this.valorTotalDaAntecipacao = valorTotalDaAntecipacao;
-        }
-
         public Decimal obterValorTotalDaProximaParcela() {
             return this.valorTotalDaProximaParcela;
-        }
-
-        public Decimal obterValorTotalDaAntecipacao() {
-            return this.valorTotalDaAntecipacao;
         }
     }
 

@@ -53,20 +53,10 @@
                 <elementReference>ObterCaso.AccountId</elementReference>
             </value>
         </inputParameters>
-        <inputParameters>
-            <name>quantidadeDeParcelas</name>
-            <value>
-                <elementReference>entradaQuantidadeParcelas</elementReference>
-            </value>
-        </inputParameters>
         <nameSegment>CalculadoraAntecipacaoParcelasController</nameSegment>
         <outputParameters>
             <assignToReference>mensagemErro</assignToReference>
             <name>mensagemDeErro</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>valorTotalAntecipacaoParcelas</assignToReference>
-            <name>valorTotalDaAntecipacao</name>
         </outputParameters>
         <outputParameters>
             <assignToReference>valorProximaMensalidade</assignToReference>
@@ -224,6 +214,9 @@
             <label>Possui Erro</label>
         </rules>
     </decisions>
+    <description>03/06/2024 - Leonardo Barão
+
+Removendo as referências do valor total da antecipação, pois a consulta do uso de descontos na assinatura da Vindi não é possível obter de forma prática.</description>
     <environments>Default</environments>
     <interviewLabel>Caso - Antecipacão de Parcelas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Antecipação de Parcelas</label>
@@ -559,13 +552,13 @@
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>TextoValorProximaMensalidade</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor da próxima mensalidade: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;R$&lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt; &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!valorProximaMensalidade}﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor da próxima mensalidade: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;R$&lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt; &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!valorProximaMensalidade}﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>6</stringValue>
+                        <stringValue>10</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -573,15 +566,10 @@
             <fields>
                 <name>Telo_Sucesso_Calculo_de_Parcelas_Section1_Column3</name>
                 <fieldType>Region</fieldType>
-                <fields>
-                    <name>TextoValorTotalParcelas</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Valor total da antecipação: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;R$&lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt; &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!valorTotalAntecipacaoParcelas}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
-                        <stringValue>5</stringValue>
+                        <stringValue>1</stringValue>
                     </value>
                 </inputParameters>
                 <isRequired>false</isRequired>
@@ -600,7 +588,7 @@
             <targetReference>ObterCaso</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <textTemplates>
         <name>Descricao_do_caso_insucesso</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -610,7 +598,7 @@
         <name>Descricao_do_caso_sucesso</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>Quantidade de parcelas antecipadas: {!entradaQuantidadeParcelas}.
-Valor total da antecipação: R$ {!valorTotalAntecipacaoParcelas}.</text>
+Valor da próxima mensalidade: R$ {!valorProximaMensalidade}.</text>
     </textTemplates>
     <variables>
         <name>ContaId</name>
@@ -657,14 +645,6 @@ Valor total da antecipação: R$ {!valorTotalAntecipacaoParcelas}.</text>
     </variables>
     <variables>
         <name>valorProximaMensalidade</name>
-        <dataType>Number</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <scale>2</scale>
-    </variables>
-    <variables>
-        <name>valorTotalAntecipacaoParcelas</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

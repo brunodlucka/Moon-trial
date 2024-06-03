@@ -6,11 +6,10 @@ public class CalculadoraAntecipacaoParcelasController {
         CalculadoraAntecipacaoDeParcelasInput entrada = entradas.get(0);
 
         try {
-            CalculadoraAntecipacaoDeParcelasUseCase useCase = new CalculadoraAntecipacaoDeParcelasUseCase(log, entrada.idDaConta, entrada.quantidadeDeParcelas);
+            CalculadoraAntecipacaoDeParcelasUseCase useCase = new CalculadoraAntecipacaoDeParcelasUseCase(log, entrada.idDaConta);
             CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saidaDaUseCase = useCase.executar();
 
             saidaDaController.valorTotalDaProximaParcela = saidaDaUsecase.obterValorTotalDaProximaParcela();
-            saidaDaController.valorTotalDaAntecipacao = saidaDaUseCase.obterValorTotalDaAntecipacao();                
         } catch (Exception ex) {
             saidaDaController.mensagemDeErro = ex.getMessage();
             log.excecaoSemSalvar(ex);
@@ -25,9 +24,6 @@ public class CalculadoraAntecipacaoParcelasController {
     public class CalculadoraAntecipacaoDeParcelasInput {
         @InvocableVariable(label='ID da conta' description='ID da conta para calcular a antecipação de parcelas na Vindi' required=true)
         public Id idDaConta;
-
-        @InvocableVariable(label='Quantidade de parcelas' description='Quantidade de parcelas a serem antecipadas na Vindi' required=true)
-        public Integer quantidadeDeParcelas;
     }
 
     public class CalculadoraAntecipacaoDeParcelasOutput {
@@ -36,8 +32,5 @@ public class CalculadoraAntecipacaoParcelasController {
 
         @InvocableVariable(label='Valor total da próxima mensalidade' description='Valor total que seria cobrado na próxima parcela' required=true)
         public Decimal valorTotalDaProximaParcela;
-
-        @InvocableVariable(label='Valor total da antecipação' description='Valor total que será cobrado na antecipação das parcelas' required=true)
-        public Decimal valorTotalDaAntecipacao;
     }
 }
