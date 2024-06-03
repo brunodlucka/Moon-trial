@@ -1,29 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AnteciparParcelasController</members>
-		<members>AnteciparParcelasControllerTest</members>
-		<members>AnteciparParcelasUseCase</members>
-		<members>AnteciparParcelasUseCaseTest</members>
-		<members>AssinaturaVindiCallout</members>
-		<members>AssinaturaVindiCalloutTest</members>
-		<members>CalcAntecipacaoParcelasControllerTest</members>
-		<members>CalcAntecipacaoParcelasUseCaseTest</members>
-		<members>CalculadoraAntecipacaoDeParcelasUseCase</members>
-		<members>CalculadoraAntecipacaoParcelasController</members>
-		<members>FaturaVindiCallout</members>
-		<members>FaturaVindiCalloutTest</members>
-		<members>ProdutoAssinaturaVindiCallout</members>
-		<members>ProdutoAssinaturaVindiCalloutTest</members>
-		<members>QuantMaxAntecipParcelasControllerTest</members>
-		<members>QuantMaxAntecipacaoParcelasController</members>
-		<members>QuantMaxAntecipacaoParcelasUseCase</members>
-		<members>QuantMaxAntecipacaoParcelasUseCaseTest</members>
-		<name>ApexClass</name>
+		<members>SBQQ__LookupQuery__c.SBQQ__LookupField__c</members>
+		<members>SBQQ__LookupQuery__c.SBQQ__TestedField__c</members>
+		<members>SBQQ__Quote__c.NomeCupom__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Caso_Antecipacao_Parcelas</members>
-		<name>Flow</name>
+		<members>Cupom__c</members>
+		<name>MatchingRules</name>
 	</types>
-	<version>58.0</version>
+	<version>60.0</version>
 </Package>
