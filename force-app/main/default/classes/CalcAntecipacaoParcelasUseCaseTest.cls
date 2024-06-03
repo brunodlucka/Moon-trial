@@ -16,20 +16,14 @@ public class CalcAntecipacaoParcelasUseCaseTest {
         insert request;
 
         Account conta = TestUtils.criarConta(true);
-
-        Integer quantidadeParaAntecipar = 2;
-
         Log log = new Log();
 
         Test.startTest();
-        CalculadoraAntecipacaoDeParcelasUseCase useCase = new CalculadoraAntecipacaoDeParcelasUseCase(log, conta.Id, quantidadeParaAntecipar);
+        CalculadoraAntecipacaoDeParcelasUseCase useCase = new CalculadoraAntecipacaoDeParcelasUseCase(log, conta.Id);
         CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saida = useCase.executar();
         Test.stopTest();
 
         Assert.isNotNull(saida.obterValorTotalDaProximaParcela());
-        Assert.isNotNull(saida.obterValorTotalDaAntecipacao());
-
         Assert.isTrue(saida.obterValorTotalDaProximaParcela() > 0);
-        Assert.isTrue(saida.obterValorTotalDaAntecipacao() > 0);
     }
 }
