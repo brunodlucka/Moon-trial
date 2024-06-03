@@ -7,12 +7,8 @@
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Cupom__c.Cupons_Duplicados</members>
-		<name>DuplicateRule</name>
-	</types>
-	<types>
-		<members>Cupom__c.CuponsDuplicadosMatchingRule</members>
-		<name>MatchingRule</name>
+		<members>Cupom__c</members>
+		<name>MatchingRules</name>
 	</types>
 	<version>60.0</version>
 </Package>
