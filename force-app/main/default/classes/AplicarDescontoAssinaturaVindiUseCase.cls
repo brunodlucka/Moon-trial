@@ -110,9 +110,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         this.faturaVindiCallout.emitirFaturaNoPeriodo(periodId);
     }
 
-    private void consumirCreditoParaAbatimentoDeFaturas() {   
-        System.debug('this.listOrdenarFatura --> ' + this.listOrdenarFatura);
-
+    private void consumirCreditoParaAbatimentoDeFaturas() {
         this.listOrdenarFatura.sort();
 
         for (OrdenarFatura fatura : this.listOrdenarFatura) {
