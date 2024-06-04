@@ -268,7 +268,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>15/08/2023 - Léo Araujo
+    <description>04/06/2024 - Leonardo Barão
+Considerando os ativos com status &apos;Reservado&apos; na prorrogação da assinatura que foi renovada.
+
+15/08/2023 - Léo Araujo
 Este fluxo é acionado por &quot;Inscrição - Flow - Depois Criar e Atualizar&quot; e tem a função de criar ativos sempre que uma assinatura for criada. Caso o cliente já tenha cumprido a carência, os ativos são criados com status &quot;Disponível&quot;. Caso contrário, os ativos são criados com status &quot;Indisponível&quot;. Além disso, caso a assinatura acionadora refira-se a uma renovação, os ativos renovados são prorrogados por mais 12 meses.</description>
     <environments>Default</environments>
     <formulas>
@@ -338,7 +341,7 @@ Este fluxo é acionado por &quot;Inscrição - Flow - Depois Criar e Atualizar&q
         <connector>
             <targetReference>loop_Ativos_renovados</targetReference>
         </connector>
-        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filterLogic>1 AND (2 OR 3 OR 4)</filterLogic>
         <filters>
             <field>SBQQ__CurrentSubscription__c</field>
             <operator>EqualTo</operator>
@@ -358,6 +361,13 @@ Este fluxo é acionado por &quot;Inscrição - Flow - Depois Criar e Atualizar&q
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Indisponível</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Reservado</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
