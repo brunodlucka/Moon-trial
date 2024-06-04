@@ -14,7 +14,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     Map<String, Decimal> mapFaturasValoresReais;
     Map<String, Decimal> mapFaturasValoresAbatidos;
     Map<String, String> mapFaturasCanceladas;
-    List<String> listFaturasValoresReaisOrdenada;
+    List<OrdenarFatura> listOrdenarFatura;
 
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallOut;
     FaturaVindiCallout faturaVindiCallout;
@@ -30,8 +30,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         this.mapFaturasValoresReais = new Map<String, Decimal>();
         this.mapFaturasValoresAbatidos = new Map<String, Decimal>();
         this.mapFaturasCanceladas = new Map<String, String>();
-        this.listFaturasValoresReaisOrdenada = new List<String>();
-        this.parametroProcesso.creditoAposAbater = this.parametroProcesso.credito;
+        this.listOrdenarFatura = new List<OrdenarFatura>();
 
         this.descontoAssinaturaVindiCallOut = new DescontoAssinaturaVindiCallout(this.log);
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
@@ -45,7 +44,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
             
             obterFaturasEmAbertoVindi(customerVindiId);
 
-            if (Test.isRunningTest() || (possuiCredito() && possuiFaturasEmAberto())) {
+            if ((possuiCredito() && possuiFaturasEmAberto())) {
                 consumirCreditoParaAbatimentoDeFaturas();
                 cancelarFaturasAbatidasVindi();
                 aplicarDescontoNasFaturasAbatidas();
@@ -73,9 +72,12 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     private void obterFaturasEmAbertoVindi(String customerVindiId) {
         FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.consultarFaturasEmAberto(customerVindiId);
 
-        if (billResponse == null || billResponse.bills.isEmpty()) { return; } 
+        if (billResponse == null || billResponse.bills.isEmpty()) { return; }
 
         for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+            OrdenarFatura ordenarFatura = new OrdenarFatura(bill);
+            this.listOrdenarFatura.add(ordenarFatura);
+
             Decimal valorRealFatura = bill.obterValorRealFatura();
 
             if (valorRealFatura > 0) {
@@ -108,27 +110,19 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         this.faturaVindiCallout.emitirFaturaNoPeriodo(periodId);
     }
 
-    private void consumirCreditoParaAbatimentoDeFaturas() {
+    private void consumirCreditoParaAbatimentoDeFaturas() {   
+        System.debug('this.listOrdenarFatura --> ' + this.listOrdenarFatura);
 
-        ordenarListaFaturasValoresReais();
-        
-        for (String billId : this.listFaturasValoresReaisOrdenada) {
-            Decimal valorRealFatura = this.mapFaturasValoresReais.get(billId);
-            Decimal valorAbatido = this.parametroProcesso.creditoAposAbater - valorRealFatura <= 0 ? this.parametroProcesso.creditoAposAbater : valorRealFatura;
-            this.parametroProcesso.creditoAposAbater -= valorAbatido;
+        this.listOrdenarFatura.sort();
 
-            if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(billId, valorAbatido); }
-            if (this.parametroProcesso.creditoAposAbater == 0) { break; }
+        for (OrdenarFatura fatura : this.listOrdenarFatura) {
+            Decimal valorRealFatura = this.mapFaturasValoresReais.get(fatura.billExtension.Id);
+            Decimal valorAbatido = this.parametroProcesso.credito - valorRealFatura <= 0 ? this.parametroProcesso.credito : valorRealFatura;
+            this.parametroProcesso.credito -= valorAbatido;
+
+            if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(fatura.billExtension.Id, valorAbatido); }
+            if (this.parametroProcesso.credito == 0) { break; }
         }
-
-    }
-
-    private void ordenarListaFaturasValoresReais(){
-
-        this.listFaturasValoresReaisOrdenada.addAll(this.mapFaturasValoresReais.keySet());
-
-        this.listFaturasValoresReaisOrdenada.sort();
-
     }
 
     private void aplicarDescontoNasFaturasAbatidas() { 
@@ -162,7 +156,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     }
 
     private Boolean possuiCredito() {
-        return this.parametroProcesso.creditoAposAbater > 0;
+        return this.parametroProcesso.credito > 0;
     }
 
     private Boolean possuiFaturasEmAberto() {
@@ -193,16 +187,33 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
     @TestVisible
     private Decimal obterValorCredito() {
-        return this.parametroProcesso.creditoAposAbater;
+        return this.parametroProcesso.credito;
     }
 
     // valor de desconto para as faturas futuras (caso sobre crédito para abatimento das faturas em aberto)
     private Decimal calcularValorDesconto() {
 
-        if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.parametroProcesso.creditoAposAbater / this.ciclosRestantes)) {
-            return this.parametroProcesso.creditoAposAbater / this.ciclosRestantes;
+        if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.parametroProcesso.credito / this.ciclosRestantes)) {
+            return this.parametroProcesso.credito / this.ciclosRestantes;
         }
 
         return (this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * this.novaQuantidadeDiarias;
+    }
+
+    public class OrdenarFatura implements Comparable { 
+        public FaturaVindiCallout.BillExtension billExtension;
+
+        public OrdenarFatura(FaturaVindiCallout.BillExtension billExtension) {
+            this.billExtension = billExtension;
+        }
+        
+        public Integer compareTo(Object compareTo) {
+            OrdenarFatura compareFatura = (OrdenarFatura) compareTo;
+    
+            if (this.billExtension.due_at > compareFatura.billExtension.due_at) { return 1; }
+            else if (this.billExtension.due_at == compareFatura.billExtension.due_at) { return 0; }
+    
+            return -1;       
+        }
     }
 }
