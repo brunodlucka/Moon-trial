@@ -14,6 +14,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     Map<String, Decimal> mapFaturasValoresReais;
     Map<String, Decimal> mapFaturasValoresAbatidos;
     Map<String, String> mapFaturasCanceladas;
+    List<OrdenarFatura> listOrdenarFatura;
 
     DescontoAssinaturaVindiCallout descontoAssinaturaVindiCallOut;
     FaturaVindiCallout faturaVindiCallout;
@@ -29,6 +30,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         this.mapFaturasValoresReais = new Map<String, Decimal>();
         this.mapFaturasValoresAbatidos = new Map<String, Decimal>();
         this.mapFaturasCanceladas = new Map<String, String>();
+        this.listOrdenarFatura = new List<OrdenarFatura>();
 
         this.descontoAssinaturaVindiCallOut = new DescontoAssinaturaVindiCallout(this.log);
         this.faturaVindiCallout = new FaturaVindiCallout(this.log);
@@ -42,7 +44,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
             
             obterFaturasEmAbertoVindi(customerVindiId);
 
-            if (possuiCredito() && possuiFaturasEmAberto()) {
+            if ((possuiCredito() && possuiFaturasEmAberto())) {
                 consumirCreditoParaAbatimentoDeFaturas();
                 cancelarFaturasAbatidasVindi();
                 aplicarDescontoNasFaturasAbatidas();
@@ -70,9 +72,12 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     private void obterFaturasEmAbertoVindi(String customerVindiId) {
         FaturaVindiCallout.BillResponse billResponse = this.faturaVindiCallout.consultarFaturasEmAberto(customerVindiId);
 
-        if (billResponse == null || billResponse.bills.isEmpty()) { return; } 
+        if (billResponse == null || billResponse.bills.isEmpty()) { return; }
 
         for (FaturaVindiCallout.BillExtension bill : billResponse.bills) {
+            OrdenarFatura ordenarFatura = new OrdenarFatura(bill);
+            this.listOrdenarFatura.add(ordenarFatura);
+
             Decimal valorRealFatura = bill.obterValorRealFatura();
 
             if (valorRealFatura > 0) {
@@ -81,8 +86,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
             }
         }
 
-        System.debug('mapFaturasEmAberto: ' + this.mapFaturasEmAberto);
-        System.debug('mapFaturasValoresReais: ' + this.mapFaturasValoresReais);
     }
 
     private void cancelarFaturasAbatidasVindi() {
@@ -91,8 +94,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
             
             if (String.isNotEmpty(billResponse?.bill?.period?.id)) { this.mapFaturasCanceladas.put(billId, billResponse.bill.period.id); }
         }
-
-        System.debug('mapFaturasCanceladas: ' + this.mapFaturasCanceladas);
     }
 
     private void aplicarDescontoVindi(String productItemId, Decimal valorDesconto, Integer ciclos) {
@@ -110,16 +111,16 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     }
 
     private void consumirCreditoParaAbatimentoDeFaturas() {
-        for (String billId : this.mapFaturasValoresReais.keySet()) {
-            Decimal valorRealFatura = this.mapFaturasValoresReais.get(billId);
+        this.listOrdenarFatura.sort();
+
+        for (OrdenarFatura fatura : this.listOrdenarFatura) {
+            Decimal valorRealFatura = this.mapFaturasValoresReais.get(fatura.billExtension.Id);
             Decimal valorAbatido = this.parametroProcesso.credito - valorRealFatura <= 0 ? this.parametroProcesso.credito : valorRealFatura;
             this.parametroProcesso.credito -= valorAbatido;
 
-            if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(billId, valorAbatido); }
+            if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(fatura.billExtension.Id, valorAbatido); }
             if (this.parametroProcesso.credito == 0) { break; }
         }
-
-        System.debug('mapFaturasValoresAbatidos: ' + this.mapFaturasValoresAbatidos);
     }
 
     private void aplicarDescontoNasFaturasAbatidas() { 
@@ -129,12 +130,6 @@ public class AplicarDescontoAssinaturaVindiUseCase {
             String faturaCancelada = this.mapFaturasCanceladas.get(billId); // bill period id retornado do cancelamento da fatura da Vindi, precisa desse valor para realizar a aplicação do desconto e reemitir a fatura.
             Set<String> productItemIds = obterProductItemIds(billId); // product item ids retornados da fatura na consulta de faturas em aberto da Vindi
             Boolean faturaLiquidada = faturaSeraLiquidada(billId);
-
-            System.debug('aplicando desconto no bill id: ' + billId);
-            System.debug('productItemIds: ' + productItemIds);
-            System.debug('valor real da fatura: ' + this.mapFaturasValoresReais.get(billId));
-            System.debug('valor abatimento fatura: ' + this.mapFaturasValoresAbatidos.get(billId));
-            System.debug('bill period id da fatura cancelada: ' + faturaCancelada);
 
             if (String.isNotEmpty(faturaCancelada)) {
                 // abatimento total - desconto de 100%
@@ -195,10 +190,28 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
     // valor de desconto para as faturas futuras (caso sobre crédito para abatimento das faturas em aberto)
     private Decimal calcularValorDesconto() {
+
         if ((this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * (this.novaQuantidadeDiarias) > (this.parametroProcesso.credito / this.ciclosRestantes)) {
             return this.parametroProcesso.credito / this.ciclosRestantes;
         }
 
         return (this.assinatura.SBQQ__QuoteLine__r.SBQQ__ListPrice__c / 12) * this.novaQuantidadeDiarias;
+    }
+
+    public class OrdenarFatura implements Comparable { 
+        public FaturaVindiCallout.BillExtension billExtension;
+
+        public OrdenarFatura(FaturaVindiCallout.BillExtension billExtension) {
+            this.billExtension = billExtension;
+        }
+        
+        public Integer compareTo(Object compareTo) {
+            OrdenarFatura compareFatura = (OrdenarFatura) compareTo;
+    
+            if (this.billExtension.due_at > compareFatura.billExtension.due_at) { return 1; }
+            else if (this.billExtension.due_at == compareFatura.billExtension.due_at) { return 0; }
+    
+            return -1;       
+        }
     }
 }

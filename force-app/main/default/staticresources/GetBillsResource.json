@@ -54,14 +54,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -76,14 +76,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -107,8 +107,8 @@
                     "payment_method_code": "bank_debit",
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
                     }
@@ -121,8 +121,8 @@
                     "print_url": "https://sandbox-app.vindi.com.br/customer/charges/5924665?b=6065734&m=6236&t=5b7fda48-1e7c-44a2-a658-ae9c2d3f6059",
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
                     }
@@ -212,14 +212,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -234,14 +234,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -264,8 +264,8 @@
                     "print_url": null,
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
                     }
@@ -355,14 +355,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -377,14 +377,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -407,8 +407,8 @@
                     "print_url": null,
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
                     }
@@ -498,14 +498,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -520,14 +520,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -550,10 +550,75 @@
                     "print_url": null,
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
+                    }
+                },
+				{
+                    "id": 10078231,
+                    "amount": "296.45",
+                    "status": "pending",
+                    "due_at": "2023-06-19T23:59:59.000-03:00",
+                    "paid_at": null,
+                    "installments": 1,
+                    "attempt_count": 5,
+                    "next_attempt": null,
+                    "print_url": null,
+                    "created_at": "2023-06-19T16:34:07.000-03:00",
+                    "updated_at": "2023-07-01T10:57:13.000-03:00",
+                    "last_transaction": {
+                        "id": 11257411,
+                        "transaction_type": "charge",
+                        "status": "rejected",
+                        "amount": "2531.76",
+                        "installments": 1,
+                        "gateway_message": "Saldo insuficiente",
+                        "gateway_response_code": "51",
+                        "gateway_authorization": "",
+                        "gateway_transaction_id": "83bd309d-ea88-426d-aeeb-635d06193e75",
+                        "gateway_response_fields": {
+                            "nsu": "7A6221F8F2E88D33D8CD983EE14D1A7B"
+                        },
+                        "fraud_detector_score": null,
+                        "fraud_detector_status": null,
+                        "fraud_detector_id": null,
+                        "created_at": "2023-07-01T10:57:12.000-03:00",
+                        "gateway": {
+                            "id": 3130,
+                            "connector": "fake"
+                        },
+                        "payment_profile": {
+                            "id": 1224559,
+                            "holder_name": "SALDO INSUFICIENTE",
+                            "registry_code": null,
+                            "bank_branch": null,
+                            "bank_account": null,
+                            "card_expiration": "2030-12-31T23:59:59.000-03:00",
+                            "allow_as_fallback": true,
+                            "card_number_first_six": "453213",
+                            "card_number_last_four": "9267",
+                            "renewed_card": {
+                                "card_number_last_four": null,
+                                "card_expiration": null
+                            },
+                            "card_renewed_at": null,
+                            "token": "176565d9-ae34-4e7b-a890-786be797a27d",
+                            "created_at": "2023-06-06T12:46:59.000-03:00",
+                            "payment_company": {
+                                "id": 13,
+                                "name": "Visa",
+                                "code": "visa"
+                            }
+                        }
+                    },
+                    "payment_method": {
+                        "id": 6182,
+                        "public_name": "Cartão de crédito",
+                        "name": "Cartão de crédito",
+                        "code": "credit_card",
+                        "type": "PaymentMethod::CreditCard"
                     }
                 }
             ],
@@ -641,14 +706,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -663,14 +728,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -693,8 +758,8 @@
                     "print_url": null,
                     "payment_method": {
                         "id": 6556,
-                        "public_name": "D�bito em conta",
-                        "name": "D�bito em Conta (Todos os Bancos)",
+                        "public_name": "Dï¿½bito em conta",
+                        "name": "Dï¿½bito em Conta (Todos os Bancos)",
                         "code": "bank_debit",
                         "type": "PaymentMethod::BankDebit"
                     }
@@ -784,14 +849,14 @@
                     },
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Ades�o",
+                        "name": "Taxa de Adesï¿½o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Ades�o",
+                            "name": "Taxa de Adesï¿½o",
                             "code": null
                         }
                     },
@@ -806,14 +871,14 @@
                     "pricing_schema": null,
                     "product": {
                         "id": 169377,
-                        "name": "Taxa de Adesão",
+                        "name": "Taxa de AdesÃ£o",
                         "code": null
                     },
                     "product_item": {
                         "id": 799524,
                         "product": {
                             "id": 169377,
-                            "name": "Taxa de Adesão",
+                            "name": "Taxa de AdesÃ£o",
                             "code": null
                         }
                     },
@@ -839,7 +904,7 @@
                         "public_name": "Boleto Bancario",
                         "name": "Boleto Bancario",
                         "code": "bank_slip",
-                        "type": "PaymentMethod::BankSlip"
+                        "type": null
                     }
                 }
             ],

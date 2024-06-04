@@ -126,7 +126,7 @@ public class AplicarDescontoAssinaturaVindiUCaseTest {
         Log log = new Log();
 
         EfetuarReducaoAssinaturaUseCase.ParametroProcesso parametroProcesso = new EfetuarReducaoAssinaturaUseCase.ParametroProcesso();
-        Decimal creditoInicial = 500;
+        Decimal creditoInicial = 2000;
         parametroProcesso.credito = creditoInicial;
         parametroProcesso.diariasContratadas = 2;
         parametroProcesso.diariasAlteradas = 1;
