@@ -56,7 +56,7 @@ Verifica o perfil do usuário.</description>
         <locationX>182</locationX>
         <locationY>539</locationY>
         <defaultConnector>
-            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
+            <targetReference>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não parceiro</defaultConnectorLabel>
         <rules>
@@ -66,7 +66,7 @@ Verifica o perfil do usuário.</description>
                 <leftValueReference>$Record.Owner.Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Parceiro de negócio</stringValue>
+                    <stringValue>Parceiros de Negócios</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -75,7 +75,12 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>09/05/2024 - Leonardo Barão
+    <description>05/06/2024 - Heitor Bresola
+Adicionado o subflow &apos;Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta&apos;.
+Ajustado o nome do perfil na decisão &apos;Verica Usuário&apos;.
+
+
+09/05/2024 - Leonardo Barão
 Retirada da decisão de atualizar data inicial da cotação relacionada a oportunidade.
 
 06/03-2024 - Heitor Bresola
@@ -133,7 +138,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <locationX>50</locationX>
         <locationY>647</locationY>
         <connector>
-            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
+            <targetReference>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</targetReference>
         </connector>
         <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
@@ -180,7 +185,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</name>
         <label>Oportunidade - Subflow - Perda automática de oportunidades em aberto</label>
         <locationX>182</locationX>
-        <locationY>947</locationY>
+        <locationY>1055</locationY>
         <flowName>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</flowName>
         <inputAssignments>
             <name>Record</name>
@@ -193,7 +198,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</name>
         <label>Oportunidade - Subflow - Remover Hífen da Oportunidade</label>
         <locationX>182</locationX>
-        <locationY>839</locationY>
+        <locationY>947</locationY>
         <connector>
             <targetReference>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</targetReference>
         </connector>
@@ -208,6 +213,22 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
             <name>Nome_da_oportunidade</name>
             <value>
                 <elementReference>$Record.Name</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</name>
+        <label>Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta</label>
+        <locationX>182</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Oportunidade_Subflow_Remover_Hifen_da_Oportunidade</targetReference>
+        </connector>
+        <flowName>OportunidadeSubflowAtualizacaoOrigensPrimeiraUltimaConversaoConta</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
