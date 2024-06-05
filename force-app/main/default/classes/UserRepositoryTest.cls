@@ -94,4 +94,13 @@ public class UserRepositoryTest {
 
         Assert.isNotNull(userAutoProc, 'Deve retornar um usuário de processo automático');
     }
+
+    @isTest
+    public static void deveObterUsuariosAtivosPorDivisaoInvalidaTest() {
+        Test.startTest();
+        List<User> users = new UserRepository().obterUsuariosAtivosPorDivisao('Invalid');
+        Test.stopTest();
+
+        Assert.isTrue(users.isEmpty());
+    }
 }

@@ -37,4 +37,8 @@ public class UserRepository extends AbstractRepository{
     public User obterUsuarioProcessoAutomatico() {
         return [SELECT Id FROM User WHERE Alias = 'autoproc' LIMIT 1];
     }
+
+    public List<User> obterUsuariosAtivosPorDivisao(String divisao) {
+        return [SELECT Id, Name FROM User WHERE IsActive = true AND Division =: divisao];
+    }
 }

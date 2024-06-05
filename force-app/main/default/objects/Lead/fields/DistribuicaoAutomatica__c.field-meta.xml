@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DistribuicaoAutomatica__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>20/05/2024 - Leonardo Barão
+
+Campo utilizado para realizar distribuição automática de Leads por critério de eficiência (DistribuirLeadsAutomaticoUseCase).</description>
+    <externalId>false</externalId>
+    <label>Distribuição automática</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
