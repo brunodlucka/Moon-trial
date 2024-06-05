@@ -1,77 +1,67 @@
 public class CalculadoraAntecipacaoDeParcelasUseCase {
-    private AccountRepository repositorioDeConta;
-    private ObterItensDeProdutoPorAssinaturaCallout obterItensDeProdutoPorAssinaturaCallout;
+    Id contaId;
+    Log log;
+    
+    AccountRepository accountRepo;
+    ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
 
-    public CalculadoraAntecipacaoDeParcelasUseCase (
-        AccountRepository repositorioDeConta,
-        ObterItensDeProdutoPorAssinaturaCallout obterItensDeProdutoPorAssinaturaCallout
-    ) {
-        this.repositorioDeConta = repositorioDeConta;
-        this.obterItensDeProdutoPorAssinaturaCallout = obterItensDeProdutoPorAssinaturaCallout;
+    public CalculadoraAntecipacaoDeParcelasUseCase(Log log, Id contaId) {
+        this.contaId = contaId;
+        this.accountRepo = new AccountRepository();
+        this.log = log;
+        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
     }
 
-    private String obterIdDaAssinaturaVindi (Id idDaConta) {
-        Account conta = repositorioDeConta.obterPorId(idDaConta);
+    private String obterIdDaAssinaturaVindi() {
+        Account conta = this.accountRepo.obterPorId(this.contaId);
 
         if (conta == null) {
-            throw new CalculadoraAntecipacaoDeParcelasException('Não foi possível encontrar a conta `' + idDaConta + '`.');
+            throw new CalculadoraAntecipacaoDeParcelasException('Não foi possível encontrar a conta `' + this.contaId + '`.');
         }
 
         String idDaAssinaturaVindi = conta.Id_Assinatura_Vindi__c;
 
         if (idDaAssinaturaVindi == null) {
-            throw new CalculadoraAntecipacaoDeParcelasException('O ID de assinatura Vindi da conta `' + idDaConta + '` está nulo.');
+            throw new CalculadoraAntecipacaoDeParcelasException('O ID de assinatura Vindi da conta `' + this.contaId + '` está nulo.');
         }
 
         return idDaAssinaturaVindi;
     }
 
-    private List<ItemDeProduto> obterItensDeProduto (String idDaAssinaturaVindi) {
-        ObterItensDeProdutoPorAssinaturaResponse resposta = obterItensDeProdutoPorAssinaturaCallout.obterPorAssinatura(idDaAssinaturaVindi);
+    private List<ProdutoAssinaturaVindiCallout.ProductItem> obterItensDeProduto(String idDaAssinaturaVindi) {
+        ProdutoAssinaturaVindiCallout.ProductItemsResponse resposta = this.produtoAssinaturaVindiCallout.obterPorAssinatura(idDaAssinaturaVindi);
 
         return resposta.obterItensDeProduto();
     }
 
-    public CalculadoraAntecipacaoDeParcelasOutput executar (
-        Id idDaConta,
-        Integer quantidadeDeParcelas
-    ) {
-        String idDaAssinaturaVindi = obterIdDaAssinaturaVindi(idDaConta);
-
-        List<ItemDeProduto> itensDeProduto = obterItensDeProduto(idDaAssinaturaVindi);
-
-        CalculadoraDeAntecipacaoDeParcelas calculadora = new CalculadoraDeAntecipacaoDeParcelas(
-            itensDeProduto,
-            quantidadeDeParcelas
-        );
-
-        Decimal valorTotalDaProximaParcela = calculadora.calcularValorTotalDaProximaParcela();
-        Decimal valorTotalDaAntecipacao = calculadora.calcularValorTotalDaAntecipacao();
-
+    public CalculadoraAntecipacaoDeParcelasOutput executar() {
         CalculadoraAntecipacaoDeParcelasOutput saida = new CalculadoraAntecipacaoDeParcelasOutput();
 
-        saida.definirValorTotalDaProximaParcela(valorTotalDaProximaParcela);
-        saida.definirValorTotalDaAntecipacao(valorTotalDaAntecipacao);
+        try {
+            String idDaAssinaturaVindi = obterIdDaAssinaturaVindi();
+            List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto = obterItensDeProduto(idDaAssinaturaVindi);
+            CalculadoraDeAntecipacaoDeParcelas calculadora = new CalculadoraDeAntecipacaoDeParcelas(itensDeProduto);
+    
+            saida.definirValorTotalDaProximaParcela(calculadora.calcularValorTotalDaProximaParcela());
+        } catch (Exception ex) {
+            System.debug('Exception CalculadoraAntecipacaoDeParcelasUseCase: ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
+            throw ex;
+        }
 
         return saida;
     }
     
     private class CalculadoraDeAntecipacaoDeParcelas {
-        private List<ItemDeProduto> itensDeProduto;
-        private Integer quantidadeDeParcelasParaAntecipar;
+        private List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto;
 
-        CalculadoraDeAntecipacaoDeParcelas (
-            List<ItemDeProduto> itensDeProduto,
-            Integer quantidadeDeParcelasParaAntecipar
-        ) {
-           this.itensDeProduto = itensDeProduto; 
-           this.quantidadeDeParcelasParaAntecipar = quantidadeDeParcelasParaAntecipar;
+        public CalculadoraDeAntecipacaoDeParcelas(List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto) {
+           this.itensDeProduto = itensDeProduto;
         }
 
-        private Decimal calcularValorTotalDaProximaParcela () {
+        private Decimal calcularValorTotalDaProximaParcela() {
             Decimal valorTotalDaProximaParcela = 0.0;
     
-            for (ItemDeProduto itemDeProduto : itensDeProduto) {
+            for (ProdutoAssinaturaVindiCallout.ProductItem itemDeProduto : itensDeProduto) {
                 if (itemDeProduto.obterQuantidadeDeParcelasRestantes() > 0) {
                     valorTotalDaProximaParcela += itemDeProduto.obterValorDaParcela();
                 }
@@ -79,53 +69,17 @@ public class CalculadoraAntecipacaoDeParcelasUseCase {
     
             return valorTotalDaProximaParcela;
         }
-
-        private Decimal calcularValorTotalDaAntecipacao () {
-            Decimal valorTotalDasParcelas = 0.0;
-    
-            for (ItemDeProduto itemDeProduto : itensDeProduto) {
-                Integer quantidadeDeParcelasRestantes = itemDeProduto.obterQuantidadeDeParcelasRestantes();
-    
-                for (Integer parcelaAtual = 0; parcelaAtual < quantidadeDeParcelasRestantes && parcelaAtual < quantidadeDeParcelasParaAntecipar; parcelaAtual++) {
-                    valorTotalDasParcelas += itemDeProduto.obterValorDaParcela();
-                }
-            }
-    
-            return valorTotalDasParcelas;
-        }
-    }
-
-    public interface ObterItensDeProdutoPorAssinaturaCallout {
-        ObterItensDeProdutoPorAssinaturaResponse obterPorAssinatura(String idDaAssinaturaVindi);
-    }
-
-    public interface ObterItensDeProdutoPorAssinaturaResponse {
-        List<ItemDeProduto> obterItensDeProduto();
-    }
-
-    public interface ItemDeProduto {
-        Decimal obterValorDaParcela();
-        Integer obterQuantidadeDeParcelasRestantes();
     }
 
     public class CalculadoraAntecipacaoDeParcelasOutput {
         private Decimal valorTotalDaProximaParcela;
-        private Decimal valorTotalDaAntecipacao;
 
-        private void definirValorTotalDaProximaParcela (Decimal valorTotalDaProximaParcela) {
+        private void definirValorTotalDaProximaParcela(Decimal valorTotalDaProximaParcela) {
             this.valorTotalDaProximaParcela = valorTotalDaProximaParcela;
         }
 
-        private void definirValorTotalDaAntecipacao (Decimal valorTotalDaAntecipacao) {
-            this.valorTotalDaAntecipacao = valorTotalDaAntecipacao;
-        }
-
-        public Decimal obterValorTotalDaProximaParcela () {
+        public Decimal obterValorTotalDaProximaParcela() {
             return this.valorTotalDaProximaParcela;
-        }
-
-        public Decimal obterValorTotalDaAntecipacao () {
-            return this.valorTotalDaAntecipacao;
         }
     }
 

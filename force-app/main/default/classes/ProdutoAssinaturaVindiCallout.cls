@@ -4,11 +4,7 @@
  * @Data: 20/12/2021
  */
 
-public class ProdutoAssinaturaVindiCallout extends BaseCallOut
-    implements
-        CalculadoraAntecipacaoDeParcelasUseCase.ObterItensDeProdutoPorAssinaturaCallout, 
-        QuantMaxAntecipacaoParcelasUseCase.ObterItensDeProdutoPorAssinaturaCallout {
-
+public class ProdutoAssinaturaVindiCallout extends BaseCallOut {
     Log log;
 
     public ProdutoAssinaturaVindiCallout(Log log) {
@@ -20,7 +16,6 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
     }
 
     public ProductItemResponse obterPorItemDaAssinatura(String idItemAssinatura) {
-
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
             .setCustomSettings('ConsultaItemAssinaturaVindi')
@@ -33,7 +28,6 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
     }
 
     public ProductItemResponse atualizarQuantidadeProduto(ProductItemBase productItem) {
-
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
           .setCustomSettings('AtualizarProdutoNaAssinaturaVindi')
@@ -48,7 +42,6 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
     }
 
     public ProductItemResponse adicionarProdutoNaAssinatura(ProductItem productItem) {
-
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder
           .setCustomSettings('AdicionarProdutoNaAssinaturaVindi')
@@ -125,10 +118,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
         public PricingSchema pricing_schema { get; set; }
     }
 
-    public class ProductItem extends ProductItemBase
-        implements CalculadoraAntecipacaoDeParcelasUseCase.ItemDeProduto,
-            QuantMaxAntecipacaoParcelasUseCase.ItemDeProduto {
-
+    public class ProductItem extends ProductItemBase {
         public Integer product_id { get; set; }
         public Integer subscription_id { get; set; }
         public Integer cycles { get; set; }
@@ -137,19 +127,19 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
         public List<Discount> discounts { get; set; }   
         public PricingSchema pricing_schema { get; set; }
 
-        public Integer obterQuantidadeDeParcelasRestantes () {
+        public Integer obterQuantidadeDeParcelasRestantes() {
             return cycles - uses;
         }
 
-        public Integer obterUsos () {
+        public Integer obterUsos() {
             return uses;
         }
 
-        public Integer obterCiclos () {
+        public Integer obterCiclos() {
             return cycles;
         }
 
-        public Decimal obterValorDaParcela () {
+        public Decimal obterValorDaParcela() {
             Integer quantidade = obterQuantidade();
             Decimal precoUnitario = obterValorUnitario();
             Decimal descontos = obterValorTotalDeDescontos();
@@ -157,33 +147,31 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
             return quantidade * precoUnitario - descontos;
         }
 
-        public Integer obterQuantidade () {
+        public Integer obterQuantidade() {
             return quantity;
         }
 
-        public Decimal obterValorUnitario () {
+        public Decimal obterValorUnitario() {
             return pricing_schema.obterPreco();
         }
 
-        public Decimal obterValorTotalDeDescontos () {
+        public Decimal obterValorTotalDeDescontos() {
             Decimal valorTotalDeDescontos = 0.0;
 
             for (Discount desconto : discounts) {
-                valorTotalDeDescontos += desconto.obterValor();
+                valorTotalDeDescontos += desconto.discount_type == 'amount' ? desconto.obterValor() : 
+                                         desconto.obterValor() * obterValorUnitario() / 100 * obterQuantidade();
             }
 
             return valorTotalDeDescontos;
         }
-
         
-        public ProductItem converterDa (SBQQ__QuoteLine__c quoteLine, String assinaturaVindiId) {
-
+        public ProductItem converterDa(SBQQ__QuoteLine__c quoteLine, String assinaturaVindiId) {
             PricingSchema preco = new PricingSchema();
             Discount desconto = new Discount();
             List<Discount> listaDeDescontos = new List<Discount>();
 
-            verificarTermoDaAssinaturaPadrao(quoteLine);
-            cycles = (Integer)quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            cycles = (Integer)quoteLine.CiclosDePagamento__c;
             quantity = (Integer)quoteLine.SBQQ__Quantity__c;
             product_id = Integer.valueOf(quoteLine.SBQQ__Product__r.IdVindi__c);
             subscription_id = Integer.valueOf(assinaturaVindiId);
@@ -196,7 +184,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
             //Campos do desconto:
             if(quoteLine.SBQQ__TotalDiscountAmount__c !=null) {
               desconto.amount = calcularDesconto(quoteLine);
-              desconto.cycles = (Integer) quoteLine.SBQQ__DefaultSubscriptionTerm__c ;
+              desconto.cycles = (Integer) quoteLine.CiclosDePagamento__c ;
               desconto.discount_type ='amount';
               listaDeDescontos.add(desconto);
 
@@ -207,20 +195,14 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
           return  this;
         }
 
-        public void verificarTermoDaAssinaturaPadrao(SBQQ__QuoteLine__c quoteLine) {
-            if(quoteLine.SBQQ__DefaultSubscriptionTerm__c == null) {
-                quoteLine.SBQQ__DefaultSubscriptionTerm__c = 1;
-            }
-        }
-
         public Decimal calcularPrecoDoProduto(SBQQ__QuoteLine__c quoteLine) {
-            Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c);
+            Decimal calcularPreco = (Decimal) (quoteLine.SBQQ__ListPrice__c / quoteLine.CiclosDePagamento__c);
 
             return calcularPreco.setScale(2);
         }
 
         public Decimal calcularDesconto(SBQQ__QuoteLine__c quoteLine) {
-            Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.SBQQ__DefaultSubscriptionTerm__c;
+            Decimal calcularDesconto = (Decimal) quoteLine.SBQQ__TotalDiscountAmount__c / quoteLine.CiclosDePagamento__c;
 
             return calcularDesconto.setScale(2);
         }
@@ -230,7 +212,7 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
         public Decimal price { get; set; }
         public String schema_type { get; set; }
 
-        private Decimal obterPreco () {
+        private Decimal obterPreco() {
             return price;
         }
     }
@@ -242,14 +224,12 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
             return product_item != null;
         }
 
-        public ProductItem obterItemDoProduto () {
+        public ProductItem obterItemDoProduto() {
             return product_item;
         }
     }
 
-    public class ProductItemsResponse
-        implements CalculadoraAntecipacaoDeParcelasUseCase.ObterItensDeProdutoPorAssinaturaResponse,
-            QuantMaxAntecipacaoParcelasUseCase.ObterItensDeProdutoPorAssinaturaResponse {
+    public class ProductItemsResponse {
 
         public List<ProductItem> product_items {get; set;}
 
@@ -261,10 +241,11 @@ public class ProdutoAssinaturaVindiCallout extends BaseCallOut
     public class Discount {
         public String discount_type { get; set; }
         public Decimal amount { get; set; }
+        public Decimal percentage { get; set; }
         public Integer cycles { get; set; }
 
-        public Decimal obterValor () {
-            return amount;
+        public Decimal obterValor() {
+            return amount ?? percentage;
         }
     }
 

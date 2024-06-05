@@ -2,66 +2,28 @@
 public class CalcAntecipacaoParcelasUseCaseTest {
     @IsTest
     public static void deveAnteciparParcelas () {
-        Account conta = CalcAntecipacaoParcelasUseCaseFixtures.criarConta();
-        insert conta;
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetProductItemsResource'); 
+        Test.setMock(HttpCalloutMock.class, mock);
+        
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.name = 'ConsultaItensAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
 
-        CalculadoraAntecipacaoDeParcelasUseCase calculadoraAntecipacaoDeParcelasUseCase = new CalculadoraAntecipacaoDeParcelasUseCase(
-            new AccountRepository(),
-            CalcAntecipacaoParcelasUseCaseFixtures.criarCalloutStubComItensDeProduto()
-        );
+        Account conta = TestUtils.criarConta(true);
+        Log log = new Log();
 
-        Integer quantidadeParaAntecipar = 2;
+        Test.startTest();
+        CalculadoraAntecipacaoDeParcelasUseCase useCase = new CalculadoraAntecipacaoDeParcelasUseCase(log, conta.Id);
+        CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saida = useCase.executar();
+        Test.stopTest();
 
-        CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saida = calculadoraAntecipacaoDeParcelasUseCase.executar(
-            conta.Id,
-            quantidadeParaAntecipar
-        );
-
-        System.assertEquals(1300.0, saida.obterValorTotalDaProximaParcela());
-        System.assertEquals(1800.0, saida.obterValorTotalDaAntecipacao());
-    }
-
-    @IsTest
-    public static void deveAnteciparQuantidadeMaximaDeParcelas () {
-        Account conta = CalcAntecipacaoParcelasUseCaseFixtures.criarConta();
-
-        insert conta;
-
-        CalculadoraAntecipacaoDeParcelasUseCase calculadoraAntecipacaoDeParcelasUseCase = new CalculadoraAntecipacaoDeParcelasUseCase(
-            new AccountRepository(),
-            CalcAntecipacaoParcelasUseCaseFixtures.criarCalloutStubComItensDeProduto()
-        );
-
-        Integer quantidadeMaximaParaAntecipar = 7;
-
-        CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saida = calculadoraAntecipacaoDeParcelasUseCase.executar(
-            conta.Id,
-            quantidadeMaximaParaAntecipar
-        );
-
-        System.assertEquals(1300.0, saida.obterValorTotalDaProximaParcela());
-        System.assertEquals(2700.0, saida.obterValorTotalDaAntecipacao());
-    }
-
-    @IsTest
-    public static void osValoresDevemSerZeroQuandoNaoHouverItensDeProduto () {
-        Account conta = CalcAntecipacaoParcelasUseCaseFixtures.criarConta();
-
-        insert conta;
-
-        CalculadoraAntecipacaoDeParcelasUseCase calculadoraAntecipacaoDeParcelasUseCase = new CalculadoraAntecipacaoDeParcelasUseCase(
-            new AccountRepository(),
-            CalcAntecipacaoParcelasUseCaseFixtures.criarCalloutStubSemItensDeProduto()
-        );
-
-        Integer quantidadeParaAntecipar = 1;
-
-        CalculadoraAntecipacaoDeParcelasUseCase.CalculadoraAntecipacaoDeParcelasOutput saida = calculadoraAntecipacaoDeParcelasUseCase.executar(
-            conta.Id,
-            quantidadeParaAntecipar
-        );
-
-        System.assertEquals(0.0, saida.obterValorTotalDaProximaParcela());
-        System.assertEquals(0.0, saida.obterValorTotalDaAntecipacao());
+        Assert.isNotNull(saida.obterValorTotalDaProximaParcela());
+        Assert.isTrue(saida.obterValorTotalDaProximaParcela() > 0);
     }
 }

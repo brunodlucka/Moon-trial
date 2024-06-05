@@ -1,42 +1,43 @@
 public class QuantMaxAntecipacaoParcelasUseCase {
-    private AccountRepository repositorioDeConta;
-    private ObterItensDeProdutoPorAssinaturaCallout obterItensDeProdutoPorAssinaturaCallout;
+    Id contaId;
+    AccountRepository accountRepo;
+    ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    Log log;
 
-    public QuantMaxAntecipacaoParcelasUseCase (
-        AccountRepository repositorioDeConta,
-        ObterItensDeProdutoPorAssinaturaCallout obterItensDeProdutoPorAssinaturaCallout
-    ) {
-        this.repositorioDeConta = repositorioDeConta;
-        this.obterItensDeProdutoPorAssinaturaCallout = obterItensDeProdutoPorAssinaturaCallout;
+    public QuantMaxAntecipacaoParcelasUseCase(Id contaId) {
+        this.contaId = contaId;
+        this.accountRepo = new AccountRepository();
+        this.log = new Log();
+        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
     }
 
-    private String obterIdDaAssinaturaVindi (Id idDaConta) {
-        Account conta = repositorioDeConta.obterPorId(idDaConta);
+    private String obterIdDaAssinaturaVindi() {
+        Account conta = this.accountRepo.obterPorId(this.contaId);
 
         if (conta == null) {
-            throw new QuantMaxAntecipacaoParcelasException('Não foi possível encontrar a conta `' + idDaConta + '`.');
+            throw new QuantMaxAntecipacaoParcelasException('Não foi possível encontrar a conta `' + this.contaId + '`.');
         }
 
         String idDaAssinaturaVindi = conta.Id_Assinatura_Vindi__c;
 
         if (idDaAssinaturaVindi == null) {
-            throw new QuantMaxAntecipacaoParcelasException('O ID de assinatura Vindi da conta `' + idDaConta + '` está nulo.');
+            throw new QuantMaxAntecipacaoParcelasException('O ID de assinatura Vindi da conta `' + this.contaId + '` está nulo.');
         }
 
         return idDaAssinaturaVindi;
     }
 
-    private List<ItemDeProduto> obterItensDeProduto (String idDaAssinaturaVindi) {
-        ObterItensDeProdutoPorAssinaturaResponse resposta = obterItensDeProdutoPorAssinaturaCallout.obterPorAssinatura(idDaAssinaturaVindi);
+    private List<ProdutoAssinaturaVindiCallout.ProductItem> obterItensDeProduto(String idDaAssinaturaVindi) {
+        ProdutoAssinaturaVindiCallout.ProductItemsResponse resposta = this.produtoAssinaturaVindiCallout.obterPorAssinatura(idDaAssinaturaVindi);
 
-        return resposta.obterItensDeProduto();
+        return resposta.obterItensDeProduto() == null ? new List<ProdutoAssinaturaVindiCallout.ProductItem>() : resposta.obterItensDeProduto();
     }
 
         
-    private Integer obterQuantidadeMaximaDeAntecipacao (List<ItemDeProduto> itensDeProduto) {
+    private Integer obterQuantidadeMaximaDeAntecipacao(List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto) {
         Integer quantidadeMaximaDeAntecipacao = 0;
 
-        for (ItemDeProduto itemDeProduto : itensDeProduto) {
+        for (ProdutoAssinaturaVindiCallout.ProductItem itemDeProduto : itensDeProduto) {
             Integer quantidadeDeParcelasRestantes = itemDeProduto.obterQuantidadeDeParcelasRestantes();
 
             if (quantidadeDeParcelasRestantes > quantidadeMaximaDeAntecipacao) {
@@ -47,24 +48,21 @@ public class QuantMaxAntecipacaoParcelasUseCase {
         return quantidadeMaximaDeAntecipacao;
     }
 
-    public Integer executar (Id idDaConta) {
-        String idDaAssinaturaVindi = obterIdDaAssinaturaVindi(idDaConta);
+    public Integer executar() {
+        List<ProdutoAssinaturaVindiCallout.ProductItem> itensDeProduto = new List<ProdutoAssinaturaVindiCallout.ProductItem>();
 
-        List<ItemDeProduto> itensDeProduto = obterItensDeProduto(idDaAssinaturaVindi);
+        try {
+            String idDaAssinaturaVindi = obterIdDaAssinaturaVindi();
+            itensDeProduto = obterItensDeProduto(idDaAssinaturaVindi);
+        } catch (Exception ex) {
+            System.debug('Exception QuantMaxAntecipacaoParcelasUseCase: ' + 'Message: ' + ex.getMessage() + ' -> Stack:' + ex.getStackTraceString());
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            this.log.setContaId(this.contaId);
+            this.log.salvar();
+        }
 
         return obterQuantidadeMaximaDeAntecipacao(itensDeProduto);
-    }
-
-    public interface ObterItensDeProdutoPorAssinaturaCallout {
-        ObterItensDeProdutoPorAssinaturaResponse obterPorAssinatura(String idDaAssinaturaVindi);
-    }
-
-    public interface ObterItensDeProdutoPorAssinaturaResponse {
-        List<ItemDeProduto> obterItensDeProduto();
-    }
-
-    public interface ItemDeProduto {
-        Integer obterQuantidadeDeParcelasRestantes();
     }
 
     class QuantMaxAntecipacaoParcelasException extends Exception {}

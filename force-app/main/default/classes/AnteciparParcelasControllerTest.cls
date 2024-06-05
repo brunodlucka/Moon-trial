@@ -11,8 +11,8 @@ public class AnteciparParcelasControllerTest {
 
         AnteciparParcelasController.AnteciparParcelasInput entrada = new AnteciparParcelasController.AnteciparParcelasInput();
 
-        entrada.definirIdDaAssinaturaVindi('146810');
-        entrada.definirQuantidadeDeParcelas(2);
+        entrada.idDaAssinaturaVindi = '146810';
+        entrada.quantidadeDeParcelas = 2;
 
         List<AnteciparParcelasController.AnteciparParcelasInput> entradas = new List<AnteciparParcelasController.AnteciparParcelasInput> {
             entrada

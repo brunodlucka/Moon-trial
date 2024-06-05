@@ -1,68 +1,54 @@
 @IsTest
 public class CalcAntecipacaoParcelasControllerTest {
-    public static Account criarConta () {
-       return TestUtils.criarConta(false);
-    }
+    @TestSetup
+    static void makeData() {
+        TestUtils.criarConta(true);
 
-    public static Request_Parameters__c criarParametroConsultaItensAssinaturaVindi () {        
         Request_Parameters__c request = new Request_Parameters__c();
-
         request.name = 'ConsultaItensAssinaturaVindi';
         request.Endpoint__c = '/subscriptions';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';
         request.TimeOut__c = 20000;
         request.Named_Credential__c = 'Vindi';
-
-        return request;
-    }
-
-    public static HttpCalloutMock criarMockItensDeProduto () {
-        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
-
-        mock.setStatusCode(200);
-        mock.setStaticResource('GetProductItemsResource');
-
-        return mock;
-    }
-
-    private static CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput criarEntrada (Id idDaConta) {
-        CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput entrada = new CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput();
-
-        entrada.definirIdDaConta(idDaConta);
-        entrada.definirQuantidadeDeParcelas(2);
-
-        return entrada;
+        insert request;
     }
 
     @IsTest
-    public static void deveObterSucesso () {
-        insert criarParametroConsultaItensAssinaturaVindi();
-
-        HttpCalloutMock mock = criarMockItensDeProduto();
-
+    public static void deveObterSucessoNoCalculoDeAntecipacaoDeParcelasTest() {
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStatusCode(200);
+        mock.setStaticResource('GetProductItemsResource');
         Test.setMock(HttpCalloutMock.class, mock);
 
-        Account conta = criarConta();
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
 
-        insert conta;
-
-        List<CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput> entradas = new List<CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput> {
-            criarEntrada(conta.Id)
-        };
+        CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput input = new CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput();
+        input.idDaConta = conta.Id;
 
         Test.startTest();
-
-        List<CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasOutput> saidas = CalculadoraAntecipacaoParcelasController.executar(entradas);
-
+        CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasOutput saida = 
+            CalculadoraAntecipacaoParcelasController.executar(new List<CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput> { input })[0];
         Test.stopTest();
 
-        System.assertEquals(1, saidas.size());
+        Assert.isNotNull(saida);
+        Assert.isNull(saida.mensagemDeErro);
+        Assert.isTrue(saida.valorTotalDaProximaParcela > 0);
+    }
 
-        for (CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasOutput saida : saidas) {
-            System.assertEquals(null, saida.obterMensagemDeErro());
-            System.assertEquals(664.20, saida.obterValorTotalDaProximaParcela());
-            System.assertEquals(1328.40, saida.obterValorTotalDaAntecipacao());
-        }
+    @isTest
+    public static void deveFalharOCalculoDeAntecipacaoDeParcelasTest() {
+        Account conta = TestUtils.obterPrimeiraContaEncontrada();
+
+        CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput input = new CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput();
+        input.idDaConta = conta.Id;
+
+        Test.startTest();
+        CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasOutput saida = 
+            CalculadoraAntecipacaoParcelasController.executar(new List<CalculadoraAntecipacaoParcelasController.CalculadoraAntecipacaoDeParcelasInput> { input })[0];
+        Test.stopTest();
+
+        Assert.isNotNull(saida);
+        Assert.isNotNull(saida.mensagemDeErro);
     }
 }

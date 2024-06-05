@@ -1,57 +1,24 @@
 public class AnteciparParcelasController {
     @InvocableMethod(label='Antecipar parcelas' description='Antecipar parcelas na Vindi')
-    public static List<AnteciparParcelasOutput> executar (List<AnteciparParcelasInput> entradas) {
-        AnteciparParcelasUseCase anteciparParcelasUseCase = new AnteciparParcelasUseCase(
-            new AssinaturaVindiCallout(),
-            new FaturaVindiCallout()
-        );
+    public static List<AnteciparParcelasOutput> executar(List<AnteciparParcelasInput> entradas) {
+        AnteciparParcelasOutput saida = new AnteciparParcelasOutput();
+        AnteciparParcelasInput entrada = entradas.get(0);
 
-        List<AnteciparParcelasOutput> saidas = new List<AnteciparParcelasOutput>();
+        AnteciparParcelasUseCase useCase = new AnteciparParcelasUseCase(entrada.contaId, entrada.idDaAssinaturaVindi, entrada.quantidadeDeParcelas);
+        saida.definirSucesso(useCase.executar());
 
-        for (AnteciparParcelasInput entrada : entradas) {
-            AnteciparParcelasOutput saida = new AnteciparParcelasOutput();
-
-            try {
-                anteciparParcelasUseCase.executar(
-                    entrada.obterIdDaAssinaturaVindi(),
-                    entrada.obterQuantidadeDeParcelas()
-                );
-
-                saida.definirSucesso(true);
-            } catch (Exception ex) {
-                saida.definirSucesso(false);
-            }            
-
-            saidas.add(saida);
-        }
-
-        anteciparParcelasUseCase.salvarLogs();
-
-        return saidas;
+        return new List<AnteciparParcelasOutput> { saida };
     }
 
     public class AnteciparParcelasInput {
+        @InvocableVariable(label='ID da conta' description='ID da conta relacionada' required=true)
+        public Id contaId;
+
         @InvocableVariable(label='ID da assinatura Vindi' description='ID da assinatura Vindi para antecipar parcelas' required=true)
         public String idDaAssinaturaVindi;
 
         @InvocableVariable(label='Quantidade de parcelas' description='Quantidade de parcelas a serem antecipadas na Vindi' required=true)
         public Integer quantidadeDeParcelas;
-
-        public String obterIdDaAssinaturaVindi () {
-            return idDaAssinaturaVindi;
-        }
-
-        public Integer obterQuantidadeDeParcelas () {
-            return quantidadeDeParcelas;
-        }
-
-        public void definirIdDaAssinaturaVindi (String idDaAssinaturaVindi) {
-            this.idDaAssinaturaVindi = idDaAssinaturaVindi;
-        }
-
-        public void definirQuantidadeDeParcelas (Integer quantidadeDeParcelas) {
-            this.quantidadeDeParcelas = quantidadeDeParcelas;
-        }
     }
 
     public class AnteciparParcelasOutput {
