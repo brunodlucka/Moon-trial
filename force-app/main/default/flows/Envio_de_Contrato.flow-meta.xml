@@ -1,9 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>decisaoEnviarPDFContrato</name>
+        <label>Enviar PDF do contrato?</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoEnviarPDFContrato</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adesão</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adição de Diárias</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>criarEnviarPDFContrato</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description>Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e envio por email ao cliente.</description>
-    <interviewLabel>Envio de Contrato {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Contrato - Subflow - Envio de Contrato PDF</label>
+    <environments>Default</environments>
+    <interviewLabel>Contrato Filho - Subflow - Envio de PDF do Contrato {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contrato Filho - Subflow - Envio de PDF do contrato</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -13,7 +43,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -24,9 +54,9 @@
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
-        <name>Gerar_e_Enviar_Contrato_PDF</name>
-        <label>Gerar e Enviar Contrato PDF</label>
-        <locationX>609</locationX>
+        <name>criarEnviarPDFContrato</name>
+        <label>Enviar PDF do contrato</label>
+        <locationX>50</locationX>
         <locationY>242</locationY>
         <inputAssignments>
             <field>SDOC__Doclist__c</field>
@@ -43,7 +73,7 @@
         <inputAssignments>
             <field>SDOC__Oid__c</field>
             <value>
-                <elementReference>IdContratoFilho</elementReference>
+                <elementReference>Record.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -61,30 +91,21 @@
         <object>SDOC__SDJob__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
-    <runInMode>DefaultMode</runInMode>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>484</locationX>
-        <locationY>46</locationY>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Gerar_e_Enviar_Contrato_PDF</targetReference>
+            <targetReference>decisaoEnviarPDFContrato</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <variables>
-        <name>IdContratoFilho</name>
-        <dataType>String</dataType>
+        <name>Record</name>
+        <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>Name</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <value>
-            <stringValue>Contract</stringValue>
-        </value>
+        <objectType>Contract</objectType>
     </variables>
 </Flow>

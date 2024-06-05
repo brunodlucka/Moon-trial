@@ -1,14 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>53.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <decisions>
-        <name>Carregar_Regras_de_Trigger_s</name>
-        <label>Carregar Regras de Trigger&apos;s?</label>
-        <locationX>396</locationX>
-        <locationY>426</locationY>
+        <name>decisaoCriadoOuAtualizado</name>
+        <label>Criado ou atualizado?</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>criado_decisaoCriadoOuAtualizado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formulaRegistroCriado</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>subfluxoCriarContratoPai</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoFluxoHabilitado</name>
+        <label>Fluxo habilitado?</label>
+        <locationX>380</locationX>
+        <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>SIM</name>
+            <name>sim_decisaoFluxoHabilitado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
                 <leftValueReference>$Setup.TriggerFlow__c.Contrato_Flow__c</leftValueReference>
@@ -18,75 +40,9 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Criado_ou_Atualizado</targetReference>
+                <targetReference>decisaoCriadoOuAtualizado</targetReference>
             </connector>
-            <label>SIM</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Criado_ou_Atualizado</name>
-        <label>Criado ou Atualizado</label>
-        <locationX>397</locationX>
-        <locationY>574</locationY>
-        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
-        <rules>
-            <name>Criado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record__Prior.Id</leftValueReference>
-                <operator>NotEqualTo</operator>
-                <rightValue>
-                    <elementReference>$Record.Id</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Criar_Contrato_Pai</targetReference>
-            </connector>
-            <label>Criado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Oportunidade_Relacionada_Adesao_ou_Renovacao</name>
-        <label>Oportunidade Relacionada é Adesão ou Renovação?</label>
-        <locationX>710</locationX>
-        <locationY>789</locationY>
-        <defaultConnectorLabel>Padrão</defaultConnectorLabel>
-        <rules>
-            <name>Adesao</name>
-            <conditionLogic>or</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Adesão</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Adição de Diárias</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Gerar_e_Enviar_PDF_contrato</targetReference>
-            </connector>
-            <label>Adesao</label>
-        </rules>
-        <rules>
-            <name>Renovacao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Renovação</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>ObterRecordType</targetReference>
-            </connector>
-            <label>Renovacao</label>
+            <label>Sim</label>
         </rules>
     </decisions>
     <description>04/05/2022 - Iago Silva
@@ -95,13 +51,19 @@ Adicionado critério de adição de diárias para chamada do subfluxo de geraç�
 Fluxo disparado na ação de criação e atualização do Objeto Contrato(Standard).
 29-09-2021 - Iago Silva
 Incluído subflow para geração e envio do contrato.</description>
+    <environments>Default</environments>
     <formulas>
         <name>DiadeHoje</name>
         <dataType>Date</dataType>
         <expression>TODAY()</expression>
     </formulas>
-    <interviewLabel>Contract After Create Update {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Contrato - Flow - Depois Criar e Atualizar</label>
+    <formulas>
+        <name>formulaRegistroCriado</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Contrato Filho - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contrato Filho - Flow - Depois Criar e Atualizar</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -111,7 +73,7 @@ Incluído subflow para geração e envio do contrato.</description>
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -121,122 +83,11 @@ Incluído subflow para geração e envio do contrato.</description>
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>Obter_ID_Catalogo_de_Renovaco</name>
-        <label>Obter ID Catálogo de Renovação</label>
-        <locationX>1072</locationX>
-        <locationY>573</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Obter_Usuario_de_Integracao_Para_Renovacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Renovação</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Pricebook2</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>Obter_Usuario_de_Integracao_Para_Renovacao</name>
-        <label>Obter Usuario de Integracao Para Renovacao</label>
-        <locationX>1209</locationX>
-        <locationY>573</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Atualizar_Campo_de_RecordType_de_Renovacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>FirstName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Usuário</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>LastName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Integração</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>User</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>ObterRecordType</name>
-        <label>ObterRecordType</label>
-        <locationX>950</locationX>
-        <locationY>573</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Obter_ID_Catalogo_de_Renovaco</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>SobjectType</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Opportunity</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Renovacao</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>RecordType</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Atualizar_Campo_de_RecordType_de_Renovacao</name>
-        <label>Atualizar Campo de RecordType de Renovacao</label>
-        <locationX>1344</locationX>
-        <locationY>573</locationY>
-        <connector>
-            <targetReference>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</targetReference>
-        </connector>
-        <inputAssignments>
-            <field>SBQQ__RenewalOpportunityRecordTypeId__c</field>
-            <value>
-                <elementReference>ObterRecordType.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__RenewalOpportunityStage__c</field>
-            <value>
-                <stringValue>Em Renovação</stringValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__RenewalOwner__c</field>
-            <value>
-                <elementReference>Obter_Usuario_de_Integracao_Para_Renovacao.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__RenewalPricebookId__c</field>
-            <value>
-                <elementReference>Obter_ID_Catalogo_de_Renovaco.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
     <start>
-        <locationX>278</locationX>
-        <locationY>54</locationY>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Carregar_Regras_de_Trigger_s</targetReference>
+            <targetReference>decisaoFluxoHabilitado</targetReference>
         </connector>
         <object>Contract</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
@@ -244,10 +95,10 @@ Incluído subflow para geração e envio do contrato.</description>
     </start>
     <status>Active</status>
     <subflows>
-        <name>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</name>
-        <label>Contrato filho - Subflow - Atualizar datas de vencimento</label>
-        <locationX>1475</locationX>
-        <locationY>573</locationY>
+        <name>subfluxoAtualizarDatasVencimento</name>
+        <label>Atualizar datas de vencimento</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
         <flowName>Contrato_filho_Subflow_Atualizar_datas_de_vencimento</flowName>
         <inputAssignments>
             <name>Data_inicio_do_contrato_filho</name>
@@ -275,12 +126,28 @@ Incluído subflow para geração e envio do contrato.</description>
         </inputAssignments>
     </subflows>
     <subflows>
-        <name>Criar_Contrato_Pai</name>
-        <label>Criar Contrato Pai</label>
-        <locationX>634</locationX>
-        <locationY>573</locationY>
+        <name>subfluxoAtualizarInformacoesRenovacao</name>
+        <label>Atualizar informações de renovação</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
         <connector>
-            <targetReference>Oportunidade_Relacionada_Adesao_ou_Renovacao</targetReference>
+            <targetReference>subfluxoAtualizarDatasVencimento</targetReference>
+        </connector>
+        <flowName>ContratoFilhoSubflowAtualizacaoInformacoesRenovacao</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxoCriarContratoPai</name>
+        <label>Criar contrato pai</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>subfluxoEnviarPDFContrato</targetReference>
         </connector>
         <flowName>Criar_Contrato_Pai</flowName>
         <inputAssignments>
@@ -297,19 +164,34 @@ Incluído subflow para geração e envio do contrato.</description>
         </inputAssignments>
     </subflows>
     <subflows>
-        <description>Subflow resposável por gerar PDF do contrato e enviar ao e-mail do cliente.</description>
-        <name>Gerar_e_Enviar_PDF_contrato</name>
-        <label>Gerar e Enviar PDF contrato</label>
-        <locationX>813</locationX>
-        <locationY>573</locationY>
+        <name>subfluxoEnviarPDFContrato</name>
+        <label>Enviar PDF do contrato</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
         <connector>
-            <targetReference>ObterRecordType</targetReference>
+            <targetReference>subfluxoVincularOportunidade</targetReference>
         </connector>
         <flowName>Envio_de_Contrato</flowName>
         <inputAssignments>
-            <name>IdContratoFilho</name>
+            <name>Record</name>
             <value>
-                <elementReference>$Record.Id</elementReference>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>subfluxoVincularOportunidade</name>
+        <label>Vincular a oportunidade</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>subfluxoAtualizarInformacoesRenovacao</targetReference>
+        </connector>
+        <flowName>ContratoFilhoSubflowVinculacaoOportunidade</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
