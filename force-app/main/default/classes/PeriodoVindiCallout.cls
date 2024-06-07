@@ -89,6 +89,11 @@ public class PeriodoVindiCallout extends BaseCallOut {
 
             return currentToday >= start_at && currentToday <= end_at;
         }
+
+        public Boolean wasBilledInTheCurrentMonth() {
+            Date currentToday = CustomDate.today();
+            return billing_at.year() == currentToday.year() &&  billing_at.month() == currentToday.month();
+        }
     }
 
     public class UpdatePeriodCommand {
