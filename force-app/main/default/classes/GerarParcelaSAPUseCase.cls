@@ -77,9 +77,8 @@ public class GerarParcelaSAPUseCase {
             if(parcelas.size() == 0) return false; // garante que nenhuma foi encontrada.
 
             ParcelaSAPCallout.Parcela parcelaEncontrada = null;
-            if(parcelas.size() == 1) parcelaEncontrada = parcelas.get(0); // garante que a primeira é a encontrada
-
-            else { // garantir que pega a parcela quando for comprado mais de um produto no mesmo contrato
+           
+            
                 ParcelaSAPCallout.ItemParcela currentDocumentLine = parcela.DocumentLines.get(0);
                 for (ParcelaSAPCallout.Parcela invoice : parcelas) {
                     
@@ -94,7 +93,6 @@ public class GerarParcelaSAPUseCase {
                     }
                 }
 
-            }
 
             // se objeto for nulo quer dizer que nenhuma das parcelas encontradas corresponde a compra!
             if(parcelaEncontrada != null) {
