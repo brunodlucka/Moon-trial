@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<name>Flow</name>
+		<members>GerarParcelaSAPUseCase</members>
+		<members>GerarParcelaSAPUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>
 </Package>
