@@ -81,10 +81,20 @@ public class AtualizarDiaVencimentoVindiUseCase {
         private Boolean checarAgendamentoAlteracao(PeriodoVindiCallout.Period period, PeriodoVindiCallout.UpdatePeriodCommand command, Integer diaVencimento) {
             
             Datetime novaDataFimPeriodo = (Datetime)JSON.deserialize(command.end_at, Datetime.class);
+            Date today = CustomDate.today();
 
-            if(novaDataFimPeriodo <= CustomDate.today()) return true;
+            /**
+             * Se no mês atual não foi faturado, mas a mudança permite antecipar a criação do novo período para a próxima cobrança
+             * já no mês atual.
+             *  */ 
+            if(!period.wasBilledInTheCurrentMonth() 
+                && novaDataFimPeriodo > today
+                && novaDataFimPeriodo.addDays(1).date() < contratoPai.DataDoProvavelVencimento__c 
+                && contratoPai.DataDoProvavelVencimento__c.month() == today.month()) return false;
+
+            if(novaDataFimPeriodo <= today) return true;
             
-            return period.isCurrent() && period.billing_at.month() != CustomDate.today().month() && diaVencimento < period.billing_at.day();
+            return period.isCurrent() && period.billing_at.month() != today.month() && diaVencimento < period.billing_at.day();
            
 
         }
@@ -97,7 +107,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
 
             Datetime endAt = Datetime.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
         
-            if(endAt < period.end_at && CustomDate.today().month() == endAt.month()) {
+            if(endAt < period.end_at && CustomDate.today().month() == endAt.month() && period.wasBilledInTheCurrentMonth()) {
                 endAt = endAt.addMonths(1);
             }
 
