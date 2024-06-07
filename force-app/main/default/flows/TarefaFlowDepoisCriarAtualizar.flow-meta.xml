@@ -4,8 +4,11 @@
     <decisions>
         <name>decisao_CriadoAtualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>182</locationX>
+        <locationX>50</locationX>
         <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+        </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
             <name>Criado</name>
@@ -17,16 +20,13 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
-            <connector>
-                <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
-            </connector>
             <label>Criado</label>
         </rules>
     </decisions>
     <decisions>
         <name>decisao_FlowHabilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>380</locationX>
+        <locationX>248</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -75,7 +75,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>254</locationX>
+        <locationX>122</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_FlowHabilitado</targetReference>
@@ -88,7 +88,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     <subflows>
         <name>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</name>
         <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>539</locationY>
         <flowName>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</flowName>
         <inputAssignments>
