@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>61.0</apiVersion>
+    <apiVersion>60.0</apiVersion>
     <constants>
         <name>consIdExterno</name>
         <dataType>String</dataType>
@@ -9,32 +9,76 @@
         </value>
     </constants>
     <decisions>
-        <name>decisao_SurveyQuestionObtido</name>
-        <label>Survey question obtido?</label>
-        <locationX>182</locationX>
+        <name>decisao_CriadoOuAtualizado</name>
+        <label>Criado ou atualizado?</label>
+        <locationX>380</locationX>
         <locationY>431</locationY>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
-            <name>sim_SurveyQuestionObtido</name>
+            <name>Criado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obter_SurveyQuestion.IdExterno__c</leftValueReference>
-                <operator>IsNull</operator>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
                 <rightValue>
-                    <booleanValue>false</booleanValue>
+                    <elementReference>$Record.Survey_Question__r.Id</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_SurveyTakerRespondido</targetReference>
+                <targetReference>decisaoPerguntaIndicacaoRespondida</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoFluxoHabilitado</name>
+        <label>Fluxo habilitado?</label>
+        <locationX>611</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_FluxoHabilitado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.TriggerFlow__c.Survey_Question_Response_Flow__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisao_CriadoOuAtualizado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoPerguntaIndicacaoRespondida</name>
+        <label>Perguntas de indicação respondida?</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_PerguntaIndicacaoRespondida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>consIdExterno</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Survey_Question__r.IdExterno__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obter_SurveyTaker</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <description>20/05/2024 - Heitor Bresola
-Fluxo criado para organizar o sincronismo do fluxo &apos;Survey question response - Flow - Depois criar e atualizar&apos; com a criação do survey taker de Avaliação de pós-hospedagem.</description>
+Fluxo criado para ser executado após todas respostas do survey response serem salvas no survey Taker referente.</description>
     <environments>Default</environments>
     <interviewLabel>Survey question response - Flow - Depois criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>Survey question response - Flow - Depois criar e atualizar</label>
+    <label>Survey Question Response - Flow - Depois Criar e Atualizar</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -55,48 +99,20 @@ Fluxo criado para organizar o sincronismo do fluxo &apos;Survey question respons
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
-        <name>obter_SurveyQuestion</name>
-        <label>Obter survey question</label>
-        <locationX>182</locationX>
-        <locationY>323</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>decisao_SurveyQuestionObtido</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Survey_Question__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>IdExterno__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>consIdExterno</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Survey_Question__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>obter_SurveyTakerRespondido</name>
-        <label>Obter survey taker respondido</label>
+        <name>obter_SurveyTaker</name>
+        <label>Obter survey taker</label>
         <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Lead_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS_pos_hospedagem</targetReference>
+            <targetReference>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>$Record.SurveyTaker__c</elementReference>
+                <elementReference>$Record.SurveyTaker__r.Id</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -104,10 +120,10 @@ Fluxo criado para organizar o sincronismo do fluxo &apos;Survey question respons
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>56</locationX>
+        <locationX>485</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>obter_SurveyQuestion</targetReference>
+            <targetReference>decisaoFluxoHabilitado</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -123,15 +139,15 @@ Fluxo criado para organizar o sincronismo do fluxo &apos;Survey question respons
     </start>
     <status>Active</status>
     <subflows>
-        <name>Lead_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS_pos_hospedagem</name>
-        <label>Lead - Subflow - Gerar lead a partir da pesquisa NPS pós hospedagem</label>
+        <name>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</name>
+        <label>Survey Question Response - Subflow - Gerar lead a partir da pesquisa NPS</label>
         <locationX>50</locationX>
-        <locationY>647</locationY>
-        <flowName>LeadSubflowGerarLeadAPartirDaPesquisaNPS</flowName>
+        <locationY>755</locationY>
+        <flowName>SurveyQuestionResponseSubflowGerarLeadAPartirDaPesquisaNPS</flowName>
         <inputAssignments>
             <name>Record</name>
             <value>
-                <elementReference>obter_SurveyTakerRespondido</elementReference>
+                <elementReference>obter_SurveyTaker</elementReference>
             </value>
         </inputAssignments>
     </subflows>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RespostaDeIndicacao__c</fullName>
+    <description>07/06/2024 - Heitor Bresola
+Campo criado para verificar se as perguntas de indicação de amigos do objeto survey question foram respondidas.</description>
+    <externalId>false</externalId>
+    <formula>OR(
+    Survey_Question__r.IdExterno__c = &apos;SQAC-0003&apos;,
+    Survey_Question__r.IdExterno__c = &apos;SQAC-0004&apos;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Resposta de indicação</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
