@@ -15,7 +15,7 @@ public class TransferirConversaParaBotUseCase {
     AgenteOmniCallout.TransferenciaFactory factoryRequest;
 
     /* API Name do flow utilizado para rotear Sessão do Messaging para o BOT */
-    private static final String API_NAME_FLOW = 'OmniFlowInboundRotearParaMel';
+    private static final String API_NAME_FLOW = 'OmniFlowInboundRotearParaMelNPS';
 
     public TransferirConversaParaBotUseCase(String messagingSessionId, String conversationId, String contaId) {
         this.messagingSessionId = messagingSessionId;
