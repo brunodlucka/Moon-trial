@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SurveyQuestionResponse__c.RespostaDeIndicacao__c</members>
-		<members>SurveyQuestionResponse__c.RespostaNumerica__c</members>
-		<name>CustomField</name>
+		<members>TransferirConversaParaBotUseCase</members>
+		<members>TransferirConversaParaBotUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_pos_hospedagem</members>
-		<name>EmailTemplate</name>
+		<members>BotMel</members>
+		<members>Mel_NPS</members>
+		<name>Bot</name>
 	</types>
 	<types>
-		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
-		<members>SurveyQuestionResponseSubflowGerarLeadAPartirDaPesquisaNPS</members>
+		<members>ChatBotObterSessaoDoMessaging</members>
+		<members>OmniFlowInboundRotearParaMelNPS</members>
 		<name>Flow</name>
 	</types>
 	<version>60.0</version>
