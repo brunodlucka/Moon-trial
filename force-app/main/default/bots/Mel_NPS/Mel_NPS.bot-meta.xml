@@ -4,7 +4,7 @@
         <label>Mel NPS</label>
         <name>Mel_NPS</name>
     </botMlDomain>
-    <botUser>usuario.automacao@viagensmontreal.com.devbarao</botUser>
+    <botUser>usuario.automacao@viagensmontreal.com.hm</botUser>
     <contextVariables>
         <contextVariableMappings>
             <SObjectType>MessagingEndUser</SObjectType>
