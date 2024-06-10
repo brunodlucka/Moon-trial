@@ -10783,33 +10783,23 @@ Até logo !!</message>
     <botDialogs>
         <botDialogGroup>Rotear_fila_na_Sessao_do_Messaging</botDialogGroup>
         <botSteps>
-            <botVariableOperation>
-                <botInvocation>
-                    <invocationActionName>VincularFilaPeloBotController</invocationActionName>
-                    <invocationActionType>apex</invocationActionType>
-                    <invocationMappings>
-                        <parameterName>messagingSessionId</parameterName>
-                        <type>Input</type>
-                        <variableName>messagingSessionId</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>nomeFila</parameterName>
-                        <type>Input</type>
-                        <value>Chat - Vendas</value>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>idFila</parameterName>
-                        <type>Output</type>
-                        <variableName>Id_Fila</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                </botInvocation>
-                <type>Set</type>
-                <variableOperationIdentifier>36fafdfd-3d87-406e-b5d2-bb83900c5e82</variableOperationIdentifier>
-            </botVariableOperation>
+            <botInvocation>
+                <invocationActionName>VincularFilaPeloBotController</invocationActionName>
+                <invocationActionType>apex</invocationActionType>
+                <invocationMappings>
+                    <parameterName>messagingSessionId</parameterName>
+                    <type>Input</type>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
+                </invocationMappings>
+                <invocationMappings>
+                    <parameterName>nomeFila</parameterName>
+                    <type>Input</type>
+                    <value>Chat - Vendas</value>
+                </invocationMappings>
+            </botInvocation>
             <stepIdentifier>19c1bb29-700e-4bef-9db9-e0aad604ab67</stepIdentifier>
-            <type>VariableOperation</type>
+            <type>Invocation</type>
         </botSteps>
         <botSteps>
             <conversationSystemMessage>
@@ -10832,8 +10822,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -10865,8 +10855,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -10898,8 +10888,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -11417,11 +11407,6 @@ Até logo!</message>
         <dataType>Object</dataType>
         <developerName>MessagingSession</developerName>
         <label>MessagingSession</label>
-    </conversationVariables>
-    <conversationVariables>
-        <dataType>Text</dataType>
-        <developerName>messagingSessionId</developerName>
-        <label>Id MessagingSession</label>
     </conversationVariables>
     <conversationVariables>
         <dataType>Text</dataType>
