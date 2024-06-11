@@ -6,10 +6,10 @@
 global without sharing class TransferirConversaParaBotController {
 
     @AuraEnabled
-    global static Boolean realizarTransferenciaConversa(String messagingSessionId, String conversationId, String contaId) {
+    global static Boolean realizarTransferenciaConversa(String messagingSessionId, String conversationId) {
         Boolean transferenciaConcluida = false; 
       
-        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase(messagingSessionId, conversationId, contaId);
+        TransferirConversaParaBotUseCase useCase = new TransferirConversaParaBotUseCase(messagingSessionId, conversationId);
         transferenciaConcluida = useCase.executarTransferencia();
 
         return transferenciaConcluida;

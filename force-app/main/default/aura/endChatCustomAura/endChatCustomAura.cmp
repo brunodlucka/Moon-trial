@@ -1,15 +1,9 @@
 <aura:component implements="flexipage:availableForAllPageTypes" access="global" description="Componente ouvinte dos eventos realizados pelo LWC conversationCustom">    
-    <lightning:conversationToolkitAPI aura:id="conversationKit" />
     <lightning:omniToolkitAPI aura:id="omniToolkit" />
 
     <lightning:messageChannel 
         type="TransferenciaConversaMessageChannel__c"
         aura:id="TransferenciaConversaMessageChannel"
         onMessage="{!c.onAgentTransferConversation}"
-        scope="APPLICATION" />
-
-    <lightning:messageChannel 
-        type="FecharJanelaChatMessageChannel__c"
-        aura:id="FecharJanelaChatMessageChannel" 
         scope="APPLICATION" />
 </aura:component>
