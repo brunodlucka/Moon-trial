@@ -19,15 +19,7 @@ public class AgenteOmniCalloutTest {
         request2.TimeOut__c = 20000;
         request2.Named_Credential__c = 'SCRT';
 
-        Request_Parameters__c request3 = new Request_Parameters__c();
-        request3.Name = 'AgentConversationParticipant';
-        request3.Endpoint__c = '/agent/v1/conversation/participant';
-        request3.Content_Type__c = 'application/json';
-        request3.Method__c = 'POST';
-        request3.TimeOut__c = 20000;
-        request3.Named_Credential__c = 'SCRT';
-
-        insert new List<Request_Parameters__c> { request, request2, request3 };
+        insert new List<Request_Parameters__c> { request, request2 };
     }
 
     @isTest 
@@ -56,19 +48,6 @@ public class AgenteOmniCalloutTest {
         Assert.isTrue(retorno, 'Deve retornar verdadeiro/sucesso');
     }
 
-    @isTest 
-    public static void deveRemoverParticipanteComSucessoTest() {
-        mockarApisDeAgente();
-
-        Test.startTest();
-        AgenteOmniCallout.RemoverParticipanteConversaRequest request = new AgenteOmniCallout.RemoverParticipanteConversaRequest();
-        AgenteOmniCallout callout = new AgenteOmniCallout();
-        Boolean retorno = callout.removerParticipanteConversa(request, 'token');
-        Test.stopTest();
-
-        Assert.isTrue(retorno, 'Deve retornar verdadeiro/sucesso');
-    }
-
     public static void mockarApisDeAgente() {
         MultiHttpCalloutMock multiMock = new MultiHttpCalloutMock();
 
@@ -81,11 +60,6 @@ public class AgenteOmniCalloutTest {
         mockTransfer.setStaticResource('AgentConversationTransferResource');
         mockTransfer.setStatusCode(200);
         multiMock.addRequestMock('callout:SCRT/agent/v1/conversation/transfer', mockTransfer);
-
-        StaticResourceCalloutMock mockParticipant = new StaticResourceCalloutMock();
-        mockParticipant.setStaticResource('AgentConversationParticipantResource');
-        mockParticipant.setStatusCode(200);
-        multiMock.addRequestMock('callout:SCRT/agent/v1/conversation/participant', mockParticipant);
 
         Test.setMock(HttpCalloutMock.class, multiMock);           
     }

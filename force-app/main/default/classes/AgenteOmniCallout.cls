@@ -49,24 +49,6 @@ public class AgenteOmniCallout extends BaseCallOut {
         return true;          
     }
 
-    public Boolean removerParticipanteConversa(RemoverParticipanteConversaRequest request, String token) {
-        HttpRestBuilder builder = new HttpRestBuilder();
-
-        response = builder
-            .setCustomSettings('AgentConversationParticipant')
-            .setBody(JSON.serialize(request))
-            .setHeader(gerarCabecalhoComToken(token))
-            .send();
-        
-        if (!sucesso()) {
-            throw new AgenteOmniException('Endpoint: ' + builder.getHttpRequest().getendpoint() + '  -  Request body: ' + builder.getHttpRequest().getBody() + ' -  Response body: '+ response.getBody());
-        }
-        
-        this.log.add(builder.getHttpRequest(), response, LogTipo.AGENTE_OMNI_CHANNEL);
-        
-        return true;       
-    }
-
     private Map<String, String> gerarCabecalhoComToken(String token) {
         Map<String, String> mapHeader = new Map<String, String>();
         mapHeader.put('Authorization', 'Bearer ' + token);
@@ -84,18 +66,6 @@ public class AgenteOmniCallout extends BaseCallOut {
         public String transferToType { get; set; }
     }
 
-    public class RemoverParticipanteConversaRequest {
-        public String conversationId { get; set; }
-        public String operation { get; set; }
-        public ParticipanteRequest participant { get; set; }
-    }
-
-    public class ParticipanteRequest {
-        public String app { get; set; }
-        public String subject { get; set; }
-        public String role { get; set; }
-    }
-
     public class TransferenciaFactory {
         public AutenticarRequest montarObjetoAutenticarRequest(String sessionId) {
             AutenticarRequest autenticarRequest = new AutenticarRequest();
@@ -110,19 +80,6 @@ public class AgenteOmniCallout extends BaseCallOut {
             transfRequest.transferToId = flowId;
             transfRequest.transferToType = 'flow';
             return transfRequest;
-        }
-
-        public RemoverParticipanteConversaRequest montarObjetoRemoverParticipanteConversaRequest(String conversationId, String userId) {
-            ParticipanteRequest participanteRequest = new ParticipanteRequest();
-            participanteRequest.app = 'agent';
-            participanteRequest.role = 'AGENT';
-            participanteRequest.subject = userId;
-
-            RemoverParticipanteConversaRequest removerParticipanteRequest = new RemoverParticipanteConversaRequest();
-            removerParticipanteRequest.conversationId = conversationId;
-            removerParticipanteRequest.operation = 'remove';
-            removerParticipanteRequest.participant = participanteRequest;
-            return removerParticipanteRequest;
         }
     }
 
