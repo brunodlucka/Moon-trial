@@ -178,7 +178,7 @@
                             <div class="slds-form-element__help erroValidadeCartao" id="formErrorValidadeCartao"></div>
                         </div>                            
                         <lightning-input class="dados-pagamento-iten-small-seguranca" type="text" name="codigoSegurancaCartao"
-                            label="Código de Segurança" pattern="[0-9]+" maxlength="3" onchange={alterarDadosHandle}
+                            label="Código de Segurança" pattern="[0-9]+" minlength="3" maxlength="4" onchange={alterarDadosHandle}
                             required></lightning-input>
                     </div>
                 </div>
