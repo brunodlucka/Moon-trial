@@ -9,6 +9,8 @@
 		<members>MessagingSessionRepositoryTest</members>
 		<members>TaskRepository</members>
 		<members>TaskRepositoryTest</members>
+		<members>LeadPickListsValues</members>
+		<members>LeadPickListsValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>

@@ -48,6 +48,6 @@ public class AgentWorkTriggerHandler {
     }
 
     private String obterIdFila(){
-        return [SELECT Id FROM Group WHERE Type = 'Queue' AND Name = 'Chat - Vendas' LIMIT 1].Id;
+        return new FilaRepository().obterFilaMessagingSession('Chat - Vendas').QueueId;
     }
 }

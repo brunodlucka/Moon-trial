@@ -18,7 +18,7 @@ public class AtribuirLeadNaSessaoDoMsgUseCase {
             Lead lead = new Lead();
             lead.Id = session.LeadId;
             lead.OwnerId = session.OwnerId;
-            lead.Status = 'Contatado';
+            lead.Status = LeadPickListsValues.STATUS_CONTATADO;
 
             this.leadsParaAtualizarList.add(lead);
             this.leadProprietarioMap.put(session.LeadId,session.OwnerId);
