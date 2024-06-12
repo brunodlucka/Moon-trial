@@ -67,16 +67,6 @@
                 <identifier>RecordMobilePhoneField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.DistribuicaoAutomatica__c</fieldItem>
-                <identifier>RecordDistribuicaoAutomatica__cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-4f7bb4db-d61d-43d2-93a3-4e563f2d5fc9</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -175,7 +165,7 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CampanhaGlobal__c</fieldItem>
+                <fieldItem>Record.EventoConversao__c</fieldItem>
                 <identifier>RecordCampanha_cField</identifier>
             </fieldInstance>
         </itemInstances>
@@ -189,30 +179,10 @@
                 <identifier>RecordTag_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.URLReferencia__c</fieldItem>
-                <identifier>RecordURLReferencia_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <name>Facet-42f5d0fc-9bab-4015-8ea4-8880e19a5c5d</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.UTMParameters__c</fieldItem>
-                <identifier>RecordUTMParameters_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -269,8 +239,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Description</fieldItem>
-                <identifier>RecordDescriptionField</identifier>
+                <fieldItem>Record.URLReferencia__c</fieldItem>
+                <identifier>RecordURLReferencia_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-534fa814-a332-469f-960a-968dbc9bc54e</name>
@@ -298,6 +268,34 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-4b8880c6-69e6-4c77-9ba7-6b54513756bb</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Description</fieldItem>
+                <identifier>RecordDescriptionField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-a6d025ef-3be0-47ce-8954-5c30d87eb6b9</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-a6d025ef-3be0-47ce-8954-5c30d87eb6b9</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-c2e25d36-2c7c-4ea8-89ec-c9b30dfebf8c</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -475,6 +473,14 @@
                     <name>relatedListComponentOverride</name>
                     <value>GRID</value>
                 </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowsToDisplay</name>
+                    <value>10</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showActionBar</name>
+                    <value>true</value>
+                </componentInstanceProperties>
                 <componentName>force:relatedListSingleContainer</componentName>
                 <identifier>force_relatedListSingleContainer</identifier>
                 <visibilityRule>
@@ -484,6 +490,24 @@
                         <rightValue>Whatsapp</rightValue>
                     </criteria>
                 </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-c2e25d36-2c7c-4ea8-89ec-c9b30dfebf8c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Descrição do lead</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection2</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -527,6 +551,186 @@
     </flexiPageRegions>
     <flexiPageRegions>
         <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.ResumoDosContatos__c</fieldItem>
+                <identifier>RecordResumoDosContatos_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8d5d9462-3884-44b1-a85b-0b6e3c3b23b7</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-8d5d9462-3884-44b1-a85b-0b6e3c3b23b7</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-1bbbb16c-4314-4f20-9d12-30f883617734</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantasVezesVoceViajaPorAno__c</fieldItem>
+                <identifier>RecordQuantasVezesVoceViajaPorAno_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantasPessoasViajamJuntoComVoce__c</fieldItem>
+                <identifier>RecordQuantasPessoasViajamJuntoComVoce_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuaisTiposDeAcomodacoesVocePrefere__c</fieldItem>
+                <identifier>RecordQuaisTiposDeAcomodacoesVocePrefere_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuaisTiposDeDestinosVocePrefere__c</fieldItem>
+                <identifier>RecordQuaisTiposDeDestinoVocePrefere_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-46a2a60d-9f88-4393-a741-dca4c46f49f8</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantasDiariasVoceUtilizaPorViagem__c</fieldItem>
+                <identifier>RecordQuantasDiariasVoceUtilizaPorViagem_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuaisMesesDoAnoVocePrefereViajar__c</fieldItem>
+                <identifier>RecordQuaisMesesDoAnoVocePrefereViajar_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QualSeuOrcamentoParaHospedagem__c</fieldItem>
+                <identifier>RecordQualSeuOrcamentoParaHospedagem_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.JaUtilizouAlgumClubeDeHospedagem__c</fieldItem>
+                <identifier>RecordJaUtilizouAlgumClubeDeHospedagem_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-b90dffc9-a72f-47ec-ba05-5f6ce825ff3d</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-46a2a60d-9f88-4393-a741-dca4c46f49f8</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column11</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-b90dffc9-a72f-47ec-ba05-5f6ce825ff3d</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column12</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-e775dfec-0818-4356-8b8f-5da8225b538a</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-1bbbb16c-4314-4f20-9d12-30f883617734</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Resumo</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection6</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-e775dfec-0818-4356-8b8f-5da8225b538a</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Perguntas de qualificação</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection7</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-2deeb8d1-0150-4adc-a8cb-c304f32debb3</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
                     <name>active</name>
@@ -542,6 +746,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-2deeb8d1-0150-4adc-a8cb-c304f32debb3</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Qualificação</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-a5b4af59-2ea3-431c-9167-c1b6fe833503</name>
