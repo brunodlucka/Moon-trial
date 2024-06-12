@@ -21,4 +21,13 @@ public class TaskRepositoryTest {
 
         Assert.isFalse(leadsComTarefasFuturasIds.isEmpty());
     }
+
+    @isTest
+    public static void obterTasksPorLeadIdsTest() {
+        Lead lead = LeadTestFactory.obterPrimeiro();
+
+        Test.startTest();
+            List<Task> taskList = new TaskRepository().obterTasksPorLeadIds(new Set<Id> { lead.Id });
+        Test.stopTest();
+    }
 }

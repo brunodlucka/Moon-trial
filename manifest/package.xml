@@ -1,18 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>SurveyQuestionResponse__c.RespostaDeIndicacao__c</members>
-		<members>SurveyQuestionResponse__c.RespostaNumerica__c</members>
+		<members>AgentWorkTriggerHandler</members>
+		<members>AgentWorkTriggerHandlerTest</members>
+		<members>AtribuirLeadNaSessaoDoMsgUseCase</members>
+		<members>AtribuirLeadNaSessaoDoMsgUseCaseTest</members>
+		<members>MessagingSessionRepository</members>
+		<members>MessagingSessionRepositoryTest</members>
+		<members>TaskRepository</members>
+		<members>TaskRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>AgentWorkTrigger</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>BotMel</members>
+		<name>Bot</name>
+	</types>
+	<types>
+		<members>Activity.Origem__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>unfiled$public/Email_para_envio_de_pesquisa_NPS_pos_hospedagem</members>
-		<name>EmailTemplate</name>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>SurveyQuestionResponseFlowDepoisCriarAtualizar</members>
-		<members>SurveyQuestionResponseSubflowGerarLeadAPartirDaPesquisaNPS</members>
+		<members>ChatBot_Cria_Lead_e_Task</members>
 		<name>Flow</name>
+	</types>
+	<types>
+		<members>Lead-Layout de página - Lead - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>conversationCustom</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Roteamento_do_Chat</members>
+		<name>QueueRoutingConfig</name>
 	</types>
 	<version>60.0</version>
 </Package>

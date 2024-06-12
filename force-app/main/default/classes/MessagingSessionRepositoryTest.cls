@@ -11,4 +11,13 @@ public class MessagingSessionRepositoryTest {
 
         Assert.isNotNull(result);
     }
+
+    @isTest
+    public static void obterSessoesDoMessagingComLeadOrigemWhatsAppTest() {
+        MessagingSession ms = MessagingSessionTestFactory.criarRegistroDeMessagingSession();
+        
+        Test.startTest();
+        List<MessagingSession> result = new MessagingSessionRepository().obterSessoesDoMessagingComLeadOrigemWhatsApp(new List<Id> { ms.Id });
+        Test.stopTest();
+    }
 }
