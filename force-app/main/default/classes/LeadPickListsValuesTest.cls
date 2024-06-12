@@ -7,5 +7,6 @@ public class LeadPickListsValuesTest {
         System.assertEquals('Convertido', LeadPickListsValues.STATUS_FECHADO_CONVERTIDO);
         System.assertEquals('Aberto', LeadPickListsValues.STATUS_ABERTO);
         System.assertEquals('Oportunidade criada pelo site', LeadPickListsValues.MOTIVO_INSUCESSO_OPORTUNIDADE_CRIADA_SITE);
+        System.assertEquals('Contatado', LeadPickListsValues.STATUS_CONTATADO);
     }
 }
