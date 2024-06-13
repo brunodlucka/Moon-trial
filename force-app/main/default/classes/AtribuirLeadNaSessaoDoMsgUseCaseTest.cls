@@ -29,5 +29,9 @@ public class AtribuirLeadNaSessaoDoMsgUseCaseTest {
             useCase.atribuirNovoProprietarioLead(sessoesDoMessagingOrigemWhatsApp);
         Test.stopTest();
 
+        String leadStatus = [SELECT Status FROM Lead LIMIT 1].Status;
+
+        System.assertEquals('Contatado', leadStatus);
+
     }
 }

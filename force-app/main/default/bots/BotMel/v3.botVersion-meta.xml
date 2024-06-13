@@ -9492,7 +9492,7 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
         <botSteps>
             <botVariableOperation>
                 <botInvocation>
-                    <invocationActionName>ChatBot_Cria_Lead_e_Task</invocationActionName>
+                    <invocationActionName>ChatBotCriarLeadETask</invocationActionName>
                     <invocationActionType>flow</invocationActionType>
                     <invocationMappings>
                         <parameterName>routableId</parameterName>
@@ -9501,20 +9501,20 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
                         <variableType>ContextVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>LeadId</parameterName>
-                        <type>Output</type>
-                        <variableName>IdLead</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
                         <parameterName>TaskId</parameterName>
                         <type>Output</type>
                         <variableName>IdTarefa</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>LeadId</parameterName>
+                        <type>Output</type>
+                        <variableName>IdLead</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>c96cfcd3-2dcd-4aed-9b5e-5d2e13322e47</variableOperationIdentifier>
+                <variableOperationIdentifier>aa9c7236-b321-4fd8-b78e-6a4e03b14492</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>dd017a6a-78c3-43ba-99cf-5c8bfc3dde0f</stepIdentifier>
             <type>VariableOperation</type>
@@ -9527,7 +9527,7 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>eec742d1-db1c-4817-9846-9cb8cdb91693</stepIdentifier>
+                <stepIdentifier>ce659bea-075e-4ad4-81ab-5baac152daec</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11587,4 +11587,5 @@ Até logo!</message>
         <nlpProviderType>EinsteinAi</nlpProviderType>
     </nlpProviders>
     <smallTalkEnabled>false</smallTalkEnabled>
+    <toneType>Casual</toneType>
 </BotVersion>

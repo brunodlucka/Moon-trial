@@ -4,6 +4,7 @@ public class AtribuirLeadNaSessaoDoMsgUseCase {
     List<Task> tasksParaAtualizarList;
     Map<Id,Id> leadProprietarioMap;
     TaskRepository taskRepo;
+    LeadRepository leadRepo;
     Set<Id> leadIds;
     
     public void atribuirNovoProprietarioLead(List<MessagingSession> sessoesDoMessagingOrigemWhatsApp){
@@ -12,6 +13,7 @@ public class AtribuirLeadNaSessaoDoMsgUseCase {
         this.tasksParaAtualizarList = new List<Task>();
         this.leadProprietarioMap = new Map<Id,Id>();
         this.taskRepo = new TaskRepository();
+        this.leadRepo = new LeadRepository();
         this.leadIds = new Set<Id>();
 
         for (MessagingSession session : sessoesDoMessagingOrigemWhatsApp) {
@@ -41,7 +43,7 @@ public class AtribuirLeadNaSessaoDoMsgUseCase {
     }
 
     private void atualizarRegistros(){
-        if(this.leadsParaAtualizarList.size() > 0 ) taskRepo.atualizar(this.leadsParaAtualizarList);
-        if(this.tasksParaAtualizarList.size() > 0 ) taskRepo.atualizar(this.tasksParaAtualizarList);
+        if(this.leadsParaAtualizarList.size() > 0 ) this.leadRepo.atualizar(this.leadsParaAtualizarList);
+        if(this.tasksParaAtualizarList.size() > 0 ) this.taskRepo.atualizar(this.tasksParaAtualizarList);
     }
 }

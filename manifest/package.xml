@@ -30,7 +30,7 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>ChatBot_Cria_Lead_e_Task</members>
+		<members>ChatBotCriarLeadETask</members>
 		<name>Flow</name>
 	</types>
 	<types>
