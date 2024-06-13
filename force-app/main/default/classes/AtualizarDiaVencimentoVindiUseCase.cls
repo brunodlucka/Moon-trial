@@ -59,21 +59,25 @@ public class AtualizarDiaVencimentoVindiUseCase {
                     contratoPaiRepo.atualizar(contratoPai);
                 }
                 else {
-                        if(updateCommand != null ){
+                    if(updateCommand != null ){
+
                         PeriodoVindiCallout.Period subResponse = periodoVindiCallout.atualizarPeriodo(last.id, updateCommand);
                         System.debug('SUB->' + subResponse);
+
                         if(subResponse != null){
                             contratoPai.Ultima_Atualizacao_Dia_Vencimento__c = CustomDate.today();
                             contratoPaiRepo.atualizar(contratoPai);
                         }
                     }
-                    }
+                }
 
             }
-            catch(Exception e){
-                this.log.excecao(e);
+            catch(Exception ex){
+                this.log.excecaoSemSalvar(ex);
             }
             finally {
+                Id accountId = contratoPai.Conta__c;
+                this.log.setcontaId(accountid);
                 this.log.salvar();
             }
         }
@@ -81,6 +85,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
         private Boolean checarAgendamentoAlteracao(PeriodoVindiCallout.Period period, PeriodoVindiCallout.UpdatePeriodCommand command, Integer diaVencimento) {
             
             Datetime novaDataFimPeriodo = (Datetime)JSON.deserialize(command.end_at, Datetime.class);
+            
             Date today = CustomDate.today();
 
             /**
@@ -108,24 +113,26 @@ public class AtualizarDiaVencimentoVindiUseCase {
             Datetime endAt = Datetime.newInstance(period.end_at.year(), period.end_at.month(), diaVencimento);
         
             if(endAt < period.end_at && CustomDate.today().month() == endAt.month() && period.wasBilledInTheCurrentMonth()) {
+
                 endAt = endAt.addMonths(1);
             }
 
             /**
-             * Acrescenta mês caso a data provável para verificação tem que ser no próximo mês
+             * Acrescenta mês caso a data provável para verificação. Tem que ser no próximo mês
              */
             Date diaProvavelVencimento = contratoPai.DataDoProvavelVencimento__c.month() == CustomDate.today().month() 
                                         ? contratoPai.DataDoProvavelVencimento__c.addMonths(1)
                                         : contratoPai.DataDoProvavelVencimento__c;
 
             if(period.isCurrent() && diaProvavelVencimento < endAt) {
+
                 endAt = endAt.addMonths(-1);
+
             }
 
             endAt = endAt.addDays(-1);
 
             command.changeEndAt(endAt);
-
 
             return command;
 
