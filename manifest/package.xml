@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AgentWorkTriggerHandler</members>
-		<members>AgentWorkTriggerHandlerTest</members>
-		<members>AtribuirLeadNaSessaoDoMsgUseCase</members>
-		<members>AtribuirLeadNaSessaoDoMsgUseCaseTest</members>
-		<members>MessagingSessionRepository</members>
-		<members>MessagingSessionRepositoryTest</members>
-		<members>TaskRepository</members>
-		<members>TaskRepositoryTest</members>
-		<members>LeadPickListsValues</members>
-		<members>LeadPickListsValuesTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>AgentWorkTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
 		<members>BotMel</members>
 		<name>Bot</name>
 	</types>
@@ -30,6 +13,7 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
+		<members>AgentWorkFlowAtualizarLeadETarefaDaSessaoDoMessaging</members>
 		<members>ChatBotCriarLeadETask</members>
 		<name>Flow</name>
 	</types>
