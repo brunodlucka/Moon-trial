@@ -10,8 +10,4 @@ public class TaskRepository extends AbstractRepository {
 
         return leadsComTarefasFuturas;
     }
-
-    public List<Task> obterTasksPorLeadIds(Set<Id> leadIds){
-        return [SELECT Id, WhoId, OwnerId FROM Task WHERE WhoId IN :leadIds];
-    }
 }
