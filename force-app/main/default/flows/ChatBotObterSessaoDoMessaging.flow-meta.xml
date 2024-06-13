@@ -2,22 +2,43 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>AtribuirUrlPesquisaNpsVariavelSaida</name>
-        <label>Atribuir URL da pesquisa NPS na variável de saída</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
+        <name>AtribuicaoValoresContaContato</name>
+        <label>Atribuição valores nas variáveis de saída para conta e contato</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
-            <assignToReference>urlSurvey</assignToReference>
+            <assignToReference>contato</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>formulaUrlSurvey</elementReference>
+                <elementReference>Obter_contato</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>contaId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>tipoConta</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato.Account.Type</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>emailMask</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_contato.Account.Email__c</elementReference>
             </value>
         </assignmentItems>
     </assignments>
     <assignments>
         <name>AtribuirValoresNasVariaveisDeSaida</name>
         <label>Atribuir valores nas variáveis de saída</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>242</locationY>
         <assignmentItems>
             <assignToReference>contatoId</assignToReference>
@@ -41,24 +62,55 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>agenteId</assignToReference>
+            <assignToReference>celular</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Obter_Sessao_do_Messaging.Agente__c</elementReference>
+                <elementReference>Obter_Sessao_do_Messaging.Celular__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>AtribuirUrlPesquisaNpsVariavelSaida</targetReference>
+            <targetReference>Sessao_do_Messaging_possui_contato</targetReference>
         </connector>
     </assignments>
-    <description>27/02/2024 - Leonardo Barão
+    <decisions>
+        <name>Sessao_do_Messaging_possui_contato</name>
+        <label>Sessão do Messaging possui contato?</label>
+        <locationX>182</locationX>
+        <locationY>350</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_possuiContato</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_Sessao_do_Messaging.EndUserContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_contato</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>07/06/2024 - Leonardo Barão
+
+Adaptando o flow para obter a Sessão do Messaging e atribuir os valores nas variáveis de saída que serão utilizadas pelo Bot. A lógica que estava imposta no flow &apos;Chatbot - Obter canal de entrada&apos; foi delegada para esse flow.
+
+27/02/2024 - Leonardo Barão
 
 Flow chamado pela Mel no início da conversa para popular o registro do objeto Sessão do Messaging. Esse flow tem a finalidade de utilizar o registro para redirecionar para o diálogo de pesquisa NPS.</description>
     <environments>Default</environments>
     <formulas>
-        <name>formulaUrlSurvey</name>
+        <name>formulaCanalDeEntrada</name>
         <dataType>String</dataType>
-        <expression>{!$Label.DominioPublico_Salesforce} + &apos;avaliacaodeatendimento/TakeSurvey?id=&apos; + {!$Label.SurveyId_AvaliacaoAtendimentoTelefoniaChat} + &apos;&amp;cId=&apos; + {!contatoId} + &apos;&amp;protoId=&apos; + {!protocoloId}</expression>
+        <expression>IF
+(
+	TEXT({!Obter_Sessao_do_Messaging.ChannelType}) = &apos;EmbeddedMessaging&apos;,
+	&apos;Chat&apos;,
+	TEXT({!Obter_Sessao_do_Messaging.ChannelType})
+)</expression>
     </formulas>
     <interviewLabel>ChatBot - Obter Sessão do Messaging {!$Flow.CurrentDateTime}</interviewLabel>
     <label>ChatBot - Obter Sessão do Messaging</label>
@@ -82,9 +134,30 @@ Flow chamado pela Mel no início da conversa para popular o registro do objeto S
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
+        <name>Obter_contato</name>
+        <label>Obter contato</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>AtribuicaoValoresContaContato</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Obter_Sessao_do_Messaging.EndUserContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Obter_Sessao_do_Messaging</name>
         <label>Obter Sessão do Messaging</label>
-        <locationX>176</locationX>
+        <locationX>182</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -103,7 +176,7 @@ Flow chamado pela Mel no início da conversa para popular o registro do objeto S
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>50</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Sessao_do_Messaging</targetReference>
@@ -111,7 +184,17 @@ Flow chamado pela Mel no início da conversa para popular o registro do objeto S
     </start>
     <status>Active</status>
     <variables>
-        <name>agenteId</name>
+        <name>canalDeEntrada</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <elementReference>formulaCanalDeEntrada</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>celular</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -125,7 +208,22 @@ Flow chamado pela Mel no início da conversa para popular o registro do objeto S
         <isOutput>true</isOutput>
     </variables>
     <variables>
+        <name>contato</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
         <name>contatoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>emailMask</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -146,7 +244,7 @@ Flow chamado pela Mel no início da conversa para popular o registro do objeto S
         <isOutput>false</isOutput>
     </variables>
     <variables>
-        <name>urlSurvey</name>
+        <name>tipoConta</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

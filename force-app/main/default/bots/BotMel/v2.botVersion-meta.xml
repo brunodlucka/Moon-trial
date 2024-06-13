@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <BotVersion xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>v2</fullName>
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
     <botDialogGroups>
         <developerName>Ex_cliente</developerName>
         <label>Ex-cliente</label>
@@ -95,6 +96,14 @@
     </botDialogGroups>
     <botDialogs>
         <botSteps>
+            <botMessages>
+                <message>Olá! Eu sou a Mel, a Assistente Virtual aqui da Montreal Viagens. 🍁 🏨 ✈️ 👪</message>
+                <messageIdentifier>1f1ca66b-d7f2-41fd-abde-926a275a3e96</messageIdentifier>
+            </botMessages>
+            <stepIdentifier>d2b83cad-1a65-4fdc-9c83-d5c5590ffe22</stepIdentifier>
+            <type>Message</type>
+        </botSteps>
+        <botSteps>
             <botVariableOperation>
                 <botInvocation>
                     <invocationActionName>ChatBotObterSessaoDoMessaging</invocationActionName>
@@ -104,6 +113,18 @@
                         <type>Input</type>
                         <variableName>RoutableId</variableName>
                         <variableType>ContextVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>tipoConta</parameterName>
+                        <type>Output</type>
+                        <variableName>tipoConta</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>celular</parameterName>
+                        <type>Output</type>
+                        <variableName>Celular</variableName>
+                        <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
                         <parameterName>contaId</parameterName>
@@ -118,15 +139,21 @@
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>urlSurvey</parameterName>
+                        <parameterName>canalDeEntrada</parameterName>
                         <type>Output</type>
-                        <variableName>URL_Survey</variableName>
+                        <variableName>Canal_de_entrada</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
-                        <parameterName>agenteId</parameterName>
+                        <parameterName>emailMask</parameterName>
                         <type>Output</type>
-                        <variableName>Id_Agente</variableName>
+                        <variableName>emailTitularMask</variableName>
+                        <variableType>ConversationVariable</variableType>
+                    </invocationMappings>
+                    <invocationMappings>
+                        <parameterName>contato</parameterName>
+                        <type>Output</type>
+                        <variableName>Contato</variableName>
                         <variableType>ConversationVariable</variableType>
                     </invocationMappings>
                     <invocationMappings>
@@ -137,97 +164,9 @@
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>756b2979-4087-45da-96a8-935c10a2644f</variableOperationIdentifier>
+                <variableOperationIdentifier>01146607-bcd3-4a25-96c0-959c1871ec2a</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>b91602e2-d84d-44b0-954e-a3c2016d0427</stepIdentifier>
-            <type>VariableOperation</type>
-        </botSteps>
-        <botSteps>
-            <botStepConditions>
-                <leftOperandName>Id_Agente</leftOperandName>
-                <leftOperandType>ConversationVariable</leftOperandType>
-                <operatorType>IsSet</operatorType>
-            </botStepConditions>
-            <botSteps>
-                <botNavigation>
-                    <botNavigationLinks>
-                        <targetBotDialog>Modelo_2_Pergunta_NPS_Component_1</targetBotDialog>
-                    </botNavigationLinks>
-                    <type>Redirect</type>
-                </botNavigation>
-                <stepIdentifier>e49ff449-b81f-4e62-9ebb-18bd128077e7</stepIdentifier>
-                <type>Navigation</type>
-            </botSteps>
-            <conditionLogicType>And</conditionLogicType>
-            <stepIdentifier>2f683365-c470-46d3-8f52-f25ac55ecc23</stepIdentifier>
-            <type>Group</type>
-        </botSteps>
-        <botSteps>
-            <botMessages>
-                <message>Olá! Eu sou a Mel, a Assistente Virtual aqui da Montreal Viagens. 🍁 🏨 ✈️ 👪</message>
-                <messageIdentifier>1f1ca66b-d7f2-41fd-abde-926a275a3e96</messageIdentifier>
-            </botMessages>
-            <stepIdentifier>d2b83cad-1a65-4fdc-9c83-d5c5590ffe22</stepIdentifier>
-            <type>Message</type>
-        </botSteps>
-        <botSteps>
-            <botVariableOperation>
-                <botInvocation>
-                    <invocationActionName>ChatBot_Obter_canal_de_entrada</invocationActionName>
-                    <invocationActionType>flow</invocationActionType>
-                    <invocationMappings>
-                        <parameterName>routableId</parameterName>
-                        <type>Input</type>
-                        <variableName>RoutableId</variableName>
-                        <variableType>ContextVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>Celular</parameterName>
-                        <type>Output</type>
-                        <variableName>Celular</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>tipoConta</parameterName>
-                        <type>Output</type>
-                        <variableName>tipoConta</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>contato</parameterName>
-                        <type>Output</type>
-                        <variableName>Contato</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>Canaldeentrada</parameterName>
-                        <type>Output</type>
-                        <variableName>Canal_de_entrada</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>messagingSessionId</parameterName>
-                        <type>Output</type>
-                        <variableName>messagingSessionId</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>contaId</parameterName>
-                        <type>Output</type>
-                        <variableName>Id_Conta</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>emailMask</parameterName>
-                        <type>Output</type>
-                        <variableName>emailTitularMask</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                </botInvocation>
-                <type>Set</type>
-                <variableOperationIdentifier>fd79a41b-2610-4b2c-a2c4-e8bdff06b93e</variableOperationIdentifier>
-            </botVariableOperation>
-            <stepIdentifier>c0ab0563-1e6b-4d25-8bdf-58236cbb6e18</stepIdentifier>
             <type>VariableOperation</type>
         </botSteps>
         <botSteps>
@@ -252,7 +191,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>08d506dd-8b39-4ad7-a91d-e64d7f19c093</stepIdentifier>
+                <stepIdentifier>6317adb6-b0fc-47f4-a5a2-06ed1715de08</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -272,7 +211,7 @@ http://bit.ly/politica-privacidade-montreal</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>0d4037f5-ed2e-4671-b0c0-d24f5a56b3cc</stepIdentifier>
+                <stepIdentifier>d3539e39-fdf6-4795-91fb-81a770466f9a</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -10844,33 +10783,23 @@ Até logo !!</message>
     <botDialogs>
         <botDialogGroup>Rotear_fila_na_Sessao_do_Messaging</botDialogGroup>
         <botSteps>
-            <botVariableOperation>
-                <botInvocation>
-                    <invocationActionName>VincularFilaPeloBotController</invocationActionName>
-                    <invocationActionType>apex</invocationActionType>
-                    <invocationMappings>
-                        <parameterName>messagingSessionId</parameterName>
-                        <type>Input</type>
-                        <variableName>messagingSessionId</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>nomeFila</parameterName>
-                        <type>Input</type>
-                        <value>Chat - Vendas</value>
-                    </invocationMappings>
-                    <invocationMappings>
-                        <parameterName>idFila</parameterName>
-                        <type>Output</type>
-                        <variableName>Id_Fila</variableName>
-                        <variableType>ConversationVariable</variableType>
-                    </invocationMappings>
-                </botInvocation>
-                <type>Set</type>
-                <variableOperationIdentifier>36fafdfd-3d87-406e-b5d2-bb83900c5e82</variableOperationIdentifier>
-            </botVariableOperation>
+            <botInvocation>
+                <invocationActionName>VincularFilaPeloBotController</invocationActionName>
+                <invocationActionType>apex</invocationActionType>
+                <invocationMappings>
+                    <parameterName>messagingSessionId</parameterName>
+                    <type>Input</type>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
+                </invocationMappings>
+                <invocationMappings>
+                    <parameterName>nomeFila</parameterName>
+                    <type>Input</type>
+                    <value>Chat - Vendas</value>
+                </invocationMappings>
+            </botInvocation>
             <stepIdentifier>19c1bb29-700e-4bef-9db9-e0aad604ab67</stepIdentifier>
-            <type>VariableOperation</type>
+            <type>Invocation</type>
         </botSteps>
         <botSteps>
             <conversationSystemMessage>
@@ -10893,8 +10822,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -10926,8 +10855,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -10959,8 +10888,8 @@ Até logo !!</message>
                 <invocationMappings>
                     <parameterName>messagingSessionId</parameterName>
                     <type>Input</type>
-                    <variableName>messagingSessionId</variableName>
-                    <variableType>ConversationVariable</variableType>
+                    <variableName>RoutableId</variableName>
+                    <variableType>ContextVariable</variableType>
                 </invocationMappings>
                 <invocationMappings>
                     <parameterName>nomeFila</parameterName>
@@ -11222,6 +11151,7 @@ Até logo!</message>
         <label>Modelo 2 - Pergunta NPS Component 1</label>
         <showInFooterMenu>false</showInFooterMenu>
     </botDialogs>
+    <citationsEnabled>false</citationsEnabled>
     <conversationSystemDialogs>
         <dialog>No_Agent_Available</dialog>
         <type>TransferFailed</type>
@@ -11480,11 +11410,6 @@ Até logo!</message>
     </conversationVariables>
     <conversationVariables>
         <dataType>Text</dataType>
-        <developerName>messagingSessionId</developerName>
-        <label>Id MessagingSession</label>
-    </conversationVariables>
-    <conversationVariables>
-        <dataType>Text</dataType>
         <developerName>nomeFila</developerName>
         <label>Nome da fila</label>
     </conversationVariables>
@@ -11654,4 +11579,6 @@ Até logo!</message>
         <language>pt_BR</language>
         <nlpProviderType>EinsteinAi</nlpProviderType>
     </nlpProviders>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <toneType>Casual</toneType>
 </BotVersion>
