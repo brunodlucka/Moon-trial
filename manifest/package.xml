@@ -1,23 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Cupom__c.DescontoPerene__c</members>
-		<members>Cupom__c.Descricao__c</members>
-		<members>Cupom__c.DocumentoComprobatorio__c</members>
+		<members>BotMel</members>
+		<name>Bot</name>
+	</types>
+	<types>
+		<members>Activity.Origem__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Cupom__c.CPQ_Lookup</members>
-		<members>SBQQ__Quote__c.SBQQ__CalculatingFields</members>
-		<name>FieldSet</name>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>CotacaoFlowAplicaCupomCotacaoRenovacao</members>
+		<members>AgentWorkFlowAtualizarLeadETarefaDaSessaoDoMessaging</members>
+		<members>ChatBotCriarLeadETask</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Cupom__c-Layout de página - Cupom - Padrão</members>
+		<members>Lead-Layout de página - Lead - Padrão</members>
 		<name>Layout</name>
+	</types>
+	<types>
+		<members>conversationCustom</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Roteamento_do_Chat</members>
+		<name>QueueRoutingConfig</name>
 	</types>
 	<version>60.0</version>
 </Package>
