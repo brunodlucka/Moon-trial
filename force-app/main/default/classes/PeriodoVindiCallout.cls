@@ -86,8 +86,7 @@ public class PeriodoVindiCallout extends BaseCallOut {
 
             Date currentToday = CustomDate.today();
 
-
-            return currentToday >= start_at && currentToday <= end_at;
+            return currentToday >= start_at.date() && currentToday <= end_at.date();
         }
 
         public Boolean wasBilledInTheCurrentMonth() {
