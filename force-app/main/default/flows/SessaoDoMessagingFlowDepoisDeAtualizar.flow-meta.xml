@@ -1,70 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionCalls>
-        <name>Enviar_pesquisa_NPS</name>
-        <label>Enviar pesquisa NPS</label>
-        <locationX>50</locationX>
-        <locationY>731</locationY>
-        <actionName>MessagingSession.Email_para_atendimento_humano_finalizado_WhatsApp_Facebook</actionName>
-        <actionType>emailAlert</actionType>
-        <connector>
-            <targetReference>Atualizar_Data_Envio_NPS</targetReference>
-        </connector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>SObjectRowId</name>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>MessagingSession.Email_para_atendimento_humano_finalizado_WhatsApp_Facebook</nameSegment>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
     <apiVersion>60.0</apiVersion>
-    <decisions>
-        <name>Verifica_envio_de_e_mail_da_pesquisa_NPS</name>
-        <label>Verifica envio de e-mail da pesquisa NPS</label>
-        <locationX>182</locationX>
-        <locationY>623</locationY>
-        <defaultConnectorLabel>Não atende condição de envio</defaultConnectorLabel>
-        <rules>
-            <name>Atende_condicao_de_envio</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>$Record.Conta__r.Email__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Contato__r.Email</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>$Record.Data_Envio_NPS__c</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Enviar_pesquisa_NPS</targetReference>
-            </connector>
-            <label>Atende condição de envio</label>
-        </rules>
-    </decisions>
     <decisions>
         <name>Verifica_proprietario_da_sessao</name>
         <label>Verifica proprietário da sessão</label>
         <locationX>182</locationX>
         <locationY>323</locationY>
-        <defaultConnector>
-            <targetReference>Verifica_envio_de_e_mail_da_pesquisa_NPS</targetReference>
-        </defaultConnector>
         <defaultConnectorLabel>Não precisa atualizar proprietário</defaultConnectorLabel>
         <rules>
             <name>Precisa_atualizar_proprietario</name>
@@ -96,7 +37,11 @@
             <label>Precisa atualizar proprietário</label>
         </rules>
     </decisions>
-    <description>12/03/2024 - Leonardo Barão
+    <description>13/06/2024 - Leonardo Barão
+
+Removendo disparo de e-mail de NPS, pois a pesquisa já está sendo disparada no encerramento do chat.
+
+12/03/2024 - Leonardo Barão
 
 Flow de registro acionado depois de atualizar um registro da Sessão do Messaging. Responsável por enviar a pesquisa NPS por e-mail e atualizar o proprietário da sessão quando a mesma for encerrada pelo Bot.</description>
     <environments>Default</environments>
@@ -122,26 +67,10 @@ Flow de registro acionado depois de atualizar um registro da Sessão do Messagin
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>Atualizar_Data_Envio_NPS</name>
-        <label>Atualizar Data Envio NPS</label>
-        <locationX>50</locationX>
-        <locationY>839</locationY>
-        <inputAssignments>
-            <field>Data_Envio_NPS__c</field>
-            <value>
-                <elementReference>$Flow.CurrentDate</elementReference>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
         <name>Atualizar_Owner</name>
         <label>Atualizar Owner</label>
         <locationX>50</locationX>
         <locationY>431</locationY>
-        <connector>
-            <targetReference>Verifica_envio_de_e_mail_da_pesquisa_NPS</targetReference>
-        </connector>
         <inputAssignments>
             <field>OwnerId</field>
             <value>
