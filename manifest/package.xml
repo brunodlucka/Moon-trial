@@ -6,6 +6,7 @@
 	</types>
 	<types>
 		<members>Activity.Origem__c</members>
+        <members>TriggerFlow__c.AgentWork_Flow__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
@@ -13,7 +14,7 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>AgentWorkFlowAtualizarLeadETarefaDaSessaoDoMessaging</members>
+		<members>AgentWorkFlowDepoisCriarEAtualizar</members>
 		<members>ChatBotCriarLeadETask</members>
 		<name>Flow</name>
 	</types>
