@@ -22,5 +22,15 @@
 		<members>Contrato_Pai__c.Data_de_Agendamento_Dia_Vencimento__c</members>
 		<name>CustomField</name>
 	</types>
-	<version>58.0</version>
+	 <types>
+        <members>Pagina_de_registro_Contrato_pai_Admin</members>
+        <members>Pagina_de_registro_Contrato_pai_Padrao</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Contrato_Pai__c-Layout de página - Contrato pai - Administrador</members>
+        <members>Contrato_Pai__c-Layout de página - Contrato pai - Padrão</members>
+        <name>Layout</name>
+    </types>
+    <version>60.0</version>
 </Package>
