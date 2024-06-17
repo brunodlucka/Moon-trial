@@ -262,6 +262,53 @@ public class AtualizarDiaVencimentoVindiUseCaseTest {
         System.assertEquals(CustomDate.today(), conPai.Ultima_Atualizacao_Dia_Vencimento__c);
     }
 
+    @IsTest
+    static void deveAgendarAlteracaoQuandoNaoPossuirCobrancaNoMesCorrenteEDataDeDebitoPermiteNoMesSeguinte(){
+        
+        CustomDateHandlerTest.setCurrentDate(Date.newInstance(2024, 6, 14));
+        Contrato_Pai__c conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+        conPai.Banco__c = 'banco_do_brasil';
+        update conPai;
+        MultiHttpCalloutMock mock = new MultiHttpCalloutMock();
+
+        Date dataExecucao = CustomDate.today();
+
+        Datetime dataFaturamentoEsperado = Datetime.newInstance(2024, 6, 17, 0, 0, 0);
+
+        Date dataPrimeiroPeriodo = Date.newInstance(2024, 4, 17);
+
+        Integer diaEsperado = 2;
+
+        PeriodoVindiCalloutTest.MockPeriodGetListRequest mockListPeriodos = new  PeriodoVindiCalloutTest.MockPeriodGetListRequest(dataPrimeiroPeriodo, 200);
+
+        mock.addRequestMock('callout:Vindi/periods?query=subscription_id=' + conPai.Id_Assinatura_Vindi__c + '&sort_by=cycle&sort_order=desc', mockListPeriodos);
+
+        PeriodoVindiCallout.Period targetPeriod =  mockListPeriodos.periods.get(0);
+
+        PeriodoVindiCalloutTest.MockPeriodUpdateRequest mockUpdateRequest = new PeriodoVindiCalloutTest.MockPeriodUpdateRequest(targetPeriod, 200);
+
+        mock.addRequestMock('callout:Vindi/periods/' + targetPeriod.id, mockUpdateRequest);
+
+        Test.setMock(HttpCalloutMock.class, mock);
+
+        test.startTest();
+
+        conPai.Dia_Vencimento__c = String.valueOf(diaEsperado);
+        update conPai;
+
+		test.stopTest();
+
+        conPai = TestUtils.obterPrimeiroContratoPaiEncontrado();
+
+        Assert.isTrue(mockListPeriodos.responses.size() == 1, 'Deveria ter requisitado a lista de períodos');
+        Assert.isTrue(mockUpdateRequest.responses.size() == 0, 'Não deveria ter requisitado a atualização do período');
+
+        System.assertNotEquals(Date.today(), conPai.Ultima_Atualizacao_Dia_Vencimento__c);
+        System.assertEquals(dataFaturamentoEsperado.date(), conPai.Data_de_Agendamento_Dia_Vencimento__c, 'Deria estar agendado para a mesma data de faturamento');
+        
+        
+    }
+
 
     @isTest
     static void naoDeveAlterarDiaCobrancaAtualCasoClienteAtualizeNoPeriodoDeAjusteVindi(){
