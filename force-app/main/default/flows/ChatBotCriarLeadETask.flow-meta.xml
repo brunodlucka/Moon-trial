@@ -77,6 +77,12 @@ Flow utilizado para criar Lead e Tarefa, atribuindo na Sessão do Messaging comp
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>MobilePhone</field>
+            <value>
+                <elementReference>ObterSessaoMessaging.Celular__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>OwnerId</field>
             <value>
                 <elementReference>ObterIdFila.Id</elementReference>
