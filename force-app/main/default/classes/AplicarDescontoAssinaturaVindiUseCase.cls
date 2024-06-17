@@ -208,8 +208,12 @@ public class AplicarDescontoAssinaturaVindiUseCase {
         public Integer compareTo(Object compareTo) {
             OrdenarFatura compareFatura = (OrdenarFatura) compareTo;
     
-            if (this.billExtension.due_at > compareFatura.billExtension.due_at) { return 1; }
-            else if (this.billExtension.due_at == compareFatura.billExtension.due_at) { return 0; }
+            if (this.billExtension.due_at > compareFatura.billExtension.due_at) { return 2; }
+
+            if (this.billExtension.due_at == compareFatura.billExtension.due_at) {
+                if (this.billExtension.period.cycle > compareFatura.billExtension.period.cycle) { return 1; }
+                return 0;
+            }
     
             return -1;       
         }
