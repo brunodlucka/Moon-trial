@@ -82,7 +82,7 @@
             <name>Criado</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <leftValueReference>$Record__Prior</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -103,6 +103,9 @@
             <conditions>
                 <leftValueReference>$Setup.TriggerFlow__c.AgentWork_Flow__c</leftValueReference>
                 <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
             </conditions>
             <connector>
                 <targetReference>Criado_ou_atualizado</targetReference>
