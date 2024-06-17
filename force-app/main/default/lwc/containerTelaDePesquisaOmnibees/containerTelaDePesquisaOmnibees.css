@@ -49,6 +49,16 @@
     border-color: #BF0000;
 }
 
+.botaoVoltar {
+    text-align: center;
+    color:#BF0000;
+    border-color: #BF0000;
+    font-size: 13px;
+    border-width: 1px;
+    margin-bottom: 7px;
+    margin-top: 7px;
+}
+
 @media screen and (max-width: 1200px) and (min-width: 1000px){
     .botaoPesquisa {
       font-size: xx-small;
