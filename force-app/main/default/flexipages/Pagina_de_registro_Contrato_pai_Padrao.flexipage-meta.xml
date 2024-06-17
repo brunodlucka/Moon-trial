@@ -259,6 +259,16 @@
                 <identifier>RecordData_Ultima_Alteracao_Forma_Pagamento_cField1</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Data_de_Agendamento_Dia_Vencimento__c</fieldItem>
+                <identifier>RecordData_de_Agendamento_Dia_Vencimento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-32a76664-fc9f-4c3f-9dca-80868fdb694b</name>
         <type>Facet</type>
     </flexiPageRegions>

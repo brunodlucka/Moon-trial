@@ -47,7 +47,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
                 PeriodoVindiCallout.UpdatePeriodCommand updateCommand = calcularDataPeriodo(contratoPai, last);
 
                 
-                if(checarAgendamentoAlteracao(last,updateCommand, Integer.valueOf(contratoPai.Dia_Vencimento__c))) {
+                if(checarAgendamentoAlteracao(last,updateCommand, contratoPai)) {
                     
                     Date dataAgendamento = Date.newInstance(CustomDate.today().year(), CustomDate.today().month(), last.billing_at.dayGmt());
                     
@@ -82,26 +82,38 @@ public class AtualizarDiaVencimentoVindiUseCase {
             }
         }
 
-        private Boolean checarAgendamentoAlteracao(PeriodoVindiCallout.Period period, PeriodoVindiCallout.UpdatePeriodCommand command, Integer diaVencimento) {
+        private Boolean checarAgendamentoAlteracao(PeriodoVindiCallout.Period period, PeriodoVindiCallout.UpdatePeriodCommand command, Contrato_Pai__c contratoPai) {
             
+            /**
+             * Acrescenta mês caso a data provável para verificação. Tem que ser no próximo mês
+             */
+            Date diaProvavelVencimento = contratoPai.DataDoProvavelVencimento__c.month() == CustomDate.today().month() 
+                                        ? contratoPai.DataDoProvavelVencimento__c.addMonths(1)
+                                        : contratoPai.DataDoProvavelVencimento__c;
             Datetime novaDataFimPeriodo = (Datetime)JSON.deserialize(command.end_at, Datetime.class);
+
+            Integer diaVencimento = Integer.valueOf(contratoPai.Dia_Vencimento__c);
             
             Date today = CustomDate.today();
 
             /**
              * Se no mês atual não foi faturado, mas a mudança permite antecipar a criação do novo período para a próxima cobrança
              * já no mês atual.
-             *  */ 
-            if(!period.wasBilledInTheCurrentMonth() 
+             **/            
+            if(!period.wasBilledInTheCurrentMonth() && period.isCurrent()
                 && novaDataFimPeriodo > today
                 && novaDataFimPeriodo.addDays(1).date() < contratoPai.DataDoProvavelVencimento__c 
-                && contratoPai.DataDoProvavelVencimento__c.month() == today.month()) return false;
+                && contratoPai.DataDoProvavelVencimento__c.month() == today.month()) {
+                    return false;
+                }
 
             if(novaDataFimPeriodo <= today) return true;
             
-            return period.isCurrent() && period.billing_at.month() != today.month() && diaVencimento < period.billing_at.day();
-           
+            Boolean vaiAgendar =  period.isCurrent() 
+            && period.billing_at.month() != today.month() 
+            && (diaVencimento < period.billing_at.day() || diaProvavelVencimento.month() > today.month());
 
+            return vaiAgendar;
         }
 
 
