@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Descricao__c</fullName>
+    <description>Breve descrição do cupom ou convênio do qual ele pertence.</description>
     <externalId>false</externalId>
+    <inlineHelpText>Informe uma breve descrição sobre o cupom ou convênio do qual ele pertence.</inlineHelpText>
     <label>Descrição</label>
     <length>75</length>
     <required>false</required>
