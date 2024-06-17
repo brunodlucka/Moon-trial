@@ -1,36 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AtualizarDiaVencimentoVindiScheduler</members>
-		<members>AtualizarDiaVencimentoVindiUseCase</members>
-		<members>ContratoPaiRepository</members>
-		<members>CustomDate</members>
-		<members>PeriodoVindiCallout</members>
-		<members>TestUtils</members>
-		<members>CSUtils</members>
-		<members>AtualizarDiaVencVindiSchedulerTest</members>
-		<members>AtualizarDiaVencimentoVindiUseCaseTest</members>
-		<members>ContratoPaiRepositoryTest</members>
-		<members>CustomDateHandlerTest</members>
-		<members>PeriodoVindiCalloutTest</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
-		<members>DataProvavelCobrancaTest</members>
-		<members>CSUtilsTest</members>
-		<name>ApexClass</name>
+		<members>containerTelaDePesquisaOmnibees</members>
+		<name>LightningComponentBundle</name>
 	</types>
-	<types>
-		<members>Contrato_Pai__c.Data_de_Agendamento_Dia_Vencimento__c</members>
-		<name>CustomField</name>
-	</types>
-	 <types>
-        <members>Pagina_de_registro_Contrato_pai_Admin</members>
-        <members>Pagina_de_registro_Contrato_pai_Padrao</members>
-        <name>FlexiPage</name>
-    </types>
-    <types>
-        <members>Contrato_Pai__c-Layout de página - Contrato pai - Administrador</members>
-        <members>Contrato_Pai__c-Layout de página - Contrato pai - Padrão</members>
-        <name>Layout</name>
-    </types>
-    <version>60.0</version>
+	<version>60.0</version>
 </Package>
