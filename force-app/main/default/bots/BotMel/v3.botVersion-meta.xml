@@ -9481,9 +9481,9 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
         <botDialogGroup>Sessao_do_Nao_cliente</botDialogGroup>
         <botSteps>
             <botMessages>
-                <message>Bem-vindo a Montreal Viagens!!!
- 
-É uma alegria ter você aqui conosco.</message>
+                <message>É uma alegria ter você aqui conosco.
+
+Por favor, aguarde um instante enquanto o encaminho para um de nossos atendentes.</message>
                 <messageIdentifier>c8523bf2-0d43-4fb3-a41e-e0fc624a2da8</messageIdentifier>
             </botMessages>
             <stepIdentifier>fb6fb844-5765-4c57-afcf-d985466db350</stepIdentifier>
@@ -9514,7 +9514,7 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
                     </invocationMappings>
                 </botInvocation>
                 <type>Set</type>
-                <variableOperationIdentifier>aa9c7236-b321-4fd8-b78e-6a4e03b14492</variableOperationIdentifier>
+                <variableOperationIdentifier>39458956-9db3-468b-a904-71b2fa1ea5f2</variableOperationIdentifier>
             </botVariableOperation>
             <stepIdentifier>dd017a6a-78c3-43ba-99cf-5c8bfc3dde0f</stepIdentifier>
             <type>VariableOperation</type>
@@ -9527,7 +9527,7 @@ Entre no link e faça já as suas indicações https://www.viagensmontreal.com/i
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>ce659bea-075e-4ad4-81ab-5baac152daec</stepIdentifier>
+                <stepIdentifier>091694eb-ec9c-47e4-85d7-ff6046dc172c</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11587,5 +11587,4 @@ Até logo!</message>
         <nlpProviderType>EinsteinAi</nlpProviderType>
     </nlpProviders>
     <smallTalkEnabled>false</smallTalkEnabled>
-    <toneType>Casual</toneType>
 </BotVersion>
