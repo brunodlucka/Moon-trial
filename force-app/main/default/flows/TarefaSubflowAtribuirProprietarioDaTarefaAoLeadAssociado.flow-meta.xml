@@ -38,16 +38,16 @@
         </rules>
     </decisions>
     <decisions>
-        <name>decisao_TarefaVinculadaLead</name>
-        <label>Tarefa vinculada a um lead?</label>
+        <name>decisaoTarefaElegivel</name>
+        <label>Tarefa elegível?</label>
         <locationX>578</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_TarefaVinculadaLead</name>
+            <name>sim_decisaoTarefaElegivel</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>formula_VerificaWhoIdLead</leftValueReference>
+                <leftValueReference>formulaTarefaElegivel</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -66,6 +66,11 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <name>formula_VerificaWhoIdLead</name>
         <dataType>Boolean</dataType>
         <expression>BEGINS({!Record.WhoId}, &apos;00Q&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>formulaTarefaElegivel</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISNULL({!RecordPrior.Id}) || {!RecordPrior.WhoId} &lt;&gt; {!Record.WhoId}) &amp;&amp; BEGINS({!Record.WhoId}, &apos;00Q&apos;)</expression>
     </formulas>
     <interviewLabel>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
@@ -137,7 +142,7 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
         <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>decisao_TarefaVinculadaLead</targetReference>
+            <targetReference>decisaoTarefaElegivel</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -162,6 +167,14 @@ Responsável por atribuir o proprietário da tarefa como o proprietário do lead
     </subflows>
     <variables>
         <name>Record</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Task</objectType>
+    </variables>
+    <variables>
+        <name>RecordPrior</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
