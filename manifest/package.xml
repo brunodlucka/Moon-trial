@@ -37,5 +37,9 @@
 		<members>Atribuicao_Credito_Event__e</members>
 		<name>CustomObject</name>
 	</types>
+	<types>
+		<members>Resgate__c.Abatimento_Faturas</members>
+		<name>RecordType</name>
+	</types>
 	<version>60.0</version>
 </Package>
