@@ -20,13 +20,16 @@
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+            </connector>
             <label>Criado</label>
         </rules>
     </decisions>
     <decisions>
         <name>decisao_FlowHabilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>248</locationX>
+        <locationX>182</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -75,7 +78,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>122</locationX>
+        <locationX>56</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_FlowHabilitado</targetReference>
@@ -88,13 +91,19 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     <subflows>
         <name>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</name>
         <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
-        <locationX>182</locationX>
-        <locationY>539</locationY>
+        <locationX>50</locationX>
+        <locationY>623</locationY>
         <flowName>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</flowName>
         <inputAssignments>
             <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>RecordPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
