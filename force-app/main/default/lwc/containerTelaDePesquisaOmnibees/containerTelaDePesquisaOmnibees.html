@@ -1,14 +1,9 @@
 <template>
-    <lightning-breadcrumbs class="slds-var-p-bottom_medium slds-var-p-left_small fonte-bread-crumb">
-        <template for:each={crumbNavigation} for:item="crumb">
-            <lightning-breadcrumb
-                key={crumb.index}
-                label={crumb.label}
-                name={crumb.name}
-                onclick={handleCrumbNavigationClicado}>
-            </lightning-breadcrumb>
-        </template>
-    </lightning-breadcrumbs>
+    <template if:true={exibirBotaoVoltar}>
+        <div>
+            <button class="slds-button slds-button_neutral botaoVoltar" onclick={handleBotaoVoltar}>Voltar</button>
+        </div>
+    </template>
 
     <template if:true={exibirTelaInicial}>
         <c-tela-inicial-omnibees onhoteisencontrados={hoteisForamEncontrados} record-id={recordId}>
