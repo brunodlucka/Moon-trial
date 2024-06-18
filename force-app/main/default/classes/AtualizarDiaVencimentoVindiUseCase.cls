@@ -136,7 +136,7 @@ public class AtualizarDiaVencimentoVindiUseCase {
                                         ? contratoPai.DataDoProvavelVencimento__c.addMonths(1)
                                         : contratoPai.DataDoProvavelVencimento__c;
 
-            if(period.isCurrent() && diaProvavelVencimento < endAt) {
+            if(period.isCurrent() && diaProvavelVencimento < endAt.date()) {
 
                 endAt = endAt.addMonths(-1);
 
