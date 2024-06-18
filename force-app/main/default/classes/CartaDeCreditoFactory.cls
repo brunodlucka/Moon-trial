@@ -3,101 +3,57 @@
  * @Descrição: Classe utilizada para criacao de Carta de Credito
  * @Data: 10/05/2022
  */
-
 public class CartaDeCreditoFactory {
     Carta_de_Credito__c cartaDeCredito;
-    CaseRepository caseRepo;
-    CartaDeCreditoRepository cartaRepo;
+    Parametros parametros;
 
-    public CartaDeCreditoFactory() {
+    public CartaDeCreditoFactory(Parametros parametros) {
+        this.parametros = parametros;
         this.cartaDeCredito = new Carta_de_Credito__c();
-        this.caseRepo = new CaseRepository();
+        this.cartaDeCredito.Caso__c = parametros.caso.Id;
+        this.cartaDeCredito.Conta__c = parametros.caso.AccountId;
+        this.cartaDeCredito.Valor_inicial__c = parametros.credito;
+        this.cartaDeCredito.Data_de_emissao__c = Date.today();
+        this.cartaDeCredito.Criado_No_SAP__c = false;
     }
 
-    private Carta_de_Credito__c criarCartaDeCreditoParaCancelamento(ParametrosCartaDeCredito parametros) {
-        cartaDeCredito.Caso__c = parametros.caso.Id;
-        cartaDeCredito.Conta__c = parametros.caso.AccountId;
-        cartaDeCredito.Data_de_emissao__c = Date.today();
-        cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.CANCELAMENTO;
-        cartaDeCredito.Valor_pago__c = parametros.valorPago;
-        cartaDeCredito.Valor_total_multas__c = parametros.totalMultas.setScale(2);
-        cartaDeCredito.Valor_diarias_utilizadas__c = parametros.valorDiariasUtilizadas;
-        return cartaDeCredito;
+    public Carta_de_Credito__c criarCartaDeCreditoParaCancelamento() {
+        this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.CANCELAMENTO;
+        this.cartaDeCredito.Valor_pago__c = this.parametros.valorPago;
+        this.cartaDeCredito.Valor_total_multas__c = this.parametros.totalMultas?.setScale(2) ?? 0;
+        this.cartaDeCredito.Valor_diarias_utilizadas__c = this.parametros.valorDiariasUtilizadas;
+        return this.cartaDeCredito;
     }
 
-    public Carta_de_Credito__c criarCartaDeCreditoParaCancelamentoCredito(ParametrosCartaDeCredito parametros) {
-        criarCartaDeCreditoParaCancelamento(parametros);
-        cartaDeCredito.Valor_inicial__c = parametros.saldo;
-        return cartaDeCredito;
+    public Carta_de_Credito__c criarCartaDeCreditoParaReducao() {
+        this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
+        return this.cartaDeCredito;
     }
 
-    public Carta_de_Credito__c criarCartaDeCreditoParaCancelamentoDebito(ParametrosCartaDeCredito parametros) {
-        criarCartaDeCreditoParaCancelamento(parametros);
-        cartaDeCredito.Valor_inicial__c = 0;
-        cartaDeCredito.Cancelamento_debito__c = true;
-        cartaDeCredito.Criado_No_SAP__c = false;
-        return cartaDeCredito;
-    }
-
-    public Carta_de_Credito__c criarCartaDeCreditoParaReducao(ParametrosCartaDeCredito parametros) {
-        cartaDeCredito.Caso__c = parametros.caso.Id;
-        cartaDeCredito.Conta__c = parametros.caso.AccountId;
-        cartaDeCredito.Data_de_emissao__c = Date.today();
-        cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.REDUCAO_DIARIAS;
-        cartaDeCredito.Valor_inicial__c = parametros.credito;
-        cartaDeCredito.Data_de_emissao__c = System.today();
-        cartaDeCredito.Criado_No_SAP__c = false;
-
-        return cartaDeCredito;
-    }
-
-    public Carta_de_Credito__c criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
-        Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaReducao(parametros);
-        cartaDeCredito.ReconcileAmount_SAP__c = new ResgateDeCreditoFactory().calcularValorParaReducao(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.credito, parametros.ciclosRestantes);
-        cartaDeCredito.Criado_No_SAP__c = false;
-
-        return cartaDeCredito;
-    }
-
-    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeDowngrade(ParametrosCartaDeCredito parametros){
-        cartaDeCredito.Caso__c = parametros.caso.Id;
-        cartaDeCredito.Conta__c = parametros.caso.AccountId;
-        cartaDeCredito.Data_de_emissao__c = Date.today();
-        cartaDeCredito.Valor_inicial__c = parametros.credito;
-        cartaDeCredito.Data_de_emissao__c = Date.today();
-        cartaDeCredito.Criado_No_SAP__c = false;
-        
-        if (parametros.caso.Assunto__r.Id_externo__c == IdExternoDeAdministracaodeAssuntos.DOWNGRADE_PLANO) {
-            cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.DOWNGRADE_PLANO;
+    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeDowngrade() {        
+        if (this.parametros.caso.Assunto__r.Id_externo__c == IdExternoDeAdministracaodeAssuntos.DOWNGRADE_PLANO) {
+            this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.DOWNGRADE_PLANO;
         } else {
-            cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
+            this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.UPGRADE_PLANO;
         }
+
+        ResgateDeCreditoFactory resgateDeCreditoFactory = new ResgateDeCreditoFactory();
+        this.cartaDeCredito.ReconcileAmount_SAP__c = resgateDeCreditoFactory.calcularValorParaUpgradeDowngrade(this.parametros.precoDeListaProduto, 
+                                                                                                                this.parametros.novaQntdContratada, 
+                                                                                                                this.parametros.credito, 
+                                                                                                                this.parametros.ciclosRestantes);
         
-        return cartaDeCredito;
+        return this.cartaDeCredito;
     }
 
-    public Carta_de_Credito__c criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(ParametrosCartaDeCredito parametros) {
-        Carta_de_Credito__c cartaDeCredito = criarCartaDeCreditoParaUpgradeDowngrade(parametros);
-        cartaDeCredito.ReconcileAmount_SAP__c = new ResgateDeCreditoFactory().calcularValorParaUpgradeDowngrade(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.credito, parametros.ciclosRestantes);
-        cartaDeCredito.Criado_No_SAP__c = false;
-        
-        return cartaDeCredito;
-    }
-
-    public class ParametrosCartaDeCredito {
+    public class Parametros {
         public Case caso;
-        public SBQQ__Subscription__c assinaturaCancelada;
         public Decimal credito;
         public Decimal precoDeListaProduto;
-        public Decimal saldo;
         public Decimal valorPago;
         public Decimal totalMultas;
         public Decimal valorDiariasUtilizadas;
         public Integer novaQntdContratada; 
         public Integer ciclosRestantes;
-        public String transNumDiariasUtilizadas;
-        public String docEntryDiariasUtilizadas;
-        public String transNumMulta;
-        public String docEntryMulta;
     }
 }

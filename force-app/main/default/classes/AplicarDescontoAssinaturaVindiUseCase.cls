@@ -61,6 +61,8 @@ public class AplicarDescontoAssinaturaVindiUseCase {
 
                 Decimal amount = calcularValorDesconto();
                 aplicarDescontoVindi(productItemId, amount, this.ciclosRestantes);
+                
+                this.parametroProcesso.valorDescontoMensalidade = amount;
             }
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);
@@ -113,12 +115,18 @@ public class AplicarDescontoAssinaturaVindiUseCase {
     private void consumirCreditoParaAbatimentoDeFaturas() {
         this.listOrdenarFatura.sort();
 
+        this.parametroProcesso.valorAbatimentoFaturas = 0;
+
         for (OrdenarFatura fatura : this.listOrdenarFatura) {
             Decimal valorRealFatura = this.mapFaturasValoresReais.get(fatura.billExtension.Id);
             Decimal valorAbatido = this.parametroProcesso.credito - valorRealFatura <= 0 ? this.parametroProcesso.credito : valorRealFatura;
             this.parametroProcesso.credito -= valorAbatido;
 
-            if (valorAbatido > 0) { this.mapFaturasValoresAbatidos.put(fatura.billExtension.Id, valorAbatido); }
+            if (valorAbatido > 0) { 
+                this.mapFaturasValoresAbatidos.put(fatura.billExtension.Id, valorAbatido);
+                this.parametroProcesso.valorAbatimentoFaturas += valorAbatido; 
+            }
+            
             if (this.parametroProcesso.credito == 0) { break; }
         }
     }

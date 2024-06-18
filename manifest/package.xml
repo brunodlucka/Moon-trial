@@ -1,36 +1,45 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AtualizarDiaVencimentoVindiScheduler</members>
-		<members>AtualizarDiaVencimentoVindiUseCase</members>
-		<members>ContratoPaiRepository</members>
-		<members>CustomDate</members>
-		<members>PeriodoVindiCallout</members>
-		<members>TestUtils</members>
-		<members>CSUtils</members>
-		<members>AtualizarDiaVencVindiSchedulerTest</members>
-		<members>AtualizarDiaVencimentoVindiUseCaseTest</members>
-		<members>ContratoPaiRepositoryTest</members>
-		<members>CustomDateHandlerTest</members>
-		<members>PeriodoVindiCalloutTest</members>
-		<members>GerenciaFaturaVindiUseCaseTest</members>
-		<members>DataProvavelCobrancaTest</members>
-		<members>CSUtilsTest</members>
+		<members>AplicarDescontoAssinaturaVindiUCaseTest</members>
+		<members>AplicarDescontoAssinaturaVindiUseCase</members>
+		<members>AprovarCotacaoDowngradeUseCaseTest</members>
+		<members>AtribuicaoCreditoFacade</members>
+		<members>AtribuicaoCreditoFacadeTest</members>
+		<members>CancelamentoAssinaturasAbstract</members>
+		<members>CancelamentoInvoluntarioTest</members>
+		<members>CancelamentoVoluntarioUseCaseTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>ConversaoOptTipoUpgradeUseCaseTest</members>
+		<members>EfetuarDescontoManualAssUseCase</members>
+		<members>EfetuarDescontoManualAssUseCaseTest</members>
+		<members>EfetuarReducaoAssinaturaUseCase</members>
+		<members>EfetuarReducaoAssinaturaUseCaseTest</members>
+		<members>ResgateDeCreditoFactory</members>
+		<members>ResgateDeCreditoFactoryTest</members>
+		<members>ResgateFactory</members>
+		<members>ResgateFactoryTest</members>
+		<members>ResgateTipoDeRegistro</members>
+		<members>ResgateTipoDeRegistroTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Contrato_Pai__c.Data_de_Agendamento_Dia_Vencimento__c</members>
+		<members>AtribuicaoCreditoHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>Atribuicao_Credito_Event__e.ValorAbatimentoFaturas__c</members>
+		<members>Atribuicao_Credito_Event__e.ValorDescontoMensalidade__c</members>
 		<name>CustomField</name>
 	</types>
-	 <types>
-        <members>Pagina_de_registro_Contrato_pai_Admin</members>
-        <members>Pagina_de_registro_Contrato_pai_Padrao</members>
-        <name>FlexiPage</name>
-    </types>
-    <types>
-        <members>Contrato_Pai__c-Layout de página - Contrato pai - Administrador</members>
-        <members>Contrato_Pai__c-Layout de página - Contrato pai - Padrão</members>
-        <name>Layout</name>
-    </types>
-    <version>60.0</version>
+	<types>
+		<members>Atribuicao_Credito_Event__e</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Resgate__c.Abatimento_Faturas</members>
+		<name>RecordType</name>
+	</types>
+	<version>60.0</version>
 </Package>
