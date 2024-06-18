@@ -33,5 +33,9 @@
 		<members>Atribuicao_Credito_Event__e.ValorDescontoMensalidade__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>Atribuicao_Credito_Event__e</members>
+		<name>CustomObject</name>
+	</types>
 	<version>60.0</version>
 </Package>
