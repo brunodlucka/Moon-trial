@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Dia_Vencimento__c</fullName>
     <externalId>false</externalId>
-    <label>Dia de Vencimento</label>
+    <label>Dia de cobrança</label>
     <required>false</required>
     <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
