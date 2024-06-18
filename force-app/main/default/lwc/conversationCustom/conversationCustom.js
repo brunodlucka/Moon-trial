@@ -2,6 +2,7 @@ import { LightningElement, api, wire } from 'lwc';
 import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
 import { getFocusedTabInfo, refreshTab } from 'lightning/platformWorkspaceApi';
 import realizarTransferenciaConversa from '@salesforce/apex/TransferirConversaParaBotController.realizarTransferenciaConversa';
+import { NavigationMixin } from 'lightning/navigation';
 
 import Id from "@salesforce/user/Id";
 
@@ -16,14 +17,17 @@ import ID_OWNER_FIELD from "@salesforce/schema/MessagingSession.OwnerId";
 import ID_CONVERSATION_FIELD from "@salesforce/schema/MessagingSession.Conversation.ConversationIdentifier";
 import NAME_FIELD from '@salesforce/schema/MessagingSession.Name';
 import STATUS_FIELD from '@salesforce/schema/MessagingSession.Status';
+import ID_LEAD_FIELD from '@salesforce/schema/MessagingSession.LeadId';
 
 import labelBotaoEncerrarChatComNPS from '@salesforce/label/c.labelBotaoEncerrarChatComNPS';
 
-export default class ConversationCustom extends LightningElement {
+export default class ConversationCustom extends NavigationMixin(LightningElement) {
     @api recordId;
 
     conversationId;
+    leadId;
     loadSpinner = false;
+    direcionado = false;
 
     userId = Id;
 
@@ -33,7 +37,7 @@ export default class ConversationCustom extends LightningElement {
 
     @wire(getRecord, {
         recordId: '$recordId',
-        fields: [STATUS_FIELD, ID_CONVERSATION_FIELD, ID_OWNER_FIELD, NAME_FIELD]
+        fields: [STATUS_FIELD, ID_CONVERSATION_FIELD, ID_OWNER_FIELD, NAME_FIELD, ID_LEAD_FIELD]
     })
     messagingSession;
 
@@ -41,9 +45,13 @@ export default class ConversationCustom extends LightningElement {
     messageContext;
 
     get desabilitaAcoes() {
-        return (getFieldValue(this.messagingSession.data, STATUS_FIELD) !== 'Active') || 
-                (getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Active' && 
-                 getFieldValue(this.messagingSession.data, ID_OWNER_FIELD) != this.userId);
+        var desabilitaAcoesVar = (getFieldValue(this.messagingSession.data, STATUS_FIELD) !== 'Active') || 
+                                 (getFieldValue(this.messagingSession.data, STATUS_FIELD) === 'Active' && 
+                                  getFieldValue(this.messagingSession.data, ID_OWNER_FIELD) != this.userId);
+
+        this.direcionaParaLead(desabilitaAcoesVar);
+
+        return desabilitaAcoesVar;
     }
 
     transferirParaMelHandler() {
@@ -90,4 +98,24 @@ export default class ConversationCustom extends LightningElement {
         });
         this.dispatchEvent(event);
     }
+
+    direcionaParaLead(desabilitaAcoesVar){
+        this.leadId = getFieldValue(this.messagingSession.data, ID_LEAD_FIELD);
+
+        if(this.leadId !== undefined && this.direcionado == false && !desabilitaAcoesVar){
+
+            this.direcionado = true;
+
+            this[NavigationMixin.Navigate]({
+                type: 'standard__recordPage',
+                attributes: {
+                    recordId: this.leadId,
+                    objectApiName: 'Lead',
+                    actionName: 'view'
+                }
+            });
+        }
+        
+    }
+
 }

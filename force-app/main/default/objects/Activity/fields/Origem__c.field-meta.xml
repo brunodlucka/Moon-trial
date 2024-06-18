@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Origem__c</fullName>
+    <description>US 7574 - Campo criado para armazenar a origem da tarefa</description>
+    <externalId>false</externalId>
+    <label>Origem</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ChatBot-Mel</fullName>
+                <default>false</default>
+                <label>ChatBot-Mel</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

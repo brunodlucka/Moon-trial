@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QueueRoutingConfig xmlns="http://soap.sforce.com/2006/04/metadata">
-    <capacityPercentage>25.0</capacityPercentage>
+    <capacityPercentage>5.0</capacityPercentage>
+    <capacityType>INHERITED</capacityType>
     <isAttributeBased>false</isAttributeBased>
     <label>Roteamento do Chat</label>
     <routingModel>MOST_AVAILABLE</routingModel>
