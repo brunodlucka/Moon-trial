@@ -69,7 +69,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_SurveyTaker</targetReference>
+                <targetReference>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -98,27 +98,6 @@ Fluxo criado para ser executado após todas respostas do survey response serem s
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>obter_SurveyTaker</name>
-        <label>Obter survey taker</label>
-        <locationX>50</locationX>
-        <locationY>647</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.SurveyTaker__r.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SurveyTaker__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <start>
         <locationX>485</locationX>
         <locationY>0</locationY>
@@ -142,12 +121,12 @@ Fluxo criado para ser executado após todas respostas do survey response serem s
         <name>Survey_Question_Response_Subflow_Gerar_lead_a_partir_da_pesquisa_NPS</name>
         <label>Survey Question Response - Subflow - Gerar lead a partir da pesquisa NPS</label>
         <locationX>50</locationX>
-        <locationY>755</locationY>
+        <locationY>647</locationY>
         <flowName>SurveyQuestionResponseSubflowGerarLeadAPartirDaPesquisaNPS</flowName>
         <inputAssignments>
             <name>Record</name>
             <value>
-                <elementReference>obter_SurveyTaker</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>

@@ -4,7 +4,7 @@
     <assignments>
         <name>atribuicaoQuantidadeResponstasEncontradas</name>
         <label>Atribuir quantidade de responstas encontradas</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>varQuantidadeRespostas</assignToReference>
@@ -20,7 +20,7 @@
     <assignments>
         <name>atribuirCelularIndicado</name>
         <label>Atribuir celular indicado</label>
-        <locationX>402</locationX>
+        <locationX>666</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>varCelularLead</assignToReference>
@@ -36,7 +36,7 @@
     <assignments>
         <name>atribuirNomeAmigoIndicado</name>
         <label>Atribuir amigo indicado</label>
-        <locationX>138</locationX>
+        <locationX>402</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>varNomeLead</assignToReference>
@@ -71,16 +71,45 @@
         </value>
     </constants>
     <decisions>
+        <name>decisao_LeadDeveSerCriado</name>
+        <label>Lead deve ser criado?</label>
+        <locationX>314</locationX>
+        <locationY>1058</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_LeadDeveSerCriado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formulaTelefonePadronizado</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>formulaVerificarLetrasCelular</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterFilaLead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>decisaoNpsPosHospedagem</name>
         <label>NPS é de pós hospedagem?</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_NPSPosHospedagem</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Record.Survey__r.Name</leftValueReference>
+                <leftValueReference>Record.Survey__c</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Avaliação de pós-hospedagem</stringValue>
@@ -95,7 +124,7 @@
     <decisions>
         <name>decisaoTodasPerguntasDeIndicacaoForamRespondidas</name>
         <label>Todas perguntas de indicação foram respondidas?</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>458</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -117,7 +146,7 @@
     <decisions>
         <name>verificarRespostasIndicacao</name>
         <label>Verificar respostas de indicação</label>
-        <locationX>402</locationX>
+        <locationX>666</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>loopColecaoDeRespostas</targetReference>
@@ -208,10 +237,10 @@ Este fluxo tem como objetivo automatizar a criação de leads a partir da coleta
     <formulas>
         <name>formulaTelefonePadronizado</name>
         <dataType>String</dataType>
-        <expression>/* Caso a quantidade de números informado pelo usuário for MENOR que 10, o telefone do lead será preenchido com o valor &apos;99999999999&apos; */
+        <expression>/* Caso a quantidade de números informado pelo usuário for MENOR que 10, o campo será vazio e o lead não será criado ao final*/
 IF(
     LEN({!formulaRemocaoCaracEspTelefone}) &lt; 10,
-    &apos;99999999999&apos;,
+    &apos;&apos;,
 /* Caso o número informado pelo usuário for IGUAL a 10, será incluído um &apos;9&apos; após o segundo elemento */
     IF(
         LEN({!formulaRemocaoCaracEspTelefone}) = 10, 
@@ -225,12 +254,17 @@ IF(
     )
 )</expression>
     </formulas>
+    <formulas>
+        <name>formulaVerificarLetrasCelular</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNUMBER({!formulaTelefonePadronizado})</expression>
+    </formulas>
     <interviewLabel>Survey Question Response Subflow - Gerar lead a partir da pesquisa NPS {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Survey Question Response - Subflow - Gerar lead a partir da pesquisa NPS</label>
     <loops>
         <name>loopColecaoDeRespostas</name>
         <label>Loop coleção de respostas</label>
-        <locationX>50</locationX>
+        <locationX>314</locationX>
         <locationY>566</locationY>
         <collectionReference>Obter_respostas_de_indica_o</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -238,7 +272,7 @@ IF(
             <targetReference>verificarRespostasIndicacao</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>obterFilaLead</targetReference>
+            <targetReference>decisao_LeadDeveSerCriado</targetReference>
         </noMoreValuesConnector>
     </loops>
     <processMetadataValues>
@@ -264,20 +298,20 @@ IF(
         <name>criarLead</name>
         <label>Criar lead</label>
         <locationX>50</locationX>
-        <locationY>1166</locationY>
+        <locationY>1274</locationY>
         <faultConnector>
             <targetReference>logCriacaoDeLead</targetReference>
         </faultConnector>
         <inputAssignments>
             <field>CPFIndicante__c</field>
             <value>
-                <elementReference>Record.Contact__r.Account.Numero_do_Documento_1__c</elementReference>
+                <elementReference>Record.SurveyTaker__r.Contact__r.Account.Numero_do_Documento_1__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>Cliente_indicante__c</field>
             <value>
-                <elementReference>Record.Contact__r.AccountId</elementReference>
+                <elementReference>Record.SurveyTaker__r.Contact__r.Account.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -289,7 +323,7 @@ IF(
         <inputAssignments>
             <field>EmailIndicante__c</field>
             <value>
-                <elementReference>Record.Contact__r.Account.Email__c</elementReference>
+                <elementReference>Record.SurveyTaker__r.Contact__r.Email</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -319,7 +353,7 @@ IF(
         <inputAssignments>
             <field>NomeIndicante__c</field>
             <value>
-                <elementReference>Record.Contact__r.Account.Name</elementReference>
+                <elementReference>Record.SurveyTaker__r.Contact__r.Account.Name</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -346,7 +380,7 @@ IF(
     <recordLookups>
         <name>Obter_respostas_de_indica_o</name>
         <label>Obter respostas de indicação</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -357,7 +391,7 @@ IF(
             <field>SurveyTaker__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Record.Id</elementReference>
+                <elementReference>Record.SurveyTaker__r.Id</elementReference>
             </value>
         </filters>
         <filters>
@@ -375,7 +409,7 @@ IF(
         <name>obterFilaLead</name>
         <label>Obter fila lead</label>
         <locationX>50</locationX>
-        <locationY>1058</locationY>
+        <locationY>1166</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>criarLead</targetReference>
@@ -400,7 +434,7 @@ IF(
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>452</locationX>
+        <locationX>716</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoNpsPosHospedagem</targetReference>
@@ -411,12 +445,12 @@ IF(
         <name>logCriacaoDeLead</name>
         <label>Log criação de lead</label>
         <locationX>314</locationX>
-        <locationY>1274</locationY>
+        <locationY>1382</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
             <value>
-                <elementReference>Record.Contact__r.AccountId</elementReference>
+                <elementReference>Record.SurveyTaker__r.Contact__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -454,7 +488,7 @@ IF(
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
-        <objectType>SurveyTaker__c</objectType>
+        <objectType>SurveyQuestionResponse__c</objectType>
     </variables>
     <variables>
         <name>varCelularLead</name>
