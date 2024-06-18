@@ -42,142 +42,53 @@ public class CartaDeCreditoFactoryTest {
         carta.Conta__c = conta.Id;
         insert carta;
     }
-    
+
     @isTest
-    static void criarCartaCancelamentoCreditoTest() {
-        Decimal saldo = 50.0;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.caso = caso;
-        parametros.precoDeListaProduto = 278;
-        parametros.novaQntdContratada = 10; 
-        parametros.ciclosRestantes = 11;
-        parametros.assinaturaCancelada = assinatura;
-        parametros.docEntryDiariasUtilizadas = '45697';
-        parametros.transNumDiariasUtilizadas = '65221';
-        parametros.transNumMulta = '16454';
-        parametros.docEntryMulta = '99456';
-        parametros.saldo = 200;
-        parametros.valorPago = 300;
-        parametros.totalMultas = 150;
+    public static void deveGerarUmObjetoDeCartaDeCreditoDeCancelamentoComSucessoTest() {
+        CartaDeCreditoFactory.Parametros parametros = montarParametrosCartaDeCreditoFactory();
 
         Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaCancelamentoCredito(parametros);
+        Carta_de_Credito__c carta = new CartaDeCreditoFactory(parametros).criarCartaDeCreditoParaCancelamento();
         Test.stopTest();
 
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.CANCELAMENTO);
-    }
-    
-        @isTest
-    static void criarCartaCancelamentoDebitoTest() {
-        Decimal saldo = 50.0;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-        SBQQ__Subscription__c assinatura = TestUtils.obterPrimeiraAssinaturaEncontrada();
-
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.caso = caso;
-        parametros.precoDeListaProduto = 278;
-        parametros.novaQntdContratada = 10; 
-        parametros.ciclosRestantes = 11;
-        parametros.assinaturaCancelada = assinatura;
-        parametros.docEntryDiariasUtilizadas = '45697';
-        parametros.transNumDiariasUtilizadas = '65221';
-        parametros.transNumMulta = '16454';
-        parametros.docEntryMulta = '99456';
-        parametros.saldo = 200;
-        parametros.valorPago = 300;
-        parametros.totalMultas = 150;
-
-        Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaCancelamentoDebito(parametros);
-        Test.stopTest();
-
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.CANCELAMENTO);
-    }
-    
-    @isTest
-    static void criarCartaReducaoTest() {
-        Decimal credito = 50.0;
-        Decimal preco = 126.0;
-        Integer qndtDias = 2;
-        Integer ciclos = 8;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.caso = caso;
-        parametros.credito = credito;
-        parametros.precoDeListaProduto = preco;
-        parametros.novaQntdContratada = qndtDias; 
-        parametros.ciclosRestantes = ciclos;
-
-        Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducao(parametros);
-        Test.stopTest();
-
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.REDUCAO_DIARIAS, 'Deveria ter criado uma carta de origem redução');
+        System.assertEquals(CartaDeCreditoPickListsValues.CANCELAMENTO, carta.Origem__c, 'A carta de crédito deve ser de origem Cancelamento');
+        System.assertEquals(100, carta.Valor_inicial__c, 'O valor inicial da carta deve ser o informado no parâmetro crédito');
     }
 
     @isTest
-    static void criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculadoTest() {
-        Decimal credito = 50.0;
-        Decimal preco = 126.0;
-        Integer qndtDias = 2;
-        Integer ciclos = 8;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.caso = caso;
-        parametros.credito = credito;
-        parametros.precoDeListaProduto = preco;
-        parametros.novaQntdContratada = qndtDias; 
-        parametros.ciclosRestantes = ciclos;
+    public static void deveGerarUmObjetoDeCartaDeCreditoDeReducaoComSucessoTest() {
+        CartaDeCreditoFactory.Parametros parametros = montarParametrosCartaDeCreditoFactory();
 
         Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(parametros);
+        Carta_de_Credito__c carta = new CartaDeCreditoFactory(parametros).criarCartaDeCreditoParaReducao();
         Test.stopTest();
 
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.REDUCAO_DIARIAS, 'Deveria ter criado uma carta de origem redução');
-        System.assertEquals(50.0, carta.ReconcileAmount_SAP__c, 'O valor do campo ReconcileAmount__SAP__c deveria ser 50.0');
+        System.assertEquals(CartaDeCreditoPickListsValues.REDUCAO_DIARIAS, carta.Origem__c, 'A carta de crédito deve ser de origem Redução');
+        System.assertEquals(100, carta.Valor_inicial__c, 'O valor inicial da carta deve ser o informado no parâmetro crédito');
     }
 
     @isTest
-    static void criarCartaUpgradeTest() {
-        Decimal credito = 50.0;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
-
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.credito = credito;
-        parametros.caso = caso;
+    public static void deveGerarUmObjetoDeCartaDeCreditoDeUpgradeComSucessoTest() {
+        CartaDeCreditoFactory.Parametros parametros = montarParametrosCartaDeCreditoFactory();
+        parametros.novaQntdContratada = 2;
+        parametros.precoDeListaProduto = 300;
+        parametros.ciclosRestantes = 8;
 
         Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngrade(parametros);
+        Carta_de_Credito__c carta = new CartaDeCreditoFactory(parametros).criarCartaDeCreditoParaUpgradeDowngrade();
         Test.stopTest();
 
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.UPGRADE_PLANO);
+        System.assertEquals(CartaDeCreditoPickListsValues.UPGRADE_PLANO, carta.Origem__c, 'A carta de crédito deve ser de origem Upgrade');
+        System.assertEquals(100, carta.Valor_inicial__c, 'O valor inicial da carta deve ser o informado no parâmetro crédito');
+        System.assert(carta.ReconcileAmount_SAP__c > 0, 'O valor ReconcileAmount deve ser maior que 0');
     }
 
-    @isTest
-    static void criarCartaDeCreditoParaUpgradeComValorReconcileAmountCalculadoTest() {
-        Decimal credito = 50.0;
-        Decimal preco = 126.0;
-        Integer qndtDias = 2;
-        Integer ciclos = 8;
-        Case caso = TestUtils.obterPrimeiroCasoEncontrado();
+    private static CartaDeCreditoFactory.Parametros montarParametrosCartaDeCreditoFactory() {
+        Case casoRelacionado = TestUtils.obterPrimeiroCasoEncontrado();
 
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametros = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametros.caso = caso;
-        parametros.credito = credito;
-        parametros.precoDeListaProduto = preco;
-        parametros.novaQntdContratada = qndtDias; 
-        parametros.ciclosRestantes = ciclos;
-
-        Test.startTest();
-        Carta_de_Credito__c carta = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(parametros);
-        Test.stopTest();
-
-        System.assertEquals(carta.Origem__c, CartaDeCreditoPickListsValues.UPGRADE_PLANO, 'Deveria ter criado uma carta de origem upgrade');
-        System.assertEquals(50.0, carta.ReconcileAmount_SAP__c, 'O valor do campo ReconcileAmount__SAP__c deveria ser 50.0');
+        CartaDeCreditoFactory.Parametros parametros = new CartaDeCreditoFactory.Parametros();
+        parametros.caso = casoRelacionado;
+        parametros.credito = 100;
+        return parametros;
     }
 }
