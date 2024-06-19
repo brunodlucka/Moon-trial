@@ -18,10 +18,12 @@ public class EfetuarReducaoAssinaturaUseCase {
     ParametroProcesso parametros;
     Log log;
     TokenSAP token;
+    Decimal creditoTotal;
 
     public EfetuarReducaoAssinaturaUseCase(ParametroProcesso parametros) {
         this.log = new Log();
         this.parametros = parametros;
+        this.creditoTotal = this.parametros.credito;
         this.subscriptionRepo = new SubscriptionRepository();
         this.accRepo = new AccountRepository();
         this.assetRepo = new AssetRepository();
@@ -78,7 +80,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         casoReducao.Id = this.parametros.casoId;
         casoReducao.Status = CasePickListsValues.FINALIZADO;
         casoReducao.Assinatura__c = this.parametros.assinaturaId;
-        casoReducao.Credito__c = this.parametros.credito;
+        casoReducao.Credito__c = this.creditoTotal;
         casoReducao.Multa_nao_compensatoria__c = this.parametros.multaNaoCompensatoria > 0 ? this.parametros.multaNaoCompensatoria : this.parametros.multaNaoCompensatoriaIsentada;
         casoReducao.Multa_por_permanencia_minima__c = this.parametros.multaPermanenciaMinima;
         casoReducao.Saldo_Final__c = this.parametros.novoValorTotal;
@@ -90,7 +92,7 @@ public class EfetuarReducaoAssinaturaUseCase {
     private void lancarEventoDeAtribuicaoDeCredito(Decimal precoLista) {
         Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
         event.CasoId__c = this.parametros.casoId;
-        event.Credito__c = this.parametros.credito;
+        event.Credito__c = this.creditoTotal;
         event.Preco_Lista__c = precoLista;
         event.Ciclos_Restantes__c = this.parametros.totalCiclos - this.parametros.cicloAtual;
         event.Quantidade__c = this.parametros.novaQuantidadeDiarias();
@@ -217,7 +219,7 @@ public class EfetuarReducaoAssinaturaUseCase {
         linha.IdVindiItemAssinatura__c = assinatura.SBQQ__QuoteLine__r.IdVindiItemAssinatura__c;
         linha.SBQQ__Number__c = 1;
         linha.SBQQ__Quantity__c = this.parametros.novaQuantidadeDiarias();
-        linha.SBQQ__AdditionalDiscountAmount__c = this.parametros.credito / this.parametros.novaQuantidadeDiarias();
+        linha.SBQQ__AdditionalDiscountAmount__c = this.creditoTotal / this.parametros.novaQuantidadeDiarias();
         linhasDeCotacao.add(linha);
 
         if (temValorDeMulta()) {
