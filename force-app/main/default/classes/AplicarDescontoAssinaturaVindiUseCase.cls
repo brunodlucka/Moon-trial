@@ -62,7 +62,7 @@ public class AplicarDescontoAssinaturaVindiUseCase {
                 Decimal amount = calcularValorDesconto();
                 aplicarDescontoVindi(productItemId, amount, this.ciclosRestantes);
                 
-                this.parametroProcesso.valorDescontoMensalidade = amount;
+                this.parametroProcesso.valorDescontoMensalidade = amount * this.ciclosRestantes;
             }
         } catch (Exception ex) {
             this.log.excecaoSemSalvar(ex);

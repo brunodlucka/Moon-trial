@@ -41,5 +41,14 @@
 		<members>Resgate__c.Abatimento_Faturas</members>
 		<name>RecordType</name>
 	</types>
+	<types>
+		<members>Pagina_de_registro_Carta_de_credito_Padrao</members>
+		<members>Pagina_de_registro_ResgateDesconto_em_mensalidade_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>Case-Layout de página - Caso - Manutenção de assinatura - Padrão</members>
+		<name>Layout</name>
+	</types>   
 	<version>60.0</version>
 </Package>
