@@ -5,28 +5,34 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     public override void executar() {
-        Resgate__c resgateDaIteracao;
-        try {
-            for (Resgate__c resgate : this.resgates) {
-                resgateDaIteracao = resgate;
-                gerarPedidosDo(resgate);
-            }
+        List<Log__c> logsGerados = new List<Log__c>();
 
-            if (!this.resgatesAAtualizar.isEmpty()) {
-                this.resgateRepo.atualizar(this.resgatesAAtualizar);
+        for (Resgate__c resgate : this.resgates) {
+            this.log.logs = new List<Log__c>();
+
+            try {
+                gerarPedidosDo(resgate);
+            } catch (Exception ex) {
+                this.log.excecaoSemSalvar(ex);
+            } finally {
+                this.log.setContaId(resgate.Conta__c);
+                this.log.setResgateId(resgate.Id);    
+                logsGerados = this.log.logs;            
             }
-            if (!this.ativosAAtualizar.isEmpty()) {
-                this.assetRepo.atualizar(this.ativosAAtualizar);
-            }
-        } catch (Exception ex) {
-            this.log.excecaoSemSalvar(ex);
-        } finally {
-            this.log.salvar();
+        }
+
+        this.log.logs = logsGerados;
+        this.log.salvar();
+
+        if (!this.resgatesAAtualizar.isEmpty()) {
+            this.resgateRepo.atualizar(this.resgatesAAtualizar);
+        }
+        if (!this.ativosAAtualizar.isEmpty()) {
+            this.assetRepo.atualizar(this.ativosAAtualizar);
         }
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
-       try {
         Boolean criouTodosOsPedidos = true;
         Integer AgreementRowNumber = 1;
 
@@ -75,12 +81,5 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
                 this.resgatesAAtualizar.add(resgateAAtualizar);
             }
         }
-       } catch (Exception ex) {
-        this.log.excecaoSemSalvar(ex);
-    } finally {
-        this.log.setContaId(resgate?.Conta__c);
-        this.log.setResgateId(resgate?.Id);
-        this.log.salvar();
-    }
     }
 }
