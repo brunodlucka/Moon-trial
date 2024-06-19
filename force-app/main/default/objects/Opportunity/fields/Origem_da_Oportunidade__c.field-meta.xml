@@ -5,8 +5,7 @@
     <label>Origem da Oportunidade</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
-    <trackHistory>false</trackHistory>
-    <trackTrending>false</trackTrending>
+    <trackHistory>true</trackHistory>
     <type>Picklist</type>
     <valueSet>
         <valueSetDefinition>
@@ -75,6 +74,11 @@
                 <fullName>Migração</fullName>
                 <default>false</default>
                 <label>Migração</label>
+            </value>
+            <value>
+                <fullName>Pendência Site</fullName>
+                <default>false</default>
+                <label>Pendência Site</label>
             </value>
         </valueSetDefinition>
     </valueSet>

@@ -75,10 +75,12 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>05/06/2024 - Heitor Bresola
+    <description>19/06/2024 - Junior Zandrowski
+Adicionado o subflow &apos;Oportunidade - Subflow - Atualizar Fase e Origem&apos;.
+
+05/06/2024 - Heitor Bresola
 Adicionado o subflow &apos;Oportunidade - Subflow - Atualização das origens da primeira e última conversão da conta&apos;.
 Ajustado o nome do perfil na decisão &apos;Verica Usuário&apos;.
-
 
 09/05/2024 - Leonardo Barão
 Retirada da decisão de atualizar data inicial da cotação relacionada a oportunidade.
@@ -233,10 +235,32 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         </inputAssignments>
     </subflows>
     <subflows>
+        <name>OportunidadeSubflowAtualizarFaseEOrigem</name>
+        <label>Oportunidade - Subflow - Atualizar Fase e Origem</label>
+        <locationX>490</locationX>
+        <locationY>755</locationY>
+        <flowName>OportunidadeSubflowAtualizarFaseEOrigem</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>RecordPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</name>
         <label>Oportunidade - Subflow - Criação de registros de Desempenho</label>
         <locationX>490</locationX>
         <locationY>647</locationY>
+        <connector>
+            <targetReference>OportunidadeSubflowAtualizarFaseEOrigem</targetReference>
+        </connector>
         <flowName>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</flowName>
         <inputAssignments>
             <name>Record</name>
