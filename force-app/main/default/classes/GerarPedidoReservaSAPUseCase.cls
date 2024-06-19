@@ -8,7 +8,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
         List<Log__c> logsGerados = new List<Log__c>();
 
         for (Resgate__c resgate : this.resgates) {
-            this.log.logs = new List<Log__c>();
+            this.log.logs.clear();
 
             try {
                 gerarPedidosDo(resgate);
