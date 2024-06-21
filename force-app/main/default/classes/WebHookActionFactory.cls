@@ -10,7 +10,6 @@ public class WebHookActionFactory {
 
     static {
          action = new Map<String, Type>();
-         action.put(WebHookEventType.BILL_CREATED, WebHookFaturaEmitidaUseCase.class);
          action.put(WebHookEventType.CHARGE_REJECTED, WebHookCobrancaRejeitadaUseCase.class);
          action.put(WebHookEventType.BILL_PAID, WebHookFaturaPagaUseCase.class);
          action.put(WebHookEventType.BILL_CANCELLED, WebHookFaturaCanceladaUseCase.class);

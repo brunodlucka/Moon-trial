@@ -13,8 +13,6 @@ public class OpportunityRepositoryTest {
         Opportunity oportunidade = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, false);
         Contrato_Pai__c contratoPai = TestUtils.criarContratoPai(conta, true);
         Contract contrato = TestUtils.criarContratoFilho(true, conta, contratoPai, Test.getStandardPricebookId());
-        oportunidade.IdVindiFatura__c = IDS_TESTE;
-        oportunidade.Epoch_Vindi_Fatura__c = IDS_TESTE;
         oportunidade.StageName = OpportunityPickListsValues.OPORTUNIDADE_NOVA;
         oportunidade.AccountId = conta.Id;
         oportunidade.SBQQ__RenewedContract__c = contrato.Id;
@@ -73,21 +71,6 @@ public class OpportunityRepositoryTest {
 
         List<Opportunity> listaOpt = new OpportunityRepository().obterPorTipo(conta.Id, new List<String> { OpportunityPickListsValues.ADESAO });
         System.assertEquals(1, listaOpt.size());
-    }
-
-    @isTest 
-    static void obterPorIdFaturaEIdentificadorTest() {	
-        Opportunity opt = new OpportunityRepository().obterPor(IDS_TESTE, IDS_TESTE);
-        System.assert(opt != null);
-    }
-
-    @isTest 
-    static void obterPorIdFaturaEIdentificadorInvalidos() {	
-
-        String idFaturaInvalida = '40949495';
-
-        Opportunity opt = new OpportunityRepository().obterPor(idFaturaInvalida, IDS_TESTE);
-        System.assertEquals(null, opt);
     }
     
     @isTest
