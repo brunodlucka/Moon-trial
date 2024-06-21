@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ChatBot_Obter_canal_de_entrada</members>
-		<name>Flow</name>
+		<members>WebHookFaturaEmitidaUseCase</members>
+		<members>WebHookFaturaEmitidaUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
-	<version>58.0</version>
+	<types>
+		<members>Opportunity.Epoch_Vindi_Fatura__c</members>
+		<members>Opportunity.IdVindiFatura__c</members>
+		<name>CustomField</name>
+	</types>
+	<version>60.0</version>
 </Package>
