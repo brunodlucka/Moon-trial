@@ -10,8 +10,23 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
+		<members>AssignBtn</members>
+		<members>AssignSuccessSummary</members>
+		<members>AssignSuccessTitle</members>
+		<members>AssignToBtn</members>
+		<members>AssigningBtn</members>
+		<members>DisplayViewLabel</members>
+		<members>HeaderText</members>
+		<members>NoResultSummary</members>
+		<members>NoResultTitle</members>
 		<members>NoViewSelection</members>
+		<members>SearchBlockTitle</members>
+		<members>SearchBtn</members>
 		<members>TooManyRowsError</members>
+		<members>TooManyRowsSummary</members>
+		<members>TooManyRowsTitle</members>
+		<members>TotalFooterLabel</members>
+		<members>ViewSearchSection</members>
 		<name>CustomLabel</name>
 	</types>
 	<types>
