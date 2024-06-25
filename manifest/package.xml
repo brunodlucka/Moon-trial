@@ -1,16 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>WebHookActionFactory</members>
-		<members>WebHookCobrancaCanceladaUseCaseTest</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
-		<members>WebHookEventType</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
+		<members>MassReassignOpportunitiesController</members>
+		<members>MassReassignOpportunitiesControllerTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>MassReassignOpportunities</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
+		<members>AssignBtn</members>
+		<members>AssignSuccessSummary</members>
+		<members>AssignSuccessTitle</members>
+		<members>AssignToBtn</members>
+		<members>AssigningBtn</members>
+        <members>CloseDateCriteriaLabel</members>
+        <members>CriteriaSearchSection</members>
+		<members>DisplayViewLabel</members>
+		<members>HeaderText</members>
+        <members>NewViewLinkLabel</members>
+		<members>NoResultSummary</members>
+		<members>NoResultTitle</members>
+		<members>NoViewSelection</members>
+        <members>ResultBlockTitle</members>
+		<members>SearchBlockTitle</members>
+		<members>SearchBtn</members>
+        <members>SearchingBtn</members>
+		<members>TooManyRowsError</members>
+		<members>TooManyRowsSummary</members>
+		<members>TooManyRowsTitle</members>
+		<members>TotalFooterLabel</members>
+		<members>ViewSearchSection</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>Reassign_Helper__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>MassReassignOpportunitiesAssets</members>
+		<name>StaticResource</name>
 	</types>
 	<version>60.0</version>
 </Package>
