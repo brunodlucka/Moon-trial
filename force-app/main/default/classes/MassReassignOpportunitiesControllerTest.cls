@@ -13,14 +13,14 @@ public class MassReassignOpportunitiesControllerTest {
 		controller.refreshOptyList();
 		controller.filterId = controller.listviewoptions[1].getValue();
 		controller.refreshOptyList();
-		controller.searchRecord.StageName = 'Oportunidade Nova';
+		controller.searchRecord.StageName = 'Negociação';
 		controller.helperRecord.ClosedDate_From__c = System.today();
 		controller.helperRecord.ClosedDate_To__c = System.today()+2;
 		controller.helperRecord.From__c = System.today();
 		controller.helperRecord.To__c = System.today()+1;
 		controller.searchRecord.Tipo_da_Oportunidade__c = OpportunityPickListsValues.ADESAO;
 		controller.refreshOptyListBySearch();
-		
+
 		System.assert(controller.optyList.size()>0);
 		
 		controller.optyList[0].selected = true;
