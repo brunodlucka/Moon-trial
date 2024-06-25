@@ -138,7 +138,7 @@ public with sharing class MassReassignOpportunitiesController {
         //We also need to reassign the open activities to the new owner
         //To do so, we first loop on all the opportunities to retrieve their Open Activities
         //Then we loop through the Task or Events and reassign them
-        for(Opportunity tempOpty:[select id,(select id,isTask from OpenActivities order by ActivityDate DESC, LastModifiedDate DESC limit 500) from Opportunity where id in :optyToUpdateList]){
+        for(Opportunity tempOpty:[select id,(select id,isTask from OpenActivities order by ActivityDate ASC, LastModifiedDate DESC limit 500) from Opportunity where id in :optyToUpdateList]){
         	for (OpenActivity tempActivity:tempOpty.OpenActivities){
         		if (tempActivity.IsTask) taskToUpdateList.add(new Task(id=tempActivity.id,ownerId=helperRecord.Assign_to__c));
         		else EventToUpdateList.add(new Event(id=tempActivity.id,ownerId=helperRecord.Assign_to__c));
