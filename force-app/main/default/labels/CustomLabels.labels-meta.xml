@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>labelBotaoEncerrarChatComNPS</fullName>
-        <categories>Sessão do Messaging</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Label do botão customizado de encerrar chat da Sessão do Msg</shortDescription>
-        <value>Encerrar chat com pesquisa NPS</value>
+        <fullName>NoViewSelection</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NoViewSelection</shortDescription>
+        <value>- None -</value>
+    </labels>
+    <labels>
+        <fullName>TooManyRowsError</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>TooManyRowsError</shortDescription>
+        <value>The total number of open activities on the opportunities you selected is greater than the system can handle. Please reduce the number of opportunities to reassign</value>
     </labels>
 </CustomLabels>
