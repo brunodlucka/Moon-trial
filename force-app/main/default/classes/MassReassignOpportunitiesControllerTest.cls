@@ -5,7 +5,9 @@ public class MassReassignOpportunitiesControllerTest {
     public static void massReassignOppControllerTest() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
-        Opportunity opp = TestUtils.criarOportunidade(conta, contato, 'Cartão de Crédito', true);
+        Opportunity opp = TestUtils.criarOportunidade(conta, contato, 'Cartão de Crédito', false);
+        opp.CloseDate = System.today()+1;
+        insert opp;
 		
 		MassReassignOpportunitiesController controller = new MassReassignOpportunitiesController();
 		controller.refreshOptyList();
