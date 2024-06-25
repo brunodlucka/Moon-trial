@@ -15,14 +15,18 @@
 		<members>AssignSuccessTitle</members>
 		<members>AssignToBtn</members>
 		<members>AssigningBtn</members>
+        <members>CloseDateCriteriaLabel</members>
+        <members>CriteriaSearchSection</members>
 		<members>DisplayViewLabel</members>
 		<members>HeaderText</members>
         <members>NewViewLinkLabel</members>
 		<members>NoResultSummary</members>
 		<members>NoResultTitle</members>
 		<members>NoViewSelection</members>
+        <members>ResultBlockTitle</members>
 		<members>SearchBlockTitle</members>
 		<members>SearchBtn</members>
+        <members>SearchingBtn</members>
 		<members>TooManyRowsError</members>
 		<members>TooManyRowsSummary</members>
 		<members>TooManyRowsTitle</members>

@@ -41,6 +41,22 @@
         <value>In progress ...</value>
     </labels>
     <labels>
+        <fullName>CloseDateCriteriaLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>CloseDateCriteriaLabel</shortDescription>
+        <value>Closed Date</value>
+    </labels>
+    <labels>
+        <fullName>CriteriaSearchSection</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>CriteriaSearchSection</shortDescription>
+        <value>Search with a search criteria</value>
+    </labels>
+    <labels>
         <fullName>DisplayViewLabel</fullName>
         <categories>Opty Reassign Page</categories>
         <language>en_US</language>
@@ -89,6 +105,14 @@
         <value>- None -</value>
     </labels>
     <labels>
+        <fullName>ResultBlockTitle</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>ResultBlockTitle</shortDescription>
+        <value>Results</value>
+    </labels>
+    <labels>
         <fullName>SearchBlockTitle</fullName>
         <categories>Opty Reassign Page</categories>
         <language>en_US</language>
@@ -103,6 +127,14 @@
         <protected>true</protected>
         <shortDescription>SearchBtn</shortDescription>
         <value>Search</value>
+    </labels>
+    <labels>
+        <fullName>SearchingBtn</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>SearchingBtn</shortDescription>
+        <value>Searching ...</value>
     </labels>
     <labels>
         <fullName>TooManyRowsError</fullName>
