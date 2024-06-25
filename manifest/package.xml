@@ -1,16 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>OpportunityRepository</members>
-		<members>OpportunityRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>WebHookActionFactory</members>
-		<members>WebHookCobrancaCanceladaUseCaseTest</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
-		<members>WebHookEventType</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
+		<members>MassReassignOpportunitiesController</members>
+		<members>MassReassignOpportunitiesControllerTest</members>
 		<name>ApexClass</name>
 	</types>
+	<types>
+		<members>MassReassignOpportunities</members>
+		<name>ApexPage</name>
+	</types>    
 	<version>60.0</version>
 </Package>
