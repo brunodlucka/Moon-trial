@@ -8,7 +8,7 @@
 	<types>
 		<members>MassReassignOpportunities</members>
 		<name>ApexPage</name>
-	</types>    
+	</types>
 	<types>
 		<members>NoViewSelection</members>
 		<members>TooManyRowsError</members>
@@ -17,6 +17,10 @@
 	<types>
 		<members>Reassign_Helper__c</members>
 		<name>CustomObject</name>
-	</types>    
+	</types>
+	<types>
+		<members>MassReassignOpportunitiesAssets</members>
+		<name>StaticResource</name>
+	</types>
 	<version>60.0</version>
 </Package>
