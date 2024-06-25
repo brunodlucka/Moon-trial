@@ -17,6 +17,7 @@
 		<members>AssigningBtn</members>
 		<members>DisplayViewLabel</members>
 		<members>HeaderText</members>
+        <members>NewViewLinkLabel</members>
 		<members>NoResultSummary</members>
 		<members>NoResultTitle</members>
 		<members>NoViewSelection</members>

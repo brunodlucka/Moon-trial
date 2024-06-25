@@ -57,6 +57,14 @@
         <value>Mass reassign opportunities</value>
     </labels>
     <labels>
+        <fullName>NewViewLinkLabel</fullName>
+        <categories>Opty Reassign Page</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>NewViewLinkLabel</shortDescription>
+        <value>Create new view</value>
+    </labels>
+    <labels>
         <fullName>NoResultSummary</fullName>
         <categories>Opty Reassign Page</categories>
         <language>en_US</language>
