@@ -17,7 +17,7 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
             } finally {
                 this.log.setContaId(resgate.Conta__c);
                 this.log.setResgateId(resgate.Id);    
-                logsGerados = this.log.logs;            
+                logsGerados.addAll(this.log.logs);            
             }
         }
 
