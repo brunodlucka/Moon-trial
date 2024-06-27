@@ -531,6 +531,8 @@ public without sharing class TestUtils {
         resgate.Conta__c = conta.Id;
         resgate.Status__c = 'Novo';
         resgate.RecordTypeId = ResgateTipoDeRegistro.CONVERSAO;
+        resgate.Legado__c = false;
+        resgate.CriadoNoSAP__c = false;
         if(persistir)
         {
             insert resgate;

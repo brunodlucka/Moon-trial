@@ -310,4 +310,43 @@ public class ResgateRepository extends AbstractRepository {
                 FROM Resgate__c 
                 WHERE Name IN: setNomesResgate];        
     }
+
+    public List<Resgate__c> obterResgatesDeConversaoParaIntegracaoDePedidos() {
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        IdSAP__c,
+                        CriadoNoSAP__c,
+                        Status__c
+                FROM Resgate__c 
+                WHERE CriadoNoSAP__c = false
+                AND RecordTypeId =: ResgateTipoDeRegistro.CONVERSAO
+                AND Legado__c = false
+                AND Status__c =: ResgatePickListsValues.CONCLUIDO
+                AND Id IN (SELECT Resgate__c 
+                            FROM Asset 
+                            WHERE Resgate__c != null 
+                            AND Status =: AssetPickListsValues.EM_CONVERSAO
+                            AND (DocEntry__c = null OR DocEntry_PC__c = null))];
+    }    
+
+    public List<Resgate__c> obterResgatesDeRessarcimentoParaIntegracaoDePedidos() {
+        return [SELECT Id,
+                        Name,
+                        Conta__c,
+                        IdSAP__c,
+                        CriadoNoSAP__c,
+                        Status__c,
+                        Valor_de_reembolso__c
+                FROM Resgate__c 
+                WHERE CriadoNoSAP__c = false
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESSARCIMENTO
+                AND Legado__c = false
+                AND Status__c =: ResgatePickListsValues.CONCLUIDO
+                AND Id IN (SELECT Resgate__c 
+                            FROM Asset 
+                            WHERE Resgate__c != null 
+                            AND Status =: AssetPickListsValues.CONVERTIDO
+                            AND (DocEntry__c = null OR DocEntry_PC__c = null))];
+    }   
 }

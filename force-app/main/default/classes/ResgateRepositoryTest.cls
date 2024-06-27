@@ -204,6 +204,28 @@ public class ResgateRepositoryTest {
         System.assertNotEquals(null, resgateRetornado);
     }
 
+    @isTest
+    public static void obterResgatesDeConversaoParaIntegracaoDePedidosTest() {
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Test.startTest();
+        List<Resgate__c> resgates = resgateRepository.obterResgatesDeConversaoParaIntegracaoDePedidos();
+        Test.stopTest();
+
+        System.assert(resgates.isEmpty());
+    }
+
+    @isTest
+    public static void obterResgatesDeRessarcimentoParaIntegracaoDePedidosTest() {
+        ResgateRepository resgateRepository = new ResgateRepository();
+
+        Test.startTest();
+        List<Resgate__c> resgates = resgateRepository.obterResgatesDeRessarcimentoParaIntegracaoDePedidos();
+        Test.stopTest();
+
+        System.assert(resgates.isEmpty());
+    }
+
     public static Resgate__c criarReservaFactory() {
         Account conta = TestUtils.criarConta(true);
         Contact contato = TestUtils.criarContato(conta, true);
