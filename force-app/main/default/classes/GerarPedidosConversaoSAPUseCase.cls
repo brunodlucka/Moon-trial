@@ -24,6 +24,12 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
         }
     }
 
+    public void executarAutomatico() {
+        if (!this.resgates.isEmpty()) {
+            System.enqueueJob(new GerarPedidosConversaoSAPUseCase(resgates));
+        }
+    }
+
     private Boolean concluiuResgate(Resgate__c resgate, Map<Id, Resgate__c> oldRecordMap) {
         return oldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CONCLUIDO &&
             resgate.Status__c == ResgatePickListsValues.CONCLUIDO && 
@@ -32,20 +38,34 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
 
     // method enqueue
     public void execute(QueueableContext context) {
-        Resgate__c resgateDaIteracao;
-
         try {
             this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String> { AssetPickListsValues.EM_CONVERSAO });
+
+            if (this.diariasUtilizadas.isEmpty()) { throw new GenericException('Resgate de conversão de diárias não possui diárias vinculadas para realizar integração.'); }
+            
             this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
-            this.itensDeResgate = this.itemResgateRepo.obterPorResgates(getResgatesIds());
-            this.itensPorResgateMap = obterItensPorResgate();
             this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
 
+            List<Log__c> logsGerados = new List<Log__c>();
+
             for (Resgate__c resgate : this.resgates) {
-                resgateDaIteracao = resgate;
-                gerarPedidosDo(resgate);
+                this.log.logs.clear();
+
+                // se o resgate do loop não possui diárias vinculadas, pula pra próxima
+                if (!this.diariasUtilizadasPorResgateMap.containsKey(resgate.Id)) { continue; }
+
+                try {
+                    gerarPedidosDo(resgate);
+                } catch (Exception ex) {
+                    this.log.excecaoSemSalvar(ex);
+                } finally {
+                    this.log.setContaId(resgate.Conta__c);
+                    this.log.setResgateId(resgate.Id);    
+                    logsGerados.addAll(this.log.logs); 
+                }
             }
 
+            this.log.logs = logsGerados;
             this.log.salvar();
 
             if (!this.resgatesAAtualizar.isEmpty()) {
@@ -56,7 +76,7 @@ public class GerarPedidosConversaoSAPUseCase extends GerarPedidoSAPAbstract impl
                 this.assetRepo.atualizar(this.ativosAAtualizar);
             }
         } catch (Exception ex) {
-            new Log().excecao(ex, resgateDaIteracao);
+            new Log().excecao(ex);
         }
     }
 
