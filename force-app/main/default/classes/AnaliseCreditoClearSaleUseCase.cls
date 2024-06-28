@@ -18,8 +18,9 @@ public class AnaliseCreditoClearSaleUseCase {
     }
 
     public Boolean estaEmAnaliseDeCredito(Opportunity oportunidadeNova){ 
-        return  oportunidadeNova.StageName == OpportunityPickListsValues.ANALISE_CREDITO && 
-                mapaOportunidadeAntiga.get(oportunidadeNova.Id).StageName != oportunidadeNova.StageName;
+        return  mapaOportunidadeAntiga.get(oportunidadeNova.Id).StageName != oportunidadeNova.StageName &&
+               ((oportunidadeNova.StageName == OpportunityPickListsValues.ANALISE_CREDITO &&
+                 oportunidadeNova.ClearSale_Score_Geral__c == null) || oportunidadeNova.StageName == OpportunityPickListsValues.PRE_ANALISE_CREDITO);
     }
 
     @future(callout=true)
