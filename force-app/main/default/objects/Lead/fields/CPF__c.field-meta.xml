@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPF__c</fullName>
+    <description>28/06/2024 - Leonardo Barão
+
+Campo criado para quando tiver um valor informado, realiza conversão automática do Lead para Oportunidade, Conta e Contato. (7742)</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Informar apenas números.</inlineHelpText>
+    <label>CPF</label>
+    <length>11</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

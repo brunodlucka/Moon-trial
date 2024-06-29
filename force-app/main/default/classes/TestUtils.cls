@@ -1306,7 +1306,8 @@ public without sharing class TestUtils {
                         Principal__c,
                         AccountId,
                         CPF__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        LeadSource
                 FROM Contact
                 LIMIT 1];
     }

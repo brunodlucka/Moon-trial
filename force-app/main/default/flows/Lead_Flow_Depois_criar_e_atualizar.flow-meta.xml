@@ -2,6 +2,35 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <decisions>
+        <name>CPF_informado_alterado</name>
+        <label>CPF informado/alterado?</label>
+        <locationX>446</locationX>
+        <locationY>1247</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_cpfInformadoAlterado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CPF__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CPF__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Subflow_Conversao_automatica_do_Lead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>248</locationX>
@@ -80,7 +109,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>501</locationX>
+        <locationX>545</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -99,7 +128,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>12/03/2024 - Léo Araujo
+    <description>28/06/2024 - Leonardo Barão
+Adicionado o subfluxo Lead - Subflow - Conversão automática do Lead (7742).
+
+12/03/2024 - Léo Araujo
 Adicionado o subfluxo Lead - Subflow - Vinculação de lead na oportunidade.
 
 09/05/2023 - Léo Araujo
@@ -127,7 +159,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>375</locationX>
+        <locationX>419</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
@@ -216,10 +248,26 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         </inputAssignments>
     </subflows>
     <subflows>
+        <name>Lead_Subflow_Conversao_automatica_do_Lead</name>
+        <label>Lead - Subflow - Conversão automática do Lead</label>
+        <locationX>314</locationX>
+        <locationY>1355</locationY>
+        <flowName>LeadSubflowConversaoAutomaticaDoLead</flowName>
+        <inputAssignments>
+            <name>recordLead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
         <name>LeadSubflowVinculacaoDeLeadNaOportunidade</name>
         <label>Lead - Subflow - Vinculação de lead na oportunidade</label>
         <locationX>446</locationX>
         <locationY>1139</locationY>
+        <connector>
+            <targetReference>CPF_informado_alterado</targetReference>
+        </connector>
         <flowName>LeadSubflowVinculacaoDeLeadNaOportunidade</flowName>
         <inputAssignments>
             <name>Record</name>
