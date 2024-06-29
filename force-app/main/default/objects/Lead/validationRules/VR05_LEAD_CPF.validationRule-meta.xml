@@ -8,7 +8,7 @@ Regra para validar CPF informado no Lead (Utilizado na conversão automática de
     <errorConditionFormula>AND(
 	LEN(CPF__c) &gt; 0,
 	 IF(LEN(CPF__c) &lt; 11, TRUE, 
-	 NOT AND (CPF__c &lt;&gt; &apos;00000000000&apos;,CPF__c &lt;&gt; &apos;11111111111&apos;,   
+	 NOT AND (ISNUMBER(CPF__c), CPF__c &lt;&gt; &apos;00000000000&apos;,CPF__c &lt;&gt; &apos;11111111111&apos;,   
 	 CPF__c &lt;&gt; &apos;22222222222&apos;,CPF__c &lt;&gt; &apos;33333333333&apos;,CPF__c &lt;&gt; &apos;44444444444&apos;,CPF__c &lt;&gt; &apos;55555555555&apos;,CPF__c &lt;&gt; &apos;66666666666&apos;,CPF__c &lt;&gt; &apos;77777777777&apos;,CPF__c &lt;&gt; &apos;88888888888&apos;,CPF__c &lt;&gt; &apos;99999999999&apos;,   
 	 IF ((MID(CPF__c , 10, 1) =   
 	 IF (MOD(((VALUE(MID(CPF__c , 1, 1))*10)+   
