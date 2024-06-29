@@ -51,7 +51,7 @@
         <name>Bloquear_criacao_do_lead_2</name>
         <label>Bloquear criação do lead</label>
         <locationX>490</locationX>
-        <locationY>827</locationY>
+        <locationY>1427</locationY>
         <assignmentItems>
             <assignToReference>$Record.Validador_Email__c</assignToReference>
             <operator>Assign</operator>
@@ -60,13 +60,65 @@
             </value>
         </assignmentItems>
     </assignments>
+    <customErrors>
+        <name>Exibir_erro_de_conta_encontrada_com_e_mail_diferente</name>
+        <label>Exibir erro de conta encontrada com e-mail diferente</label>
+        <locationX>534</locationX>
+        <locationY>827</locationY>
+        <connector>
+            <targetReference>Email_alterado</targetReference>
+        </connector>
+        <customErrorMessages>
+            <errorMessage>Não é possível salvar este registro, pois o e-mail informado não corresponde à conta já cadastrada.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>CPF_e_Email_informados</name>
+        <label>CPF e Email informados?</label>
+        <locationX>820</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Email_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_cpfEmailInformados</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CPF__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CPF__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Obter_conta_com_mesmo_CPF_e_Email_diferente</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>501</locationX>
         <locationY>395</locationY>
         <defaultConnector>
-            <targetReference>Email_alterado</targetReference>
+            <targetReference>CPF_e_Email_informados</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -89,7 +141,7 @@
         <name>Email_alterado</name>
         <label>Email alterado?</label>
         <locationX>820</locationX>
-        <locationY>503</locationY>
+        <locationY>1103</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_email_alterado</name>
@@ -103,6 +155,31 @@
             </conditions>
             <connector>
                 <targetReference>Obter_leads_com_mesmo_email_2</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Existe_conta</name>
+        <label>Existe conta?</label>
+        <locationX>666</locationX>
+        <locationY>719</locationY>
+        <defaultConnector>
+            <targetReference>Email_alterado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_existeConta</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Obter_conta_com_mesmo_CPF_e_Email_diferente</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Exibir_erro_de_conta_encontrada_com_e_mail_diferente</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -136,7 +213,7 @@
         <name>Existem_leads_com_mesmo_email_2</name>
         <label>Existem leads com mesmo email?</label>
         <locationX>622</locationX>
-        <locationY>719</locationY>
+        <locationY>1319</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_existem_leads_com_mesmo_email_2</name>
@@ -176,7 +253,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/03/2024 - Léo Araujo
+    <description>28/06/2024 - Leonardo Barão
+Adicionando validação prévia do CPF e e-mail informados, caso seja encontrada uma conta com o mesmo CPF e e-mail diferente, exibe mensagem de erro impedindo o Lead de ser salvo.
+
+21/03/2024 - Léo Araujo
 Adicionado o preenchimento do campo Empresa - antes da criação do registro acionador - com um valor temporário.</description>
     <environments>Default</environments>
     <interviewLabel>Lead - Flow - Antes criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -200,6 +280,34 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Obter_conta_com_mesmo_CPF_e_Email_diferente</name>
+        <label>Obter conta com mesmo CPF e Email diferente</label>
+        <locationX>666</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Existe_conta</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Numero_do_Documento_1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CPF__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Email__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Email</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Obter_leads_com_mesmo_email_1</name>
         <label>Obter leads com mesmo email</label>
@@ -246,7 +354,7 @@ Adicionado o preenchimento do campo Empresa - antes da criação do registro aci
         <name>Obter_leads_com_mesmo_email_2</name>
         <label>Obter leads com mesmo email</label>
         <locationX>622</locationX>
-        <locationY>611</locationY>
+        <locationY>1211</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Existem_leads_com_mesmo_email_2</targetReference>
