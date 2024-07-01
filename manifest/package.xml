@@ -20,8 +20,8 @@
 		<name>PathAssistant</name>
 	</types>
 	<types>
-        <members>OpportunityStage</members>
-        <name>StandardValueSet</name>
-    </types>
+		<members>Opportunity.Padrao</members>
+		<name>RecordType</name>
+	</types>
 	<version>60.0</version>
 </Package>
