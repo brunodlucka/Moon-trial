@@ -8,6 +8,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Opportunity.Processo de Vendas Padrão</members>
+		<name>BusinessProcess</name>
+	</types>
+	<types>
 		<members>Atualizar_Fase_Oportunidade</members>
 		<name>Flow</name>
 	</types>
