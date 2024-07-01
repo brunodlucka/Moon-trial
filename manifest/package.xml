@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Opportunity.Oportunidade_encerrada__c</members>
-		<members>Opportunity.Origem_da_Oportunidade__c</members>
+		<members>LeadConverterController</members>
+		<members>LeadConverterControllerTest</members>
+		<members>LeadTestFactory</members>
+		<members>TestUtils</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Lead.CPF__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>PaginaDeRegistroOportunidadeGeral</members>
+		<members>PaginaRegistroLeadGeral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>OportunidadeScreenFlowCriaroportunidadeComOutroCPF</members>
-		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
-		<members>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</members>
+		<members>LeadSubflowConversaoAutomaticaDoLead</members>
+		<members>Lead_Flow_Antes_criar_e_atualizar</members>
+		<members>Lead_Flow_Depois_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Opportunity.Tentativa_em_outro_CPF</members>
-		<name>QuickAction</name>
+		<members>Lead-Layout de página - Lead - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>LeadConvertSettings</members>
+		<name>LeadConvertSettings</name>
+	</types>
+	<types>
+		<members>Lead.VR06_LEAD_CPF</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>60.0</version>
 </Package>

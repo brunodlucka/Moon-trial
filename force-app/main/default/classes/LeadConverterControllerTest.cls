@@ -11,8 +11,10 @@ public class LeadConverterControllerTest {
         lead.DetalhamentoOrigem__c = 'Ligação receptiva';
         insert lead;
 
+        Lead leadCriado = LeadTestFactory.obterPrimeiro();
+
         LeadConverterController.FlowInputs input = new LeadConverterController.FlowInputs();
-        input.lead = lead;
+        input.lead = leadCriado;
 
         Test.startTest();
         LeadConverterController.converterLead(new List<LeadConverterController.FlowInputs> { input });
