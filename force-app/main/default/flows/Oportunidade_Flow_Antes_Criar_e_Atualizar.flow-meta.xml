@@ -397,10 +397,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>01/07/2024 - Heitor Bresola 
-Inclusão da atualização do campo &apos;Origem da Oportunidade&apos; ao criar o registro.
- 
-16/04/2024 - Heitor Bresola
+    <description>16/04/2024 - Heitor Bresola
 Inclusão da decisão &apos;Tipo da oportunidade é nulo?&apos; para atualização do campo &apos;Tipo da Oportunidade&apos;.
 
 12/03/2024 - Léo Araujo
@@ -438,15 +435,6 @@ CASE(TEXT({!$Record.Account.Type}),
 &quot;Adição de Diárias&quot;
 )
 )</expression>
-    </formulas>
-    <formulas>
-        <name>formulaOrigemOportunidade</name>
-        <dataType>String</dataType>
-        <expression>IF(
-    NOT(ISBLANK($Record.Oportunidade_encerrada__c)),
-     &apos;Tentativa em outro CPF&apos;,
-     TEXT($Record.Origem_da_Oportunidade__c)
-    )</expression>
     </formulas>
     <formulas>
         <name>Novo_valor_do_toggle</name>
@@ -616,12 +604,6 @@ CASE(TEXT({!$Record.Account.Type}),
             <field>Forma_de_Pagamento__c</field>
             <value>
                 <elementReference>formula_AtualizarTipoPagamento</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Origem_da_Oportunidade__c</field>
-            <value>
-                <elementReference>formulaOrigemOportunidade</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
