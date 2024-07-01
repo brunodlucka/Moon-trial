@@ -20,12 +20,6 @@
                 <elementReference>recordLead</elementReference>
             </value>
         </inputParameters>
-        <inputParameters>
-            <name>ownerId</name>
-            <value>
-                <elementReference>ownerId</elementReference>
-            </value>
-        </inputParameters>
         <nameSegment>LeadConverterController</nameSegment>
         <versionSegment>1</versionSegment>
     </actionCalls>
@@ -91,15 +85,6 @@
 
 Subflow que tem a finalidade de invocar ação no Apex para conversão automática do Lead em Oportunidade, Conta e Contato. Esse Subflow é chamado pelo flow pai &apos;Lead - Flow - Depois de criar e atualizar&apos;. (7742)</description>
     <environments>Default</environments>
-    <formulas>
-        <name>ownerId</name>
-        <dataType>String</dataType>
-        <expression>IF(
-	BEGINS({!recordLead.OwnerId}, &quot;00G&quot;), 
-	NULL, 
-	{!recordLead.OwnerId}
-)</expression>
-    </formulas>
     <interviewLabel>Lead - SubFlow {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Lead - Subflow - Conversão automática do Lead</label>
     <processMetadataValues>

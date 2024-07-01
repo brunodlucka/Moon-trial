@@ -30,7 +30,7 @@
 		<name>LeadConvertSettings</name>
 	</types>
 	<types>
-		<members>Lead.VR05_LEAD_CPF</members>
+		<members>Lead.VR06_LEAD_CPF</members>
 		<name>ValidationRule</name>
 	</types>
 	<version>60.0</version>

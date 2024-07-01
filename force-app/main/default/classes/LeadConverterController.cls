@@ -16,7 +16,7 @@ global class LeadConverterController {
 
             if (input.contato?.AccountId != null) { lc.setAccountId(input.contato.AccountId); }
             if (input.contato?.Id != null) { lc.setContactId(input.contato.Id); }
-            if (input.ownerId != null) { lc.setOwnerId(input.ownerId); }
+            if (String.valueOf(input.lead.OwnerId).startsWith('00G')) { lc.setOwnerId(UserInfo.getUserId()); }
             
             Database.LeadConvertResult lcr = Database.convertLead(lc);
         } catch (Exception e) {
@@ -29,9 +29,6 @@ global class LeadConverterController {
         public Lead lead;
         
         @InvocableVariable(label = 'Registro do Contato')
-        public Contact contato;       
-
-        @InvocableVariable(label = 'Id do proprietário')
-        public Id ownerId;
+        public Contact contato;
     }
 }
