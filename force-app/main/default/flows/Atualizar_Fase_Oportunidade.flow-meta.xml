@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>AtribuirFaseNegociacao</name>
+        <label>Atribuir Fase Negociação</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>NovaFase</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Negociação</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AtualizarFase</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>AtribuirFasePreAnalise</name>
+        <label>Atribuir Fase Pré-análise</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>NovaFase</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pré-análise de Crédito</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AtualizarFase</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>NomeDoFlow</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Oportunidade - Atualizar Fase</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>AtribuidoNovoProprietario</name>
+        <label>Atribuído Novo Proprietário</label>
+        <locationX>974</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>NovoProprietario</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.OwnerId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.OwnerId</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>AtribuirFasePreAnalise</targetReference>
+            </connector>
+            <label>Novo Proprietário</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>FaseDaOportunidade</name>
+        <label>Fase da Oportunidade</label>
+        <locationX>1194</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Outro</defaultConnectorLabel>
+        <rules>
+            <name>OportunidadeNova</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Oportunidade Nova</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RegistroCriado</targetReference>
+            </connector>
+            <label>Oportunidade Nova</label>
+        </rules>
+        <rules>
+            <name>PreAnaliseDeCredito</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pré-análise de Crédito</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PreAnaliseFoiConcluida</targetReference>
+            </connector>
+            <label>Pré-análise de Crédito</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PreAnaliseFoiConcluida</name>
+        <label>Pré-análise foi Concluida?</label>
+        <locationX>1414</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Concluida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PreAnaliseConcluida</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>AtribuirFaseNegociacao</targetReference>
+            </connector>
+            <label>Concluida</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>RegistroCriado</name>
+        <label>Registro Criado?</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>AtribuidoNovoProprietario</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>TipoDaOportunidade</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>TipoDaOportunidade</name>
+        <label>Tipo da Oportunidade</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>AtribuirFaseNegociacao</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Outras</defaultConnectorLabel>
+        <rules>
+            <name>AdesaoOuReativacao</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adesão</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reativação</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuirFasePreAnalise</targetReference>
+            </connector>
+            <label>Adesão ou Reativação</label>
+        </rules>
+    </decisions>
+    <description>28/06/2024 - Junior Zandrowski
+Ajustado o fluxo para: atualizar a fase de Oportunidades do tipo Adesão e Reativação para Pré-análise de Crédito.
+Quando: um proprietário que não seja Usuário de Integração seja vinculado.
+E
+Atualizar a fase de Oportunidades para Negociação quando analista preencheu os campos Parecer do analista, Limite de crédito e Carência na fase Pré-análise de Crédito.
+
+19/10/2021 - Fernando
+Fluxo para alterar a fase de uma oportunidade quando criado pelo fluxo &quot;Nova Oportunidade&quot;</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>PreAnaliseConcluida</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( !ISBLANK(TEXT({!$Record.Parecer_do_Analista__c})) ,  !ISBLANK({!$Record.Limite_de_Credito__c}), !ISBLANK(TEXT({!$Record.Carencia__c})))</expression>
+    </formulas>
+    <interviewLabel>Atualizar Fase - Oportunidade {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Oportunidade - Atualizar Fase</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>AtualizarBypass</name>
+        <label>Atualizar Bypass</label>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
+        <faultConnector>
+            <targetReference>CriarLog</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>AtualizarFase</name>
+        <label>Atualizar Fase</label>
+        <locationX>182</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>AtualizarBypass</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <elementReference>NovaFase</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>1068</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>FaseDaOportunidade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Proprietario_da_Oportunidade__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Usuário Integração</stringValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>CriarLog</name>
+        <label>Criar Log</label>
+        <locationX>578</locationX>
+        <locationY>1055</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeDoFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>NovaFase</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

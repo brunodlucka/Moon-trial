@@ -36,6 +36,10 @@
         <default>false</default>
     </values>
     <values>
+        <fullName>Pré-análise de Crédito</fullName>
+        <default>false</default>
+    </values>
+    <values>
         <fullName>Validação de Dados Bancários</fullName>
         <default>false</default>
     </values>

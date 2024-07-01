@@ -48,6 +48,7 @@ public class AnaliseCreditoClearSaleUseCaseTest {
                         FROM Opportunity LIMIT 1];
         Test.startTest();
         op.StageName = 'Análise de Crédito';
+        op.Bypass_Validacao__c = true;
         update op;
         Test.stopTest();
 
