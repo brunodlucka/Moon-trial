@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <actionCalls>
         <name>acaoConsultarAdimplencia</name>
         <label>Consultar adimplência</label>
@@ -17,7 +17,9 @@
                 <elementReference>obterConta.Id_Vindi__c</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ControleAdimplenciaVindiController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoConsultarCEP</name>
@@ -36,7 +38,9 @@
                 <elementReference>varCEP_telaInformeOsDadosDoCliente</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>BuscaCepController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoConsultarCNPJ</name>
@@ -55,7 +59,9 @@
                 <elementReference>formulaNumeroDocumento_telaInformeNumeroDocumento</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ReceitawsAPI.GET CNPJ</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoConsultarCodigoIBGE</name>
@@ -74,7 +80,9 @@
                 <elementReference>formulaCEP_telaConfiraOsDadosDoClienteCNPJConsultado</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>BuscaCepController</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoRedirecionarParaOportunidadeCriadaClienteExistente</name>
@@ -90,7 +98,9 @@
                 <elementReference>criarOportunidadeClienteExistente</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoRedirecionarParaOportunidadeCriadaClienteNaoExistenteCEPConsultado</name>
@@ -106,7 +116,9 @@
                 <elementReference>criarOportunidadeCEPConsultado</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoRedirecionarParaOportunidadeCriadaClienteNaoExistenteCEPNaoConsultado</name>
@@ -122,7 +134,9 @@
                 <elementReference>criarOportunidadeCEPNaoConsultado</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <actionCalls>
         <name>acaoRedirecionarParaOportunidadeCriadaCNPJConsultado</name>
@@ -138,7 +152,9 @@
                 <elementReference>criarOportunidadeCNPJConsultado</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>c:FimFlowIrParaRegistro</nameSegment>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
     <choices>
@@ -155,6 +171,22 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Pessoa jurídica</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Nao</name>
+        <choiceText>Não</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Não</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Sim</name>
+        <choiceText>Sim</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Sim</stringValue>
         </value>
     </choices>
     <constants>
@@ -307,7 +339,7 @@
         <name>decisaoHaOportunidadesEmAberto</name>
         <label>Há oportunidades em aberto?</label>
         <locationX>2233</locationX>
-        <locationY>890</locationY>
+        <locationY>566</locationY>
         <defaultConnector>
             <targetReference>telaHaOportunidadesEmAberto</targetReference>
         </defaultConnector>
@@ -323,7 +355,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisaoHaConta</targetReference>
+                <targetReference>obterCatalogoPrecosPadrao</targetReference>
             </connector>
             <label>Não</label>
         </rules>
@@ -364,7 +396,7 @@
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>sim_decisaoUsuarioPodeUtilizarOFluxo</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>1 OR 2 OR 3 OR 4 OR 5 OR (6 AND 7)</conditionLogic>
             <conditions>
                 <leftValueReference>$Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
@@ -383,7 +415,35 @@
                 <leftValueReference>$Profile.Name</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Parceiro de negócio</stringValue>
+                    <stringValue>Parceiros de Negócios</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Backoffice Atendimento</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Backoffice de Vendas</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Vendedor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fechado Perdido</stringValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -392,7 +452,22 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Responsável pela criação de Oportunidades, além de Contas e Contatos. É acionado pelo botão &quot;Criar&quot; no objeto Oportunidade e é utilizado apenas por usuários atribuídos aos perfis &quot;Administrador do sistema&quot; e &quot;Gestão de vendas&quot;.</description>
+    <description>01/07/2024 - Heitor Bresola
+Fluxo alterado para que usuários atribuído ao perfil &quot;Vendedor&quot; possam criar Oportunidades por meio do fluxo &apos;Oportunidade- Screen Flow - Criar oportunidade com outro CP&apos;.
+
+28/11/2023 - Léo Araujo
+Fluxo alterado de modo a permitir que usuários atribuídos aos perfis &quot;Backoffice Atendimento&quot; e &quot;Backoffice de Vendas&quot; possam criar Oportunidades.
+
+***
+Responsável pela criação de Oportunidades, além de Contas e Contatos. É acionado pelo botão &quot;Criar&quot; no objeto Oportunidade e é utilizado apenas por usuários atribuídos aos perfis &quot;Administrador do sistema&quot; e &quot;Gestão de vendas&quot;.</description>
+    <dynamicChoiceSets>
+        <name>listaMotivosInsucesso</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Motivo_do_Insucesso__c</picklistField>
+        <picklistObject>Opportunity</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
         <name>formulaCEP_telaConfiraOsDadosDoClienteCNPJConsultado</name>
@@ -952,6 +1027,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Oportunidade_encerrada__c</field>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
             <value>
                 <stringValue>Central_de_Atendimento_Receptivo</stringValue>
@@ -1014,6 +1095,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Oportunidade_encerrada__c</field>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
             <value>
                 <stringValue>Central_de_Atendimento_Receptivo</stringValue>
@@ -1073,6 +1160,12 @@
             <field>Name</field>
             <value>
                 <elementReference>obterConta.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Oportunidade_encerrada__c</field>
+            <value>
+                <elementReference>Record.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -1161,8 +1254,8 @@
     <recordLookups>
         <name>obterCatalogoPrecosPadrao</name>
         <label>Obter catálogo de preços padrão</label>
-        <locationX>2233</locationX>
-        <locationY>458</locationY>
+        <locationX>1073</locationX>
+        <locationY>674</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterConta</targetReference>
@@ -1191,8 +1284,8 @@
     <recordLookups>
         <name>obterConta</name>
         <label>Obter conta</label>
-        <locationX>2233</locationX>
-        <locationY>566</locationY>
+        <locationX>1073</locationX>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>obterContato</targetReference>
@@ -1208,17 +1301,17 @@
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Account</object>
         <sortField>CreatedDate</sortField>
-        <sortOrder>Asc</sortOrder>
+        <sortOrder>Desc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
         <name>obterContato</name>
         <label>Obter contato</label>
-        <locationX>2233</locationX>
-        <locationY>674</locationY>
+        <locationX>1073</locationX>
+        <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>obterOportunidadesEmAberto</targetReference>
+            <targetReference>decisaoHaConta</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -1261,7 +1354,7 @@
         <name>obterOportunidadesEmAberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>2233</locationX>
-        <locationY>782</locationY>
+        <locationY>458</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisaoHaOportunidadesEmAberto</targetReference>
@@ -1781,6 +1874,7 @@
                     <dataType>String</dataType>
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -2224,7 +2318,7 @@
         <name>telaHaOportunidadesEmAberto</name>
         <label>Há oportunidades em aberto</label>
         <locationX>3394</locationX>
-        <locationY>998</locationY>
+        <locationY>674</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -2549,6 +2643,7 @@
                     <dataType>String</dataType>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -2567,6 +2662,7 @@
                     <dataType>String</dataType>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O logradouro pode ter um máximo de 35 caracteres.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2578,6 +2674,7 @@
                     <dataType>String</dataType>
                     <fieldText>Município</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -2596,6 +2693,7 @@
                     <dataType>String</dataType>
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -2603,6 +2701,7 @@
                     <dataType>String</dataType>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -2630,7 +2729,7 @@
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>obterCatalogoPrecosPadrao</targetReference>
+            <targetReference>obterOportunidadesEmAberto</targetReference>
         </connector>
         <fields>
             <name>txtInformeCPF_telaInformeNumeroDocumento</name>
@@ -2683,6 +2782,7 @@
                     <name>varCPF_telaInformeNumeroDocumento</name>
                     <dataType>String</dataType>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O CPF inserido é inválido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2749,6 +2849,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <name>varCNPJ_telaInformeNumeroDocumento</name>
                     <dataType>String</dataType>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;O CNPJ inserido é inválido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2944,6 +3045,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>Razão social</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -2961,6 +3063,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>Nome completo</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
@@ -2989,6 +3092,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <dataType>Date</dataType>
                     <fieldText>Data de nascimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;O cliente precisa ter no mínimo 16 anos.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -3120,6 +3224,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;O CEP inserido deve ter 8 caracteres.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -3198,6 +3303,7 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>Selecione o tipo do cliente:</fieldText>
                     <fieldType>RadioButtons</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -3507,6 +3613,14 @@ VALUE(MID({!varCPF_telaInformeNumeroDocumento},11,1))))))</formulaExpression>
             </value>
         </inputAssignments>
     </subflows>
+    <variables>
+        <name>Record</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
     <variables>
         <name>varRegistroDeConta</name>
         <dataType>SObject</dataType>

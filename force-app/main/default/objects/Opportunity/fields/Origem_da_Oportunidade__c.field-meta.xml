@@ -79,6 +79,11 @@
                 <fullName>Pendência Site</fullName>
                 <default>false</default>
                 <label>Pendência Site</label>
+            </value>            
+            <value>
+                <fullName>Tentativa em outro CPF</fullName>
+                <default>false</default>
+                <label>Tentativa em outro CPF</label>
             </value>
         </valueSetDefinition>
     </valueSet>
