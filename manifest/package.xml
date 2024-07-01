@@ -15,5 +15,9 @@
 		<members>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Opportunity.Tentativa_em_outro_CPF</members>
+		<name>QuickAction</name>
+	</types>
 	<version>60.0</version>
 </Package>
