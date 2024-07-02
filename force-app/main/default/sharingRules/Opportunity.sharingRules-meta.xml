@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingCriteriaRules>
-        <fullName>Edita_Oportunidade_Analista_Credito</fullName>
+        <fullName>Edita_Oportunidade_Analista_Cr_dito</fullName>
         <accessLevel>Edit</accessLevel>
-        <description>Edita Oportunidade - Analista Crédito
-Compartilhamento que permite a edição das oportunidades para os Analistas de Crédito.</description>
+        <description>Compartilhamento que permite a edição 
+das oportunidades para os Analistas de Crédito.</description>
         <label>Edita Oportunidade - Analista Crédito</label>
         <sharedTo>
             <group>Analista_de_Credito</group>
@@ -12,7 +12,7 @@ Compartilhamento que permite a edição das oportunidades para os Analistas de C
         <criteriaItems>
             <field>StageName</field>
             <operation>equals</operation>
-            <value>Análise de Crédito</value>
+            <value>Pré-análise de Crédito,Análise de Crédito</value>
         </criteriaItems>
         <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
     </sharingCriteriaRules>
