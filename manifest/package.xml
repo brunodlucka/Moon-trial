@@ -1,44 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AnaliseCreditoClearSaleUseCase</members>
-		<members>AnaliseCreditoClearSaleUseCaseTest</members>
-		<members>OpportunityPickListsValues</members>
-		<members>OpportunityPickListsValuesTest</members>
-		<name>ApexClass</name>
+		<members>User.OportunidadesDistribuidas__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Opportunity.Processo de Vendas Padrão</members>
-		<name>BusinessProcess</name>
-	</types>
-	<types>
-		<members>OportunidadeSubflowAtualizarFase</members>
+		<members>OportunidadeSubflowDistribuirOportunidadeNova</members>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<members>UsuarioScheduleFlowResetarOportunidadesDistribuidas</members>
 		<name>Flow</name>
-	</types>
-	<types>
-		<members>Opportunity.PreAnaliseDeCredito</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Oportunidade_Padrao</members>
-		<name>PathAssistant</name>
-	</types>
-	<types>
-		<members>Opportunity.Padrao</members>
-		<name>RecordType</name>
-	</types>
-	<types>
-		<members>OpportunityStage</members>
-		<name>StandardValueSet</name>
-	</types>
-	<types>
-		<members>Opportunity.Edita_Oportunidade_Analista_Cr_dito</members>
-		<name>SharingCriteriaRule</name>
-	</types>
-	<types>
-		<members>Opportunity</members>
-		<name>SharingRules</name>
 	</types>
 	<version>60.0</version>
 </Package>
