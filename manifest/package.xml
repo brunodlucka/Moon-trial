@@ -12,7 +12,8 @@
 		<name>BusinessProcess</name>
 	</types>
 	<types>
-		<members>Atualizar_Fase_Oportunidade</members>
+		<members>OportunidadeSubflowAtualizarFase</members>
+		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
 		<name>Flow</name>
 	</types>
 	<types>
@@ -27,9 +28,9 @@
 		<members>Opportunity.Padrao</members>
 		<name>RecordType</name>
 	</types>
-	 <types>
-        <members>OpportunityStage</members>
-        <name>StandardValueSet</name>
-    </types>
+	<types>
+		<members>OpportunityStage</members>
+		<name>StandardValueSet</name>
+	</types>
 	<version>60.0</version>
 </Package>
