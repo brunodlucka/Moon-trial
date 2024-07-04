@@ -208,7 +208,7 @@
         </rules>
         <rules>
             <name>SucessoComInteresse</name>
-            <conditionLogic>and</conditionLogic>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
             <conditions>
                 <leftValueReference>RecordTask.MotivoDeFinalizacao__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -221,6 +221,13 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Tentativa de contato</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>ObterLeadRelacionado.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Aberto</stringValue>
                 </rightValue>
             </conditions>
             <connector>
