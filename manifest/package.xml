@@ -28,7 +28,7 @@
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>Lead.VR06_LEAD_ImpedirAlteracaoManualStatus</members>
+		<members>Lead.VR07_LEAD_ImpedirAlteracaoManualStatus</members>
 		<members>Task.VR04_TSK_PreenchimentoMotivoInsucesso</members>
 		<members>Task.VR05_TSK_PreenchimentoMotivoFinalizacao</members>
 		<name>ValidationRule</name>
