@@ -24,6 +24,12 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
         }
     }
 
+    public void executarAutomatico() {
+        if (!this.resgates.isEmpty()) {
+            System.enqueueJob(new GerarPedidosRessarcimentoSAPUseCase(resgates));
+        }
+    }
+
     private Boolean concluiuResgate(Resgate__c resgate, Map<Id, Resgate__c> oldRecordMap) {
         return oldRecordMap.get(resgate.Id).Status__c != ResgatePickListsValues.CONCLUIDO &&
             resgate.Status__c == ResgatePickListsValues.CONCLUIDO && 
@@ -32,20 +38,36 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
 
     // method enqueue
     public void execute(QueueableContext context) {
-        Resgate__c resgateDaIteracao;
-
         try {
-            this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String>{AssetPickListsValues.CONVERTIDO});
+            this.diariasUtilizadas = this.assetRepo.obterPorResgates(getResgatesIds(), new List<String> { AssetPickListsValues.CONVERTIDO });
+
+            if (this.diariasUtilizadas.isEmpty()) { throw new GenericException('Resgate de ressarcimento não possui diárias vinculadas para realizar integração.'); }
+
             this.diariasUtilizadasPorResgateMap = obterDiariasUtilizadasPorResgate();
             this.itensDeResgate = this.itemResgateRepo.obterPorResgates(getResgatesIds());
             this.itensPorResgateMap = obterItensPorResgate();
             this.assinaturasPorIdMap = new Map<Id, SBQQ__Subscription__c>(this.subscriptionRepo.obterPorId(getAssinaturasIds()));
 
+            List<Log__c> logsGerados = new List<Log__c>();
+
             for (Resgate__c resgate : this.resgates) {
-                resgateDaIteracao = resgate;
-                gerarPedidosDo(resgate);
+                this.log.logs.clear();
+
+                // se o resgate do loop não possui diárias vinculadas, pula pra próxima
+                if (!this.diariasUtilizadasPorResgateMap.containsKey(resgate.Id)) { continue; }
+
+                try {
+                    gerarPedidosDo(resgate);
+                } catch (Exception ex) {
+                    this.log.excecaoSemSalvar(ex);
+                } finally {
+                    this.log.setContaId(resgate.Conta__c);
+                    this.log.setResgateId(resgate.Id);    
+                    logsGerados.addAll(this.log.logs); 
+                }
             }
 
+            this.log.logs = logsGerados;
             this.log.salvar();
 
             if (!this.resgatesAAtualizar.isEmpty()) {
@@ -56,7 +78,7 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
                 this.assetRepo.atualizar(this.ativosAAtualizar);
             }
         } catch (Exception ex) {
-            new Log().excecao(ex, resgateDaIteracao);
+            new Log().excecao(ex);
         }
     }
 
@@ -65,6 +87,7 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
         List<Asset> diariasUtilizadas = this.diariasUtilizadasPorResgateMap.get(resgate.Id);
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaMap = obterDiariasUtilizadasPorAssinatura(diariasUtilizadas);
         Set<Id> assinaturaIdsPV = obterAssinaturaIdsParaGerarPV(diariasUtilizadas);
+        Map<Id, Asset> mapAtivosAtualizados = new Map<Id, Asset>();
         
         for (Id assinaturaId : assinaturaIdsPV) {
             SBQQ__Subscription__c assinatura = assinaturasPorIdMap.get(assinaturaId);
@@ -77,8 +100,6 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
                 criouTodosOsPedidos = false;
             }
 
-            this.log.setResgateId(resgate.Id);
-
             System.debug('Resgate de ressarcimento para criar PV: ' + resgate.Name + 
                          ' Assinatura: ' + assinatura.Name + 
                          ' DocEntry: ' + pedido.DocEntry);
@@ -86,23 +107,44 @@ public class GerarPedidosRessarcimentoSAPUseCase extends GerarPedidoSAPAbstract 
             for (Asset ativo : diariasUtilizadasDaAssinatura) {
                 Asset ativoAAtualizar = new Asset(Id = ativo.Id);
                 ativoAAtualizar.DocEntry__c = pedido.DocEntry;
-                this.ativosAAtualizar.add(ativoAAtualizar);
+                mapAtivosAtualizados.put(ativo.Id, ativoAAtualizar);
             }                         
         }
 
-        if (criouTodosOsPedidos && diariasUtilizadasPorAssinaturaMap.size() > 0) {
-            PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, diariasUtilizadas));
+        if (criouTodosOsPedidos && !diariasUtilizadas.isEmpty()) {
+            List<Asset> diariasUtilizadasSemDocEntryPC = new List<Asset>();
 
-            this.log.setResgateId(resgate.Id);
-    
-            System.debug('Resgate de ressarcimento para criar PC: ' + resgate.Name +  
-                         ' DocEntry: ' + pedido.DocEntry);
-    
-            if (pedido.pedidoCriado()) {
-                Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
-                resgateAAtualizar.CriadoNoSAP__c = true;
-                this.resgatesAAtualizar.add(resgateAAtualizar);
+            for (Asset ativoUtilizado : diariasUtilizadas) {
+                if (String.isEmpty(ativoUtilizado.DocEntry_PC__c)) {
+                    diariasUtilizadasSemDocEntryPC.add(ativoUtilizado);
+                }
+            }
+
+            if (!diariasUtilizadasSemDocEntryPC.isEmpty()) {
+                PedidoSAPCallout.Pedido pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoDeCompraRessarcimento(resgate, diariasUtilizadasSemDocEntryPC));
+        
+                System.debug('Resgate de ressarcimento para criar PC: ' + resgate.Name +  
+                             ' DocEntry: ' + pedido.DocEntry);
+
+                for (Asset ativoPC : diariasUtilizadasSemDocEntryPC) {
+                    if (mapAtivosAtualizados.get(ativoPC.Id) != null) {
+                        mapAtivosAtualizados.get(ativoPC.Id).DocEntry_PC__c = pedido.DocEntry;
+                        continue;
+                    }
+
+                    Asset ativoAAtualizar = new Asset(Id = ativoPC.Id);
+                    ativoAAtualizar.DocEntry_PC__c = pedido.DocEntry;
+                    mapAtivosAtualizados.put(ativoAAtualizar.Id, ativoAAtualizar);
+                }                             
             }
         }
+
+        if (!mapAtivosAtualizados.isEmpty()) {
+            this.ativosAAtualizar.addAll(mapAtivosAtualizados.values());
+        }
+
+        Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
+        resgateAAtualizar.CriadoNoSAP__c = true;
+        this.resgatesAAtualizar.add(resgateAAtualizar);
     }
 }
