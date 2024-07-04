@@ -19,6 +19,7 @@
 		<members>LeadSubflowAtualizarLeadPorTarefa</members>
 		<members>Lead_Flow_Depois_criar_e_atualizar</members>
 		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
+		<members>TarefaFlowDepoisCriarAtualizar</members>
 		<members>TarefaSubflowAtualizaStatusDaTarefa</members>
 		<members>TarefaSubflowOrquestradorDeTarefas</members>
 		<name>Flow</name>
