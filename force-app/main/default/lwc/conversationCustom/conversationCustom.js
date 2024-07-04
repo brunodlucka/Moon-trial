@@ -102,7 +102,7 @@ export default class ConversationCustom extends NavigationMixin(LightningElement
     direcionaParaLead(desabilitaAcoesVar){
         this.leadId = getFieldValue(this.messagingSession.data, ID_LEAD_FIELD);
 
-        if(this.leadId !== undefined && this.direcionado == false && !desabilitaAcoesVar){
+        if(this.leadId && this.direcionado == false && !desabilitaAcoesVar){
 
             this.direcionado = true;
 
