@@ -107,34 +107,9 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
                 <label>Oportunidade criada pelo site</label>
             </value>
             <value>
-                <fullName>Busca outros serviços de viagem</fullName>
+                <fullName>Lead atingiu o máximo de tarefas automáticas permitidas</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Busca outros serviços de viagem</label>
-            </value>
-            <value>
-                <fullName>Cadastro por engano</fullName>
-                <default>false</default>
-                <isActive>false</isActive>
-                <label>Cadastro por engano</label>
-            </value>
-            <value>
-                <fullName>Não atende e não responde WhatsApp</fullName>
-                <default>false</default>
-                <isActive>false</isActive>
-                <label>Não atende e não responde WhatsApp</label>
-            </value>
-            <value>
-                <fullName>Sem interesse</fullName>
-                <default>false</default>
-                <isActive>false</isActive>
-                <label>Sem interesse</label>
-            </value>
-            <value>
-                <fullName>Telefone Incorreto</fullName>
-                <default>false</default>
-                <isActive>false</isActive>
-                <label>Telefone Incorreto</label>
+                <label>Lead atingiu o máximo de tarefas automáticas permitidas</label>
             </value>
         </valueSetDefinition>
     </valueSet>

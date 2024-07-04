@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EtapaDeCriacao__c</fullName>
+    <description>Este campo guardará o Status do lead ou Fase da oportunidade na qual a tarefa foi criada. Servirá para o gatilho nas automações.</description>
+    <externalId>false</externalId>
+    <label>Etapa de criação</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Aberto</fullName>
+                <default>false</default>
+                <label>Aberto</label>
+            </value>
+            <value>
+                <fullName>Aguardando Aceite</fullName>
+                <default>false</default>
+                <label>Aguardando Aceite</label>
+            </value>
+            <value>
+                <fullName>Contatado</fullName>
+                <default>false</default>
+                <label>Contatado</label>
+            </value>
+            <value>
+                <fullName>Cotação Criada</fullName>
+                <default>false</default>
+                <label>Cotação Criada</label>
+            </value>
+            <value>
+                <fullName>Negociação</fullName>
+                <default>false</default>
+                <label>Negociação</label>
+            </value>
+            <value>
+                <fullName>Pendente</fullName>
+                <default>false</default>
+                <label>Pendente</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato</fullName>
+                <default>false</default>
+                <label>Tentativa de contato</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -5,7 +5,7 @@
         <name>CPF_informado_alterado</name>
         <label>CPF informado/alterado?</label>
         <locationX>446</locationX>
-        <locationY>1247</locationY>
+        <locationY>1355</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_cpfInformadoAlterado</name>
@@ -34,7 +34,7 @@
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
         <locationX>248</locationX>
-        <locationY>431</locationY>
+        <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_lead_alterado</targetReference>
         </defaultConnector>
@@ -60,7 +60,7 @@
         <name>decisao_Status_do_lead_alterado</name>
         <label>Status do lead alterado?</label>
         <locationX>446</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
         </defaultConnector>
@@ -85,7 +85,7 @@
         <name>Email_alterado</name>
         <label>Email alterado?</label>
         <locationX>446</locationX>
-        <locationY>839</locationY>
+        <locationY>947</locationY>
         <defaultConnector>
             <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
         </defaultConnector>
@@ -123,12 +123,15 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Criado_ou_atualizado</targetReference>
+                <targetReference>TarefaSubflowOrquestradorDeTarefas</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/06/2024 - Leonardo Barão
+    <description>03/07/2024 - Junior Zandrowski
+Inclusão do subfluxo &quot;Tarefa - Subflow - Orquestrador de Tarefas&quot; independentemente se o registro está sendo criado ou atualizado.
+
+28/06/2024 - Leonardo Barão
 Adicionado o subfluxo Lead - Subflow - Conversão automática do Lead (7742).
 
 12/03/2024 - Léo Araujo
@@ -173,7 +176,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Apontar_pricebook_padrao</name>
         <label>Lead - Subflow - Apontar pricebook padrão</label>
         <locationX>50</locationX>
-        <locationY>539</locationY>
+        <locationY>647</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_email_espelho_1</targetReference>
         </connector>
@@ -190,7 +193,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</name>
         <label>Lead - Subflow - Atualizar data da última mudança de status</label>
         <locationX>314</locationX>
-        <locationY>647</locationY>
+        <locationY>755</locationY>
         <connector>
             <targetReference>Email_alterado</targetReference>
         </connector>
@@ -206,7 +209,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Atualizar_email_espelho_1</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>50</locationX>
-        <locationY>647</locationY>
+        <locationY>755</locationY>
         <connector>
             <targetReference>Lead_Subflow_Atualizar_Empresa</targetReference>
         </connector>
@@ -222,7 +225,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Atualizar_email_espelho_2</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
         <locationX>314</locationX>
-        <locationY>947</locationY>
+        <locationY>1055</locationY>
         <connector>
             <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
         </connector>
@@ -238,7 +241,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Atualizar_Empresa</name>
         <label>Lead - Subflow - Atualizar &quot;Empresa&quot;</label>
         <locationX>50</locationX>
-        <locationY>755</locationY>
+        <locationY>863</locationY>
         <flowName>Lead_Subflow_Atualizar_Empresa</flowName>
         <inputAssignments>
             <name>Registro_de_lead</name>
@@ -251,7 +254,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>Lead_Subflow_Conversao_automatica_do_Lead</name>
         <label>Lead - Subflow - Conversão automática do Lead</label>
         <locationX>314</locationX>
-        <locationY>1355</locationY>
+        <locationY>1463</locationY>
         <flowName>LeadSubflowConversaoAutomaticaDoLead</flowName>
         <inputAssignments>
             <name>recordLead</name>
@@ -264,7 +267,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <name>LeadSubflowVinculacaoDeLeadNaOportunidade</name>
         <label>Lead - Subflow - Vinculação de lead na oportunidade</label>
         <locationX>446</locationX>
-        <locationY>1139</locationY>
+        <locationY>1247</locationY>
         <connector>
             <targetReference>CPF_informado_alterado</targetReference>
         </connector>
@@ -273,6 +276,28 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
             <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>TarefaSubflowOrquestradorDeTarefas</name>
+        <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
+        <locationX>248</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Criado_ou_atualizado</targetReference>
+        </connector>
+        <flowName>TarefaSubflowOrquestradorDeTarefas</flowName>
+        <inputAssignments>
+            <name>input_Lead</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>input_LeadPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
