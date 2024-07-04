@@ -1,72 +1,107 @@
 public class AtribuicaoCreditoFacade {
-    ParametrosAtribuicaoCredito parametro;
+    Parametros parametro;
+    
+    ResgateDeCreditoFactory.Parametros parametrosResgateCred;
+
+    Case casoRelacionado;
+    Carta_de_Credito__c cartaCredito;
+    Resgate__c resgateVindi;
+    Resgate_de_Credito__c resgateDeCredito;
+
     CartaDeCreditoRepository cartaRepo;
     ResgateRepository resgateRepo;
     ResgateDeCreditoRepository resgateCreditoRepo;
-    CaseRepository caseRepo;
 
-    public AtribuicaoCreditoFacade(ParametrosAtribuicaoCredito parametro) {
+    public AtribuicaoCreditoFacade(Parametros parametro) {
+        if (parametro.credito == null || parametro.credito == 0) { throw new GenericException('É obrigatório ter um valor de crédito para realizar atribuições'); }
+        if (String.isEmpty(parametro.casoId)) { throw new GenericException('É obrigatório ter um ID de caso relacionado'); }
+
         this.parametro = parametro;
         this.cartaRepo = new CartaDeCreditoRepository();
         this.resgateRepo = new ResgateRepository();
         this.resgateCreditoRepo = new ResgateDeCreditoRepository();
-        this.caseRepo = new CaseRepository();
+        
+        this.casoRelacionado = new CaseRepository().obterPorId(this.parametro.casoId);
     }
 
     public void atribuir() {
-        Carta_de_Credito__c cartaCredito = criarCartaDeCredito();
-        if(cartaCredito.Id != null) {
-            Resgate__c resgate = criarResgate(cartaCredito);
-            criarResgateDeCredito(cartaCredito, resgate);
-        }
+        criarCartaDeCredito();
+        criarResgates();
     }
 
-    private Carta_de_Credito__c criarCartaDeCredito() {
-        CartaDeCreditoFactory.ParametrosCartaDeCredito parametrosCartaCredito = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
-        parametrosCartaCredito.caso = this.caseRepo.obterPorId(this.parametro.casoId);
-        parametrosCartaCredito.credito = this.parametro.credito;
-        parametrosCartaCredito.precoDeListaProduto = this.parametro.precoLista;
-        parametrosCartaCredito.novaQntdContratada = this.parametro.quantidade;
-        parametrosCartaCredito.ciclosRestantes = this.parametro.ciclosRestantes;
+    private void criarCartaDeCredito() {
+        CartaDeCreditoFactory.Parametros parametrosCarta = gerarParametrosCriarCarta();
 
-        Carta_de_Credito__c cartaCredito;
-        
         if (this.parametro.reducao) {
-            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaReducaoComValorReconcileAmountCalculado(parametrosCartaCredito);
+            this.cartaCredito = new CartaDeCreditoFactory(parametrosCarta).criarCartaDeCreditoParaReducao();
+            this.cartaCredito.ReconcileAmount_SAP__c = this.parametro.valorAbatimentoFaturas + this.parametro.valorDescontoMensalidade;
         } else {
-            cartaCredito = new CartaDeCreditoFactory().criarCartaDeCreditoParaUpgradeDowngradeComValorReconcileAmountCalculado(parametrosCartaCredito);
+            parametrosCarta.precoDeListaProduto = this.parametro.precoLista;
+            parametrosCarta.ciclosRestantes = this.parametro.ciclosRestantes;
+            parametrosCarta.novaQntdContratada = this.parametro.quantidade;
+            this.cartaCredito = new CartaDeCreditoFactory(parametrosCarta).criarCartaDeCreditoParaUpgradeDowngrade();
         }
 
-        if(cartaCredito.Valor_inicial__c != null && cartaCredito.Valor_inicial__c > 0)
-            cartaRepo.cadastrar(cartaCredito);
+        this.cartaRepo.cadastrar(this.cartaCredito);
 
-        return cartaCredito;
+        if (this.cartaCredito.Id == null) { throw new GenericException('Falha na criação da carta de crédito'); }
     }
 
-    private Resgate__c criarResgate(Carta_de_Credito__c cartaCredito) {
-        Resgate__c resgate = new ResgateFactory().criarResgate(cartaCredito);
-        resgateRepo.cadastrar(resgate);
-        return resgate;
+    private void criarResgates() {
+        if (this.parametro.reducao) { // Redução de diárias
+            if (this.parametro.valorDescontoMensalidade > 0) {
+                criarResgateDeCredito(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, this.parametro.valorDescontoMensalidade);
+            }
+
+            if (this.parametro.valorAbatimentoFaturas > 0) {
+                criarResgateDeCredito(ResgateTipoDeRegistro.ABATIMENTO_FATURAS, this.parametro.valorAbatimentoFaturas);
+            }
+        } else { // Upgrade e Downgrade
+            criarResgateDeCredito(ResgateTipoDeRegistro.DESCONTO_MENSALIDADE, null);
+        }
     }
 
-    private void criarResgateDeCredito(Carta_de_Credito__c cartaCredito,Resgate__c resgate) {
-        ResgateDeCreditoFactory.ParametrosResgateCredito parametrosResgate = new ResgateDeCreditoFactory.ParametrosResgateCredito();
-        parametrosResgate.cartaCredito = cartaCredito;
-        parametrosResgate.resgate = resgate;
-        parametrosResgate.precoDeListaProduto = this.parametro.precoLista;
-        parametrosResgate.novaQntdContratada = this.parametro.quantidade;
-        parametrosResgate.ciclosRestantes = this.parametro.ciclosRestantes;
+    private void criarResgateDeCredito(Id tipoDeRegistroId, Decimal valorResgatado) {
+        this.resgateVindi = new ResgateFactory().criarResgate(this.cartaCredito, tipoDeRegistroId);
+        this.resgateRepo.cadastrar(this.resgateVindi);
 
-        Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCredito(parametrosResgate);
-        resgateCreditoRepo.cadastrar(resgateCredito);
+        ResgateDeCreditoFactory.Parametros parametrosResgateCred = gerarParametrosCriarResgateDeCredito();
+        if (valorResgatado != null) {
+            parametrosResgateCred.valorResgatado = valorResgatado;    
+        } else {
+            parametrosResgateCred.precoDeListaProduto = this.parametro.precoLista;
+            parametrosResgateCred.novaQntdContratada = this.parametro.quantidade;
+            parametrosResgateCred.ciclosRestantes = this.parametro.ciclosRestantes;
+        }
+
+        this.resgateDeCredito = new ResgateDeCreditoFactory(parametrosResgateCred).criarResgateDeCredito();
+        this.resgateCreditoRepo.cadastrar(this.resgateDeCredito);
     }
 
-    public class ParametrosAtribuicaoCredito {
+    private CartaDeCreditoFactory.Parametros gerarParametrosCriarCarta() {
+        CartaDeCreditoFactory.Parametros parametrosCarta = new CartaDeCreditoFactory.Parametros();
+        parametrosCarta.caso = this.casoRelacionado;
+        parametrosCarta.credito = this.parametro.credito;
+        return parametrosCarta;
+    }
+
+    private ResgateDeCreditoFactory.Parametros gerarParametrosCriarResgateDeCredito() {
+        ResgateDeCreditoFactory.Parametros parametrosResgateCred = new ResgateDeCreditoFactory.Parametros();
+        parametrosResgateCred.cartaCredito = this.cartaCredito;
+        parametrosResgateCred.resgate = this.resgateVindi;
+        return parametrosResgateCred;
+    }
+
+    public class Parametros {
         public Decimal precoLista {get;set;}
         public Decimal credito {get;set;}
         public Integer quantidade {get;set;}
         public Integer ciclosRestantes {get;set;}
         public String casoId {get;set;}
-        public Boolean reducao {get;set;}
+
+        // campos exclusivos de redução de diárias
+        public Boolean reducao {get;set;}        
+        public Decimal valorAbatimentoFaturas {get;set;}
+        public Decimal valorDescontoMensalidade {get;set;}
     }
 }

@@ -124,6 +124,7 @@ public class EfetuarDescontoManualAssUseCase {
     }
 
     private void definirStatusDoCaso() {
+        this.caso.RecordTypeId = CasoTipoDeRegistro.GERAL;
         this.caso.Status = CasePickListsValues.FINALIZADO;
         this.caso.Assinatura__c = this.parametros.idAssinatura;
         this.caso.Ciclos_descontados__c	= this.parametros.ciclosDescontados;
@@ -146,11 +147,11 @@ public class EfetuarDescontoManualAssUseCase {
     }
 
     private void criarResgateDeCredito(Resgate__c resgate) {
-        ResgateDeCreditoFactory.ParametrosResgateCredito param = new ResgateDeCreditoFactory.ParametrosResgateCredito();
+        ResgateDeCreditoFactory.Parametros param = new ResgateDeCreditoFactory.Parametros();
         param.cartaCredito = this.cartaCredito;
         param.resgate = resgate;
         param.valorResgatado = obterValorResgatado();
-        Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory().criarResgateDeCreditoParaDescontoManual(param);
+        Resgate_de_Credito__c resgateCredito = new ResgateDeCreditoFactory(param).criarResgateDeCredito();
         this.resgateCreditoRepo.cadastrar(resgateCredito);
     }
 

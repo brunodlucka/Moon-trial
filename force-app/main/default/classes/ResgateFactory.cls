@@ -5,12 +5,12 @@
  */
 
 public class ResgateFactory {
-    public Resgate__c criarResgate(Carta_de_Credito__c cartaCredito) {
+    public Resgate__c criarResgate(Carta_de_Credito__c cartaCredito, Id tipoRegistroId) {
         Resgate__c resgate = new Resgate__c();
         resgate.Conta__c =(String)cartaCredito.Conta__c;
         resgate.Caso__c =(String)cartaCredito.Caso__c;
         resgate.Status__c = ResgatePickListsValues.CONCLUIDO;
-        resgate.recordTypeId = ResgateTipoDeRegistro.DESCONTO_MENSALIDADE;
+        resgate.recordTypeId = tipoRegistroId;
 
         return resgate;
     }

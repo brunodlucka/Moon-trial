@@ -3,59 +3,47 @@
  * @Descrição: Classe utilizada para criacao de Resgate de Credito
  * @Data: 10/05/2022
  */
-
 public class ResgateDeCreditoFactory {
+    Resgate_de_Credito__c resgateCredito;
+    Parametros parametros;
 
-    public Resgate_de_Credito__c criarResgateDeCredito(ParametrosResgateCredito parametros) {
-        Integer ciclosRestantes = parametros.ciclosRestantes;
-        Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c();
-        resgateCredito.Conta__c = parametros.cartaCredito.Conta__c;
-        resgateCredito.Carta_de_credito__c = parametros.cartaCredito.Id;
-        resgateCredito.Resgate__c = parametros.resgate.Id;
+    public ResgateDeCreditoFactory() {
+        this.parametros = new Parametros();
+        this.resgateCredito = new Resgate_de_Credito__c();
+    }
 
-        if(parametros.cartaCredito.Origem__c == CartaDeCreditoPickListsValues.REDUCAO_DIARIAS){
-            resgateCredito.Valor_resgatado__c = calcularValorParaReducao(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.cartaCredito.Valor_inicial__c, ciclosRestantes);
-        }else{
-            resgateCredito.Valor_resgatado__c = calcularValorParaUpgradeDowngrade(parametros.precoDeListaProduto, parametros.novaQntdContratada, parametros.cartaCredito.Valor_inicial__c, ciclosRestantes);
+    public ResgateDeCreditoFactory(Parametros parametros) {
+        this.parametros = parametros;
+        this.resgateCredito = new Resgate_de_Credito__c();
+        this.resgateCredito.Conta__c = parametros.cartaCredito.Conta__c;
+        this.resgateCredito.Carta_de_credito__c = parametros.cartaCredito.Id;
+        this.resgateCredito.Resgate__c = parametros.resgate.Id;
+    }
+
+    public Resgate_de_Credito__c criarResgateDeCredito() {
+        if (this.parametros.valorResgatado != null) {
+            this.resgateCredito.Valor_resgatado__c = this.parametros.valorResgatado;
+        } else {
+            this.resgateCredito.Valor_resgatado__c = calcularValorParaUpgradeDowngrade(this.parametros.precoDeListaProduto, this.parametros.novaQntdContratada, this.parametros.cartaCredito.Valor_inicial__c, this.parametros.ciclosRestantes);
         }
-        return resgateCredito;
-    }
-    
-    public Resgate_de_Credito__c criarResgateDeCreditoParaDescontoManual(ParametrosResgateCredito parametros) {
-        Resgate_de_Credito__c resgateCredito = new Resgate_de_Credito__c();
-        resgateCredito.Conta__c = parametros.cartaCredito.Conta__c;
-        resgateCredito.Carta_de_credito__c = parametros.cartaCredito.Id;
-        resgateCredito.Resgate__c = parametros.resgate.Id;
-        resgateCredito.Valor_resgatado__c = parametros.valorResgatado;
-        return resgateCredito;
+        
+        return this.resgateCredito;
     }
 
-    public class ParametrosResgateCredito {
+    public Decimal calcularValorParaUpgradeDowngrade(Decimal precoDeListaProduto, Integer novaQntdContratada, Decimal credito, Integer ciclosRestantes) {
+        if ((precoDeListaProduto / ciclosRestantes * novaQntdContratada) > (credito / ciclosRestantes)) {
+            return credito;
+        }
+
+        return precoDeListaProduto * novaQntdContratada;
+    }
+
+    public class Parametros {
         public Carta_de_Credito__c cartaCredito;
         public Resgate__c resgate;
         public Decimal precoDeListaProduto;
         public Integer novaQntdContratada;
         public Integer ciclosRestantes;
         public Decimal valorResgatado;
-    }
-
-    public Decimal calcularValorParaReducao(Decimal precoDeListaProduto, Integer novaQntdContratada, Decimal credito, Integer ciclosRestantes) {
-        if(isNovaMensalidadeMaiorQueCreditoGerado(precoDeListaProduto, novaQntdContratada, credito, ciclosRestantes)){
-            return credito;
-        }else{
-            return (precoDeListaProduto/12) * novaQntdContratada * ciclosRestantes;
-        }
-    }
-
-    public Boolean isNovaMensalidadeMaiorQueCreditoGerado(Decimal precoDeListaProduto, Integer novaQntdContratada, Decimal credito, Integer ciclosRestantes) {
-        return (precoDeListaProduto/12) * (novaQntdContratada) > (credito/ciclosRestantes);
-    }
-
-    public Decimal calcularValorParaUpgradeDowngrade(Decimal precoDeListaProduto, Integer novaQntdContratada, Decimal credito, Integer ciclosRestantes) {
-        if((precoDeListaProduto / ciclosRestantes * novaQntdContratada) > (credito/ciclosRestantes)) {
-            return credito;
-        }else{
-            return precoDeListaProduto * novaQntdContratada;
-        }
     }
 }

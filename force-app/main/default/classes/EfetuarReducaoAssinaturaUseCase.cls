@@ -93,10 +93,9 @@ public class EfetuarReducaoAssinaturaUseCase {
         Atribuicao_Credito_Event__e event = new Atribuicao_Credito_Event__e();
         event.CasoId__c = this.parametros.casoId;
         event.Credito__c = this.creditoTotal;
-        event.Preco_Lista__c = precoLista;
-        event.Ciclos_Restantes__c = this.parametros.totalCiclos - this.parametros.cicloAtual;
-        event.Quantidade__c = this.parametros.novaQuantidadeDiarias();
         event.Reducao__c = true;
+        event.ValorAbatimentoFaturas__c = this.parametros.valorAbatimentoFaturas;
+        event.ValorDescontoMensalidade__c = this.parametros.valorDescontoMensalidade;
         
         Database.SaveResult sr = EventBus.publish(event);    
     }
@@ -294,6 +293,8 @@ public class EfetuarReducaoAssinaturaUseCase {
         public String casoId {get; set;}
         public String tipoReducao {get; set;}
         public Boolean processoAprovacao {get; set;}
+        public Decimal valorAbatimentoFaturas { get; set; }
+        public Decimal valorDescontoMensalidade { get; set; }
 
         public Integer novaQuantidadeDiarias(){
             return diariasContratadas - diariasAlteradas;

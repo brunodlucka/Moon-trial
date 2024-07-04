@@ -18,7 +18,7 @@ public class ResgateFactoryTest
 
         insert carta;
 
-        Resgate__c resgate = new ResgateFactory().criarResgate(carta);
+        Resgate__c resgate = new ResgateFactory().criarResgate(carta, ResgateTipoDeRegistro.DESCONTO_MENSALIDADE);
         insert resgate;
     }
 

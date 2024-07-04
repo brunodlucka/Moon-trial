@@ -185,16 +185,15 @@ public abstract class CancelamentoAssinaturasAbstract {
 
     private void criarCartaDeCredito() {
         if (saldoFinalPositivo()) {
-            CartaDeCreditoFactory.ParametrosCartaDeCredito parametroCarta = new CartaDeCreditoFactory.ParametrosCartaDeCredito();
+            CartaDeCreditoFactory.Parametros parametroCarta = new CartaDeCreditoFactory.Parametros();
 
             parametroCarta.caso = this.casoCancelamento;
-            parametroCarta.saldo = this.saldoFinal;
+            parametroCarta.credito = this.saldoFinal;
             parametroCarta.valorPago = this.valorPago;
             parametroCarta.totalMultas = this.totalMultaNaoCompensatoria;
             parametroCarta.valorDiariasUtilizadas = this.valorTotalDiariasUtilizadas;
     
-            CartaDeCreditoFactory factory = new CartaDeCreditoFactory();
-            Carta_de_Credito__c cartaDeCredito = factory.criarCartaDeCreditoParaCancelamentoCredito(parametroCarta);
+            Carta_de_Credito__c cartaDeCredito = new CartaDeCreditoFactory(parametroCarta).criarCartaDeCreditoParaCancelamento();
             this.cartaCreditoRepo.cadastrar(cartaDeCredito);
             publicarEventoGerarPDFCartaDeCredito(cartaDeCredito.Id);
         }
