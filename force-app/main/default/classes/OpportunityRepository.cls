@@ -103,26 +103,6 @@ public class OpportunityRepository extends AbstractRepository {
             AND Tipo_da_Oportunidade__c IN: tipos];
     }
 
-    public Opportunity obterPor(String idVindiFatura, String identificador) {
-        List<Opportunity> oportunidades = [SELECT 
-                                                Id, 
-                                                StageName,
-                                                SBQQ__PrimaryQuote__c,
-                                                IdVindiPerfilPagamento__c,
-                                                Forma_de_Pagamento__c,
-                                                Bypass_Validacao__c,
-                                                Data_de_Vencimento__c,
-                                                Tipo_da_Oportunidade__c
-                                            FROM Opportunity
-                                            WHERE IdVindiFatura__c =: idVindiFatura
-                                            AND Epoch_Vindi_Fatura__c =: identificador];
-
-        if(oportunidades.size() > 0)
-            return oportunidades.get(0);
-
-        return null;
-    }
-
     public List<Opportunity> oportunidadesRenovacaoQueEncerraramOntem() {
         return [SELECT Id, 
                     StageName,
