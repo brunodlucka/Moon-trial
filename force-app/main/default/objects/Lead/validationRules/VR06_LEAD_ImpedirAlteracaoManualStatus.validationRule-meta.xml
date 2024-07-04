@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR06_LEAD_ImpedirAlteracaoManualStatus</fullName>
+    <active>true</active>
+    <description>03/07/2024 - Junior Zandrowski
+Validação criada com a finalidade de impedir a alteração manual do Status de um Lead por um vendedor. (Us 7740)</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; ISCHANGED(Status) &amp;&amp; TEXT(Status) != &apos;Convertido&apos; &amp;&amp; !BypassValidacao__c</errorConditionFormula>
+    <errorMessage>Não é possível alterar manualmente o Status de um Lead [VR06_LEAD]</errorMessage>
+</ValidationRule>
