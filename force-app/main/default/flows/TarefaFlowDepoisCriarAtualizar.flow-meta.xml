@@ -4,10 +4,10 @@
     <decisions>
         <name>decisao_CriadoAtualizado</name>
         <label>Criado ou Atualizado?</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>431</locationY>
         <defaultConnector>
-            <targetReference>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</targetReference>
+            <targetReference>TarefaSubflowOrquestradorDeTarefas</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -29,7 +29,7 @@
     <decisions>
         <name>decisao_FlowHabilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>182</locationX>
+        <locationX>380</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -48,7 +48,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>25/04/24 - Heitor Bresola
+    <description>02/07/24 - Otavio Passarelli
+Adicionado novo subfluxo &quot;Tarefa - Subflow - Orquestrador de Tarefas&quot; para criar as Tarefas subsequentes na Oportunidade ou Lead.
+
+25/04/24 - Heitor Bresola
 Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&apos;. Adicionado o subfluxo &apos;Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado&apos; para atualizar o proprietário do lead gerado a partir da tarefa.</description>
     <environments>Default</environments>
     <formulas>
@@ -78,7 +81,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>56</locationX>
+        <locationX>254</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_FlowHabilitado</targetReference>
@@ -92,7 +95,7 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
         <name>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</name>
         <label>Tarefa - Subflow - Atribuir o proprietário da tarefa ao lead associado</label>
         <locationX>50</locationX>
-        <locationY>623</locationY>
+        <locationY>539</locationY>
         <flowName>TarefaSubflowAtribuirProprietarioDaTarefaAoLeadAssociado</flowName>
         <inputAssignments>
             <name>Record</name>
@@ -100,10 +103,17 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
                 <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>TarefaSubflowOrquestradorDeTarefas</name>
+        <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <flowName>TarefaSubflowOrquestradorDeTarefas</flowName>
         <inputAssignments>
-            <name>RecordPrior</name>
+            <name>input_Tarefa</name>
             <value>
-                <elementReference>$Record__Prior</elementReference>
+                <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
     </subflows>
