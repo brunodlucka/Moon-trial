@@ -4,8 +4,8 @@
     <assignments>
         <name>AtribuirFaseNegociacao</name>
         <label>Atribuir Fase Negociação</label>
-        <locationX>842</locationX>
-        <locationY>458</locationY>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>NovaFase</assignToReference>
             <operator>Assign</operator>
@@ -14,14 +14,15 @@
             </value>
         </assignmentItems>
         <connector>
+            <isGoTo>true</isGoTo>
             <targetReference>AtualizarFase</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>AtribuirFasePreAnalise</name>
         <label>Atribuir Fase Pré-análise</label>
-        <locationX>270</locationX>
-        <locationY>842</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>NovaFase</assignToReference>
             <operator>Assign</operator>
@@ -43,7 +44,7 @@
     <decisions>
         <name>AtribuidoNovoProprietario</name>
         <label>Atribuído Novo Proprietário</label>
-        <locationX>490</locationX>
+        <locationX>710</locationX>
         <locationY>458</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -57,6 +58,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>AtribuirFasePreAnalise</targetReference>
             </connector>
             <label>Novo Proprietário</label>
@@ -65,7 +67,7 @@
     <decisions>
         <name>EUsuarioDeIntegracao</name>
         <label>É Usuário de Integração</label>
-        <locationX>259</locationX>
+        <locationX>413</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>FaseDaOportunidade</targetReference>
@@ -87,7 +89,7 @@
     <decisions>
         <name>FaseDaOportunidade</name>
         <label>Fase da Oportunidade</label>
-        <locationX>820</locationX>
+        <locationX>1040</locationX>
         <locationY>242</locationY>
         <defaultConnectorLabel>Outro</defaultConnectorLabel>
         <rules>
@@ -124,7 +126,7 @@
     <decisions>
         <name>PreAnaliseFoiConcluida</name>
         <label>Pré-análise foi Concluida?</label>
-        <locationX>974</locationX>
+        <locationX>1238</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -138,6 +140,7 @@
                 </rightValue>
             </conditions>
             <connector>
+                <isGoTo>true</isGoTo>
                 <targetReference>AtribuirFaseNegociacao</targetReference>
             </connector>
             <label>Concluida</label>
@@ -146,7 +149,7 @@
     <decisions>
         <name>RegistroCriado</name>
         <label>Registro Criado?</label>
-        <locationX>270</locationX>
+        <locationX>446</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>AtribuidoNovoProprietario</targetReference>
@@ -171,10 +174,9 @@
     <decisions>
         <name>TipoDaOportunidade</name>
         <label>Tipo da Oportunidade</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>458</locationY>
         <defaultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>AtribuirFaseNegociacao</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Outras</defaultConnectorLabel>
@@ -201,7 +203,10 @@
             <label>Adesão ou Reativação</label>
         </rules>
     </decisions>
-    <description>02/07/2024 - Fluxo criado para substituir o &apos;Oportunidade Atualizar Fase&apos;. Descrição do fluxo anterior:
+    <description>04/07/2024 - Leonardo Barão
+Remoção do desmarque de ByPass na Oportunidade. (7743)
+
+02/07/2024 - Fluxo criado para substituir o &apos;Oportunidade Atualizar Fase&apos;. Descrição do fluxo anterior:
 
 &quot;28/06/2024 - Junior Zandrowski
 Ajustado o fluxo para: atualizar a fase de Oportunidades do tipo Adesão e Reativação para Pré-análise de Crédito.
@@ -239,41 +244,10 @@ Fluxo para alterar a fase de uma oportunidade quando criado pelo fluxo &quot;Nov
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>AtualizarBypass</name>
-        <label>Atualizar Bypass</label>
-        <locationX>820</locationX>
-        <locationY>1142</locationY>
-        <faultConnector>
-            <targetReference>CriarLog</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Record.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>AtualizarFase</name>
         <label>Atualizar Fase</label>
-        <locationX>820</locationX>
-        <locationY>1034</locationY>
-        <connector>
-            <targetReference>AtualizarBypass</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>CriarLog</targetReference>
-        </faultConnector>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -298,38 +272,13 @@ Fluxo para alterar a fase de uma oportunidade quando criado pelo fluxo &quot;Nov
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>133</locationX>
+        <locationX>287</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>EUsuarioDeIntegracao</targetReference>
         </connector>
     </start>
     <status>Active</status>
-    <subflows>
-        <name>CriarLog</name>
-        <label>Criar Log</label>
-        <locationX>1634</locationX>
-        <locationY>1250</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>Record.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>NomeDoFlow</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
     <variables>
         <name>NovaFase</name>
         <dataType>String</dataType>

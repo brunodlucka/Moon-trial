@@ -75,7 +75,10 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>02/07/2024 - Otavio Passarelli
+    <description>05/07/2024 - Leonardo Barão
+Removendo Subflow de atualizar ByPass na fase negociação. (7743)
+
+02/07/2024 - Otavio Passarelli
 Adicionado o subfluxo &quot;Tarefa - Subflow - Orquestrador de Tarefas&quot; quando uma Oportunidade é atualizada.
 
 02/07/2024 - Junior Zandrowski
