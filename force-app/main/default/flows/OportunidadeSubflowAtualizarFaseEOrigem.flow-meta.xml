@@ -44,7 +44,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>19/06/2024 - Junior Zandrowski
+    <description>04/07/2024 - Leonardo Barão
+Remoção do desmarque de ByPass na Oportunidade. (7743)
+
+19/06/2024 - Junior Zandrowski
 Fluxo criado para atender o item 7654, objetivo: mover automaticamente as oportunidades cuja origem é igual a &apos;Site&apos; e sua fase foi alterada para &apos;Pendente&apos;, essas oportunidades devem ser movimentadas para a fase &apos;Oportunidade Nova&apos;, e a origem deverá ser alterada de &apos;Site&apos; para &apos;Pendência Site&apos;.</description>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - Subflow - Atualizar Fase e Origem {!$Flow.CurrentDateTime}</interviewLabel>
@@ -73,9 +76,6 @@ Fluxo criado para atender o item 7654, objetivo: mover automaticamente as oportu
         <label>Atualizar Fase e Origem</label>
         <locationX>50</locationX>
         <locationY>242</locationY>
-        <connector>
-            <targetReference>DesmarcarBypass</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>CriarLogAtualizacaoOportunidade</targetReference>
         </faultConnector>
@@ -103,27 +103,6 @@ Fluxo criado para atender o item 7654, objetivo: mover automaticamente as oportu
             <field>StageName</field>
             <value>
                 <stringValue>Oportunidade Nova</stringValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>DesmarcarBypass</name>
-        <label>Desmarcar Bypass</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Record.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
             </value>
         </inputAssignments>
         <object>Opportunity</object>
