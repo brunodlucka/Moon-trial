@@ -20,7 +20,8 @@ public without sharing class LeadTestFactory {
         return [SELECT 
                     Id, 
                     LastName,
-                    OwnerId
+                    OwnerId,
+                    Status
                 FROM Lead 
                 LIMIT 1];
     }

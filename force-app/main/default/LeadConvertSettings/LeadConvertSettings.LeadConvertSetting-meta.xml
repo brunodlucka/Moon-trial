@@ -8,6 +8,10 @@
             <outputField>Celular__c</outputField>
         </mappingFields>
         <mappingFields>
+            <inputField>CPF__c</inputField>
+            <outputField>Numero_do_Documento_1__c</outputField>
+        </mappingFields>
+        <mappingFields>
             <inputField>Email_Espelho__c</inputField>
             <outputField>Email__c</outputField>
         </mappingFields>
@@ -18,6 +22,10 @@
         <mappingFields>
             <inputField>Contato_Principal_Espelho__c</inputField>
             <outputField>Principal__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>CPF__c</inputField>
+            <outputField>CPF__c</outputField>
         </mappingFields>
         <outputObject>Contact</outputObject>
     </objectMapping>
@@ -30,6 +38,10 @@
         <mappingFields>
             <inputField>Cliente_indicante__c</inputField>
             <outputField>Cliente_indicante__c</outputField>
+        </mappingFields>
+        <mappingFields>
+            <inputField>CPF__c</inputField>
+            <outputField>CPF__c</outputField>
         </mappingFields>
         <mappingFields>
             <inputField>Produto_de_Interesse__c</inputField>
