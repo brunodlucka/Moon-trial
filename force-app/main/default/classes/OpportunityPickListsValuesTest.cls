@@ -6,6 +6,7 @@ public class OpportunityPickListsValuesTest {
         System.assertEquals('Fechado Ganho', OpportunityPickListsValues.FECHADOGANHO);
         System.assertEquals('Fechado Perdido', OpportunityPickListsValues.FECHADOPERDIDO);
         System.assertEquals('Análise de Crédito', OpportunityPickListsValues.ANALISE_CREDITO);
+        System.assertEquals('Pré-análise de Crédito', OpportunityPickListsValues.PRE_ANALISE_CREDITO);
         System.assertEquals('Negociação', OpportunityPickListsValues.NEGOCIACAO);
         System.assertEquals('Aguardando Aceite', OpportunityPickListsValues.AGUARDANDO_ACEITE);
         System.assertEquals('Validação de Dados Bancários', OpportunityPickListsValues.VALIDACAO_DADOS_BANCARIOS);

@@ -15,5 +15,12 @@
         <fieldNames>Retorno_Vindi__c</fieldNames>
         <picklistValueName>Pendente</picklistValueName>
     </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Parecer_do_Analista__c</fieldNames>
+        <fieldNames>Limite_de_Credito__c</fieldNames>
+        <fieldNames>Carencia__c</fieldNames>
+        <info>&lt;p&gt;&lt;strong&gt;Favor preencher os campos à seguir:&lt;/strong&gt; &lt;span style=&quot;font-size: 14px;&quot;&gt;Parecer do analista, Limite de crédito, Carência.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Pré-análise de Crédito</picklistValueName>
+    </pathAssistantSteps>
     <recordTypeName>Padrao</recordTypeName>
 </PathAssistant>

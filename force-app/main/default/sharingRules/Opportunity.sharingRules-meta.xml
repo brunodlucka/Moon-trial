@@ -12,7 +12,7 @@ das oportunidades para os Analistas de Crédito.</description>
         <criteriaItems>
             <field>StageName</field>
             <operation>equals</operation>
-            <value>Análise de Crédito</value>
+            <value>Pré-análise de Crédito,Análise de Crédito</value>
         </criteriaItems>
         <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
     </sharingCriteriaRules>

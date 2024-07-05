@@ -16,6 +16,7 @@ public class OpportunityPickListsValues {
     public static final String COTACAO_CRIADA = 'Cotação Criada';
     public static final String OPORTUNIDADE_NOVA = 'Oportunidade Nova';
     public static final String EM_RENOVACAO = 'Em Renovação';
+    public static final String PRE_ANALISE_CREDITO = 'Pré-análise de Crédito';
     //StageName
     
     //Forma Pagamento//
