@@ -116,5 +116,11 @@ Fluxo disparado na ação de criação ou atualização do objeto &apos;Tarefa&a
                 <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <name>input_TarefaPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
+            </value>
+        </inputAssignments>
     </subflows>
 </Flow>
