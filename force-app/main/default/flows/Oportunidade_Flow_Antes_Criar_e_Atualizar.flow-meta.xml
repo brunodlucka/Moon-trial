@@ -594,7 +594,7 @@ CASE(TEXT({!$Record.Account.Type}),
     </recordLookups>
     <recordUpdates>
         <name>atualizar_TipoFormaPagamentoDaOportunidade</name>
-        <label>Atualizar tipo e forma de pagamento da oportunidade</label>
+        <label>Atualizar tipo, forma de pagamento e origem</label>
         <locationX>314</locationX>
         <locationY>719</locationY>
         <connector>

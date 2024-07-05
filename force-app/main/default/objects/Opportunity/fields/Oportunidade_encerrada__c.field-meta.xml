@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Oportunidade_encerrada__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Campo de relacionamento com a oportunidade encerrada, vinculando a oportunidade atual à oportunidade anteriormente encerrada.</description>
+    <externalId>false</externalId>
+    <label>Oportunidade encerrada</label>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Oportunidades</relationshipLabel>
+    <relationshipName>Oportunidades</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
