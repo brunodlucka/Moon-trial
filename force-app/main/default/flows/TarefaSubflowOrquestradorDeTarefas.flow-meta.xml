@@ -4,8 +4,8 @@
         <description>Chama a classe &quot;CalcularVencimentoTarefaController&quot; para calcular o valor da &quot;Data e Hora de Vencimento&quot; e &quot;Data e Hora do Conjunto de Lembretes&quot; da tarefa.</description>
         <name>CalculaDataHoraDeVencimentoDaTarefa</name>
         <label>Calcula Data e Hora de Vencimento da Tarefa</label>
-        <locationX>1898</locationX>
-        <locationY>998</locationY>
+        <locationX>1612</locationX>
+        <locationY>1784</locationY>
         <actionName>CalcularVencimentoTarefaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -32,8 +32,8 @@
         <description>Atribuição de campos em comum independentemente do objeto que deu origem à Tarefa.</description>
         <name>AtribuiCamposEmComum</name>
         <label>atribui Campos em Comum</label>
-        <locationX>1898</locationX>
-        <locationY>1106</locationY>
+        <locationX>1612</locationX>
+        <locationY>1892</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.Subject</assignToReference>
             <operator>Assign</operator>
@@ -84,7 +84,7 @@
         <description>Atribuição de campos específicos para quando a tarefa é criada à partir de outra Tarefa.</description>
         <name>atribuiCamposTarefa</name>
         <label>atribui Campos Tarefa</label>
-        <locationX>1898</locationX>
+        <locationX>1810</locationX>
         <locationY>890</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.OrdemDaTarefa__c</assignToReference>
@@ -122,6 +122,7 @@
             </value>
         </assignmentItems>
         <connector>
+            <isGoTo>true</isGoTo>
             <targetReference>CalculaDataHoraDeVencimentoDaTarefa</targetReference>
         </connector>
     </assignments>
@@ -167,7 +168,6 @@
             </value>
         </assignmentItems>
         <connector>
-            <isGoTo>true</isGoTo>
             <targetReference>CalculaDataHoraDeVencimentoDaTarefa</targetReference>
         </connector>
     </assignments>
@@ -175,7 +175,7 @@
         <description>Atribuição de campos específicos para quando a tarefa é criada à partir de um Lead.</description>
         <name>AtribuirCamposTarefaLead</name>
         <label>atribui Campos Tarefa (Lead)</label>
-        <locationX>3218</locationX>
+        <locationX>2514</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.OwnerId</assignToReference>
@@ -206,7 +206,6 @@
             </value>
         </assignmentItems>
         <connector>
-            <isGoTo>true</isGoTo>
             <targetReference>CalculaDataHoraDeVencimentoDaTarefa</targetReference>
         </connector>
     </assignments>
@@ -220,7 +219,7 @@
     <decisions>
         <name>BypassNoOrquestrador</name>
         <label>Bypass no Orquestrador?</label>
-        <locationX>1444</locationX>
+        <locationX>1224</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>TarefaDentroDasDiretrizesDeAutomatizacao</targetReference>
@@ -293,7 +292,7 @@
     <decisions>
         <name>LeadAtualizado</name>
         <label>Lead Atualizado?</label>
-        <locationX>1766</locationX>
+        <locationX>1678</locationX>
         <locationY>782</locationY>
         <defaultConnector>
             <targetReference>atribuiCamposTarefa</targetReference>
@@ -315,10 +314,9 @@
     <decisions>
         <name>MotivoDeFinalizacao</name>
         <label>Motivo de Finalização</label>
-        <locationX>2228</locationX>
+        <locationX>1876</locationX>
         <locationY>566</locationY>
         <defaultConnector>
-            <isGoTo>true</isGoTo>
             <targetReference>AtualizarLeadSemInteresse</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não Tem Interesse</defaultConnectorLabel>
@@ -379,6 +377,10 @@
                     <stringValue>Sucesso no contato e tem algum interesse</stringValue>
                 </rightValue>
             </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>AtualizarLeadMaximoDeTarefas</targetReference>
+            </connector>
             <label>Tem Algum Interesse Ultimo Contato</label>
         </rules>
     </decisions>
@@ -386,7 +388,7 @@
         <description>Verifica qual objeto foi o gatilho para chamar este Subflow e dar continuidade no processo adequado ao objeto.</description>
         <name>ObjetoGatilho</name>
         <label>Objeto de Gatilho</label>
-        <locationX>1964</locationX>
+        <locationX>1612</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -439,7 +441,7 @@
         <description>Verifica o Status do Lead recebido como parâmetro.</description>
         <name>StatusDoLead</name>
         <label>Status do Lead</label>
-        <locationX>3350</locationX>
+        <locationX>2646</locationX>
         <locationY>242</locationY>
         <defaultConnectorLabel>Outros</defaultConnectorLabel>
         <rules>
@@ -511,7 +513,7 @@
         <description>Verifica se a Tarefa recebida como parâmetro está dentro das diretrizes para criação das Tarefas subsequentes.</description>
         <name>TarefaDentroDasDiretrizesDeAutomatizacao</name>
         <label>Tarefa dentro das diretrizes de automatização?</label>
-        <locationX>2310</locationX>
+        <locationX>1870</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -554,7 +556,7 @@
     <decisions>
         <name>UltimaTarefa</name>
         <label>Última Tarefa?</label>
-        <locationX>1667</locationX>
+        <locationX>1491</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>MotivoDeFinalizacao</targetReference>
@@ -612,15 +614,15 @@
         <description>Cria a Tarefa conforme os parâmetros atribuídos a ela nos passos anteriores.</description>
         <name>criaTarefa</name>
         <label>cria Tarefa</label>
-        <locationX>1898</locationX>
-        <locationY>1214</locationY>
+        <locationX>1612</locationX>
+        <locationY>2000</locationY>
         <faultConnector>
             <targetReference>LogSubflowExcecaoFlows</targetReference>
         </faultConnector>
         <inputReference>TarefaParametros</inputReference>
     </recordCreates>
     <start>
-        <locationX>1838</locationX>
+        <locationX>1486</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObjetoGatilho</targetReference>
@@ -630,7 +632,7 @@
     <subflows>
         <name>AtualizarLead</name>
         <label>Atualizar Lead</label>
-        <locationX>1766</locationX>
+        <locationX>1678</locationX>
         <locationY>674</locationY>
         <connector>
             <targetReference>LeadAtualizado</targetReference>
@@ -675,8 +677,8 @@
     <subflows>
         <name>AtualizarLeadSemInteresse</name>
         <label>Atualizar Lead Sem Interesse</label>
-        <locationX>1370</locationX>
-        <locationY>674</locationY>
+        <locationX>1491</locationX>
+        <locationY>1316</locationY>
         <flowName>LeadSubflowAtualizarLeadPorTarefa</flowName>
         <inputAssignments>
             <name>NumeroMaximoDeTarefas</name>
@@ -694,8 +696,8 @@
     <subflows>
         <name>LogSubflowExcecaoFlows</name>
         <label>Log - Subflow - Exceção de Flows</label>
-        <locationX>2162</locationX>
-        <locationY>1322</locationY>
+        <locationX>3306</locationX>
+        <locationY>2108</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
