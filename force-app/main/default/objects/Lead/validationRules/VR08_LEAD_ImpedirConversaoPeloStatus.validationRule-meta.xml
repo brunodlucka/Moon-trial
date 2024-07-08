@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR08_LEAD_ImpedirConversaoPeloStatus</fullName>
+    <active>true</active>
+    <description>08/07/2024 - Leonardo Barão
+
+Impedir de alterar o status do Lead para &apos;Convertido&apos; se o flag de conversão padrão não estiver marcado.</description>
+    <errorConditionFormula>AND
+(
+	ISCHANGED(Status),
+	TEXT(Status) = &apos;Convertido&apos;,
+	!IsConverted
+)</errorConditionFormula>
+    <errorMessage>Não é possível alterar o status do Lead para Convertido de forma manual. [VR08_LEAD]</errorMessage>
+</ValidationRule>

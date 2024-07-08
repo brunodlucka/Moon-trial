@@ -1288,7 +1288,8 @@ public without sharing class TestUtils {
                         Data_da_Analise__c,
                         Tipo_de_Pendencia__c,
                         Banco__c,
-                        Origem_da_oportunidade__c
+                        Origem_da_oportunidade__c,
+                        Lead__c
                 FROM Opportunity LIMIT 1];
     }
 

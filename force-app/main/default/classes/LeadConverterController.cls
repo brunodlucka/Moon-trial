@@ -19,6 +19,14 @@ global class LeadConverterController {
             if (String.valueOf(input.lead.OwnerId).startsWith('00G')) { lc.setOwnerId(UserInfo.getUserId()); }
             
             Database.LeadConvertResult lcr = Database.convertLead(lc);
+            
+            if (String.isNotEmpty(lcr.getOpportunityId())) {
+                Opportunity opGerada = new Opportunity(
+                    Id = lcr.getOpportunityId(),
+                    Lead__c = input.lead.Id
+                );
+                update opGerada;
+            }
         } catch (Exception e) {
             new Log().excecao(e);
         }
