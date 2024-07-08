@@ -57,7 +57,7 @@
     <decisions>
         <name>decisaoEncerrarOportunidadeAtual</name>
         <label>Encerrar oportunidade atual?</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -76,7 +76,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>01/07/2024 - Heitor Bresola
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+01/07/2024 - Heitor Bresola
 Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, permitindo ao usuário encerrar a oportunidade atual e iniciar uma nova oportunidade.</description>
     <dynamicChoiceSets>
         <name>listaMotivosInsucesso</name>
@@ -111,7 +114,7 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
     <recordLookups>
         <name>obterOportunidade</name>
         <label>Obter oportunidade</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -130,39 +133,12 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>atualizarBypassValidacao</name>
-        <label>Alterar Bypass validação</label>
-        <locationX>50</locationX>
-        <locationY>782</locationY>
-        <connector>
-            <targetReference>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>logAtualizacaoBypassOportunidade</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>atualizarEncerrarOportunidadeAtual</name>
         <label>Encerrar oportunidade atual</label>
         <locationX>50</locationX>
         <locationY>674</locationY>
         <connector>
-            <targetReference>atualizarBypassValidacao</targetReference>
+            <targetReference>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</targetReference>
         </connector>
         <faultConnector>
             <targetReference>logAtualizacaoOportunidade</targetReference>
@@ -172,7 +148,7 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
     <screens>
         <name>telaConfirmacao</name>
         <label>Tela Confirmação</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -301,7 +277,7 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>320</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>obterOportunidade</targetReference>
@@ -309,34 +285,9 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
     </start>
     <status>Active</status>
     <subflows>
-        <name>logAtualizacaoBypassOportunidade</name>
-        <label>Log atualização bypass oportunidade</label>
-        <locationX>314</locationX>
-        <locationY>890</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>obterOportunidade.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>consNomeFluxo</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
         <name>logAtualizacaoOportunidade</name>
         <label>Log atualização oportunidade</label>
-        <locationX>578</locationX>
+        <locationX>314</locationX>
         <locationY>782</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
@@ -362,7 +313,7 @@ Fluxo criado para ser utilizado no botão &apos;Tentativa em outro CPF&apos;, pe
         <name>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</name>
         <label>Oportunidade - Screen Flow - Criação de Oportunidades</label>
         <locationX>50</locationX>
-        <locationY>890</locationY>
+        <locationY>782</locationY>
         <flowName>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</flowName>
         <inputAssignments>
             <name>Record</name>

@@ -85,9 +85,6 @@ public class EnviarOppValidacaoBancariaUseCase {
                 Bypass_Validacao__c = true
             );
             update opp;
-
-            opp = new Opportunity(Id = this.oportunidadeId, Bypass_Validacao__c = false);
-            update opp;
         }
     }
 }

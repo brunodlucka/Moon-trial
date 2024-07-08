@@ -376,7 +376,10 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>17/08/2023 - Alex Juliano
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+17/08/2023 - Alex Juliano
 Incluído controle de Adimplência. No caso de uma Oportunidade que envolva a adição de diárias ou reativação através da conversão de Lead, se a Conta estiver inadimplente, a Oportunidade será automaticamente perdida.
 
 15/06/2023 - Léo Araujo
@@ -602,7 +605,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <locationX>1634</locationX>
         <locationY>1106</locationY>
         <connector>
-            <targetReference>Desativar_ByPass</targetReference>
+            <targetReference>ClienteInadimplente</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -950,36 +953,12 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Desativar_ByPass</name>
-        <label>Desativar ByPass</label>
-        <locationX>1634</locationX>
-        <locationY>1214</locationY>
-        <connector>
-            <targetReference>ClienteInadimplente</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>obterOportunidade.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>ClienteInadimplente</name>
         <label>ClienteInadimplente</label>
         <locationX>1634</locationX>
-        <locationY>1322</locationY>
+        <locationY>1214</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1014,6 +993,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
             <choiceReferences>escolhaEntradaCepManual</choiceReferences>
             <dataType>String</dataType>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Continuar</nextOrFinishButtonLabel>
@@ -1042,6 +1022,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
             <choiceReferences>escolhaEntradaCepManual</choiceReferences>
             <dataType>String</dataType>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
@@ -1055,6 +1036,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                     <dataType>String</dataType>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -1254,6 +1236,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                     <fieldText>Celular</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Insira somente números sem formatação. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exemplo: 11000000000&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O número digitado não está no padrão correto DDD + Celular&lt;/p&gt;</errorMessage>
@@ -1279,6 +1262,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                     </defaultValue>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
@@ -1313,6 +1297,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;Insira somente números sem formatação. Exemplo: 02031320&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;Insira somente números sem formatação. Exemplo: 02031320&lt;/p&gt;</errorMessage>
@@ -1557,6 +1542,7 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Celular</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Insira somente números sem formatação. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;Exemplo: 11000000000&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O número digitado não está no padrão correto DDD + Celular&lt;/p&gt;</errorMessage>
@@ -1582,6 +1568,7 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
@@ -1618,6 +1605,7 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -1886,6 +1874,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
@@ -1922,6 +1911,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -1975,6 +1965,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -1997,6 +1988,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -2022,6 +2014,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -2053,6 +2046,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
@@ -2078,6 +2072,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2231,6 +2226,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Data de Nascimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O cliente precisa ter no mínimo 16 anos.&lt;/p&gt;</errorMessage>
@@ -2267,6 +2263,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>CEP</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O CEP digitado deve ter 8 caracteres numéricos. Exemplo: 71219900.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2320,6 +2317,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Logradouro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O logradouro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -2342,6 +2340,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <dataType>String</dataType>
                     <fieldText>Número</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O número digitado deve ter 8 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -2367,6 +2366,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Bairro</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O bairro digitado deve ter 35 caracteres no máximo.&lt;/p&gt;</errorMessage>
@@ -2398,6 +2398,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Cidade</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;A cidade digitada deve ter 25 caracteres no máximo.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
@@ -2423,6 +2424,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Estado</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;O estado digitado deve conter 2 caracteres que representam sua sigla. Exemplo: DF.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -2471,6 +2473,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </defaultValue>
                     <fieldText>Tipo do Documento</fieldText>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -2482,6 +2485,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Número do Documento</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 23, 23);&quot;&gt;Digite apenas números!&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/p&gt;</errorMessage>

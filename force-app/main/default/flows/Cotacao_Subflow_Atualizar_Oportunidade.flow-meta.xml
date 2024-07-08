@@ -8,7 +8,10 @@
             <stringValue>Cotação - Subflow - Atualizar o tipo</stringValue>
         </value>
     </constants>
-    <description>21/02/2024 - Leonardo Araujo
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+21/02/2024 - Leonardo Araujo
 Quando uma cotação é criada, a fase e o tipo da oportunidade relacionada são atualizados de acordo com os valores da cotação, contanto que a oportunidade não seja uma renovação.
 
 16/02/2024 - Heitor Bresola
@@ -21,7 +24,7 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
         <name>formulaFaseOportunidade</name>
         <dataType>String</dataType>
         <expression>IF(
-	3
+	4
 	&gt;
 	CASE(
 		TEXT({!Record.SBQQ__Opportunity2__r.StageName}),
@@ -29,21 +32,9 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
 		1,
 		&quot;Negociação&quot;,
 		2,
-		&quot;Cotação Criada&quot;,
-		3,
-		&quot;Aguardando Aceite&quot;,
-		4,
-		&quot;Análise de Crédito&quot;,
-		5,
 		&quot;Pendente&quot;,
-		6,
-		&quot;Validaçao de Dados Bancários&quot;,
-		7,
-		&quot;Fechado Ganho&quot;,
-		8,
-		&quot;Fechado Perdido&quot;,
-		9,
-		10
+		3,
+		4
 		),
 	&quot;Cotação Criada&quot;,
 	TEXT({!Record.SBQQ__Opportunity2__r.StageName})
@@ -71,44 +62,10 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
-        <name>atualizarDesativarBypass</name>
-        <label>Desativar Bypass</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
-        <faultConnector>
-            <targetReference>subflowCriarLog2</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Record.SBQQ__Opportunity2__c</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>SBQQ__Renewal__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>atualizarOportunidade</name>
         <label>Atualizar oportunidade</label>
         <locationX>176</locationX>
         <locationY>134</locationY>
-        <connector>
-            <targetReference>atualizarDesativarBypass</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>subflowCriarLog1</targetReference>
         </faultConnector>
@@ -159,33 +116,8 @@ Subflow utilizado para atualizar a fase da oportunidade quando criada uma cotaç
     <subflows>
         <name>subflowCriarLog1</name>
         <label>Criar log</label>
-        <locationX>704</locationX>
-        <locationY>242</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>Record.SBQQ__Account__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>consNomeDoFluxo</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subflowCriarLog2</name>
-        <label>Criar log</label>
         <locationX>440</locationX>
-        <locationY>350</locationY>
+        <locationY>242</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

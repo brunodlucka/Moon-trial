@@ -21,7 +21,7 @@
         <description>Caso alguma oportunidade com fase igual à oportunidade nova, negociação, cotação criada ou aguardando aceite seja encontrada, o resultado será &quot;Sim&quot;.</description>
         <name>decisao_Foram_encontradas_oportunidades_em_aberto</name>
         <label>Foram encontradas oportunidades em aberto?</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -44,7 +44,7 @@
         <description>Verificação da origem da oportunidade. Caso ela seja proveniente do site Montreal, o resultado será &quot;Sim&quot;.</description>
         <name>decisao_Origem_igual_Site</name>
         <label>Origem igual à &quot;Site&quot;?</label>
-        <locationX>776</locationX>
+        <locationX>578</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -63,7 +63,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>07/06/2023 - Léo Araujo
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+07/06/2023 - Léo Araujo
 Este subflow é chamado por Oportunidade - Flow - Depois Criar e Atualizar. Ao ser acionado, é verificado se a oportunidade acionadora é oriunda do site Montreal. Se sim, são buscadas todas as oportunidades em aberto do cliente relacionado à oportunidade acionadora. Caso seja encontrada alguma oportunidade com essa característica, sua fase é alterada para fechado perdido.</description>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - Subflow - Perda automática de oportunidades em aberto {!$Flow.CurrentDateTime}</interviewLabel>
@@ -105,7 +108,7 @@ Este subflow é chamado por Oportunidade - Flow - Depois Criar e Atualizar. Ao s
         <description>Obtenção das oportunidades cujas fases sejam iguais à oportunidade nova, negociação, cotação criada ou aguardando aceite.</description>
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -164,9 +167,6 @@ Este subflow é chamado por Oportunidade - Flow - Depois Criar e Atualizar. Ao s
         <label>Perder oportunidades em aberto</label>
         <locationX>50</locationX>
         <locationY>758</locationY>
-        <connector>
-            <targetReference>atualizar_Desativar_ByPass</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>Criar_log_1</targetReference>
         </faultConnector>
@@ -198,34 +198,9 @@ Este subflow é chamado por Oportunidade - Flow - Depois Criar e Atualizar. Ao s
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
-    <recordUpdates>
-        <description>Atualização do ByPass das oportunidades perdidas para falso.</description>
-        <name>atualizar_Desativar_ByPass</name>
-        <label>Desativar ByPass</label>
-        <locationX>50</locationX>
-        <locationY>866</locationY>
-        <faultConnector>
-            <targetReference>Criar_log_2</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>In</operator>
-            <value>
-                <elementReference>Colecao_de_Ids_de_oportunidades_em_aberto</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>650</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisao_Origem_igual_Site</targetReference>
@@ -235,33 +210,8 @@ Este subflow é chamado por Oportunidade - Flow - Depois Criar e Atualizar. Ao s
     <subflows>
         <name>Criar_log_1</name>
         <label>Criar log</label>
-        <locationX>578</locationX>
-        <locationY>866</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>Record.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>Nome_do_flow</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>Criar_log_2</name>
-        <label>Criar log</label>
         <locationX>314</locationX>
-        <locationY>974</locationY>
+        <locationY>866</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

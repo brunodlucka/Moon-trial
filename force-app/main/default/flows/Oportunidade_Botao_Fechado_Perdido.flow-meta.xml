@@ -4,8 +4,8 @@
     <decisions>
         <name>Motivo_do_Insucesso</name>
         <label>Motivo do Insucesso</label>
-        <locationX>385</locationX>
-        <locationY>264</locationY>
+        <locationX>974</locationX>
+        <locationY>242</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>Nao_gostou_do_conceito_de_Clube_de_Hospedagem</name>
@@ -113,6 +113,8 @@
             <label>Recusado pelo Analista de Crédito</label>
         </rules>
     </decisions>
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)</description>
     <dynamicChoiceSets>
         <name>MotivodoInsucesso</name>
         <dataType>Picklist</dataType>
@@ -133,7 +135,7 @@
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -146,11 +148,8 @@
     <recordUpdates>
         <name>Alterar_Fase_Fechado_Perdido</name>
         <label>Alterar Fase - Fechado Perdido</label>
-        <locationX>1268</locationX>
-        <locationY>318</locationY>
-        <connector>
-            <targetReference>Desativar_ByPass</targetReference>
-        </connector>
+        <locationX>974</locationX>
+        <locationY>650</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -170,8 +169,8 @@
     <recordUpdates>
         <name>Ativar_ByPass</name>
         <label>Ativar ByPass</label>
-        <locationX>932</locationX>
-        <locationY>641</locationY>
+        <locationX>974</locationX>
+        <locationY>542</locationY>
         <connector>
             <targetReference>Alterar_Fase_Fechado_Perdido</targetReference>
         </connector>
@@ -194,8 +193,8 @@
     <recordUpdates>
         <name>Atualizar_Achou_caro</name>
         <label>Atualizar - Achou caro</label>
-        <locationX>610</locationX>
-        <locationY>396</locationY>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -224,8 +223,8 @@
     <recordUpdates>
         <name>Atualizar_Desistencia_da_compra</name>
         <label>Atualizar - Desistência da compra</label>
-        <locationX>1170</locationX>
-        <locationY>119</locationY>
+        <locationX>1106</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -254,8 +253,8 @@
     <recordUpdates>
         <name>Atualizar_Nao_gostou_do_conceito_de_Clube_de_Hospedagem</name>
         <label>Atualizar - Não gostou do conceito de Clube de Hospedagem</label>
-        <locationX>266</locationX>
-        <locationY>479</locationY>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -284,8 +283,8 @@
     <recordUpdates>
         <name>Atualizar_Nao_possui_forma_de_pagamento_valida</name>
         <label>Atualizar - Não possui forma de pagamento válida</label>
-        <locationX>451</locationX>
-        <locationY>547</locationY>
+        <locationX>842</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -314,8 +313,8 @@
     <recordUpdates>
         <name>Atualizar_Oportunidade_Perdida_pois_uma_nova_Oportunidade_foi_criada_pelo_Site</name>
         <label>Atualizar - Oportunidade Perdida pois uma nova Oportunidade foi criada pelo Site.</label>
-        <locationX>827</locationX>
-        <locationY>326</locationY>
+        <locationX>1370</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -344,8 +343,8 @@
     <recordUpdates>
         <name>Atualizar_Recusado_pelo_Analista_de_Credito</name>
         <label>Atualizar - Recusado pelo Analista de Crédito</label>
-        <locationX>884</locationX>
-        <locationY>38</locationY>
+        <locationX>1634</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -374,8 +373,8 @@
     <recordUpdates>
         <name>Atualizar_Sem_sucesso_na_sequencia_de_contatos</name>
         <label>Atualizar - Sem sucesso na sequência de contatos</label>
-        <locationX>154</locationX>
-        <locationY>616</locationY>
+        <locationX>578</locationX>
+        <locationY>350</locationY>
         <connector>
             <targetReference>Ativar_ByPass</targetReference>
         </connector>
@@ -401,33 +400,12 @@
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Desativar_ByPass</name>
-        <label>Desativar ByPass</label>
-        <locationX>1326</locationX>
-        <locationY>529</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Aviso</name>
         <label>Aviso</label>
-        <locationX>529</locationX>
-        <locationY>166</locationY>
+        <locationX>974</locationX>
+        <locationY>134</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -445,12 +423,14 @@
             <dataType>String</dataType>
             <fieldText>Motivo do Insucesso</fieldText>
             <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
         </fields>
         <fields>
             <name>Descricao</name>
             <fieldText>Descrição</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
         </fields>
         <nextOrFinishButtonLabel>Concluir</nextOrFinishButtonLabel>
@@ -458,8 +438,8 @@
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>124</locationX>
-        <locationY>140</locationY>
+        <locationX>848</locationX>
+        <locationY>0</locationY>
         <connector>
             <targetReference>Aviso</targetReference>
         </connector>

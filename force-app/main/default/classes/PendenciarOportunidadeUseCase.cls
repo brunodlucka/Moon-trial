@@ -109,8 +109,6 @@ public class PendenciarOportunidadeUseCase {
             op.Bypass_Validacao__c = true;
             this.opportunityRepo.atualizar(op);
     
-            this.opportunityRepo.atualizar(new Opportunity(Id = op.Id, Bypass_Validacao__c = false));
-    
             Account acc = new Account(Id = op.AccountId, Id_Assinatura_Vindi__c = null);
             this.accountRepo.atualizar(acc);
         }
