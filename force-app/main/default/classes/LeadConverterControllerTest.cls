@@ -25,9 +25,9 @@ public class LeadConverterControllerTest {
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
         Lead leadConvertido = LeadTestFactory.obterPrimeiro();
 
-        Assert.isNotNull(opp);
-        Assert.isNotNull(conta);
         Assert.isNotNull(contato.LeadSource);
+        Assert.isNotNull(conta);
+        Assert.isNotNull(opp.Lead__c);
         System.assertEquals(LeadPickListsValues.STATUS_FECHADO_CONVERTIDO, leadConvertido.Status);
     }
 
