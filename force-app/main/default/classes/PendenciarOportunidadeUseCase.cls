@@ -66,7 +66,7 @@ public class PendenciarOportunidadeUseCase {
                 } catch (Exception ex) {
                     this.log.excecaoSemSalvar(ex);
                 } finally {
-                    this.log.setContaId(this.conta.Id);
+                    this.log.setContaId(this.conta?.Id);
                     this.log.salvar();
                 }
             }
