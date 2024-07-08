@@ -27,7 +27,7 @@
     <decisions>
         <name>decisaoClienteCancelado</name>
         <label>Cliente cancelado?</label>
-        <locationX>776</locationX>
+        <locationX>578</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -56,7 +56,7 @@
     <decisions>
         <name>decisaoHaOportunidadesEmAberto</name>
         <label>Há oportunidades em aberto?</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -75,7 +75,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Leonardo Araujo - 20/02/2024
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+Leonardo Araujo - 20/02/2024
 Caso um cliente seja cancelado, suas oportunidades em aberto são perdidas.</description>
     <environments>Default</environments>
     <interviewLabel>Conta - Subflow - Perda de oportunidades no cancelamento do cliente {!$Flow.CurrentDateTime}</interviewLabel>
@@ -116,7 +119,7 @@ Caso um cliente seja cancelado, suas oportunidades em aberto são perdidas.</des
     <recordLookups>
         <name>obterOportunidadesEmAberto</name>
         <label>Obter oportunidades em aberto</label>
-        <locationX>446</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -151,37 +154,10 @@ Caso um cliente seja cancelado, suas oportunidades em aberto são perdidas.</des
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>atualizarDesativarBypassDasOportunidadesPerdidas</name>
-        <label>Desativar bypass das oportunidades perdidas</label>
-        <locationX>50</locationX>
-        <locationY>866</locationY>
-        <faultConnector>
-            <targetReference>subflowCriarLog2</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>In</operator>
-            <value>
-                <elementReference>ListaIdsOportunidadesEmAberto</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>atualizarPerderOportunidadesEmAberto</name>
         <label>Perder oportunidades em aberto</label>
         <locationX>50</locationX>
         <locationY>758</locationY>
-        <connector>
-            <targetReference>atualizarDesativarBypassDasOportunidadesPerdidas</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>subflowCriarLog1</targetReference>
         </faultConnector>
@@ -215,7 +191,7 @@ Caso um cliente seja cancelado, suas oportunidades em aberto são perdidas.</des
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>650</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>decisaoClienteCancelado</targetReference>
@@ -225,33 +201,8 @@ Caso um cliente seja cancelado, suas oportunidades em aberto são perdidas.</des
     <subflows>
         <name>subflowCriarLog1</name>
         <label>Criar log</label>
-        <locationX>578</locationX>
-        <locationY>866</locationY>
-        <flowName>Log_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>Record.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>consNomeDoFlow</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subflowCriarLog2</name>
-        <label>Criar log</label>
         <locationX>314</locationX>
-        <locationY>974</locationY>
+        <locationY>866</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

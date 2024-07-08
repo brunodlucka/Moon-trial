@@ -2,22 +2,6 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
     <assignments>
-        <name>atribuirBypass</name>
-        <label>Atribuir bypass</label>
-        <locationX>336</locationX>
-        <locationY>1250</locationY>
-        <assignmentItems>
-            <assignToReference>recordId.Bypass_Validacao__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>atualizarOportunidadeBypass</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>atribuirDataVencimento</name>
         <label>Atribuir data de vencimento</label>
         <locationX>204</locationX>
@@ -159,7 +143,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>17/04/2024 - Heitor Bresola
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+17/04/2024 - Heitor Bresola
 Incluída uma verificação da forma de pagamento e data de vencimento. Caso a oportunidade esteja com a data de vencimento expirada, o usuário deverá indicar uma nova data.
 
 06/07/2023 - André Pereira
@@ -221,21 +208,8 @@ RIGHT(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProces
         <label>Atualizar oportunidade</label>
         <locationX>336</locationX>
         <locationY>1142</locationY>
-        <connector>
-            <targetReference>atribuirBypass</targetReference>
-        </connector>
         <faultConnector>
             <targetReference>subfluxoCriarLog1</targetReference>
-        </faultConnector>
-        <inputReference>recordId</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>atualizarOportunidadeBypass</name>
-        <label>Atualizar oportunidade - Bypass</label>
-        <locationX>336</locationX>
-        <locationY>1358</locationY>
-        <faultConnector>
-            <targetReference>subfluxoCriarLog2</targetReference>
         </faultConnector>
         <inputReference>recordId</inputReference>
     </recordUpdates>
@@ -281,6 +255,7 @@ RIGHT(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProces
                     </defaultValue>
                     <fieldText>Data de vencimento</fieldText>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(238, 7, 7);&quot;&gt;A data selecionada está fora do intervalo permitido.&lt;/span&gt;&lt;/p&gt;</errorMessage>
@@ -346,39 +321,8 @@ RIGHT(TEXT({!varNovaDataVencimento_telaNovaDataVencimento} - {!formulaDiasProces
     <subflows>
         <name>subfluxoCriarLog1</name>
         <label>Criar log</label>
-        <locationX>930</locationX>
-        <locationY>1250</locationY>
-        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>recordId.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>consNomeFluxo</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_processo</name>
-            <value>
-                <elementReference>consNomeProcesso</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subfluxoCriarLog2</name>
-        <label>Criar log</label>
         <locationX>666</locationX>
-        <locationY>1466</locationY>
+        <locationY>1250</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

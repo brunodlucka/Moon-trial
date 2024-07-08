@@ -38,8 +38,5 @@ public class PerderOportunidadePendenteUseCase implements Queueable, Database.Al
         this.oportunidade.Motivo_do_Insucesso__c = OpportunityPickListsValues.NAO_PAGAMENTO_PRIMEIRA_PARCELA;
         this.oportunidade.Bypass_Validacao__c = true;
         update this.oportunidade;
-
-        this.oportunidade.Bypass_Validacao__c = false;
-        update this.oportunidade;
     }
 }

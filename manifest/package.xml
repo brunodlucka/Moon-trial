@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>User.OportunidadesDistribuidas__c</members>
-		<name>CustomField</name>
+		<members>EfetuarProcessosContratoUpdateUCTest</members>
+		<members>EfetuarProcessosContratoUpdateUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCase</members>
+		<members>EnviarOppValidacaoBancariaUseCaseTest</members>
+		<members>PendenciarOportunidadeUseCase</members>
+		<members>PendenciarOportunidadeUseCaseTest</members>
+		<members>PerderOportunidadePendenteUseCase</members>
+		<members>PerderOportunidadePendenteUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>OportunidadeFaseRecursive__e</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>OportunidadeFlowAsyncDepoisdeAtualizarFase</members>
-		<members>OportunidadeSubflowAtualizarFase</members>
-		<members>OportunidadeSubflowAtualizarFaseEOrigem</members>
-		<members>Oportunidade_Flow_Antes_Criar_e_Atualizar</members>
-		<members>Oportunidade_Flow_Depois_Criar_e_Atualizar</members>
-		<members>PlatformEventFlowOportunidadeFaseRecursive</members>
-		<members>UsuarioScheduleFlowResetarOportunidadesDistribuidas</members>
+		<members>Aceitar_Oportunidade</members>
+		<members>Alteracao_de_Fase_Proposta_Enviada_para_Aguardando_Aceite</members>
+		<members>Captura_de_Dados_Pessoais_Oportunidade</members>
+		<members>ContaSubflowPerdaDeOportunidadesNoCancelamentoDoCliente</members>
+		<members>Cotacao_Subflow_Atualizar_Oportunidade</members>
+		<members>OportunidadeScreenFlowAbandonoCarrinhoManual</members>
+		<members>OportunidadeScreenFlowCriaroportunidadeComOutroCPF</members>
+		<members>Oportunidade_Botao_Fechado_Perdido</members>
+		<members>Oportunidade_Screen_Flow_Reenviar_para_validacao_de_dados_bancarios</members>
+		<members>Oportunidade_Sub_Flow_Contador</members>
+		<members>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</members>
 		<name>Flow</name>
 	</types>
 	<version>60.0</version>

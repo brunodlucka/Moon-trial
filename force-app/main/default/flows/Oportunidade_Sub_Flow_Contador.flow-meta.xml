@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
-    <description>05/10/21 - Léo Araujo
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+05/10/21 - Léo Araujo
 Caso uma oportunidade permaneça na fase &quot;Negociação&quot; por mais de 1 hora, sua fase será alterada para &quot;Nova&quot;.
 
 17/01/23 - Gabriel Oliveira
@@ -49,9 +52,6 @@ Caso uma oportunidade permaneça na fase &quot;Aguardando Aceite&quot; por mais 
         <label>Atualizar Fase para Nova</label>
         <locationX>572</locationX>
         <locationY>409</locationY>
-        <connector>
-            <targetReference>DesativarByPass</targetReference>
-        </connector>
         <inputAssignments>
             <field>Origem_da_Oportunidade__c</field>
             <value>
@@ -62,19 +62,6 @@ Caso uma oportunidade permaneça na fase &quot;Aguardando Aceite&quot; por mais 
             <field>StageName</field>
             <value>
                 <stringValue>Oportunidade Nova</stringValue>
-            </value>
-        </inputAssignments>
-        <inputReference>$Record</inputReference>
-    </recordUpdates>
-    <recordUpdates>
-        <name>DesativarByPass</name>
-        <label>Desativar ByPass</label>
-        <locationX>739</locationX>
-        <locationY>409</locationY>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>

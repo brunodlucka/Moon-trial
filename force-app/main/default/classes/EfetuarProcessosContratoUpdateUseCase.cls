@@ -48,11 +48,5 @@ public class EfetuarProcessosContratoUpdateUseCase {
             oportunidade.Bypass_Validacao__c = true;
         }
         oppRepo.atualizar(oportunidadesDeRenovacao);
-
-        for(Opportunity oportunidade: oportunidadesDeRenovacao) {
-            oportunidade.Bypass_Validacao__c = false;
-        }
-
-        oppRepo.atualizar(oportunidadesDeRenovacao);
     }
 }
