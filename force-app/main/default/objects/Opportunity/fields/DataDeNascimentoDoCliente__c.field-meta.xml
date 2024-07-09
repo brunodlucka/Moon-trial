@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DataDeNascimentoDoCliente__c</fullName>
+    <description>09/07/2024 - Leonardo Barão
+
+Campo criado para refletir a data de nascimento da conta vinculada a oportunidade em formato de texto. Esse campo é utilizado pela regra de visibilidade do fluxo de tela Captura de Dados Pessoais - Oportunidade na página de registro da Oportunidade.</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Account.Data_de_Nascimento__c)</formula>
+    <label>Data de nascimento do cliente</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
