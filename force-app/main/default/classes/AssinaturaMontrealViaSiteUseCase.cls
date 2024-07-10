@@ -177,7 +177,7 @@
         oportunidade.Name = assinaturaRequest.dadosCliente.nomeCompleto;
         oportunidade.AccountId = conta.Id;
         oportunidade.ContactId = contato.Id;
-        oportunidade.StageName = OpportunityPickListsValues.AGUARDANDO_ACEITE;
+        oportunidade.StageName = OpportunityPickListsValues.COTACAO_CRIADA;
         oportunidade.CloseDate = Date.today() + 10;
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
