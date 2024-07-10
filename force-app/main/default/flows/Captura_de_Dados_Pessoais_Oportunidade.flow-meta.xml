@@ -376,7 +376,10 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>05/07/2024 - Leonardo Barão
+    <description>09/07/2024 - Leonardo Barão
+Ajustando o GET da conta existente para considerar o CPF informado + o ID da conta retornada ser diferente do Id da conta da Oportunidade. Caso exista um CPF já informado na conta relacionada, não deixa habilitado o campo de CPF para ser alterado.
+
+05/07/2024 - Leonardo Barão
 Removendo desmarque do ByPass na Oportunidade. (7902)
 
 17/08/2023 - Alex Juliano
@@ -400,6 +403,11 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>cpfPreenchido</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!obterOportunidade.Account.Numero_do_Documento_1__c}))</expression>
+    </formulas>
     <formulas>
         <name>URL_Contrato_Pai</name>
         <dataType>String</dataType>
@@ -525,6 +533,13 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>Numero_do_Documento</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>obterOportunidade.AccountId</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -2474,6 +2489,9 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldText>Tipo do Documento</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isDisabled>
+                        <elementReference>cpfPreenchido</elementReference>
+                    </isDisabled>
                     <isRequired>true</isRequired>
                 </fields>
                 <fields>
@@ -2486,6 +2504,9 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 23, 23);&quot;&gt;Digite apenas números!&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isDisabled>
+                        <elementReference>cpfPreenchido</elementReference>
+                    </isDisabled>
                     <isRequired>true</isRequired>
                     <validationRule>
                         <errorMessage>&lt;p&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/p&gt;</errorMessage>

@@ -43,7 +43,7 @@ Flow acionado por registro de Oportunidade de forma assíncrona, quando a fase d
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
-        <filterLogic>or</filterLogic>
+        <filterLogic>and</filterLogic>
         <filters>
             <field>StageName</field>
             <operator>IsChanged</operator>
@@ -52,7 +52,7 @@ Flow acionado por registro de Oportunidade de forma assíncrona, quando a fase d
             </value>
         </filters>
         <object>Opportunity</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <scheduledPaths>
             <connector>
                 <targetReference>Publicar_evento</targetReference>

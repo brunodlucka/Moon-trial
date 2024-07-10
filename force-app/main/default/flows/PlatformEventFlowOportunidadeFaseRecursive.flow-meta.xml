@@ -314,7 +314,7 @@ Flow ouvinte de geração do evento de plataforma OportunidadeFaseRecursive__e. 
         <connector>
             <targetReference>Recuperar_oportunidade</targetReference>
         </connector>
-        <flowRunAsUser>TriggeringUser</flowRunAsUser>
+        <flowRunAsUser>DefaultWorkflowUser</flowRunAsUser>
         <object>OportunidadeFaseRecursive__e</object>
         <triggerType>PlatformEvent</triggerType>
     </start>
