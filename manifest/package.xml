@@ -22,6 +22,7 @@
 		<members>TarefaFlowDepoisCriarAtualizar</members>
 		<members>TarefaSubflowAtualizaStatusDaTarefa</members>
 		<members>TarefaSubflowOrquestradorDeTarefas</members>
+        <members>OportunidadeSubflowAtualizarFase</members>
 		<name>Flow</name>
 	</types>
 	<types>
