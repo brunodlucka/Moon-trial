@@ -5,7 +5,7 @@
         <name>AtribuirAtualizouLead</name>
         <label>Atribuir Atualizou Lead</label>
         <locationX>908</locationX>
-        <locationY>950</locationY>
+        <locationY>1058</locationY>
         <assignmentItems>
             <assignToReference>AtualizouLead</assignToReference>
             <operator>Assign</operator>
@@ -18,7 +18,7 @@
         <name>AtribuirStatusContatado</name>
         <label>Atribuir Status Contatado</label>
         <locationX>314</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>ObterLeadRelacionado.Status</assignToReference>
             <operator>Assign</operator>
@@ -41,7 +41,7 @@
         <name>AtribuirStatusNaoConvertido</name>
         <label>Atribuir Status Não Convertido</label>
         <locationX>578</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>ObterLeadRelacionado.Status</assignToReference>
             <operator>Assign</operator>
@@ -71,7 +71,7 @@
         <name>AtribuirStatusPerdido</name>
         <label>Atribuir Status Perdido</label>
         <locationX>1106</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>ObterLeadRelacionado.Status</assignToReference>
             <operator>Assign</operator>
@@ -101,7 +101,7 @@
         <name>AtribuirStatusTentativaDeContato</name>
         <label>Atribuir Status Tentativa de Contato</label>
         <locationX>50</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>ObterLeadRelacionado.Status</assignToReference>
             <operator>Assign</operator>
@@ -131,7 +131,7 @@
         <name>CondicaoDoLead</name>
         <label>Condição do Lead</label>
         <locationX>908</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
         <rules>
             <name>DiferenteDeConvertido</name>
@@ -179,10 +179,32 @@
         </rules>
     </decisions>
     <decisions>
+        <name>LeadEncontrado</name>
+        <label>Lead Encontrado?</label>
+        <locationX>1535</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ObterLeadRelacionado</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CondicaoDoLead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>MotivoDaFinalizacaoDaTarefa</name>
         <label>Motivo da Finalização da Tarefa</label>
         <locationX>446</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <defaultConnectorLabel>Não atende os critérios de atualização</defaultConnectorLabel>
         <rules>
             <name>NaoConseguiuContato</name>
@@ -278,11 +300,11 @@ Subfluxo criado para atender à US 7740 e atualizar o Lead om base nas Tarefas.<
     <recordLookups>
         <name>ObterLeadRelacionado</name>
         <label>Obter Lead Relacionado</label>
-        <locationX>908</locationX>
+        <locationX>1535</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>CondicaoDoLead</targetReference>
+            <targetReference>LeadEncontrado</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -301,7 +323,7 @@ Subfluxo criado para atender à US 7740 e atualizar o Lead om base nas Tarefas.<
         <name>AtualizarByPass</name>
         <label>Atualizar ByPass</label>
         <locationX>908</locationX>
-        <locationY>842</locationY>
+        <locationY>950</locationY>
         <connector>
             <targetReference>AtribuirAtualizouLead</targetReference>
         </connector>
@@ -328,7 +350,7 @@ Subfluxo criado para atender à US 7740 e atualizar o Lead om base nas Tarefas.<
         <name>AtualizarLead</name>
         <label>Atualizar Lead</label>
         <locationX>908</locationX>
-        <locationY>734</locationY>
+        <locationY>842</locationY>
         <connector>
             <targetReference>AtualizarByPass</targetReference>
         </connector>
@@ -339,7 +361,7 @@ Subfluxo criado para atender à US 7740 e atualizar o Lead om base nas Tarefas.<
         <inputReference>ObterLeadRelacionado</inputReference>
     </recordUpdates>
     <start>
-        <locationX>782</locationX>
+        <locationX>1409</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterLeadRelacionado</targetReference>
@@ -350,7 +372,7 @@ Subfluxo criado para atender à US 7740 e atualizar o Lead om base nas Tarefas.<
         <name>CriarLog</name>
         <label>Criar Log</label>
         <locationX>1634</locationX>
-        <locationY>950</locationY>
+        <locationY>1058</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>

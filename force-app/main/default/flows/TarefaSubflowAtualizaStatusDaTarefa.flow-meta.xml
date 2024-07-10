@@ -5,7 +5,7 @@
         <name>atribuiStatusDaTarefa</name>
         <label>atribui Status da Tarefa</label>
         <locationX>138</locationX>
-        <locationY>458</locationY>
+        <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>percorreListaDeTarefas.Status</assignToReference>
             <operator>Assign</operator>
@@ -39,10 +39,32 @@
         </value>
     </constants>
     <decisions>
+        <name>FaseDaOportunidadeMudou</name>
+        <label>Fase da Oportunidade Mudou?</label>
+        <locationX>710</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>input_OpportunityPrior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>input_Opportunity.StageName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterTarefas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>HaTarefasAbertas</name>
         <label>Há Tarefas Abertas?</label>
         <locationX>314</locationX>
-        <locationY>242</locationY>
+        <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim</name>
@@ -60,7 +82,7 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>02/07/2024 - Otavio Passarelli
+    <description>08/07/2024 - Otavio Passarelli:
 Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualizar&quot;, destinado a atualizar o Status da Tarefa de Aberto para Fechado quando a Fase da Oportunidade for atualizada.</description>
     <environments>Default</environments>
     <interviewLabel>Tarefa - Subflow - Atualiza Status da Tarefa {!$Flow.CurrentDateTime}</interviewLabel>
@@ -69,7 +91,7 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <name>percorreListaDeTarefas</name>
         <label>percorre Lista de Tarefas</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <collectionReference>obterTarefas</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
@@ -102,7 +124,7 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <name>obterTarefas</name>
         <label>obter Tarefas</label>
         <locationX>314</locationX>
-        <locationY>134</locationY>
+        <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>HaTarefasAbertas</targetReference>
@@ -148,17 +170,17 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <name>atualizaStatusTarefa</name>
         <label>atualiza Status Tarefa</label>
         <locationX>50</locationX>
-        <locationY>650</locationY>
+        <locationY>758</locationY>
         <faultConnector>
             <targetReference>LogSubflowExcecaoDeFlows</targetReference>
         </faultConnector>
         <inputReference>percorreListaDeTarefas</inputReference>
     </recordUpdates>
     <start>
-        <locationX>188</locationX>
+        <locationX>584</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>obterTarefas</targetReference>
+            <targetReference>FaseDaOportunidadeMudou</targetReference>
         </connector>
     </start>
     <status>Active</status>
@@ -166,7 +188,7 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <name>LogSubflowExcecaoDeFlows</name>
         <label>Log - Subflow - Exceção de Flows</label>
         <locationX>314</locationX>
-        <locationY>758</locationY>
+        <locationY>866</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
@@ -183,6 +205,14 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
     </subflows>
     <variables>
         <name>input_Opportunity</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <name>input_OpportunityPrior</name>
         <dataType>SObject</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>

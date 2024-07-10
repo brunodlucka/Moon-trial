@@ -2,9 +2,26 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>61.0</apiVersion>
     <assignments>
+        <description>Atribuição necessária para que, ao chamar o subfluxo &quot;Tarefa - Subflow - Orquestrador de Tarefas&quot;, o registro de parâmetro seja enviado com o Status atualizado.</description>
+        <name>AtribuiFaseNegociacaoAoRegistro</name>
+        <label>Atribui Fase Negociação ao Registro</label>
+        <locationX>50</locationX>
+        <locationY>998</locationY>
+        <assignmentItems>
+            <assignToReference>Record.StageName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Negociação</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TarefaSubflowOrquestradorDeTarefas</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>AtribuirFaseNegociacao</name>
         <label>Atribuir Fase Negociação</label>
-        <locationX>314</locationX>
+        <locationX>1018</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>NovaFase</assignToReference>
@@ -21,7 +38,7 @@
     <assignments>
         <name>AtribuirFasePreAnalise</name>
         <label>Atribuir Fase Pré-análise</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>566</locationY>
         <assignmentItems>
             <assignToReference>NovaFase</assignToReference>
@@ -44,7 +61,7 @@
     <decisions>
         <name>AtribuidoNovoProprietario</name>
         <label>Atribuído Novo Proprietário</label>
-        <locationX>710</locationX>
+        <locationX>1414</locationX>
         <locationY>458</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -67,7 +84,7 @@
     <decisions>
         <name>EUsuarioDeIntegracao</name>
         <label>É Usuário de Integração</label>
-        <locationX>413</locationX>
+        <locationX>729</locationX>
         <locationY>134</locationY>
         <defaultConnector>
             <targetReference>FaseDaOportunidade</targetReference>
@@ -89,7 +106,7 @@
     <decisions>
         <name>FaseDaOportunidade</name>
         <label>Fase da Oportunidade</label>
-        <locationX>1040</locationX>
+        <locationX>1672</locationX>
         <locationY>242</locationY>
         <defaultConnectorLabel>Outro</defaultConnectorLabel>
         <rules>
@@ -126,7 +143,7 @@
     <decisions>
         <name>PreAnaliseFoiConcluida</name>
         <label>Pré-análise foi Concluida?</label>
-        <locationX>1238</locationX>
+        <locationX>1942</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -147,9 +164,34 @@
         </rules>
     </decisions>
     <decisions>
+        <name>QualFase</name>
+        <label>Qual Fase?</label>
+        <locationX>182</locationX>
+        <locationY>890</locationY>
+        <defaultConnector>
+            <targetReference>AtualizarBypass</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Outras</defaultConnectorLabel>
+        <rules>
+            <name>Negociacao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NovaFase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Negociação</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AtribuiFaseNegociacaoAoRegistro</targetReference>
+            </connector>
+            <label>Negociação</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>RegistroCriado</name>
         <label>Registro Criado?</label>
-        <locationX>446</locationX>
+        <locationX>1007</locationX>
         <locationY>350</locationY>
         <defaultConnector>
             <targetReference>AtribuidoNovoProprietario</targetReference>
@@ -174,7 +216,7 @@
     <decisions>
         <name>TipoDaOportunidade</name>
         <label>Tipo da Oportunidade</label>
-        <locationX>182</locationX>
+        <locationX>600</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>AtribuirFaseNegociacao</targetReference>
@@ -203,12 +245,12 @@
             <label>Adesão ou Reativação</label>
         </rules>
     </decisions>
-    <description>04/07/2024 - Leonardo Barão
-Remoção do desmarque de ByPass na Oportunidade. (7743)
+    <description>08/07/2024 - Otavio Passarelli
+Atualizado para chamar o subfluxo &quot;Tarefa - Subflow - Atualiza Status da Tarefa&quot; após atualização da Fase da Oportunidade e fechar tarefas automáticas abertas. Ajuste feito de modo a evitar a recursividade da trigger, que também chama diretamente o mesmo subfluxo sempre que a Oportunidade é atualizada.
 
 02/07/2024 - Fluxo criado para substituir o &apos;Oportunidade Atualizar Fase&apos;. Descrição do fluxo anterior:
 
-&quot;28/06/2024 - Junior Zandrowski
+28/06/2024 - Junior Zandrowski
 Ajustado o fluxo para: atualizar a fase de Oportunidades do tipo Adesão e Reativação para Pré-análise de Crédito.
 Quando: um proprietário que não seja Usuário de Integração seja vinculado.
 E
@@ -244,10 +286,41 @@ Fluxo para alterar a fase de uma oportunidade quando criado pelo fluxo &quot;Nov
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <recordUpdates>
+        <name>AtualizarBypass</name>
+        <label>Atualizar Bypass</label>
+        <locationX>182</locationX>
+        <locationY>1298</locationY>
+        <faultConnector>
+            <targetReference>CriarLog</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Bypass_Validacao__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>AtualizarFase</name>
         <label>Atualizar Fase</label>
-        <locationX>50</locationX>
+        <locationX>182</locationX>
         <locationY>674</locationY>
+        <connector>
+            <targetReference>TarefaSubflowAtualizaStatusDaTarefa</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>CriarLog</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -272,13 +345,83 @@ Fluxo para alterar a fase de uma oportunidade quando criado pelo fluxo &quot;Nov
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>287</locationX>
+        <locationX>603</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>EUsuarioDeIntegracao</targetReference>
         </connector>
     </start>
     <status>Active</status>
+    <subflows>
+        <name>CriarLog</name>
+        <label>Criar Log</label>
+        <locationX>490</locationX>
+        <locationY>1406</locationY>
+        <flowName>Log_Subflow_Excecao_de_flows</flowName>
+        <inputAssignments>
+            <name>Id_da_conta</name>
+            <value>
+                <elementReference>Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Mensagem_de_erro_do_flow</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Nome_do_flow</name>
+            <value>
+                <elementReference>NomeDoFlow</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <description>Chama o subfluxo para verificar se há tarefas abertas após atualização da Fase para &quot;Negociação&quot;, de modo a evitar a recursividade da trigger, uma que esse subfluxo também é chamado diretamente pela trigger quando a Oportunidade é atualizada.</description>
+        <name>TarefaSubflowAtualizaStatusDaTarefa</name>
+        <label>Tarefa - Subflow - Atualiza Status da Tarefa</label>
+        <locationX>182</locationX>
+        <locationY>782</locationY>
+        <connector>
+            <targetReference>QualFase</targetReference>
+        </connector>
+        <flowName>TarefaSubflowAtualizaStatusDaTarefa</flowName>
+        <inputAssignments>
+            <name>input_Opportunity</name>
+            <value>
+                <elementReference>Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>input_OpportunityPrior</name>
+            <value>
+                <elementReference>Record_Prior</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>TarefaSubflowOrquestradorDeTarefas</name>
+        <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
+        <locationX>50</locationX>
+        <locationY>1106</locationY>
+        <connector>
+            <targetReference>AtualizarBypass</targetReference>
+        </connector>
+        <flowName>TarefaSubflowOrquestradorDeTarefas</flowName>
+        <inputAssignments>
+            <name>input_Opportunity</name>
+            <value>
+                <elementReference>Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>input_OpportunityPrior</name>
+            <value>
+                <elementReference>Record_Prior</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <variables>
         <name>NovaFase</name>
         <dataType>String</dataType>
