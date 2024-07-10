@@ -63,7 +63,6 @@ public class AprovarCotacaoBonificacaoUseCase {
         oportunidade.Bypass_Validacao__c = true;
         oportunidade.StageName = OpportunityPickListsValues.FECHADOGANHO;
         oportunidade.Parecer_do_Analista__c = OpportunityPickListsValues.APROVADO;
-        oportunidade.SBQQ__Contracted__c = true;
 
         return oportunidade;
     }
