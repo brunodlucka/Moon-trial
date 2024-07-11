@@ -28,7 +28,7 @@
         <name>acao_ExecutarAdicaoDeDiarias</name>
         <label>Executar a adição de diárias</label>
         <locationX>512</locationX>
-        <locationY>1538</locationY>
+        <locationY>1430</locationY>
         <actionName>AdicaoDiariasCommunityController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -48,12 +48,6 @@
             </value>
         </inputParameters>
         <inputParameters>
-            <name>cupomId</name>
-            <value>
-                <elementReference>formula_IdCupom</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
             <name>pricebookId</name>
             <value>
                 <elementReference>obter_CatalogoDePrecosPadrao.Id</elementReference>
@@ -62,7 +56,7 @@
         <inputParameters>
             <name>produtoId</name>
             <value>
-                <elementReference>tabela_Planos_tela_SelecionePlano.firstSelectedRow.Product2.Id</elementReference>
+                <elementReference>tabela_Planos_tela_SelecionePlano.firstSelectedRow.Product2Id</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -78,14 +72,7 @@
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
-    <apiVersion>60.0</apiVersion>
-    <constants>
-        <name>cons_QuantidadeMinimaDeDiariasParaPromocao</name>
-        <dataType>Number</dataType>
-        <value>
-            <numberValue>7.0</numberValue>
-        </value>
-    </constants>
+    <apiVersion>59.0</apiVersion>
     <decisions>
         <name>decisao_ClienteAdimplente</name>
         <label>Cliente adimplente?</label>
@@ -106,7 +93,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_OportunidadesEmAnaliseDeCredito</targetReference>
+                <targetReference>obter_OportunidadesEmAberto</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
@@ -124,7 +111,7 @@
             <name>sim_decisao_HaOportunidadesEmAnaliseDeCredito</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obter_OportunidadesEmAnaliseDeCredito</leftValueReference>
+                <leftValueReference>obter_OportunidadesEmAberto</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -140,7 +127,7 @@
         <name>decisao_LimiteDeCreditoSuficiente</name>
         <label>Limite de crédito suficiente?</label>
         <locationX>710</locationX>
-        <locationY>1754</locationY>
+        <locationY>1646</locationY>
         <defaultConnector>
             <targetReference>tela_OportunidadeDeAdicaoCriada</targetReference>
         </defaultConnector>
@@ -149,7 +136,7 @@
             <name>sim_decisao_LimiteDeCreditoSuficiente</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>formula_ValorTotalLiquido</leftValueReference>
+                <leftValueReference>formula_ValorTotal</leftValueReference>
                 <operator>LessThanOrEqualTo</operator>
                 <rightValue>
                     <elementReference>obter_Conta.Limite_Credito_Disponivel__c</elementReference>
@@ -165,7 +152,7 @@
         <name>decisao_OcorreuFalhaNaExecucao</name>
         <label>Ocorreu falha na execução?</label>
         <locationX>512</locationX>
-        <locationY>1646</locationY>
+        <locationY>1538</locationY>
         <defaultConnector>
             <targetReference>decisao_LimiteDeCreditoSuficiente</targetReference>
         </defaultConnector>
@@ -186,11 +173,9 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>11/03/2024 - Léo Araujo
-Adicionada a aplicação automática do desconto da promoção Mês do Consumidor 2024.
+    <description>16/02/2024 - 
+Alterado a condição para buscar oportunidades em aberto e remoção da promoção black travel
 
-06/11/2023 - Léo Araujo
-Adicionada a aplicação automática do desconto da promoção Black Travel 2023.
 
 25/10/2023 - Léo Araujo
 Fluxo modificado, de modo a disponibilizar todos os planos e não somente aqueles iguais aos planos das Assinaturas vigentes do cliente.
@@ -202,44 +187,15 @@ Fluxo modificado para limitar a venda de novas assinaturas a um mínimo de 4 di�
 Flow criado para realização de adição de diárias pelo cliente na comunidade.</description>
     <environments>Default</environments>
     <formulas>
-        <name>formula_ComunidadeConsultarFaturasURL</name>
-        <dataType>String</dataType>
-        <expression>&quot;/comunidade/s/consultar-faturas&quot;</expression>
-    </formulas>
-    <formulas>
-        <name>formula_CumpriuRequisitosParaPromocao</name>
-        <dataType>Boolean</dataType>
-        <expression>{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.Product2.SBQQ__SortOrder__c} &gt;= 3 &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao}</expression>
-    </formulas>
-    <formulas>
-        <name>formula_IdCupom</name>
-        <dataType>String</dataType>
-        <expression>IF(
-	{!formula_CumpriuRequisitosParaPromocao} = true,
-	{!obter_CupomCONSUMIDOR8OFF.Id},
-	&quot;&quot;
-	)</expression>
-    </formulas>
-    <formulas>
         <name>formula_ValorMensal</name>
-        <dataType>Currency</dataType>
-        <expression>ROUND({!formula_ValorTotalLiquido}/12, 2)</expression>
+        <dataType>Number</dataType>
+        <expression>ROUND( {!formula_ValorTotal}/12, 2 )</expression>
         <scale>2</scale>
     </formulas>
     <formulas>
-        <name>formula_ValorTotalBruto</name>
-        <dataType>Currency</dataType>
+        <name>formula_ValorTotal</name>
+        <dataType>Number</dataType>
         <expression>{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}</expression>
-        <scale>2</scale>
-    </formulas>
-    <formulas>
-        <name>formula_ValorTotalLiquido</name>
-        <dataType>Currency</dataType>
-        <expression>IF(
-	{!formula_CumpriuRequisitosParaPromocao} = true,
-	{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} * (1 - {!obter_CupomCONSUMIDOR8OFF.Qntde_desconto__c} / 100),
-	{!tabela_Planos_tela_SelecionePlano.firstSelectedRow.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}
-	)</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Comunidade - Screen Flow - Adição de diárias {!$Flow.CurrentDateTime}</interviewLabel>
@@ -321,27 +277,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_CupomCONSUMIDOR8OFF</name>
-        <label>Obter cupom CONSUMIDOR8OFF</label>
-        <locationX>512</locationX>
-        <locationY>1214</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>tela_ConfiraOsValores</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>CONSUMIDOR8OFF</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Cupom__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>obter_EntradasDoCatalogoDePrecosPadrao</name>
         <label>Obter entradas do catálogo de preços padrão</label>
         <locationX>512</locationX>
@@ -386,7 +321,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_OportunidadesEmAnaliseDeCredito</name>
+        <name>obter_OportunidadesEmAberto</name>
         <label>Obter oportunidades em análise de crédito</label>
         <locationX>281</locationX>
         <locationY>566</locationY>
@@ -396,17 +331,24 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>StageName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Análise de Crédito</stringValue>
-            </value>
-        </filters>
-        <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>obter_Conta.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Ganho</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -443,44 +385,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_AssinaturaDeAdicaoCriada</name>
         <label>Assinatura de adição criada</label>
         <locationX>578</locationX>
-        <locationY>1862</locationY>
+        <locationY>1754</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>txt_SolicitacaoFinalizadaComSucesso_tela_AssinaturaDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;A solicitação foi finalizada com sucesso!&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>image_Checkmark_tela_AssinaturaDeAdicaoCriada</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>/projRes/ui-lbpm-components/reset_password_check.png</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageWidth</name>
-                <value>
-                    <stringValue>256px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
             <name>txt_AssinaturaDeAdicaoCriada_tela_AssinaturaDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Suas diárias já estão disponíveis para utilização. No próximo faturamento, você será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;Sua solicitação foi concluída com sucesso e suas diárias já estão disponíveis para utilização.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
@@ -496,7 +407,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <allowPause>false</allowPause>
         <fields>
             <name>txt_ClienteInadimplente_tela_ClienteInadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!formula_ComunidadeConsultarFaturasURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;Clique aqui&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Clique aqui para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
@@ -506,7 +417,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_ConfimeAdicao</name>
         <label>Confime a adição</label>
         <locationX>512</locationX>
-        <locationY>1430</locationY>
+        <locationY>1322</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -515,37 +426,11 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>acao_ExecutarAdicaoDeDiarias</targetReference>
         </connector>
         <fields>
-            <name>image_MesConsumidor_tela_ConfimeAdicao</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
             <name>txt_ConfimeAdicao_tela_ConfimeAdicao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Ao prosseguir, você declara estar ciente das condições e do &lt;/span&gt;&lt;a href=&quot;https://www.montrealguru.guru/regulamentos-promos/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(235, 32, 55);&quot;&gt;&lt;strong&gt;regulamento&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; da promoção Mês do Consumidor 2024. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para concluir a soliticação, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Para concluir sua compra, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Confirmar.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -553,7 +438,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_ConfiraOsValores</name>
         <label>Confira os valores</label>
         <locationX>512</locationX>
-        <locationY>1322</locationY>
+        <locationY>1214</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -562,34 +447,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>tela_ConfimeAdicao</targetReference>
         </connector>
         <fields>
-            <name>image_MesConsumidor_tela_ConfiraOsValores</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
             <name>txt_ConfiraOsValores_tela_ConfiraOsValores</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Confira os valores da contratação. Depois, clique em &lt;/span&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -654,33 +513,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txt_ValorTotal_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!formula_ValorTotalBruto}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!formula_ValorTotal}&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <booleanValue>false</booleanValue>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
-                </fields>
-                <fields>
-                    <name>txt_ValorTotalPromocao_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <booleanValue>true</booleanValue>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -750,39 +584,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>obter_CupomCONSUMIDOR8OFF</targetReference>
+            <targetReference>tela_ConfiraOsValores</targetReference>
         </connector>
-        <fields>
-            <name>image_MesConsumidor_tela_IndiqueQuantidadeDeDiarias</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_IndiqueDiarias_tela_IndiqueQuantidadeDeDiarias</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; Indique abaixo a quantidade de diárias que você deseja adicionar. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
         <fields>
             <name>tela_IndiqueQuantidadeDeDiarias_Section1</name>
             <fieldType>RegionContainer</fieldType>
@@ -801,9 +604,18 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
                 <name>tela_IndiqueQuantidadeDeDiarias_Section1_Column2</name>
                 <fieldType>Region</fieldType>
                 <fields>
+                    <name>txt_IndiqueQuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Indique a quantidade de diárias que você deseja adicionar:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 4 e 30&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
                     <name>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
                     <dataType>Number</dataType>
+                    <defaultValue>
+                        <numberValue>0.0</numberValue>
+                    </defaultValue>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -841,7 +653,7 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_OcorreuFalhaNaExecucao</name>
         <label>Ocorreu falha na execução</label>
         <locationX>314</locationX>
-        <locationY>1754</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -857,44 +669,13 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         <name>tela_OportunidadeDeAdicaoCriada</name>
         <label>Oportunidade de adição criada</label>
         <locationX>842</locationX>
-        <locationY>1862</locationY>
+        <locationY>1754</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>txt_SolicitacaoFinalizadaComSucesso_tela_OportunidadeDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;A solicitação foi finalizada com sucesso!&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>image_Checkmark_tela_OportunidadeDeAdicaoCriada</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>/projRes/ui-lbpm-components/reset_password_check.png</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageWidth</name>
-                <value>
-                    <stringValue>256px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
             <name>txt_OportunidadeDeAdicaoCriada_tela_OportunidadeDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;A solicitação foi enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
@@ -913,34 +694,8 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
             <targetReference>tela_IndiqueQuantidadeDeDiarias</targetReference>
         </connector>
         <fields>
-            <name>image_MesConsumidor_tela_SelecionePlano</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
             <name>txt_SelecionePlano_tela_SelecionePlano</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;﻿&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Selecione abaixo o plano para o qual você﻿ deseja adicionar diárias.  Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Selecione abaixo o plano para o qual você&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt; deseja adicionar diárias.  Depois, clique em &lt;/span&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;avançar&lt;/strong&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -1003,11 +758,6 @@ Flow criado para realização de adição de diárias pelo cliente na comunidade
         </connector>
     </start>
     <status>Active</status>
-    <textTemplates>
-        <name>richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>&lt;p&gt;De &lt;s&gt;{!formula_ValorTotalBruto}&lt;/s&gt; por {!formula_ValorTotalLiquido}&lt;/p&gt;</text>
-    </textTemplates>
     <variables>
         <name>var_ClienteAdimplente_acao_ExecutarAdicaoDeDiarias</name>
         <dataType>Boolean</dataType>
