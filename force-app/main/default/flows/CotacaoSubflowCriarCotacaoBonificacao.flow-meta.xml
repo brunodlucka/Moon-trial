@@ -8,6 +8,8 @@
             <stringValue>Cotação - Subflow - Criar Cotação Bonificação</stringValue>
         </value>
     </constants>
+    <description>11/07/2024 - Junior Zandrowski
+Fluxo criado para atender a US 7577, responsável pela criação de cotação e linha de cotação da oportunidade.</description>
     <environments>Default</environments>
     <interviewLabel>Cotação - Subflow - Criar Cotação Bonificação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Cotação - Subflow - Criar Cotação Bonificação</label>
@@ -34,9 +36,9 @@
         <name>CriarCotacao</name>
         <label>Criar Cotação</label>
         <locationX>176</locationX>
-        <locationY>458</locationY>
+        <locationY>350</locationY>
         <connector>
-            <targetReference>ObterPrecoUnitario</targetReference>
+            <targetReference>CriarLinhaDeCotacao</targetReference>
         </connector>
         <faultConnector>
             <isGoTo>true</isGoTo>
@@ -46,12 +48,6 @@
             <field>Cupom__c</field>
             <value>
                 <elementReference>ObterCupomDeBonificacao.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Account__c</field>
-            <value>
-                <elementReference>IdDaConta</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -73,12 +69,6 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>SBQQ__PrimaryContact__c</field>
-            <value>
-                <elementReference>ObterContatoPrincipal.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>SBQQ__Primary__c</field>
             <value>
                 <booleanValue>true</booleanValue>
@@ -90,12 +80,6 @@
                 <elementReference>$Flow.CurrentDate</elementReference>
             </value>
         </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Status__c</field>
-            <value>
-                <stringValue>Draft</stringValue>
-            </value>
-        </inputAssignments>
         <object>SBQQ__Quote__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
@@ -103,38 +87,14 @@
         <name>CriarLinhaDeCotacao</name>
         <label>Criar Linha de Cotação</label>
         <locationX>176</locationX>
-        <locationY>674</locationY>
+        <locationY>458</locationY>
         <faultConnector>
             <targetReference>CriarLog</targetReference>
         </faultConnector>
         <inputAssignments>
-            <field>SBQQ__DefaultSubscriptionTerm__c</field>
-            <value>
-                <elementReference>NumeroDeCiclos</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
             <field>SBQQ__Discount__c</field>
             <value>
                 <elementReference>ObterCupomDeBonificacao.Qntde_desconto__c</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__ListPrice__c</field>
-            <value>
-                <elementReference>ObterPrecoUnitario.UnitPrice</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__Number__c</field>
-            <value>
-                <numberValue>1.0</numberValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>SBQQ__PricebookEntryId__c</field>
-            <value>
-                <elementReference>ObterPrecoUnitario.Id</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -159,34 +119,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
-        <name>ObterContatoPrincipal</name>
-        <label>Obter Contato Principal</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>CriarCotacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>AccountId</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>IdDaConta</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>Principal__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Contact</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>ObterCupomDeBonificacao</name>
         <label>Obter Cupom de Bonificação</label>
         <locationX>176</locationX>
@@ -210,43 +142,8 @@
                 <stringValue>CupomBonificacaoDiarias</stringValue>
             </value>
         </filters>
-        <filters>
-            <field>Qntde_desconto__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <numberValue>100.0</numberValue>
-            </value>
-        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Cupom__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>ObterPrecoUnitario</name>
-        <label>Obter Preço Unitário</label>
-        <locationX>176</locationX>
-        <locationY>566</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>CriarLinhaDeCotacao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Product2Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>CasoDeBonificacao.ProductId</elementReference>
-            </value>
-        </filters>
-        <filters>
-            <field>IsActive</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>PricebookEntry</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -256,7 +153,7 @@
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>ObterContatoPrincipal</targetReference>
+            <targetReference>CriarCotacao</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -290,7 +187,7 @@
         <name>CriarLog</name>
         <label>Criar Log</label>
         <locationX>440</locationX>
-        <locationY>782</locationY>
+        <locationY>566</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>

@@ -3,8 +3,8 @@
     <actionCalls>
         <name>AprovacaoDeBonificacao</name>
         <label>Aprovação de Bonificação</label>
-        <locationX>446</locationX>
-        <locationY>1922</locationY>
+        <locationX>578</locationX>
+        <locationY>2270</locationY>
         <actionName>submit</actionName>
         <actionType>submit</actionType>
         <connector>
@@ -39,7 +39,7 @@
     <actionCalls>
         <name>ConsultarAdimplencia</name>
         <label>Consultar Adimplência</label>
-        <locationX>908</locationX>
+        <locationX>1194</locationX>
         <locationY>350</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
@@ -58,6 +58,31 @@
             <assignToReference>Adimplente</assignToReference>
             <name>isAdimplente</name>
         </outputParameters>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>ObterAssinaturaVindi</name>
+        <label>Obter Assinatura Vindi</label>
+        <locationX>578</locationX>
+        <locationY>1838</locationY>
+        <actionName>ObterAssinaturaVindiController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>AtualizarCaso</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>TelaDeErro</targetReference>
+        </faultConnector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>assinaturaId</name>
+            <value>
+                <elementReference>TabelaAssinaturas.firstSelectedRow.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ObterAssinaturaVindiController</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>61.0</apiVersion>
@@ -80,7 +105,7 @@
     <assignments>
         <name>AtribuirProdutoOutros</name>
         <label>Atribuir Produto Outros</label>
-        <locationX>578</locationX>
+        <locationX>842</locationX>
         <locationY>1622</locationY>
         <assignmentItems>
             <assignToReference>IdDoProduto</assignToReference>
@@ -90,13 +115,13 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>AtualizarCaso</targetReference>
+            <targetReference>Retencao</targetReference>
         </connector>
     </assignments>
     <assignments>
         <name>AtribuirRegistrosALista</name>
         <label>Atribuir Registros a Lista</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>EntradaDaTabelaDePrecos</assignToReference>
@@ -112,7 +137,7 @@
     <decisions>
         <name>EAdimplente</name>
         <label>É Adimplente?</label>
-        <locationX>908</locationX>
+        <locationX>1194</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -138,7 +163,7 @@
     <decisions>
         <name>ExistemAssinaturasAtivas</name>
         <label>Existem Assinaturas Ativas?</label>
-        <locationX>479</locationX>
+        <locationX>622</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>ConsultarAdimplencia</targetReference>
@@ -163,7 +188,7 @@
     <decisions>
         <name>MotivoInformado</name>
         <label>Motivo Informado</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>674</locationY>
         <defaultConnector>
             <targetReference>TelaEspecificacoesDaBonificacao</targetReference>
@@ -188,7 +213,7 @@
     <decisions>
         <name>MotivoInformadoParaAtribuicaoDeProduto</name>
         <label>Motivo Informado para Atribuição de Produto</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>1514</locationY>
         <defaultConnector>
             <targetReference>AtribuirProdutoOutros</targetReference>
@@ -210,6 +235,31 @@
             <label>Diárias indicação amigos</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Retencao</name>
+        <label>Retenção?</label>
+        <locationX>842</locationX>
+        <locationY>1730</locationY>
+        <defaultConnector>
+            <targetReference>AtualizarCaso</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>SimRetencao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>MotivoDaBonificacao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Diárias bonificadas retenção</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ObterAssinaturaVindi</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <dynamicChoiceSets>
         <name>MotivoDaBonificacaoOpcoes</name>
         <dataType>Picklist</dataType>
@@ -228,6 +278,12 @@
         <sortOrder>Asc</sortOrder>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>NumeroDeCiclos</name>
+        <dataType>Number</dataType>
+        <expression>CASE({!MotivoDaBonificacao}, &apos;Diárias indicação amigos&apos;, 12, &apos;Diárias expiradas indevidamente&apos;, CASE({!Vigencia},&apos;30&apos;,1,&apos;60&apos;,2,3),  {!ObterAssinaturaVindi.cycles} - {!ObterAssinaturaVindi.uses})</expression>
+        <scale>0</scale>
+    </formulas>
     <interviewLabel>Caso - Flow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Caso - Flow - Bonificação de Diárias</label>
     <processMetadataValues>
@@ -252,7 +308,7 @@
     <recordLookups>
         <name>ObterAssinaturasAtivas</name>
         <label>Obter Assinaturas Ativas</label>
-        <locationX>479</locationX>
+        <locationX>622</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -280,7 +336,7 @@
     <recordLookups>
         <name>ObterPricebook</name>
         <label>Obter Pricebook</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -308,7 +364,7 @@
     <recordLookups>
         <name>ObterPricebookEntriesAtivosIdealECompleto</name>
         <label>Obter Pricebook Entries Ativos (Ideal e Completo)</label>
-        <locationX>314</locationX>
+        <locationX>446</locationX>
         <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -350,8 +406,8 @@
     <recordUpdates>
         <name>AtualizarCaso</name>
         <label>Atualizar Caso</label>
-        <locationX>446</locationX>
-        <locationY>1814</locationY>
+        <locationX>578</locationX>
+        <locationY>2162</locationY>
         <connector>
             <targetReference>AprovacaoDeBonificacao</targetReference>
         </connector>
@@ -383,6 +439,12 @@
             <field>MotivoDaBonificacao__c</field>
             <value>
                 <elementReference>MotivoDaBonificacao</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NumeroDeCiclos__c</field>
+            <value>
+                <elementReference>NumeroDeCiclos</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -461,8 +523,8 @@
     <screens>
         <name>TelaDeErro</name>
         <label>Tela de Erro</label>
-        <locationX>842</locationX>
-        <locationY>2030</locationY>
+        <locationX>1282</locationX>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -477,7 +539,7 @@
     <screens>
         <name>TelaDeMotivoDaBonificacao</name>
         <label>Tela de Motivo Da Bonificação</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>566</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
@@ -506,7 +568,7 @@
     <screens>
         <name>TelaDeMotivoDaCriacaoDasDiarias</name>
         <label>Tela de Motivo da Criação das Diárias</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>1406</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -527,8 +589,8 @@
     <screens>
         <name>TelaDeSolicitacaoEnviada</name>
         <label>Tela de Solicitação Enviada</label>
-        <locationX>446</locationX>
-        <locationY>2030</locationY>
+        <locationX>578</locationX>
+        <locationY>2378</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -543,7 +605,7 @@
     <screens>
         <name>TelaEspecificacoesDaBonificacao</name>
         <label>Tela Especificações da Bonificação</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>1190</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -703,7 +765,7 @@
     <screens>
         <name>TelaQuantidadeDeDiariasEVigencia</name>
         <label>Tela Quantidade de Diárias e Vigência</label>
-        <locationX>446</locationX>
+        <locationX>578</locationX>
         <locationY>1298</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -743,7 +805,7 @@
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>353</locationX>
+        <locationX>496</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterAssinaturasAtivas</targetReference>

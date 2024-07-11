@@ -210,7 +210,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>11/03/2024 - Léo Araujo
+    <description>10/07/2024 - Junior Zandrowski
+Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+11/03/2024 - Léo Araujo
 Adicionada a aplicação automática do desconto da promoção Mês do Consumidor 2024.
 
 06/11/2023 - Léo Araujo
@@ -310,6 +313,13 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <operator>EqualTo</operator>
             <value>
                 <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -656,6 +666,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                     <dataType>Number</dataType>
                     <defaultSelectedChoiceReference>escolha_3</defaultSelectedChoiceReference>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                 </fields>
@@ -804,6 +815,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
                         <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Quantity__c</elementReference>
                     </defaultValue>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>

@@ -103,7 +103,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>27/11/2023 - Leonardo Barão
+    <description>11/07/2024 - Junior Zandrowski
+Incluído em Obter Assinaturas a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+27/11/2023 - Leonardo Barão
 Enviando para a controller o valor mensal e total da prorrogação da assinatura.
 
 08/11/2023 - Leonardo Barão
@@ -194,7 +197,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
         <connector>
             <targetReference>decisao_Ha_assinaturas_elegiveis</targetReference>
         </connector>
-        <filterLogic>1 AND 2 AND (3 OR 4) AND 5 AND 6 AND 7 AND 8</filterLogic>
+        <filterLogic>1 AND 2 AND (3 OR 4) AND 5 AND 6 AND 7 AND 8 AND 9</filterLogic>
         <filters>
             <field>SBQQ__Account__c</field>
             <operator>EqualTo</operator>
@@ -249,6 +252,13 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
             <operator>GreaterThan</operator>
             <value>
                 <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -502,6 +512,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_3_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -521,6 +532,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_2_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -539,6 +551,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_1_mes</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>

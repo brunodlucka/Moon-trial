@@ -192,7 +192,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>21/11/2023 - Leonardo Barão
+    <description>11/07/2024 - Junior Zandrowski
+Incluído em Obter Assinaturas a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+21/11/2023 - Leonardo Barão
 Troca do componente FlowDataGrid por tabela de dados na tela de seleção de contrato filho.
 
 28/02/2023 - Rafaela Silva
@@ -260,6 +263,13 @@ Não permitir que as assinaturas congeladas sejam listadas na tela de manutenç�
             <operator>EqualTo</operator>
             <value>
                 <elementReference>tabela_Contratos.firstSelectedRow.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

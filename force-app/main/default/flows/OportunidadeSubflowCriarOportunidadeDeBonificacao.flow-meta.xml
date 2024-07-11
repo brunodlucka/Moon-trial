@@ -1,30 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionCalls>
-        <name>ObterAssinaturaVindi</name>
-        <label>Obter Assinatura Vindi</label>
-        <locationX>50</locationX>
-        <locationY>350</locationY>
-        <actionName>ObterAssinaturaVindiController</actionName>
-        <actionType>apex</actionType>
-        <connector>
-            <targetReference>ObterOportunidadeExistente</targetReference>
-        </connector>
-        <faultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>CriarLog</targetReference>
-        </faultConnector>
-        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
-        <inputParameters>
-            <name>assinaturaId</name>
-            <value>
-                <elementReference>ObterCasoDeBonificacao.Assinatura__c</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>ObterAssinaturaVindiController</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
     <apiVersion>61.0</apiVersion>
     <constants>
         <name>NomeFlow</name>
@@ -33,38 +8,9 @@
             <stringValue>Oportunidade - Subflow - Criar Oportunidade de Bonificação</stringValue>
         </value>
     </constants>
-    <decisions>
-        <name>MotivoDaBonificacao</name>
-        <label>Motivo da Bonificação</label>
-        <locationX>314</locationX>
-        <locationY>242</locationY>
-        <defaultConnector>
-            <targetReference>ObterOportunidadeExistente</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Outro Motivo</defaultConnectorLabel>
-        <rules>
-            <name>DiariasBonificadasRetencao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>ObterCasoDeBonificacao.MotivoDaBonificacao__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Diárias bonificadas retenção</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>ObterAssinaturaVindi</targetReference>
-            </connector>
-            <label>Diárias bonificadas retenção</label>
-        </rules>
-    </decisions>
+    <description>09/07 - Junior Zandrowski
+Fluxo criado dado a US 7577, criação da Oportunidade de Bonificação de diárias.</description>
     <environments>Default</environments>
-    <formulas>
-        <name>NumeroDeCiclos</name>
-        <dataType>Number</dataType>
-        <expression>CASE({!ObterCasoDeBonificacao.MotivoDaBonificacao__c}, &apos;Diárias indicação amigos&apos;, 12, &apos;Diárias expiradas indevidamente&apos;, CASE(TEXT({!ObterCasoDeBonificacao.VigenciaBonificacao__c}),&apos;30&apos;,1,&apos;60&apos;,2,3), {!ObterAssinaturaVindi.uses} - {!ObterAssinaturaVindi.cycles})</expression>
-        <scale>2</scale>
-    </formulas>
     <interviewLabel>Oportunidade - Subflow - Criar Oportunidade de Bonificação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Oportunidade - Subflow - Criar Oportunidade de Bonificação</label>
     <processMetadataValues>
@@ -89,8 +35,8 @@
     <recordCreates>
         <name>CriarOportunidade</name>
         <label>Criar Oportunidade</label>
-        <locationX>314</locationX>
-        <locationY>698</locationY>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
         <connector>
             <targetReference>CriarCotacaoBonificacao</targetReference>
         </connector>
@@ -104,15 +50,15 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>CPF__c</field>
+            <field>Carencia__c</field>
             <value>
-                <elementReference>ObterOportunidadeExistente.CPF__c</elementReference>
+                <elementReference>ObterOportunidadeExistente.Carencia__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
             <field>CiclosDePagamento__c</field>
             <value>
-                <elementReference>NumeroDeCiclos</elementReference>
+                <elementReference>ObterCasoDeBonificacao.NumeroDeCiclos__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -128,15 +74,27 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Name</field>
+            <field>Data_de_Vencimento__c</field>
             <value>
-                <elementReference>ObterOportunidadeExistente.Name</elementReference>
+                <elementReference>ObterOportunidadeExistente.Data_de_Vencimento__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>SBQQ__QuotePricebookId__c</field>
+            <field>Forma_de_Pagamento__c</field>
             <value>
-                <elementReference>ObterOportunidadeExistente.SBQQ__QuotePricebookId__c</elementReference>
+                <elementReference>ObterContratoPai.Forma_Pagamento__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>(Bonificação de Diárias) {!ObterOportunidadeExistente.Account.Name}</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origem_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Central_de_Atendimento_Receptivo</stringValue>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -145,17 +103,23 @@
                 <stringValue>Oportunidade Nova</stringValue>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Tipo_da_Oportunidade__c</field>
+            <value>
+                <stringValue>Adição de Diárias</stringValue>
+            </value>
+        </inputAssignments>
         <object>Opportunity</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
         <name>ObterCasoDeBonificacao</name>
         <label>Obter Caso de Bonificação</label>
-        <locationX>314</locationX>
+        <locationX>176</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>MotivoDaBonificacao</targetReference>
+            <targetReference>ObterOportunidadeExistente</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -186,13 +150,41 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>ObterOportunidadeExistente</name>
-        <label>Obter Oportunidade Existente</label>
-        <locationX>314</locationX>
-        <locationY>590</locationY>
+        <name>ObterContratoPai</name>
+        <label>Obter Contrato Pai</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>CriarOportunidade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Conta__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ObterOportunidadeExistente.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Ativo</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contrato_Pai__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>ObterOportunidadeExistente</name>
+        <label>Obter Oportunidade Existente</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ObterContratoPai</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -214,7 +206,7 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <start>
-        <locationX>188</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObterCasoDeBonificacao</targetReference>
@@ -224,8 +216,8 @@
     <subflows>
         <name>CriarCotacaoBonificacao</name>
         <label>Criar Cotação Bonificação</label>
-        <locationX>314</locationX>
-        <locationY>806</locationY>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
         <flowName>CotacaoSubflowCriarCotacaoBonificacao</flowName>
         <inputAssignments>
             <name>CasoDeBonificacao</name>
@@ -248,15 +240,15 @@
         <inputAssignments>
             <name>NumeroDeCiclos</name>
             <value>
-                <elementReference>NumeroDeCiclos</elementReference>
+                <elementReference>ObterCasoDeBonificacao.NumeroDeCiclos__c</elementReference>
             </value>
         </inputAssignments>
     </subflows>
     <subflows>
         <name>CriarLog</name>
         <label>Criar Log</label>
-        <locationX>754</locationX>
-        <locationY>806</locationY>
+        <locationX>440</locationX>
+        <locationY>566</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
