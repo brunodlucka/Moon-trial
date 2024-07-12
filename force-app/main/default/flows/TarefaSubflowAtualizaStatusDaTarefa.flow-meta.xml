@@ -28,7 +28,7 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Teste2</assignToReference>
+            <assignToReference>ListaTarefas</assignToReference>
             <operator>Add</operator>
             <value>
                 <elementReference>percorreListaDeTarefas</elementReference>
@@ -209,7 +209,7 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <faultConnector>
             <targetReference>LogSubflowExcecaoDeFlows</targetReference>
         </faultConnector>
-        <inputReference>Teste2</inputReference>
+        <inputReference>ListaTarefas</inputReference>
     </recordUpdates>
     <start>
         <locationX>584</locationX>
@@ -255,7 +255,7 @@ Subfluxo chamado pela trigger &quot;Oportunidade - Flow - Depois Criar e Atualiz
         <objectType>Opportunity</objectType>
     </variables>
     <variables>
-        <name>Teste2</name>
+        <name>ListaTarefas</name>
         <dataType>SObject</dataType>
         <isCollection>true</isCollection>
         <isInput>false</isInput>
