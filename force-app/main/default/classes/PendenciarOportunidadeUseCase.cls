@@ -66,7 +66,7 @@ public class PendenciarOportunidadeUseCase {
                 } catch (Exception ex) {
                     this.log.excecaoSemSalvar(ex);
                 } finally {
-                    this.log.setContaId(this.conta.Id);
+                    this.log.setContaId(this.conta?.Id);
                     this.log.salvar();
                 }
             }
@@ -108,8 +108,6 @@ public class PendenciarOportunidadeUseCase {
             op.Retorno_Vindi__c = this.data.charge.last_transaction.gateway_message;
             op.Bypass_Validacao__c = true;
             this.opportunityRepo.atualizar(op);
-    
-            this.opportunityRepo.atualizar(new Opportunity(Id = op.Id, Bypass_Validacao__c = false));
     
             Account acc = new Account(Id = op.AccountId, Id_Assinatura_Vindi__c = null);
             this.accountRepo.atualizar(acc);

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>53.0</apiVersion>
-    <description>20/09/21 - Léo Araujo
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+20/09/21 - Léo Araujo
 Quando o status da cotação é alterado para &quot;Approved&quot;, a fase da oportunidade relacionada a essa cotação é alterada para &quot;Aguardando Aceite&quot;.</description>
+    <environments>Default</environments>
     <interviewLabel>Alteração de Fase: Proposta Enviada para Aguardando Aceite {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Alteração de Fase: Proposta Enviada para Aguardando Aceite</label>
     <processMetadataValues>
@@ -14,7 +18,7 @@ Quando o status da cotação é alterado para &quot;Approved&quot;, a fase da op
     <processMetadataValues>
         <name>CanvasMode</name>
         <value>
-            <stringValue>FREE_FORM_CANVAS</stringValue>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
         </value>
     </processMetadataValues>
     <processMetadataValues>
@@ -24,35 +28,11 @@ Quando o status da cotação é alterado para &quot;Approved&quot;, a fase da op
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
-    <recordLookups>
-        <name>obterCotacao</name>
-        <label>obterCotacao</label>
-        <locationX>178</locationX>
-        <locationY>362</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>atualizarOportunidade</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.Id</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>SBQQ__Quote__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
     <recordUpdates>
         <name>atualizarOportunidade</name>
         <label>atualizarOportunidade</label>
-        <locationX>326</locationX>
-        <locationY>361</locationY>
-        <connector>
-            <targetReference>Desmarcar_Bypass</targetReference>
-        </connector>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -75,32 +55,11 @@ Quando o status da cotação é alterado para &quot;Approved&quot;, a fase da op
         </inputAssignments>
         <object>Opportunity</object>
     </recordUpdates>
-    <recordUpdates>
-        <name>Desmarcar_Bypass</name>
-        <label>Desmarcar Bypass</label>
-        <locationX>479</locationX>
-        <locationY>364</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>$Record.SBQQ__Opportunity2__r.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
     <start>
         <locationX>50</locationX>
-        <locationY>50</locationY>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>obterCotacao</targetReference>
+            <targetReference>atualizarOportunidade</targetReference>
         </connector>
         <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
         <filterLogic>1 AND (2 OR 3)</filterLogic>
@@ -126,7 +85,7 @@ Quando o status da cotação é alterado para &quot;Approved&quot;, a fase da op
             </value>
         </filters>
         <object>SBQQ__Quote__c</object>
-        <recordTriggerType>Update</recordTriggerType>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
     <status>Active</status>

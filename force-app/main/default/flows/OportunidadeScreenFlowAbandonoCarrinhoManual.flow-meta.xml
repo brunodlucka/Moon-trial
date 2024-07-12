@@ -15,7 +15,10 @@
             <stringValue>abandono de carrinho manual</stringValue>
         </value>
     </constants>
-    <description>18/03/2024 - Léo Araujo
+    <description>05/07/2024 - Leonardo Barão
+Removendo desmarque do ByPass na Oportunidade. (7902)
+
+18/03/2024 - Léo Araujo
 Possui o mesmo comportamento do Oportunidade - Sub Flow - Contador, diferenciando-se apenas por ser acionado manualmente.</description>
     <environments>Default</environments>
     <interviewLabel>Oportunidade - Screen Flow - Abandono de carrinho manual {!$Flow.CurrentDateTime}</interviewLabel>
@@ -61,39 +64,12 @@ Possui o mesmo comportamento do Oportunidade - Sub Flow - Contador, diferenciand
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
-        <name>atualizarDesativarByPass</name>
-        <label>Desativar by pass</label>
-        <locationX>176</locationX>
-        <locationY>458</locationY>
-        <connector>
-            <targetReference>telaOportunidadeAtualizadaSucesso</targetReference>
-        </connector>
-        <faultConnector>
-            <targetReference>subfluxoCriarLog2</targetReference>
-        </faultConnector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>recordId</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Bypass_Validacao__c</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <object>Opportunity</object>
-    </recordUpdates>
-    <recordUpdates>
         <name>atualizarMoverOportunidadeParaNova</name>
         <label>Mover a oportunidade para nova</label>
         <locationX>176</locationX>
         <locationY>350</locationY>
         <connector>
-            <targetReference>atualizarDesativarByPass</targetReference>
+            <targetReference>telaOportunidadeAtualizadaSucesso</targetReference>
         </connector>
         <faultConnector>
             <targetReference>subfluxoCriarLog1</targetReference>
@@ -151,7 +127,7 @@ Possui o mesmo comportamento do Oportunidade - Sub Flow - Contador, diferenciand
         <name>telaOportunidadeAtualizadaSucesso</name>
         <label>A oportunidade foi atualizada com sucesso</label>
         <locationX>176</locationX>
-        <locationY>566</locationY>
+        <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -201,39 +177,8 @@ Possui o mesmo comportamento do Oportunidade - Sub Flow - Contador, diferenciand
     <subflows>
         <name>subfluxoCriarLog1</name>
         <label>Criar log</label>
-        <locationX>704</locationX>
-        <locationY>458</locationY>
-        <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
-        <inputAssignments>
-            <name>Id_da_conta</name>
-            <value>
-                <elementReference>obterOportunidade.AccountId</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Mensagem_de_erro_do_flow</name>
-            <value>
-                <elementReference>$Flow.FaultMessage</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_flow</name>
-            <value>
-                <elementReference>consNomeFluxo</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Nome_do_processo</name>
-            <value>
-                <elementReference>consNomeProcesso</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>subfluxoCriarLog2</name>
-        <label>Criar log</label>
         <locationX>440</locationX>
-        <locationY>566</locationY>
+        <locationY>458</locationY>
         <flowName>Log_Screen_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
