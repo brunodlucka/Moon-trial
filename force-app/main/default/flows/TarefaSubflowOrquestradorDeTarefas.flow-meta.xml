@@ -4,8 +4,8 @@
         <description>Chama a classe &quot;CalcularVencimentoTarefaController&quot; para calcular o valor da &quot;Data e Hora de Vencimento&quot; e &quot;Data e Hora do Conjunto de Lembretes&quot; da tarefa.</description>
         <name>CalculaDataHoraDeVencimentoDaTarefa</name>
         <label>Calcula Data e Hora de Vencimento da Tarefa</label>
-        <locationX>1700</locationX>
-        <locationY>1568</locationY>
+        <locationX>1832</locationX>
+        <locationY>1760</locationY>
         <actionName>CalcularVencimentoTarefaController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -32,8 +32,8 @@
         <description>Atribuição de campos em comum independentemente do objeto que deu origem à Tarefa.</description>
         <name>AtribuiCamposEmComum</name>
         <label>atribui Campos em Comum</label>
-        <locationX>1700</locationX>
-        <locationY>1676</locationY>
+        <locationX>1832</locationX>
+        <locationY>1868</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.Subject</assignToReference>
             <operator>Assign</operator>
@@ -84,8 +84,8 @@
         <description>Atribuição de campos específicos para quando a tarefa é criada à partir de outra Tarefa.</description>
         <name>atribuiCamposTarefa</name>
         <label>atribui Campos Tarefa</label>
-        <locationX>1898</locationX>
-        <locationY>890</locationY>
+        <locationX>2162</locationX>
+        <locationY>998</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.OrdemDaTarefa__c</assignToReference>
             <operator>Assign</operator>
@@ -131,7 +131,7 @@
         <name>atribuiCamposTarefaOpp</name>
         <label>atribui Campos Tarefa (Opp)</label>
         <locationX>50</locationX>
-        <locationY>350</locationY>
+        <locationY>458</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.OrdemDaTarefa__c</assignToReference>
             <operator>Assign</operator>
@@ -175,7 +175,7 @@
         <description>Atribuição de campos específicos para quando a tarefa é criada à partir de um Lead.</description>
         <name>AtribuirCamposTarefaLead</name>
         <label>atribui Campos Tarefa (Lead)</label>
-        <locationX>2690</locationX>
+        <locationX>2954</locationX>
         <locationY>350</locationY>
         <assignmentItems>
             <assignToReference>TarefaParametros.OwnerId</assignToReference>
@@ -219,7 +219,7 @@
     <decisions>
         <name>BypassNoOrquestrador</name>
         <label>Bypass no Orquestrador?</label>
-        <locationX>1279</locationX>
+        <locationX>1365</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>TarefaDentroDasDiretrizesDeAutomatizacao</targetReference>
@@ -268,7 +268,7 @@
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
             <name>FasesValidas</name>
-            <conditionLogic>(1 OR 2 OR 3 OR 4) AND 5</conditionLogic>
+            <conditionLogic>(1 OR 2 OR 3 OR 4) AND 5 AND 6</conditionLogic>
             <conditions>
                 <leftValueReference>input_Opportunity.StageName</leftValueReference>
                 <operator>EqualTo</operator>
@@ -304,8 +304,15 @@
                     <elementReference>input_Opportunity.StageName</elementReference>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>input_Opportunity.Proprietario_da_Oportunidade__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Usuário Integração</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
-                <targetReference>atribuiCamposTarefaOpp</targetReference>
+                <targetReference>TarefaSubflowAtualizaStatusDaTarefa</targetReference>
             </connector>
             <label>Fases Válidas</label>
         </rules>
@@ -313,10 +320,10 @@
     <decisions>
         <name>LeadAtualizado</name>
         <label>Lead Atualizado?</label>
-        <locationX>1766</locationX>
+        <locationX>1832</locationX>
         <locationY>782</locationY>
         <defaultConnector>
-            <targetReference>atribuiCamposTarefa</targetReference>
+            <targetReference>OportunidadeHerdouTarefaDoLead</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -335,7 +342,7 @@
     <decisions>
         <name>MotivoDeFinalizacao</name>
         <label>Motivo de Finalização</label>
-        <locationX>1964</locationX>
+        <locationX>2129</locationX>
         <locationY>566</locationY>
         <defaultConnector>
             <isGoTo>true</isGoTo>
@@ -410,7 +417,7 @@
         <description>Verifica qual objeto foi o gatilho para chamar este Subflow e dar continuidade no processo adequado ao objeto.</description>
         <name>ObjetoGatilho</name>
         <label>Objeto de Gatilho</label>
-        <locationX>1700</locationX>
+        <locationX>1832</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
         <rules>
@@ -460,10 +467,61 @@
         </rules>
     </decisions>
     <decisions>
+        <description>Verifica se a tarefa que iniciou o fluxo foi herdada do Lead para a Oportunidade e, em caso positivo, não deve criar uma tarefa subsequente, apenas tarefas criadas nas fases válidas da Oportunidade devem criar tarefas subsequentes.</description>
+        <name>OportunidadeHerdouTarefaDoLead</name>
+        <label>Oportunidade Herdou Tarefa do Lead?</label>
+        <locationX>2030</locationX>
+        <locationY>890</locationY>
+        <defaultConnector>
+            <targetReference>atribuiCamposTarefa</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não Herdou</defaultConnectorLabel>
+        <rules>
+            <name>Herdou</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>input_Tarefa.AccountId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>input_Tarefa.EtapaDeCriacao__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Negociação</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>input_Tarefa.EtapaDeCriacao__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Cotação Criada</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>input_Tarefa.EtapaDeCriacao__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Aguardando Aceite</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>input_Tarefa.EtapaDeCriacao__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Pendente</stringValue>
+                </rightValue>
+            </conditions>
+            <label>Herdou</label>
+        </rules>
+    </decisions>
+    <decisions>
         <description>Verifica o Status do Lead recebido como parâmetro.</description>
         <name>StatusDoLead</name>
         <label>Status do Lead</label>
-        <locationX>2822</locationX>
+        <locationX>3086</locationX>
         <locationY>242</locationY>
         <defaultConnectorLabel>Outros</defaultConnectorLabel>
         <rules>
@@ -535,7 +593,7 @@
         <description>Verifica se a Tarefa recebida como parâmetro está dentro das diretrizes para criação das Tarefas subsequentes.</description>
         <name>TarefaDentroDasDiretrizesDeAutomatizacao</name>
         <label>Tarefa dentro das diretrizes de automatização?</label>
-        <locationX>1980</locationX>
+        <locationX>2153</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -578,7 +636,7 @@
     <decisions>
         <name>UltimaTarefa</name>
         <label>Última Tarefa?</label>
-        <locationX>1535</locationX>
+        <locationX>1617</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>MotivoDeFinalizacao</targetReference>
@@ -636,15 +694,15 @@
         <description>Cria a Tarefa conforme os parâmetros atribuídos a ela nos passos anteriores.</description>
         <name>criaTarefa</name>
         <label>cria Tarefa</label>
-        <locationX>1700</locationX>
-        <locationY>1784</locationY>
+        <locationX>1832</locationX>
+        <locationY>1976</locationY>
         <faultConnector>
             <targetReference>LogSubflowExcecaoFlows</targetReference>
         </faultConnector>
         <inputReference>TarefaParametros</inputReference>
     </recordCreates>
     <start>
-        <locationX>1574</locationX>
+        <locationX>1706</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>ObjetoGatilho</targetReference>
@@ -654,7 +712,7 @@
     <subflows>
         <name>AtualizarLead</name>
         <label>Atualizar Lead</label>
-        <locationX>1766</locationX>
+        <locationX>1832</locationX>
         <locationY>674</locationY>
         <connector>
             <targetReference>LeadAtualizado</targetReference>
@@ -718,8 +776,8 @@
     <subflows>
         <name>LogSubflowExcecaoFlows</name>
         <label>Log - Subflow - Exceção de Flows</label>
-        <locationX>3482</locationX>
-        <locationY>1892</locationY>
+        <locationX>3746</locationX>
+        <locationY>2084</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
@@ -731,6 +789,28 @@
             <name>Nome_do_flow</name>
             <value>
                 <elementReference>cons_NomeFluxo</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>TarefaSubflowAtualizaStatusDaTarefa</name>
+        <label>Tarefa - Subflow - Atualiza Status da Tarefa</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>atribuiCamposTarefaOpp</targetReference>
+        </connector>
+        <flowName>TarefaSubflowAtualizaStatusDaTarefa</flowName>
+        <inputAssignments>
+            <name>input_Opportunity</name>
+            <value>
+                <elementReference>input_Opportunity</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>input_OpportunityPrior</name>
+            <value>
+                <elementReference>input_OpportunityPrior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
