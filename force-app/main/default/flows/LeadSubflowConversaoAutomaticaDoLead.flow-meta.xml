@@ -81,7 +81,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>28/06/2024 - Leonardo Barão
+    <description>12/07/2024 - Leonardo Barão
+
+Adicionando busca do contato já existente apenas os contatos que são principais.
+
+28/06/2024 - Leonardo Barão
 
 Subflow que tem a finalidade de invocar ação no Apex para conversão automática do Lead em Oportunidade, Conta e Contato. Esse Subflow é chamado pelo flow pai &apos;Lead - Flow - Depois de criar e atualizar&apos;. (7742)</description>
     <environments>Default</environments>
@@ -128,6 +132,13 @@ Subflow que tem a finalidade de invocar ação no Apex para conversão automáti
             <operator>EqualTo</operator>
             <value>
                 <elementReference>recordLead.Email</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Principal__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
