@@ -7,7 +7,7 @@
         <locationX>336</locationX>
         <locationY>539</locationY>
         <defaultConnector>
-            <targetReference>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</targetReference>
+            <targetReference>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
         <rules>
@@ -75,7 +75,10 @@ Verifica o perfil do usuário.</description>
             <label>Parceiro</label>
         </rules>
     </decisions>
-    <description>02/07/2024 - Junior Zandrowski
+    <description>05/07/2024 - Leonardo Barão
+Removendo Subflow de atualizar ByPass na fase negociação. (7743)
+
+02/07/2024 - Junior Zandrowski
 Adicionado o &apos;Oportunidade - Subflow - Atualizar Fase&apos;.
 
 19/06/2024 - Junior Zandrowski
@@ -165,28 +168,6 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
     </start>
     <status>Active</status>
     <subflows>
-        <name>Oportunidade_Subflow_Atualizar_bypass_fase_negociacaoo</name>
-        <label>Oportunidade - Subflow - Atualizar bypass fase negociação</label>
-        <locationX>490</locationX>
-        <locationY>647</locationY>
-        <connector>
-            <targetReference>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</targetReference>
-        </connector>
-        <flowName>OportunidadeSubflowAtualizarBypassFaseNegociacao</flowName>
-        <inputAssignments>
-            <name>Record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <name>Record_prior</name>
-            <value>
-                <elementReference>$Record__Prior</elementReference>
-            </value>
-        </inputAssignments>
-    </subflows>
-    <subflows>
         <name>Oportunidade_Subflow_Perda_automatica_de_oportunidades_em_aberto</name>
         <label>Oportunidade - Subflow - Perda automática de oportunidades em aberto</label>
         <locationX>182</locationX>
@@ -263,7 +244,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>OportunidadeSubflowAtualizarFaseEOrigem</name>
         <label>Oportunidade - Subflow - Atualizar Fase e Origem</label>
         <locationX>490</locationX>
-        <locationY>863</locationY>
+        <locationY>755</locationY>
         <flowName>OportunidadeSubflowAtualizarFaseEOrigem</flowName>
         <inputAssignments>
             <name>Record</name>
@@ -282,7 +263,7 @@ Fluxo disparado na ação de criação ou atualização do Objeto Oportunidade</
         <name>OportunidadeSubflowCricaoDeRegistrosDeDesempenho</name>
         <label>Oportunidade - Subflow - Criação de registros de Desempenho</label>
         <locationX>490</locationX>
-        <locationY>755</locationY>
+        <locationY>647</locationY>
         <connector>
             <targetReference>OportunidadeSubflowAtualizarFaseEOrigem</targetReference>
         </connector>
