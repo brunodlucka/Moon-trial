@@ -125,7 +125,7 @@
         </rules>
     </decisions>
     <description>10/07/2024 - Junior Zandrowski
-Chamada para o fluxo &apos;Inscrição - Subflow - Atualizar Inscrição por Bonificação&apos; para atender a US 7577.
+Incluído o fluxo &apos;Inscrição - Subflow - Atualizar Inscrição por Bonificação&apos; para atender a US 7577.
 
 24/08/2023 - André Pereira
 Foi criado um novo subflow para atualizar o campo &quot;Valor líquido contábil&quot; da Inscrição. 
@@ -282,9 +282,15 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         </connector>
         <flowName>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</flowName>
         <inputAssignments>
-            <name>Registro_de_inscricao</name>
+            <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_Prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>
@@ -300,9 +306,15 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         </connector>
         <flowName>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</flowName>
         <inputAssignments>
-            <name>Registro_de_inscricao</name>
+            <name>Record</name>
             <value>
                 <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_Prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
             </value>
         </inputAssignments>
     </subflows>

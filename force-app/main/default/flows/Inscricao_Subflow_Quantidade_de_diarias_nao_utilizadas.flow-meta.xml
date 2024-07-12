@@ -3,40 +3,75 @@
     <apiVersion>57.0</apiVersion>
     <assignments>
         <description>Em cada iteração do loop (ou seja, para cada diária retornada da pesquisa anterior), é somado 1 à variável &quot;Quantidade_de_ativos_nao_utilizados&quot;. Ao final, o valor da variável representará a quantidade de diárias não utilizadas da conta relacionada à assinatura que acionou o fluxo.</description>
-        <name>Contador_de_ativos_nao_utilizados</name>
-        <label>Contador de ativos não utilizados</label>
-        <locationX>264</locationX>
-        <locationY>398</locationY>
+        <name>atribuirQuantidadeAtivosNaoUtilizados</name>
+        <label>Atribuir quantidade de ativos não utilizados</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
         <assignmentItems>
-            <assignToReference>Quantidade_de_ativos_nao_utilizados</assignToReference>
-            <operator>Add</operator>
+            <assignToReference>varQuantidadeDiariasNaoUtilizadas</assignToReference>
+            <operator>AssignCount</operator>
             <value>
-                <numberValue>1.0</numberValue>
+                <elementReference>obterAtivosNaoUtilizados</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Loop_em_ativos_nao_utilizados</targetReference>
+            <targetReference>atualizarConta</targetReference>
         </connector>
     </assignments>
+    <decisions>
+        <name>decisaoContaTipoCliente</name>
+        <label>Conta do tipo cliente?</label>
+        <locationX>578</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoContaTipoCliente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record.SBQQ__Account__r.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cliente</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisaoQuantidadeDiariasNaoUtilizadasAlteradas</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisaoQuantidadeDiariasNaoUtilizadasAlteradas</name>
+        <label>Quantidade de diárias não utilizadas alteradas?</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisaoQuantidadeDiariasNaoUtilizadasAlteradas</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record.DiariasNaoUtilizadas__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Record_Prior.DiariasNaoUtilizadas__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterAtivosNaoUtilizados</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
     <description>27/04/2023 - Léo Araujo
 Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;Diárias não utilizadas&quot; é atualizado. É feito uma pesquisa na quantidade de ativos disponíveis relacionados à conta da inscrição que acionou o flow. Esses ativos são contados e essa quantidade é atualizada no campo &quot;Diárias não utilizadas&quot; da conta da inscrição que acionou o flow.</description>
     <environments>Default</environments>
+    <formulas>
+        <name>formulaFaseExpansao</name>
+        <dataType>Boolean</dataType>
+        <expression>{!varQuantidadeDiariasNaoUtilizadas}&gt;= 0 &amp;&amp; {!varQuantidadeDiariasNaoUtilizadas}&lt;=3</expression>
+    </formulas>
     <interviewLabel>Inscrição - Subflow - Quantidade de diárias não utilizadas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Inscrição - Subflow - Quantidade de diárias não utilizadas</label>
-    <loops>
-        <name>Loop_em_ativos_nao_utilizados</name>
-        <label>Loop em ativos não utilizados</label>
-        <locationX>176</locationX>
-        <locationY>278</locationY>
-        <collectionReference>obter_ativos</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Contador_de_ativos_nao_utilizados</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>atualizar_conta</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -58,20 +93,20 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
     <processType>AutoLaunchedFlow</processType>
     <recordLookups>
         <description>Obtenção de todos os ativos com status &quot;Disponível&quot; relacionados à conta da inscrição que acionou o fluxo.</description>
-        <name>obter_ativos</name>
-        <label>Obter ativos</label>
-        <locationX>176</locationX>
-        <locationY>158</locationY>
+        <name>obterAtivosNaoUtilizados</name>
+        <label>Obter ativos não utilizados</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Loop_em_ativos_nao_utilizados</targetReference>
+            <targetReference>atribuirQuantidadeAtivosNaoUtilizados</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
         <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </filters>
         <filters>
@@ -81,16 +116,23 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
                 <stringValue>Disponível</stringValue>
             </value>
         </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Indisponível</stringValue>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>Asset</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
         <description>Atualização do campo &quot;Diárias não utilizadas&quot; na conta relacionada à inscrição que acionou o fluxo.</description>
-        <name>atualizar_conta</name>
+        <name>atualizarConta</name>
         <label>Atualizar conta</label>
-        <locationX>176</locationX>
-        <locationY>614</locationY>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
         <faultConnector>
             <targetReference>criar_log</targetReference>
         </faultConnector>
@@ -99,36 +141,42 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
             <field>Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </filters>
         <inputAssignments>
             <field>Diarias_nao_utilizadas__c</field>
             <value>
-                <elementReference>Quantidade_de_ativos_nao_utilizados</elementReference>
+                <elementReference>varQuantidadeDiariasNaoUtilizadas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>FaseExpansao__c</field>
+            <value>
+                <elementReference>formulaFaseExpansao</elementReference>
             </value>
         </inputAssignments>
         <object>Account</object>
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <start>
-        <locationX>50</locationX>
+        <locationX>452</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>obter_ativos</targetReference>
+            <targetReference>decisaoContaTipoCliente</targetReference>
         </connector>
     </start>
     <status>Active</status>
     <subflows>
         <name>criar_log</name>
         <label>Criar log</label>
-        <locationX>440</locationX>
-        <locationY>734</locationY>
+        <locationX>314</locationX>
+        <locationY>674</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
             <value>
-                <elementReference>Registro_de_inscricao.SBQQ__Account__c</elementReference>
+                <elementReference>Record.SBQQ__Account__c</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -145,7 +193,23 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         </inputAssignments>
     </subflows>
     <variables>
-        <name>Quantidade_de_ativos_nao_utilizados</name>
+        <name>Record</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
+    <variables>
+        <name>Record_Prior</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Subscription__c</objectType>
+    </variables>
+    <variables>
+        <name>varQuantidadeDiariasNaoUtilizadas</name>
         <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
@@ -154,13 +218,5 @@ Esse subflow é acionado sempre que uma inscrição é criada ou o campo &quot;D
         <value>
             <numberValue>0.0</numberValue>
         </value>
-    </variables>
-    <variables>
-        <name>Registro_de_inscricao</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>true</isInput>
-        <isOutput>false</isOutput>
-        <objectType>SBQQ__Subscription__c</objectType>
     </variables>
 </Flow>
