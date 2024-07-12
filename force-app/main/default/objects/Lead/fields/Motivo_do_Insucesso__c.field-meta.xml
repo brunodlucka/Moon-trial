@@ -7,6 +7,7 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
     <label>Motivo do Insucesso</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
     <type>Picklist</type>
     <valueSet>
         <valueSetDefinition>
@@ -105,6 +106,11 @@ Campo criado para registrar o motivo do insucesso na conversão de um Lead.</des
                 <fullName>Oportunidade criada pelo site</fullName>
                 <default>false</default>
                 <label>Oportunidade criada pelo site</label>
+            </value>
+            <value>
+                <fullName>Lead atingiu o máximo de tarefas automáticas permitidas</fullName>
+                <default>false</default>
+                <label>Lead atingiu o máximo de tarefas automáticas permitidas</label>
             </value>
         </valueSetDefinition>
     </valueSet>

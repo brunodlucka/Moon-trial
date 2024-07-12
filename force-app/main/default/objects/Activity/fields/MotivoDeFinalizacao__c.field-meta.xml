@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MotivoDeFinalizacao__c</fullName>
+    <description>Para alterar o status da tarefa de Aberta para Completa, deve-se obrigatoriamente preencher o campo Motivo de finalização.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Por favor preencha o campo Motivo de finalização para alterar o status da tarefa de Aberta para Completa.</inlineHelpText>
+    <label>Motivo de finalização</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Não conseguiu contato</fullName>
+                <default>false</default>
+                <label>Não conseguiu contato</label>
+            </value>
+            <value>
+                <fullName>Sucesso no contato e tem algum interesse</fullName>
+                <default>false</default>
+                <label>Sucesso no contato e tem algum interesse</label>
+            </value>
+            <value>
+                <fullName>Sucesso no contato, mas não tem interesse</fullName>
+                <default>false</default>
+                <label>Sucesso no contato, mas não tem interesse</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

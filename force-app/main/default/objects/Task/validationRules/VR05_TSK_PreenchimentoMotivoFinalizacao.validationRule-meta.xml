@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR05_TSK_PreenchimentoMotivoFinalizacao</fullName>
+    <active>true</active>
+    <description>Impede que o Status uma Tarefa automática seja atualizado para &quot;Completa&quot; sem informar o Motivo da Finalização.</description>
+    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; Description = &apos;Tarefa automática&apos; &amp;&amp; ISCHANGED(Status) &amp;&amp; ISBLANK(TEXT(MotivoDeFinalizacao__c)) &amp;&amp;  !BypassValidacao__c</errorConditionFormula>
+    <errorDisplayField>MotivoDeFinalizacao__c</errorDisplayField>
+    <errorMessage>Para alterar o Status, é necessário que o motivo de finalização seja preenchido [VR05_TSK]</errorMessage>
+</ValidationRule>

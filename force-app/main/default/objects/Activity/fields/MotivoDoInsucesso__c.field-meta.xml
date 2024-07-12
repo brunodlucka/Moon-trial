@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MotivoDoInsucesso__c</fullName>
+    <description>Campo criado para ter os mesmos valores da picklist Motivo_do_Insucesso__c do Lead. (Não foi utilizado picklist Global pois não foi possível converter a do Lead.)</description>
+    <externalId>false</externalId>
+    <label>Motivo do Insucesso</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Apenas Simulação - Procura por aéreo</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Procura por aéreo</label>
+            </value>
+            <value>
+                <fullName>Apenas Simulação - Pacote de viagem</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Pacote de viagem</label>
+            </value>
+            <value>
+                <fullName>Apenas Simulação - Cliente da concorrência</fullName>
+                <default>false</default>
+                <label>Apenas Simulação - Cliente da concorrência</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Achou caro</fullName>
+                <default>false</default>
+                <label>Sem interesse - Achou caro</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Não é o decisor da compra</fullName>
+                <default>false</default>
+                <label>Sem interesse - Não é o decisor da compra</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Inseguro sobre confiabilidade</fullName>
+                <default>false</default>
+                <label>Sem interesse - Inseguro sobre confiabilidade</label>
+            </value>
+            <value>
+                <fullName>Sem interesse - Não está pronto para comprar (vai pensar)</fullName>
+                <default>false</default>
+                <label>Sem interesse - Não está pronto para comprar (vai pensar)</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Chat</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Chat</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Site</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Site</label>
+            </value>
+            <value>
+                <fullName>Fechou venda em outro canal - Parceiro</fullName>
+                <default>false</default>
+                <label>Fechou venda em outro canal - Parceiro</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Não atende e não responde WhatsApp</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Não atende e não responde WhatsApp</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Telefone incompleto ou inexistente</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Telefone incompleto ou inexistente</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Não possui número para contato</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Não possui número para contato</label>
+            </value>
+            <value>
+                <fullName>Tentativa de contato sem sucesso - Número desconhecido não pertence ao cliente</fullName>
+                <default>false</default>
+                <label>Tentativa de contato sem sucesso - Número desconhecido não pertence ao cliente</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Não possui limite no cartão</fullName>
+                <default>false</default>
+                <label>Financeiro - Não possui limite no cartão</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Não possui cartão de crédito</fullName>
+                <default>false</default>
+                <label>Financeiro - Não possui cartão de crédito</label>
+            </value>
+            <value>
+                <fullName>Financeiro - Sem limite de score / compra</fullName>
+                <default>false</default>
+                <label>Financeiro - Sem limite de score / compra</label>
+            </value>
+            <value>
+                <fullName>Teste Marketing</fullName>
+                <default>false</default>
+                <label>Teste Marketing</label>
+            </value>
+            <value>
+                <fullName>Oportunidade criada pelo site</fullName>
+                <default>false</default>
+                <label>Oportunidade criada pelo site</label>
+            </value>
+            <value>
+                <fullName>Lead atingiu o máximo de tarefas automáticas permitidas</fullName>
+                <default>false</default>
+                <label>Lead atingiu o máximo de tarefas automáticas permitidas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
