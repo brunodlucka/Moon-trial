@@ -13,6 +13,10 @@
 		<name>ApprovalProcess</name>
 	</types>
 	<types>
+        <members>Case</members>
+        <name>Workflow</name>
+    </types>
+	<types>
 		<members>Case.BonificacaoDeDiariasAprovada__c</members>
 		<members>Case.MotivoDaBonificacao__c</members>
 		<members>Case.NumeroDeCiclos__c</members>
