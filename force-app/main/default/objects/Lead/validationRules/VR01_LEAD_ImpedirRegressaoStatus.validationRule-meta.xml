@@ -3,6 +3,15 @@
     <fullName>VR01_LEAD_ImpedirRegressaoStatus</fullName>
     <active>true</active>
     <description>O status de um lead não pode ser regredido.</description>
-    <errorConditionFormula>!$User.Ignorar_regras_de_validacao__c &amp;&amp; CASE(Status, &apos;Aberto&apos;, 1, &apos;Tentativa de contato&apos;, 2, &apos;Contatado&apos;, 3, &apos;Não convertido&apos;, 4, 5) &lt; CASE(PRIORVALUE(Status), &apos;Aberto&apos;, 1, &apos;Tentativa de contato&apos;, 2, &apos;Contatado&apos;, 3, &apos;Não convertido&apos;, 4, 5)</errorConditionFormula>
+    <errorConditionFormula>AND(
+	AND(
+		!$User.Ignorar_regras_de_validacao__c,
+		ISCHANGED(Status)
+	),
+	OR(
+		ISPICKVAL(PRIORVALUE(Status), &apos;Não convertido&apos;),
+		ISPICKVAL(PRIORVALUE(Status), &apos;Convertido&apos;)
+	) 
+)</errorConditionFormula>
     <errorMessage>O status do lead não pode ser regredido [VR01_LEAD]</errorMessage>
 </ValidationRule>

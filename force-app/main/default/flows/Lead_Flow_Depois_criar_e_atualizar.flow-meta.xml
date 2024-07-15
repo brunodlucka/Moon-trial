@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>60.0</apiVersion>
+    <customErrors>
+        <name>Erro_na_conversao_automatica_do_Lead</name>
+        <label>Erro na conversão automática do Lead</label>
+        <locationX>314</locationX>
+        <locationY>1571</locationY>
+        <customErrorMessages>
+            <errorMessage>{!erroRetornoConversao}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
     <decisions>
         <name>CPF_informado_alterado</name>
         <label>CPF informado/alterado?</label>
-        <locationX>446</locationX>
-        <locationY>1355</locationY>
+        <locationX>600</locationX>
+        <locationY>1247</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_cpfInformadoAlterado</name>
@@ -33,7 +43,7 @@
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>248</locationX>
+        <locationX>325</locationX>
         <locationY>539</locationY>
         <defaultConnector>
             <targetReference>decisao_Status_do_lead_alterado</targetReference>
@@ -59,7 +69,7 @@
         <description>Caso o status do lead tenha sido alterado, a decição resultará em &quot;Sim&quot;.</description>
         <name>decisao_Status_do_lead_alterado</name>
         <label>Status do lead alterado?</label>
-        <locationX>446</locationX>
+        <locationX>600</locationX>
         <locationY>647</locationY>
         <defaultConnector>
             <targetReference>Email_alterado</targetReference>
@@ -84,10 +94,10 @@
     <decisions>
         <name>Email_alterado</name>
         <label>Email alterado?</label>
-        <locationX>446</locationX>
+        <locationX>600</locationX>
         <locationY>947</locationY>
         <defaultConnector>
-            <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
+            <targetReference>CPF_informado_alterado</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -109,7 +119,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>545</locationX>
+        <locationX>671</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -128,7 +138,32 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>03/07/2024 - Junior Zandrowski
+    <decisions>
+        <name>Ocorreu_erro_na_conversao_automatica</name>
+        <label>Ocorreu erro na conversão automática?</label>
+        <locationX>446</locationX>
+        <locationY>1463</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_erroConversao</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>erroRetornoConversao</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Erro_na_conversao_automatica_do_Lead</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>15/07/2024 - Leonardo Barão
+Incluindo erro personalizado na tela pro usuário quando ocorrer falha na conversão automática do Lead. Removendo Subflow de vincular o Lead na oportunidade, pois isso está sob responsabilidade da classe LeadConverterController. (7963)
+
+03/07/2024 - Junior Zandrowski
 Inclusão do subfluxo &quot;Tarefa - Subflow - Orquestrador de Tarefas&quot; independentemente se o registro está sendo criado ou atualizado.
 
 28/06/2024 - Leonardo Barão
@@ -162,7 +197,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
     <start>
-        <locationX>419</locationX>
+        <locationX>545</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
@@ -192,7 +227,7 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
         <description>Esse subflow atualiza o campo &quot;Data da última mudança de status&quot; do lead com a data atual.</description>
         <name>Lead_Subflow_Atualizar_data_da_ultima_mudanca_de_status</name>
         <label>Lead - Subflow - Atualizar data da última mudança de status</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>755</locationY>
         <connector>
             <targetReference>Email_alterado</targetReference>
@@ -224,10 +259,10 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     <subflows>
         <name>Lead_Subflow_Atualizar_email_espelho_2</name>
         <label>Lead - Subflow - Atualizar email espelho</label>
-        <locationX>314</locationX>
+        <locationX>468</locationX>
         <locationY>1055</locationY>
         <connector>
-            <targetReference>LeadSubflowVinculacaoDeLeadNaOportunidade</targetReference>
+            <targetReference>CPF_informado_alterado</targetReference>
         </connector>
         <flowName>Lead_Subflow_Atualizar_email_espelho</flowName>
         <inputAssignments>
@@ -253,8 +288,11 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
     <subflows>
         <name>Lead_Subflow_Conversao_automatica_do_Lead</name>
         <label>Lead - Subflow - Conversão automática do Lead</label>
-        <locationX>314</locationX>
-        <locationY>1463</locationY>
+        <locationX>446</locationX>
+        <locationY>1355</locationY>
+        <connector>
+            <targetReference>Ocorreu_erro_na_conversao_automatica</targetReference>
+        </connector>
         <flowName>LeadSubflowConversaoAutomaticaDoLead</flowName>
         <inputAssignments>
             <name>recordLead</name>
@@ -262,27 +300,15 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
                 <elementReference>$Record</elementReference>
             </value>
         </inputAssignments>
-    </subflows>
-    <subflows>
-        <name>LeadSubflowVinculacaoDeLeadNaOportunidade</name>
-        <label>Lead - Subflow - Vinculação de lead na oportunidade</label>
-        <locationX>446</locationX>
-        <locationY>1247</locationY>
-        <connector>
-            <targetReference>CPF_informado_alterado</targetReference>
-        </connector>
-        <flowName>LeadSubflowVinculacaoDeLeadNaOportunidade</flowName>
-        <inputAssignments>
-            <name>Record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>erroRetornoConversao</assignToReference>
+            <name>erroConversaoLead</name>
+        </outputAssignments>
     </subflows>
     <subflows>
         <name>TarefaSubflowOrquestradorDeTarefas</name>
         <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
-        <locationX>248</locationX>
+        <locationX>325</locationX>
         <locationY>431</locationY>
         <connector>
             <targetReference>Criado_ou_atualizado</targetReference>
@@ -301,4 +327,11 @@ Adicionada uma verificação da alteração do status do lead. Caso o status ten
             </value>
         </inputAssignments>
     </subflows>
+    <variables>
+        <name>erroRetornoConversao</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>
