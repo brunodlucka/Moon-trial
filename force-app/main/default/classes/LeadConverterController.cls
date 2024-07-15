@@ -28,6 +28,8 @@ global class LeadConverterController {
                 update opGerada;
             }
         } catch (Exception e) {
+            System.debug('Exception msg: ' + e.getMessage());
+            System.debug('Exception stackTrace: ' + e.getStackTraceString());
             return new List<String> { e.getMessage() };
         }
 
