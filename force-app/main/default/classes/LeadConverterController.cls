@@ -6,7 +6,7 @@
  */
 global class LeadConverterController {
     @InvocableMethod 
-    public static void converterLead(List<FlowInputs> inputs) {
+    public static List<String> converterLead(List<FlowInputs> inputs) {
         try {
             FlowInputs input = inputs.get(0);
 
@@ -28,8 +28,10 @@ global class LeadConverterController {
                 update opGerada;
             }
         } catch (Exception e) {
-            new Log().excecao(e);
+            return new List<String> { e.getMessage() };
         }
+
+        return null;
     }
 
     global class FlowInputs {

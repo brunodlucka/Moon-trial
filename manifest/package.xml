@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>LeadConverterController</members>
+		<members>LeadConverterControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>PaginaRegistroLeadGeral</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>AgentWorkFlowDepoisCriarEAtualizar</members>
 		<members>LeadSubflowConversaoAutomaticaDoLead</members>
-		<members>OportunidadeFlowAsyncDepoisdeAtualizarFase</members>
-		<members>PlatformEventFlowOportunidadeFaseRecursive</members>
+		<members>Lead_Flow_Depois_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
 	<version>60.0</version>
