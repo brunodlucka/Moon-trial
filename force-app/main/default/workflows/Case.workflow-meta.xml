@@ -1,6 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
     <alerts>
+        <fullName>Alerta_de_Email_para_caso_criado_nivel_1</fullName>
+        <description>Alerta de Email para caso criado nível 1</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_caso_nivel_1_criado</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_para_caso_criado_nivel_2</fullName>
+        <description>Alerta de Email para caso criado nível 2</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_caso_nivel_2_criado</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_para_caso_encerrado_nivel_2</fullName>
+        <description>Alerta de Email para caso encerrado nível 2</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_caso_nivel_2_encerrado</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_para_desconto_aprovadoV2</fullName>
+        <description>Alerta de Email para desconto aprovadoV2</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_desconto_de_retencao</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_para_desconto_de_retencao</fullName>
+        <description>Alerta de Email para desconto de retenção</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_desconto_de_retencao</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_para_desconto_negadoV2</fullName>
+        <description>Alerta de Email para desconto negadoV2</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Email_para_desconto_de_retencao_rejeitado</template>
+    </alerts>
+    <alerts>
         <fullName>Alerta_de_Email_para_retorno_de_isencao_da_multa_nao_compensatoria_v1</fullName>
         <description>Alerta de Email para retorno de isenção da multa não compensatória v1</description>
         <protected>false</protected>
@@ -12,10 +107,109 @@
             <field>SuppliedEmail</field>
             <type>email</type>
         </recipients>
-        <senderAddress>marcus.silva@viagensmontreal.com</senderAddress>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
         <senderType>OrgWideEmailAddress</senderType>
         <template>unfiled$public/Email_para_retorno_analise_isencao_multa_nao_compensatoria</template>
     </alerts>
+    <alerts>
+        <fullName>Alerta_de_Email_pra_Conta_Principal_para_Caso_Nivel_2_Encerrado</fullName>
+        <description>Alerta de Email pra Conta Principal para Caso Nivel 2 Encerrado</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>SuppliedEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Email_pra_Conta_Principal_para_Caso_Nivel_2_Encerrado</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_email_para_aprovar_desconto</fullName>
+        <description>Alerta de email para aprovar desconto</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>analistaprod@viagensmontreal.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderAddress>sistemas@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_aprovar_desconto</template>
+    </alerts>
+    <alerts>
+        <fullName>Alerta_de_email_para_casos_de_ressarcimento_de_hotel_fora_da_rede_credenciada</fullName>
+        <description>Alerta de email para casos de ressarcimento de hotel fora da rede credenciada</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactEmail</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>ressarcimento.hotel@viagensmontreal.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Email_para_casos_de_ressarcimento_de_hotal_fora_da_rede_credenciada</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_aprovado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>1</literalValue>
+        <name>Atualizar desconto aprovado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_desconto_negado</fullName>
+        <field>Desconto_aprovado__c</field>
+        <literalValue>0</literalValue>
+        <name>Atualizar desconto negado</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_aprovadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status aprovadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Atualizar_status_rejeitadoV2</fullName>
+        <field>Status</field>
+        <literalValue>Finalizado</literalValue>
+        <name>Atualizar status rejeitadoV2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BonificacaoDeDiariasAprovada</fullName>
+        <field>BonificacaoDeDiariasAprovada__c</field>
+        <literalValue>1</literalValue>
+        <name>Bonificacao De Diarias Aprovada</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>ChangePriorityToHigh</fullName>
+        <field>Priority</field>
+        <literalValue>High</literalValue>
+        <name>Altera a prioridade do caso para alta.</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
     <fieldUpdates>
         <fullName>Finalizar_o_caso</fullName>
         <field>Status</field>

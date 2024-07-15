@@ -166,7 +166,10 @@
             <label>Alteração de plano</label>
         </rules>
     </decisions>
-    <description>21/11/2023 - Leonardo Barão
+    <description>10/07/2024 - Junior Zandrowski
+Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+21/11/2023 - Leonardo Barão
 Troca do componente FlowDataGrid por tabela de dados na tela de seleção de assinatura.
 
 31/05/2023 - Leonardo Barão - Inclusão da chamada da ação do Apex ObterAssinaturaIdsVindiController para obter uma coleção de Ids de assinatura com ciclos restantes na Vindi para que somente essas possam ter a manutenção de plano realizada.</description>
@@ -242,6 +245,13 @@ Troca do componente FlowDataGrid por tabela de dados na tela de seleção de ass
             <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

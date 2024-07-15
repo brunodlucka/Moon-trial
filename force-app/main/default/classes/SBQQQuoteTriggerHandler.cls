@@ -10,6 +10,7 @@ public class SBQQQuoteTriggerHandler {
     public void onAfterUpdate() {
         new AprovarCotacaoDowngradeUseCase(oldRecordMap, newRecordList).executar();
         new AtualizarStageNameOportunidadeUseCase(newRecordList).executar();
+        new AprovarCotacaoBonificacaoUseCase(oldRecordMap, newRecordList).executar();
     }
 
     public void onBeforeUpsert() {

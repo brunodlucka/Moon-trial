@@ -1,27 +1,52 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>LeadConverterController</members>
-		<members>LeadConverterControllerTest</members>
+		<members>AprovarCotacaoBonificacaoUseCase</members>
+		<members>AprovarCotacaoBonificacaoUseCaseTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
+		<members>Case.ProcessoDeAprovacaoDeBonificacao</members>
+		<name>ApprovalProcess</name>
 	</types>
 	<types>
-		<members>AgentWorkFlowDepoisCriarEAtualizar</members>
-		<members>LeadSubflowConversaoAutomaticaDoLead</members>
-		<members>Lead_Flow_Depois_criar_e_atualizar</members>
+        <members>Case</members>
+        <name>Workflow</name>
+    </types>
+	<types>
+		<members>Case.BonificacaoDeDiariasAprovada__c</members>
+		<members>Case.MotivoDaBonificacao__c</members>
+		<members>Case.NumeroDeCiclos__c</members>
+		<members>Case.QuantidadeDeDiariasBonificadas__c</members>
+		<members>Case.VigenciaBonificacao__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaBonificada__c</members>
+		<members>Account.FaseExpansao__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>unfiled$public/EmailParaAprovarBonificacao</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
+		<members>CasoFlowBonificacaoDeDiarias</members>
+		<members>Caso_Congelamento_de_Contrato</members>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
+		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<members>CotacaoSubflowCriarCotacaoBonificacao</members>
+		<members>InscricaoSubflowAtualizarInscricaoPorBonificacao</members>
+		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
+		<members>OportunidadeSubflowCriarOportunidadeDeBonificacao</members>
+		<members>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Lead-Layout de página - Lead - Padrão</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Lead.VR01_LEAD_ImpedirRegressaoStatus</members>
-		<name>ValidationRule</name>
+		<members>Case.BonificacaoDeDiariasAprovada</members>
+		<name>WorkflowFieldUpdate</name>
 	</types>
 	<version>60.0</version>
 </Package>
