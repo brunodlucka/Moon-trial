@@ -36,6 +36,13 @@
                 <stringValue>Contatado</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Obter_Lead.BypassValidacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Atualizar_Lead</targetReference>
         </connector>
@@ -201,7 +208,11 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/06/2024 - Leonardo Barão
+    <description>15/07/2024 - Leonardo Barão
+
+Marcando ByPassValidacao do Lead para mudar o status para &apos;Contatado&apos;.
+
+14/06/2024 - Leonardo Barão
 
 Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um atendimento. Tem a finalidade de atualizar o Lead e a Tarefa com base na Sessão do Messaging relacionada.</description>
     <environments>Default</environments>

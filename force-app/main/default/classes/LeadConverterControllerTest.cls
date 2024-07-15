@@ -37,21 +37,22 @@ public class LeadConverterControllerTest {
         lead.MobilePhone = '11987875454';
         lead.Email = 'test@lead.com';
         lead.CPF__c = '15443776223';
-        // dessa forma vai falhar por causa do protudo de interesse da Opp
+        // dessa forma vai falhar por causa do produto de interesse da Opp
         lead.LeadSource = 'Telefone'; 
         insert lead;
 
+        Lead leadCriado = LeadTestFactory.obterPrimeiro();
+
         LeadConverterController.FlowInputs input = new LeadConverterController.FlowInputs();
-        input.lead = lead;
+        input.lead = leadCriado;
 
         Test.startTest();
-        LeadConverterController.converterLead(new List<LeadConverterController.FlowInputs> { input });
+        List<String> retornoErroConversao = LeadConverterController.converterLead(new List<LeadConverterController.FlowInputs> { input });
         Test.stopTest();
 
         List<Opportunity> opp = [SELECT Id FROM Opportunity LIMIT 1];
-        List<Log__c> logs = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO];
 
         Assert.isTrue(opp.isEmpty());
-        Assert.isFalse(logs.isEmpty());
+        Assert.isFalse(retornoErroConversao.isEmpty());
     }
 }
