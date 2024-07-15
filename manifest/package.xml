@@ -15,5 +15,13 @@
 		<members>Lead_Flow_Depois_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
+	<types>
+		<members>Lead-Layout de página - Lead - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>Lead.VR01_LEAD_ImpedirRegressaoStatus</members>
+		<name>ValidationRule</name>
+	</types>
 	<version>60.0</version>
 </Package>
