@@ -5,7 +5,7 @@
         <name>Atribuir_novos_valores_na_Tarefa</name>
         <label>Atribuir novos valores na Tarefa</label>
         <locationX>50</locationX>
-        <locationY>1727</locationY>
+        <locationY>1943</locationY>
         <assignmentItems>
             <assignToReference>Obter_Tarefa.OwnerId</assignToReference>
             <operator>Assign</operator>
@@ -47,10 +47,26 @@
             <targetReference>Atualizar_Lead</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Desmarcar_o_ByPass_do_Lead</name>
+        <label>Desmarcar o ByPass do Lead</label>
+        <locationX>314</locationX>
+        <locationY>1511</locationY>
+        <assignmentItems>
+            <assignToReference>Obter_Lead.BypassValidacao__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Atualizar_Lead_2</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>Agente_aceitou_o_trabalho</name>
         <label>Agente aceitou o trabalho?</label>
-        <locationX>1617</locationX>
+        <locationX>1865</locationX>
         <locationY>539</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -79,7 +95,7 @@
     <decisions>
         <name>Criado_ou_atualizado</name>
         <label>Criado ou atualizado?</label>
-        <locationX>701</locationX>
+        <locationX>825</locationX>
         <locationY>431</locationY>
         <defaultConnector>
             <targetReference>Agente_aceitou_o_trabalho</targetReference>
@@ -101,7 +117,7 @@
     <decisions>
         <name>Flow_habilitado</name>
         <label>Flow habilitado?</label>
-        <locationX>1431</locationX>
+        <locationX>1625</locationX>
         <locationY>323</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -123,7 +139,7 @@
     <decisions>
         <name>Lead_origem_Whatsapp</name>
         <label>Lead é origem Whatsapp?</label>
-        <locationX>710</locationX>
+        <locationX>842</locationX>
         <locationY>1187</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -146,7 +162,7 @@
         <name>Lead_possui_tarefa</name>
         <label>Lead possui tarefa?</label>
         <locationX>314</locationX>
-        <locationY>1619</locationY>
+        <locationY>1835</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>Sim_possuiTarefa</name>
@@ -167,7 +183,7 @@
     <decisions>
         <name>O_trabalho_da_fila_Chat_Vendas</name>
         <label>O trabalho é da fila Chat - Vendas?</label>
-        <locationX>1337</locationX>
+        <locationX>1568</locationX>
         <locationY>755</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -189,7 +205,7 @@
     <decisions>
         <name>Sessao_do_Messaging_possui_Lead</name>
         <label>Sessão do Messaging possui Lead?</label>
-        <locationX>1040</locationX>
+        <locationX>1238</locationX>
         <locationY>971</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -209,11 +225,9 @@
         </rules>
     </decisions>
     <description>15/07/2024 - Leonardo Barão
-
-Marcando ByPassValidacao do Lead para mudar o status para &apos;Contatado&apos;.
+Marcando e desmarcando ByPassValidacao do Lead para mudar o status para &apos;Contatado&apos;.
 
 14/06/2024 - Leonardo Barão
-
 Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um atendimento. Tem a finalidade de atualizar o Lead e a Tarefa com base na Sessão do Messaging relacionada.</description>
     <environments>Default</environments>
     <interviewLabel>AgentWork - Flow - Depois Criar e Atualizar {!$Flow.CurrentDateTime}</interviewLabel>
@@ -240,7 +254,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
     <recordLookups>
         <name>Obter_Lead</name>
         <label>Obter Lead</label>
-        <locationX>710</locationX>
+        <locationX>842</locationX>
         <locationY>1079</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -272,7 +286,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
     <recordLookups>
         <name>Obter_Sessao_do_Messaging_com_Lead</name>
         <label>Obter Sessão do Messaging com Lead</label>
-        <locationX>1040</locationX>
+        <locationX>1238</locationX>
         <locationY>863</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -304,7 +318,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
         <name>Obter_Tarefa</name>
         <label>Obter Tarefa</label>
         <locationX>314</locationX>
-        <locationY>1511</locationY>
+        <locationY>1727</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Lead_possui_tarefa</targetReference>
@@ -326,7 +340,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
     <recordLookups>
         <name>ObterFila</name>
         <label>Obter Fila</label>
-        <locationX>1337</locationX>
+        <locationX>1568</locationX>
         <locationY>647</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -357,6 +371,20 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
         <locationX>314</locationX>
         <locationY>1403</locationY>
         <connector>
+            <targetReference>Desmarcar_o_ByPass_do_Lead</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Criar_log_1</targetReference>
+        </faultConnector>
+        <inputReference>Obter_Lead</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Atualizar_Lead_2</name>
+        <label>Atualizar Lead</label>
+        <locationX>314</locationX>
+        <locationY>1619</locationY>
+        <connector>
             <targetReference>Obter_Tarefa</targetReference>
         </connector>
         <faultConnector>
@@ -368,14 +396,14 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
         <name>Atualizar_Tarefa</name>
         <label>Atualizar Tarefa</label>
         <locationX>50</locationX>
-        <locationY>1835</locationY>
+        <locationY>2051</locationY>
         <faultConnector>
             <targetReference>Criar_log_2</targetReference>
         </faultConnector>
         <inputReference>Obter_Tarefa</inputReference>
     </recordUpdates>
     <start>
-        <locationX>1305</locationX>
+        <locationX>1499</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Flow_habilitado</targetReference>
@@ -404,7 +432,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
         <name>Criar_log_1</name>
         <label>Criar log</label>
         <locationX>842</locationX>
-        <locationY>1511</locationY>
+        <locationY>1727</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
@@ -423,7 +451,7 @@ Flow utilizado para o momento que o agente da fila Chat - Vendas aceitar um aten
         <name>Criar_log_2</name>
         <label>Criar log</label>
         <locationX>314</locationX>
-        <locationY>1943</locationY>
+        <locationY>2159</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Mensagem_de_erro_do_flow</name>
