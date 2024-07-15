@@ -53,6 +53,8 @@ global with sharing class BuscaHotelariaController {
             resultadoLista.add(resultado);
         }
 
+        System.debug('resultadoLista TAMANHO --> ' + resultadoLista.size());
+
         return JSON.serialize(resultadoLista);
     }
 
@@ -68,6 +70,7 @@ global with sharing class BuscaHotelariaController {
                                             WHERE Name like :palavraChaveFormatada AND Ativo__c = true];
 
         System.debug('sinonimosLista --> ' + sinonimosLista);
+        System.debug('sinonimosLista TAMANHO --> ' + sinonimosLista.size());
 
         return sinonimosLista;
 
