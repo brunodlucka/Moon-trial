@@ -2,14 +2,43 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Quantas_vezes_viaja_anualmente__c</fullName>
     <description>17/07/2023 - André Pereira
-Indica quantas vezes o titular da conta costuma viajar por ano. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.</description>
+Indica quantas vezes o titular da conta costuma viajar por ano. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.
+09/07/2024
+Alterado para lista de opções</description>
     <externalId>false</externalId>
     <label>Quantas vezes viaja anualmente?</label>
-    <precision>18</precision>
     <required>false</required>
-    <scale>0</scale>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
-    <type>Number</type>
-    <unique>false</unique>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 vez</fullName>
+                <default>false</default>
+                <label>1 vez</label>
+            </value>
+            <value>
+                <fullName>2 vezes</fullName>
+                <default>false</default>
+                <label>2 vezes</label>
+            </value>
+            <value>
+                <fullName>3 vezes</fullName>
+                <default>false</default>
+                <label>3 vezes</label>
+            </value>
+            <value>
+                <fullName>Entre 4 a 7 vezes</fullName>
+                <default>false</default>
+                <label>Entre 4 a 7 vezes</label>
+            </value>
+            <value>
+                <fullName>Mais de 7 vezes</fullName>
+                <default>false</default>
+                <label>Mais de 7 vezes</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
 </CustomField>
