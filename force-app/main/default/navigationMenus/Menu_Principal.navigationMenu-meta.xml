@@ -38,10 +38,17 @@
                 <type>InternalLink</type>
             </navigationMenuItem>
             <navigationMenuItem>
-                <label>Adicionar Diárias</label>
+                <label>Adicionar Planos</label>
                 <position>1</position>
                 <publiclyAvailable>false</publiclyAvailable>
-                <target>/adicionar-diarias</target>
+                <target>/adicionar-planos</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Upgrade de Plano</label>
+                <position>2</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/upgrade-de-plano</target>
                 <type>InternalLink</type>
             </navigationMenuItem>
         </subMenu>
@@ -60,7 +67,7 @@
                 <type>InternalLink</type>
             </navigationMenuItem>
             <navigationMenuItem>
-                <label>Minhas Faturas</label>
+                <label>Extrato Financeiro</label>
                 <position>1</position>
                 <publiclyAvailable>false</publiclyAvailable>
                 <target>/consultar-faturas</target>
@@ -162,20 +169,12 @@
         <label>Indique e Ganhe</label>
         <position>8</position>
         <publiclyAvailable>false</publiclyAvailable>
-        <target>https://www.viagensmontreal.com/indique-e-ganhe</target>
-        <type>ExternalLink</type>
-    </navigationMenuItem>
-    <navigationMenuItem>
-        <label>Montreal+</label>
-        <position>9</position>
-        <publiclyAvailable>false</publiclyAvailable>
-        <target>https://www.montrealmais.com.br/entrar</target>
-        <targetPreference>OpenExternalLinkInSameTab</targetPreference>
+        <target>https://clube.viagensmontreal.com/indique-e-ganhe-diarias/</target>
         <type>ExternalLink</type>
     </navigationMenuItem>
     <navigationMenuItem>
         <label>FAQ</label>
-        <position>10</position>
+        <position>9</position>
         <publiclyAvailable>false</publiclyAvailable>
         <target>https://www.viagensmontreal.com/perguntas-frequentes</target>
         <type>ExternalLink</type>

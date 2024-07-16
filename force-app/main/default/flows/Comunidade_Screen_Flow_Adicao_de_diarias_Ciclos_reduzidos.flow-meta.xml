@@ -1,8 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
-        <name>acao_ConsultaDeAdimplencia</name>
-        <label>Consulta de adimplência</label>
+        <name>AdicaoDiariasCommunityControllerAction</name>
+        <label>AdicaoDiariasCommunityControllerAction</label>
+        <locationX>512</locationX>
+        <locationY>1430</locationY>
+        <actionName>AdicaoDiariasCommunityController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>decisao_OcorreuFalhaApex</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>ciclosPagamento</name>
+            <value>
+                <elementReference>var_QuantDeCiclosDePagamento</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>contaId</name>
+            <value>
+                <elementReference>obter_Conta.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>pricebookId</name>
+            <value>
+                <elementReference>obter_CatalogoPrecosPadrao.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>produtoId</name>
+            <value>
+                <elementReference>assinaturas_table.firstSelectedRow.Product2Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>quantidadeDiariasContratadas</name>
+            <value>
+                <elementReference>Quantidade_de_diarias_que_serao_adicionadas_input</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>AdicaoDiariasCommunityController</nameSegment>
+        <outputParameters>
+            <assignToReference>HouveFalhaApex</assignToReference>
+            <name>falhou</name>
+        </outputParameters>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Consultar_inadimplencia_action</name>
+        <label>Consultar inadimplência action</label>
         <locationX>693</locationX>
         <locationY>350</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
@@ -18,64 +66,10 @@
             </value>
         </inputParameters>
         <nameSegment>ControleAdimplenciaVindiController</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-        <versionSegment>1</versionSegment>
-    </actionCalls>
-    <actionCalls>
-        <name>acao_ExecutarAdicaoDeDiarias</name>
-        <label>Executar a adição de diárias</label>
-        <locationX>512</locationX>
-        <locationY>1646</locationY>
-        <actionName>AdicaoDiariasCommunityController</actionName>
-        <actionType>apex</actionType>
-        <connector>
-            <targetReference>decisao_OcorreuFalhaNaExecucao</targetReference>
-        </connector>
-        <flowTransactionModel>Automatic</flowTransactionModel>
-        <inputParameters>
-            <name>assinaturaId</name>
-            <value>
-                <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>ciclosPagamento</name>
-            <value>
-                <elementReference>var_QuantDeCiclosDePagamento_tela_ConfiraOsValores</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>contaId</name>
-            <value>
-                <elementReference>obter_Conta.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>cupomId</name>
-            <value>
-                <elementReference>formula_IdCupom</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>pricebookId</name>
-            <value>
-                <elementReference>obter_CatalogoDePrecosPadrao.Id</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>produtoId</name>
-            <value>
-                <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__ProductId__c</elementReference>
-            </value>
-        </inputParameters>
-        <inputParameters>
-            <name>quantidadeDiariasContratadas</name>
-            <value>
-                <elementReference>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>AdicaoDiariasCommunityController</nameSegment>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <outputParameters>
+            <assignToReference>ClienteAdimplente</assignToReference>
+            <name>isAdimplente</name>
+        </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>59.0</apiVersion>
@@ -103,16 +97,9 @@
             <numberValue>3.0</numberValue>
         </value>
     </choices>
-    <constants>
-        <name>cons_QuantidadeMinimaDeDiariasParaPromocao</name>
-        <dataType>Number</dataType>
-        <value>
-            <numberValue>7.0</numberValue>
-        </value>
-    </constants>
     <decisions>
         <name>decisao_ClienteAdimplente</name>
-        <label>Cliente adimplente?</label>
+        <label>Cliente está adimplente?</label>
         <locationX>693</locationX>
         <locationY>458</locationY>
         <defaultConnector>
@@ -120,144 +107,120 @@
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_decisao_ClienteAdimplente</name>
+            <name>sim_ClienteAdimplente</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>acao_ConsultaDeAdimplencia.isAdimplente</leftValueReference>
+                <leftValueReference>ClienteAdimplente</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>obter_OportunidadesEmAnaliseDeCredito</targetReference>
+                <targetReference>obter_OportunidadeEmAberto</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
     <decisions>
-        <name>decisao_HaOportunidadesEmAnaliseDeCredito</name>
-        <label>Há oportunidades em análise de crédito?</label>
-        <locationX>281</locationX>
-        <locationY>674</locationY>
+        <name>decisao_LimiteCreditoSuficiente</name>
+        <label>Limite de crédito suficiente?</label>
+        <locationX>710</locationX>
+        <locationY>1646</locationY>
         <defaultConnector>
-            <targetReference>obter_Assinaturas</targetReference>
+            <targetReference>tela_AdicaoDeDiariasConcluida</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_decisao_HaOportunidadesEmAnaliseDeCredito</name>
+            <name>Sim_LimiteAtingido</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Valor_Total</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>obter_Conta.Limite_Credito_Disponivel__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>obter_Conta.Validade_da_Analise_de_Credito__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Solicitacao_de_analise_de_credito_screen</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_OcorreuFalhaApex</name>
+        <label>Ocorreu falha apex?</label>
+        <locationX>512</locationX>
+        <locationY>1538</locationY>
+        <defaultConnector>
+            <targetReference>decisao_LimiteCreditoSuficiente</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>Sim_OcorreuFalhaNoApex</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>obter_OportunidadesEmAnaliseDeCredito</leftValueReference>
+                <leftValueReference>HouveFalhaApex</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>screenFalhaApex</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_PossuiOportunidadeEmAberto</name>
+        <label>Existe oportunidade em aberto?</label>
+        <locationX>281</locationX>
+        <locationY>674</locationY>
+        <defaultConnector>
+            <targetReference>obter_CatalogoPrecosPadrao</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_PossuiOportunidadeEmAberto</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>obter_OportunidadeEmAberto</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>tela_HaOportunidadesEmAnaliseDeCredito</targetReference>
+                <targetReference>tela_OportunidadeEmAberto</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <decisions>
-        <name>decisao_LimiteDeCreditoSuficiente</name>
-        <label>Limite de crédito suficiente?</label>
-        <locationX>710</locationX>
-        <locationY>1862</locationY>
-        <defaultConnector>
-            <targetReference>tela_OportunidadeDeAdicaoCriada</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>sim_decisao_LimiteDeCreditoSuficiente</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>formula_ValorTotalLiquido</leftValueReference>
-                <operator>LessThanOrEqualTo</operator>
-                <rightValue>
-                    <elementReference>obter_Conta.Limite_Credito_Disponivel__c</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>tela_AssinaturaDeAdicaoCriada</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>decisao_OcorreuFalhaNaExecucao</name>
-        <label>Ocorreu falha na execução?</label>
-        <locationX>512</locationX>
-        <locationY>1754</locationY>
-        <defaultConnector>
-            <targetReference>decisao_LimiteDeCreditoSuficiente</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Não</defaultConnectorLabel>
-        <rules>
-            <name>sim_decisao_OcorreuFalhaNaExecucao</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>acao_ExecutarAdicaoDeDiarias.falhou</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>tela_OcorreuFalhaNaExecucao</targetReference>
-            </connector>
-            <label>Sim</label>
-        </rules>
-    </decisions>
-    <description>11/03/2024 - Léo Araujo
-Adicionada a aplicação automática do desconto da promoção Mês do Consumidor 2024.
+    <description>31/01/2024 - Heitor Bresola
+Alterado o fluxo para permitir que o usuário realize a adição de diárias para qualquer um dos planos Montreal.
 
-06/11/2023 - Léo Araujo
-Adicionada a aplicação automática do desconto da promoção Black Travel 2023.
 
 20/10/2023 - Léo Araujo
 Utilizado na tela de resgate de diárias da jornada de marcação de reservas pela comunidade. Responsável por adicionar diárias à carteira do cliente.</description>
     <environments>Default</environments>
     <formulas>
-        <name>formula_ComunidadeConsultarFaturasURL</name>
-        <dataType>String</dataType>
-        <expression>&quot;/comunidade/s/consultar-faturas&quot;</expression>
-    </formulas>
-    <formulas>
-        <name>formula_CumpriuRequisitosParaPromocao</name>
-        <dataType>Boolean</dataType>
-        <expression>{!tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Product__r.SBQQ__SortOrder__c} &gt;= 3 &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao}</expression>
-    </formulas>
-    <formulas>
-        <name>formula_IdCupom</name>
-        <dataType>String</dataType>
-        <expression>IF(
-	{!formula_CumpriuRequisitosParaPromocao} = true,
-	{!obter_CupomCONSUMIDOR8OFF.Id},
-	&quot;&quot;
-	)</expression>
-    </formulas>
-    <formulas>
-        <name>formula_ValorMensal</name>
+        <name>Valor_Mensal</name>
         <dataType>Currency</dataType>
-        <expression>ROUND({!formula_ValorTotalLiquido}/{!var_QuantDeCiclosDePagamento_tela_ConfiraOsValores}, 2)</expression>
+        <expression>ROUND({!Valor_Total}/{!var_QuantDeCiclosDePagamento}, 2)</expression>
         <scale>2</scale>
     </formulas>
     <formulas>
-        <name>formula_ValorTotalBruto</name>
+        <name>Valor_Total</name>
         <dataType>Currency</dataType>
-        <expression>{!obter_EntradaDoCatalogoDePrecosPadrao.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}</expression>
-        <scale>2</scale>
-    </formulas>
-    <formulas>
-        <name>formula_ValorTotalLiquido</name>
-        <dataType>Currency</dataType>
-        <expression>IF(
-	{!formula_CumpriuRequisitosParaPromocao} = true,
-	{!obter_EntradaDoCatalogoDePrecosPadrao.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} * (1 - {!obter_CupomCONSUMIDOR8OFF.Qntde_desconto__c} / 100),
-	{!obter_EntradaDoCatalogoDePrecosPadrao.UnitPrice} * {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}
-	)</expression>
+        <expression>{!assinaturas_table.firstSelectedRow.UnitPrice} * {!Quantidade_de_diarias_que_serao_adicionadas_input}</expression>
         <scale>2</scale>
     </formulas>
     <interviewLabel>Comunidade - Screen Flow - Adição de diárias - Ciclos reduzidos {!$Flow.CurrentDateTime}</interviewLabel>
@@ -282,50 +245,22 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
     </processMetadataValues>
     <processType>Flow</processType>
     <recordLookups>
-        <name>obter_Assinaturas</name>
-        <label>Obter assinaturas</label>
+        <name>obter_CatalogoPrecosPadrao</name>
+        <label>Obter catálogo de preços padrão</label>
         <locationX>512</locationX>
         <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>tela_SelecioneAssinatura</targetReference>
+            <targetReference>obter_EntradasDoCatalogoDePrecos</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>SBQQ__Account__c</field>
+            <field>IsActive</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>obter_Conta.Id</elementReference>
+                <booleanValue>true</booleanValue>
             </value>
         </filters>
-        <filters>
-            <field>SBQQ__Quantity__c</field>
-            <operator>NotEqualTo</operator>
-            <value>
-                <numberValue>0.0</numberValue>
-            </value>
-        </filters>
-        <filters>
-            <field>Status__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Ativo</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>false</getFirstRecordOnly>
-        <object>SBQQ__Subscription__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>obter_CatalogoDePrecosPadrao</name>
-        <label>Obter catálogo de preços padrão</label>
-        <locationX>512</locationX>
-        <locationY>1106</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>obter_EntradaDoCatalogoDePrecosPadrao</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
         <filters>
             <field>IsStandard</field>
             <operator>EqualTo</operator>
@@ -335,6 +270,8 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Pricebook2</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -344,7 +281,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>acao_ConsultaDeAdimplencia</targetReference>
+            <targetReference>Consultar_inadimplencia_action</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -356,39 +293,23 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Account</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Id_Vindi__c</queriedFields>
+        <queriedFields>Limite_Credito_Disponivel__c</queriedFields>
+        <queriedFields>Validade_da_Analise_de_Credito__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_CupomCONSUMIDOR8OFF</name>
-        <label>Obter cupom CONSUMIDOR8OFF</label>
+        <name>obter_EntradasDoCatalogoDePrecos</name>
+        <label>Obter entradas do catálogo de preços</label>
         <locationX>512</locationX>
-        <locationY>1322</locationY>
+        <locationY>890</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>tela_ConfiraOsValores</targetReference>
+            <targetReference>tela_ListaDePlanos</targetReference>
         </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Name</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>CONSUMIDOR8OFF</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Cupom__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
-        <name>obter_EntradaDoCatalogoDePrecosPadrao</name>
-        <label>Obter entrada do catálogo de preços padrão</label>
-        <locationX>512</locationX>
-        <locationY>1214</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>obter_CupomCONSUMIDOR8OFF</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
+        <filterLogic>NOT 3 AND 1 AND 2</filterLogic>
         <filters>
             <field>IsActive</field>
             <operator>EqualTo</operator>
@@ -397,45 +318,54 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             </value>
         </filters>
         <filters>
-            <field>Product2Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Product__c</elementReference>
-            </value>
-        </filters>
-        <filters>
             <field>Pricebook2Id</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>obter_CatalogoDePrecosPadrao.Id</elementReference>
+                <elementReference>obter_CatalogoPrecosPadrao.Id</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <filters>
+            <field>Name</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>Taxa</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>PricebookEntry</object>
+        <sortField>UnitPrice</sortField>
+        <sortOrder>Asc</sortOrder>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
-        <name>obter_OportunidadesEmAnaliseDeCredito</name>
-        <label>Obter oportunidades em análise de crédito</label>
+        <name>obter_OportunidadeEmAberto</name>
+        <label>Obter oportunidade em aberto</label>
         <locationX>281</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>decisao_HaOportunidadesEmAnaliseDeCredito</targetReference>
+            <targetReference>decisao_PossuiOportunidadeEmAberto</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
-        <filters>
-            <field>StageName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Análise de Crédito</stringValue>
-            </value>
-        </filters>
         <filters>
             <field>AccountId</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>obter_Conta.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Ganho</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Fechado Perdido</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -461,392 +391,21 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>User</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>AccountId</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>tela_AssinaturaDeAdicaoCriada</name>
-        <label>Assinatura de adição criada</label>
-        <locationX>578</locationX>
-        <locationY>1970</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <fields>
-            <name>txt_SolicitacaoFinalizadaComSucesso_tela_AssinaturaDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(68, 68, 68);&quot;&gt;A solicitação foi finalizada com sucesso!&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>image_Checkmark_tela_AssinaturaDeAdicaoCriada</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>/projRes/ui-lbpm-components/reset_password_check.png</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageWidth</name>
-                <value>
-                    <stringValue>256px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_AssinaturaDeAdicaoCriada_tela_AssinaturaDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(68, 68, 68);&quot;&gt;Suas diárias já estão disponíveis para utilização. No próximo faturamento, você será cobrado com os novos valores.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>false</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_ClienteInadimplente</name>
-        <label>Cliente inadimplente</label>
-        <locationX>1106</locationX>
-        <locationY>566</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>txt_ClienteInadimplente_tela_ClienteInadimplente</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;{!formula_ComunidadeConsultarFaturasURL}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;&lt;strong&gt;Clique aqui&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt; para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>false</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_ConfiraOsValores</name>
-        <label>Confira os valores</label>
-        <locationX>512</locationX>
-        <locationY>1430</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>tela_ConfirmeAdicao</targetReference>
-        </connector>
-        <fields>
-            <name>image_MesConsumidor_tela_ConfiraOsValores</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_ConfiraOsValores_tela_ConfiraOsValores</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique em quantas vezes você gostaria que o valor total da adição de diárias seja dividido. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Note que o valor mensal será alterado automaticamente em decorrência da quantidade de parcelas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>tela_ConfiraOsValores_Section1</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>tela_ConfiraOsValores_Section1_Column1</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txt_Plano_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Product__r.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
-                    <name>txt_ValorTotal_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;{!formula_ValorTotalBruto}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <booleanValue>false</booleanValue>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
-                </fields>
-                <fields>
-                    <name>txt_ValorTotalPromocao_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor}&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                    <visibilityRule>
-                        <conditionLogic>and</conditionLogic>
-                        <conditions>
-                            <leftValueReference>formula_CumpriuRequisitosParaPromocao</leftValueReference>
-                            <operator>EqualTo</operator>
-                            <rightValue>
-                                <booleanValue>true</booleanValue>
-                            </rightValue>
-                        </conditions>
-                    </visibilityRule>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>tela_ConfiraOsValores_Section1_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txt_QuantDeDiarias_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias}&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
-                    <name>txt_ValorMensal_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!formula_ValorMensal}&lt;/span&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>tela_ConfiraOsValores_Section1_Column3</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>txt_QuantDeCiclosDePagamento_tela_ConfiraOsValores</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de parcelas:&lt;/strong&gt;&lt;/p&gt;</fieldText>
-                    <fieldType>DisplayText</fieldType>
-                </fields>
-                <fields>
-                    <name>var_QuantDeCiclosDePagamento_tela_ConfiraOsValores</name>
-                    <choiceReferences>escolha_1</choiceReferences>
-                    <choiceReferences>escolha_2</choiceReferences>
-                    <choiceReferences>escolha_3</choiceReferences>
-                    <dataType>Number</dataType>
-                    <defaultSelectedChoiceReference>escolha_3</defaultSelectedChoiceReference>
-                    <fieldType>DropdownBox</fieldType>
-                    <isRequired>true</isRequired>
-                    <scale>0</scale>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_ConfirmeAdicao</name>
-        <label>Confirme a adição</label>
-        <locationX>512</locationX>
-        <locationY>1538</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>acao_ExecutarAdicaoDeDiarias</targetReference>
-        </connector>
-        <fields>
-            <name>image_MesConsumidor_tela_ConfirmeAdicao</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_ConfirmeAdicao_tela_ConfirmeAdicao</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Ao prosseguir, você declara estar ciente das condições e do &lt;/span&gt;&lt;a href=&quot;https://www.montrealguru.guru/regulamentos-promos/&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; color: rgb(235, 32, 55);&quot;&gt;&lt;strong&gt;regulamento&lt;/strong&gt;&lt;/a&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt; da promoção Mês do Consumidor 2024. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Para concluir a soliticação, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_HaOportunidadesEmAnaliseDeCredito</name>
-        <label>Há oportunidades em análise de crédito</label>
-        <locationX>50</locationX>
-        <locationY>782</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>txt_HaOportunidadesEmAnaliseDeCredito_tela_HaOportunidadesEmAnaliseDeCredito</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Identificamos que já existe alguma outra solicitação em análise. Em breve entraremos em contato.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>false</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_IndiqueQuantidadeDeDiarias</name>
-        <label>Indique a quantidade de diárias</label>
-        <locationX>512</locationX>
-        <locationY>998</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <backButtonLabel>Anterior</backButtonLabel>
-        <connector>
-            <targetReference>obter_CatalogoDePrecosPadrao</targetReference>
-        </connector>
-        <fields>
-            <name>image_MesConsumidor_tela_IndiqueQuantidadeDeDiarias</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_IndiqueQuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; Indique abaixo a quantidade de diárias que você deseja adicionar. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>tela_IndiqueQuantidadeDeDiarias_Section1</name>
-            <fieldType>RegionContainer</fieldType>
-            <fields>
-                <name>tela_IndiqueQuantidadeDeDiarias_Section1_Column1</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>tela_IndiqueQuantidadeDeDiarias_Section1_Column2</name>
-                <fieldType>Region</fieldType>
-                <fields>
-                    <name>var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias</name>
-                    <dataType>Number</dataType>
-                    <defaultValue>
-                        <elementReference>tabela_Assinaturas_tela_SelecioneAssinatura.firstSelectedRow.SBQQ__Quantity__c</elementReference>
-                    </defaultValue>
-                    <fieldType>InputField</fieldType>
-                    <isRequired>true</isRequired>
-                    <scale>0</scale>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;Digite a quantidade de diárias desejada.   Deve ser no mínimo &lt;strong&gt;1 &lt;/strong&gt;e no máximo &lt;strong&gt;30&lt;/strong&gt;. &lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</errorMessage>
-                        <formulaExpression>{!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &gt; 0  &amp;&amp; {!var_QuantidadeDeDiarias_tela_IndiqueQuantidadeDeDiarias} &lt; 31</formulaExpression>
-                    </validationRule>
-                </fields>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <fields>
-                <name>tela_IndiqueQuantidadeDeDiarias_Section1_Column3</name>
-                <fieldType>Region</fieldType>
-                <inputParameters>
-                    <name>width</name>
-                    <value>
-                        <stringValue>4</stringValue>
-                    </value>
-                </inputParameters>
-                <isRequired>false</isRequired>
-            </fields>
-            <isRequired>false</isRequired>
-            <regionContainerType>SectionWithoutHeader</regionContainerType>
-        </fields>
-        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>tela_OcorreuFalhaNaExecucao</name>
-        <label>Ocorreu falha na execução</label>
+        <name>screenFalhaApex</name>
+        <label>Falha Apex</label>
         <locationX>314</locationX>
-        <locationY>1862</locationY>
+        <locationY>1646</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <fields>
-            <name>txt_OcorreuFalhaNaExecucao_tela_OcorreuFalhaNaExecucao</name>
+            <name>FalhaApexLabel</name>
             <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Não foi possível concluir sua solicitação. Por favor, tente novamente mais tarde. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;Caso o problema persista, entre em contato nossa central de atendimento, no telefone 0800-610-3311.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
@@ -854,103 +413,202 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>tela_OportunidadeDeAdicaoCriada</name>
-        <label>Oportunidade de adição criada</label>
-        <locationX>842</locationX>
-        <locationY>1970</locationY>
-        <allowBack>true</allowBack>
+        <name>Solicitacao_de_analise_de_credito_screen</name>
+        <label>Solicitação de análise de crédito</label>
+        <locationX>578</locationX>
+        <locationY>1754</locationY>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <fields>
-            <name>txt_SolicitacaoFinalizadaComSucesso_tela_OportunidadeDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(68, 68, 68);&quot;&gt;A solicitação foi finalizada com sucesso!&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <fields>
-            <name>image_Checkmark_tela_OportunidadeDeAdicaoCriada</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>/projRes/ui-lbpm-components/reset_password_check.png</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageWidth</name>
-                <value>
-                    <stringValue>256px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-        </fields>
-        <fields>
-            <name>txt_OportunidadeDeAdicaoCriada_tela_OportunidadeDeAdicaoCriada</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(68, 68, 68);&quot;&gt;A solicitação foi enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>Solicitacao_de_analise_de_credito_label</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px; color: rgb(0, 0, 0);&quot;&gt;Sua solicitação foi concluída com sucesso e enviada para análise de crédito. Entraremos em contato por email assim que a análise for finalizada.&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
     </screens>
     <screens>
-        <name>tela_SelecioneAssinatura</name>
-        <label>Selecione a assinatura</label>
+        <name>tela_AdicaoDeDiariasConcluida</name>
+        <label>Adição de diárias concluída</label>
+        <locationX>842</locationX>
+        <locationY>1754</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Adicao_de_diarias_concluida_label</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 15px; background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.9); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;;&quot;&gt;Sua solicitação foi concluída com &lt;/span&gt;&lt;strong style=&quot;font-size: 15px; background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.9); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;;&quot;&gt;sucesso &lt;/strong&gt;&lt;span style=&quot;font-size: 15px; background-color: rgb(255, 255, 255); color: rgba(0, 0, 0, 0.9); font-family: &amp;quot;Segoe UI VSS (Regular)&amp;quot;, &amp;quot;Segoe UI&amp;quot;, -apple-system, BlinkMacSystemFont, Roboto, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Ubuntu, Arial, sans-serif, &amp;quot;Apple Color Emoji&amp;quot;, &amp;quot;Segoe UI Emoji&amp;quot;, &amp;quot;Segoe UI Symbol&amp;quot;;&quot;&gt;e suas diárias já estão disponíveis para utilização.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_ClienteInadimplente</name>
+        <label>Cliente inadimplente screen</label>
+        <locationX>1106</locationX>
+        <locationY>566</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ClienteInadimplenteLabel</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Não será possível prosseguir com a adição de diárias pois identificamos que há débitos em aberto. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(237, 4, 4); font-size: 14px;&quot;&gt;Clique aqui para visualizar suas faturas.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_ConfimarAdicao</name>
+        <label>Confimar adição</label>
         <locationX>512</locationX>
-        <locationY>890</locationY>
+        <locationY>1322</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <backButtonLabel>Anterior</backButtonLabel>
         <connector>
-            <targetReference>tela_IndiqueQuantidadeDeDiarias</targetReference>
+            <targetReference>AdicaoDiariasCommunityControllerAction</targetReference>
         </connector>
         <fields>
-            <name>image_MesConsumidor_tela_SelecioneAssinatura</name>
-            <extensionName>flowruntime:image</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>imageName</name>
-                <value>
-                    <stringValue>MesConsumidor</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>horizontalAlignment</name>
-                <value>
-                    <stringValue>center</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>imageHeight</name>
-                <value>
-                    <stringValue>200px</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <name>confirmarAlteracaoLabel</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 16px;&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 16px;&quot;&gt;Para concluir sua solicitação, clique em &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68); font-size: 16px;&quot;&gt;Confirmar.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
         </fields>
+        <nextOrFinishButtonLabel>Confirmar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_DadosNovaContratacao</name>
+        <label>Dados nova contratação</label>
+        <locationX>512</locationX>
+        <locationY>1214</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>tela_ConfimarAdicao</targetReference>
+        </connector>
         <fields>
-            <name>txt_SelecioneAssinatura_tela_SelecioneAssinatura</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;﻿&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Durante a promoção, a adição de &lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;7 ou mais diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; para planos de categorias&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;iguais ou superiores ao COMPLETO DUPLO&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; estará com &lt;/span&gt;&lt;strong style=&quot;color: rgb(235, 32, 55); font-size: 14px;&quot;&gt;8% de desconto!&lt;/strong&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px;&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(68, 68, 68); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Selecione abaixo a assinatura para a qual  você deseja adicionar diárias&lt;/span&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;. Depois, clique em AVANÇAR.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>Conferencia</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique em quantas vezes você gostaria que o valor total da adição de diárias seja dividido. &lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Note que o valor mensal será alterado automaticamente em decorrência da quantidade de parcelas.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>tabela_Assinaturas_tela_SelecioneAssinatura</name>
+            <name>tela_DadosNovaContratacao_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_DadosNovaContratacao_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Dados_nova_contratacao_plano_label</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Plano:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!assinaturas_table.firstSelectedRow.Name}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Dados_nova_contratacao_valorTotal_label</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor total:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Valor_Total}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_DadosNovaContratacao_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Dados_nova_contratacao_qtdDiarias_label</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de diárias:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Quantidade_de_diarias_que_serao_adicionadas_input}&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Dados_nova_contratacao_valorMensal_label</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Valor mensal:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;R$ {!Valor_Mensal}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_DadosNovaContratacao_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txt_QuantDeCiclosDePagamento</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de parcelas:&lt;/strong&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>var_QuantDeCiclosDePagamento</name>
+                    <choiceReferences>escolha_1</choiceReferences>
+                    <choiceReferences>escolha_2</choiceReferences>
+                    <choiceReferences>escolha_3</choiceReferences>
+                    <dataType>Number</dataType>
+                    <defaultSelectedChoiceReference>escolha_3</defaultSelectedChoiceReference>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_ListaDePlanos</name>
+        <label>Lista de planos</label>
+        <locationX>512</locationX>
+        <locationY>998</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>tela_QuantidadeDiarias</targetReference>
+        </connector>
+        <fields>
+            <name>Selecao_Plano</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Selecione abaixo o plano para o qual você deseja adicionar diárias. Em seguida, clique em &lt;strong&gt;avançar&lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>assinaturas_table</name>
             <dataTypeMappings>
                 <typeName>T</typeName>
-                <typeValue>SBQQ__Subscription__c</typeValue>
+                <typeValue>PricebookEntry</typeValue>
             </dataTypeMappings>
             <extensionName>flowruntime:datatable</extensionName>
             <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Data Table</stringValue>
+                </value>
+            </inputParameters>
             <inputParameters>
                 <name>selectionMode</name>
                 <value>
@@ -966,7 +624,7 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <inputParameters>
                 <name>tableData</name>
                 <value>
-                    <elementReference>obter_Assinaturas</elementReference>
+                    <elementReference>obter_EntradasDoCatalogoDePrecos</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -978,12 +636,103 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
             <inputParameters>
                 <name>columns</name>
                 <value>
-                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-bc37&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Nº da assinatura&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;SBQQ__ProductName__c&quot;,&quot;guid&quot;:&quot;column-aac2&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Plano&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Nome do produto&quot;,&quot;type&quot;:&quot;customRichText&quot;},{&quot;apiName&quot;:&quot;SBQQ__Quantity__c&quot;,&quot;guid&quot;:&quot;column-f2d1&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Quant. de diárias contratadas&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:2,&quot;label&quot;:&quot;Quantidade&quot;,&quot;type&quot;:&quot;number&quot;},{&quot;apiName&quot;:&quot;DiariasNaoUtilizadas__c&quot;,&quot;guid&quot;:&quot;column-439b&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Quant. de diárias não utilizadas&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:3,&quot;label&quot;:&quot;Diárias Não Utilizadas&quot;,&quot;type&quot;:&quot;number&quot;}]</stringValue>
+                    <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-683c&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Nome do produto&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Nome do produto&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;UnitPrice&quot;,&quot;guid&quot;:&quot;column-fcab&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:true,&quot;customHeaderLabel&quot;:&quot;Valor de uma diária&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Preço de lista&quot;,&quot;type&quot;:&quot;currency&quot;}]</stringValue>
                 </value>
             </inputParameters>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_OportunidadeEmAberto</name>
+        <label>Oportunidade em aberto</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>oportunidade_aberta_label</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px; color: rgb(237, 4, 4);&quot;&gt;Identificamos que já existe alguma outra solicitação em aberto. Em breve entraremos em contato.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>tela_QuantidadeDiarias</name>
+        <label>Quantidade de diárias</label>
+        <locationX>512</locationX>
+        <locationY>1106</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Anterior</backButtonLabel>
+        <connector>
+            <targetReference>tela_DadosNovaContratacao</targetReference>
+        </connector>
+        <fields>
+            <name>tela_QuantidadeDiarias_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>tela_QuantidadeDiarias_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_QuantidadeDiarias_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>txt_IndiqueQuantidadeDeDiarias</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Indique a quantidade de diárias que deseja adicionar:&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <fields>
+                    <name>Quantidade_de_diarias_que_serao_adicionadas_input</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <numberValue>0.0</numberValue>
+                    </defaultValue>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Insira um valor entre 1 e 30.&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!Quantidade_de_diarias_que_serao_adicionadas_input} &gt; 0 &amp;&amp; {!Quantidade_de_diarias_que_serao_adicionadas_input} &lt; 31</formulaExpression>
+                    </validationRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>tela_QuantidadeDiarias_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
         </fields>
         <nextOrFinishButtonLabel>Avançar</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -997,9 +746,25 @@ Utilizado na tela de resgate de diárias da jornada de marcação de reservas pe
         </connector>
     </start>
     <status>Active</status>
-    <textTemplates>
-        <name>richtxt_ValorTotalDaAdicaoPromocaoMesConsumidor</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>&lt;p&gt;De &lt;s&gt;{!formula_ValorTotalBruto}&lt;/s&gt; por {!formula_ValorTotalLiquido}&lt;/p&gt;</text>
-    </textTemplates>
+    <variables>
+        <name>assinaturasId</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>ClienteAdimplente</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>HouveFalhaApex</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
 </Flow>

@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>labelBotaoEncerrarChatComNPS</fullName>
-        <categories>Sessão do Messaging</categories>
+        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedes</fullName>
+        <categories>Omnibees</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Label do botão customizado de encerrar chat da Sessão do Msg</shortDescription>
-        <value>Encerrar chat com pesquisa NPS</value>
+        <shortDescription>Texto informativo para guiar o cliente a realizar a alteração dos hóspedes</shortDescription>
+        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; no topo da página e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva.</value>
+    </labels>
+    <labels>
+        <fullName>telaDeResgateDiariasTitulo</fullName>
+        <categories>Omnibees</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
+        <value>Confira os dados da hospedagem</value>
     </labels>
 </CustomLabels>
