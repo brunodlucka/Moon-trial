@@ -196,6 +196,16 @@
                         <valueListItems>
                             <value>Delete</value>
                         </valueListItems>
+                        <valueListItems>
+                            <value>Case.BonificacaoDeDiarias</value>
+                            <visibilityRule>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto__r.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Bonificação de Diárias</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
                     </valueList>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
