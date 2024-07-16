@@ -1,60 +1,45 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AprovarCotacaoBonificacaoUseCase</members>
-		<members>AprovarCotacaoBonificacaoUseCaseTest</members>
-		<members>SBQQQuoteTriggerHandler</members>
-		<members>SubscriptionRepository</members>
-		<members>SubscriptionRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Case.ProcessoDeAprovacaoDeBonificacao</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>Account.FaseExpansao__c</members>
-		<members>Case.BonificacaoDeDiariasAprovada__c</members>
-		<members>Case.MotivoDaBonificacao__c</members>
-		<members>Case.NumeroDeCiclos__c</members>
-		<members>Case.QuantidadeDeDiariasBonificadas__c</members>
-		<members>Case.VigenciaBonificacao__c</members>
-		<members>SBQQ__Subscription__c.AssinaturaBonificada__c</members>
+		<members>Account.Data_de_aniversario_do_casamento__c</members>
+		<members>Account.Estado_civil__c</members>
+		<members>Account.Faixa_de_renda__c</members>
+		<members>Account.Informacoes_complemt_desatualizadas__c</members>
+		<members>Account.Informe_o_genero__c</members>
+		<members>Account.Possui_filhos__c</members>
+		<members>Account.Qual_o_mes_que_voce_mais_viaja__c</members>
+		<members>Account.Quantas_vezes_viaja_anualmente__c</members>
+		<members>Account.Sexo__c</members>
+		<members>Profissoes__mdt.Profissao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>unfiled$public/EmailParaAprovarBonificacao</members>
-		<name>EmailTemplate</name>
+		<members>Profissoes.Admin</members>
+		<members>Profissoes.CEO</members>
+		<name>CustomMetadata</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
+		<members>Profissoes__mdt</members>
+		<name>CustomObject</name>
 	</types>
 	<types>
-		<members>CasoFlowBonificacaoDeDiarias</members>
-		<members>Caso_Congelamento_de_Contrato</members>
-		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
-		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
-		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
-		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
-		<members>CotacaoSubflowCriarCotacaoBonificacao</members>
-		<members>InscricaoSubflowAtualizarInscricaoPorBonificacao</members>
-		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
-		<members>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</members>
-		<members>OportunidadeSubflowCriarOportunidadeDeBonificacao</members>
+		<members>ContaInformacoesComplementares</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Case.BonificacaoDeDiarias</members>
-		<name>QuickAction</name>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
+		<name>Layout</name>
 	</types>
 	<types>
-		<members>Case</members>
-		<name>Workflow</name>
+		<members>Comunidade</members>
+		<name>Network</name>
 	</types>
 	<types>
-		<members>Case.BonificacaoDeDiariasAprovada</members>
-		<name>WorkflowFieldUpdate</name>
+		<members>Comunidade1</members>
+		<name>SiteDotCom</name>
 	</types>
 	<version>60.0</version>
 </Package>
