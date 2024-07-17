@@ -32,6 +32,7 @@
 	</types>
 	<types>
 		<members>CasoFlowBonificacaoDeDiarias</members>
+		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
 		<members>Caso_Congelamento_de_Contrato</members>
 		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
 		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
