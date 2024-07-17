@@ -1,51 +1,48 @@
 @RestResource (urlMapping = '/buscaHotelaria/*')
-
 global with sharing class BuscaHotelariaController {
+
+    public static Integer limite = Integer.valueof(ParametrosHotelaria__mdt.getInstance('BuscaHotelariaAPI').LimiteDeRegistros__c);
 
     @HttpGet
     global static void obterRegistros() {
 
-        String resultado;
-        Blob resultadoErro;
-
         RestRequest request = RestContext.request;
-        System.debug('Request URI --> ' + request.requestURI);
-        String palavraChave = request.params.get('searchText');
-        System.debug('palavraChave --> ' + palavraChave);
+        String palavraChave = StringUtils.removerCaracterEspecial(request.params.get('searchText'));
 
-        if (palavraChave == null || palavraChave.length() < 3) {
-
-            RestResponse response = RestContext.response;
-            response.statusCode = 400;
-            response.addHeader('Content-Type', 'application/json');
-            response.responseBody = (palavraChave == null || String.isBlank(palavraChave)) ? obterMensagemErro('nulo') : obterMensagemErro('minimoCaracteres');
-
+        if (palavraChave == null || palavraChave.length() < 2) {
+            Blob bodyRetorno = (palavraChave == null || String.isBlank(palavraChave)) ? obterMensagemErro('nulo') : obterMensagemErro('minimoCaracteres');
+            RestResponse response = obterRestResponse(400,bodyRetorno);
         }else{
 
             List<Sinonimo__c> informacoesHotelaria = obterInformacoesHotelaria(palavraChave);
 
             if(informacoesHotelaria.size() > 0){
-
-                resultado = construirResultado(informacoesHotelaria);
-                RestResponse response = RestContext.response;
-                response.statusCode = 200;
-                response.addHeader('Content-Type', 'application/json');
-                response.responseBody = Blob.valueOf(resultado);
-
+                RestResponse response = obterRestResponse(200,Blob.valueOf(construirResultado(informacoesHotelaria)));
             }else{
-                RestResponse response = RestContext.response;
-                response.statusCode = 404;
-                response.addHeader('Content-Type', 'application/json');
-                response.responseBody = obterMensagemErro('naoEncontrado');
+                RestResponse response = obterRestResponse(404,obterMensagemErro('naoEncontrado'));
             }
 
         }
 
     }
 
+    private static RestResponse obterRestResponse(Integer codigoRetorno, Blob bodyRetorno){
+        RestResponse response = RestContext.response;
+        response.statusCode = codigoRetorno;
+        response.addHeader('Content-Type', 'application/json');
+        response.responseBody = bodyRetorno;
+        return response;
+    }
+
     private static String construirResultado(List<Sinonimo__c> informacoesHotelaria){
 
         Map<String, List<ResultadoHotelaria>> agrupadoPorTipoDeRegistro = new Map<String, List<ResultadoHotelaria>>();
+        Map<String,Boolean> atingiuLimite = new Map<String,Boolean>();
+
+        atingiuLimite.put('Hoteis',false);
+        atingiuLimite.put('Cidades',false);
+        atingiuLimite.put('Estados',false);
+        atingiuLimite.put('Paises',false);
 
         agrupadoPorTipoDeRegistro.put('Hoteis',null);
         agrupadoPorTipoDeRegistro.put('Cidades',null);
@@ -67,29 +64,54 @@ global with sharing class BuscaHotelariaController {
 
                 agrupadoPorTipoDeRegistro.put(tipoDeRegistro, resultadoLista);
             }else{
-                agrupadoPorTipoDeRegistro.get(tipoDeRegistro).add(resultado);
+                if(agrupadoPorTipoDeRegistro.get(tipoDeRegistro).size() == limite){
+                    if(!atingiuLimite.get(tipoDeRegistro)) atingiuLimite.put(tipoDeRegistro,true);
+                }else {
+                    agrupadoPorTipoDeRegistro.get(tipoDeRegistro).add(resultado);
+                }
+                
             }
             
         }
 
+        for (String tipo : atingiuLimite.keySet()) {
+            if(atingiuLimite.get(tipo)){
+                List<ResultadoHotelaria> listaFormatada = formatarResultadoAtingiuLimite(tipo, agrupadoPorTipoDeRegistro.get(tipo));
+                agrupadoPorTipoDeRegistro.put(tipo,listaFormatada);
+            }
+        }
+
         return JSON.serialize(agrupadoPorTipoDeRegistro);
+    }
+
+    private static List<ResultadoHotelaria> formatarResultadoAtingiuLimite(String tipo, List<ResultadoHotelaria> listaResultadoHotelaria){
+
+        List<ResultadoHotelaria> listaAtualizada = new List<ResultadoHotelaria>();
+        ResultadoHotelaria resultadoAtualizado = new ResultadoHotelaria();
+        String idsConcatenados = '';
+        String nome = String.format('Foram encontrados {0} {1} ou mais!', new List<String> { String.valueOf(limite), tipo.ToLowerCase()});
+
+        for(ResultadoHotelaria resultado : listaResultadoHotelaria){
+            idsConcatenados += resultado.id + ',';
+        }
+        resultadoAtualizado.nome = nome;
+        resultadoAtualizado.id = idsConcatenados.substringBeforeLast(',');
+        listaAtualizada.add(resultadoAtualizado);
+
+        return listaAtualizada;
     }
 
     private static List<Sinonimo__c> obterInformacoesHotelaria(String palavraChave){
 
         String palavraChaveFormatada = '%' + palavraChave + '%';
 
-        System.debug('palavraChaveFormatada --> ' + palavraChaveFormatada);
-
         List<Sinonimo__c> sinonimosLista = [SELECT Id, Name, Administracao_Hotelaria__c, Administracao_Hotelaria__r.Hotel_Omnibees__c, 
                                                    Administracao_Hotelaria__r.Cidade_Omnibees__c, Administracao_Hotelaria__r.RecordType.DeveloperName, 
                                                    Administracao_Hotelaria__r.Estado_Omnibees__c 
                                             FROM Sinonimo__c 
-                                            WHERE Name like :palavraChaveFormatada AND Ativo__c = true 
+                                            WHERE NomeNormalizado__c like :palavraChaveFormatada AND Ativo__c = true 
+                                                   AND Administracao_Hotelaria__r.Ativo__c = true 
                                             ORDER BY Administracao_Hotelaria__r.RecordType.DeveloperName, Name];
-
-        System.debug('sinonimosLista --> ' + sinonimosLista);
-        System.debug('sinonimosLista TAMANHO --> ' + sinonimosLista.size());
 
         return sinonimosLista;
 
@@ -127,7 +149,7 @@ global with sharing class BuscaHotelariaController {
                 mensagem = '{"error": "O parâmetro não pode ser nulo!"}';
             }
             when 'minimoCaracteres' {
-                mensagem = '{"error": "O minimo de caracteres esperado para o parâmetro é 3!"}';
+                mensagem = '{"error": "O minimo de caracteres esperado para o parâmetro é 2!"}';
             }
             when 'naoEncontrado' {
                 mensagem = '{"error": "Nenhum registro foi encontrado para os parâmetros informados!"}';
