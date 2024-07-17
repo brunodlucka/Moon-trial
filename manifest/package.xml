@@ -7,6 +7,7 @@
 	</types>
 	<types>
 		<members>ParametrosHotelaria__mdt.LimiteDeRegistros__c</members>
+		<members>Sinonimo__c.NomeNormalizado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
