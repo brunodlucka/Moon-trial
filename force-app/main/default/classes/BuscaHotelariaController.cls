@@ -110,8 +110,11 @@ global with sharing class BuscaHotelariaController {
                                                    Administracao_Hotelaria__r.Estado_Omnibees__c 
                                             FROM Sinonimo__c 
                                             WHERE NomeNormalizado__c like :palavraChaveFormatada AND Ativo__c = true 
-                                                   AND Administracao_Hotelaria__r.Ativo__c = true 
-                                            ORDER BY Administracao_Hotelaria__r.RecordType.DeveloperName, Name];
+                                                AND Administracao_Hotelaria__r.Ativo__c = true 
+                                                   ORDER BY Administracao_Hotelaria__r.RecordType.DeveloperName, 
+                                                            Administracao_Hotelaria__r.MontrealIndica__c DESC, 
+                                                            Administracao_Hotelaria__r.HotelDestaque__c DESC, 
+                                                            Name ASC];
 
         return sinonimosLista;
 
