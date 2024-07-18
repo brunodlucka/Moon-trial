@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BuscaHotelariaController</members>
-		<members>BuscaHotelariaControllerTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>ParametrosHotelaria__mdt.LimiteDeRegistros__c</members>
-		<members>Sinonimo__c.NomeNormalizado__c</members>
+		<members>Administracao_Hotelaria__c.Geolocalizacao__c</members>
 		<name>CustomField</name>
-	</types>
-	<types>
-		<members>ParametrosHotelaria.BuscaHotelariaAPI</members>
-		<name>CustomMetadata</name>
-	</types>
-	<types>
-		<members>ParametrosHotelaria__mdt</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>ParametrosHotelaria__mdt-Parâmetro Hotelaria Layout</members>
-		<name>Layout</name>
 	</types>
 	<version>60.0</version>
 </Package>

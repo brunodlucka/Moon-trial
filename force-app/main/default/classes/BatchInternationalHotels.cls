@@ -215,6 +215,8 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
             administracaoHotelaria.Endereco_do_hotel_Omnibees__c  = propriedade.obterEnderecoHotel();
             administracaoHotelaria.CEP_hotel_Omnibees__c          = propriedade.obterCEPDoHotel();
             administracaoHotelaria.RecordTypeId                   = AdministracaoHotelariaTipoDeRegistro.HOTEIS;
+            administracaoHotelaria.Geolocalizacao__Longitude__s   = Decimal.valueOf(propriedade.obterLongitude());
+            administracaoHotelaria.Geolocalizacao__Latitude__s    = Decimal.valueOf(propriedade.obterLatitude());
 
             List<PesquisarHoteisCalloutOmnibees.ContactNumbers> listaContatos = propriedade.obterContatos();
             
@@ -263,6 +265,8 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
         Integer obterCodigoDoEstado();
         String obterNomeDoPais();
         Integer obterCodigoDoPais();
+        String obterLatitude();
+        String obterLongitude();
 
         List<PesquisarHoteisCalloutOmnibees.ContactNumbers> obterContatos();
     }
