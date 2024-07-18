@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Account.Data_de_aniversario_do_casamento__c</members>
-		<members>Account.Estado_civil__c</members>
-		<members>Account.Faixa_de_renda__c</members>
-		<members>Account.Informacoes_complemt_desatualizadas__c</members>
-		<members>Account.Informe_o_genero__c</members>
-		<members>Account.Possui_filhos__c</members>
-		<members>Account.Qual_o_mes_que_voce_mais_viaja__c</members>
-		<members>Account.Quantas_vezes_viaja_anualmente__c</members>
-		<members>Account.Sexo__c</members>
-		<members>Profissoes__mdt.Profissao__c</members>
+		<members>Account.DataAniversarioCasamento__c</members>
+		<members>Account.EstadoCivil__c</members>
+		<members>Account.FaixaDeRenda__c</members>
+		<members>Account.Genero__c</members>
+		<members>Account.InformeGenero__c</members>
+		<members>Account.PossuiFilhos__c</members>
+		<members>Account.ProfissaoCliente__c</members>
+		<members>Account.QualMesVoceMaisViaja__c</members>
+		<members>Account.QuantasVezesViajaAnualmente__c</members>
+		<members>Account.QuantosFilhos__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>

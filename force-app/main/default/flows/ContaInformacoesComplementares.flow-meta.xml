@@ -539,7 +539,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Estado_civil__c</picklistField>
+        <picklistField>EstadoCivil__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
@@ -547,7 +547,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Faixa_de_renda__c</picklistField>
+        <picklistField>FaixaDeRenda__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
@@ -555,7 +555,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Sexo__c</picklistField>
+        <picklistField>Genero__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
@@ -563,7 +563,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Possui_filhos__c</picklistField>
+        <picklistField>PossuiFilhos__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
@@ -579,7 +579,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Quantas_vezes_viaja_anualmente__c</picklistField>
+        <picklistField>QuantasVezesViajaAnualmente__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <dynamicChoiceSets>
@@ -603,69 +603,69 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Picklist</dataType>
         <displayField xsi:nil="true"/>
         <object xsi:nil="true"/>
-        <picklistField>Quantos_filhos__c</picklistField>
+        <picklistField>QuantosFilhos__c</picklistField>
         <picklistObject>Account</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
         <name>formulaMesAbril</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES({!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c}, &quot;Abril&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Abril&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesAgosto</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES({!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c}, &quot;Agosto&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Agosto&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesDezembro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Dezembro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Dezembro&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesFevereiro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Fevereiro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Fevereiro&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesJaneiro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Janeiro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Janeiro&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesJulho</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Julho&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Julho&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesJunho</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Junho&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Junho&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesMaio</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Maio&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Maio&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesMarco</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Março&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Março&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesNovembro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Novembro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Novembro&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesOutubro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Outubro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Outubro&quot;)</expression>
     </formulas>
     <formulas>
         <name>formulaMesSetembro</name>
         <dataType>Boolean</dataType>
-        <expression>INCLUDES( {!Obter_Conta.Qual_o_mes_que_voce_mais_viaja__c} , &quot;Setembro&quot;)</expression>
+        <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Setembro&quot;)</expression>
     </formulas>
     <interviewLabel>Conta - Informações Complementares {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Conta - Informações Complementares</label>
@@ -753,25 +753,31 @@ Criado para registro de informações complementares no console e na comunidade.
             </value>
         </filters>
         <inputAssignments>
-            <field>Data_de_aniversario_do_casamento__c</field>
+            <field>DataAniversarioCasamento__c</field>
             <value>
                 <elementReference>fDataAniversarioCasamento</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Estado_civil__c</field>
+            <field>EstadoCivil__c</field>
             <value>
                 <elementReference>fEstadoCivil</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Faixa_de_renda__c</field>
+            <field>FaixaDeRenda__c</field>
             <value>
                 <elementReference>fFaixaRenda</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Informe_o_genero__c</field>
+            <field>Genero__c</field>
+            <value>
+                <elementReference>fGenero</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>InformeGenero__c</field>
             <value>
                 <elementReference>fInformeGenero</elementReference>
             </value>
@@ -783,7 +789,7 @@ Criado para registro de informações complementares no console e na comunidade.
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Possui_filhos__c</field>
+            <field>PossuiFilhos__c</field>
             <value>
                 <elementReference>fPossuiFilhos</elementReference>
             </value>
@@ -795,13 +801,13 @@ Criado para registro de informações complementares no console e na comunidade.
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Profissao__c</field>
+            <field>ProfissaoCliente__c</field>
             <value>
                 <elementReference>lpProfissao.selectedChoiceValues</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Qual_o_mes_que_voce_mais_viaja__c</field>
+            <field>QualMesVoceMaisViaja__c</field>
             <value>
                 <elementReference>varListaMesesSelecionadosString</elementReference>
             </value>
@@ -819,21 +825,15 @@ Criado para registro de informações complementares no console e na comunidade.
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Quantas_vezes_viaja_anualmente__c</field>
+            <field>QuantasVezesViajaAnualmente__c</field>
             <value>
                 <elementReference>fQuantasVezesViajaAnualmente</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Quantos_filhos__c</field>
+            <field>QuantosFilhos__c</field>
             <value>
                 <elementReference>fQuantosFilhos</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>Sexo__c</field>
-            <value>
-                <elementReference>fGenero</elementReference>
             </value>
         </inputAssignments>
         <object>Account</object>
@@ -982,7 +982,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaGeneros</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Sexo__c</elementReference>
+                        <elementReference>Obter_Conta.Genero__c</elementReference>
                     </defaultValue>
                     <fieldText>Gênero</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -993,7 +993,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <name>fInformeGenero</name>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Informe_o_genero__c</elementReference>
+                        <elementReference>Obter_Conta.InformeGenero__c</elementReference>
                     </defaultValue>
                     <fieldText>Informe o gênero</fieldText>
                     <fieldType>InputField</fieldType>
@@ -1018,7 +1018,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <name>lpProfissao</name>
                     <choiceReferences>choiceMdProfissoes</choiceReferences>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Profissao__c</elementReference>
+                        <elementReference>Obter_Conta.ProfissaoCliente__c</elementReference>
                     </defaultValue>
                     <extensionName>flowruntime:choiceLookup</extensionName>
                     <fieldText>Profissão</fieldText>
@@ -1032,7 +1032,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaFaixaRenda</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Faixa_de_renda__c</elementReference>
+                        <elementReference>Obter_Conta.FaixaDeRenda__c</elementReference>
                     </defaultValue>
                     <fieldText>Faixa de renda</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1044,7 +1044,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaEstadoCivil</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Estado_civil__c</elementReference>
+                        <elementReference>Obter_Conta.EstadoCivil__c</elementReference>
                     </defaultValue>
                     <fieldText>Estado civil</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1055,7 +1055,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <name>fDataAniversarioCasamento</name>
                     <dataType>Date</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Data_de_aniversario_do_casamento__c</elementReference>
+                        <elementReference>Obter_Conta.DataAniversarioCasamento__c</elementReference>
                     </defaultValue>
                     <fieldText>Data de aniversário do casamento</fieldText>
                     <fieldType>InputField</fieldType>
@@ -1112,7 +1112,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaQtsVezesViaja</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Quantas_vezes_viaja_anualmente__c</elementReference>
+                        <elementReference>Obter_Conta.QuantasVezesViajaAnualmente__c</elementReference>
                     </defaultValue>
                     <fieldText>Quantas vezes viaja anualmente?</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1136,7 +1136,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaPossuiFilhos</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Possui_filhos__c</elementReference>
+                        <elementReference>Obter_Conta.PossuiFilhos__c</elementReference>
                     </defaultValue>
                     <fieldText>Possui filhos entre 0 e 16 anos?</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1148,7 +1148,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <choiceReferences>listaQuantosFilhos</choiceReferences>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Obter_Conta.Quantos_filhos__c</elementReference>
+                        <elementReference>Obter_Conta.QuantosFilhos__c</elementReference>
                     </defaultValue>
                     <fieldText>Quantos filhos?</fieldText>
                     <fieldType>DropdownBox</fieldType>
