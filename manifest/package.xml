@@ -8,6 +8,7 @@
 	<types>
 		<members>ParametrosHotelaria__mdt.LimiteDeRegistros__c</members>
 		<members>Sinonimo__c.NomeNormalizado__c</members>
+		<members>Administracao_Hotelaria__c.MontrealIndica__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
@@ -20,6 +21,9 @@
 	</types>
 	<types>
 		<members>ParametrosHotelaria__mdt-Parâmetro Hotelaria Layout</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
 		<name>Layout</name>
 	</types>
 	<version>60.0</version>
