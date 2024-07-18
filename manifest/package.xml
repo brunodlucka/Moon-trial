@@ -11,5 +11,11 @@
 		<members>Administracao_Hotelaria__c.Geolocalizacao__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<name>Layout</name>
+	</types>	
 	<version>60.0</version>
 </Package>
