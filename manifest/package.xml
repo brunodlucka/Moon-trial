@@ -1,21 +1,46 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchInternationalHotels</members>
-		<members>BatchInternationalHotelsTest</members>
-		<members>PesquisarHoteisCalloutOmnibees</members>
-		<members>PesquisarHoteisCalloutOmnibeesTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.Geolocalizacao__c</members>
+		<members>Account.DataAniversarioCasamento__c</members>
+		<members>Account.EstadoCivil__c</members>
+		<members>Account.FaixaDeRenda__c</members>
+		<members>Account.Genero__c</members>
+		<members>Account.InformeGenero__c</members>
+		<members>Account.PossuiFilhos__c</members>
+		<members>Account.ProfissaoCliente__c</members>
+		<members>Account.QualMesVoceMaisViaja__c</members>
+		<members>Account.QuantasVezesViajaAnualmente__c</members>
+		<members>Account.QuantosFilhos__c</members>
+		<members>Profissoes__mdt.Profissao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<members>Profissoes.Admin</members>
+		<members>Profissoes.CEO</members>
+		<name>CustomMetadata</name>
+	</types>
+	<types>
+		<members>Profissoes__mdt</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>ContaInformacoesComplementares</members>
+		<name>Flow</name>
+	</types>
+	<types>
+		<members>Account-Layout de página - Conta - Administrador</members>
+		<members>Account-Layout de página - Conta - Padrão</members>
+		<members>Account-Layout de página - Conta - Parceiro</members>
+		<members>Account-Layout de página - Conta - Titular</members>
 		<name>Layout</name>
-	</types>	
+	</types>
+	<types>
+		<members>Comunidade</members>
+		<name>Network</name>
+	</types>
+	<types>
+		<members>Comunidade1</members>
+		<name>SiteDotCom</name>
+	</types>
 	<version>60.0</version>
 </Package>
