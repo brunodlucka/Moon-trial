@@ -11,6 +11,7 @@
 		<members>Account.QualMesVoceMaisViaja__c</members>
 		<members>Account.QuantasVezesViajaAnualmente__c</members>
 		<members>Account.QuantosFilhos__c</members>
+		<members>Profissoes__mdt.Profissao__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
