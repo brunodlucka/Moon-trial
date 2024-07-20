@@ -8,6 +8,10 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
+		<members>Logo_Principal</members>
+		<name>ContentAsset</name>
+	</types>
+	<types>
 		<members>Pasta_de_Logos/FooterMontrealPadrao</members>
 		<members>Pasta_de_Logos/HeaderMontrealAgenciaDeViagem</members>
 		<members>Pasta_de_Logos/HeaderMontrealClubeDeHospedagem</members>
