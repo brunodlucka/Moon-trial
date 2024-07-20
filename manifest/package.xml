@@ -8,13 +8,13 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
-		<members>Pasta_de_Logos/FooterMontrealPadrao.png</members>
-		<members>Pasta_de_Logos/HeaderMontrealAgenciaDeViagem.png</members>
-		<members>Pasta_de_Logos/HeaderMontrealClubeDeHospedagem.png</members>
-		<members>Pasta_de_Logos/HeaderMontrealPadrao.png</members>
-		<members>Pasta_de_Logos/HeaderMontrealPremioIndiqueGanhe.png</members>
-		<members>Pasta_de_Logos/LogoMontrealPadrao.png</members>
-		<members>Pasta_de_Logos/LogoMontrealPadraoSmall.png</members>
+		<members>Pasta_de_Logos/FooterMontrealPadrao</members>
+		<members>Pasta_de_Logos/HeaderMontrealAgenciaDeViagem</members>
+		<members>Pasta_de_Logos/HeaderMontrealClubeDeHospedagem</members>
+		<members>Pasta_de_Logos/HeaderMontrealPadrao</members>
+		<members>Pasta_de_Logos/HeaderMontrealPremioIndiqueGanhe</members>
+		<members>Pasta_de_Logos/LogoMontrealPadrao</members>
+		<members>Pasta_de_Logos/LogoMontrealPadraoSmall</members>
 		<name>Document</name>
 	</types>
 	<types>
