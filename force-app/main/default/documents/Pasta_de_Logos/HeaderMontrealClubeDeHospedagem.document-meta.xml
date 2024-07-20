@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>19/07/2024 - Leonardo Barão
+
+Header padrão utilizado para clube de hospedagem da Montreal</description>
+    <internalUseOnly>false</internalUseOnly>
+    <name>HeaderMontrealClubeDeHospedagem</name>
+    <public>true</public>
+</Document>

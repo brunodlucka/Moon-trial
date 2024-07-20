@@ -77,7 +77,7 @@
         <table class="fs-12 fonte-tipo">
             <tr></tr>
             <tr>
-                <td rowspan="6"><apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontalSemBorda}" width="160" height="60"/></td>
+                <td rowspan="6"><apex:image id="logoMontreal" value="{!$Resource.LogoMontrealRebranding}" height="60"/></td>
                 <td class="alinhar-esquerda pl-220"><b>Data da consulta:</b> &nbsp; <apex:outputText value="{!hoje}"/></td>
             </tr>
             <tr>
