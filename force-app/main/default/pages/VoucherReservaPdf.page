@@ -165,7 +165,7 @@
                         {!$Label.txtTituloConfiraDadosDaReserva}
                     </td>
                     <td class="alinhar-direita w-20" rowspan="3">
-                        <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontalSemBorda}" width="160" height="60"/>
+                        <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealRebranding}" height="60"/>
                     </td>
                 </tr>
 

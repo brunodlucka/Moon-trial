@@ -10,16 +10,16 @@
     <description>Modelo Indique e ganhe</description>
     <footer>
         <backgroundColor>#FFFFFF</backgroundColor>
-        <height>100</height>
-        <horizontalAlignment>Left</horizontalAlignment>
-        <logo>Pasta_de_Logos/Rodape_2.png</logo>
-        <verticalAlignment>Top</verticalAlignment>
+        <height>0</height>
+        <horizontalAlignment>Center</horizontalAlignment>
+        <logo>Pasta_de_Logos/FooterMontrealPadrao.png</logo>
+        <verticalAlignment>Middle</verticalAlignment>
     </footer>
     <header>
         <backgroundColor>#FFFFFF</backgroundColor>
         <height>0</height>
         <horizontalAlignment>Center</horizontalAlignment>
-        <logo>Pasta_de_Logos/Indique_e_ganhe.png</logo>
+        <logo>Pasta_de_Logos/HeaderMontrealPremioIndiqueGanhe.png</logo>
         <verticalAlignment>Middle</verticalAlignment>
     </header>
     <middleLine>
