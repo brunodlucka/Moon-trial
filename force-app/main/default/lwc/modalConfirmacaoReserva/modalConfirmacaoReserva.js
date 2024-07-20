@@ -3,7 +3,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import { getRecord } from 'lightning/uiRecordApi';
 import campoProtocolo from '@salesforce/schema/Case.Protocolo__c';
 
-import LogoMontrealHorizontalSemBorda from '@salesforce/resourceUrl/LogoMontrealHorizontalSemBorda';
+import LogoMontrealHorizontalSemBorda from '@salesforce/resourceUrl/LogoMontrealClube';
 import GreenCheck from '@salesforce/resourceUrl/GreenCheck';
 import IconePessoa from '@salesforce/resourceUrl/IconePessoa';
 import IconeCalendario from '@salesforce/resourceUrl/IconeCalendario';

@@ -8,7 +8,9 @@
 		<name>ApexPage</name>
 	</types>
 	<types>
+		<members>LogoMontrealClube</members>
 		<members>Logo_Principal</members>
+		<members>Sales600x120</members>
 		<name>ContentAsset</name>
 	</types>
 	<types>
@@ -30,6 +32,10 @@
 		<name>Letterhead</name>
 	</types>
 	<types>
+		<members>modalConfirmacaoReserva</members>
+		<name>LightningComponentBundle</name>
+	</types>
+	<types>
 		<members>Comunidade</members>
 		<members>Página de Aceite Contratual</members>
 		<members>Página de Listagem de Hotéis</members>
@@ -46,6 +52,7 @@
 		<members>BannerIndiqueGanhe</members>
 		<members>BotAvatarImage</members>
 		<members>HeaderAvatarImage</members>
+		<members>LogoMontrealClube</members>
 		<members>LogoMontrealRebranding</members>
 		<members>MontrealFavicon</members>
 		<name>StaticResource</name>
