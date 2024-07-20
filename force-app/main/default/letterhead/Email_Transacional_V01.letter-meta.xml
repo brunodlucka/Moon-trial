@@ -12,14 +12,14 @@
         <backgroundColor>#FFFFFF</backgroundColor>
         <height>0</height>
         <horizontalAlignment>Center</horizontalAlignment>
-        <logo>Pasta_de_Logos/Rodape_2.png</logo>
+        <logo>Pasta_de_Logos/FooterMontrealPadrao.png</logo>
         <verticalAlignment>Middle</verticalAlignment>
     </footer>
     <header>
-        <backgroundColor>#ea0a2c</backgroundColor>
+        <backgroundColor>#FFFFFF</backgroundColor>
         <height>0</height>
         <horizontalAlignment>Center</horizontalAlignment>
-        <logo>Pasta_de_Logos/Logo_Montreal_Branco.png</logo>
+        <logo>Pasta_de_Logos/HeaderMontrealPadrao.png</logo>
         <verticalAlignment>Middle</verticalAlignment>
     </header>
     <middleLine>

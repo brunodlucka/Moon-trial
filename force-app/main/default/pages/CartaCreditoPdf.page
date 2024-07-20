@@ -1,5 +1,5 @@
 <apex:page controller="CartaCreditoPdfController" rendered="{!renderizar}" renderAs="pdf">
-  <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealHorizontal}" width="160" height="90"/>
+  <apex:image id="logoMontreal" value="{!$Resource.LogoMontrealRebranding}" height="80"/>
   <br/><br/>
   <apex:form >
     <table style="width:100%" border="1px">
