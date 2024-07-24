@@ -95,7 +95,10 @@ Incluídas verificação se o flow está habilitado, execução em modo assíncr
 
 Alteração: 25/01/2023 - Álvaro Silva
 Retirada a váriavel varnickname para preenchimento do campo apelido na criação do usuário. Alterado para o campo CommunityNickname ser preenchido com o CPF do contato. 
-Alinhado com Leonardo Araujo em 24/01/23</description>
+Alinhado com Leonardo Araujo em 24/01/23
+
+23/07/24
+Inclusão do campo &quot;Primeiro acesso&quot; como true na criação do usuário de portal</description>
     <environments>Default</environments>
     <formulas>
         <name>numLicensasDisponiveis</name>
@@ -203,6 +206,12 @@ Alinhado com Leonardo Araujo em 24/01/23</description>
             <field>LocaleSidKey</field>
             <value>
                 <stringValue>pt_BR</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PrimeiroAcesso__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
             </value>
         </inputAssignments>
         <inputAssignments>

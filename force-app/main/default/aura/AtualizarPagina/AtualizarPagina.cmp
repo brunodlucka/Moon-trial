@@ -1,0 +1,9 @@
+<aura:component implements="lightning:availableForFlowScreens">
+    <aura:attribute name="isLoading" type="Boolean" default="true" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <div aura:id="spinner" class="{! v.isLoading ? 'slds-show' : 'slds-hide' }">
+        <lightning:spinner alternativeText="Seus dados estão sendo salvos, por favor aguarde para ser redirecionado..." size="large" />
+    </div>
+</aura:component>
