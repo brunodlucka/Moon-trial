@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PrimeiroAcesso__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>23/07/24 
+Campo criado para controlar primeiro acesso ao portal pelo Titular</description>
+    <externalId>false</externalId>
+    <label>Primeiro acesso</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Checkbox</type>
+</CustomField>
