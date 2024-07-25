@@ -1,61 +1,47 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>CartaCreditoPdf</members>
-		<members>ExtratoDiariasPdf</members>
-		<members>ExtratoFinanceiroPdf</members>
-		<members>VoucherReservaPdf</members>
-		<name>ApexPage</name>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>AdministracaoHotelariaTipoDeRegistro</members>
+		<members>AdministracaoHotelariaTipoDeRegistroTest</members>
+		<members>AdministracaoHotelariaTriggerHandler</members>
+		<members>AdministracaoHotelariaTriggerHandlerTest</members>
+		<members>BatchAtualizarBairro</members>
+		<members>BatchAtualizarBairroTest</members>
+		<members>BatchInternationalHotels</members>
+		<members>BatchInternationalHotelsTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>LogoMontrealClube</members>
-		<members>Logo_Principal</members>
-		<members>Sales600x120</members>
-		<name>ContentAsset</name>
+		<members>AdministracaoHotelariaTrigger</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
-		<members>Pasta_de_Logos/FooterMontrealPadrao</members>
-		<members>Pasta_de_Logos/HeaderMontrealAgenciaDeViagem</members>
-		<members>Pasta_de_Logos/HeaderMontrealClubeDeHospedagem</members>
-		<members>Pasta_de_Logos/HeaderMontrealPadrao</members>
-		<members>Pasta_de_Logos/HeaderMontrealPremioIndiqueGanhe</members>
-		<members>Pasta_de_Logos/LogoMontrealPadrao</members>
-		<members>Pasta_de_Logos/LogoMontrealPadraoSmall</members>
-		<name>Document</name>
+		<members>Administracao_Hotelaria__c.AtualizarBairro__c</members>
+		<members>Administracao_Hotelaria__c.BairroCidade__c</members>
+		<members>Administracao_Hotelaria__c.BairroNaoEncontradoViaCEP__c</members>
+		<members>Administracao_Hotelaria__c.Bairro__c</members>
+		<members>Administracao_Hotelaria__c.CEPNormalizado__c</members>
+		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Email_Transacional_V01</members>
-		<members>Indique_Ganhe</members>
-		<members>PapelTimbradoAgencia</members>
-		<members>PapelTimbradoClube</members>
-		<members>PapelTimbradoPadrao</members>
-		<name>Letterhead</name>
+		<members>Pagina_de_registro_Administracao_hotelaria_Bairros</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>modalConfirmacaoReserva</members>
-		<name>LightningComponentBundle</name>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso edição</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso leitura</members>
+		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Administrador</members>
+		<name>Layout</name>
 	</types>
 	<types>
-		<members>Comunidade</members>
-		<members>Página de Aceite Contratual</members>
-		<members>Página de Listagem de Hotéis</members>
-		<name>Network</name>
+		<members>Administracao_Hotelaria__c.Bairros</members>
+		<name>RecordType</name>
 	</types>
 	<types>
-		<members>Comunidade1</members>
-		<members>P_gina_de_Aceite_Contratual1</members>
-		<members>P_gina_de_Listagem_de_Hot_is1</members>
-		<name>SiteDotCom</name>
-	</types>
-	<types>
-		<members>AgentAvatarImage</members>
-		<members>BannerIndiqueGanhe</members>
-		<members>BotAvatarImage</members>
-		<members>HeaderAvatarImage</members>
-		<members>LogoMontrealClube</members>
-		<members>LogoMontrealRebranding</members>
-		<members>MontrealFavicon</members>
-		<name>StaticResource</name>
+		<members>Administracao_Hotelaria__c.Campos_obrigatorios_por_tipo_de_registro</members>
+		<name>ValidationRule</name>
 	</types>
 	<version>60.0</version>
 </Package>
