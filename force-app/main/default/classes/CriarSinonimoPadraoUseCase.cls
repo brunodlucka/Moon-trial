@@ -19,7 +19,8 @@ public class CriarSinonimoPadraoUseCase {
             // Kaiser - OS 2397844 - Omnibees - Sincronização de Cidades e Hotéis Internacionais
             // Só deve inserir Sinonimo para Cidades e Hoteis (Alinhado com Leo Lima)
             if(administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.CIDADES ||
-               administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.HOTEIS){
+               administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.HOTEIS ||
+               administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.BAIRROS){
                 Sinonimo__c sinonimo = sinonimoFactory.criarSinonimo(administracaoHotelaria);
                 sinonimos.add(sinonimo);                
                }
@@ -36,6 +37,10 @@ public class CriarSinonimoPadraoUseCase {
             
             if (administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.HOTEIS) {
                 return administracaoHotelaria.Hotel_Omnibees__c;
+            }
+
+            if (administracaoHotelaria.RecordTypeId == AdministracaoHotelariaTipoDeRegistro.BAIRROS) {
+                return administracaoHotelaria.Bairro__c;
             }
 
             return null;

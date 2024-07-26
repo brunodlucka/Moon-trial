@@ -24,6 +24,12 @@ public class CriarSinonimoPadraoUseCaseTest {
         Administracao_Hotelaria__c hotel = SincronizarHotelariaUseCaseFixtures.criarHotel('Palácio Tangará', cidade.Id);
         
         insert hotel;
+
+        Administracao_Hotelaria__c bairro = new Administracao_Hotelaria__c();
+        bairro.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.BAIRROS;
+        bairro.Localizacao__c = cidade.Id;
+        bairro.Bairro__c = 'Barra Funda';
+        insert bairro;
         
         CriarSinonimoPadraoUseCase criarSinonimoPadraoUseCase = new CriarSinonimoPadraoUseCase(
             new SinonimoRepository(),
@@ -32,7 +38,8 @@ public class CriarSinonimoPadraoUseCaseTest {
 
         criarSinonimoPadraoUseCase.executar(new Administracao_Hotelaria__c[] {
             cidade,
-            hotel
+            hotel,
+            bairro
         });
 
         Sinonimo__c sinonimoDoHotel = obterSinonimo('Hoteis');
@@ -46,5 +53,11 @@ public class CriarSinonimoPadraoUseCaseTest {
         System.assertEquals(true, sinonimoDaCidade.Ativo__c);
         System.assertEquals(cidade.Cidade_Omnibees__c, sinonimoDaCidade.Name);
         System.assertEquals(cidade.Id, sinonimoDaCidade.Administracao_Hotelaria__c);
+        
+        Sinonimo__c sinonimoDoBairro = obterSinonimo('Bairros');
+
+        System.assertEquals(true, sinonimoDoBairro.Ativo__c);
+        System.assertEquals(bairro.Bairro__c, sinonimoDoBairro.Name);
+        System.assertEquals(bairro.Id, sinonimoDoBairro.Administracao_Hotelaria__c);
     }
 }

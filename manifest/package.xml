@@ -11,6 +11,8 @@
 		<members>BatchAtualizarBairroTest</members>
 		<members>BatchInternationalHotels</members>
 		<members>BatchInternationalHotelsTest</members>
+		<members>CriarSinonimoPadraoUseCase</members>
+		<members>CriarSinonimoPadraoUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
