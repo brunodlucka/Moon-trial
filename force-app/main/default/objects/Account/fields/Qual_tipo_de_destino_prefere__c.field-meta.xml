@@ -4,7 +4,7 @@
     <description>17/07/2023 - André Pereira
 Indica qual o tipo de destino que o titular da conta tem como preferência de viagem. É preenchido pelo usuário na página de alteração de dados pessoais da comunidade do cliente.</description>
     <externalId>false</externalId>
-    <label>Qual tipo de destino prefere?</label>
+    <label>Qual o seu perfil de viajante?</label>
     <required>false</required>
     <trackFeedHistory>false</trackFeedHistory>
     <trackHistory>false</trackHistory>
@@ -14,24 +14,63 @@ Indica qual o tipo de destino que o titular da conta tem como preferência de vi
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>Praia</fullName>
+                <fullName>Aventureiro</fullName>
                 <default>false</default>
-                <label>Praia</label>
+                <label>Aventureiro</label>
+            </value>
+            <value>
+                <fullName>Campestre</fullName>
+                <default>false</default>
+                <label>Campestre</label>
+            </value>
+            <value>
+                <fullName>Família</fullName>
+                <default>false</default>
+                <label>Família</label>
+            </value>
+            <value>
+                <fullName>Internacional</fullName>
+                <default>false</default>
+                <label>Internacional</label>
+            </value>
+            <value>
+                <fullName>Praiano</fullName>
+                <default>false</default>
+                <label>Praiano</label>
+            </value>
+            <value>
+                <fullName>Serrano</fullName>
+                <default>false</default>
+                <label>Serrano</label>
+            </value>
+            <value>
+                <fullName>Urbano</fullName>
+                <default>false</default>
+                <label>Urbano</label>
+            </value>
+            <value>
+                <fullName>Campo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Campo</label>
             </value>
             <value>
                 <fullName>Interior</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Interior</label>
             </value>
             <value>
                 <fullName>Montanhas</fullName>
                 <default>false</default>
+                <isActive>false</isActive>
                 <label>Montanhas</label>
             </value>
             <value>
-                <fullName>Campo</fullName>
+                <fullName>Praia</fullName>
                 <default>false</default>
-                <label>Campo</label>
+                <isActive>false</isActive>
+                <label>Praia</label>
             </value>
         </valueSetDefinition>
     </valueSet>
