@@ -1,49 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>AdministracaoHotelariaTipoDeRegistro</members>
-		<members>AdministracaoHotelariaTipoDeRegistroTest</members>
-		<members>AdministracaoHotelariaTriggerHandler</members>
-		<members>AdministracaoHotelariaTriggerHandlerTest</members>
-		<members>BatchAtualizarBairro</members>
-		<members>BatchAtualizarBairroTest</members>
-		<members>BatchInternationalHotels</members>
-		<members>BatchInternationalHotelsTest</members>
-		<members>CriarSinonimoPadraoUseCase</members>
-		<members>CriarSinonimoPadraoUseCaseTest</members>
+		<members>BuscaHotelariaController</members>
+		<members>BuscaHotelariaControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>AdministracaoHotelariaTrigger</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.AtualizarBairro__c</members>
-		<members>Administracao_Hotelaria__c.BairroCidade__c</members>
-		<members>Administracao_Hotelaria__c.BairroNaoEncontradoViaCEP__c</members>
-		<members>Administracao_Hotelaria__c.Bairro__c</members>
-		<members>Administracao_Hotelaria__c.CEPNormalizado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Bairros</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Administrador</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.Bairros</members>
-		<name>RecordType</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.Campos_obrigatorios_por_tipo_de_registro</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>60.0</version>
 </Package>
