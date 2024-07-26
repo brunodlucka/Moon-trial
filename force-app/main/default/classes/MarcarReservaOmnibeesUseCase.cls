@@ -113,6 +113,8 @@ public class MarcarReservaOmnibeesUseCase
 
         List<Asset> ativos = obterAtivos(entrada.obterAssinaturasAtivas());
 
+        checarConsistenciaDeObjetos(conta, ativos);
+
         String nomeDoHospedePrincipal = conta.Name;
 
         List<HospedesNomeadosOmnibees> hospedesNomeadosDosQuartos = entrada.obterHospedesDosQuartos();
@@ -186,6 +188,24 @@ public class MarcarReservaOmnibeesUseCase
         Id idDoUsuarioAtual = System.UserInfo.getUserId();
 
         return usuarioRepository.obterUsuarioComConta(idDoUsuarioAtual);
+    }
+
+    /**
+     * BugFix 7940 - Realizando checagem de consistência dos objetos que fazem parte da reserva para evitar bug do resgate ser criado utilizando ativos de outra conta.
+     * Cenário encontrado houve redirecionamento de 2 sessões de usuário para o mesmo IP, não sabemos se isso interferiu no UserInfo.getUserId() nativo do SF.
+     * Autor: Leonardo Barão
+     * Data: 23/07/2024
+    */
+    private void checarConsistenciaDeObjetos(Account conta, List<Asset> ativos) {
+        for (Asset at : ativos) {
+            if (conta.Id == at.AccountId && 
+                conta.Id == at.SBQQ__CurrentSubscription__r.SBQQ__Account__c &&
+                at.SBQQ__CurrentSubscription__r.SBQQ__Account__c == at.AccountId) { continue; }
+            
+            throw new MarcarReservaOmnibeesUseCaseException(
+                String.format('Ocorreu uma inconsistência de informações na marcação da reserva. AccountId: {0}, Ativo.AccountId: {1}, Ativo.Assinatura.AccountId: {2}',
+                                new List<String> { conta.Id, at.AccountId, at.SBQQ__CurrentSubscription__r.SBQQ__Account__c}));
+        }
     }
 
     private MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeInput criarEntradaMarcarReservaOmnibeesFacade(
