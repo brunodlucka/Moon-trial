@@ -56,10 +56,8 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
     }
 
     public void finish(Database.BatchableContext bc) {
-        if(!Test.isRunningTest()){
-           BatchEmailAmenidadesHoteis batchEmailAmenidadesHoteis = new BatchEmailAmenidadesHoteis();
-           Id batchId = Database.executeBatch(batchEmailAmenidadesHoteis,1);
-        }
+        BatchAtualizarBairro batchAtualizarBairro = new BatchAtualizarBairro();
+        Id batchId = Database.executeBatch(batchAtualizarBairro,50);
     }
 
     public void execute(SchedulableContext sc) {

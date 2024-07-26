@@ -120,6 +120,10 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         return novoBairro;
     }
 
-    public void finish(Database.BatchableContext bc) {}
-    
+    public void finish(Database.BatchableContext bc) {
+        if(!Test.isRunningTest()){
+            BatchEmailAmenidadesHoteis batchEmailAmenidadesHoteis = new BatchEmailAmenidadesHoteis();
+            Id batchId = Database.executeBatch(batchEmailAmenidadesHoteis,1);
+        }
+    }
 }
