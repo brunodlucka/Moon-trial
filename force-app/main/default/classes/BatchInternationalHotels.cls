@@ -56,10 +56,8 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
     }
 
     public void finish(Database.BatchableContext bc) {
-        if(!Test.isRunningTest()){
-           BatchEmailAmenidadesHoteis batchEmailAmenidadesHoteis = new BatchEmailAmenidadesHoteis();
-           Id batchId = Database.executeBatch(batchEmailAmenidadesHoteis,1);
-        }
+        BatchAtualizarBairro batchAtualizarBairro = new BatchAtualizarBairro();
+        Id batchId = Database.executeBatch(batchAtualizarBairro,50);
     }
 
     public void execute(SchedulableContext sc) {
@@ -214,6 +212,7 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
             administracaoHotelaria.Descricao_do_Hotel_Omnibees__c = propriedade.obterDescricaoDoHotel();
             administracaoHotelaria.Endereco_do_hotel_Omnibees__c  = propriedade.obterEnderecoHotel();
             administracaoHotelaria.CEP_hotel_Omnibees__c          = propriedade.obterCEPDoHotel();
+            administracaoHotelaria.CEPNormalizado__c              = normalizarCEP(administracaoHotelaria.CEP_hotel_Omnibees__c);
             administracaoHotelaria.RecordTypeId                   = AdministracaoHotelariaTipoDeRegistro.HOTEIS;
             administracaoHotelaria.Geolocalizacao__Longitude__s   = Decimal.valueOf(propriedade.obterLongitude());
             administracaoHotelaria.Geolocalizacao__Latitude__s    = Decimal.valueOf(propriedade.obterLatitude());
@@ -229,6 +228,12 @@ public without sharing class BatchInternationalHotels implements Database.Batcha
             }
 
             return administracaoHotelaria;
+        }
+
+        private String normalizarCEP(String CEP){
+            String caracteresInvalidos = '[^0-9]';
+            String CEPNormalizado = CEP != null? CEP.replaceAll(caracteresInvalidos, '') : null;
+            return CEPNormalizado;
         }
 
         private String tratarTamanhoTelefone(String telefone) {

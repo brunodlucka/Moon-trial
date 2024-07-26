@@ -31,4 +31,24 @@ public class AdministracaoHotelariaTriggerHandlerTest {
 
         System.assertEquals(2, sinonimos.size());
     }
+
+    @isTest 
+    public static void atualizarCidadeTest(){
+
+        Administracao_Hotelaria__c cidadeSP = SincronizarHotelariaUseCaseFixtures.criarCidade('São Paulo');
+        insert cidadeSP;
+
+        Administracao_Hotelaria__c cidadeCWB = SincronizarHotelariaUseCaseFixtures.criarCidade('Curitiba');
+        insert cidadeCWB;
+
+        Administracao_Hotelaria__c hotel = SincronizarHotelariaUseCaseFixtures.criarHotel('Palácio Tangará', cidadeSP.Id);
+        insert hotel;
+
+        Test.startTest();
+            hotel.Localizacao__c = cidadeCWB.Id;
+            update hotel;
+        Test.stopTest();
+
+        System.assertEquals(hotel.Localizacao__c, cidadeCWB.Id);
+    }
 }
