@@ -4,5 +4,13 @@
 		<members>modalVideoEmbedadoReserva</members>
 		<name>LightningComponentBundle</name>
 	</types>
+	<types>
+		<members>Comunidade</members>
+		<name>Network</name>
+	</types>
+	<types>
+		<members>Comunidade1</members>
+		<name>SiteDotCom</name>
+	</types>
 	<version>60.0</version>
 </Package>
