@@ -76,9 +76,6 @@ export default class TelaDeResgateDiarias extends LightningElement
     async connectedCallback() {
         try
         {
-            console.log('VALOR TOTAL DA RESERVA');
-            console.log(this.valortotalreserva);
-            console.log('======');
             this.loadSpinner = true;
             await this.obterAssinaturasAtivas(); 
             this.inserirDatasFormatadasEmPtBr();
@@ -178,14 +175,6 @@ export default class TelaDeResgateDiarias extends LightningElement
         assinatura.valorProdutoConsumido = (assinatura.valorMaximoProduto * assinatura.diariasSelecionadas);
 
         this.calcularValorConsumidoTotal();
-
-        console.log('=====');
-        console.log('ATUALIZANDO VALORES >>>> ');
-        console.log(assinatura.nomeProduto);
-        console.log('VALOR MAXIMO PRODUTO: ' + assinatura.valorMaximoProduto);
-        console.log('VALOR PRODUTO CONSUMIDO: ' + assinatura.valorProdutoConsumido);
-        console.log('VALOR CONSUMIDO TOTAL: ' + this.valorConsumidoTotal);
-        console.log('=====');
 
         if(isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
             let iconeBotaoSomar = event.target;
