@@ -3,7 +3,7 @@
     <fullName>BairroCidade__c</fullName>
     <description>Campo criado para atender a US 7876. Objetivo: utilizado como chave para vincular o bairro correto ao hotel, visto que um bairro com o mesmo nome pode existir em cidades diferentes.</description>
     <externalId>false</externalId>
-    <formula>Bairro__c +  Localizacao__r.Cidade_Omnibees__c</formula>
+    <formula>Bairro__c + &apos;_&apos; +  Localizacao__r.Cidade_Omnibees__c</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Bairro Cidade</label>
     <required>false</required>

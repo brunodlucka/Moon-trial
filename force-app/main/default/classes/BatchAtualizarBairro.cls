@@ -31,13 +31,13 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
             if(!String.isBlank(response.bairro)){
 
                 if (hotel.Localizacao__r.RecordType.DeveloperName == 'Cidades') {
-                    hotelChaveMap.put(hotel.Id, response.bairro + hotel.Localizacao__r.Cidade_Omnibees__c);
-                    chaveSemDuplicidadeMap.put(response.bairro + hotel.Localizacao__r.Cidade_Omnibees__c, 
-                                               response.bairro + hotel.Localizacao__r.Cidade_Omnibees__c);
+                    hotelChaveMap.put(hotel.Id, response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c);
+                    chaveSemDuplicidadeMap.put(response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c, 
+                                               response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c);
                 }else {
-                    hotelChaveMap.put(hotel.Id, response.bairro + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
-                    chaveSemDuplicidadeMap.put(response.bairro + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c, 
-                                               response.bairro + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
+                    hotelChaveMap.put(hotel.Id, response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
+                    chaveSemDuplicidadeMap.put(response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c, 
+                                               response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
                 }                
             }else {
                 hotel.BairroNaoEncontradoViaCEP__c = true;
@@ -106,20 +106,16 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
 
     private Administracao_Hotelaria__c criarBairro(String chave, Administracao_Hotelaria__c hotel){
 
-        String cidadeNome;
-
         Administracao_Hotelaria__c novoBairro = new Administracao_Hotelaria__c();
         novoBairro.RecordTypeId = AdministracaoHotelariaTipoDeRegistro.BAIRROS;
 
         if (hotel.Localizacao__r.RecordType.DeveloperName == 'Cidades') {
             novoBairro.Localizacao__c = hotel.Localizacao__c;
-            cidadeNome = hotel.Localizacao__r.Cidade_Omnibees__c;
         }else {
             novoBairro.Localizacao__c = hotel.Localizacao__r.Localizacao__c;
-            cidadeNome = hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c;
         }
 
-        novoBairro.Bairro__c = chave.replace(cidadeNome, '');
+        novoBairro.Bairro__c = chave.substringBefore('_');
 
         return novoBairro;
     }
