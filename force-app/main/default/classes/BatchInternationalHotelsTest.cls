@@ -44,17 +44,31 @@ public class BatchInternationalHotelsTest {
         request.TimeOut__c = 120000;
         request.Named_Credential__c = 'Omnibees';
         insert request;
+
+        Request_Parameters__c requestViaCep = new Request_Parameters__c();
+        requestViaCep.Name = 'ViaCEP';
+        requestViaCep.Endpoint__c = '/ws/';
+        requestViaCep.Content_Type__c = 'Application/json';
+        requestViaCep.Method__c = 'GET';        
+        requestViaCep.TimeOut__c = 20000; 
+        requestViaCep.Named_Credential__c = 'ViaCEP';
+        insert requestViaCep;
 	}
    
     @isTest
-    static void BatchInternationalHotelsTest(){  
- 		MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+    static void BatchInternationalHotelsTest(){
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
 
         Test.startTest();
         
         StaticResourceCalloutMock hoteis = new StaticResourceCalloutMock();
         hoteis.setStaticResource('PesquisarHoteisOmnibeesSucesso');
+
+        StaticResourceCalloutMock viaCEP = new StaticResourceCalloutMock();
+        viaCEP.setStaticResource('GetCepResource');
+
         multiStaticMock.addRequestMock('callout:Omnibees/api/Pull/HotelSearch', hoteis);
+        multiStaticMock.addRequestMock('callout:ViaCEP/ws/05005001/json', viaCEP);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
 
