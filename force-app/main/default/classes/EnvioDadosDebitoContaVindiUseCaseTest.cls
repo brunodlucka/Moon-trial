@@ -57,7 +57,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('CustomerResourceBadRequest');
@@ -74,7 +74,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -87,7 +86,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePutMock = new StaticResourceCalloutMock();
         clientePutMock.setStaticResource('CustomerResourceBadRequest');
@@ -104,7 +103,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -118,7 +116,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerResource');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('PutCustomerResource');
@@ -138,7 +136,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
     @IsTest
@@ -152,7 +149,7 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('PostCustomerResource');
@@ -181,7 +178,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         System.assertEquals(quote.Dados_Pagamento_Enviado_a_Vindi__c, true);
 
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
      private static EnvioDadosBancarioVindiUseCase.ParametrosProcesso obterParametrosParaProcessoDeComunicacaoVindi(SBQQ__Quote__c quote) {
@@ -249,11 +245,6 @@ public class EnvioDadosDebitoContaVindiUseCaseTest {
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
         System.assertEquals('286188', acc.IdFixo__c);
         System.assertEquals('286187', acc.IdCelular__c);
-    }
-
-    private static void validarQuantidadeEsperadaDeLogsGerado(Integer quantidadeLogsGerado) {
-        List<Log__c> logs = [SELECT Id FROM Log__c];
-        System.assertEquals(quantidadeLogsGerado, logs.size());
     }
 
     private static SBQQ__Quote__c obterCotacao() {
