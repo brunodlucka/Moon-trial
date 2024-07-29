@@ -21,5 +21,9 @@
 		<members>Comunidade1</members>
 		<name>SiteDotCom</name>
 	</types>
+		<types>
+		<members>Primeiro_acesso</members>
+		<name>Audience</name>
+	</types>
 	<version>60.0</version>
 </Package>
