@@ -50,7 +50,7 @@ public class EnvioDadosBBRealizaVindiUseCaseTest {
 
         StaticResourceCalloutMock clienteGetMock = new StaticResourceCalloutMock();
         clienteGetMock.setStaticResource('GetCustomerEmpty');
-        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054', clienteGetMock);
+        multiStaticMock.addRequestMock('callout:Vindi/customers?query=registry_code:40048847054&sort_by=created_at&sort_order=desc', clienteGetMock);
 
         StaticResourceCalloutMock clientePostMock = new StaticResourceCalloutMock();
         clientePostMock.setStaticResource('PostCustomerResource');
