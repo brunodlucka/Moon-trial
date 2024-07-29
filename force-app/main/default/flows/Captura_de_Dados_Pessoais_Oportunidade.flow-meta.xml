@@ -376,7 +376,10 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>09/07/2024 - Leonardo Barão
+    <description>29/07/2024 - Otavio Passarelli
+Ajuste paliativo/temporário para remover a validação de CPF, pois o campo pode aceitar CNPJ também. A validação será refatorada assim que o problema em Produção for resolvido e o Flow será novamente ajustado.
+
+09/07/2024 - Leonardo Barão
 Ajustando o GET da conta existente para considerar o CPF informado + o ID da conta retornada ser diferente do Id da conta da Oportunidade. Caso exista um CPF já informado na conta relacionada, não deixa habilitado o campo de CPF para ser alterado.
 
 05/07/2024 - Leonardo Barão
@@ -406,7 +409,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <formulas>
         <name>cpfPreenchido</name>
         <dataType>Boolean</dataType>
-        <expression>NOT(ISBLANK({!obterOportunidade.Account.Numero_do_Documento_1__c}))</expression>
+        <expression>ISBLANK({!obterOportunidade.Account.Numero_do_Documento_1__c})</expression>
     </formulas>
     <formulas>
         <name>URL_Contrato_Pai</name>
@@ -2508,56 +2511,6 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                         <elementReference>cpfPreenchido</elementReference>
                     </isDisabled>
                     <isRequired>true</isRequired>
-                    <validationRule>
-                        <errorMessage>&lt;p&gt;O CPF deve ser válido e deve ter 8 caracteres numéricos.&lt;/p&gt;</errorMessage>
-                        <formulaExpression>LEN({!Numero_do_Documento}) = 11 &amp;&amp; 
-REGEX({!Numero_do_Documento},&quot;[0-9]*&quot;) &amp;&amp; NOT(
-NOT(
-OR(
-LEN({!Numero_do_Documento})=0,AND(MOD(MOD(11-MOD(
-VALUE(MID({!Numero_do_Documento},1,1))*10+
-VALUE(MID({!Numero_do_Documento},2,1))*9+
-VALUE(MID({!Numero_do_Documento},3,1))*8+
-VALUE(MID({!Numero_do_Documento},5,1))*7+
-VALUE(MID({!Numero_do_Documento},6,1))*6+
-VALUE(MID({!Numero_do_Documento},7,1))*5+
-VALUE(MID({!Numero_do_Documento},9,1))*4+
-VALUE(MID({!Numero_do_Documento},10,1))*3+
-VALUE(MID({!Numero_do_Documento},11,1))*2,11),11),10)=
-VALUE(MID({!Numero_do_Documento},13,1)),MOD(MOD(11-MOD(
-VALUE(MID({!Numero_do_Documento},1,1))*11+
-VALUE(MID({!Numero_do_Documento},2,1))*10+
-VALUE(MID({!Numero_do_Documento},3,1))*9+
-VALUE(MID({!Numero_do_Documento},5,1))*8+
-VALUE(MID({!Numero_do_Documento},6,1))*7+
-VALUE(MID({!Numero_do_Documento},7,1))*6+
-VALUE(MID({!Numero_do_Documento},9,1))*5+
-VALUE(MID({!Numero_do_Documento},10,1))*4+
-VALUE(MID({!Numero_do_Documento},11,1))*3+
-VALUE(MID({!Numero_do_Documento},13,1))*2,11),11),10)=
-VALUE(MID({!Numero_do_Documento},14,1))))) &amp;&amp; NOT(OR(LEN({!Numero_do_Documento})=0,AND(MOD(MOD(11-MOD(
-VALUE(MID({!Numero_do_Documento},1,1))*10+
-VALUE(MID({!Numero_do_Documento},2,1))*9+
-VALUE(MID({!Numero_do_Documento},3,1))*8+
-VALUE(MID({!Numero_do_Documento},4,1))*7+
-VALUE(MID({!Numero_do_Documento},5,1))*6+
-VALUE(MID({!Numero_do_Documento},6,1))*5+
-VALUE(MID({!Numero_do_Documento},7,1))*4+
-VALUE(MID({!Numero_do_Documento},8,1))*3+
-VALUE(MID({!Numero_do_Documento},9,1))*2,11),11),10)=
-VALUE(MID({!Numero_do_Documento},10,1)),MOD(MOD(11-MOD(
-VALUE(MID({!Numero_do_Documento},1,1))*11+
-VALUE(MID({!Numero_do_Documento},2,1))*10+
-VALUE(MID({!Numero_do_Documento},3,1))*9+
-VALUE(MID({!Numero_do_Documento},4,1))*8+
-VALUE(MID({!Numero_do_Documento},5,1))*7+
-VALUE(MID({!Numero_do_Documento},6,1))*6+
-VALUE(MID({!Numero_do_Documento},7,1))*5+
-VALUE(MID({!Numero_do_Documento},8,1))*4+
-VALUE(MID({!Numero_do_Documento},9,1))*3+
-VALUE(MID({!Numero_do_Documento},10,1))*2,11),11),10)=
-VALUE(MID({!Numero_do_Documento},11,1))))))</formulaExpression>
-                    </validationRule>
                 </fields>
                 <inputParameters>
                     <name>width</name>
