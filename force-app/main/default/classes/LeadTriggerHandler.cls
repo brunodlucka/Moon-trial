@@ -12,7 +12,5 @@ public class LeadTriggerHandler {
         this.newRecordList = new List<Lead>();
     }
 
-    public void onAfterUpsert() {
-        new DistribuirLeadsAutomaticoUseCase(this.oldRecordMap, this.newRecordList).executar();
-    }
+    public void onAfterUpsert() { }
 }
