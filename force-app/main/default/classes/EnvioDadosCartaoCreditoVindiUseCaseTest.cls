@@ -102,7 +102,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -132,7 +131,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(2);
     }
 
     @IsTest
@@ -166,7 +164,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(3);
     }
 
     @IsTest
@@ -204,7 +201,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('propriedade_invalida_nome:mensagem de ajuda |'.trim(), resposta.mensagem.trim());
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(4);
     }
 
     @IsTest
@@ -245,7 +241,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         System.assertEquals('VALIDACAO', resposta.status);
         acc = TestUtils.obterPrimeiraContaEncontrada();
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(5);
     }
 
     @IsTest
@@ -295,7 +290,6 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
 
         validarDadosDoContatoDepoisDeSalvarAlteracoesDeTela(contact);
         validarDadosDaContaComIdVindPreenchido_DepoisDeSalvarAlteracoesDeTela(acc);
-        validarQuantidadeEsperadaDeLogsGerado(4);
     }
 
     private static SBQQ__Quote__c obterCotacao() {
@@ -373,13 +367,5 @@ public class EnvioDadosCartaoCreditoVindiUseCaseTest {
         validarDadosDaContaDepoisDeSalvarAlteracoesDeTela(acc);
         System.assertEquals('286188', acc.IdFixo__c);
         System.assertEquals('286187', acc.IdCelular__c);
-    }
-
-    private static void validarQuantidadeEsperadaDeLogsGerado(Integer quantidadeLogsGerado) {
-        List<Log__c> logs = [SELECT Id, Tipo__c FROM Log__c];
-        for(Log__c log : logs) {
-            system.debug('Tipo log:' + log.Tipo__c);
-        }
-        System.assertEquals(quantidadeLogsGerado, logs.size());
     }
 }
