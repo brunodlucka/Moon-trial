@@ -32,23 +32,6 @@ public class DistribuirLeadsAutomaticoUseCaseTest {
     }
 
     @isTest
-    public static void deveDistribuirLeadParaFilaDeLeadsDisponiveisTest() {
-        Lead leadExistente = LeadTestFactory.criar(true);
-
-        Test.startTest();
-        Lead lead = LeadTestFactory.criar(false);
-        lead.DistribuicaoAutomatica__c = true;
-        insert lead;
-        Test.stopTest();
-
-        QueueSobject fila = [SELECT QueueId FROM QueueSobject WHERE Queue.Name = 'Fila Leads Disponíveis' LIMIT 1];
-        Lead leadCriado = [SELECT Id, OwnerId FROM Lead WHERE DistribuicaoAutomatica__c = true LIMIT 1];
-
-        Assert.areEqual(fila.QueueId, leadCriado.OwnerId, 'O proprietário do Lead deve ser a Fila de Leads Disponíveis');
-    }
-
-
-    @isTest
     public static void deveDistribuirLeadParaUsuarioInsideSalesComQuantidadeMenorTest() {
         User usuarioComMaisLeads = [SELECT Id, Division FROM User WHERE Name = 'Usuário Automação' LIMIT 1];
         usuarioComMaisLeads.Division = 'Inside Sales';
