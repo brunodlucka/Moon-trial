@@ -20,6 +20,8 @@ public class ClienteVindiCallout extends BaseCallOut {
 
         Map<String, String> parametrosUrl = new Map<String,String>();
         parametrosUrl.put('query', 'registry_code:' + cpf);
+        parametrosUrl.put('sort_by', 'created_at');
+        parametrosUrl.put('sort_order', 'desc');
 
         HttpRestBuilder builder = new HttpRestBuilder();
         response = builder

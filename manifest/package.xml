@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>modalVideoEmbedadoReserva</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Comunidade</members>
-		<name>Network</name>
-	</types>
-	<types>
-		<members>Comunidade1</members>
-		<name>SiteDotCom</name>
+		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
+		<members>AlterarPerfilPagamentoDebitoVindiTest</members>
+		<members>ClienteVindiCallout</members>
+		<members>ClienteVindiCalloutTest</members>
+		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
+		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
+		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
+		<members>EnvioDadosPIXVindiUseCaseTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>
 </Package>
