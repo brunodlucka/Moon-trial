@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AlterarPerfilPagamentoCartaoVindiTest</members>
-		<members>AlterarPerfilPagamentoDebitoVindiTest</members>
-		<members>ClienteVindiCallout</members>
-		<members>ClienteVindiCalloutTest</members>
-		<members>EnvioDadosBBRealizaVindiUseCaseTest</members>
-		<members>EnvioDadosCartaoCreditoVindiUseCaseTest</members>
-		<members>EnvioDadosDebitoContaVindiUseCaseTest</members>
-		<members>EnvioDadosPIXVindiUseCaseTest</members>
+		<members>DistribuirLeadsAutomaticoUseCaseTest</members>
+		<members>LeadTriggerHandler</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>PlatformEventFlowOportunidadeFaseRecursive</members>
+		<name>Flow</name>
 	</types>
 	<version>60.0</version>
 </Package>
