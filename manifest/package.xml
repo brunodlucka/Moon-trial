@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>ValidaCPFCNPJController</members>
+		<members>ValidaCPFCNPJControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
 		<members>Captura_de_Dados_Pessoais_Oportunidade</members>
 		<name>Flow</name>
 	</types>
