@@ -9,7 +9,7 @@
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
             <name>sim_decisaoEnviarPDFContrato</name>
-            <conditionLogic>or</conditionLogic>
+            <conditionLogic>(1 AND 3) OR 2</conditionLogic>
             <conditions>
                 <leftValueReference>Record.SBQQ__Opportunity__r.Tipo_da_Oportunidade__c</leftValueReference>
                 <operator>EqualTo</operator>
@@ -24,13 +24,24 @@
                     <stringValue>Adição de Diárias</stringValue>
                 </rightValue>
             </conditions>
+            <conditions>
+                <leftValueReference>Record.Account.Tipo_do_Documento__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPF</stringValue>
+                </rightValue>
+            </conditions>
             <connector>
                 <targetReference>criarEnviarPDFContrato</targetReference>
             </connector>
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e envio por email ao cliente.</description>
+    <description>26/07/24 - Otavio Passarelli:
+Atualização na condição de envio do e-mail para que quando a venda for do tipo Adesão e feita para um CNPJ, não deve ser disparado o e-mail de contrato, apenas CPFs devem receber o contrato.
+
+05/06/24 - Leonardo Araújo:
+Gera um registro de Job Sdocs, responsável pela geração do contrato pdf e envio por email ao cliente.</description>
     <environments>Default</environments>
     <interviewLabel>Contrato Filho - Subflow - Envio de PDF do Contrato {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contrato Filho - Subflow - Envio de PDF do contrato</label>
