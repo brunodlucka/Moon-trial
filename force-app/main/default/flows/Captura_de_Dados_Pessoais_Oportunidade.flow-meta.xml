@@ -4,7 +4,7 @@
         <name>actionBuscaCEP</name>
         <label>buscaCEP</label>
         <locationX>2184</locationX>
-        <locationY>890</locationY>
+        <locationY>1106</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -48,7 +48,7 @@
         <name>actionBuscaCEP_0</name>
         <label>buscaCEP</label>
         <locationX>974</locationX>
-        <locationY>1538</locationY>
+        <locationY>1754</locationY>
         <actionName>BuscaCepController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -92,7 +92,7 @@
         <name>Controle_Adimpl_ncia</name>
         <label>Controle Adimplência</label>
         <locationX>990</locationX>
-        <locationY>782</locationY>
+        <locationY>998</locationY>
         <actionName>ControleAdimplenciaVindiController</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -112,12 +112,46 @@
         </outputParameters>
         <versionSegment>1</versionSegment>
     </actionCalls>
+    <actionCalls>
+        <name>ValidaCPFCNPJ</name>
+        <label>Valida CPF/CNPJ</label>
+        <locationX>2050</locationX>
+        <locationY>566</locationY>
+        <actionName>ValidaCPFCNPJController</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>DocumentoValido</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>documento</name>
+            <value>
+                <elementReference>Numero_do_Documento</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>tipoDocumento</name>
+            <value>
+                <elementReference>Tipo_do_Documento</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ValidaCPFCNPJController</nameSegment>
+        <outputParameters>
+            <assignToReference>OutputDocumentoValido</assignToReference>
+            <name>documentoValido</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>OutputMensagem</assignToReference>
+            <name>mensagem</name>
+        </outputParameters>
+        <versionSegment>1</versionSegment>
+    </actionCalls>
     <apiVersion>58.0</apiVersion>
     <assignments>
         <name>Alterar_Cep</name>
         <label>Alterar Cep</label>
         <locationX>578</locationX>
-        <locationY>1970</locationY>
+        <locationY>2186</locationY>
         <assignmentItems>
             <assignToReference>varCep</assignToReference>
             <operator>Assign</operator>
@@ -150,7 +184,7 @@
         <name>Cliente_Adimplente</name>
         <label>Cliente Adimplente</label>
         <locationX>990</locationX>
-        <locationY>890</locationY>
+        <locationY>1106</locationY>
         <defaultConnector>
             <targetReference>Obter_Contrato_Pai</targetReference>
         </defaultConnector>
@@ -182,7 +216,7 @@
         <name>Cliente_Existe</name>
         <label>Cliente Existe?</label>
         <locationX>1587</locationX>
-        <locationY>674</locationY>
+        <locationY>890</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais</targetReference>
         </defaultConnector>
@@ -207,7 +241,7 @@
         <name>Cliente_Existe_0</name>
         <label>Cliente Existe?</label>
         <locationX>1238</locationX>
-        <locationY>1970</locationY>
+        <locationY>2186</locationY>
         <defaultConnector>
             <targetReference>TelaClienteJaExiste_0</targetReference>
         </defaultConnector>
@@ -232,7 +266,7 @@
         <name>Dados_estao_Corretos</name>
         <label>Dados estao Corretos?</label>
         <locationX>644</locationX>
-        <locationY>1322</locationY>
+        <locationY>1538</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_0</targetReference>
         </defaultConnector>
@@ -257,7 +291,7 @@
         <name>decisao_Alguma_oportunidade_encontrada</name>
         <label>Alguma oportunidade encontrada?</label>
         <locationX>347</locationX>
-        <locationY>1106</locationY>
+        <locationY>1322</locationY>
         <defaultConnector>
             <targetReference>TelaClienteJaExiste</targetReference>
         </defaultConnector>
@@ -282,7 +316,7 @@
         <name>decisaoRetornoAPI</name>
         <label>Retorno da API</label>
         <locationX>2184</locationX>
-        <locationY>998</locationY>
+        <locationY>1214</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho</targetReference>
         </defaultConnector>
@@ -307,7 +341,7 @@
         <name>decisaoRetornoAPI_0</name>
         <label>Retorno da API</label>
         <locationX>974</locationX>
-        <locationY>1646</locationY>
+        <locationY>1862</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho_0</targetReference>
         </defaultConnector>
@@ -332,7 +366,7 @@
         <name>decisaoUsuario</name>
         <label>Decisão do Usuário</label>
         <locationX>2030</locationX>
-        <locationY>1214</locationY>
+        <locationY>1430</locationY>
         <defaultConnector>
             <targetReference>Tela_Obter_Dados_Pessoais_Espelho</targetReference>
         </defaultConnector>
@@ -358,7 +392,7 @@
         <name>decisaoUsuario_0</name>
         <label>Decisão do Usuário</label>
         <locationX>710</locationX>
-        <locationY>1862</locationY>
+        <locationY>2078</locationY>
         <defaultConnectorLabel>Cadastrar Manual</defaultConnectorLabel>
         <rules>
             <name>Pesquisar_um_Novo_0</name>
@@ -376,7 +410,36 @@
             <label>Pesquisar um Novo</label>
         </rules>
     </decisions>
-    <description>29/07/2024 - Otavio Passarelli
+    <decisions>
+        <name>DocumentoValido</name>
+        <label>Documento Valido</label>
+        <locationX>2050</locationX>
+        <locationY>674</locationY>
+        <defaultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Tela_Obter_Documento</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Invalido</defaultConnectorLabel>
+        <rules>
+            <name>Sim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OutputDocumentoValido</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>obterConta</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>29/07/2024 - Junior Zandrowski
+Adicionado a ação &apos;Valida CNF/CNPJ&apos; para validar o documento no Apex ValidaCPFCNPJController (US 8022).
+
+29/07/2024 - Otavio Passarelli
 Ajuste paliativo/temporário para remover a validação de CPF, pois o campo pode aceitar CNPJ também. A validação será refatorada assim que o problema em Produção for resolvido e o Flow será novamente ajustado.
 
 09/07/2024 - Leonardo Barão
@@ -446,7 +509,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Obter_Contrato_Pai</name>
         <label>Obter Contrato Pai</label>
         <locationX>1634</locationX>
-        <locationY>998</locationY>
+        <locationY>1214</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Atualizar_Fase_para_Fechado_Perdido</targetReference>
@@ -474,7 +537,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obter_Oportunidades_em_aberto</name>
         <label>Obter oportunidades em aberto</label>
         <locationX>347</locationX>
-        <locationY>998</locationY>
+        <locationY>1214</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>decisao_Alguma_oportunidade_encontrada</targetReference>
@@ -525,7 +588,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterConta</name>
         <label>obterConta</label>
         <locationX>1587</locationX>
-        <locationY>566</locationY>
+        <locationY>782</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_Existe</targetReference>
@@ -552,7 +615,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <recordLookups>
         <name>obterContato</name>
         <label>obterContato</label>
-        <locationX>1587</locationX>
+        <locationX>2050</locationX>
         <locationY>350</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -576,7 +639,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>obterEmailExistenteConta</name>
         <label>obterEmailExistenteConta</label>
         <locationX>1238</locationX>
-        <locationY>1862</locationY>
+        <locationY>2078</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
             <targetReference>Cliente_Existe_0</targetReference>
@@ -596,7 +659,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <recordLookups>
         <name>obterOportunidade</name>
         <label>obterOportunidade</label>
-        <locationX>1587</locationX>
+        <locationX>2050</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -621,7 +684,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Atualizar_Fase_para_Fechado_Perdido</name>
         <label>Atualizar Fase para Fechado Perdido</label>
         <locationX>1634</locationX>
-        <locationY>1106</locationY>
+        <locationY>1322</locationY>
         <connector>
             <targetReference>ClienteInadimplente</targetReference>
         </connector>
@@ -657,7 +720,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarConta</name>
         <label>atualizarConta</label>
         <locationX>2184</locationX>
-        <locationY>1664</locationY>
+        <locationY>1880</locationY>
         <connector>
             <targetReference>atualizarContato</targetReference>
         </connector>
@@ -753,7 +816,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarConta_0</name>
         <label>atualizarConta</label>
         <locationX>1106</locationX>
-        <locationY>2186</locationY>
+        <locationY>2402</locationY>
         <connector>
             <targetReference>atualizarContato_0</targetReference>
         </connector>
@@ -837,7 +900,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarContato</name>
         <label>atualizarContato</label>
         <locationX>2184</locationX>
-        <locationY>1772</locationY>
+        <locationY>1988</locationY>
         <connector>
             <targetReference>atualizarOportunidade_0</targetReference>
         </connector>
@@ -867,7 +930,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarContato_0</name>
         <label>atualizarContato</label>
         <locationX>1106</locationX>
-        <locationY>2294</locationY>
+        <locationY>2510</locationY>
         <connector>
             <targetReference>atualizarOportunidade_0_0</targetReference>
         </connector>
@@ -897,7 +960,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade</name>
         <label>atualizarOportunidade</label>
         <locationX>314</locationX>
-        <locationY>1538</locationY>
+        <locationY>1754</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -930,7 +993,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade_0</name>
         <label>atualizarOportunidade</label>
         <locationX>2184</locationX>
-        <locationY>1880</locationY>
+        <locationY>2096</locationY>
         <connector>
             <targetReference>Tela_FInal</targetReference>
         </connector>
@@ -954,7 +1017,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>atualizarOportunidade_0_0</name>
         <label>atualizarOportunidade</label>
         <locationX>1106</locationX>
-        <locationY>2402</locationY>
+        <locationY>2618</locationY>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Id</field>
@@ -976,7 +1039,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>ClienteInadimplente</name>
         <label>ClienteInadimplente</label>
         <locationX>1634</locationX>
-        <locationY>1214</locationY>
+        <locationY>1430</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -993,7 +1056,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_de_Erro_Busca_CEP</name>
         <label>Tela de Erro Busca CEP</label>
         <locationX>2030</locationX>
-        <locationY>1106</locationY>
+        <locationY>1322</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1022,7 +1085,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_de_Erro_Busca_CEP_0</name>
         <label>Tela de Erro Busca CEP</label>
         <locationX>710</locationX>
-        <locationY>1754</locationY>
+        <locationY>1970</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1112,7 +1175,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_FInal</name>
         <label>Tela FInal</label>
         <locationX>2184</locationX>
-        <locationY>1988</locationY>
+        <locationY>2204</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -1128,7 +1191,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
     <screens>
         <name>Tela_Inicial</name>
         <label>Tela Inicial</label>
-        <locationX>1587</locationX>
+        <locationX>2050</locationX>
         <locationY>134</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -1151,7 +1214,7 @@ Ajuste do BillingCountry na caixa atualizarConta</description>
         <name>Tela_Obter_Dados_Pessoais</name>
         <label>Tela Obter Dados Pessoais</label>
         <locationX>2184</locationX>
-        <locationY>782</locationY>
+        <locationY>998</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1457,7 +1520,7 @@ REGEX({!CEP},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_0</name>
         <label>Tela Obter Dados Pessoais</label>
         <locationX>974</locationX>
-        <locationY>1430</locationY>
+        <locationY>1646</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -1765,7 +1828,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_Espelho</name>
         <label>Tela Obter Dados Pessoais Espelho</label>
         <locationX>2184</locationX>
-        <locationY>1556</locationY>
+        <locationY>1772</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2117,7 +2180,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>Tela_Obter_Dados_Pessoais_Espelho_0</name>
         <label>Tela Obter Dados Pessoais Espelho</label>
         <locationX>1238</locationX>
-        <locationY>1754</locationY>
+        <locationY>1970</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2468,13 +2531,13 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
     <screens>
         <name>Tela_Obter_Documento</name>
         <label>Tela Obter Documento</label>
-        <locationX>1587</locationX>
+        <locationX>2050</locationX>
         <locationY>458</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>obterConta</targetReference>
+            <targetReference>ValidaCPFCNPJ</targetReference>
         </connector>
         <fields>
             <name>Tela_Obter_Documento_Section1</name>
@@ -2512,6 +2575,21 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
                     </isDisabled>
                     <isRequired>true</isRequired>
                 </fields>
+                <fields>
+                    <name>MensagemDeErro</name>
+                    <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;{!OutputMensagem}&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>OutputDocumentoValido</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>false</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
                 <inputParameters>
                     <name>width</name>
                     <value>
@@ -2543,7 +2621,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>tela_Oportunidade_encontrada</name>
         <label>Tela - Oportunidade encontrada</label>
         <locationX>50</locationX>
-        <locationY>1214</locationY>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>false</allowFinish>
         <allowPause>false</allowPause>
@@ -2560,7 +2638,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>TelaClienteJaExiste</name>
         <label>TelaClienteJaExiste</label>
         <locationX>644</locationX>
-        <locationY>1214</locationY>
+        <locationY>1430</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2615,7 +2693,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>TelaClienteJaExiste_0</name>
         <label>TelaClienteJaExiste</label>
         <locationX>1370</locationX>
-        <locationY>2078</locationY>
+        <locationY>2294</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2661,7 +2739,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>TelaConfirmacao</name>
         <label>TelaConfirmacao</label>
         <locationX>314</locationX>
-        <locationY>1430</locationY>
+        <locationY>1646</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2680,7 +2758,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <name>TelaConfirmacao_0</name>
         <label>TelaConfirmacao</label>
         <locationX>1106</locationX>
-        <locationY>2078</locationY>
+        <locationY>2294</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -2696,7 +2774,7 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>1461</locationX>
+        <locationX>1924</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Tela_Inicial</targetReference>
@@ -2729,6 +2807,20 @@ REGEX({!CEP_0},&quot;[0-9]*&quot;)</formulaExpression>
         <value>
             <stringValue>{Opportunity.AccountId}</stringValue>
         </value>
+    </variables>
+    <variables>
+        <name>OutputDocumentoValido</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>OutputMensagem</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
     <variables>
         <name>varBairro</name>
