@@ -29,14 +29,14 @@
         </assignmentItems>
     </assignments>
     <decisions>
-        <name>decisao_AdicaoDeDiariasDeCiclosReduzidos</name>
-        <label>Adição de diárias de ciclos reduzidos?</label>
+        <name>decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</name>
+        <label>Adição de diárias de ciclos reduzidos ou Bonificação?</label>
         <locationX>182</locationX>
         <locationY>503</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
-            <name>sim_decisao_AdicaoDeDiariasDeCiclosReduzidos</name>
-            <conditionLogic>and</conditionLogic>
+            <name>sim_decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</name>
+            <conditionLogic>(1 AND 2) OR (3 AND 4)</conditionLogic>
             <conditions>
                 <leftValueReference>$Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c</leftValueReference>
                 <operator>NotEqualTo</operator>
@@ -49,6 +49,20 @@
                 <operator>EqualTo</operator>
                 <rightValue>
                     <stringValue>Adição de Diárias</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Discount__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>100.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__NetPrice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -74,7 +88,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>decisao_AdicaoDeDiariasDeCiclosReduzidos</targetReference>
+                <targetReference>decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</targetReference>
             </connector>
             <label>Criado</label>
         </rules>
@@ -101,7 +115,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>20/10/2023 - Léo Araujo
+    <description>30/07/2024 - Junior Zandrowski
+Fluxo alterado para contemplar assinaturas de Bonificação para o tipo &apos;Não renovável&apos; (US 7577).
+
+20/10/2023 - Léo Araujo
 É executado sempre que um registro de Inscrição é criado ou atualizado e antes desse registro ser salvo no banco de dados. Atualmente, é responsável por transformar o registro em &quot;não renovável&quot; caso seja proveniente de uma Oportunidade de adição de diárias com ciclos reduzidos.</description>
     <environments>Default</environments>
     <formulas>

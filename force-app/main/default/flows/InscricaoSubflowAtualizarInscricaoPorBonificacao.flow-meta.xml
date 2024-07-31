@@ -116,13 +116,16 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>10/07/2024 - Junior Zandrowski
+    <description>30/07/2024 - Junior Zandrowski
+Realizado ajuste na validade dos ativos.
+
+10/07/2024 - Junior Zandrowski
 Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonificação com as informações atualizadas.</description>
     <environments>Default</environments>
     <formulas>
         <name>DataFim</name>
         <dataType>Date</dataType>
-        <expression>ADDMONTHS({!AtivosLoop.Data_Validade_Inicio__c},{!ObterCasoDeBonificacao.NumeroDeCiclos__c}) - 1</expression>
+        <expression>IF(TEXT({!ObterCasoDeBonificacao.MotivoDaBonificacao__c}) = &apos;Diárias bonificadas retenção&apos;, {!Assinatura.SBQQ__EndDate__c}, ADDMONTHS({!AtivosLoop.Data_Validade_Inicio__c},{!ObterCasoDeBonificacao.NumeroDeCiclos__c}) - 1)</expression>
     </formulas>
     <interviewLabel>Inscrição - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Inscrição - Subflow - Atualizar Inscrição por Bonificação</label>

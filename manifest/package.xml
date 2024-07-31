@@ -6,6 +6,10 @@
 		<members>SBQQQuoteTriggerHandler</members>
 		<members>SubscriptionRepository</members>
 		<members>SubscriptionRepositoryTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -43,6 +47,7 @@
 		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
 		<members>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</members>
 		<members>OportunidadeSubflowCriarOportunidadeDeBonificacao</members>
+		<members>Inscricao_Flow_Antes_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
 	<types>
@@ -56,6 +61,12 @@
 	<types>
 		<members>Case.BonificacaoDeDiariasAprovada</members>
 		<name>WorkflowFieldUpdate</name>
+	</types>
+    <types>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>60.0</version>
 </Package>
