@@ -178,11 +178,11 @@
                 <field>DataAniversarioCasamento__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
+                <behavior>Edit</behavior>
                 <field>Qual_tipo_de_hotel_prefere__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
+                <behavior>Edit</behavior>
                 <field>Qual_tipo_de_destino_prefere__c</field>
             </layoutItems>
         </layoutColumns>
@@ -196,11 +196,11 @@
                 <field>QualMesVoceMaisViaja__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
+                <behavior>Edit</behavior>
                 <field>Prioridade_na_hora_de_viajar__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Readonly</behavior>
+                <behavior>Edit</behavior>
                 <field>O_que_mais_importante_investir__c</field>
             </layoutItems>
             <layoutItems>
