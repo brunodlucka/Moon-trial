@@ -251,9 +251,6 @@ public class EfetuarProcessosContratoCriadoUseCase {
 
         
         public DescontoAssinaturaVindiCallout.Discount montarCorpoDesconto(SBQQ__QuoteLine__c line, ProdutoAssinaturaVindiCallout.ProductItemResponse productItemResponse) {
-
-            System.debug('<--- montarCorpoDesconto --->');
-
             DescontoAssinaturaVindiCallout.Discount desconto = new DescontoAssinaturaVindiCallout.Discount();
             desconto.product_item_id = Integer.valueOf(productItemResponse.product_item.id);
             desconto.discount_type = 'amount';
