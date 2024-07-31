@@ -283,18 +283,6 @@ public class CancelamentoInvoluntarioTest {
         System.assertEquals('Cancelamento involuntário débito', assinaturaEncontrada.Status__c);
 	}
 
-    private static Empresa__c obterLimiteDeCasosDeCobrancaAberto() {
-        return [SELECT Name, Valor__c FROM Empresa__c WHERE Name = 'LimiteDeCasosDeCobrancaAberto' LIMIT 1];
-    }
-
-    private static Administracao_de_Assuntos__c obterAssuntoParaCriarCaso() {
-        return [SELECT Id, Direito__c FROM Administracao_de_Assuntos__c LIMIT 1];
-    }
-
-    private static Contrato_Pai__c obterContratoPai() {
-        return [SELECT Id, Contador_de_casos_de_inadimplencia__c FROM Contrato_Pai__c LIMIT 1];
-    }
-
     private static Case obterCasoInvoluntario() {
         return [SELECT Id, Id_Fatura_Vindi__c FROM Case WHERE RecordTypeId =: CasoTipoDeRegistro.CANCELAMENTO_ASSINATURA LIMIT 1];
     }
