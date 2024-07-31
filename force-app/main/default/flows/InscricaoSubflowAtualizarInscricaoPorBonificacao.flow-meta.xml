@@ -4,7 +4,7 @@
     <assignments>
         <name>Atribuir_data_fim</name>
         <label>Atribuir data fim</label>
-        <locationX>270</locationX>
+        <locationX>490</locationX>
         <locationY>782</locationY>
         <assignmentItems>
             <assignToReference>AtivosLoop.Data_Validade_Fim__c</assignToReference>
@@ -20,15 +20,38 @@
                 <elementReference>AtivosLoop</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>DataFimContrato</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DataFim</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>AtivosLoop</targetReference>
         </connector>
     </assignments>
     <assignments>
+        <name>AtribuirDataFimAssinatura</name>
+        <label>Atribuir Data fim Assinatura</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>DataFimContrato</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Assinatura.SBQQ__EndDate__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AtualizarAssinatura</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>RegistrarAssinaturaNoCaso</name>
         <label>Registrar Assinatura no Caso</label>
-        <locationX>50</locationX>
-        <locationY>1322</locationY>
+        <locationX>226</locationX>
+        <locationY>1430</locationY>
         <assignmentItems>
             <assignToReference>ObterCasoDeBonificacao.Assinatura_Gerada__c</assignToReference>
             <operator>Assign</operator>
@@ -50,12 +73,12 @@
     <decisions>
         <name>MotivoDaBonificacao</name>
         <label>Motivo da Bonificação</label>
-        <locationX>50</locationX>
+        <locationX>226</locationX>
         <locationY>458</locationY>
         <defaultConnector>
             <targetReference>ObterAtivos</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Outro</defaultConnectorLabel>
+        <defaultConnectorLabel>Outros</defaultConnectorLabel>
         <rules>
             <name>IndicacaoAmigos</name>
             <conditionLogic>and</conditionLogic>
@@ -67,7 +90,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>AtualizarAssinatura</targetReference>
+                <targetReference>AtribuirDataFimAssinatura</targetReference>
             </connector>
             <label>Indicação Amigos</label>
         </rules>
@@ -75,7 +98,7 @@
     <decisions>
         <name>ObteveCasoDeBonificacao</name>
         <label>Obteve Caso de Bonificação?</label>
-        <locationX>644</locationX>
+        <locationX>974</locationX>
         <locationY>350</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -97,7 +120,7 @@
     <decisions>
         <name>PossivelBonificacao</name>
         <label>Possível Bonificação?</label>
-        <locationX>1073</locationX>
+        <locationX>1480</locationX>
         <locationY>134</locationY>
         <defaultConnectorLabel>Não</defaultConnectorLabel>
         <rules>
@@ -117,22 +140,33 @@
         </rules>
     </decisions>
     <description>30/07/2024 - Junior Zandrowski
-Realizado ajuste na validade dos ativos.
+Realizado ajuste na validade dos ativos, contrato e assinatura.
 
 10/07/2024 - Junior Zandrowski
 Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonificação com as informações atualizadas.</description>
     <environments>Default</environments>
     <formulas>
+        <name>ContractTerm</name>
+        <dataType>Number</dataType>
+        <expression>IF(TEXT({!ObterCasoDeBonificacao.MotivoDaBonificacao__c}) = &apos;Diárias bonificadas retenção&apos;,
+
+MONTH( {!ObterCasoDeBonificacao.Assinatura__r.SBQQ__EndDate__c}) + 12 - MONTH( {!Assinatura.SBQQ__StartDate__c}) + 12 * (YEAR({!ObterCasoDeBonificacao.Assinatura__r.SBQQ__EndDate__c}) - YEAR({!Assinatura.SBQQ__StartDate__c}) -1),
+
+MONTH( {!DataFimContrato}) + 12 - MONTH( {!Assinatura.SBQQ__StartDate__c}) + 12 * (YEAR({!DataFimContrato}) - YEAR({!Assinatura.SBQQ__StartDate__c}) -1))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
         <name>DataFim</name>
         <dataType>Date</dataType>
-        <expression>IF(TEXT({!ObterCasoDeBonificacao.MotivoDaBonificacao__c}) = &apos;Diárias bonificadas retenção&apos;, {!Assinatura.SBQQ__EndDate__c}, ADDMONTHS({!AtivosLoop.Data_Validade_Inicio__c},{!ObterCasoDeBonificacao.NumeroDeCiclos__c}) - 1)</expression>
+        <expression>IF(TEXT({!ObterCasoDeBonificacao.MotivoDaBonificacao__c}) = &apos;Diárias bonificadas retenção&apos;, {!ObterCasoDeBonificacao.Assinatura__r.SBQQ__EndDate__c}, 
+ADDMONTHS({!AtivosLoop.Data_Validade_Inicio__c},{!ObterCasoDeBonificacao.NumeroDeCiclos__c}) - 1)</expression>
     </formulas>
     <interviewLabel>Inscrição - Subflow - {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Inscrição - Subflow - Atualizar Inscrição por Bonificação</label>
     <loops>
         <name>AtivosLoop</name>
         <label>Ativos Loop</label>
-        <locationX>182</locationX>
+        <locationX>402</locationX>
         <locationY>674</locationY>
         <collectionReference>ObterAtivos</collectionReference>
         <iterationOrder>Asc</iterationOrder>
@@ -165,7 +199,7 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
     <recordLookups>
         <name>ObterAtivos</name>
         <label>Obter Ativos</label>
-        <locationX>182</locationX>
+        <locationX>402</locationX>
         <locationY>566</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -186,7 +220,7 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
     <recordLookups>
         <name>ObterCasoDeBonificacao</name>
         <label>Obter Caso de Bonificação</label>
-        <locationX>644</locationX>
+        <locationX>974</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -223,8 +257,8 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
     <recordUpdates>
         <name>AtualizarAssinatura</name>
         <label>Atualizar Assinatura</label>
-        <locationX>50</locationX>
-        <locationY>1214</locationY>
+        <locationX>226</locationX>
+        <locationY>1322</locationY>
         <connector>
             <targetReference>RegistrarAssinaturaNoCaso</targetReference>
         </connector>
@@ -252,15 +286,21 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
                 <elementReference>ObterCasoDeBonificacao.Assinatura__c</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__SubscriptionEndDate__c</field>
+            <value>
+                <elementReference>DataFimContrato</elementReference>
+            </value>
+        </inputAssignments>
         <object>SBQQ__Subscription__c</object>
     </recordUpdates>
     <recordUpdates>
         <name>AtualizarAtivos</name>
         <label>Atualizar Ativos</label>
-        <locationX>182</locationX>
+        <locationX>402</locationX>
         <locationY>974</locationY>
         <connector>
-            <targetReference>AtualizarAssinatura</targetReference>
+            <targetReference>AtualizarContratoFilho</targetReference>
         </connector>
         <faultConnector>
             <isGoTo>true</isGoTo>
@@ -271,15 +311,43 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
     <recordUpdates>
         <name>AtualizarCaso</name>
         <label>Atualizar Caso</label>
-        <locationX>50</locationX>
-        <locationY>1430</locationY>
+        <locationX>226</locationX>
+        <locationY>1538</locationY>
         <faultConnector>
             <targetReference>CriarLog</targetReference>
         </faultConnector>
         <inputReference>ObterCasoDeBonificacao</inputReference>
     </recordUpdates>
+    <recordUpdates>
+        <name>AtualizarContratoFilho</name>
+        <label>Atualizar Contrato Filho</label>
+        <locationX>402</locationX>
+        <locationY>1082</locationY>
+        <connector>
+            <targetReference>AtualizarAssinatura</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>CriarLog</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Assinatura.SBQQ__Contract__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ContractTerm</field>
+            <value>
+                <elementReference>ContractTerm</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contract</object>
+    </recordUpdates>
     <start>
-        <locationX>947</locationX>
+        <locationX>1354</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>PossivelBonificacao</targetReference>
@@ -289,8 +357,8 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
     <subflows>
         <name>CriarLog</name>
         <label>Criar Log</label>
-        <locationX>710</locationX>
-        <locationY>1538</locationY>
+        <locationX>1194</locationX>
+        <locationY>1646</locationY>
         <flowName>Log_Subflow_Excecao_de_flows</flowName>
         <inputAssignments>
             <name>Id_da_conta</name>
@@ -326,5 +394,19 @@ Criado para atender a US 7577 e atualizar a Assinatura, Ativos e Caso de Bonific
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Asset</objectType>
+    </variables>
+    <variables>
+        <name>DataFimContrato</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DeveAtualizar</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>
