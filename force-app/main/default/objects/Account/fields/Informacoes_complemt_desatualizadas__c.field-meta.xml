@@ -4,9 +4,16 @@
     <description>17/07/2023 - André Pereira
 Indica se as informações complementares do titular da conta estão desatualizadas.É preenchido automaticamente pelo sistema com base nos dados do titular da conta.</description>
     <externalId>false</externalId>
-    <formula>ISBLANK(TEXT(Sexo__c)) || ISBLANK(TEXT(Profissao__c)) || ISBLANK(TEXT(Faixa_de_renda__c)) || ISBLANK(TEXT(Estado_civil__c)) || ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c)) || ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c)) || ISBLANK(TEXT(Quantas_vezes_viaja_anualmente__c)) || ISBLANK(TEXT(O_que_mais_importante_investir__c)) || ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c)) || ISNULL(Qual_o_mes_que_voce_mais_viaja__c)
+    <formula>ISBLANK(TEXT(Genero__c)) || ISBLANK(TEXT(ProfissaoCliente__c)) || ISBLANK(TEXT(FaixaDeRenda__c)) || ISBLANK(TEXT(EstadoCivil__c)) || ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c)) ||
+ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c)) || ISBLANK(TEXT(QuantasVezesViajaAnualmente__c)) ||
+ISBLANK(TEXT(O_que_mais_importante_investir__c)) || ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c)) || ISNULL(QualMesVoceMaisViaja__c) 
 
-/* 09/07/2024
+/* 16/07/2024
+ISBLANK(TEXT(Sexo__c)) || ISBLANK(TEXT(Profissao__c)) || ISBLANK(TEXT(Faixa_de_renda__c)) || ISBLANK(TEXT(Estado_civil__c)) || ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c)) ||
+ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c)) || ISBLANK(TEXT(Quantas_vezes_viaja_anualmente__c)) ||
+ISBLANK(TEXT(O_que_mais_importante_investir__c)) || ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c)) || ISNULL(Qual_o_mes_que_voce_mais_viaja__c) 
+
+09/07/2024
 ISBLANK(Sexo__c) || ISBLANK(Profissao__c) || Faixa_de_renda__c = 0 || ISBLANK(Estado_civil__c) || ISBLANK(TEXT(Qual_tipo_de_hotel_prefere__c)) ||
 ISBLANK(TEXT(Qual_tipo_de_destino_prefere__c)) || OR(ISNULL(Quantas_vezes_viaja_anualmente__c), Quantas_vezes_viaja_anualmente__c&lt;=0) || 
 ISBLANK(TEXT(O_que_mais_importante_investir__c)) || ISBLANK(TEXT(Prioridade_na_hora_de_viajar__c)) || ISBLANK(Quem_normalmente_planeja_viagens__c) || 
