@@ -17,6 +17,7 @@ public class QuoteLineRepository extends AbstractRepository {
                         SBQQ__ProductSubscriptionType__c,
                         SBQQ__SubscriptionType__c,
                         SBQQ__TotalDiscountAmount__c,
+                        SBQQ__TotalDiscountRate__c,
                         SBQQ__ProductName__c,
                         SBQQ__ListPrice__c, //preco sem desconto unitario
                         SBQQ__ProductCode__c,

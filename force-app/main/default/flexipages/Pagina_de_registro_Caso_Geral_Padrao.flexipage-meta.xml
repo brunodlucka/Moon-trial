@@ -199,10 +199,16 @@
                         <valueListItems>
                             <value>Case.BonificacaoDeDiarias</value>
                             <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Assunto__r.Name}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Bonificação de Diárias</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Status}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Novo</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
@@ -250,6 +256,103 @@
         <type>Region</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.BonificacaoDeDiariasAprovada__c</fieldItem>
+                <identifier>RecordBonificacaoDeDiariasAprovada_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.MotivoDaBonificacao__c</fieldItem>
+                <identifier>RecordMotivoDaBonificacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-c9b2c900-5b71-43af-95a8-1d639b87b9ba</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantidadeDeDiariasBonificadas__c</fieldItem>
+                <identifier>RecordQuantidadeDeDiariasBonificadas_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.VigenciaBonificacao__c</fieldItem>
+                <identifier>RecordVigenciaBonificacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-f1714b4f-a02d-4569-b815-2dd724ba8e8d</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-c9b2c900-5b71-43af-95a8-1d639b87b9ba</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-f1714b4f-a02d-4569-b815-2dd724ba8e8d</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-03605ff8-d5a3-45b2-bf11-bb7b82ac0b87</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-03605ff8-d5a3-45b2-bf11-bb7b82ac0b87</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações Bonificação</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto__r.Name}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Bonificação de Diárias</rightValue>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentName>force:detailPanel</componentName>

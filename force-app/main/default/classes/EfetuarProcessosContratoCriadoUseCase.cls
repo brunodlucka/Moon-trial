@@ -255,7 +255,7 @@ public class EfetuarProcessosContratoCriadoUseCase {
             desconto.product_item_id = Integer.valueOf(productItemResponse.product_item.id);
             desconto.discount_type = 'amount';
             desconto.status = 'active';
-            desconto.cycles = 12;
+            desconto.cycles = line.SBQQ__TotalDiscountRate__c == 100 ? Integer.valueOf(line.CiclosDePagamento__c) : 12;
             desconto.amount = (line.SBQQ__TotalDiscountAmount__c / desconto.cycles).setScale(4);
             desconto.quantity = 1;
             return desconto;

@@ -1,31 +1,72 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Primeiro_acesso</members>
-		<name>Audience</name>
+		<members>AprovarCotacaoBonificacaoUseCase</members>
+		<members>AprovarCotacaoBonificacaoUseCaseTest</members>
+		<members>SBQQQuoteTriggerHandler</members>
+		<members>SubscriptionRepository</members>
+		<members>SubscriptionRepositoryTest</members>
+		<members>EfetuarProcessosContratoCriadoUCTest</members>
+		<members>EfetuarProcessosContratoCriadoUseCase</members>
+		<members>QuoteLineRepository</members>
+		<members>QuoteLineRepositoryTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>AtualizarPagina</members>
-		<name>AuraDefinitionBundle</name>
+		<members>Case.ProcessoDeAprovacaoDeBonificacao</members>
+		<name>ApprovalProcess</name>
 	</types>
 	<types>
-		<members>Account.Informacoes_complemt_desatualizadas__c</members>
-		<members>User.PrimeiroAcesso__c</members>
+		<members>Account.FaseExpansao__c</members>
+		<members>Case.BonificacaoDeDiariasAprovada__c</members>
+		<members>Case.MotivoDaBonificacao__c</members>
+		<members>Case.NumeroDeCiclos__c</members>
+		<members>Case.QuantidadeDeDiariasBonificadas__c</members>
+		<members>Case.VigenciaBonificacao__c</members>
+		<members>SBQQ__Subscription__c.AssinaturaBonificada__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ComunidadeContaInformacoesComplementares</members>
-		<members>ContaInformacoesComplementares</members>
-		<members>Contato_Principal_Flow_Criar_usuario_de_comunidade_Nova_Versao</members>
+		<members>unfiled$public/EmailParaAprovarBonificacao</members>
+		<name>EmailTemplate</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>CasoFlowBonificacaoDeDiarias</members>
+		<members>Caso_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Caso_Congelamento_de_Contrato</members>
+		<members>Caso_Flow_Manutencao_de_Assinatura_v3</members>
+		<members>Caso_Screen_Flow_Prorrogacao_de_assinatura</members>
+		<members>Comunidade_Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</members>
+		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<members>CotacaoSubflowCriarCotacaoBonificacao</members>
+		<members>InscricaoSubflowAtualizarInscricaoPorBonificacao</members>
+		<members>Inscricao_Flow_Depois_Criar_e_Atualizar</members>
+		<members>Inscricao_Subflow_Quantidade_de_diarias_nao_utilizadas</members>
+		<members>OportunidadeSubflowCriarOportunidadeDeBonificacao</members>
+		<members>Inscricao_Flow_Antes_criar_e_atualizar</members>
 		<name>Flow</name>
 	</types>
 	<types>
-		<members>Comunidade</members>
-		<name>Network</name>
+		<members>Case.BonificacaoDeDiarias</members>
+		<name>QuickAction</name>
 	</types>
 	<types>
-		<members>Comunidade1</members>
-		<name>SiteDotCom</name>
+		<members>Case</members>
+		<name>Workflow</name>
+	</types>
+	<types>
+		<members>Case.BonificacaoDeDiariasAprovada</members>
+		<name>WorkflowFieldUpdate</name>
+	</types>
+    <types>
+		<members>Case-Layout de página - Caso - Padrão</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Administrador</members>
+		<members>SBQQ__Subscription__c-Layout de página - Inscrição - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>60.0</version>
 </Package>
