@@ -251,26 +251,30 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void cancelarAssinaturaSAP(SBQQ__Subscription__c assinatura, contract contratoFilho) {
-        AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
-        AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
-        subscriptionStatus.Status = 'asOnHold';
-        this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
-        
-        AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
-        List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
-        for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()){
-            if(item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c){
-                listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
-                break;
+        try {
+            AssinaturaSAPCallout.SubscriptionResponse subscriptionResponse = this.assinaturaSAPCallout.consultar(contratoFilho.Id_Assinatura_SAP__c);
+            AssinaturaSAPCallout.Subscription subscriptionStatus = new AssinaturaSAPCallout.Subscription();
+            subscriptionStatus.Status = 'asOnHold';
+            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+            
+            AssinaturaSAPCallout.Subscription subscriptionDados = new AssinaturaSAPCallout.Subscription();
+            List<AssinaturaSAPCallout.BlanketAgreementsItemsLine> listaItemsLine = new List<AssinaturaSAPCallout.BlanketAgreementsItemsLine>();
+            for(AssinaturaSAPCallout.BlanketAgreementsItemsLine item : subscriptionResponse.getItensAssinatura()){
+                if(item.ItemNo == assinatura.SBQQ__Product__r.IdSAP__c){
+                    listaItemsLine.add(new AssinaturaSAPCallout.BlanketAgreementsItemsLine().criar(1, 0.0, 0.0, item));
+                    break;
+                }
             }
+            subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
+            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
+            
+            subscriptionStatus.Status = 'asTerminated';
+            subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
+            subscriptionStatus.TerminateDate = String.valueOf(Date.today());
+            this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
+        } catch (Exception ex) {
+            System.debug('Exception Cancelamento - cancelarAssinaturaSAP - ' + ex.getStackTraceString());
         }
-        subscriptionDados.BlanketAgreements_ItemsLines = listaItemsLine;
-        this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionDados);
-        
-        subscriptionStatus.Status = 'asTerminated';
-        subscriptionStatus.U_CancMemo = 'Cancelamento a pedido';
-        subscriptionStatus.TerminateDate = String.valueOf(Date.today());
-        this.assinaturaSAPCallout.atualizar(contratoFilho.Id_Assinatura_SAP__c, subscriptionStatus);
     }
 
     private void criarCasoSAP(Account acc, SBQQ__Subscription__c assinatura){
@@ -425,23 +429,27 @@ public abstract class CancelamentoAssinaturasAbstract {
     }
 
     private void realizarOperacoesSAP(SBQQ__Subscription__c assinatura, Contract contratoFilho, Account acc, ParametrosProcesso parametros, SBQQ__QuoteLine__c linhaParcela, Case casoCancelamento, SBQQ__QuoteLine__c linhaMulta){
-        List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
+        try {
+            List<SBQQ__Subscription__c> assinaturas = this.mapContratoFilhoAssinaturas.get(contratoFilho.Id);
         
-        if (temValorDeMulta(parametros)) {
-            gerarParcelaUnicaParaMulta(acc, contratoFilho, assinatura, linhaMulta, parametros);
-        }
-
-        if (!this.clienteTemPedidoAbertoSAP) {
-            if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
-                gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
+            if (temValorDeMulta(parametros)) {
+                gerarParcelaUnicaParaMulta(acc, contratoFilho, assinatura, linhaMulta, parametros);
             }
-
-            if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
-                cancelarAssinaturaSAP(assinatura, contratoFilho);    
+    
+            if (!this.clienteTemPedidoAbertoSAP) {
+                if (assinaturaPossuiDiariasUtilizadas(assinatura)) {
+                    gerarParcelaUnicaParaDiariasUtilizadas(acc, assinatura, contratoFilho, new List<SBQQ__QuoteLine__c>{linhaParcela}, casoCancelamento, parametros);
+                }
+    
+                if (isUltimaAssinaturaDoContratoFilho(assinaturas)) {
+                    cancelarAssinaturaSAP(assinatura, contratoFilho);    
+                }
             }
-        }
-        else {
-            criarCasoSAP(acc, assinatura);
+            else {
+                criarCasoSAP(acc, assinatura);
+            }
+        } catch (Exception ex) {
+            System.debug('Exception Cancelamento - realizarOperacoesSAP - ' + ex.getStackTraceString());
         }
     }
 

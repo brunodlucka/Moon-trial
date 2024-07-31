@@ -51,25 +51,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             System.debug('execute conta assinaturas size: ' + assinaturasConta.size());
             
             try {
-                List<Case> casosInadimplentes = this.casosPorContaMap.get(conta.Id);
-    
-                if (casosInadimplentes == null) { continue; }
-
-                Date dataVencimentoMaisAntiga = casosInadimplentes[0].Vencimento_da_fatura__c;
-
-                if (!atingiuLimiteDeCasosDeCobrancaEmAberto(casosInadimplentes)) { continue; }
-                if (!atingiuLimiteVencimentoPrimeiraCobranca(casosInadimplentes)) { continue; }
-
-                CobrancaVindiCallout.ChargeResponse resposta = this.cobrancaVindiCallOut.consultarCobrancaPor(conta.Id_Vindi__c, dataVencimentoMaisAntiga);
-
-                if (!atingiuLimiteDeFaturasEmAbertoNaVindi(resposta)) {
-                    List<Case> casosComFaturaPaga = procurarCasosComFaturaPagaNaVindi(resposta, casosInadimplentes);
-                    fecharCasos(casosComFaturaPaga);
-                    this.log.setContaId(conta.Id);
-                    this.cobrancaVindiCallOut.salvarLogs();
-                    continue;
-                }
-
                 Case casoCancelamento = criarCasoInvoluntario(conta);
                 System.debug('execute casoCancelamento: ' + casoCancelamento);
 
@@ -223,31 +204,6 @@ global class CancelamentoInvoluntarioScheduler implements Database.Batchable<sOb
             }
         }
         return assinaturasPorAccountId;
-    }
-
-    private Boolean atingiuLimiteVencimentoPrimeiraCobranca(List<Case> casosInadimplentes) {
-        return casosInadimplentes[0].Vencimento_da_fatura__c.daysBetween(Date.today()) >= ConfiguracaoEmpresaUtils.obterTempoDoLimiteVencimentoDaFaturaMaisAntiga();
-    }   
-
-    private Boolean atingiuLimiteDeCasosDeCobrancaEmAberto(List<Case> casosInadimplentes) {
-        return casosInadimplentes.size() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
-    }
-
-    private Boolean atingiuLimiteDeFaturasEmAbertoNaVindi(CobrancaVindiCallout.ChargeResponse resposta) {
-        return resposta.quantidadeDeFaturasEmAberto() >= ConfiguracaoEmpresaUtils.obterLimiteNumeroDeCasosCobrancaEmAberto();
-    }
-
-    private List<Case> procurarCasosComFaturaPagaNaVindi(CobrancaVindiCallout.ChargeResponse resposta, List<Case> casosInadimplentes) {
-        List<Case> casosComFaturaPaga = new List<Case>();
-        for (Case caso : casosInadimplentes) {
-            for (CobrancaVindiCallout.Charge charge : resposta.charges) {
-                if (caso.Id_Fatura_Vindi__c == String.valueOf(charge.bill.id) && charge.status == 'paid') { 
-                    casosComFaturaPaga.add(caso);
-                    break;
-                }
-            }
-        }
-        return casosComFaturaPaga;
     }
 
     private void fecharCasos(List<Case> casosParaFinalizar) {
