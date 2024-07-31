@@ -987,7 +987,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Gênero</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fInformeGenero</name>
@@ -1024,7 +1024,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Profissão</fieldText>
                     <fieldType>ComponentChoice</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
                 </fields>
                 <fields>
@@ -1037,7 +1037,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Faixa de renda</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fEstadoCivil</name>
@@ -1049,7 +1049,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Estado civil</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fDataAniversarioCasamento</name>
@@ -1093,7 +1093,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Qual tipo de hotel prefere?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fQualTipoDestinoPrefere</name>
@@ -1105,7 +1105,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Qual tipo de destino prefere?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fQuantasVezesViajaAnualmente</name>
@@ -1117,7 +1117,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Quantas vezes viaja anualmente?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fPrioridadeHoraViajar</name>
@@ -1129,7 +1129,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Prioridade na hora de viajar</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fPossuiFilhos</name>
@@ -1141,7 +1141,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>Possui filhos entre 0 e 16 anos?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <fields>
                     <name>fQuantosFilhos</name>
@@ -1175,7 +1175,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <fieldText>O que é mais importante investir?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>false</isRequired>
+                    <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
                     <name>width</name>
