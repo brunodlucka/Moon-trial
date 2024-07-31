@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
+		<members>Primeiro_acesso</members>
+		<name>Audience</name>
+	</types>
+	<types>
 		<members>AtualizarPagina</members>
 		<name>AuraDefinitionBundle</name>
 	</types>
 	<types>
+		<members>Account.Informacoes_complemt_desatualizadas__c</members>
 		<members>User.PrimeiroAcesso__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
 		<members>ComunidadeContaInformacoesComplementares</members>
+		<members>ContaInformacoesComplementares</members>
 		<members>Contato_Principal_Flow_Criar_usuario_de_comunidade_Nova_Versao</members>
 		<name>Flow</name>
 	</types>
@@ -20,10 +26,6 @@
 	<types>
 		<members>Comunidade1</members>
 		<name>SiteDotCom</name>
-	</types>
-		<types>
-		<members>Primeiro_acesso</members>
-		<name>Audience</name>
 	</types>
 	<version>60.0</version>
 </Package>
