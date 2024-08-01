@@ -15,7 +15,7 @@ public class UserRepository extends AbstractRepository{
     }
 
     public User obterUsuarioParaFinalizarCaso() {
-        return [SELECT Id, Name FROM User WHERE Name ='Usuário Integração' LIMIT 1];
+        return [SELECT Id, Name FROM User WHERE Name = 'Usuário Integração SF' LIMIT 1];
     }
 
     public User obterUsuarioPeloIdDaConta (Id idDaConta) {

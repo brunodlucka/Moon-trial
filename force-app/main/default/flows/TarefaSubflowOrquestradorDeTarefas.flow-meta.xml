@@ -305,10 +305,10 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>input_Opportunity.Proprietario_da_Oportunidade__c</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>formulaUsuarioIntegracao</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Usuário Integração</stringValue>
+                    <booleanValue>false</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -658,7 +658,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>02/07/2024 - Junior Zandrowski: Inclusão de lógica de criação de Tarefas para o objeto Lead.
+    <description>01/08/2024 - Leonardo Barão
+Alterando a condição do nome do Usuário de Integração para &apos;Começa com&apos; por causa da alteração dos usuários de integração. (8023)
+
+02/07/2024 - Junior Zandrowski: Inclusão de lógica de criação de Tarefas para o objeto Lead.
 
 28/06/2024 - Otavio Passarelli: Subflow chamado pelo Trigger Flow da Oportunidade (after) e Trigger Flow da Tarefa (after) para criação de Tarefas na Oportunidade de acordo com sua fase.</description>
     <environments>Default</environments>
@@ -668,6 +671,11 @@
         <dataType>Number</dataType>
         <expression>{!input_Tarefa.OrdemDaTarefa__c} + 1</expression>
         <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>formulaUsuarioIntegracao</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!input_Opportunity.Proprietario_da_Oportunidade__c}, &apos;Usuário Integração&apos;)</expression>
     </formulas>
     <interviewLabel>Tarefa - Subflow - Orquestrador de Tarefas {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Tarefa - Subflow - Orquestrador de Tarefas</label>
