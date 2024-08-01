@@ -1102,7 +1102,7 @@ Criado para registro de informações complementares no console e na comunidade.
                     <defaultValue>
                         <elementReference>Obter_Conta.Qual_tipo_de_destino_prefere__c</elementReference>
                     </defaultValue>
-                    <fieldText>Qual tipo de destino prefere?</fieldText>
+                    <fieldText>Qual o seu perfil de viajante?</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
