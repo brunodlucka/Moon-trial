@@ -24,11 +24,11 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>heitor.bresola@viagensmontreal.com.hm</name>
+                <name>amanda.lacerda@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
-                <name>leonardo.barao@viagensmontreal.com.hm</name>
+                <name>heitor.bresola@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>

@@ -6,7 +6,7 @@
         <type>owner</type>
     </allowedSubmitters>
     <allowedSubmitters>
-        <submitter>COO</submitter>
+        <submitter>Admin</submitter>
         <type>roleSubordinatesInternal</type>
     </allowedSubmitters>
     <approvalPageFields>
@@ -26,11 +26,15 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>deloitte@montrealviagens.com</name>
+                <name>amanda.lacerda@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
-                <name>leonardo.araujo@viagensmontreal.com</name>
+                <name>andre.gomes@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>levilton.vilasboas@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
