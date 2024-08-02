@@ -76,6 +76,15 @@ public class DetalhesConsultaReservaControllerTest {
     }
 
     @isTest
+    public static void gerarVoucherDocumentTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+        Test.startTest();
+            String linkURL = DetalhesConsultaReservaController.gerarVoucherDocument(reserva.Id, reserva.Numero_da_reserva__c);
+        Test.stopTest();
+        System.assertEquals(linkURL != null, true, 'Deveria retornar link');
+    }
+
+    @isTest
     public static void cenarioExececaoAoGerarVoucher() {
         String base64 = DetalhesConsultaReservaController.gerarVoucherEmBase64(null);
 
