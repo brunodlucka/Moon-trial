@@ -48,7 +48,7 @@ public class UpgradePlanoCommunityUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c ();
-        request.Name = 'ObterTokenOrg';
+        request.Name = 'ObterTokenOrgComunidade';
         request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;

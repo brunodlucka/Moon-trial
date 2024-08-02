@@ -52,6 +52,8 @@
             <stringValue>Contrato Filho - Subflow - Atualização das informações de renovação</stringValue>
         </value>
     </constants>
+    <description>01/08/2024 - Leonardo Barão
+Recuperando o Usuário Integração SF para atribuir na renovação do CF. (8023)</description>
     <environments>Default</environments>
     <interviewLabel>Contrato Filho - Subflow - Atualização das informações de renovação {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Contrato Filho - Subflow - Atualização das informações de renovação</label>
@@ -148,24 +150,17 @@
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>FirstName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Usuário</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>LastName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Integração</stringValue>
-            </value>
-        </filters>
-        <filters>
             <field>IsActive</field>
             <operator>EqualTo</operator>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Usuário Integração SF</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>

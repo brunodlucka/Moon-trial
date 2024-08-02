@@ -51,7 +51,7 @@ public class UserRepositoryTest {
     @IsTest
     public static void obterUsuarioUsuarioIntegracao() {
         User usuario = new UserRepository().obterUsuarioParaFinalizarCaso();
-        System.assertEquals('Usuário Integração', usuario.Name);
+        System.assertEquals('Usuário Integração SF', usuario.Name);
     }
 
     @IsTest
