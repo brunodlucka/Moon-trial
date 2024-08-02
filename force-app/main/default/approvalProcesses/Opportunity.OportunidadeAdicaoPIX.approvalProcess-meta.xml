@@ -13,10 +13,6 @@
         <allowDelegate>true</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>deloitte@montrealviagens.com</name>
-                <type>user</type>
-            </approver>
-            <approver>
                 <name>drielly.souza@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
