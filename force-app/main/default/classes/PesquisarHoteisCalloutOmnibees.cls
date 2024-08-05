@@ -187,6 +187,7 @@ public class PesquisarHoteisCalloutOmnibees implements
         private VendorMessagesType VendorMessagesType;
         private Policy Policy;
         private ContactNumbersType ContactNumbersType;  //Kaiser - OS 2417125 - API SAP - Sincronização hotel
+        private Position Position;
 
         public Integer obterCodigoDoHotel () {
             return HotelRef.obterCodigo();
@@ -242,6 +243,14 @@ public class PesquisarHoteisCalloutOmnibees implements
         public Policy obterPoliticas() {
             return this.Policy;
         }
+
+        public String obterLatitude() {
+            return Position.obterLatitude();
+        }
+        public String obterLongitude() {
+            return Position.obterLongitude();
+        }
+
     }
 
     //Kaiser - OS 2417125 - API SAP - Sincronização hotel - [inicio]
@@ -317,6 +326,19 @@ public class PesquisarHoteisCalloutOmnibees implements
             return PostalCode;
         }                
         // Kaiser - OS 2417125 - API SAP - Sincronização hotel [final]
+    }
+
+    @TestVisible
+    private class Position {
+        private String Latitude;
+        private String Longitude;
+
+        public String obterLatitude() {
+            return Latitude;
+        }
+        public String obterLongitude() {
+            return Longitude;
+        }
     }
 
     @TestVisible
