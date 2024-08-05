@@ -24,6 +24,7 @@ import obterInformacoesResgate from '@salesforce/apex/DetalhesConsultaReservaCon
 import obterDescricaoDeHoteis from '@salesforce/apex/ObterDescricaoHotelOmnibeesController.executar';
 import verificarTipoDeCancelamento from '@salesforce/apex/CancelarReservaOmnibeesController.verificarTipoDeCancelamento';
 import gerarVoucher from '@salesforce/apex/DetalhesConsultaReservaController.gerarVoucherEmBase64';
+import gerarVoucherDocument from '@salesforce/apex/DetalhesConsultaReservaController.gerarVoucherDocument';
 import { toastErro, toastAviso, toastSucesso } from 'c/showToast';
 import { loadScript } from 'lightning/platformResourceLoader';
 import { loadStyle } from 'lightning/platformResourceLoader';
@@ -41,6 +42,9 @@ const DATA_APPLICATION = "data:application/pdf;base64,";
 const TIPO_CONTEUDO = "application/pdf";
 
 export default class TelaConsultaDetalhesReserva extends LightningElement {
+
+    mobile = false;
+    desktop = false;
 
     @track loadSpinner = false;
     @track carregouDados = false;
@@ -131,6 +135,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     };
 
     connectedCallback() {
+
+        this.obterDispositivo();
+
         this.usuarioComunidade = this.isCommunity();
         if(this.isCommunity()) {
             this.botaoVoltarVisivel = true;
@@ -146,6 +153,20 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         ])
     }
 
+    obterDispositivo() {
+        const userAgent = window.navigator.userAgent;
+        
+        const mobileRegex = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
+        
+        if (mobileRegex.test(userAgent)) {
+            this.mobile = true;
+        } else {
+            this.desktop = true;
+        }
+        
+        console.log('isMobile: ' + this.mobile, 'isDesktop: ' + this.desktop);
+    }
+
     isCommunity() {return this.numeroDaReserva != undefined;}
 
     visualizarVoucher() {
@@ -153,7 +174,11 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.realizarDownloadDoVoucher();
         }
         else {
-            this.renderizarVoucherEmNovaAba();
+            if(this.desktop){
+                this.renderizarVoucherEmNovaAba();
+            }else{
+                this.renderizarVoucher();
+            }            
         }
     }
 
@@ -161,29 +186,59 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         var url = '/apex/VoucherReservaPdf?reservaId='+this.resgate.Id;
         window.open(url, '_blank');
     }
+    renderizarVoucher() {
+        var url = '/apex/VoucherReservaPdf?reservaId='+this.resgate.Id;
+        window.location.href = url;
+    }
 
     realizarDownloadDoVoucher() {
         this.loadSpinner = true;
-        gerarVoucher({numeroDaReserva : this.numeroDaReserva})
-        .then(result => {
-            if(result == 'excecao') {
-                toastErro(ERRO_INESPERADO_MSG, this, null);
-                return;
-            }
-            if(result === null || result === '') {
-                toastAviso('Não foi possível gerar o voucher', this);
-                return;
-            }
+
+        if(this.desktop){
+            gerarVoucher({numeroDaReserva : this.numeroDaReserva})
+            .then(result => {
+                if(result == 'excecao') {
+                    toastErro(ERRO_INESPERADO_MSG, this, null);
+                    return;
+                }
+                if(result === null || result === '') {
+                    toastAviso('Não foi possível gerar o voucher', this);
+                    return;
+                }
 
             var strFile = DATA_APPLICATION + result;
             window.download(strFile, nomeArquivoVoucherReserva.replace("{numeroDaReserva}", this.numeroDaReserva), TIPO_CONTEUDO);
 
-        }).catch(error => {
-            toastErro(ERRO_INESPERADO_MSG, this, error);
+            }).catch(error => {
+                toastErro(ERRO_INESPERADO_MSG, this, error);
 
-        }).finally(() => {
-            this.loadSpinner = false;
-        });
+            }).finally(() => {
+                this.loadSpinner = false;
+            });
+        }else{
+
+            gerarVoucherDocument({ resgateId : this.resgate.Id, numeroDaReserva : this.numeroDaReserva})
+            .then(result => {
+
+                if(result == 'excecao') {
+                    toastErro(ERRO_INESPERADO_MSG, this, null);
+                    return;
+                }
+                if(result === null || result === '') {
+                    toastAviso('Não foi possível gerar o voucher', this);
+                    return;
+                }
+
+                window.location.href = result;
+
+            }).catch(error => {
+                toastErro(ERRO_INESPERADO_MSG, this, error);
+
+            }).finally(() => {
+                this.loadSpinner = false;
+            });
+        }
+        
     }
 
     renderedCallback() {

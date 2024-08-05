@@ -1,47 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdicaoDiariasCommunityCallOut</members>
-		<members>AdicaoDiariasCommunityCallOutTest</members>
-		<members>GanharOportunidadeCallOut</members>
-		<members>GanharOportunidadeCallOutTest</members>
-		<members>UpgradePlanoCommunityCallout</members>
-		<members>UpgradePlanoCommunityCalloutTest</members>
-		<members>UpgradePlanoCommunityControllerTest</members>
-		<members>UpgradePlanoCommunityUseCaseTest</members>
-		<members>UserRepository</members>
-		<members>UserRepositoryTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Case.ProcessoDeAprovacaoDeBonificacao</members>
-		<members>Case.Processo_de_aprovacao_de_desconto</members>
-		<members>Case.Processo_de_aprovacao_isencao_multa</members>
-		<members>Opportunity.OportunidadeAdesaoBBRealiza</members>
-		<members>Opportunity.OportunidadeAdesaoPIX</members>
-		<members>Opportunity.OportunidadeAdicaoBBRealiza</members>
-		<members>Opportunity.OportunidadeAdicaoPIX</members>
-		<members>Opportunity.OportunidadeReativacaoBBRealiza</members>
-		<members>Opportunity.OportunidadeReativacaoPIX</members>
-		<members>Opportunity.OportunidadeUpgradeBBRealiza</members>
-		<members>Opportunity.OportunidadeUpgradePIX</members>
-		<members>Opportunity.Oportunidade_Adesao_Cartao_de_Credito</members>
-		<members>Opportunity.Oportunidade_Adesao_Debito_em_Conta</members>
-		<members>Opportunity.Oportunidade_Adicao_Boleto</members>
-		<members>Opportunity.Oportunidade_Adicao_Cartao_de_Credito</members>
-		<members>Opportunity.Oportunidade_Adicao_Debito_em_Conta</members>
-		<members>Opportunity.Oportunidade_Antecipacao_de_Renovacao</members>
-		<members>Opportunity.Oportunidade_Reativacao_Cartao_de_Cred</members>
-		<members>Opportunity.Oportunidade_Reativacao_Debito_em_Cont</members>
-		<members>Opportunity.Oportunidade_Upgrade_Cartao_de_Credito</members>
-        <members>Opportunity.Oportunidade_Upgrade_Debito_em_Conta</members>
-		<name>ApprovalProcess</name>
-	</types>
-	<types>
-		<members>ContratoFilhoSubflowAtualizacaoInformacoesRenovacao</members>
-		<members>OportunidadeSubflowAtualizarFase</members>
-		<members>TarefaSubflowOrquestradorDeTarefas</members>
-		<name>Flow</name>
+		<members>telaConsultaDetalhesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

@@ -142,6 +142,22 @@ public without sharing class DetalhesConsultaReservaController {
     }
 
     @AuraEnabled
+    public static string gerarVoucherDocument(String resgateId, String numeroDaReserva){
+        try {
+            PageReference pageRef = Page.VoucherReservaPdf;
+            pageRef.getParameters().put('reservaId', resgateId);
+            pageRef.getParameters().put('format', 'pdf');
+            Blob pdfBlob = !Test.isRunningTest() ? pageRef.getContent() : Blob.valueOf('Fake');
+
+            return obterURLDownload(pdfBlob,resgateId,numeroDaReserva);
+
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+            return EXCECAO;
+        }
+    }
+
+    @AuraEnabled
     public static String gerarVoucherEmBase64(String numeroDaReserva) {
         try {
             Resgate__c resgate = new ResgateRepository().obterPorNumeroDaReserva(numeroDaReserva);
@@ -160,6 +176,60 @@ public without sharing class DetalhesConsultaReservaController {
         return !Test.isRunningTest() ? pageRef.getContent() : Blob.valueOf('Fake');
     }
 
+    private static String obterURLDownload(Blob pdfBlob, String resgateId, String numeroDaReserva){
+        
+        try {
+            String contentVersionId = obterContentVersionId(pdfBlob, numeroDaReserva);
+            String contentDocumentId = obterContentDocumentId(contentVersionId);
+            criarContentLink(contentDocumentId, resgateId);
+            return obterURLPDF(contentVersionId);
+
+        } catch (Exception ex) {
+            new Log().excecao(ex);
+            return EXCECAO;
+        }
+        
+    }
+
+    private static String obterURLPDF(String ContentVersionId){
+        ContentDistribution distribuition = new ContentDistribution();
+        distribuition.Name = 'Voucher Content Distribuition';
+        distribuition.ContentVersionId = ContentVersionId;
+        distribuition.PreferencesAllowViewInBrowser= true;
+        distribuition.PreferencesLinkLatestVersion=true;
+        distribuition.PreferencesNotifyOnVisit=false;
+        distribuition.PreferencesPasswordRequired=false;
+        distribuition.PreferencesAllowOriginalDownload= true;
+        distribuition.PreferencesAllowPDFDownload = true;
+        insert distribuition;
+
+        return [SELECT Id, PdfDownloadUrl FROM ContentDistribution WHERE Id = :distribuition.Id LIMIT 1].PdfDownloadUrl;
+    }
+
+    private static void criarContentLink(String contentDocumentId, String resgateId){
+        ContentDocumentLink docLink = new ContentDocumentLink(
+            ContentDocumentId = contentDocumentId,
+            LinkedEntityId = resgateId,
+            ShareType = 'V',
+            Visibility = 'AllUsers'
+        );
+        insert docLink;
+    }
+
+    private static String obterContentVersionId(Blob pdfBlob, String numeroDaReserva){
+        ContentVersion contentVersion = new ContentVersion();
+        contentVersion.Title = (System.Label.nomeArquivoVoucherReserva).replace('{numeroDaReserva}', numeroDaReserva);
+        contentVersion.PathOnClient = (System.Label.nomeArquivoVoucherReserva).replace('{numeroDaReserva}', numeroDaReserva);
+        contentVersion.VersionData = pdfBlob;
+        insert contentVersion;
+
+        return contentVersion.Id;
+    }
+
+    private static String obterContentDocumentId(String contentVersionId){
+        return [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :contentVersionId LIMIT 1].ContentDocumentId;
+    }
+    
     public class Output {
         @AuraEnabled
         public Resgate__c resgate {get; set;}
