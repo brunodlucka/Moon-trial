@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>atribuicao_AtualizarCaracteristicasRenovacaoAssinatura</name>
+        <label>Atualizar características de renovação da assinatura</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__RenewalQuantity__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__ProductSubscriptionType__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>One-time</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.SBQQ__SubscriptionType__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>One-time</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</name>
+        <label>Adição de diárias de ciclos reduzidos ou Bonificação?</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</name>
+            <conditionLogic>(1 AND 2) OR (3 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.CiclosDePagamento__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>12.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__OriginalQuoteLine__r.SBQQ__Quote__r.SBQQ__Opportunity2__r.Tipo_da_Oportunidade__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adição de Diárias</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__Discount__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>100.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SBQQ__NetPrice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>atribuicao_AtualizarCaracteristicasRenovacaoAssinatura</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_CriadoOuAtualizado</name>
+        <label>Criado ou atualizado?</label>
+        <locationX>380</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Atualizado</defaultConnectorLabel>
+        <rules>
+            <name>criado_decisao_CriadoOuAtualizado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_RegistroCriado</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisao_AdicaoDeDiariasDeCiclosReduzidosOuBonificacao</targetReference>
+            </connector>
+            <label>Criado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisao_FluxoHabilitado</name>
+        <label>Fluxo habilitado?</label>
+        <locationX>611</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Não</defaultConnectorLabel>
+        <rules>
+            <name>sim_decisao_FluxoHabilitado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.TriggerFlow__c.Assinatura_Flow__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>decisao_CriadoOuAtualizado</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>30/07/2024 - Junior Zandrowski
+Fluxo alterado para contemplar assinaturas de Bonificação para o tipo &apos;Não renovável&apos; (US 7577).
+
+20/10/2023 - Léo Araujo
+É executado sempre que um registro de Inscrição é criado ou atualizado e antes desse registro ser salvo no banco de dados. Atualmente, é responsável por transformar o registro em &quot;não renovável&quot; caso seja proveniente de uma Oportunidade de adição de diárias com ciclos reduzidos.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_RegistroCriado</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Inscrição - Flow - Antes criar e atualizar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inscrição - Flow - Antes criar e atualizar</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>485</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisao_FluxoHabilitado</targetReference>
+        </connector>
+        <object>SBQQ__Subscription__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

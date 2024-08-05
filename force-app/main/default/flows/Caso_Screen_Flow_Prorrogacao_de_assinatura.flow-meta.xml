@@ -39,11 +39,19 @@
             </value>
         </inputParameters>
         <inputParameters>
-            <name>valor</name>
+            <name>valorMensal</name>
+            <value>
+                <elementReference>Valor_mensal_da_prorrogacao</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>valorTotal</name>
             <value>
                 <elementReference>Valor_total_da_prorrogacao</elementReference>
             </value>
         </inputParameters>
+        <nameSegment>ProrrogacaoContratoController</nameSegment>
+        <versionSegment>1</versionSegment>
     </actionCalls>
     <apiVersion>58.0</apiVersion>
     <choices>
@@ -95,7 +103,16 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/07/2023 - Léo Araujo
+    <description>11/07/2024 - Junior Zandrowski
+Incluído em Obter Assinaturas a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+27/11/2023 - Leonardo Barão
+Enviando para a controller o valor mensal e total da prorrogação da assinatura.
+
+08/11/2023 - Leonardo Barão
+Criando a variável fórmula Valor_mensal_da_prorrrogacao para enviar esse valor para a atualização na Vindi.
+
+14/07/2023 - Léo Araujo
 Responsável por executar o processo de prorrogação de assinatura. É acionado pela ação &quot;Prorrogar assinatura&quot;, a qual é disposta em casos de prorrogação.</description>
     <environments>Default</environments>
     <formulas>
@@ -139,6 +156,12 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
         <scale>0</scale>
     </formulas>
     <formulas>
+        <name>Valor_mensal_da_prorrogacao</name>
+        <dataType>Currency</dataType>
+        <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
         <name>Valor_total_da_prorrogacao</name>
         <dataType>Currency</dataType>
         <expression>{!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.SBQQ__ListPrice__c} / 12 * {!Quant_meses_da_prorrogacao} * {!tabela_Escolha_da_assinatura_tela_Escolha_da_assinatura.firstSelectedRow.DiariasNaoUtilizadas__c}</expression>
@@ -174,7 +197,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
         <connector>
             <targetReference>decisao_Ha_assinaturas_elegiveis</targetReference>
         </connector>
-        <filterLogic>1 AND 2 AND (3 OR 4) AND 5 AND 6 AND 7 AND 8</filterLogic>
+        <filterLogic>1 AND 2 AND (3 OR 4) AND 5 AND 6 AND 7 AND 8 AND 9</filterLogic>
         <filters>
             <field>SBQQ__Account__c</field>
             <operator>EqualTo</operator>
@@ -229,6 +252,13 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
             <operator>GreaterThan</operator>
             <value>
                 <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
@@ -323,7 +353,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                 <fieldType>Region</fieldType>
                 <fields>
                     <name>txt_Detalhes2_tela_Conferencia_de_detalhes</name>
-                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de meses da prorrogação: &lt;/strong&gt;{!Quant_meses_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Valor total da prorrogação:&lt;/strong&gt; {!Valor_total_da_prorrogacao}&lt;/p&gt;</fieldText>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Quant. de meses da prorrogação: &lt;/strong&gt;{!Quant_meses_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Valor total da prorrogação:&lt;/strong&gt; {!Valor_total_da_prorrogacao}&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Valor mensal da prorrogação:&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt; &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!Valor_mensal_da_prorrogacao}&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
                 </fields>
                 <inputParameters>
@@ -482,6 +512,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_3_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -501,6 +532,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_2_meses</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>
@@ -519,6 +551,7 @@ Responsável por executar o processo de prorrogação de assinatura. É acionado
                     <choiceReferences>escolha_1_mes</choiceReferences>
                     <dataType>Number</dataType>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <visibilityRule>

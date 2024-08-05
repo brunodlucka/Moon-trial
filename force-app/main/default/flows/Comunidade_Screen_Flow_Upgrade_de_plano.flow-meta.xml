@@ -318,7 +318,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>14/12/2023 - Leonardo Barão
+    <description>10/07/2024 - Junior Zandrowski
+Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
+
+14/12/2023 - Leonardo Barão
 Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidade.</description>
     <environments>Default</environments>
     <formulas>
@@ -403,6 +406,13 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
             <operator>IsNull</operator>
             <value>
                 <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AssinaturaBonificada__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
