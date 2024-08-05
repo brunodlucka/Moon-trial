@@ -8,6 +8,21 @@
         <isRequired>false</isRequired>
     </displayedFields>
     <displayedFields>
+        <field>Descricao__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>DescontoPerene__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>DocumentoComprobatorio__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
         <field>Qntde_desconto__c</field>
         <isFieldManaged>false</isFieldManaged>
         <isRequired>false</isRequired>
