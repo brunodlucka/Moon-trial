@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ProfissaoCliente__c</fullName>
+    <externalId>false</externalId>
+    <label>Profissão</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Administrador(a)</fullName>
+                <default>false</default>
+                <label>Administrador(a)</label>
+            </value>
+            <value>
+                <fullName>Advogado(a)</fullName>
+                <default>false</default>
+                <label>Advogado(a)</label>
+            </value>
+            <value>
+                <fullName>Aeroportuário</fullName>
+                <default>false</default>
+                <label>Aeroportuário</label>
+            </value>
+            <value>
+                <fullName>Agente (em geral)</fullName>
+                <default>false</default>
+                <label>Agente (em geral)</label>
+            </value>
+            <value>
+                <fullName>Agente de viagens</fullName>
+                <default>false</default>
+                <label>Agente de viagens</label>
+            </value>
+            <value>
+                <fullName>Agricultor(a)</fullName>
+                <default>false</default>
+                <label>Agricultor(a)</label>
+            </value>
+            <value>
+                <fullName>Agrônomo(a)</fullName>
+                <default>false</default>
+                <label>Agrônomo(a)</label>
+            </value>
+            <value>
+                <fullName>Analista</fullName>
+                <default>false</default>
+                <label>Analista</label>
+            </value>
+            <value>
+                <fullName>Analista de sistemas/Software/Banco de Dados</fullName>
+                <default>false</default>
+                <label>Analista de sistemas/Software/Banco de Dados</label>
+            </value>
+            <value>
+                <fullName>Aposentado(a)</fullName>
+                <default>false</default>
+                <label>Aposentado(a)</label>
+            </value>
+            <value>
+                <fullName>Arquiteto(a)</fullName>
+                <default>false</default>
+                <label>Arquiteto(a)</label>
+            </value>
+            <value>
+                <fullName>Artista plástico(a)/Artesão(ã)</fullName>
+                <default>false</default>
+                <label>Artista plástico(a)/Artesão(ã)</label>
+            </value>
+            <value>
+                <fullName>Assessor(a)</fullName>
+                <default>false</default>
+                <label>Assessor(a)</label>
+            </value>
+            <value>
+                <fullName>Assistente (em geral)</fullName>
+                <default>false</default>
+                <label>Assistente (em geral)</label>
+            </value>
+            <value>
+                <fullName>Assistente social</fullName>
+                <default>false</default>
+                <label>Assistente social</label>
+            </value>
+            <value>
+                <fullName>Atendente</fullName>
+                <default>false</default>
+                <label>Atendente</label>
+            </value>
+            <value>
+                <fullName>Auditor(a)</fullName>
+                <default>false</default>
+                <label>Auditor(a)</label>
+            </value>
+            <value>
+                <fullName>Autônomo(a)</fullName>
+                <default>false</default>
+                <label>Autônomo(a)</label>
+            </value>
+            <value>
+                <fullName>Auxiliar (em geral)</fullName>
+                <default>false</default>
+                <label>Auxiliar (em geral)</label>
+            </value>
+            <value>
+                <fullName>Bancário(a)</fullName>
+                <default>false</default>
+                <label>Bancário(a)</label>
+            </value>
+            <value>
+                <fullName>Biólogo(a)/Biomédico(a)</fullName>
+                <default>false</default>
+                <label>Biólogo(a)/Biomédico(a)</label>
+            </value>
+            <value>
+                <fullName>Bombeiro(a)</fullName>
+                <default>false</default>
+                <label>Bombeiro(a)</label>
+            </value>
+            <value>
+                <fullName>Cabeleireiro(a)/Manicure/Esteticista</fullName>
+                <default>false</default>
+                <label>Cabeleireiro(a)/Manicure/Esteticista</label>
+            </value>
+            <value>
+                <fullName>CEO</fullName>
+                <default>false</default>
+                <label>CEO</label>
+            </value>
+            <value>
+                <fullName>Chef de cozinha/Cozinheiro(a)</fullName>
+                <default>false</default>
+                <label>Chef de cozinha/Cozinheiro(a)</label>
+            </value>
+            <value>
+                <fullName>Comerciante</fullName>
+                <default>false</default>
+                <label>Comerciante</label>
+            </value>
+            <value>
+                <fullName>Comerciário(a)</fullName>
+                <default>false</default>
+                <label>Comerciário(a)</label>
+            </value>
+            <value>
+                <fullName>Confeiteiro(a)/Padeiro(a)</fullName>
+                <default>false</default>
+                <label>Confeiteiro(a)/Padeiro(a)</label>
+            </value>
+            <value>
+                <fullName>Consultor(a) (em geral)</fullName>
+                <default>false</default>
+                <label>Consultor(a) (em geral)</label>
+            </value>
+            <value>
+                <fullName>Contador(a)/Contabilista</fullName>
+                <default>false</default>
+                <label>Contador(a)/Contabilista</label>
+            </value>
+            <value>
+                <fullName>Controlador de Tráfego Aéreo</fullName>
+                <default>false</default>
+                <label>Controlador de Tráfego Aéreo</label>
+            </value>
+            <value>
+                <fullName>Coordenador(a)/Gestor(a)</fullName>
+                <default>false</default>
+                <label>Coordenador(a)/Gestor(a)</label>
+            </value>
+            <value>
+                <fullName>Corretor(a) (em geral)</fullName>
+                <default>false</default>
+                <label>Corretor(a) (em geral)</label>
+            </value>
+            <value>
+                <fullName>Defensor(a) Público(a)</fullName>
+                <default>false</default>
+                <label>Defensor(a) Público(a)</label>
+            </value>
+            <value>
+                <fullName>Delegado(a) de Polícia</fullName>
+                <default>false</default>
+                <label>Delegado(a) de Polícia</label>
+            </value>
+            <value>
+                <fullName>Dentista/Odontólogo(a)</fullName>
+                <default>false</default>
+                <label>Dentista/Odontólogo(a)</label>
+            </value>
+            <value>
+                <fullName>Desempregado(a)</fullName>
+                <default>false</default>
+                <label>Desempregado(a)</label>
+            </value>
+            <value>
+                <fullName>Designer (em geral)</fullName>
+                <default>false</default>
+                <label>Designer (em geral)</label>
+            </value>
+            <value>
+                <fullName>Diarista</fullName>
+                <default>false</default>
+                <label>Diarista</label>
+            </value>
+            <value>
+                <fullName>Diretor(a)</fullName>
+                <default>false</default>
+                <label>Diretor(a)</label>
+            </value>
+            <value>
+                <fullName>Do lar</fullName>
+                <default>false</default>
+                <label>Do lar</label>
+            </value>
+            <value>
+                <fullName>Economista/Economiário(a)</fullName>
+                <default>false</default>
+                <label>Economista/Economiário(a)</label>
+            </value>
+            <value>
+                <fullName>Eletricista</fullName>
+                <default>false</default>
+                <label>Eletricista</label>
+            </value>
+            <value>
+                <fullName>Empresário(a)/Empreendedor(a)/MEI</fullName>
+                <default>false</default>
+                <label>Empresário(a)/Empreendedor(a)/MEI</label>
+            </value>
+            <value>
+                <fullName>Enfermeiro(a)</fullName>
+                <default>false</default>
+                <label>Enfermeiro(a)</label>
+            </value>
+            <value>
+                <fullName>Engenheiro(a)</fullName>
+                <default>false</default>
+                <label>Engenheiro(a)</label>
+            </value>
+            <value>
+                <fullName>Estudante</fullName>
+                <default>false</default>
+                <label>Estudante</label>
+            </value>
+            <value>
+                <fullName>Executivo(a)</fullName>
+                <default>false</default>
+                <label>Executivo(a)</label>
+            </value>
+            <value>
+                <fullName>Farmacêutico(a)</fullName>
+                <default>false</default>
+                <label>Farmacêutico(a)</label>
+            </value>
+            <value>
+                <fullName>Fisioterapeuta</fullName>
+                <default>false</default>
+                <label>Fisioterapeuta</label>
+            </value>
+            <value>
+                <fullName>Fonoaudiólogo(a)</fullName>
+                <default>false</default>
+                <label>Fonoaudiólogo(a)</label>
+            </value>
+            <value>
+                <fullName>Fotógrafo(a)</fullName>
+                <default>false</default>
+                <label>Fotógrafo(a)</label>
+            </value>
+            <value>
+                <fullName>Funcionário(a)/Servidor(a) público(a)</fullName>
+                <default>false</default>
+                <label>Funcionário(a)/Servidor(a) público(a)</label>
+            </value>
+            <value>
+                <fullName>Gerente</fullName>
+                <default>false</default>
+                <label>Gerente</label>
+            </value>
+            <value>
+                <fullName>Hoteleiro(a)</fullName>
+                <default>false</default>
+                <label>Hoteleiro(a)</label>
+            </value>
+            <value>
+                <fullName>Industriário(a)</fullName>
+                <default>false</default>
+                <label>Industriário(a)</label>
+            </value>
+            <value>
+                <fullName>Influenciador(a) digital</fullName>
+                <default>false</default>
+                <label>Influenciador(a) digital</label>
+            </value>
+            <value>
+                <fullName>Jornalista</fullName>
+                <default>false</default>
+                <label>Jornalista</label>
+            </value>
+            <value>
+                <fullName>Juiz(a)</fullName>
+                <default>false</default>
+                <label>Juiz(a)</label>
+            </value>
+            <value>
+                <fullName>Mecânico(a) em geral</fullName>
+                <default>false</default>
+                <label>Mecânico(a) em geral</label>
+            </value>
+            <value>
+                <fullName>Médico(a)</fullName>
+                <default>false</default>
+                <label>Médico(a)</label>
+            </value>
+            <value>
+                <fullName>Médico(a) veterinário(a)</fullName>
+                <default>false</default>
+                <label>Médico(a) veterinário(a)</label>
+            </value>
+            <value>
+                <fullName>Militar</fullName>
+                <default>false</default>
+                <label>Militar</label>
+            </value>
+            <value>
+                <fullName>Motorista</fullName>
+                <default>false</default>
+                <label>Motorista</label>
+            </value>
+            <value>
+                <fullName>Músico(a)/Musicista</fullName>
+                <default>false</default>
+                <label>Músico(a)/Musicista</label>
+            </value>
+            <value>
+                <fullName>Nutricionista</fullName>
+                <default>false</default>
+                <label>Nutricionista</label>
+            </value>
+            <value>
+                <fullName>Oficial de Justiça</fullName>
+                <default>false</default>
+                <label>Oficial de Justiça</label>
+            </value>
+            <value>
+                <fullName>Operador(a) de telemarketing</fullName>
+                <default>false</default>
+                <label>Operador(a) de telemarketing</label>
+            </value>
+            <value>
+                <fullName>Outros</fullName>
+                <default>false</default>
+                <label>Outros</label>
+            </value>
+            <value>
+                <fullName>Pedagogo(a)</fullName>
+                <default>false</default>
+                <label>Pedagogo(a)</label>
+            </value>
+            <value>
+                <fullName>Pensionista</fullName>
+                <default>false</default>
+                <label>Pensionista</label>
+            </value>
+            <value>
+                <fullName>Pintor(a) em geral</fullName>
+                <default>false</default>
+                <label>Pintor(a) em geral</label>
+            </value>
+            <value>
+                <fullName>Policial</fullName>
+                <default>false</default>
+                <label>Policial</label>
+            </value>
+            <value>
+                <fullName>Procurador(a)</fullName>
+                <default>false</default>
+                <label>Procurador(a)</label>
+            </value>
+            <value>
+                <fullName>Produtor Rural</fullName>
+                <default>false</default>
+                <label>Produtor Rural</label>
+            </value>
+            <value>
+                <fullName>Professor(a)</fullName>
+                <default>false</default>
+                <label>Professor(a)</label>
+            </value>
+            <value>
+                <fullName>Profissional da área de comunicação/Marketing/Publicidade</fullName>
+                <default>false</default>
+                <label>Profissional da área de comunicação/Marketing/Publicidade</label>
+            </value>
+            <value>
+                <fullName>Profissional de educação física</fullName>
+                <default>false</default>
+                <label>Profissional de educação física</label>
+            </value>
+            <value>
+                <fullName>Promotor(a) de Justiça</fullName>
+                <default>false</default>
+                <label>Promotor(a) de Justiça</label>
+            </value>
+            <value>
+                <fullName>Psicólogo(a)</fullName>
+                <default>false</default>
+                <label>Psicólogo(a)</label>
+            </value>
+            <value>
+                <fullName>Psiquiatra</fullName>
+                <default>false</default>
+                <label>Psiquiatra</label>
+            </value>
+            <value>
+                <fullName>Recepcionista</fullName>
+                <default>false</default>
+                <label>Recepcionista</label>
+            </value>
+            <value>
+                <fullName>Religioso(a)</fullName>
+                <default>false</default>
+                <label>Religioso(a)</label>
+            </value>
+            <value>
+                <fullName>Representante Comercial/Vendas</fullName>
+                <default>false</default>
+                <label>Representante Comercial/Vendas</label>
+            </value>
+            <value>
+                <fullName>Secretário(a)</fullName>
+                <default>false</default>
+                <label>Secretário(a)</label>
+            </value>
+            <value>
+                <fullName>Segurança</fullName>
+                <default>false</default>
+                <label>Segurança</label>
+            </value>
+            <value>
+                <fullName>Supervisor(a)</fullName>
+                <default>false</default>
+                <label>Supervisor(a)</label>
+            </value>
+            <value>
+                <fullName>Tabelião(ã)</fullName>
+                <default>false</default>
+                <label>Tabelião(ã)</label>
+            </value>
+            <value>
+                <fullName>Técnico(a) em Enfermagem</fullName>
+                <default>false</default>
+                <label>Técnico(a) em Enfermagem</label>
+            </value>
+            <value>
+                <fullName>Técnico (em geral)</fullName>
+                <default>false</default>
+                <label>Técnico (em geral)</label>
+            </value>
+            <value>
+                <fullName>Técnico em Contabilidade</fullName>
+                <default>false</default>
+                <label>Técnico em Contabilidade</label>
+            </value>
+            <value>
+                <fullName>Técnico em Informática</fullName>
+                <default>false</default>
+                <label>Técnico em Informática</label>
+            </value>
+            <value>
+                <fullName>Terapeuta (em geral)</fullName>
+                <default>false</default>
+                <label>Terapeuta (em geral)</label>
+            </value>
+            <value>
+                <fullName>Turismólogo(a)</fullName>
+                <default>false</default>
+                <label>Turismólogo(a)</label>
+            </value>
+            <value>
+                <fullName>Vendedor(a)</fullName>
+                <default>false</default>
+                <label>Vendedor(a)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
