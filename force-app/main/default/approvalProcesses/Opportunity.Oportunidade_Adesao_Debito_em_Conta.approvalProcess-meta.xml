@@ -17,7 +17,11 @@
                 <type>user</type>
             </approver>
             <approver>
-                <name>raquel.miranda@viagensmontreal.com</name>
+                <name>juliana.andrade@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>karyna.benedetti@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
@@ -69,15 +73,11 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Adesã
     </entryCriteria>
     <finalApprovalActions>
         <action>
-            <name>Atualizar_Fase_para_Validacao_de_Dados_B</name>
+            <name>Atualizar_Fase_para_Validacao_bancaria</name>
             <type>FieldUpdate</type>
         </action>
         <action>
             <name>Bypass_Falso</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
             <type>FieldUpdate</type>
         </action>
     </finalApprovalActions>
@@ -88,17 +88,13 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Adesã
             <type>FieldUpdate</type>
         </action>
         <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
             <name>Preencher_Motivo_do_Insucesso</name>
             <type>FieldUpdate</type>
         </action>
     </finalRejectionActions>
     <finalRejectionRecordLock>false</finalRejectionRecordLock>
     <label>Oportunidade Adesão - Débito em Conta</label>
-    <processOrder>4</processOrder>
+    <processOrder>2</processOrder>
     <recordEditability>AdminOrCurrentApprover</recordEditability>
     <showApprovalHistory>true</showApprovalHistory>
 </ApprovalProcess>

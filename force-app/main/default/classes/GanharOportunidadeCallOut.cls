@@ -9,7 +9,7 @@ public class GanharOportunidadeCallOut extends BaseCallOut {
 
     public GanharOportunidadeCallOut(Log log) {
         this.log = log;
-        this.token = new TokenOrg('ObterTokenOrg', this.log);
+        this.token = new TokenOrg('ObterTokenOrgSF', this.log);
     }
 
     public Boolean ganharOportunidade(Id oportunidadeId) {

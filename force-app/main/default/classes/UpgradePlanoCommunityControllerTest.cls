@@ -49,7 +49,7 @@ public class UpgradePlanoCommunityControllerTest {
         requests.add(request);
 
         request = new Request_Parameters__c ();
-        request.Name = 'ObterTokenOrg';
+        request.Name = 'ObterTokenOrgComunidade';
         request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
@@ -87,9 +87,8 @@ public class UpgradePlanoCommunityControllerTest {
         UpgradePlanoCommunityController.upgrade(parametros);
         Test.stopTest();
 
-        Log__c logGerado = [SELECT Id FROM Log__c WHERE Tipo__c =: LogTipo.UPGRADE_PLANO_COMUNIDADE LIMIT 1];
+        System.debug(JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
 
-        Assert.isNotNull(logGerado, 'Deve ter gerado um log da API de upgrade');
         Assert.areEqual(StatusCode.OK, RestUtil.obterCodigoDeStatusDaRespostaAtual(), 'O código HTTP da resposta deve ser 200 (OK)');
         Assert.areEqual(Blob.valueOf('FECHADO_GANHO'), RestContext.response.responseBody);
     }

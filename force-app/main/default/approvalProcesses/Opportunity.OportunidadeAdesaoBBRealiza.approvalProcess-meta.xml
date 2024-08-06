@@ -17,7 +17,11 @@
                 <type>user</type>
             </approver>
             <approver>
-                <name>raquel.miranda@viagensmontreal.com</name>
+                <name>juliana.andrade@viagensmontreal.com</name>
+                <type>user</type>
+            </approver>
+            <approver>
+                <name>karyna.benedetti@viagensmontreal.com</name>
                 <type>user</type>
             </approver>
             <approver>
@@ -73,7 +77,7 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Adesã
             <type>FieldUpdate</type>
         </action>
         <action>
-            <name>Atualizar_Fase_para_Fechado_Ganho</name>
+            <name>AtualizarFaseFechadoGanho</name>
             <type>FieldUpdate</type>
         </action>
     </finalApprovalActions>
@@ -81,10 +85,6 @@ Este processo de aprovação será criado quando uma oportunidade do tipo=Adesã
     <finalRejectionActions>
         <action>
             <name>Atualizar_Fase_para_Fechado_Perdido</name>
-            <type>FieldUpdate</type>
-        </action>
-        <action>
-            <name>Desmarcar_checkbox_Em_Analise_de_Credito</name>
             <type>FieldUpdate</type>
         </action>
         <action>

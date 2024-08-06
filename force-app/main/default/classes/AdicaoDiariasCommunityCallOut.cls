@@ -4,7 +4,7 @@ public class AdicaoDiariasCommunityCallOut extends BaseCallOut {
 
     public AdicaoDiariasCommunityCallOut(Log log) {
         this.log = log;
-        this.token = new TokenOrg('ObterTokenOrg', this.log);
+        this.token = new TokenOrg('ObterTokenOrgComunidade', this.log);
     }
 
     public void adicionar(AdicaoDiariasCommunityParametros  parametros) {

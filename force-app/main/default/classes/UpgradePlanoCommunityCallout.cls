@@ -9,7 +9,7 @@ public class UpgradePlanoCommunityCallout extends BaseCallOut {
 
     public UpgradePlanoCommunityCallout(Log log) {
         this.log = log;
-        this.token = new TokenOrg('ObterTokenOrg', this.log);
+        this.token = new TokenOrg('ObterTokenOrgComunidade', this.log);
     }
 
     public String upgrade(UpgradePlanoCommunityParametros parametros) {
