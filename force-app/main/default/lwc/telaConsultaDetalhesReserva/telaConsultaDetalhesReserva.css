@@ -11,6 +11,11 @@
     text-align: left !important;
 }
 
+.slds-modal__container {
+    width: 90% !important;
+    max-width: 90% !important;
+}
+
 .marginTela{
     margin-top: 0px;
 }

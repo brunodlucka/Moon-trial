@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
-		<name>FlexiPage</name>
+		<members>BatchExclusaoDeVouchers</members>
+		<members>BatchExclusaoDeVouchersTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>modalVideoEmbedadoReserva</members>
-		<members>modalVideoPassoPassoEmbedado</members>
+		<members>telaConsultaDetalhesReserva</members>
 		<name>LightningComponentBundle</name>
+	</types>
+	<types>
+		<members>Administracao_Hotelaria__c.Bairros</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>ContentDocumentVerTodos</members>
+		<name>PermissionSet</name>
 	</types>
 	<version>60.0</version>
 </Package>
