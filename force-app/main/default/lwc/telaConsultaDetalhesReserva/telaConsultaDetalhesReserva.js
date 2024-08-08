@@ -103,7 +103,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     isModalOpen = false;
     downloadURL;
     vfPageVoucherUrl;
-    TituloVoucher;
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
@@ -242,7 +241,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
                 }
 
                 this.isModalOpen = true;
-                this.TituloVoucher = nomeArquivoVoucherReserva.replace("{numeroDaReserva}", this.numeroDaReserva);
                 this.downloadURL = result;
 
             }).catch(error => {
