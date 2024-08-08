@@ -193,16 +193,31 @@
                         <valueListItems>
                             <value>Case.BonificacaoDeDiarias</value>
                             <visibilityRule>
-                                <booleanFilter>1 AND 2</booleanFilter>
-                                <criteria>
-                                    <leftValue>{!Record.Assunto__r.Name}</leftValue>
-                                    <operator>EQUAL</operator>
-                                    <rightValue>Bonificação de Diárias</rightValue>
-                                </criteria>
+                                <booleanFilter>1 AND (2 OR 3 OR 4) AND 5</booleanFilter>
                                 <criteria>
                                     <leftValue>{!Record.Status}</leftValue>
                                     <operator>EQUAL</operator>
                                     <rightValue>Novo</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Administrador do sistema</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Backoffice Atendimento</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>Gestão Atendimento</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>AS-0100</rightValue>
                                 </criteria>
                             </visibilityRule>
                         </valueListItems>
