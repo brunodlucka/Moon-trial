@@ -127,12 +127,14 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         Datetime dataAtual = Datetime.now();
         Datetime dataFutura = dataAtual.addMinutes(20);
 
-        Integer dia = dataFutura.day();
-        Integer mes = dataFutura.month();
-        Integer ano = dataFutura.year();
-        Integer hora = dataFutura.hour();
-        Integer minuto = dataFutura.minute();
-        Integer segundo = dataFutura.second();
+        Datetime dataFuturaUTC = dataFutura.addSeconds(-1 * UserInfo.getTimezone().getOffset(dataFutura) / 1000);
+
+        Integer dia     = dataFuturaUTC.day();
+        Integer mes     = dataFuturaUTC.month();
+        Integer ano     = dataFuturaUTC.year();
+        Integer hora    = dataFuturaUTC.hour();
+        Integer minuto  = dataFuturaUTC.minute();
+        Integer segundo = dataFuturaUTC.second();
 
         String cronExp = String.format('{0} {1} {2} {3} {4} ? {5}', 
                             new String[]{segundo.toString(), minuto.toString(), hora.toString(), dia.toString(), mes.toString(), ano.toString()});
