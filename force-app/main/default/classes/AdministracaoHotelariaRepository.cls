@@ -59,6 +59,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
                AND AtualizarBairro__c = true
                AND BairroNaoEncontradoViaCEP__c = false
+               LIMIT 100
         ];
     }
 

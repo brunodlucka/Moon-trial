@@ -52,6 +52,8 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         }
 
         for (Administracao_Hotelaria__c hotel : hoteisLista) {
+
+            if(hotelChaveMap.get(hotel.Id) == null) continue;
             
             if(chaveMap.get(hotelChaveMap.get(hotel.Id)) != null){
 
@@ -120,10 +122,28 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         return novoBairro;
     }
 
+    public void agendarBatchParaVinteMinutos() {
+
+        Datetime dataAtual = Datetime.now();
+        Datetime dataFutura = dataAtual.addMinutes(20);
+
+        Integer dia = dataFutura.day();
+        Integer mes = dataFutura.month();
+        Integer ano = dataFutura.year();
+        Integer hora = dataFutura.hour();
+        Integer minuto = dataFutura.minute();
+        Integer segundo = dataFutura.second();
+
+        String cronExp = String.format('{0} {1} {2} {3} {4} ? {5}', 
+                            new String[]{segundo.toString(), minuto.toString(), hora.toString(), dia.toString(), mes.toString(), ano.toString()});
+
+        String jobId = System.schedule('BatchAtualizarBairro', cronExp, new BatchAtualizarBairro());
+    }
+
     public void finish(Database.BatchableContext bc) {
-        if(!Test.isRunningTest()){
-            BatchEmailAmenidadesHoteis batchEmailAmenidadesHoteis = new BatchEmailAmenidadesHoteis();
-            Id batchId = Database.executeBatch(batchEmailAmenidadesHoteis,1);
+        List<Administracao_Hotelaria__c> hoteis = new administracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
+        if(hoteis.size() > 0){
+            agendarBatchParaVinteMinutos();
         }
     }
 }
