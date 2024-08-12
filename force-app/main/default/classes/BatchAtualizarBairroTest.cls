@@ -36,6 +36,7 @@ public class BatchAtualizarBairroTest {
         Test.startTest();
             BatchAtualizarBairro atualizarBairro = new BatchAtualizarBairro();
             Database.executeBatch(atualizarBairro);
+            atualizarBairro.agendarBatchParaVinteMinutos();
         Test.stopTest();
 
         List<Administracao_Hotelaria__c> bairros = [SELECT Id FROM Administracao_Hotelaria__c WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.BAIRROS];
