@@ -127,7 +127,10 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         Datetime dataAtual = Datetime.now();
         Datetime dataFutura = dataAtual.addMinutes(20);
 
-        Datetime dataFuturaUTC = dataFutura.addSeconds(-1 * UserInfo.getTimezone().getOffset(dataFutura) / 1000);
+        Integer offsetMillis = UserInfo.getTimezone().getOffset(dataFutura);
+        Integer offsetSeconds = offsetMillis / 1000;
+
+        Datetime dataFuturaUTC = dataFutura.addSeconds(-offsetSeconds);
 
         Integer dia     = dataFuturaUTC.day();
         Integer mes     = dataFuturaUTC.month();
