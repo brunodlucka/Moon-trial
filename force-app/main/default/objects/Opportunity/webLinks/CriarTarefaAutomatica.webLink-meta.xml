@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CriarTarefaAutomatica</fullName>
+    <availability>online</availability>
+    <description>Chama um Flow para criar a primeira tarefa automática da fase atual da Oportunidade</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>Criar Tarefa Automática</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/flow/TarefaSubflowCriarTarefaAutomaticaInicial?input_OppId={!Opportunity.Id}&amp;retURL=/{!Opportunity.Id}</url>
+</WebLink>
