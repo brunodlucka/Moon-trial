@@ -38,7 +38,6 @@ public class CriarSBQQQuoteRenovacaoScheduler implements Database.Batchable<SObj
     }
 
     public void finish(Database.BatchableContext bc){
-        GanharOportunidadeRenovacaoScheduler batch = new GanharOportunidadeRenovacaoScheduler();
-        Database.executeBatch(batch, quantidadeRegistrosProcessadosEmGanharOportunidadeRenovacaoScheduler);
+        System.debug('Finalizou Job de criação de cotação de renovação');
     }
 }

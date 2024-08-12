@@ -38,8 +38,7 @@ global class CriarOportunidadeRenovacaoScheduler implements Database.Batchable<S
         }
     }
 
-    public void finish(Database.BatchableContext bc){
-        CriarSBQQQuoteRenovacaoScheduler batch = new CriarSBQQQuoteRenovacaoScheduler();
-        Database.executeBatch(batch, quantidadeRegistrosProcessadosEmCriarSBQQQuoteRenovacaoScheduler);
+    public void finish(Database.BatchableContext bc) {
+        System.debug('Finalizou Job de criação de oportunidades de renovação');
     }
 }
