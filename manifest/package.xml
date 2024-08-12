@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchExclusaoDeVouchers</members>
-		<members>BatchExclusaoDeVouchersTest</members>
+		<members>CriarOportunidadeRenovacaoScheduler</members>
+		<members>CriarOppRenovacaoSchedulerTest</members>
+		<members>CriarSBQQQuoteRenovacaoScheduler</members>
+		<members>CriarSBQQQuoteRenovacaoSchedulerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>telaConsultaDetalhesReserva</members>
-		<name>LightningComponentBundle</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.Bairros</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>ContentDocumentVerTodos</members>
-		<name>PermissionSet</name>
 	</types>
 	<version>60.0</version>
 </Package>
