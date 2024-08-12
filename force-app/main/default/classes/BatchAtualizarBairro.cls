@@ -9,7 +9,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
     }
 
     public List<Administracao_Hotelaria__c> start(Database.BatchableContext bc) {
-        return new administracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
+        return new AdministracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
     }
 
     public void execute(Database.BatchableContext bc, List<Administracao_Hotelaria__c> hoteisLista){
@@ -23,6 +23,8 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
 
         Map<String, String> chaveSemDuplicidadeMap = new Map<String, String>();
         Map<String,String> hotelChaveMap = new Map<String,String>();
+
+        AdministracaoHotelariaRepository repository = new AdministracaoHotelariaRepository();
         
         for (Administracao_Hotelaria__c hotel : hoteisLista) {
 
@@ -45,7 +47,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
             }
         }
 
-        List<Administracao_Hotelaria__c> bairrosExistentes = new administracaoHotelariaRepository().obterBairrosPorChave(chaveSemDuplicidadeMap.values());
+        List<Administracao_Hotelaria__c> bairrosExistentes = repository.obterBairrosPorChave(chaveSemDuplicidadeMap.values());
 
         if(bairrosExistentes.size() > 0){
             chaveMap = montarChaveMap(bairrosExistentes);
@@ -79,7 +81,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
             if(hoteisSemBairroCriado.size() > 0){
 
                 chaveMap.clear();
-                List<Administracao_Hotelaria__c> novosBairros = new administracaoHotelariaRepository().obterBairrosPorChave(chaveSemDuplicidadeMap.values());
+                List<Administracao_Hotelaria__c> novosBairros = repository.obterBairrosPorChave(chaveSemDuplicidadeMap.values());
                 chaveMap = montarChaveMap(novosBairros);
 
                 for (Administracao_Hotelaria__c hotel : hoteisSemBairroCriado) {
@@ -146,7 +148,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
     }
 
     public void finish(Database.BatchableContext bc) {
-        List<Administracao_Hotelaria__c> hoteis = new administracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
+        List<Administracao_Hotelaria__c> hoteis = new AdministracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
         if(hoteis.size() > 0){
             agendarBatchParaVinteMinutos();
         }
