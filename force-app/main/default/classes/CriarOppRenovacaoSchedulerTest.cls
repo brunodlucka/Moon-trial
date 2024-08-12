@@ -18,17 +18,17 @@ public class CriarOppRenovacaoSchedulerTest {
         List<Empresa__c> configs = new List<Empresa__c>();
         Empresa__c config = new Empresa__c();
         config.Name = 'CriarOppRenovacaoSchedulerBatchSize';
-        config.Valor__c = '40';
+        config.Valor__c = '1';
         configs.add(config);
 
         config = new Empresa__c();
         config.Name = 'CriarQuoteRenovacaoSchedulerBatchSize';
-        config.Valor__c = '40';
+        config.Valor__c = '1';
         configs.add(config);
         
         config = new Empresa__c();
         config.Name = 'GanharOppRenovacaoSchedulerBatchSize';
-        config.Valor__c = '10';
+        config.Valor__c = '1';
         configs.add(config);
         insert configs;
 
@@ -79,7 +79,7 @@ public class CriarOppRenovacaoSchedulerTest {
         for(Contrato_Pai__c contratoPai : contratosPai) {
             Account conta = mapaContas.get(String.valueOf(contratoPai.Conta__c));
             Contract contrato = TestUtils.criarContratoFilho(false, conta, contratoPai, catalogoId);
-                     contrato.StartDate = Date.Today().addYears(-1).addDays(30);
+                     contrato.StartDate = Date.Today().addYears(-1).addDays(29);
             lista1.add(contrato);
         }
         lista1.sort();
