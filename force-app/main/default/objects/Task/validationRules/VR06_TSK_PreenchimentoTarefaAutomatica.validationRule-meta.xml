@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR06_TSK_PreenchimentoTarefaAutomatica</fullName>
+    <active>true</active>
+    <description>Só é possível salvar o campo &quot;Tarefa Automática&quot; como TRUE, caso os campos &quot;Ordem da Tarefa&quot; e &quot;Etapa de Criação&quot; estejam preenchidos.</description>
+    <errorConditionFormula>AND(TarefaAutomatica__c == True,
+		OR(ISNULL(OrdemDaTarefa__c),
+				 ISPICKVAL(EtapaDeCriacao__c, &apos;&apos;)
+		)
+)</errorConditionFormula>
+    <errorDisplayField>TarefaAutomatica__c</errorDisplayField>
+    <errorMessage>Não é possível salvar uma tarefa automática com os campos &quot;Ordem da Tarefa&quot; e &quot;Etapa de Criação&quot; vazios [VR06_TSK]</errorMessage>
+</ValidationRule>
