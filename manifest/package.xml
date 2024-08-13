@@ -13,6 +13,8 @@
 		<members>BatchInternationalHotelsTest</members>
 		<members>CriarSinonimoPadraoUseCase</members>
 		<members>CriarSinonimoPadraoUseCaseTest</members>
+		<members>OpenCepCallout</members>
+		<members>OpenCepCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -36,6 +38,10 @@
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso leitura</members>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Administrador</members>
 		<name>Layout</name>
+	</types>
+	<types>
+		<members>OpenCEP</members>
+		<name>NamedCredential</name>
 	</types>
 	<types>
 		<members>Administracao_Hotelaria__c.Bairros</members>

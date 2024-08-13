@@ -19,7 +19,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         List<Administracao_Hotelaria__c> bairrosParaCriar = new List<Administracao_Hotelaria__c>();
         Map<String, String> bairroCriado = new Map<String, String>();
         Map<String, Id> chaveMap = new Map<String, Id>();
-        ViaCepCallOut viaCEP = new ViaCepCallOut();
+        OpenCepCallout openCEP = new OpenCepCallout();
 
         Map<String, String> chaveSemDuplicidadeMap = new Map<String, String>();
         Map<String,String> hotelChaveMap = new Map<String,String>();
@@ -28,18 +28,26 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         
         for (Administracao_Hotelaria__c hotel : hoteisLista) {
 
-            BuscaCepUseCase.Cep response = viaCEP.consultar(hotel.CEPNormalizado__c);
+            BuscaCepUseCase.Cep response;
+
+            try {
+                response = openCEP.consultar(hotel.CEPNormalizado__c);
+            } catch (Exception ex) {
+                System.debug('ERRO: ' + ex.getMessage());
+                hotel.BairroNaoEncontradoViaCEP__c = true;
+                hoteisParaAtualizar.add(hotel);
+            }
 
             if(!String.isBlank(response.bairro)){
 
                 if (hotel.Localizacao__r.RecordType.DeveloperName == 'Cidades') {
                     hotelChaveMap.put(hotel.Id, response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c);
                     chaveSemDuplicidadeMap.put(response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c, 
-                                               response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c);
+                                            response.bairro + '_' + hotel.Localizacao__r.Cidade_Omnibees__c);
                 }else {
                     hotelChaveMap.put(hotel.Id, response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
                     chaveSemDuplicidadeMap.put(response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c, 
-                                               response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
+                                            response.bairro + '_' + hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c);
                 }                
             }else {
                 hotel.BairroNaoEncontradoViaCEP__c = true;
