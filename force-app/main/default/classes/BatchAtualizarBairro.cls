@@ -124,33 +124,10 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
         return novoBairro;
     }
 
-    public void agendarBatchParaVinteMinutos() {
-
-        Datetime dataAtual = Datetime.now();
-        Datetime dataFutura = dataAtual.addMinutes(20);
-
-        Integer offsetMillis = UserInfo.getTimezone().getOffset(dataFutura);
-        Integer offsetSeconds = offsetMillis / 1000;
-
-        Datetime dataFuturaUTC = dataFutura.addSeconds(-offsetSeconds);
-
-        Integer dia     = dataFuturaUTC.day();
-        Integer mes     = dataFuturaUTC.month();
-        Integer ano     = dataFuturaUTC.year();
-        Integer hora    = dataFuturaUTC.hour();
-        Integer minuto  = dataFuturaUTC.minute();
-        Integer segundo = dataFuturaUTC.second();
-
-        String cronExp = String.format('{0} {1} {2} {3} {4} ? {5}', 
-                            new String[]{segundo.toString(), minuto.toString(), hora.toString(), dia.toString(), mes.toString(), ano.toString()});
-
-        String jobId = System.schedule('BatchAtualizarBairro', cronExp, new BatchAtualizarBairro());
-    }
-
     public void finish(Database.BatchableContext bc) {
         List<Administracao_Hotelaria__c> hoteis = new AdministracaoHotelariaRepository().obterHoteisParaAtualizarBairro();
         if(hoteis.size() > 0){
-            agendarBatchParaVinteMinutos();
+            String cronID = System.scheduleBatch(this, 'BatchAtualizarBairro', 20);   
         }
     }
 }
