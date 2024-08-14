@@ -20,6 +20,7 @@
 		<name>CustomApplication</name>
 	</types>
 	<types>
+		<members>Administracao_Hotelaria__c.URLsDeImagens__c</members>
 		<members>Amenidade__c.Codigo__c</members>
 		<members>Amenidade__c.NomeNormalizado__c</members>
 		<name>CustomField</name>
