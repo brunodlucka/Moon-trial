@@ -1,31 +1,68 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Activity.TarefaAutomatica__c</members>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>AmenidadeTipoDeRegistro</members>
+		<members>AmenidadeTipoDeRegistroTest</members>
+		<members>BatchEmailAmenidadesHoteis</members>
+		<members>BatchEmailAmenidadesHoteisTest</members>
+		<members>BuscaHoteisAtivosController</members>
+		<members>BuscaHoteisAtivosControllerTest</members>
+		<members>DescricaoDeHoteisOmnibeesCallout</members>
+		<members>DescricaoDeHoteisOmnibeesCalloutTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Configuracoes</members>
+		<members>Vendas</members>
+		<members>standard__LightningService</members>
+		<name>CustomApplication</name>
+	</types>
+	<types>
+		<members>Amenidade__c.Codigo__c</members>
+		<members>Amenidade__c.NomeNormalizado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>PaginaDeRegistroOportunidadeGeral</members>
-		<members>PaginaRegistroLeadGeral</members>
+		<members>Amenidade__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Amenidade__c</members>
+		<name>CustomTab</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Amenidades_Geral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>TarefaFlowCriarTarefaAutomaticaInicial</members>
-		<members>TarefaSubflowOrquestradorDeTarefas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Task-Layout de página - Tarefa - Geral</members>
+		<members>Amenidade__c-Layou de página - Amenidades - Geral</members>
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>Task.VR06_TSK_PreenchimentoTarefaAutomatica</members>
-		<name>ValidationRule</name>
+		<members>Amenidade__c.AmenidadesHoteis</members>
+		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
+		<members>Amenidade__c.AmenidadesNormalizadas</members>
+		<members>Amenidade__c.AmenidadesQuartos</members>
+		<name>ListView</name>
 	</types>
 	<types>
-		<members>Lead.CriarTarefaAutomatica</members>
-		<members>Opportunity.CriarTarefaAutomatica</members>
-		<name>WebLink</name>
+		<members>Amenidade__c.Amenidades_Duplicadas</members>
+		<name>MatchingRule</name>
+	</types>
+	<types>
+		<members>Amenidade__c</members>
+		<name>MatchingRules</name>
+	</types>
+	<types>
+		<members>Classes_do_Apex</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Amenidade__c.Hotel</members>
+		<members>Amenidade__c.Quarto</members>
+		<name>RecordType</name>
 	</types>
 	<version>60.0</version>
 </Package>

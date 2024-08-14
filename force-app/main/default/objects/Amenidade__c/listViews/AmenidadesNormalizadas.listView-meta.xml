@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AmenidadesNormalizadas</fullName>
+    <columns>NAME</columns>
+    <columns>NomeNormalizado__c</columns>
+    <columns>Codigo__c</columns>
+    <columns>RECORDTYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NomeNormalizado__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Amenidades normalizadas</label>
+</ListView>
