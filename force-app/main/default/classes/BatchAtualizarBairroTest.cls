@@ -17,12 +17,12 @@ public class BatchAtualizarBairroTest {
         insert hotel;
 
         Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ViaCEP';
-        request.Endpoint__c = '/ws/';
+        request.Name = 'OpenCEP';
+        request.Endpoint__c = '/v1/';
         request.Content_Type__c = 'Application/json';
         request.Method__c = 'GET';        
         request.TimeOut__c = 20000; 
-        request.Named_Credential__c = 'ViaCEP';
+        request.Named_Credential__c = 'OpenCEP';
         insert request;
     }
 
