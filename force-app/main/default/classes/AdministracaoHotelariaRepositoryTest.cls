@@ -138,6 +138,38 @@ public class AdministracaoHotelariaRepositoryTest {
     }
 
     @IsTest
+    public static void obterHoteisPorDiferentesIds() {
+
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        insert pais;
+        
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        insert estado;                
+        
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Paraíso', estado.Id);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Ibis Budget', cidade.Id);
+        hotel.CEPNormalizado__c = '12345678';
+        insert hotel;
+
+        Test.startTest();
+            AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+            List<Administracao_Hotelaria__c> hotelObtidoPorId       = administracaoHotelariaRepository.obterHotelPorId(hotel.Id);
+            List<Administracao_Hotelaria__c> hotelObtidoPorIdBairro = administracaoHotelariaRepository.obterHoteisPorIdDoBairro(hotel.Id);
+            List<Administracao_Hotelaria__c> hotelObtidoPorIdCidade = administracaoHotelariaRepository.obterHoteisPorIdDaCidade(cidade.Id);
+            List<Administracao_Hotelaria__c> hotelObtidoPorIdEstado = administracaoHotelariaRepository.obterHoteisPorIdDoEstado(estado.Id);
+            List<Administracao_Hotelaria__c> hotelObtidoPorIdPais   = administracaoHotelariaRepository.obterHoteisPorIdDoPais(pais.Id);
+        Test.stopTest();
+        
+        System.assertEquals(1, hotelObtidoPorId.size());
+        System.assertEquals(0, hotelObtidoPorIdBairro.size());
+        System.assertEquals(1, hotelObtidoPorIdCidade.size());
+        System.assertEquals(1, hotelObtidoPorIdEstado.size());
+        System.assertEquals(1, hotelObtidoPorIdPais.size());
+    }
+
+    @IsTest
     public static void deveObterPorCodigoDosHoteisAtivos () {
         Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
         System.assert(pais != null);

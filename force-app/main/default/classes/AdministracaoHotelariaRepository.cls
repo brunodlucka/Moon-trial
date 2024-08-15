@@ -193,7 +193,10 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
             WHERE Ativo__c = true
             AND Localizacao__r.Ativo__c = true
             AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
-            AND Localizacao__r.Id_da_cidade_Omnibees__c =: codigoDaCidade
+            AND (
+                Localizacao__r.Id_da_cidade_Omnibees__c =: codigoDaCidade 
+                OR 
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c =: codigoDaCidade)
         ];
     }
 
@@ -221,6 +224,172 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
             WHERE Id_do_hotel_Omnibees__c IN: codigosDosHoteis
             AND Ativo__c = true
             AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHotelPorId(String idHotel) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c,
+                URLsDeImagens__c,
+                Amenidades__c,
+                Descricao_do_hotel_Omnibees__c,
+                Geolocalizacao__Latitude__s, 
+                Geolocalizacao__Longitude__s,
+                HotelDestaque__c, 
+                MontrealIndica__c,
+                Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.RecordType.DeveloperName,
+                Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Pais_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE Id = :idHotel
+            AND Ativo__c = true
+            AND RecordTypeId =: AdministracaoHotelariaTipoDeRegistro.HOTEIS
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisPorIdDoBairro(String idBairro) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c,
+                URLsDeImagens__c,
+                Amenidades__c,
+                Descricao_do_hotel_Omnibees__c,
+                Geolocalizacao__Latitude__s, 
+                Geolocalizacao__Longitude__s,
+                HotelDestaque__c, 
+                MontrealIndica__c,
+                Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.RecordType.DeveloperName,
+                Localizacao__r.Nome_padrao__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Pais_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.BAIRROS
+            AND Localizacao__r.Id = :idBairro
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisPorIdDaCidade(String idCidade) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c,
+                URLsDeImagens__c,
+                Amenidades__c,
+                Descricao_do_hotel_Omnibees__c,
+                Geolocalizacao__Latitude__s, 
+                Geolocalizacao__Longitude__s,
+                HotelDestaque__c, 
+                MontrealIndica__c,
+                Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.RecordType.DeveloperName,
+                Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Pais_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND (
+                (Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.CIDADES
+                AND Localizacao__r.Id = :idCidade) 
+                OR 
+                (Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.CIDADES
+                AND Localizacao__r.Localizacao__r.Id = :idCidade))
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisPorIdDoEstado(String idEstado) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c,
+                URLsDeImagens__c,
+                Amenidades__c,
+                Descricao_do_hotel_Omnibees__c,
+                Geolocalizacao__Latitude__s, 
+                Geolocalizacao__Longitude__s,
+                HotelDestaque__c, 
+                MontrealIndica__c,
+                Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.RecordType.DeveloperName,
+                Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Pais_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND (
+                (Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.ESTADOS
+                AND Localizacao__r.Localizacao__r.Id = :idEstado) 
+                OR 
+                (Localizacao__r.Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.ESTADOS
+                AND Localizacao__r.Localizacao__r.Localizacao__r.Id = :idEstado))
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterHoteisPorIdDoPais(String idPais) {
+        return [
+            SELECT Id,
+                Hotel_Omnibees__c,
+                Id_do_Hotel_Omnibees__c,
+                Ativo__c,
+                URLsDeImagens__c,
+                Amenidades__c,
+                Descricao_do_hotel_Omnibees__c,
+                Geolocalizacao__Latitude__s, 
+                Geolocalizacao__Longitude__s,
+                HotelDestaque__c, 
+                MontrealIndica__c,
+                Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                Localizacao__r.RecordType.DeveloperName,
+                Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Pais_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Nome_padrao__c, 
+                Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
+                Localizacao__r.Localizacao__r.Pais_Omnibees__c
+            FROM Administracao_Hotelaria__c
+            WHERE Ativo__c = true
+            AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+            AND (
+                (Localizacao__r.Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.PAISES
+                AND Localizacao__r.Localizacao__r.Localizacao__r.Id = :idPais) 
+                OR 
+                (Localizacao__r.Localizacao__r.Localizacao__r.Localizacao__r.RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.PAISES
+                AND Localizacao__r.Localizacao__r.Localizacao__r.Localizacao__r.Id = :idPais))
         ];
     }
 

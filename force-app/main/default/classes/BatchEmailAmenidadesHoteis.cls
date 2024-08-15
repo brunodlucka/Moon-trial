@@ -10,6 +10,8 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
     private Log log;
     private AdministracaoHotelariaRepository administracaoHotelariaRepo;
     private DescricaoDeHoteisOmnibeesCallout descricaoDeHoteisOmnibeesCallout;
+    private List<Amenidade__c> amenidades = new List<Amenidade__c>();
+
     public BatchEmailAmenidadesHoteis() {
         this.log = new Log();
         this.administracaoHotelariaRepo = new AdministracaoHotelariaRepository();
@@ -31,16 +33,20 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
 
                 DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents informacoesAdicionais = infoHotel?.obterInformacoesAdicionais();
 
+                List<String> urlsDeImagens = infoHotel?.obterUrlsDeImagensDoHotel();
+
                 if(informacoesAdicionais == null) {
                     continue;
                 }
 
-                preencherInformacoes(hotel, informacoesAdicionais, listaHoteisAtualizar);
+                preencherInformacoes(hotel, informacoesAdicionais, listaHoteisAtualizar, urlsDeImagens);
             }
 
             if(!listaHoteisAtualizar.isEmpty()) {
                 administracaoHotelariaRepo.inserirOuAtualizarPorCodigoDoHotel(listaHoteisAtualizar);
             }
+            
+            if(this.amenidades.size() > 0) Database.upsert(amenidades, false);
 
         } catch (Exception ex) {
             throw new BatchEmailAmenidadesHoteisException(ex);
@@ -54,7 +60,7 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
          }
     }
 
-    private void preencherInformacoes (Administracao_Hotelaria__c hotel, DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents informacoesAdicionais, List<Administracao_Hotelaria__c> listaHoteisAtualizar) {
+    private void preencherInformacoes (Administracao_Hotelaria__c hotel, DescricaoDeHoteisOmnibeesCallout.HotelDescriptiveContents informacoesAdicionais, List<Administracao_Hotelaria__c> listaHoteisAtualizar, List<String> urlsDeImagens) {
         String amenidades = obterAmenidades(informacoesAdicionais);
         String email      = obterEmailHotel(informacoesAdicionais);
         String redeHoteleira = informacoesAdicionais.HotelRef.ChainName;
@@ -66,6 +72,7 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
             hotelNovo.Email_hotel_Omnibees__c = email;
             hotelNovo.Id_do_Hotel_Omnibees__c = hotel.Id_do_hotel_Omnibees__c;
             hotelNovo.Rede_do_hotel_Omnibees__c       = String.isNotBlank(redeHoteleira) ? redeHoteleira : hotel.Rede_do_hotel_Omnibees__c;
+            hotelNovo.URLsDeImagens__c        = JSON.serialize(urlsDeImagens);
             listaHoteisAtualizar.add(hotelNovo);
         }
 
@@ -119,6 +126,12 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
                 HotelAmenity.Code = comodidadeDoHotelOmnibees.Code;
                 HotelAmenity.HotelAmenity = comodidadeDoHotelOmnibees.HotelAmenity;
                 HotelAmenities.add(HotelAmenity);
+
+                Amenidade__c amenidade = new Amenidade__c();
+                amenidade.Codigo__c = Integer.valueOf(comodidadeDoHotelOmnibees.Code);
+                amenidade.Name = comodidadeDoHotelOmnibees.HotelAmenity;
+                amenidade.RecordTypeId = AmenidadeTipoDeRegistro.HOTEL;
+                this.amenidades.add(amenidade);
             }
         }
 
@@ -134,6 +147,12 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
 
                             mapRoomAmenities.put(comodidadeDoQuartoOmnibees.Code, RoomAmenity);
                             RoomAmenities.add(RoomAmenity);
+
+                            Amenidade__c amenidade = new Amenidade__c();
+                            amenidade.Codigo__c = Integer.valueOf(comodidadeDoQuartoOmnibees.Code);
+                            amenidade.Name = comodidadeDoQuartoOmnibees.RoomAmenity;
+                            amenidade.RecordTypeId = AmenidadeTipoDeRegistro.QUARTO;
+                            this.amenidades.add(amenidade);
                         }
                     }
                 }

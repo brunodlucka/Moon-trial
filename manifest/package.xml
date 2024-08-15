@@ -3,53 +3,67 @@
 	<types>
 		<members>AdministracaoHotelariaRepository</members>
 		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>AdministracaoHotelariaTipoDeRegistro</members>
-		<members>AdministracaoHotelariaTipoDeRegistroTest</members>
-		<members>AdministracaoHotelariaTriggerHandler</members>
-		<members>AdministracaoHotelariaTriggerHandlerTest</members>
-		<members>BatchAtualizarBairro</members>
-		<members>BatchAtualizarBairroTest</members>
-		<members>BatchInternationalHotels</members>
-		<members>BatchInternationalHotelsTest</members>
-		<members>CriarSinonimoPadraoUseCase</members>
-		<members>CriarSinonimoPadraoUseCaseTest</members>
-		<members>OpenCepCallout</members>
-		<members>OpenCepCalloutTest</members>
+		<members>AmenidadeTipoDeRegistro</members>
+		<members>AmenidadeTipoDeRegistroTest</members>
+		<members>BatchEmailAmenidadesHoteis</members>
+		<members>BatchEmailAmenidadesHoteisTest</members>
+		<members>BuscaHoteisAtivosController</members>
+		<members>BuscaHoteisAtivosControllerTest</members>
+		<members>DescricaoDeHoteisOmnibeesCallout</members>
+		<members>DescricaoDeHoteisOmnibeesCalloutTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>AdministracaoHotelariaTrigger</members>
-		<name>ApexTrigger</name>
+		<members>Configuracoes</members>
+		<members>Vendas</members>
+		<members>standard__LightningService</members>
+		<name>CustomApplication</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c.AtualizarBairro__c</members>
-		<members>Administracao_Hotelaria__c.BairroCidade__c</members>
-		<members>Administracao_Hotelaria__c.BairroNaoEncontradoViaCEP__c</members>
-		<members>Administracao_Hotelaria__c.Bairro__c</members>
-		<members>Administracao_Hotelaria__c.CEPNormalizado__c</members>
+		<members>Administracao_Hotelaria__c.URLsDeImagens__c</members>
+		<members>Amenidade__c.Codigo__c</members>
+		<members>Amenidade__c.NomeNormalizado__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Bairros</members>
+		<members>Amenidade__c</members>
+		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Amenidade__c</members>
+		<name>CustomTab</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Amenidades_Geral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Administrador</members>
+		<members>Amenidade__c-Layou de página - Amenidades - Geral</members>
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>OpenCEP</members>
-		<name>NamedCredential</name>
+		<members>Amenidade__c.AmenidadesHoteis</members>
+		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
+		<members>Amenidade__c.AmenidadesNormalizadas</members>
+		<members>Amenidade__c.AmenidadesQuartos</members>
+		<name>ListView</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c.Bairros</members>
+		<members>Amenidade__c.Amenidades_Duplicadas</members>
+		<name>MatchingRule</name>
+	</types>
+	<types>
+		<members>Amenidade__c</members>
+		<name>MatchingRules</name>
+	</types>
+	<types>
+		<members>Classes_do_Apex</members>
+		<name>PermissionSet</name>
+	</types>
+	<types>
+		<members>Amenidade__c.Hotel</members>
+		<members>Amenidade__c.Quarto</members>
 		<name>RecordType</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.Campos_obrigatorios_por_tipo_de_registro</members>
-		<name>ValidationRule</name>
 	</types>
 	<version>60.0</version>
 </Package>
