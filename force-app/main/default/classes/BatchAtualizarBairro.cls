@@ -36,6 +36,7 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
                 System.debug('ERRO: ' + ex.getMessage());
                 hotel.BairroNaoEncontradoViaCEP__c = true;
                 hoteisParaAtualizar.add(hotel);
+                continue;
             }
 
             if(!String.isBlank(response.bairro)){
