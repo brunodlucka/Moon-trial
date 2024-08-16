@@ -42,6 +42,7 @@ public without sharing class CancelarReservaOmnibeesController {
         try {
             Log log = new Log();
             CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+                log,
                 new ObterReservaOmnibeesCallout(log), 
                 new CancelarReservaOmnibeesCallout(log), 
                 resgateId,
@@ -51,7 +52,12 @@ public without sharing class CancelarReservaOmnibeesController {
 
         } catch (Exception ex) {
             new Log().excecao(ex);
-            saida.definirErro();
+
+            if (ex.getMessage().contains('Erro no cancelamento do complemento na Vindi')) {
+                saida.definirSucesso();
+            } else {
+                saida.definirErro();
+            }
         }
 
         return saida;
@@ -78,6 +84,10 @@ public without sharing class CancelarReservaOmnibeesController {
         public void definirErro() {
             this.cancelouComSucesso = false;
             this.descricaoDoErro = MSG_ERRO;
+        }
+
+        public void definirSucesso() {
+            this.cancelouComSucesso = true;
         }
     }
 }

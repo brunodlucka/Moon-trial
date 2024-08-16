@@ -17,12 +17,21 @@ public class CancelarReservaOmnibeesUseCase {
     private Boolean semMulta;
     private Decimal valorMultaDeCancelamento;
 
+    Decimal valorPagoComplemento;
+    ProductRepository productRepo;
+    CartaDeCreditoRepository cartaRepo;
+    ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    FaturaVindiCallout faturaVindiCallout;
+    Log log;
+
     public CancelarReservaOmnibeesUseCase (
+        Log log,
         IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
         ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, 
         Id resgateId,
         Boolean semMulta
     ) {
+        this.log = log;
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
         this.resgateId = resgateId;
@@ -34,9 +43,15 @@ public class CancelarReservaOmnibeesUseCase {
         this.assuntoRepo = new AdministracaodeAssuntosRepository();
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
+        this.productRepo = new ProductRepository();
+        this.cartaRepo = new CartaDeCreditoRepository();
+        
+        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
     }
 
     public Resposta executar() {
+        this.valorPagoComplemento = 0;
 
         this.resgate = this.resgateRepo.obterPorId(this.resgateId);
 
@@ -53,32 +68,80 @@ public class CancelarReservaOmnibeesUseCase {
             return new Sucesso();
         }
         else {
-            System.debug('Cancelamento Geral');
-            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+            try {
+                System.debug('Cancelamento Geral');
+                IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+    
+                if(obterReservaResponse.obterDetalhesDaReserva() == null) {
+                    this.obterReservaOmnibeesCallout.salvarLog();
+                    return new ReservaNaoEncontrada();
+                }
+    
+                ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
+                    obterReservaResponse.obterDetalhesDaReserva(), 
+                    resgateEncapsulado.obterNumeroDaReserva()
+                );
+    
+                ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
+                this.valorMultaDeCancelamento = cancelarReservaResponse.obterCustoDoCancelamento();
+    
+                if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
+                    this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
+                    return new ErroNoCancelamento();
+                }
+    
+                // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
+                if (this.resgate.Data_Cancelamento_Gratis__c >= Date.today() && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
+                    try {
+                        cancelarComplementoNaVindi();
+                    } catch (Exception ex) {
+                        throw new GenericException('Erro no cancelamento do complemento na Vindi');
+                    }
+                }
 
-            if(obterReservaResponse.obterDetalhesDaReserva() == null) {
-                this.obterReservaOmnibeesCallout.salvarLog();
-                return new ReservaNaoEncontrada();
+                executarProcessosSalesforce();
+                new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                this.log.setContaId(this.resgate.Conta__c);
+                this.log.setResgateId(this.resgate.Id);
+                this.log.salvar();
             }
-
-            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
-                obterReservaResponse.obterDetalhesDaReserva(), 
-                resgateEncapsulado.obterNumeroDaReserva()
-            );
-
-            ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
-            this.valorMultaDeCancelamento = cancelarReservaResponse.obterCustoDoCancelamento();
-
-            this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
-
-            if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
-                return new ErroNoCancelamento();
-            }
-
-            executarProcessosSalesforce();
-            new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
-            return new Sucesso();
         }
+
+        return new Sucesso();
+    }
+
+    private void cancelarComplementoNaVindi() {
+        ProdutoAssinaturaVindiCallout.ProductItemResponse piResp = this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(this.resgate.IdVindiComplemento__c);
+
+        if (piResp.integrouComSucesso()) {
+            FaturaVindiCallout.BillResponse billResp = consultarFaturasPagas();
+            
+            for (FaturaVindiCallout.Bill bill : billResp.bills) {
+                for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                    if (billItem.product_item.id == this.resgate.IdVindiComplemento__c) {
+                        this.valorPagoComplemento += Decimal.valueOf(billItem.amount);
+                    }
+                }
+            }
+        }        
+    }
+
+    public FaturaVindiCallout.BillResponse consultarFaturasPagas() {
+        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { this.resgate.Conta__r.Id_Assinatura_Vindi__c });
+        return this.faturaVindiCallout.consultarFaturasVindi(consultaUrl);
+    }
+
+    private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
+        CartaDeCreditoFactory.Parametros paramCarta = new CartaDeCreditoFactory.Parametros();
+        paramCarta.caso = casoCriado;
+        paramCarta.credito = this.valorPagoComplemento;
+
+        CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
+        Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
+        this.cartaRepo.cadastrar(cartaGerada);
     }
 
     private void executarProcessosSalesforce() {
@@ -102,7 +165,11 @@ public class CancelarReservaOmnibeesUseCase {
         Contact contato = this.contactRepo.obterContatoPrincipalDa(conta);
 
         Protocolo__c protocolo = criarProtocolo(conta, contato);
-        criarCaso(conta, contato, protocolo);
+        Case casoCriado = criarCaso(conta, contato, protocolo);
+
+        if (this.valorPagoComplemento > 0) {
+            gerarCartaDeCreditoComplementoPago(casoCriado);
+        }
     }
 
     private void atualizarResgate() {
@@ -145,7 +212,7 @@ public class CancelarReservaOmnibeesUseCase {
         return this.protoRepo.obterUltimoProtocoloCriadoDa(conta);
     }
 
-    private void criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
+    private Case criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
 
         Case casoCancelamentoReserva = new Case();
@@ -158,7 +225,7 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
         casoCancelamentoReserva.Resgate__c = this.resgate.Id;
-        this.caseRepo.cadastrar(casoCancelamentoReserva);
+        return (Case) this.caseRepo.cadastrar(casoCancelamentoReserva);
     }
 
     public class EmailDeConfirmacaoDeCancelamento {

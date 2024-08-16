@@ -1,18 +1,49 @@
 public without sharing class TelaDeResgateDiariasController {
 
     @AuraEnabled
-    public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin)
+    public static Output obterAssinaturasAtivas(String idCaso, Datetime checkin, Datetime checkout)
     {
         try {            
-            Output output = new Output();
             Id contaId = obterIdDaConta(idCaso);
             Date checkinDate = checkin.date();
+            Date checkoutDate = checkout.date();
+
             List<SBQQ__Subscription__c> listaAssinaturasAtivas = new SubscriptionRepository().obterPorAccountIdCheckinEAtivosReservadosDoResgate(contaId, checkinDate, null);
+            
+            Output output = new Output();
+            output.dtProximoVencimento = obterDataProximoVencimentoCliente(contaId, checkinDate);
+            output.qtdNoites = checkinDate.daysBetween(checkoutDate);
+            
+            output.dtCheckIn = checkinDate;
+            output.dtCheckInFormatada = checkin.format('dd/MM/yyyy');
+            output.dtCheckOut = checkoutDate;
+            output.dtCheckOutFormatada = checkout.format('dd/MM/yyyy');
+            
             output.converterDa(listaAssinaturasAtivas);
             return output;
         } catch (Exception e) {
+            new Log().excecao(e);
             throw new AuraHandledException(e.getMessage());
         }
+    }
+
+    private static Date obterDataProximoVencimentoCliente(Id contaId, Date checkin) {
+        /**
+         * Feature 7578 - Essa informação é exclusiva para realizar o complemento da reserva
+         * A data do próximo vencimento do cliente só será retornada se for maior que a data atual e menor que a data de checkin.
+         * Autor: Leonardo Barão
+         * Data: 24/07/2024
+        */        
+        Account conta = new AccountRepository().obterPorId(contaId);
+
+        if (String.isNotEmpty(conta.Id_Assinatura_Vindi__c)) {
+            AssinaturaVindiCallout.SubscriptionResponse subResponse = new AssinaturaVindiCallout().obterAssinatura(conta.Id_Assinatura_Vindi__c);
+            Date dtProximoVencimento = subResponse?.subscription?.obterDataVencimentoFormatada() ?? null;
+            
+            return dtProximoVencimento != null && dtProximoVencimento > Date.today() && dtProximoVencimento < checkin ? dtProximoVencimento : null;
+        }
+
+        return null;
     }
 
     private static Id obterIdDaConta(String idCaso) {
@@ -27,9 +58,14 @@ public without sharing class TelaDeResgateDiariasController {
 
     public class Output {
         @AuraEnabled public List<AssinaturaDTO> listaAssinaturas {get; set;}
+        @AuraEnabled public Date dtProximoVencimento {get;set;}
+        @AuraEnabled public Integer qtdNoites {get;set;}
+        @AuraEnabled public Date dtCheckIn {get;set;}
+        @AuraEnabled public Date dtCheckOut {get;set;}
+        @AuraEnabled public String dtCheckInFormatada {get;set;}
+        @AuraEnabled public String dtCheckOutFormatada {get;set;}
 
-        public Output()
-        {
+        public Output() {
             this.listaAssinaturas = new List<AssinaturaDTO>();
         }
 

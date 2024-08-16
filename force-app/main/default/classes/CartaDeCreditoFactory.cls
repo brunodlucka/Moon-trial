@@ -17,6 +17,11 @@ public class CartaDeCreditoFactory {
         this.cartaDeCredito.Criado_No_SAP__c = false;
     }
 
+    public Carta_de_Credito__c criarCartaDeCreditoParaComplementoDeReserva() {
+        this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA;
+        return this.cartaDeCredito;
+    }
+
     public Carta_de_Credito__c criarCartaDeCreditoParaCancelamento() {
         this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.CANCELAMENTO;
         this.cartaDeCredito.Valor_pago__c = this.parametros.valorPago;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IdVindiComplemento__c</fullName>
+    <description>06/08/2024 - Leonardo Barão
+Campo criado para armazenar o Id do Product Item referente ao complemento de reserva criado na Vindi. (#7578)</description>
+    <externalId>false</externalId>
+    <label>Id Vindi Complemento</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

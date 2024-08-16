@@ -26,10 +26,29 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Administracao_Hotelaria__c admHotelariaHotel = TestUtils.criarHotel(true, admHotelariaCidade);
         Resgate__c reserva = TestUtils.criarReserva(false, conta, casoMarcacao, admHotelariaHotel);
         reserva.Status__c = ResgatePickListsValues.CONFIRMADO;
+        reserva.IdVindiComplemento__c = '844033';
         insert reserva;
 
         List<Asset> ativos = criarAtivos(reserva, conta);
         insert ativos;
+
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.Name = 'InativarProdutoNaAssinaturaVindi';
+        request.Endpoint__c = '/product_items';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'PUT';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
+
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
     }
     
     @isTest
@@ -42,6 +61,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Test.startTest();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
             resgate.Id, 
@@ -59,12 +79,25 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
     @isTest
     public static void deveCancelarAReservaComSucessoTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockInativarProdutoAssinatura = new StaticResourceCalloutMock();
+        mockInativarProdutoAssinatura.setStaticResource('PutProductItemResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/844033', mockInativarProdutoAssinatura);
+
+        StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
+        mockFaturasPagas.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
         Test.startTest();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
             resgate.Id, 
@@ -74,6 +107,8 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Integer quantidadeDeEmailsEnviados = Limits.getEmailInvocations();
 
         Test.stopTest();
+
+        System.debug('Log exception gerado... ' + JSON.serialize([SELECT Id, Excecao__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO]));
 
         System.assertEquals(true, resposta.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
         System.assertEquals(null, resposta.descricaoDoErro, 'A descrição do erro deveria ser nula');
@@ -87,6 +122,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
 
         new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
             resgate.Id,
@@ -149,6 +185,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         List<Asset> ativosAntes = obterAtivos();
 
         new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
             resgate.Id,
@@ -189,6 +226,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new ErroAoCancelarReservaOmnibeesCalloutStub(), 
             resgate.Id, 
@@ -204,6 +242,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         String idErrado = conta.Id;
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ObterReservaOmnibeesCalloutStub(), 
             new CancelarReservaOmnibeesCalloutStub(), 
             idErrado, 
@@ -219,6 +258,7 @@ public class CancelarReservaOmnibeesUseCaseTest {
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
 
         CancelarReservaOmnibeesUseCase.Resposta resposta = new CancelarReservaOmnibeesUseCase (
+            new Log(),
             new ReservaNaoEncontradaOmnibeesCalloutStub(), 
             new ErroAoCancelarReservaOmnibeesCalloutStub(), 
             resgate.Id, 

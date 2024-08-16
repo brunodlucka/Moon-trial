@@ -1,0 +1,39 @@
+<template> 
+    <template if:true={loadSpinner}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless slds-text-align_center" id="modal-content-id-1">
+                    <div class="spinnerHolder">                     
+                        <lightning-spinner alternative-text="Loading" variant="brand" size="small"></lightning-spinner>
+                    </div>  
+                    Aguarde, calculando complemento...
+                </div> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={valorTotalComplemento}>
+        <div class="grid-container">
+            <div class="grid-item">
+            </div>
+            <div class="grid-item slds-box">
+                <div class="slds-text-align_center">
+                    <h3>Você fez uma ótima escolha! No entanto, o plano e a quantidade de diárias que você selecionou não contemplam a acomodação escolhida.</h3>
+                    <br>
+                    <h3>
+                        <lightning-formatted-rich-text value={textoDinamicoComplemento}></lightning-formatted-rich-text>
+                    </h3>
+                </div>
+                <lightning-combobox name="parcelamentoComplemento" value={parcelamentoEscolhido} placeholder="Quantidade de parcelas"
+                    options={parcelamentoOpcoes} onchange={parcelamentoHandleChange}>
+                </lightning-combobox>
+                <br />
+                <div class="slds-text-title" style="font-weight: bold;">
+                    O valor será cobrado a partir da sua próxima mensalidade.
+                </div>     
+            </div>
+            <div class="grid-item">
+            </div>
+        </div>
+    </template>
+</template>
