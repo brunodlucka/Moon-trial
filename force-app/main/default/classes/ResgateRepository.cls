@@ -33,10 +33,13 @@ public class ResgateRepository extends AbstractRepository {
                                             Conta__c,
                                             Conta__r.Name,
                                             Conta__r.Email__c,
+                                            Conta__r.Id_Assinatura_Vindi__c,
                                             Pontuacao_da_reserva__c,
                                             Legado__c,
                                             RecordTypeId,
-                                            Valor__c
+                                            Valor__c,
+                                            IdVindiComplemento__c,
+                                            QuantidadeParcelasComplemento__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -96,7 +99,8 @@ public class ResgateRepository extends AbstractRepository {
                                             Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
                                             Legado__c,
                                             RecordTypeId,
-                                            Valor__c
+                                            Valor__c,
+                                            QuantidadeParcelasComplemento__c
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
                                     AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];

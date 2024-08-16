@@ -23,7 +23,7 @@ public class UserRepository extends AbstractRepository{
     }
 
     public User obterUsuarioComConta (Id idDoUsuario) {
-        return [SELECT Id, Account.Id, Account.Name, Account.Id_Vindi__c FROM User WHERE Id = :idDoUsuario];
+        return [SELECT Id, Account.Id, Account.Name, Account.Id_Vindi__c, Account.Id_Assinatura_Vindi__c FROM User WHERE Id = :idDoUsuario];
     }
 
     public User obterPor(String cpf) {

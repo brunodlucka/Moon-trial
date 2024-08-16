@@ -8,8 +8,10 @@ public class MarcarReservaOmnibeesUseCase
     private ResgateRepository resgateRepository;
     private HospedeRepository hospedeRepository;
     private AdministracaoHotelariaRepository administracaoHotelariaRepository;
+    private ProductRepository productRepository;
     
     private MarcarReservaOmnibeesFacade marcarReservaOmnibeesFacade;
+    private ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
 
     private Date dataDeCheckIn;
     private Date dataDeCheckOut;
@@ -19,6 +21,11 @@ public class MarcarReservaOmnibeesUseCase
 
     private Integer pontuacao;
 
+    private Integer quantidadeParcelasComplemento;
+    private Decimal valorTotalComplemento;
+
+    Account conta;
+
     private static void marcarAtivosComoReservados(Id idDoResgate, List<Asset> ativos) {
 
         for(Asset ativo : ativos) 
@@ -27,6 +34,18 @@ public class MarcarReservaOmnibeesUseCase
             ativo.Resgate__c = idDoResgate;
             ativo.Data_de_Utilizacao__c = Date.today();
         }
+    }
+
+    public void definirProdutoAssinaturaVindiCallout(ProdutoAssinaturaVindiCallout callout) {
+        this.produtoAssinaturaVindiCallout = callout;
+    }
+
+    public void definirQuantidadeParcelasComplemento(Integer qtd) {
+        this.quantidadeParcelasComplemento = qtd;
+    }
+
+    public void definirValorTotalComplemento(Decimal valor) {
+        this.valorTotalComplemento = valor;
     }
 
     public void definirHorarioDeCheckIn(String horarioDeCheckIn) {
@@ -77,13 +96,16 @@ public class MarcarReservaOmnibeesUseCase
         this.administracaoHotelariaRepository = administracaoHotelariaRepository;
     }    
 
+    public void definirProductRepository(ProductRepository repo) {
+        this.productRepository = repo;
+    }
+
     public void definirMarcarReservaOmnibeesFacade(MarcarReservaOmnibeesFacade marcarReservaOmnibeesFacade) {
         this.marcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade;
     }
 
     public void executar(Input entrada) {        
         Case caso;
-        Account conta;
         User usuario;
         Map<String, String> mapaDeIds = new Map<String,String>();
         Id idDoCaso = entrada.obterIdDoCaso();
@@ -126,6 +148,8 @@ public class MarcarReservaOmnibeesUseCase
         );
         
         MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade.marcar(entradaMarcarReservaOmnibeesFacade);
+
+        String productItemIdComplemento = gerarComplementoDeReservaVindi();
         
         mapaDeIds.put('Caso', idDoCaso);
         mapaDeIds.put('Conta', conta.Id);
@@ -133,6 +157,19 @@ public class MarcarReservaOmnibeesUseCase
         mapaDeIds.put('UniqueId', entradaMarcarReservaOmnibeesFacade.obterUniqueID());
 
         Resgate__c resgate = criarResgate(mapaDeIds,saidaMarcarReservaOmnibeesFacade);
+
+        if (String.isNotEmpty(productItemIdComplemento)) {
+            resgate.IdVindiComplemento__c = productItemIdComplemento;
+        }
+
+        if (this.valorTotalComplemento != null && this.valorTotalComplemento > 0) {
+            resgate.QuantidadeParcelasComplemento__c = this.quantidadeParcelasComplemento;
+            resgate.ValorComplemento__c = this.valorTotalComplemento;
+
+            Decimal margemComplemento = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
+            resgate.ValorComplementoSemMargem__c = ((100 - margemComplemento) / 100 * this.valorTotalComplemento).setScale(2);
+        }
+
         resgateRepository.cadastrar(resgate);
 
         List<Item_de_Resgate__c> lstItemDeResgate = criarItemDeResgate(resgate.Id, saidaMarcarReservaOmnibeesFacade);
@@ -165,6 +202,32 @@ public class MarcarReservaOmnibeesUseCase
         }
 
         enviarVoucher(resgate.Id);
+    }
+
+    private String gerarComplementoDeReservaVindi() {        
+        String productItemIdComplemento;
+
+        try {
+            if (this.quantidadeParcelasComplemento != null && this.quantidadeParcelasComplemento > 0) {
+                ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
+                pricingSchema.price = this.valorTotalComplemento / this.quantidadeParcelasComplemento;
+                pricingSchema.schema_type = 'per_unit';
+        
+                ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
+                productItem.product_id = Integer.valueOf(this.productRepository.obterPorProductCode('COMPLEMENTO_RESERVA')?.IdVindi__c);
+                productItem.subscription_id = Integer.valueOf(this.conta.Id_Assinatura_Vindi__c);
+                productItem.cycles = this.quantidadeParcelasComplemento;
+                productItem.quantity = 1;
+                productItem.status = 'active';
+                productItem.pricing_schema = pricingSchema;
+        
+                productItemIdComplemento = this.produtoAssinaturaVindiCallOut.adicionarProdutoNaAssinatura(productItem).product_item.id;
+            }
+        } catch (Exception ex) {
+            new Log().excecao(ex, this.conta);
+        }
+
+        return productItemIdComplemento;
     }
 
     @future(callout=true)

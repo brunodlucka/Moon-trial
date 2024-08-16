@@ -12,9 +12,15 @@
                         <lightning-layout-item padding="around-small" size="11" small-device-size="8">
                             <button
                                 class="slds-button slds-button_brand slds-button_full-width slds-align_absolute-center botaoModal"
-                                onclick={handleClickEditarData}
+                                onclick={handleClickEditarData} disabled={desabilitaAcao}
                             > Alterar datas de Checkin e Checkout
                             </button>
+                            <template if:true={desabilitaAcao}>
+                                <br>
+                                <p>
+                                    Você não pode realizar alteração de data, pois sua reserva original gerou um valor de complemento. Você deve cancelar sua reserva atual e realizar a marcação novamente.
+                                </p>
+                            </template>
                         </lightning-layout-item>
                     </template>
                     <lightning-layout-item padding="around-small" size="11" small-device-size="8">

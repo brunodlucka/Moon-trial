@@ -6,6 +6,7 @@ public class CartaDeCreditoPickListsValues {
      public static final String UPGRADE_PLANO = 'Upgrade de plano';
      public static final String DOWNGRADE_PLANO = 'Downgrade de plano';
      public static final String INDICACOES = 'Indicações';
+     public static final String COMPLEMENTO_RESERVA = 'Complemento de reserva';
      // Origem__c
 
      // Status__c

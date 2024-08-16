@@ -7,6 +7,10 @@
     height: 35px;
 }
 
+.w-250 {
+    width: 250px;
+}
+
 @media (max-width: 764px) {
     .larguraMobile {
         justify-content: center;

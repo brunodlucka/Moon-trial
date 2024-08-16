@@ -17,6 +17,7 @@ public class CaseRepository extends AbstractRepository {
                 Account.Id_SAP__c,
                 Account.Id_Vindi__c,
                 Account.Marcacao_De_Reserva_Em_Processamento__c,
+                Account.Id_Assinatura_Vindi__c,
                 Assinatura__c,
                 Assinatura_Gerada__c,
                 Ciclos_descontados__c,

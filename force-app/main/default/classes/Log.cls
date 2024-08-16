@@ -131,7 +131,7 @@ public class Log {
     }
 
     public void setResgateId(Id resgateId) {
-        log.Resgate__c = resgateId;
+        if (log != null) { log.Resgate__c = resgateId; } 
 
         for (Log__c itemLog : logs) {
             if (itemLog.Resgate__c == null) {

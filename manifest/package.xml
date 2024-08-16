@@ -1,69 +1,66 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>AmenidadeTipoDeRegistro</members>
-		<members>AmenidadeTipoDeRegistroTest</members>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
-		<members>BuscaHoteisAtivosController</members>
-		<members>BuscaHoteisAtivosControllerTest</members>
-		<members>DescricaoDeHoteisOmnibeesCallout</members>
-		<members>DescricaoDeHoteisOmnibeesCalloutTest</members>
+		<members>CancelarReservaOmnibeesController</members>
+		<members>CancelarReservaOmnibeesControllerTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ComplementoReservaController</members>
+		<members>ComplementoReservaControllerTest</members>
+		<members>ConfirmarReservaController</members>
+		<members>ConfirmarReservaControllerTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>MarcarReservaOmnibeesCallout</members>
+		<members>MarcarReservaOmnibeesCalloutTest</members>
+		<members>MarcarReservaOmnibeesFacade</members>
+		<members>MarcarReservaOmnibeesFacadeTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>TelaDeResgateDiariasController</members>
+		<members>TelaDeResgateDiariasControllerTest</members>
+		<members>UserRepository</members>
+		<members>UserRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Configuracoes</members>
-		<members>Vendas</members>
-		<members>standard__LightningService</members>
-		<name>CustomApplication</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.URLsDeImagens__c</members>
-		<members>Amenidade__c.Codigo__c</members>
-		<members>Amenidade__c.NomeNormalizado__c</members>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<members>ParametrosReserva__mdt.Margem__c</members>
+		<members>ParametrosReserva__mdt.Target__c</members>
+		<members>Resgate__c.DocEntryComplemento__c</members>
+		<members>Resgate__c.IdVindiComplemento__c</members>
+		<members>Resgate__c.QuantidadeParcelasComplemento__c</members>
+		<members>Resgate__c.ValorComplementoSemMargem__c</members>
+		<members>Resgate__c.ValorComplemento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Amenidade__c</members>
-		<name>CustomObject</name>
+		<members>ParametrosReserva.ComplementoReserva</members>
+		<name>CustomMetadata</name>
 	</types>
 	<types>
-		<members>Amenidade__c</members>
-		<name>CustomTab</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Amenidades_Geral</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Amenidade__c-Layou de página - Amenidades - Geral</members>
+		<members>ParametrosReserva__mdt-Layout de Parâmetros reserva</members>
+		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Administrador</members>
 		<name>Layout</name>
 	</types>
 	<types>
-		<members>Amenidade__c.AmenidadesHoteis</members>
-		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
-		<members>Amenidade__c.AmenidadesNormalizadas</members>
-		<members>Amenidade__c.AmenidadesQuartos</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Amenidade__c.Amenidades_Duplicadas</members>
-		<name>MatchingRule</name>
-	</types>
-	<types>
-		<members>Amenidade__c</members>
-		<name>MatchingRules</name>
-	</types>
-	<types>
-		<members>Classes_do_Apex</members>
-		<name>PermissionSet</name>
-	</types>
-	<types>
-		<members>Amenidade__c.Hotel</members>
-		<members>Amenidade__c.Quarto</members>
-		<name>RecordType</name>
+		<members>botaoConfirmarReserva</members>
+		<members>botaoManutencaoAssinatura</members>
+		<members>complementoReserva</members>
+		<members>containerTelaDePesquisaOmnibees</members>
+		<members>modalAlterarReserva</members>
+		<members>telaConsultaDetalhesReserva</members>
+		<members>telaDeResgateDiarias</members>
+		<members>telaInformarHospedesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

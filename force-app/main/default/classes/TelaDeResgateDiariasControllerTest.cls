@@ -56,10 +56,26 @@ public class TelaDeResgateDiariasControllerTest
         resgate.RecordTypeId = ResgateTipoDeRegistro.RESERVA;
         
         insert resgate;      
+
+        Request_Parameters__c request = new Request_Parameters__c();
+        request.name = 'ConsultaAssinaturaVindi';
+        request.Endpoint__c = '/subscriptions/';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        insert request;
     }
     @isTest 
     static void sucessoObterAssinaturaAtivaDoCasoDeReservaTest()
     {   
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
+        mock.setStaticResource('GetAssinaturaResource');
+        multiStaticMock.addRequestMock('callout:Vindi/subscriptions/566857', mock);
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
         Account acc = TestUtils.obterPrimeiraContaEncontrada();
 
         Case caso = TestUtils.obterPrimeiroCasoEncontrado();
@@ -70,7 +86,7 @@ public class TelaDeResgateDiariasControllerTest
         output.converterDa(listaAssinaturasAtivas);
         
         Test.startTest();
-        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today());    
+        output = TelaDeResgateDiariasController.obterAssinaturasAtivas(caso.id, Date.today(), Date.today().addDays(1));    
         System.debug(output);
         Test.stopTest();
 

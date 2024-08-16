@@ -3,6 +3,11 @@ import { LightningElement, api } from 'lwc';
 export default class ModalAlterarReserva extends LightningElement {
 
     @api erro;
+    @api resgate;
+
+    get desabilitaAcao() {
+        return this.resgate && this.resgate.QuantidadeParcelasComplemento__c && this.resgate.QuantidadeParcelasComplemento__c > 0;
+    }
 
     modalIsOpen = {
         modalAlterarReservaIsOpen : true,
