@@ -61,9 +61,15 @@ public without sharing class ResgateMinhasReservasController {
         @AuraEnabled public String StatusClass {get; set;}
 
         public Reserva(Resgate__c resgate) {
+
+            String cidadeNoPrimeiroRelacionamento = resgate.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
+            String estadoNoPrimeiroRelacionamento = resgate.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
+            String cidadeNoSegundoRelacionamento  = resgate.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Cidade_Omnibees__c;
+            String estadoNoSegundoRelacionamento  = resgate.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Estado_Omnibees__c;
+
             this.Hotel = resgate.Hotel__c;
-            this.Cidade = resgate.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
-            this.Estado = resgate.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
+            this.Cidade = cidadeNoPrimeiroRelacionamento != null ? cidadeNoPrimeiroRelacionamento : cidadeNoSegundoRelacionamento;
+            this.Estado = estadoNoPrimeiroRelacionamento != null ? estadoNoPrimeiroRelacionamento : estadoNoSegundoRelacionamento;
             this.Checkin = resgate.Check_in__c;
             this.Checkout = resgate.Check_out__c;
             this.NumeroReserva = resgate.Numero_da_reserva__c;

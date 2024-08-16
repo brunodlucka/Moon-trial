@@ -67,6 +67,13 @@ public class SinonimoRepository extends AbstractRepository {
                     Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c,
                     Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                     Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Bairro__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Estado_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_do_estado_Omnibees__c,
+                    Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_do_pais_Omnibees__c,
                     Administracao_Hotelaria__r.RecordType.DeveloperName,
                     Administracao_Hotelaria__r.RecordType.Name,
                     Administracao_Hotelaria__r.RecordTypeId

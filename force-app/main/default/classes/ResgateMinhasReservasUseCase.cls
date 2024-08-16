@@ -66,6 +66,8 @@ public class ResgateMinhasReservasUseCase {
         campos.add('Hotel__c ');
         campos.add('Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c');
         campos.add('Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c');
+        campos.add('Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Cidade_Omnibees__c');
+        campos.add('Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Estado_Omnibees__c');
         campos.add('Check_in__c');
         campos.add('Check_out__c');
 

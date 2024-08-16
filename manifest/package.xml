@@ -11,10 +11,18 @@
 		<members>BatchAtualizarBairroTest</members>
 		<members>BatchInternationalHotels</members>
 		<members>BatchInternationalHotelsTest</members>
+		<members>ConsultarDestinosUseCase</members>
+		<members>ConsultarDestinosUseCaseTest</members>
 		<members>CriarSinonimoPadraoUseCase</members>
 		<members>CriarSinonimoPadraoUseCaseTest</members>
 		<members>OpenCepCallout</members>
 		<members>OpenCepCalloutTest</members>
+		<members>ResgateMinhasReservasController</members>
+		<members>ResgateMinhasReservasControllerTest</members>
+		<members>ResgateMinhasReservasUseCase</members>
+		<members>ResgateMinhasReservasUseCaseTest</members>
+		<members>SinonimoRepository</members>
+		<members>SinonimoRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
@@ -38,6 +46,10 @@
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Acesso leitura</members>
 		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Bairros - Administrador</members>
 		<name>Layout</name>
+	</types>
+	<types>
+		<members>opcaoDestino</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<types>
 		<members>OpenCEP</members>
