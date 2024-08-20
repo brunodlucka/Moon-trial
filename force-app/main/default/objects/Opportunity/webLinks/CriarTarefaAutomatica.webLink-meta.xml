@@ -10,5 +10,5 @@
     <masterLabel>Criar Tarefa Automática</masterLabel>
     <openType>sidebar</openType>
     <protected>false</protected>
-    <url>/flow/TarefaSubflowCriarTarefaAutomaticaInicial?input_OppId={!Opportunity.Id}&amp;retURL=/{!Opportunity.Id}</url>
+    <url>/flow/TarefaFlowCriarTarefaAutomaticaInicial?input_OppId={!Opportunity.Id}&amp;retURL=/{!Opportunity.Id}</url>
 </WebLink>
