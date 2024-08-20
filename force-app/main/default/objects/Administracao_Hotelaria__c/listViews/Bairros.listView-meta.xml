@@ -11,10 +11,5 @@
         <operation>equals</operation>
         <value>Administracao_Hotelaria__c.Bairros</value>
     </filters>
-    <filters>
-        <field>Ativo__c</field>
-        <operation>equals</operation>
-        <value>1</value>
-    </filters>
     <label>Bairros</label>
 </ListView>
