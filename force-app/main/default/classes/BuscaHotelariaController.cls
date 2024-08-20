@@ -40,11 +40,13 @@ global with sharing class BuscaHotelariaController {
         Map<String,Boolean> atingiuLimite = new Map<String,Boolean>();
 
         atingiuLimite.put('Hoteis',false);
+        atingiuLimite.put('Bairros',false);
         atingiuLimite.put('Cidades',false);
         atingiuLimite.put('Estados',false);
         atingiuLimite.put('Paises',false);
 
         agrupadoPorTipoDeRegistro.put('Hoteis',null);
+        agrupadoPorTipoDeRegistro.put('Bairros',null);
         agrupadoPorTipoDeRegistro.put('Cidades',null);
         agrupadoPorTipoDeRegistro.put('Estados',null);
         agrupadoPorTipoDeRegistro.put('Paises',null);
@@ -107,7 +109,7 @@ global with sharing class BuscaHotelariaController {
 
         List<Sinonimo__c> sinonimosLista = [SELECT Id, Name, Administracao_Hotelaria__c, Administracao_Hotelaria__r.Hotel_Omnibees__c, 
                                                    Administracao_Hotelaria__r.Cidade_Omnibees__c, Administracao_Hotelaria__r.RecordType.DeveloperName, 
-                                                   Administracao_Hotelaria__r.Estado_Omnibees__c 
+                                                   Administracao_Hotelaria__r.Estado_Omnibees__c, Administracao_Hotelaria__r.Bairro__c
                                             FROM Sinonimo__c 
                                             WHERE NomeNormalizado__c like :palavraChaveFormatada AND Ativo__c = true 
                                                 AND Administracao_Hotelaria__r.Ativo__c = true 
@@ -126,6 +128,9 @@ global with sharing class BuscaHotelariaController {
         switch on tipoDeRegistro.toLowerCase() {
             when 'hoteis' {
                 return sinonimo.Administracao_Hotelaria__r.Hotel_Omnibees__c;
+            }
+            when 'bairros' {
+                return sinonimo.Administracao_Hotelaria__r.Bairro__c;
             }
             when 'cidades' {
                 return sinonimo.Administracao_Hotelaria__r.Cidade_Omnibees__c;
