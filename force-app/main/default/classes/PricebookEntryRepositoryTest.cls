@@ -12,6 +12,13 @@ public class PricebookEntryRepositoryTest {
         PricebookEntry pb = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), produto, PRECO);
         insert pb;
     }
+
+    @isTest
+    static void obterProdutosSiteTeste(){
+        Test.startTest();
+            List<PricebookEntry> listaProdutos = new PricebookEntryRepository().obterProdutosSite();
+        Test.stopTest();
+    }
     
     @isTest
     static void obterPorPriceBookEntryId(){

@@ -3,10 +3,13 @@
 	<types>
 		<members>MetadadosDeClassificacaoController</members>
 		<members>MetadadosDeClassificacaoControllerTest</members>
+		<members>PricebookEntryRepository</members>
+		<members>PricebookEntryRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
 		<members>Conversao_Moeda_Omnibees__mdt.CodigoDaMoeda__c</members>
+		<members>Product2.VendaOnline__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
