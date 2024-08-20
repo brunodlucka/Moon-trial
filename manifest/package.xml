@@ -9,5 +9,9 @@
 		<members>Conversao_Moeda_Omnibees__mdt.CodigoDaMoeda__c</members>
 		<name>CustomField</name>
 	</types>
+	<types>
+		<members>Conversao_Moeda_Omnibees__mdt-Layout de Conversão Moeda Omnibees</members>
+		<name>Layout</name>
+	</types>
 	<version>60.0</version>
 </Package>
