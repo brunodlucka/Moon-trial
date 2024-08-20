@@ -102,6 +102,42 @@ public class AdministracaoHotelariaRepositoryTest {
     }
 
     @IsTest
+    public static void deveObterHoteisAtualizarBairro () {
+
+        Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
+        insert pais;
+        
+        Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
+        insert estado;                
+        
+        Administracao_Hotelaria__c cidade = AdministracaoHotelariaRepositoryFixtures.criarCidade('Paraíso', estado.Id);
+        insert cidade;
+
+        Administracao_Hotelaria__c hotel = AdministracaoHotelariaRepositoryFixtures.criarHotel('Ibis Budget', cidade.Id);
+        hotel.CEPNormalizado__c = '12345678';
+        insert hotel;
+
+        Test.startTest();
+            AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+            List<Administracao_Hotelaria__c> hoteisObtidos = administracaoHotelariaRepository.obterHoteisParaAtualizarBairro();
+        Test.stopTest();
+        
+        System.assertEquals(1, hoteisObtidos.size());
+    }
+
+    @IsTest
+    public static void naoDeveObterBairrosPorChave () {
+        
+        AdministracaoHotelariaRepository administracaoHotelariaRepository = new AdministracaoHotelariaRepository();
+
+        Test.startTest();
+            List<Administracao_Hotelaria__c> bairrosObtidos = administracaoHotelariaRepository.obterBairrosPorChave(new List<String> {'TesteTeste'});
+        Test.stopTest();
+        
+        System.assertEquals(0, bairrosObtidos.size());
+    }
+
+    @IsTest
     public static void deveObterPorCodigoDosHoteisAtivos () {
         Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
         System.assert(pais != null);

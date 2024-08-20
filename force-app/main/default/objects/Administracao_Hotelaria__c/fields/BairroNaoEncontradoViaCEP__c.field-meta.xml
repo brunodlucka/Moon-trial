@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BairroNaoEncontradoViaCEP__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Campo criado para atender a US 7876. Objetivo: evitar que um CEP que já foi buscado na API Via CEP e não encontramos o bairro entre no fluxo novamente.</description>
+    <externalId>false</externalId>
+    <label>Bairro não encontrado Via CEP</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

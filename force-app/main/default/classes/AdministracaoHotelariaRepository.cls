@@ -49,6 +49,30 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         ];
     }
 
+    public List<Administracao_Hotelaria__c> obterHoteisParaAtualizarBairro () {
+        return [
+            SELECT Id, AtualizarBairro__c, CEPNormalizado__c, Localizacao__c, Localizacao__r.Cidade_Omnibees__c,
+                   Localizacao__r.RecordType.DeveloperName, Localizacao__r.Localizacao__c, 
+                   Localizacao__r.Localizacao__r.RecordType.DeveloperName
+              FROM Administracao_Hotelaria__c
+             WHERE Ativo__c = true
+               AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
+               AND AtualizarBairro__c = true
+               AND BairroNaoEncontradoViaCEP__c = false
+               LIMIT 100
+        ];
+    }
+
+    public List<Administracao_Hotelaria__c> obterBairrosPorChave (List<String> chaves) {
+        return [
+            SELECT Id, BairroCidade__c
+              FROM Administracao_Hotelaria__c
+             WHERE Ativo__c = true
+               AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.BAIRROS
+               AND BairroCidade__c in :chaves
+        ];
+    }
+
     public List<Administracao_Hotelaria__c> obterHoteisAtivosAtualizarSAP () {
         return [
             SELECT  Id,

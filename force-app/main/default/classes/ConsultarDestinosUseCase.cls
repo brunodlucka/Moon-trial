@@ -32,22 +32,43 @@ public class ConsultarDestinosUseCase {
                 sinonimoDTO.nomeApiTipoRegistro = sinonimo.Administracao_Hotelaria__r.RecordType.DeveloperName;
                 sinonimoDTO.tipoRegistroId = sinonimo.Administracao_Hotelaria__r.RecordTypeId;
                 if(sinonimo.Administracao_Hotelaria__r.RecordTypeId == Schema.SObjectType.Administracao_Hotelaria__c.getRecordTypeInfosByName().get('Hotéis').getRecordTypeId() ){
-                    sinonimoDTO.cidadeId = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_da_cidade_Omnibees__c;
-                    sinonimoDTO.estadoId = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_do_estado_Omnibees__c;
-                    sinonimoDTO.paisId = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_do_pais_Omnibees__c;
-                    sinonimoDTO.nomePais =  sinonimo.Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c;
-                    sinonimoDTO.nomeCidade = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
-                    sinonimoDTO.nomeEstado = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
                     sinonimoDTO.nomeHotel = sinonimo.Administracao_Hotelaria__r.Hotel_Omnibees__c;
                     sinonimoDTO.hotelId = sinonimo.Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c;
 
+                    if(sinonimo.Administracao_Hotelaria__r.Localizacao__r.Bairro__c != null){
+
+                        sinonimoDTO.cidadeId   = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c;
+                        sinonimoDTO.estadoId   = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_do_estado_Omnibees__c;
+                        sinonimoDTO.paisId     = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Id_do_pais_Omnibees__c;
+                        sinonimoDTO.nomePais   = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
+                        sinonimoDTO.nomeCidade = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Cidade_Omnibees__c;
+                        sinonimoDTO.nomeEstado = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Localizacao__r.Estado_Omnibees__c;
+                        
+                        sinonimoDTO.localizacao = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Bairro__c + ', ' + sinonimoDTO.nomeCidade + ', ' + sinonimoDTO.nomeEstado
+                        + ', ' + sinonimoDTO.nomePais;
+
+                    }else {
+                        sinonimoDTO.cidadeId   = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_da_cidade_Omnibees__c;
+                        sinonimoDTO.estadoId   = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_do_estado_Omnibees__c;
+                        sinonimoDTO.paisId     = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Id_do_pais_Omnibees__c;
+                        sinonimoDTO.nomePais   =  sinonimo.Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c;
+                        sinonimoDTO.nomeCidade = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Cidade_Omnibees__c;
+                        sinonimoDTO.nomeEstado = sinonimo.Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c;
+
+                        sinonimoDTO.localizacao = sinonimoDTO.nomeCidade + ', ' + sinonimoDTO.nomeEstado + ', ' + sinonimoDTO.nomePais;
+                    }
+
+
                 } else if(sinonimo.Administracao_Hotelaria__r.RecordTypeId == Schema.SObjectType.Administracao_Hotelaria__c.getRecordTypeInfosByName().get('Cidades').getRecordTypeId()){
-                    sinonimoDTO.cidadeId = sinonimo.Administracao_Hotelaria__r.Id_da_cidade_Omnibees__c;
-                    sinonimoDTO.estadoId = sinonimo.Administracao_Hotelaria__r.Id_do_estado_Omnibees__c;
-                    sinonimoDTO.paisId = sinonimo.Administracao_Hotelaria__r.Id_do_pais_Omnibees__c;
+                    sinonimoDTO.cidadeId   = sinonimo.Administracao_Hotelaria__r.Id_da_cidade_Omnibees__c;
+                    sinonimoDTO.estadoId   = sinonimo.Administracao_Hotelaria__r.Id_do_estado_Omnibees__c;
+                    sinonimoDTO.paisId     = sinonimo.Administracao_Hotelaria__r.Id_do_pais_Omnibees__c;
                     sinonimoDTO.nomeCidade = sinonimo.Administracao_Hotelaria__r.Cidade_Omnibees__c;
                     sinonimoDTO.nomeEstado = sinonimo.Administracao_Hotelaria__r.Estado_Omnibees__c;
-                    sinonimoDTO.nomePais = sinonimo.Administracao_Hotelaria__r.Pais_Omnibees__c;
+                    sinonimoDTO.nomePais   = sinonimo.Administracao_Hotelaria__r.Pais_Omnibees__c;
+
+                    sinonimoDTO.localizacao = sinonimoDTO.nomeEstado + ', ' + sinonimoDTO.nomePais;
+
                 }
 
                 this.destinos.add(sinonimoDTO);
@@ -59,6 +80,7 @@ public class ConsultarDestinosUseCase {
         @AuraEnabled public String id;
         @AuraEnabled public String nome;
         @AuraEnabled public String nomePadrao;
+        @AuraEnabled public String localizacao;
         @AuraEnabled public String nomeCidade;
         @AuraEnabled public String nomeEstado;
         @AuraEnabled public String nomePais;
