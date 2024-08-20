@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TarefaAutomatica__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Se marcado a tarefa irá entrar no fluxo do orquestrador de tarefas automáticas</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Indica se a tarefa faz parte do fluxo automático</inlineHelpText>
+    <label>Tarefa automática</label>
+    <type>Checkbox</type>
+</CustomField>
