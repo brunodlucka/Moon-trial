@@ -29,7 +29,7 @@ global with sharing class MetadadosDeClassificacaoController {
                 produtos.valorMinimo = produto.Product2.Valor_Minimo__c;
                 produtos.valorMaximo = produto.Product2.Valor_Maximo__c;
                 produtos.priceBookId = produto.Pricebook2Id;
-                produtos.valorUnitario = produto.UnitPrice;
+                produtos.valorUnitario = produto.Preco_de_Lista_Mensal__c;
                 produtos.vendaOnline = produto.Product2.VendaOnline__c;
 
                 produtosList.add(produtos);
