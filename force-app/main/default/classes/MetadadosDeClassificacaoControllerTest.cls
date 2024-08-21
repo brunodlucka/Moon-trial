@@ -8,8 +8,19 @@ public class MetadadosDeClassificacaoControllerTest {
 
         produto.Valor_Minimo__c = 0;
         produto.Valor_Maximo__c = 100;
+        produto.SBQQ__SortOrder__c = 1;
 
-        update produto;        
+        update produto;
+
+        Id pricebookId = Test.getStandardPricebookId();
+        Pricebook2 standardPricebook = new Pricebook2(
+            Id = pricebookId,
+            IsActive = true
+        );
+        update standardPricebook;
+
+        PricebookEntry pb = TestUtils.criarPricebookEntry(standardPricebook.Id, produto, 30.0);
+        insert pb;
     }
 
     @isTest 

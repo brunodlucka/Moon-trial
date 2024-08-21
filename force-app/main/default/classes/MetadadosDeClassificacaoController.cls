@@ -10,7 +10,7 @@ global with sharing class MetadadosDeClassificacaoController {
         try {
 
             List<Conversao_Moeda_Omnibees__mdt> moedasMDT = obterConversaoMoedaMDT();
-            List<Product2> listaProdutos = new ProductRepository().obterTodosProdutosValidos();
+            List<PricebookEntry> listaProdutos = new PricebookEntryRepository().obterProdutosSite();
 
             for (Conversao_Moeda_Omnibees__mdt moeda : moedasMDT) {
                 Cambio cambio = new Cambio();
@@ -20,14 +20,17 @@ global with sharing class MetadadosDeClassificacaoController {
                 cambioList.add(cambio);
             }
 
-            for (Product2 produto : listaProdutos) {
+            for (PricebookEntry produto : listaProdutos) {
 
                 Produtos produtos = new Produtos();
-                produtos.id = produto.Id;
-                produtos.code = produto.ProductCode;
-                produtos.nome = produto.Name;
-                produtos.valorMinimo = produto.Valor_Minimo__c;
-                produtos.valorMaximo = produto.Valor_Maximo__c;
+                produtos.id = produto.Product2.Id;
+                produtos.code = produto.Product2.ProductCode;
+                produtos.nome = produto.Product2.Name;
+                produtos.valorMinimo = produto.Product2.Valor_Minimo__c;
+                produtos.valorMaximo = produto.Product2.Valor_Maximo__c;
+                produtos.priceBookId = produto.Pricebook2Id;
+                produtos.valorUnitario = produto.Preco_de_Lista_Mensal__c;
+                produtos.vendaOnline = produto.Product2.VendaOnline__c;
 
                 produtosList.add(produtos);
             }
@@ -72,8 +75,10 @@ global with sharing class MetadadosDeClassificacaoController {
         public String id;
         public String nome;
         public String code;
+        public String priceBookId;
         public Decimal valorMinimo;
         public Decimal valorMaximo;
+        public Boolean vendaOnline;
+        public Decimal valorUnitario;
     }
-
 }

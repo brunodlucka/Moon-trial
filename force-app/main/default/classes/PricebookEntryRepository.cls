@@ -21,6 +21,28 @@ public class PricebookEntryRepository extends AbstractRepository {
         return null;
     }
 
+    public List<PricebookEntry> obterProdutosSite(){
+        return [SELECT Id,
+                       Product2.Name,
+                       UnitPrice,
+                       Preco_de_Lista_Mensal__c, 
+                       Pricebook2.IsStandard,
+                       Product2.Id, 
+                       Pricebook2Id, 
+                       Product2.ProductCode,
+                       Product2.Valor_Maximo__c,
+                       Product2.Valor_Minimo__c,
+                       Product2.VendaOnline__c
+                FROM PricebookEntry
+                WHERE IsActive = true 
+                  AND Product2.SBQQ__SortOrder__c != null
+                  AND Product2.Valor_Maximo__c != null 
+                  AND Product2.Valor_Minimo__c != null 
+                  AND Product2.IsActive = true
+                  AND Pricebook2.IsStandard = true
+                  ORDER BY Product2.SBQQ__SortOrder__c ASC];
+    }
+
     public List<PricebookEntry> obterProdutosParaMontreal(Id pricebookId) {
         return [SELECT 
                     Id,
