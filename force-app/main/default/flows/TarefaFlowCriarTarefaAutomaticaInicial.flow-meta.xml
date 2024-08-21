@@ -153,7 +153,7 @@ Criação do fluxo para criar tarefas automáticas de ordem 1 na Oportunidade se
             </value>
         </filters>
         <filters>
-            <field>WhatId</field>
+            <field>WhoId</field>
             <operator>EqualTo</operator>
             <value>
                 <elementReference>input_LeadId.Id</elementReference>
@@ -177,7 +177,7 @@ Criação do fluxo para criar tarefas automáticas de ordem 1 na Oportunidade se
             <targetReference>FaseValida</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <subflows>
         <name>LogSubflowExcecaoDeFlows</name>
         <label>Log - Subflow - Exceção de flows</label>
