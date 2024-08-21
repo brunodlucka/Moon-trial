@@ -99,6 +99,10 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     erroAlteracao;
 
     listaDeAssinaturasVisivel = true;
+    
+    isModalOpen = false;
+    downloadURL;
+    vfPageVoucherUrl;
 
     get isMobile() {
         return FORM_FACTOR === 'Small';
@@ -191,10 +195,15 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         window.location.href = url;
     }
 
+    closeModal() {
+        this.isModalOpen = false;
+    }
+
     realizarDownloadDoVoucher() {
         this.loadSpinner = true;
 
         if(this.desktop){
+
             gerarVoucher({numeroDaReserva : this.numeroDaReserva})
             .then(result => {
                 if(result == 'excecao') {
@@ -220,6 +229,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             gerarVoucherDocument({ resgateId : this.resgate.Id, numeroDaReserva : this.numeroDaReserva})
             .then(result => {
 
+                this.loadSpinner = false;
+
                 if(result == 'excecao') {
                     toastErro(ERRO_INESPERADO_MSG, this, null);
                     return;
@@ -229,7 +240,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
                     return;
                 }
 
-                window.location.href = result;
+                this.isModalOpen = true;
+                this.downloadURL = result;
 
             }).catch(error => {
                 toastErro(ERRO_INESPERADO_MSG, this, error);
@@ -237,8 +249,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             }).finally(() => {
                 this.loadSpinner = false;
             });
-        }
-        
+
+        }       
     }
 
     renderedCallback() {
