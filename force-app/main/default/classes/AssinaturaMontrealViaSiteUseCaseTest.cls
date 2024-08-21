@@ -7,6 +7,12 @@ public class AssinaturaMontrealViaSiteUseCaseTest {
         insert basico;
         PricebookEntry bookBasico = TestUtils.criarPricebookEntry(Test.getStandardPricebookId(), basico, 300.90);
         insert bookBasico;
+        Id pricebookId = Test.getStandardPricebookId();
+        Pricebook2 standardPricebook = new Pricebook2(
+            Id = pricebookId,
+            IsActive = true
+        );
+        update standardPricebook;
     }
 
     @isTest
