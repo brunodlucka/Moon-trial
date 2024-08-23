@@ -526,7 +526,7 @@
         <defaultConnectorLabel>Outros</defaultConnectorLabel>
         <rules>
             <name>StatusValidos</name>
-            <conditionLogic>(1 AND 6 AND 7 AND 8) OR (2 AND 3 AND 6 AND 7) OR (4 AND 5 AND 6 AND 7)</conditionLogic>
+            <conditionLogic>(1 AND 6 AND 7 AND 8) OR (2 AND 3 AND 6 AND 7) OR (4 AND 5 AND 6 AND 7) OR 9</conditionLogic>
             <conditions>
                 <leftValueReference>input_Lead.Status</leftValueReference>
                 <operator>EqualTo</operator>
@@ -581,6 +581,13 @@
                 <operator>NotEqualTo</operator>
                 <rightValue>
                     <elementReference>input_LeadPrior.Owner:User.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>input_BypassInicial</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
@@ -865,6 +872,17 @@ Subflow chamado pelo Trigger Flow da Oportunidade (after) e Trigger Flow da Tare
         <dataType>Boolean</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Recebe um booleano como parâmetro do Flow &quot;Tarefa - Flow - Criar Tarefa Automática Inicial&quot; para indicar se o orquestrador deve ou não considerar os critérios de elegibilidade.</description>
+        <name>input_BypassInicial</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
         <isOutput>false</isOutput>
         <value>
             <booleanValue>false</booleanValue>
