@@ -1,65 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>AmenidadeTipoDeRegistro</members>
-		<members>AmenidadeTipoDeRegistroTest</members>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
-		<members>BuscaHoteisAtivosController</members>
-		<members>BuscaHoteisAtivosControllerTest</members>
-		<members>DescricaoDeHoteisOmnibeesCallout</members>
-		<members>DescricaoDeHoteisOmnibeesCalloutTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Configuracoes</members>
-		<members>Vendas</members>
-		<members>standard__LightningService</members>
-		<name>CustomApplication</name>
-	</types>
-	<types>
-		<members>Administracao_Hotelaria__c.URLsDeImagens__c</members>
-		<members>Amenidade__c.Codigo__c</members>
-		<members>Amenidade__c.NomeNormalizado__c</members>
-		<name>CustomField</name>
-	</types>
-	<types>
-		<members>Amenidade__c</members>
-		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>Amenidade__c</members>
-		<name>CustomTab</name>
-	</types>
-	<types>
-		<members>Pagina_de_registro_Amenidades_Geral</members>
+		<members>Pagina_de_registro_Caso_Cancelamento_de_Assinatura</members>
 		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>Amenidade__c-Layou de página - Amenidades - Geral</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Amenidade__c.AmenidadesHoteis</members>
-		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
-		<members>Amenidade__c.AmenidadesNormalizadas</members>
-		<members>Amenidade__c.AmenidadesQuartos</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Amenidade__c.Amenidades_Duplicadas</members>
-		<name>MatchingRule</name>
-	</types>
-	<types>
-		<members>Amenidade__c</members>
-		<name>MatchingRules</name>
-	</types>
-	<types>
-		<members>Amenidade__c.Hotel</members>
-		<members>Amenidade__c.Quarto</members>
-		<name>RecordType</name>
 	</types>
 	<version>60.0</version>
 </Package>
