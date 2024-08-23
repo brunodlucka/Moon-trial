@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VendaOnline__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Campo criado para atender necessidade de api para consumo do novo site e filtrar planos não comercializados.</description>
+    <externalId>false</externalId>
+    <label>Venda Online</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

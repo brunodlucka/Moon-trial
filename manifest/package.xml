@@ -1,31 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Activity.TarefaAutomatica__c</members>
+		<members>MetadadosDeClassificacaoController</members>
+		<members>MetadadosDeClassificacaoControllerTest</members>
+		<members>PricebookEntryRepository</members>
+		<members>PricebookEntryRepositoryTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Conversao_Moeda_Omnibees__mdt.CodigoDaMoeda__c</members>
+		<members>Product2.VendaOnline__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>PaginaDeRegistroOportunidadeGeral</members>
-		<members>PaginaRegistroLeadGeral</members>
-		<name>FlexiPage</name>
-	</types>
-	<types>
-		<members>TarefaFlowCriarTarefaAutomaticaInicial</members>
-		<members>TarefaSubflowOrquestradorDeTarefas</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>Task-Layout de página - Tarefa - Geral</members>
+		<members>Conversao_Moeda_Omnibees__mdt-Layout de Conversão Moeda Omnibees</members>
 		<name>Layout</name>
-	</types>
-	<types>
-		<members>Task.VR06_TSK_PreenchimentoTarefaAutomatica</members>
-		<name>ValidationRule</name>
-	</types>
-	<types>
-		<members>Lead.CriarTarefaAutomatica</members>
-		<members>Opportunity.CriarTarefaAutomatica</members>
-		<name>WebLink</name>
 	</types>
 	<version>60.0</version>
 </Package>
