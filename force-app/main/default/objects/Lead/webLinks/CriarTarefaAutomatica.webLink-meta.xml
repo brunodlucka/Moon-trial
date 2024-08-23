@@ -10,5 +10,5 @@
     <masterLabel>Criar Tarefa Automática</masterLabel>
     <openType>sidebar</openType>
     <protected>false</protected>
-    <url>/flow/TarefaFlowCriarTarefaAutomaticaInicial?input_LeadId={!Lead.Id}&amp;input_BypassInicial={true}&amp;retURL=/{!Lead.Id}</url>
+    <url>/flow/TarefaFlowCriarTarefaAutomaticaInicial?input_LeadId={!Lead.Id}&amp;retURL=/{!Lead.Id}</url>
 </WebLink>
