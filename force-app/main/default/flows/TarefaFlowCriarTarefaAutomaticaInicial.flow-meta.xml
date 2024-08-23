@@ -69,7 +69,7 @@
             <connector>
                 <targetReference>ObterTarefaAberta</targetReference>
             </connector>
-            <label>Vãlida</label>
+            <label>Válida</label>
         </rules>
     </decisions>
     <decisions>
@@ -237,6 +237,12 @@ Criação do fluxo para criar tarefas automáticas de ordem 1 na Oportunidade se
         <locationX>182</locationX>
         <locationY>458</locationY>
         <flowName>TarefaSubflowOrquestradorDeTarefas</flowName>
+        <inputAssignments>
+            <name>input_BypassInicial</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <name>input_Lead</name>
             <value>
