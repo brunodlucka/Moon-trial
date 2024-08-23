@@ -101,6 +101,7 @@ public class DescricaoDeHoteisOmnibeesCallout extends BaseCallOut implements Obt
         public List<String> obterUrlsDeImagensDoHotel() {
             List<String> urlsDeImagens = new List<String>();
             Integer limiteImgs = 150;
+            if(this.HotelDescriptiveContentsType == null) return null;
             for(MultimediaDescriptions multimediaDescription : this.HotelDescriptiveContentsType.obterMultimediaDescriptions()) {
                 if(multimediaDescription.ImageItemsType != null) {
                     List<ImageItem> listaDeImagens = multimediaDescription.obterImageItems();
