@@ -81,11 +81,15 @@ global with sharing class BuscaHoteisAtivosController {
                                      hotel.Localizacao__r.Nome_padrao__c : hotel.Localizacao__r.Cidade_Omnibees__c;
             resultadoHoteis.uf     = hotel.Localizacao__r.Sigla_do_estado_Omnibees__c;
             resultadoHoteis.pais   = hotel.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
+
+            resultadoHoteis.idCidadeOmnibees = hotel.Localizacao__r.Id_da_cidade_Omnibees__c;
         }else {
             resultadoHoteis.cidade = hotel.Localizacao__r.Localizacao__r.Nome_padrao__c != null ? 
                                      hotel.Localizacao__r.Localizacao__r.Nome_padrao__c : hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c;
             resultadoHoteis.uf     = hotel.Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c;
             resultadoHoteis.pais   = hotel.Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
+
+            resultadoHoteis.idCidadeOmnibees = hotel.Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c;
         }
 
     }
@@ -149,6 +153,7 @@ global with sharing class BuscaHoteisAtivosController {
     public class ResultadoHoteis{
         public String id;
         public String idOmnibees;
+        public String idCidadeOmnibees;
         public String nome;
         public String descricao;
         public Decimal latitude;
