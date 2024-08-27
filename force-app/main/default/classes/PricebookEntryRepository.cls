@@ -32,7 +32,8 @@ public class PricebookEntryRepository extends AbstractRepository {
                        Product2.ProductCode,
                        Product2.Valor_Maximo__c,
                        Product2.Valor_Minimo__c,
-                       Product2.VendaOnline__c
+                       Product2.VendaOnline__c,
+                       Product2.Family
                 FROM PricebookEntry
                 WHERE IsActive = true 
                   AND Product2.SBQQ__SortOrder__c != null

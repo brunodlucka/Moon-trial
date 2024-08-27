@@ -31,6 +31,7 @@ global with sharing class MetadadosDeClassificacaoController {
                 produtos.priceBookId = produto.Pricebook2Id;
                 produtos.valorUnitario = produto.Preco_de_Lista_Mensal__c;
                 produtos.vendaOnline = produto.Product2.VendaOnline__c;
+                produtos.familia = produto.Product2.Family;
 
                 produtosList.add(produtos);
             }
@@ -75,10 +76,12 @@ global with sharing class MetadadosDeClassificacaoController {
         public String id;
         public String nome;
         public String code;
+        public String familia;
         public String priceBookId;
         public Decimal valorMinimo;
         public Decimal valorMaximo;
         public Boolean vendaOnline;
         public Decimal valorUnitario;
+        
     }
 }
