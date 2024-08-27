@@ -37,7 +37,7 @@ public without sharing class CancelarReservaOmnibeesController {
     }
 
     @AuraEnabled
-    public static SaidaDTO executar(Id resgateId, Boolean semMulta) {
+    public static SaidaDTO executar(Id resgateId, Boolean semMulta, Decimal valorPagoComplemento) {
         SaidaDTO saida = new SaidaDTO();
         try {
             Log log = new Log();
@@ -46,7 +46,8 @@ public without sharing class CancelarReservaOmnibeesController {
                 new ObterReservaOmnibeesCallout(log), 
                 new CancelarReservaOmnibeesCallout(log), 
                 resgateId,
-                semMulta).executar();
+                semMulta,
+                valorPagoComplemento).executar();
 
             saida.converterDa(resposta);
 
@@ -61,6 +62,50 @@ public without sharing class CancelarReservaOmnibeesController {
         }
 
         return saida;
+    }
+
+    @AuraEnabled
+    public static Integer obterQuantidadeDeDiariasUtilizadas(String idResgate) {
+        try {
+            List<Asset> ativosDoResgate = new AssetRepository().obterPor(new Resgate__c(Id = idResgate), new List<String> { AssetPickListsValues.RESERVADO });
+            return ativosDoResgate.size();
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
+    @AuraEnabled
+    public static RetornoValorPagoDTO obterValorPagoComplemento(String idVindiComplemento, String idAssinaturaVindi, String idConta) {
+        Log log = new Log();
+        FaturaVindiCallout faturaVindiCallout = new FaturaVindiCallout(log);
+        RetornoValorPagoDTO retorno = new RetornoValorPagoDTO();
+        retorno.valorPagoComplemento = 0;
+        retorno.dataValidadeCreditoFormatada = Datetime.now().addMonths(3).format('dd/MM/yyyy');
+
+        try {
+            String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { idAssinaturaVindi });
+            FaturaVindiCallout.BillResponse response = faturaVindiCallout.consultarFaturasVindi(consultaUrl);
+            
+            for (FaturaVindiCallout.Bill bill : response.bills) {
+                for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
+                    if (billItem.product_item.id == idVindiComplemento) {
+                        retorno.valorPagoComplemento += Decimal.valueOf(billItem.amount);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        } finally {
+            log.setContaId(idConta);
+            log.salvar();
+        }
+
+        return retorno;
+    }
+
+    public class RetornoValorPagoDTO {
+        @AuraEnabled public Decimal valorPagoComplemento {get;set;}
+        @AuraEnabled public String dataValidadeCreditoFormatada {get;set;}
     }
 
     public class SaidaDTO {

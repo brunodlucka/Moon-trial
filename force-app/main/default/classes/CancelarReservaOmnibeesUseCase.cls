@@ -21,21 +21,24 @@ public class CancelarReservaOmnibeesUseCase {
     ProductRepository productRepo;
     CartaDeCreditoRepository cartaRepo;
     ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
-    FaturaVindiCallout faturaVindiCallout;
     Log log;
+
+    List<Asset> ativosDoResgate;
 
     public CancelarReservaOmnibeesUseCase (
         Log log,
         IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
         ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, 
         Id resgateId,
-        Boolean semMulta
+        Boolean semMulta,
+        Decimal valorPagoComplemento
     ) {
         this.log = log;
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
         this.resgateId = resgateId;
         this.semMulta = semMulta;
+        this.valorPagoComplemento = valorPagoComplemento;
         this.resgateRepo = new ResgateRepository();
         this.caseRepo = new CaseRepository();
         this.assetRepo = new AssetRepository();
@@ -47,12 +50,10 @@ public class CancelarReservaOmnibeesUseCase {
         this.cartaRepo = new CartaDeCreditoRepository();
         
         this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
-        this.faturaVindiCallout = new FaturaVindiCallout(this.log);
+        this.ativosDoResgate = new List<Asset>();
     }
 
     public Resposta executar() {
-        this.valorPagoComplemento = 0;
-
         this.resgate = this.resgateRepo.obterPorId(this.resgateId);
 
         if(this.resgate == null) {
@@ -91,14 +92,17 @@ public class CancelarReservaOmnibeesUseCase {
                 }
     
                 // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
-                if (this.resgate.Data_Cancelamento_Gratis__c >= Date.today() && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
+                if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
                     try {
                         cancelarComplementoNaVindi();
                     } catch (Exception ex) {
-                        throw new GenericException('Erro no cancelamento do complemento na Vindi');
+                        System.debug('Erro no cancelamento do complemento na Vindi');
+                        System.debug(ex.getMessage());
+                        System.debug(ex.getStackTraceString());
                     }
                 }
 
+                insereAtivosResgateCancelado();
                 executarProcessosSalesforce();
                 new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
             } catch (Exception ex) {
@@ -114,24 +118,29 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     private void cancelarComplementoNaVindi() {
-        ProdutoAssinaturaVindiCallout.ProductItemResponse piResp = this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(this.resgate.IdVindiComplemento__c);
-
-        if (piResp.integrouComSucesso()) {
-            FaturaVindiCallout.BillResponse billResp = consultarFaturasPagas();
-            
-            for (FaturaVindiCallout.Bill bill : billResp.bills) {
-                for (FaturaVindiCallout.BillItem billItem : bill.bill_items) {
-                    if (billItem.product_item.id == this.resgate.IdVindiComplemento__c) {
-                        this.valorPagoComplemento += Decimal.valueOf(billItem.amount);
-                    }
-                }
-            }
-        }        
+        ProdutoAssinaturaVindiCallout.ProductItemResponse response = this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(this.resgate.IdVindiComplemento__c);   
+        this.resgate.ComplementoCanceladoVindi__c = response.integrouComSucesso();  
     }
 
-    public FaturaVindiCallout.BillResponse consultarFaturasPagas() {
-        String consultaUrl = String.format('status=paid+AND+subscription_id={0}', new String[] { this.resgate.Conta__r.Id_Assinatura_Vindi__c });
-        return this.faturaVindiCallout.consultarFaturasVindi(consultaUrl);
+    private void insereAtivosResgateCancelado() {
+        this.ativosDoResgate = this.assetRepo.obterPorResgates(new List<String> { this.resgate.Id }, new List<String> { AssetPickListsValues.RESERVADO });
+
+        if (this.semMulta && !Test.isRunningTest()) {
+            List<ResgateCancelado__b> listResgateCancelado = new List<ResgateCancelado__b>();
+
+            for (Asset ativo : this.ativosDoResgate) {
+                ResgateCancelado__b resgateCancel = new ResgateCancelado__b();
+                resgateCancel.Resgate__c = this.resgate.Id;
+                resgateCancel.Assinatura__c = ativo.SBQQ__CurrentSubscription__c;
+                resgateCancel.Ativo__c = ativo.Id;
+                resgateCancel.Produto__c = ativo.Product2Id;
+                resgateCancel.ValorDiaria__c = ativo.Valor_de_resgate__c;
+                
+                listResgateCancelado.add(resgateCancel);
+            }
+    
+            if (!listResgateCancelado.isEmpty()) { Database.insertImmediate(listResgateCancelado); }
+        }
     }
 
     private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
@@ -142,6 +151,8 @@ public class CancelarReservaOmnibeesUseCase {
         CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
         Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
         this.cartaRepo.cadastrar(cartaGerada);
+        
+        this.resgate.CartaDeCredito__c = cartaGerada.Id;
     }
 
     private void executarProcessosSalesforce() {
@@ -167,7 +178,7 @@ public class CancelarReservaOmnibeesUseCase {
         Protocolo__c protocolo = criarProtocolo(conta, contato);
         Case casoCriado = criarCaso(conta, contato, protocolo);
 
-        if (this.valorPagoComplemento > 0) {
+        if (this.semMulta && this.valorPagoComplemento != null && this.valorPagoComplemento > 0) {
             gerarCartaDeCreditoComplementoPago(casoCriado);
         }
     }
@@ -180,9 +191,7 @@ public class CancelarReservaOmnibeesUseCase {
     }
 
     private void atualizarAtivos() {
-        List<Asset> ativos = this.assetRepo.obterPorResgates(new List<String>{this.resgate.Id}, new List<String>{AssetPickListsValues.RESERVADO});
-
-        for(Asset ativo : ativos) {
+        for(Asset ativo : this.ativosDoResgate) {
             if(this.semMulta) {
                 ativo.Status = AssetPickListsValues.DISPONIVEL;
                 ativo.Data_de_Utilizacao__c = null;
@@ -193,7 +202,8 @@ public class CancelarReservaOmnibeesUseCase {
                 ativo.Data_de_Utilizacao__c = Date.today();
             }
         }
-        this.assetRepo.atualizar(ativos);
+
+        this.assetRepo.atualizar(this.ativosDoResgate);
     }
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}

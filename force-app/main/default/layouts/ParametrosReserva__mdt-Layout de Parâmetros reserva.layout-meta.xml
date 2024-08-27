@@ -20,7 +20,15 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>
-                <field>Target__c</field>
+                <field>TargetRecebimento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>DiasAntecedentesProximoVencimento__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>TargetParcela__c</field>
             </layoutItems>
         </layoutColumns>
         <layoutColumns>

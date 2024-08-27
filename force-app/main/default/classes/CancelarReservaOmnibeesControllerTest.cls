@@ -40,6 +40,15 @@ public class CancelarReservaOmnibeesControllerTest {
         request.Named_Credential__c = 'Omnibees';
         requests.add(request);
 
+        request = new Request_Parameters__c();
+        request.Name = 'ConsultaFaturaVindi';
+        request.Endpoint__c = '/bills';
+        request.Content_Type__c = 'Application/json';
+        request.Method__c = 'GET';
+        request.TimeOut__c = 20000;
+        request.Named_Credential__c = 'Vindi';
+        requests.add(request);
+
         insert requests;
     }
 
@@ -60,7 +69,7 @@ public class CancelarReservaOmnibeesControllerTest {
         Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
 
         Test.startTest();
-        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true);
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true, 0);
         Test.stopTest();
 
         System.assertEquals(true, saida.cancelouComSucesso, 'Deveria ter cancelado a reserva com sucesso');
@@ -110,7 +119,7 @@ public class CancelarReservaOmnibeesControllerTest {
         update reserva;
 
         Test.startTest();
-        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true);
+        CancelarReservaOmnibeesController.SaidaDTO saida = CancelarReservaOmnibeesController.executar(reserva.Id, true, 0);
         Test.stopTest();
 
         System.assertEquals(false, saida.cancelouComSucesso, 'Não deveria ter cancelado a reserva');
@@ -129,6 +138,38 @@ public class CancelarReservaOmnibeesControllerTest {
 
         Log__c log = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.EXCECAO LIMIT 1];
         System.assert(log != null, 'Deveria ter gerado um log de exceção');
+    }
+
+    @isTest
+    public static void deveObterQuantidadeDeDiariasUtilizadasTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+
+        Test.startTest();
+        Integer qtdDiariasUtilizadas = CancelarReservaOmnibeesController.obterQuantidadeDeDiariasUtilizadas(reserva.Id);
+        Test.stopTest();
+
+        Assert.isNotNull(qtdDiariasUtilizadas);
+    }
+
+    @isTest
+    public static void deveObterValorPagoComplementoTest() {
+        Resgate__c reserva = TestUtils.obterPrimeiraReservaEncontrada();
+
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockBills = new StaticResourceCalloutMock();
+        mockBills.setStaticResource('GetBillsResource');
+        mockBills.setStatusCode(200);
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockBills);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+
+        Test.startTest();
+        CancelarReservaOmnibeesController.RetornoValorPagoDTO retorno = CancelarReservaOmnibeesController.obterValorPagoComplemento('799523', reserva.Conta__r.Id_Assinatura_Vindi__c, reserva.Conta__c);
+        Test.stopTest();
+
+        System.assertEquals(Datetime.now().addMonths(3).format('dd/MM/yyyy'), retorno.dataValidadeCreditoFormatada, 'A data validade deve ser a data atual + 3 meses');
+        System.assert(retorno.valorPagoComplemento > 0, 'O valor pago de complemento deve ser maior que 0');
     }
 
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ComplementoCanceladoVindi__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>27/08/2024 - Leonardo Barão
+Campo criado para ser marcado quando uma reserva que possui complemento for cancelada. (7578)</description>
+    <externalId>false</externalId>
+    <label>Complemento cancelado na Vindi</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

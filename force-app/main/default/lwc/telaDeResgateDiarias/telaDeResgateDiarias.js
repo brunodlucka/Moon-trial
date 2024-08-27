@@ -96,15 +96,19 @@ export default class TelaDeResgateDiarias extends LightningElement
         return this.valorSuficienteReserva || this.quantidadeParcelasComplemento;
     }
 
+    get mostrarAceiteComplemento() {
+        return this.quantidadeParcelasComplemento;
+    }
+
     get textoDinamicoAceite() {
         if (this.quantidadeParcelasComplemento && this.quantidadeParcelasComplemento > 0) {
-            return `<b>Estou de acordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} diária(s)</span> do meu plano 
+            return `<b>Concordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} ${this.totalDiariasSelecionadas == 1 ? 'diária' : 'diárias'}</span> do meu plano 
                     e o pagamento de <span style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> 
                     em <span style="color: red;">${this.quantidadeParcelasComplemento} ${this.quantidadeParcelasComplemento == 1 ? 'vez' : 'vezes'}</span> 
-                    para complementar minha reserva.</b>`;
+                    para turbinar minha experiência.</b>`;
         }
         
-        return `<b>Estou de acordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} diária(s)</span> do meu plano.`;
+        return `<b>Concordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} ${this.totalDiariasSelecionadas == 1 ? 'diária' : 'diárias'}</span> do meu plano.`;
     }
 
     get textoTargetComplemento() {
@@ -244,7 +248,6 @@ export default class TelaDeResgateDiarias extends LightningElement
             this.valorConsumidoTotal += assinatura.valorProdutoConsumido;
         });
 
-        console.log('Atualizando valor consumido: ' + this.valorConsumidoTotal);
         this.verificarValorConsumidoSuficienteParaReserva();
     }
 
@@ -272,10 +275,15 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarCheckboxDeAcordoDiarias() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
+        const checkboxComplemento = this.template.querySelector(`[data-id="checkbox-Acordo-Complemento"]`);
 
         if (checkbox && !this.valorSuficienteReserva) {
             checkbox.checked = false;
             this.naoAceitouAcordo = true;
+        }
+
+        if (checkboxComplemento && !this.valorSuficienteReserva) {
+            checkboxComplemento.checked = false;
         }
     }
 
@@ -289,7 +297,13 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarBotaoConfirmarReserva(){
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
-        this.naoAceitouAcordo = !checkbox.checked;
+        const checkboxComplemento = this.template.querySelector(`[data-id="checkbox-Acordo-Complemento"]`);
+
+        if (checkboxComplemento) {
+            this.naoAceitouAcordo = !checkbox.checked || !checkboxComplemento.checked;
+        } else {
+            this.naoAceitouAcordo = !checkbox.checked;
+        }
     }
 
     verificarBotoesHabilitadosOuDesabilitados() {
@@ -405,7 +419,8 @@ export default class TelaDeResgateDiarias extends LightningElement
             qtdDiarias : this.totalDiariasSelecionadas,
             qtdAssinaturas : this.totalAssinaturasSelecionadas,
             qtdParcelasComplemento : this.quantidadeParcelasComplemento,
-            valorTotalComplemento : this.valorTotalComplemento
+            valorTotalComplemento : this.valorTotalComplemento,
+            dtProximoVencimento : this.assinaturasAtivasDTO.dtProximoVencimento
         };
         this.dispatchEvent(new CustomEvent("exibirinformarhospedesreserva", { detail: objetoParam }));
     }

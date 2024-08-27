@@ -9,6 +9,20 @@
     height: 50px;
 }
 
+.botaoModalDesabilitado {
+    border-radius: 5px;
+    height: 50px;
+    cursor: not-allowed;
+    border: 1px solid #999999;
+    background-color: #cccccc;
+    color: #666666;
+}
+
+.msgAlteracaoDisable {
+    font-size: smaller;
+    text-align: center;
+}
+
 .botaoModal:hover {
     background-color: #e7e7e7;
 }

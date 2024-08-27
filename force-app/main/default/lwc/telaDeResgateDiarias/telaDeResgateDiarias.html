@@ -208,6 +208,22 @@
                         </h3>
                     </div>
                 </template>
+                <template if:true={mostrarAceiteComplemento}>
+                    <br>
+                    <div class="slds-form-element centralizacaoTextoBotao">
+                        <div class="slds-form-element__control">
+                            <div class="slds-checkbox">
+                                <input type="checkbox" data-id="checkbox-Acordo-Complemento" name="options"
+                                    id="checkbox-unique-id-90" value="checkbox-unique-id-90"
+                                    onclick={verificarBotaoConfirmarReserva} />
+                                <label class="slds-checkbox__label" for="checkbox-unique-id-90">       
+                                    <span class="slds-checkbox_faux"></span>
+                                    <b>Estou ciente que, ao turbinar minha experiência, não será possível alterar as datas de check-in e check-out.</b>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </template>                
                 <template if:true={podeAvancarParaProximaEtapa}>
                     <br>
                     <div class="slds-form-element centralizacaoTextoBotao">

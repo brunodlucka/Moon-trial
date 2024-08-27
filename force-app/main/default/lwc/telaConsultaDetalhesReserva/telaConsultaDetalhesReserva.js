@@ -72,6 +72,9 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
     botaoVoltarVisivel;
     botaoCancelarAlterarVisivel;
 
+    qtdDiariasResgateCancelado;
+    valorCreditoComplemento;
+
     @api recordId;
 
     @wire(getRecord, { recordId: '$recordId', fields })
@@ -114,6 +117,28 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     get modo1() {
         return 1;
+    }
+
+    get mostrarComplemento() {
+        return this.resgate.QuantidadeParcelasComplemento__c && this.resgate.QuantidadeParcelasComplemento__c > 0;
+    }
+
+    get formatoParcelamento() {
+        return `${this.resgate.QuantidadeParcelasComplemento__c} de R$ ${(this.resgate.ValorComplemento__c / this.resgate.QuantidadeParcelasComplemento__c).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    get textoReembolsoResgateCancelado() {
+        if (this.resgate && !this.resgate.CancelamentoComMulta__c) {
+            if (this.qtdDiariasResgateCancelado) {
+                if (this.valorCreditoComplemento) {
+                    return `Sua reserva foi cancelada dentro do prazo e você recebeu o reembolso de ${this.qtdDiariasResgateCancelado} ${this.qtdDiariasResgateCancelado == 1 ? 'diária' : 'diárias'} e R$ ${this.valorCreditoComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`;
+                }
+    
+                return `Sua reserva foi cancelada dentro do prazo e você recebeu o reembolso de ${this.qtdDiariasResgateCancelado} ${this.qtdDiariasResgateCancelado == 1 ? 'diária' : 'diárias'}.`;
+            }
+        }
+
+        return null;
     }
 
     labels = {
@@ -271,6 +296,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
             this.dadosDiaria = result.dadosDiaria;
             this.itensDeResgate = result.itensDeResgate;
             this.quartosSelecionados = result.quartosSelecionados;
+            this.qtdDiariasResgateCancelado = result.qtdDiariasResgateCancelado;
+            this.valorCreditoComplemento = result.valorCreditoComplemento;
             this.obterQuantidadeDeQUartosEHospedes(result);
             this.verificarStatusDaReserva();
             this.verificarStatusDPoliticaCancelamento();
@@ -491,17 +518,8 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         this.modalAlterarReservaIsOpen = true;
     }
 
-    cancelarReservaOnClick() {
-        this.verificarTipoCancelamento()
-        this.exibirModalDeCancelamento = true;
-    }
-
-    voltaraOnclick() {
-        this.dispatchEvent(new CustomEvent('voltartelainicial'));
-    }
-
-    verificarTipoCancelamento() {
-        verificarTipoDeCancelamento({resgateId : this.resgate.Id})
+    async cancelarReservaOnClick() {
+        await verificarTipoDeCancelamento({resgateId : this.resgate.Id})
 
         .then(result => {
             if(result.cancelamentoBloqueado) {
@@ -520,6 +538,12 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         .catch(error => {
             toastErro(ERRO_INESPERADO_MSG, this, error);
         });
+        
+        this.exibirModalDeCancelamento = true;
+    }
+
+    voltaraOnclick() {
+        this.dispatchEvent(new CustomEvent('voltartelainicial'));
     }
 
     fechaModais(event) {

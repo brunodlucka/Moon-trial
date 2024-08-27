@@ -32,6 +32,13 @@
                         <lightning-layout-item class={StatusClass} size="6" small-device-size="6" medium-device-size="6" large-device-size="6">
                             ● {resgate.Status__c}
                         </lightning-layout-item>
+                        <template if:true={textoReembolsoResgateCancelado}>
+                            <br>
+                            <br>
+                            <p class="txtReembolso">
+                                <b>{textoReembolsoResgateCancelado}</b>
+                            </p>
+                        </template>
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
                             {resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c}
                         </lightning-layout-item>
@@ -97,6 +104,28 @@
                     <lightning-layout-item size="12" style="padding-bottom: 20px;">
                         <c-mosaico-imagens modo={modo1} imagemhotel={urlsDasImagensDoHotel}></c-mosaico-imagens>
                     </lightning-layout-item>
+                    
+                    <template if:true={mostrarComplemento}>
+                        <div class="infoCentral slds-m-vertical_medium centralizaTexto">
+                            <div class="infoCentralItem">
+                                <p class="slds-truncate"><b>Valor do complemento:</b></p>
+                                <p class="slds-text-heading_medium">
+                                    <span class="slds-icon_container">
+                                        <svg class="slds-icon slds-icon_small slds-icon-text-error test-class" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#adjust_value"></use>
+                                        </svg>
+                                    </span>  
+                                    <lightning-formatted-number class="slds-p-left_xx-small slds-text-color_default" format-style="currency" currency-code="BRL" value={resgate.ValorComplemento__c}></lightning-formatted-number>
+                                </p>
+                            </div>
+                            <div class="infoCentralItem">
+                                <p class="slds-truncate"><b>Parcelamento:</b></p>
+                                <p class="slds-text-heading_medium">                 
+                                    <lightning-formatted-text class="slds-text-color_default" value={formatoParcelamento}></lightning-formatted-text>
+                                </p>
+                            </div>
+                        </div> 
+                    </template>
 
                     <!-- Header - Lista de assinaturas --> 
                     <template if:true={listaDeAssinaturasVisivel}>
@@ -316,6 +345,13 @@
                         <lightning-layout-item class={StatusClass}  size="6" small-device-size="4" medium-device-size="6" large-device-size="6">
                             ● {resgate.Status__c}
                         </lightning-layout-item>
+                        <template if:true={textoReembolsoResgateCancelado}>
+                            <br>
+                            <br>
+                            <p class="txtReembolso">
+                                <b>{textoReembolsoResgateCancelado}</b>
+                            </p>
+                        </template>
                         <lightning-layout-item size="12" class="nomeHotel slds-p-bottom_x-small">
                             {resgate.Administracao_Hotelaria__r.Hotel_Omnibees__c}
                         </lightning-layout-item>
@@ -340,6 +376,28 @@
                     <lightning-layout-item size="12" style="padding-bottom: 20px;">
                         <c-mosaico-imagens modo={modo1} imagemhotel={urlsDasImagensDoHotel}></c-mosaico-imagens>
                     </lightning-layout-item>
+
+                    <template if:true={mostrarComplemento}>
+                        <div class="infoCentral slds-m-vertical_medium centralizaTexto">
+                            <div class="infoCentralItem">
+                                <p class="slds-truncate"><b>Valor do complemento:</b></p>
+                                <p class="slds-text-heading_medium">
+                                    <span class="slds-icon_container">
+                                        <svg class="slds-icon slds-icon_small slds-icon-text-error test-class" aria-hidden="true">
+                                            <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#adjust_value"></use>
+                                        </svg>
+                                    </span>  
+                                    <lightning-formatted-number class="slds-p-left_xx-small slds-text-color_default" format-style="currency" currency-code="BRL" value={resgate.ValorComplemento__c}></lightning-formatted-number>
+                                </p>
+                            </div>
+                            <div class="infoCentralItem">
+                                <p class="slds-truncate"><b>Parcelamento:</b></p>
+                                <p class="slds-text-heading_medium">                 
+                                    <lightning-formatted-text class="slds-text-color_default" value={formatoParcelamento}></lightning-formatted-text>
+                                </p>
+                            </div>
+                        </div> 
+                    </template>
 
                     <!-- Header - Lista de assinaturas -->
                     <template if:true={listaDeAssinaturasVisivel}>
@@ -371,7 +429,6 @@
                             </table>
                         </lightning-layout-item>
                     </template>
-
 
                     <!-- Body - Lista quartos --> 
                     <lightning-layout-item size="12" style="padding-top: 20px;">

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>20/08/2024 - Leonardo Barão
+
+BigObject para armazenar os ativos que estavam atrelados ao resgate de &apos;Reserva&apos; que foi cancelado.</description>
+    <label>Resgate cancelado</label>
+    <pluralLabel>Resgates cancelados</pluralLabel>
+</CustomObject>

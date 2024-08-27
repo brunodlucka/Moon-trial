@@ -96,22 +96,7 @@
 
                                 <lightning-layout-item size="12">
                                     <p class="slds-p-vertical_xx-small texto-medio">
-                                        {labels.modalConfirmacaoReservaConsumo}
-                                        <span style="color: #BF0000;">
-                                            &nbsp;{quantidadeDiarias}&nbsp;
-                                            <template if:true={diariaSingular}>
-                                                {labels.modalConfirmacaoReservaDiaria}&nbsp;
-                                            </template>
-                                            <template if:false={diariaSingular}>
-                                                {labels.modalConfirmacaoReservaDiarias}&nbsp;
-                                            </template>
-                                            <template if:true={assinaturaSingular}>
-                                                {labels.modalConfirmacaoReservaAssinatura}
-                                            </template>
-                                            <template if:false={assinaturaSingular}>
-                                                {labels.modalConfirmacaoReservaAssinaturas}
-                                            </template>
-                                        </span>
+                                        <lightning-formatted-rich-text value={textoDinamicoConsumo}></lightning-formatted-rich-text>
                                     </p>
                                 </lightning-layout-item>                  
 
