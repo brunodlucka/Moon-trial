@@ -47,6 +47,7 @@
 		<members>ResgateCancelado__b.Produto__c</members>
 		<members>ResgateCancelado__b.Resgate__c</members>
 		<members>ResgateCancelado__b.ValorDiaria__c</members>
+		<members>Resgate__c.CartaDeCredito__c</members>
 		<members>Resgate__c.ComplementoCanceladoVindi__c</members>
 		<members>Resgate__c.DataProximoVencimento__c</members>
 		<members>Resgate__c.DocEntryComplemento__c</members>
