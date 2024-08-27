@@ -14,7 +14,7 @@ public class ComplementoReservaControllerTest {
         Test.stopTest();
 
         Assert.isNotNull(payloadRetorno.valorTotalComplemento);
-        Assert.isNotNull(payloadRetorno.valorMinimoComplemento);
+        Assert.isNotNull(payloadRetorno.valorTargetRecebimento);
         Assert.isTrue(payloadRetorno.quantidadeMaximaParcelas > 0);
     }
 }

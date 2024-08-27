@@ -22,3 +22,39 @@
         padding-bottom: 12px;
     }
 }
+
+.infoCentral {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infoCentralItem {
+    flex-shrink: 0;
+    flex-grow: 1;
+    display: grid;
+    justify-content: center;
+}
+
+.slds-spinner_container {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.slds-spinner-text {
+    width: 295px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.slds-spinner--small .slds-spinner-text {
+    transform: translate(-36%, -50%) rotate(-90deg);
+}
+
+.slds-spinner--medium .slds-spinner-text {
+    transform: translate(-32%, -50%) rotate(-90deg);
+}
+
+.slds-spinner--large .slds-spinner-text {
+    transform: translate(-26%, -50%) rotate(-90deg);
+}

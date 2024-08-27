@@ -23,6 +23,7 @@ public class MarcarReservaOmnibeesUseCase
 
     private Integer quantidadeParcelasComplemento;
     private Decimal valorTotalComplemento;
+    private Date dataProximoVencimento;
 
     Account conta;
 
@@ -46,6 +47,10 @@ public class MarcarReservaOmnibeesUseCase
 
     public void definirValorTotalComplemento(Decimal valor) {
         this.valorTotalComplemento = valor;
+    }
+
+    public void definirDataProximoVencimento(Date data) {
+        this.dataProximoVencimento = data;
     }
 
     public void definirHorarioDeCheckIn(String horarioDeCheckIn) {
@@ -157,6 +162,7 @@ public class MarcarReservaOmnibeesUseCase
         mapaDeIds.put('UniqueId', entradaMarcarReservaOmnibeesFacade.obterUniqueID());
 
         Resgate__c resgate = criarResgate(mapaDeIds,saidaMarcarReservaOmnibeesFacade);
+        resgate.DataProximoVencimento__c = this.dataProximoVencimento;
 
         if (String.isNotEmpty(productItemIdComplemento)) {
             resgate.IdVindiComplemento__c = productItemIdComplemento;
@@ -167,7 +173,8 @@ public class MarcarReservaOmnibeesUseCase
             resgate.ValorComplemento__c = this.valorTotalComplemento;
 
             Decimal margemComplemento = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
-            resgate.ValorComplementoSemMargem__c = ((100 - margemComplemento) / 100 * this.valorTotalComplemento).setScale(2);
+            margemComplemento = 1 + (margemComplemento / 100);
+            resgate.ValorComplementoSemMargem__c = (this.valorTotalComplemento / margemComplemento).setScale(2);
         }
 
         resgateRepository.cadastrar(resgate);
@@ -209,8 +216,10 @@ public class MarcarReservaOmnibeesUseCase
 
         try {
             if (this.quantidadeParcelasComplemento != null && this.quantidadeParcelasComplemento > 0) {
+                Decimal valorUnidade = (this.valorTotalComplemento / this.quantidadeParcelasComplemento).setScale(2, RoundingMode.DOWN);
+
                 ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-                pricingSchema.price = this.valorTotalComplemento / this.quantidadeParcelasComplemento;
+                pricingSchema.price = valorUnidade;
                 pricingSchema.schema_type = 'per_unit';
         
                 ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();

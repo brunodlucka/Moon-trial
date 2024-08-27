@@ -28,8 +28,11 @@ public without sharing class ComplementoReservaController {
     }
 
     private static void calcularValorComplemento(Payload payload) {
-        Decimal targetMinimoComplemento = ParametrosReserva__mdt.getInstance('ComplementoReserva').Target__c;
-        if (targetMinimoComplemento == null) throw new GenericException('Não foi possível obter o valor mínimo de complemento (target)');
+        Decimal targetRecebimento = ParametrosReserva__mdt.getInstance('ComplementoReserva').TargetRecebimento__c;
+        if (targetRecebimento == null) throw new GenericException('Não foi possível obter o valor mínimo de complemento para recebimento');
+
+        Decimal targetParcela = ParametrosReserva__mdt.getInstance('ComplementoReserva').TargetParcela__c;
+        if (targetParcela == null) throw new GenericException('Não foi possível obter o valor mínimo da parcela do complemento');
         
         Decimal margemComplemento = ParametrosReserva__mdt.getInstance('ComplementoReserva').Margem__c;
         if (margemComplemento == null) throw new GenericException('Não foi possível obter a margem para ser aplicada no complemento de reserva');
@@ -37,21 +40,28 @@ public without sharing class ComplementoReservaController {
         Decimal valorComplemento = payload.valorTotalReserva - payload.valorConsumidoReserva;
         if (valorComplemento <= 0) throw new GenericException('O valor do complemento da reserva precisa ser maior que 0');
         
-        payload.valorMinimoComplemento = targetMinimoComplemento;
+        payload.valorTargetRecebimento = targetRecebimento;
+        payload.valorTargetParcela = targetParcela;
         payload.valorTotalComplemento = ((100 + margemComplemento) / 100 * valorComplemento).setScale(2);
     }
 
     private static void calculaQuantidadeMaximaParcelas(Payload payload) {
         Date dataAtual = Date.today();
 
-        Integer qtdParcelas = dataAtual.monthsBetween(payload.dtCheckIn);
-        if (payload.dtProximoVencimento.day() <= dataAtual.day()) qtdParcelas--;
-        if (payload.dtProximoVencimento.day() <= payload.dtCheckIn.day()) qtdParcelas++;
+        Decimal diasAntProxVenc = ParametrosReserva__mdt.getInstance('ComplementoReserva').DiasAntecedentesProximoVencimento__c ?? 0;
+        diasAntProxVenc *= -1;
+
+        Date dtProximoVencimentoCalculado = payload.dtProximoVencimento.addDays(diasAntProxVenc.intValue());
+        Integer qtdParcelas = dtProximoVencimentoCalculado.monthsBetween(payload.dtCheckIn);
+        
+        if (dtProximoVencimentoCalculado.day() <= dataAtual.day()) qtdParcelas--;
+        if (dtProximoVencimentoCalculado.day() <= payload.dtCheckIn.day()) qtdParcelas++;
 
         if (qtdParcelas < 1) throw new GenericException('Quantidade máxima de parcelas precisa ser no mínimo 1.');
 
-        if (payload.valorTotalComplemento >= payload.valorMinimoComplemento) {
-            Integer parcelasMax = (payload.valorTotalComplemento / payload.valorMinimoComplemento).intValue();
+        if (payload.valorTotalComplemento >= payload.valorTargetRecebimento) {
+            Integer parcelasMax = (payload.valorTotalComplemento / payload.valorTargetParcela).intValue();
+            parcelasMax = parcelasMax == 0 ? 1 : parcelasMax;
             payload.quantidadeMaximaParcelas = parcelasMax < qtdParcelas ? parcelasMax : qtdParcelas;
         }
     }
@@ -60,8 +70,9 @@ public without sharing class ComplementoReservaController {
         // devolver pro LWC
         @AuraEnabled public Integer quantidadeMaximaParcelas {get;set;}
         @AuraEnabled public Decimal valorTotalComplemento {get;set;}
-        @AuraEnabled public Decimal valorMinimoComplemento {get;set;}
-
+        @AuraEnabled public Decimal valorTargetRecebimento {get;set;}
+        @AuraEnabled public Decimal valorTargetParcela {get;set;}
+        
         // receber do LWC
         @AuraEnabled public Decimal valorTotalReserva {get;set;}
         @AuraEnabled public Decimal valorConsumidoReserva {get;set;}

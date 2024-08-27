@@ -3,11 +3,19 @@
     <label>Complemento Reserva</label>
     <protected>false</protected>
     <values>
+        <field>DiasAntecedentesProximoVencimento__c</field>
+        <value xsi:type="xsd:double">10.0</value>
+    </values>
+    <values>
         <field>Margem__c</field>
         <value xsi:type="xsd:double">10.0</value>
     </values>
     <values>
-        <field>Target__c</field>
+        <field>TargetParcela__c</field>
         <value xsi:type="xsd:double">100.0</value>
+    </values>
+    <values>
+        <field>TargetRecebimento__c</field>
+        <value xsi:type="xsd:double">80.0</value>
     </values>
 </CustomMetadata>

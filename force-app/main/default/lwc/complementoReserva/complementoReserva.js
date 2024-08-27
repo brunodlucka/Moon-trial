@@ -18,7 +18,7 @@ export default class ComplementoReserva extends LightningElement {
     loadSpinner = false;
 
     get textoDinamicoComplemento() {
-        return `Adicione mais diárias ao seu plano ou pague um complemento de <b style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>,<br>
+        return `Selecione mais diárias do seu plano ou pague um adicional de <b style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>,<br>
                 que pode ser dividido em até <b style="color: red;">${this.quantidadeMaximaParcelas} ${this.quantidadeMaximaParcelas == 1 ? 'vez' : 'vezes'}</b>. Simule abaixo:`
     }
 
@@ -38,16 +38,9 @@ export default class ComplementoReserva extends LightningElement {
         this.loadSpinner = true;
 
         let payload = this.montarPayloadController();
-        console.log('<==================>');
-        console.log('PARAMETROS PARA CALCULAR O COMPLEMENTO...');
-        console.log(payload);
 
         gerarInfoComplementoReserva({ payload })
         .then(response => {
-            console.log('<==================>');
-            console.log('RETORNO DO COMPLEMENTO CALCULADO...');
-            console.log(response);
-
             this.valorTotalComplemento = response.valorTotalComplemento;
             this.quantidadeMaximaParcelas = response.quantidadeMaximaParcelas;
             
@@ -70,7 +63,7 @@ export default class ComplementoReserva extends LightningElement {
         let options = [];
 
         for (let i = minimoParcelas; i <= maximoParcelas; i++) {
-            let parcela = i.toString() + 'x de R$ ' + (Math.round((valorTotalComplemento / i) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            let parcela = i.toString() + 'x de R$ ' + (Math.floor((valorTotalComplemento / i) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             let novaOpcao = { label: parcela, value: i.toString() };
             options.push(novaOpcao);
         }

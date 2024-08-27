@@ -110,6 +110,7 @@ public without sharing class ConfirmarReservaController
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
                 marcarReservaOmnibeesUseCase.definirQuantidadeParcelasComplemento(entrada.quantidadeParcelasComplemento);
                 marcarReservaOmnibeesUseCase.definirValorTotalComplemento(entrada.valorTotalComplemento);
+                marcarReservaOmnibeesUseCase.definirDataProximoVencimento(entrada.dataProximoVencimento);
                 
                 marcarReservaOmnibeesUseCase.executar(entradaUseCase);
                 
@@ -333,6 +334,7 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public Integer quantidadeDeDiarias {get; set;}
         @AuraEnabled public Integer quantidadeParcelasComplemento {get; set;}
         @AuraEnabled public Decimal valorTotalComplemento {get; set;}
+        @AuraEnabled public Date dataProximoVencimento {get; set;}
         @AuraEnabled public List<HospedesDTO> hospedesDosQuartos {get; set;}
         @AuraEnabled public List<QuartosEscolhidosDTO> quartosEscolhidos {get; set;}
         @AuraEnabled public List<AssinaturaDTO> assinaturasAtivas {get; set;}
