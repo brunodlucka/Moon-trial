@@ -17,6 +17,8 @@
     QuoteRepository quoteRepo;
     QuoteLineRepository quoteLineRepo;
     Response assinaturaResponse;
+    PricebookRepository pricebookRepo;
+    Id standardPricebookId;
 
     public AssinaturaMontrealViaSiteUseCase() {
         this.cupomRepo = new CupomRepository();
@@ -27,6 +29,9 @@
         this.quoteLineRepo = new QuoteLineRepository();
         this.log = new Log();
         this.assinaturaResponse = new Response();
+        this.pricebookRepo = new PricebookRepository();
+
+        this.standardPricebookId = pricebookRepo.obterPricebookPadrao().Id;
     }
 
     public Response iniciar(Request assinaturaRequest) {
@@ -181,7 +186,7 @@
         oportunidade.CloseDate = Date.today() + 10;
         oportunidade.Origem_da_Oportunidade__c = OpportunityPickListsValues.SITE;
         oportunidade.CPF__c = assinaturaRequest.dadosCliente.cpf;
-        oportunidade.Pricebook2Id = assinaturaRequest.dadosProduto.idPriceBook;
+        oportunidade.Pricebook2Id = standardPricebookId;
         opportunityRepo.cadastrar(oportunidade);
         return oportunidade;
     }
@@ -194,8 +199,8 @@
         cotacao.SBQQ__StartDate__c = Date.today();
         cotacao.SBQQ__Primary__c = true;
         cotacao.SBQQ__SubscriptionTerm__c = 12;
-        cotacao.SBQQ__PricebookId__c = assinaturaRequest.dadosProduto.idPriceBook;
-        cotacao.Cliente_deseja_ser_fidelizado__c = assinaturaRequest.dadosProduto.fidelizacaoCliente;
+        cotacao.SBQQ__PricebookId__c = standardPricebookId;
+        cotacao.Cliente_deseja_ser_fidelizado__c = true;
         cotacao.Cupom__c = assinaturaRequest.dadosProduto.idCupom;
         cotacao.SBQQ__Status__c = 'Approved';
         quoteRepo.cadastrar(cotacao);
@@ -244,10 +249,8 @@
     }
 
     global class DadosProduto {
-        public String idPriceBook;
         public String idProduto;
         public Integer quantidadeDiarias;
-        public Boolean fidelizacaoCliente;
         public String idCupom;
     }
 
