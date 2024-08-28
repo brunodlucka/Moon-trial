@@ -3,8 +3,8 @@
 	<types>
 		<members>AdministracaoHotelariaRepository</members>
 		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>BuscaHoteisAtivosController</members>
-		<members>BuscaHoteisAtivosControllerTest</members>
+		<members>BatchAtualizarBairro</members>
+		<members>BatchAtualizarBairroTest</members>
 		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>
