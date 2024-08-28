@@ -51,7 +51,9 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
 
     public List<Administracao_Hotelaria__c> obterHoteisParaAtualizarBairro () {
         return [
-            SELECT Id, AtualizarBairro__c, CEPNormalizado__c, Localizacao__c, Localizacao__r.Cidade_Omnibees__c,
+            SELECT Id, AtualizarBairro__c, CEPNormalizado__c, Localizacao__c, 
+                   Localizacao__r.Cidade_Omnibees__c, Localizacao__r.Estado_Omnibees__c, Localizacao__r.Pais_Omnibees__c,
+                   Localizacao__r.Localizacao__r.Cidade_Omnibees__c, Localizacao__r.Localizacao__r.Estado_Omnibees__c, Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                    Localizacao__r.RecordType.DeveloperName, Localizacao__r.Localizacao__c, 
                    Localizacao__r.Localizacao__r.RecordType.DeveloperName
               FROM Administracao_Hotelaria__c
