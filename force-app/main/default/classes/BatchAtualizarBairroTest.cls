@@ -3,8 +3,7 @@ public class BatchAtualizarBairroTest {
     @TestSetup
     static void makeData(){
         Administracao_Hotelaria__c pais = AdministracaoHotelariaRepositoryFixtures.criarPais('Brasil');
-        insert pais;
-        
+        insert pais;        
         
         Administracao_Hotelaria__c estado = AdministracaoHotelariaRepositoryFixtures.criarEstado('São Paulo', pais.Id);
         insert estado;
@@ -36,6 +35,11 @@ public class BatchAtualizarBairroTest {
         Test.startTest();
             BatchAtualizarBairro atualizarBairro = new BatchAtualizarBairro();
             Database.executeBatch(atualizarBairro);
+
+            BatchAtualizarBairro atualizarBairroScheduler = new BatchAtualizarBairro();
+            String cronExpression = '0 0 0 * * ?';
+            String jobId = System.schedule('atualizarBairro', cronExpression, atualizarBairroScheduler);
+
         Test.stopTest();
 
         List<Administracao_Hotelaria__c> bairros = [SELECT Id FROM Administracao_Hotelaria__c WHERE RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.BAIRROS];
