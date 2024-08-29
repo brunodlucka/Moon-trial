@@ -53,21 +53,13 @@
                             <lightning-formatted-rich-text value={exibirMensagemDeConfirmacaoCancelamentoComMulta}></lightning-formatted-rich-text>
                         </b>
                     </h3>
-                    <br>
-                    <br>
-                    <lightning-layout multiple-rows horizontal-align="center">
-                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="3" large-device-size="3" 
-                            class="margemInferior">
-                            <button class="slds-button slds-button_text-destructive largura" onclick={closeModalOnClick}>
-                                {labels.botaoCancelarReservaBotaoVoltar}
-                            </button>
-                        </lightning-layout-item>
-                        <lightning-layout-item size="12" small-device-size="12" medium-device-size="7" large-device-size="7">
-                            <button class="slds-button slds-button_destructive espacamento"  onclick={confirmarCancelamentoComMulta}>
-                                {labels.botaoCancelarReservaBotaoCancelarComMulta}
-                            </button>
-                        </lightning-layout-item>
-                    </lightning-layout>
+                    <br><br>
+                    <button class="slds-button slds-button_text-destructive largura" onclick={closeModalOnClick}>
+                        {labels.botaoCancelarReservaBotaoVoltar}
+                    </button>
+                    <button class="slds-button slds-button_destructive largura"  onclick={confirmarCancelamentoComMulta}>
+                        {labels.botaoCancelarReservaBotaoCancelarComMulta}
+                    </button>
                     <br><br>
                 </div>
             </template>     

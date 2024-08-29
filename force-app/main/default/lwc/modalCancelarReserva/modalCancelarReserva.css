@@ -14,12 +14,8 @@
 @media (max-width: 768px) {
     .largura {
         width: 100%;
-    }
-    .espacamento {
-        line-height: normal;
-    }
-    .margemInferior {
-        padding-bottom: 12px;
+        margin-bottom: 10px;
+        margin-left: 0px;
     }
 }
 
