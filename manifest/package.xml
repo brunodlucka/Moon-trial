@@ -90,9 +90,11 @@
 		<members>modalAlterarReserva</members>
 		<members>modalCancelarReserva</members>
 		<members>modalConfirmacaoReserva</members>
+		<members>telaAlterarReservaPontuacao</members>
 		<members>telaConsultaDetalhesReserva</members>
 		<members>telaDeResgateDiarias</members>
 		<members>telaInformarHospedesReserva</members>
+		<members>telaInicialOmnibees</members>
 		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>

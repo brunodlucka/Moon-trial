@@ -28,6 +28,10 @@
     vertical-align: middle;
 }
 
+.tableFooter {
+    border-bottom: 1px solid gray;
+}
+
 .cabecalho {
     height: 20px;
 }
