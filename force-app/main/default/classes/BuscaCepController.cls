@@ -11,7 +11,7 @@ global class BuscaCepController {
         LocalizacaoFlow flow = new LocalizacaoFlow();
         List<LocalizacaoFlow> lista = new List<LocalizacaoFlow>();
         try {
-            BuscaCepUseCase.Cep cep = new BuscaCepUseCase(new ViaCepCallOut()).consultar(cepRecebido[0]);
+            BuscaCepUseCase.Cep cep = new BuscaCepUseCase(new OpenCepCallout()).consultar(cepRecebido[0]);
             flow.converterDo(cep);
             lista.add(flow);
         } catch (Exception e) {

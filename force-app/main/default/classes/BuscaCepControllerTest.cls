@@ -9,15 +9,15 @@ public class BuscaCepControllerTest {
 
     @testSetup
     public static void criarDadosTesteConsulta() {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ViaCEP';
-        request.Endpoint__c = '/ws/';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';        
-        request.TimeOut__c = 20000; 
-        request.Named_Credential__c = 'ViaCEP';
-        
-        insert request;
+
+        Request_Parameters__c requestOpenCep = new Request_Parameters__c();
+        requestOpenCep.Name = 'OpenCEP';
+        requestOpenCep.Endpoint__c = '/v1/';
+        requestOpenCep.Content_Type__c = 'Application/json';
+        requestOpenCep.Method__c = 'GET';        
+        requestOpenCep.TimeOut__c = 20000; 
+        requestOpenCep.Named_Credential__c = 'OpenCEP';
+        insert requestOpenCep;
     }
 
     @isTest
