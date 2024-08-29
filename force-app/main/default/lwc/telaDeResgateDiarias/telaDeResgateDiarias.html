@@ -210,34 +210,42 @@
                 </template>
                 <template if:true={mostrarAceiteComplemento}>
                     <br>
-                    <div class="slds-form-element centralizacaoTextoBotao">
-                        <div class="slds-form-element__control">
-                            <div class="slds-checkbox">
-                                <input type="checkbox" data-id="checkbox-Acordo-Complemento" name="options"
-                                    id="checkbox-unique-id-90" value="checkbox-unique-id-90"
-                                    onclick={verificarBotaoConfirmarReserva} />
-                                <label class="slds-checkbox__label" for="checkbox-unique-id-90">       
-                                    <span class="slds-checkbox_faux"></span>
-                                    <b>Estou ciente que, ao turbinar minha experiência, não será possível alterar as datas de check-in e check-out.</b>
-                                </label>
-                            </div>
-                        </div>
+                    <div class="aceiteFlag">
+                        <span style={cssDinamicoAceite}>
+                            <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" data-id="checkbox-Acordo-Complemento" name="options"
+                                            id="checkbox-unique-id-90" value="checkbox-unique-id-90"
+                                            onclick={verificarBotaoConfirmarReserva} />
+                                        <label class="slds-checkbox__label" for="checkbox-unique-id-90">       
+                                            <span class="slds-checkbox_faux"></span>
+                                            <b>Estou ciente que, ao turbinar minha experiência, não será possível alterar as datas de check-in e check-out.</b>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div> 
+                        </span>
                     </div>
                 </template>                
                 <template if:true={podeAvancarParaProximaEtapa}>
                     <br>
-                    <div class="slds-form-element centralizacaoTextoBotao">
-                        <div class="slds-form-element__control">
-                            <div class="slds-checkbox">
-                                <input type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
-                                    id="checkbox-unique-id-80" value="checkbox-unique-id-80"
-                                    onclick={verificarBotaoConfirmarReserva} />
-                                <label class="slds-checkbox__label" for="checkbox-unique-id-80">       
-                                    <span class="slds-checkbox_faux"></span>
-                                    <lightning-formatted-rich-text value={textoDinamicoAceite}></lightning-formatted-rich-text>
-                                </label>
+                    <div class="aceiteFlag">
+                        <span style={cssDinamicoAceite}>
+                            <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" data-id="checkbox-Acordo-Diarias" name="options"
+                                            id="checkbox-unique-id-80" value="checkbox-unique-id-80"
+                                            onclick={verificarBotaoConfirmarReserva} />
+                                        <label class="slds-checkbox__label" for="checkbox-unique-id-80">       
+                                            <span class="slds-checkbox_faux"></span>
+                                            <lightning-formatted-rich-text value={textoDinamicoAceite}></lightning-formatted-rich-text>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
+                        </span>
                     </div>
                     <br>
                     <div class="centralizacaoTextoBotao">

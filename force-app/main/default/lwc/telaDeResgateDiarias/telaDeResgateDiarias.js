@@ -116,6 +116,10 @@ export default class TelaDeResgateDiarias extends LightningElement
                 Seriam necessárias ${this.totalDiariasSelecionadas + 1} diárias para se hospedar nessa acomodação, mas nós complementamos para você.</b>`
     }
 
+    get cssDinamicoAceite() {
+        return this.quantidadeParcelasComplemento ? 'width: 768px;' : '';
+    }
+
     async connectedCallback() {
         try
         {

@@ -79,7 +79,7 @@ export default class ModalCancelarReserva extends NavigationMixin(LightningEleme
                 if (this.retornoValorPago && this.retornoValorPago.valorPagoComplemento) {
                     return `Poxa!😔 Você tem certeza de que deseja <span style="color: red;">cancelar</span> sua reserva?<br><br>
                             Cancelando agora, serão devolvidas <span style="color: green;">${this.quantidadeDiariasResgate} ${this.quantidadeDiariasResgate == 1 ? 'diária' : 'diárias'}</span> do seu plano e será gerada uma carta de crédito de <span style="color: green;">R$ ${this.retornoValorPago.valorPagoComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>, com validade até ${this.retornoValorPago.dataValidadeCreditoFormatada}.<br><br>
-                            Caso opte por receber o reembolso do seu adicional de outra forma, pedimos que entre em contato com a nossa central de atendimento para seguir com o cancelamento.`;
+                            Para utilizar a sua carta de crédito, pedimos que entre em contato com a nossa central de atendimento.`;
                 }
     
                 return `Poxa!😔 Você tem certeza de que deseja <span style="color: red;">cancelar</span> sua reserva?<br><br>

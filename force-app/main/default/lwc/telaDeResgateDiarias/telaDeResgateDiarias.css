@@ -256,6 +256,14 @@ tr {
 .w-250 {
     width: 250px;
 }
+
+.aceiteFlag  {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+ }
+     
   
 @media (min-width: 1031px) and (max-width: 1220px) {
     .labelAccordion {
