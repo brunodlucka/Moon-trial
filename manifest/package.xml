@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>BatchAtualizarBairro</members>
-		<members>BatchAtualizarBairroTest</members>
-		<name>ApexClass</name>
+		<members>Administracao_Hotelaria__c.Sigla_do_estado_Omnibees__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>Product2-Layout de página - Produto - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>60.0</version>
 </Package>
