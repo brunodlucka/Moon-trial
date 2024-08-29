@@ -126,12 +126,12 @@ public without sharing class BatchAtualizarBairro implements Database.Batchable<
             novoBairro.Localizacao__c = hotel.Localizacao__c;
             novoBairro.Cidade_Omnibees__c =  hotel.Localizacao__r.Cidade_Omnibees__c;
             novoBairro.Estado_Omnibees__c =  hotel.Localizacao__r.Estado_Omnibees__c;
-            novoBairro.Estado_Omnibees__c =  hotel.Localizacao__r.Pais_Omnibees__c;
+            novoBairro.Pais_Omnibees__c =  hotel.Localizacao__r.Pais_Omnibees__c;
         }else {
             novoBairro.Localizacao__c = hotel.Localizacao__r.Localizacao__c;
             novoBairro.Cidade_Omnibees__c =  hotel.Localizacao__r.Localizacao__r.Cidade_Omnibees__c;
             novoBairro.Estado_Omnibees__c =  hotel.Localizacao__r.Localizacao__r.Estado_Omnibees__c;
-            novoBairro.Estado_Omnibees__c =  hotel.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
+            novoBairro.Pais_Omnibees__c =  hotel.Localizacao__r.Localizacao__r.Pais_Omnibees__c;
         }
 
         novoBairro.Bairro__c = chave.substringBefore('_');
