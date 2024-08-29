@@ -54,7 +54,7 @@ public without sharing class ComplementoReservaController {
         Date dtProximoVencimentoCalculado = payload.dtProximoVencimento.addDays(diasAntProxVenc.intValue());
         Integer qtdParcelas = dtProximoVencimentoCalculado.monthsBetween(payload.dtCheckIn);
         
-        if (dtProximoVencimentoCalculado.day() <= dataAtual.day()) qtdParcelas--;
+        if (dtProximoVencimentoCalculado.month() <= dataAtual.month()) qtdParcelas--;
         if (dtProximoVencimentoCalculado.day() <= payload.dtCheckIn.day()) qtdParcelas++;
 
         if (qtdParcelas < 1) throw new GenericException('Quantidade máxima de parcelas precisa ser no mínimo 1.');
