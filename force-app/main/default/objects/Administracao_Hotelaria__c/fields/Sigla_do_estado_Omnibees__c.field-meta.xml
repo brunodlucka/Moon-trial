@@ -2,9 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Sigla_do_estado_Omnibees__c</fullName>
     <description>20/06/2022 - Léo Araujo
-Campo fórmula que indica qual é a sigla do estado.</description>
+Campo fórmula que indica qual é a sigla do estado.
+
+29/08/2024 - Otavio Passarelli
+Ajuste na fórmula para corrigir &quot;Mato Grosso&quot; e adicionar variação de &quot;Pará&quot; com acento devido a inconsistência no retorno da Omnibees.</description>
     <externalId>false</externalId>
-    <formula>CASE(Estado_Omnibees__c, &quot;Acre&quot;, &quot;AC&quot;, &quot;Alagoas&quot;, &quot;AL&quot;, &quot;Amapa&quot;, &quot;AP&quot;, &quot;Amazonas&quot;, &quot;AM&quot;, &quot;Bahia&quot;, &quot;BA&quot;, &quot;Ceara&quot;, &quot;CE&quot;, &quot;Distrito Federal&quot;, &quot;DF&quot;, &quot;Espirito Santo&quot;, &quot;ES&quot;, &quot;Goias&quot;, &quot;GO&quot;, &quot;Maranhao&quot;, &quot;MA&quot;, &quot;Mata Grosso&quot;, &quot;MT&quot;, &quot;Mato Grosso do Sul&quot;, &quot;MS&quot;, &quot;Minas Gerais&quot;, &quot;MG&quot;, &quot;Para&quot;, &quot;PA&quot;, &quot;Paraiba&quot;, &quot;PB&quot;, &quot;Parana&quot;, &quot;PR&quot;, &quot;Pernambuco&quot;, &quot;PE&quot;, &quot;Piaui&quot;, &quot;PI&quot;, &quot;Rio de Janeiro&quot;, &quot;RJ&quot;, &quot;Rio Grande do Norte&quot;, &quot;RN&quot;, &quot;Rio Grande do Sul&quot;, &quot;RS&quot;, &quot;Rondonia&quot;, &quot;RO&quot;, &quot;Roraima&quot;, &quot;RR&quot;, &quot;Santa Catarina&quot;, &quot;SC&quot;, &quot;Sao Paulo&quot;, &quot;SP&quot;, &quot;Sergipe&quot;, &quot;SE&quot;, &quot;Tocantins&quot;, &quot;TO&quot;, &quot;&quot;)</formula>
+    <formula>CASE(Estado_Omnibees__c, &quot;Acre&quot;, &quot;AC&quot;, &quot;Alagoas&quot;, &quot;AL&quot;, &quot;Amapa&quot;, &quot;AP&quot;, &quot;Amazonas&quot;, &quot;AM&quot;, &quot;Bahia&quot;, &quot;BA&quot;, &quot;Ceara&quot;, &quot;CE&quot;, &quot;Distrito Federal&quot;, &quot;DF&quot;, &quot;Espirito Santo&quot;, &quot;ES&quot;, &quot;Goias&quot;, &quot;GO&quot;, &quot;Maranhao&quot;, &quot;MA&quot;, &quot;Mato Grosso&quot;, &quot;MT&quot;, &quot;Mato Grosso do Sul&quot;, &quot;MS&quot;, &quot;Minas Gerais&quot;, &quot;MG&quot;, &quot;Para&quot;, &quot;PA&quot;, &quot;Pará&quot;, &quot;PA&quot;, &quot;Paraiba&quot;, &quot;PB&quot;, &quot;Parana&quot;, &quot;PR&quot;, &quot;Pernambuco&quot;, &quot;PE&quot;, &quot;Piaui&quot;, &quot;PI&quot;, &quot;Rio de Janeiro&quot;, &quot;RJ&quot;, &quot;Rio Grande do Norte&quot;, &quot;RN&quot;, &quot;Rio Grande do Sul&quot;, &quot;RS&quot;, &quot;Rondonia&quot;, &quot;RO&quot;, &quot;Roraima&quot;, &quot;RR&quot;, &quot;Santa Catarina&quot;, &quot;SC&quot;, &quot;Sao Paulo&quot;, &quot;SP&quot;, &quot;Sergipe&quot;, &quot;SE&quot;, &quot;Tocantins&quot;, &quot;TO&quot;, &quot;&quot;)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Sigla do estado Omnibees</label>
     <required>false</required>
