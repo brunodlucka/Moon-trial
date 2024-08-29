@@ -82,16 +82,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
 
     async connectedCallback() {
         try {
-            console.log('NOVO VALOR DA RESERVA >>> ');
-            console.log(this.valorTotalReserva);
-            console.log('======');
-            console.log('VALOR DO RESGATE ATUAL >>> ');
-            console.log(this.resgate.Valor__c);
-            console.log('======');
-            console.log('DIFERENÇA >>> ');
-            console.log(this.diferencaValorReserva);
-            console.log('======');
-
             await this.obterAssinaturasAtivas();
             this.inserirDatasFormatadasEmPtBr();
             this.idDoCaso = this.informacoesDaReserva.Caso__c;
@@ -192,14 +182,6 @@ export default class TelaAlterarReservaPontuacao extends LightningElement {
         assinatura.valorProdutoConsumido = (assinatura.valorMaximoProduto * assinatura.diariasSelecionadas);
 
         this.calcularValorConsumidoTotal();
-
-        console.log('=====');
-        console.log('ATUALIZANDO VALORES >>>> ');
-        console.log(assinatura.nomeProduto);
-        console.log('VALOR MAXIMO PRODUTO: ' + assinatura.valorMaximoProduto);
-        console.log('VALOR PRODUTO CONSUMIDO: ' + assinatura.valorProdutoConsumido);
-        console.log('VALOR CONSUMIDO TOTAL: ' + this.valorConsumidoTotal);
-        console.log('=====');
 
         if (isIncremento && assinatura.diariasSelecionadas == assinatura.diariasDisponiveis) {
             let iconeBotaoSomar = event.target; 

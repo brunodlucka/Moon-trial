@@ -59,7 +59,6 @@ export default class ConversationCustom extends NavigationMixin(LightningElement
 
         /** publica mensagem no ouvinte AURA para realizar closeWork do Agente */
         const payload = { workItemId: this.recordId };
-        console.log(payload);
         publish(this.messageContext, transferirConversaMC, payload);
 
         this.conversationId = getFieldValue(this.messagingSession.data, ID_CONVERSATION_FIELD);

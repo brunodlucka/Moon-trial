@@ -192,8 +192,6 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
         } else {
             this.desktop = true;
         }
-        
-        console.log('isMobile: ' + this.mobile, 'isDesktop: ' + this.desktop);
     }
 
     isCommunity() {return this.numeroDaReserva != undefined;}
