@@ -52,14 +52,14 @@ export default class TabelaDeAssinaturas extends LightningElement {
 
             let tipoAssinatura = 'Não identificado';
             if (assinatura.SBQQ__ProductSubscriptionType__c == 'Renewable' && assinatura.SBQQ__RenewedDate__c) {
-                tipoAssinatura = 'Renovada';
+                tipoAssinatura = 'Validade Prorrogada';
             } else if (assinatura.SBQQ__SubscriptionType__c == 'One-time' && !assinatura.SBQQ__RenewalQuantity__c) {
                 tipoAssinatura = 'Não renovável';
             } else if (assinatura.SBQQ__ProductSubscriptionType__c == 'Renewable') {
-                tipoAssinatura = 'Renovável';
+                tipoAssinatura = 'Vigente';
             } else if (!assinatura.SBQQ__SubscriptionType__c) {
                 tipoAssinatura = 'Não renovável';
-            } 
+            }
 
             let dataInicioFormatada = ativosOrdenados[0].Data_Validade_Inicio__c.split('-').reverse().join('/');
             let dataFimFormatada = ativosOrdenados[0].Data_Validade_Fim__c.split('-').reverse().join('/');
