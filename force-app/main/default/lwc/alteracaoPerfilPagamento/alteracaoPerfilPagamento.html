@@ -5,7 +5,7 @@
 
     <div if:true={carregouDados} class="main">
         <div>
-            <label class="perfilAtual">Perfil atual: <span>{dadosPagina.perfilPagamentoAtual}</span></label>
+            <label class="perfilAtual">Forma de pagamento atual: <span>{dadosPagina.perfilPagamentoAtual}</span></label>
         </div>
         <lightning-radio-group value={planoPagamentoEscolhido} name="tipoPagamento" label="Tipo de Pagamento"
             options={tiposPagamento} required type="radio" onchange={alterarTipoPagamentoHandle}>

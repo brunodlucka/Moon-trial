@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchInternationalHotelsTest</members>
-		<members>BuscaCepController</members>
-		<members>BuscaCepControllerTest</members>
-		<members>BuscaCepUseCaseTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Oportunidade_Screen_Flow_Criacao_de_Oportunidades</members>
-		<name>Flow</name>
+		<members>alteracaoPerfilPagamento</members>
+		<members>consultaFaturaVindi</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
