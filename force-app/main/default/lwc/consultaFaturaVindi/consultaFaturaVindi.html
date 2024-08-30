@@ -9,9 +9,6 @@
                 <thead>
                     <tr class="slds-line-height_reset">
                         <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior">
-                            <div class="slds-truncate">Parcelas</div>
-                        </th>
-                        <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito-maior">
                             <div class="slds-truncate">Data de Emissão</div>
                         </th>
                         <th class="slds-text-align_center slds-is-sortable divisao-colunas preenchimento-direito">
@@ -40,9 +37,6 @@
                 <tbody>
                     <template for:each={detalhesFatura.faturas} for:item="fatura">
                         <tr class="slds-hint-parent" key={fatura.Id}>
-                            <td class="primeira-linha preenchimento-direito-maior" data-id={fatura.id}>
-                                <div class="slds-align_absolute-center">{fatura.parcela}</div>
-                            </td>
                             <td class="primeira-linha" data-id={fatura.id}>
                                 <div class="slds-align_absolute-center preenchimento-direito">{fatura.dataEmissao}</div>
                             </td>
