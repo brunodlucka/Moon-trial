@@ -35,8 +35,20 @@
     }
 
     public Response iniciar(Request assinaturaRequest) {
+
+        RestResponse response = RestContext.response;
+        response.addHeader('Content-Type', 'application/json');
+
         try {
             String cpfRecebido = assinaturaRequest.dadosCliente.cpf;
+
+            if(cpfRecebido == null || cpfRecebido == ''){
+                response.statusCode = 400;
+                assinaturaResponse.sucesso = false;
+                assinaturaResponse.mensagem = 'Erro: Necessário informar um CPF.';
+                return assinaturaResponse;
+            }
+
             Account contaExistente = accountRepo.obterPeloCPF(cpfRecebido);
 
             if (isProspect(contaExistente)) {
@@ -63,8 +75,17 @@
 
         } catch (Exception ex) {
             new Log().excecao(ex);
+            response.statusCode = 422;
             assinaturaResponse.sucesso = false;
-            assinaturaResponse.mensagem = ex.getMessage();
+            if(ex instanceof DmlException){
+                assinaturaResponse.mensagem = ex.getDmlMessage(0);
+            }else{  
+                assinaturaResponse.mensagem = ex.getMessage();
+            }            
+            if(ex.getMessage().contains('DUPLICATES_DETECTED')){
+                assinaturaResponse.mensagem = 'Erro: O cliente já está cadastrado na base de dados.';
+                response.statusCode = 400;
+            }
         }
         return assinaturaResponse;
    }
