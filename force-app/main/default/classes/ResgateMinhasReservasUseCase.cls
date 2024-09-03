@@ -6,7 +6,7 @@ public class ResgateMinhasReservasUseCase {
     public ResgateMinhasReservasUseCase() {
         this.resgateRepository = new ResgateRepository();
         this.validacaoParaTerHotel = 'Administracao_Hotelaria__c <> \'\'';
-        this.ordenacaoELimitacaoDeQuantidade = ' ORDER BY CreatedDate DESC LIMIT 10'; // Verificar necessidade de parametrização
+        this.ordenacaoELimitacaoDeQuantidade = ' ORDER BY CreatedDate DESC'; // Verificar necessidade de parametrização
     }
     
     public List<Resgate__c> minhasReservas(String numeroDaReserva, String statusDaReserva, String dataInicio, String dataFim, String AccountId) {

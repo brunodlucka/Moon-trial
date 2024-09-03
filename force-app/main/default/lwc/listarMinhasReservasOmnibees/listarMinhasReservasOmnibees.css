@@ -39,6 +39,35 @@
     color: rgb(255, 107, 107);
 }
 
+.pagination-controls {
+    display: flex;
+    justify-content: flex-end; /* Alinha os itens à direita */
+    align-items: center;       /* Alinha verticalmente os itens no centro */
+    gap: 0.5rem;               /* Espaçamento entre os elementos */
+    margin-top: 1rem;          /* Espaçamento acima da div de paginação */
+}
+
+.pagination-controls button {
+    background-color: #BF0000; /* Cor de fundo personalizada (exemplo: azul Salesforce) */
+    color: white;              /* Cor do texto dos botões */
+    border: none;              /* Remove a borda padrão */
+    padding: 0.25rem 0.75rem;      /* Espaçamento interno dos botões */
+    border-radius: 0.25rem;    /* Bordas arredondadas */
+    cursor: pointer;           /* Cursor de ponteiro ao passar sobre o botão */
+    font-size: 0.875rem;           /* Tamanho da fonte */
+    transition: background-color 0.3s ease; /* Transição suave para mudanças de cor */
+}
+
+/* Estilo para botões desabilitados */
+.pagination-controls button:disabled {
+    background-color: #d8dde6; /* Cor de fundo para botões desabilitados */
+    cursor: not-allowed;       /* Cursor indicando que o botão está desabilitado */
+}
+
+.pagination-controls button:not(:disabled):hover {
+    background-color: #BF0000; 
+}
+
 @media only screen and (max-width: 480px)  {
     .defaultStatusClass, .utilizadoStatusClass, .canceladoStatusClass, .confirmadoStatusClass {
         border-left: none;
