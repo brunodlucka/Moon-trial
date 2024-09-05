@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ContaInformacoesComplementares</members>
-		<name>Flow</name>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>BuscaHotelariaController</members>
+		<members>BuscaHotelariaControllerTest</members>
+		<name>ApexClass</name>
 	</types>
 	<version>60.0</version>
 </Package>
