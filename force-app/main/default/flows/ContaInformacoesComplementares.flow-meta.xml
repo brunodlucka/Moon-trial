@@ -1,522 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>61.0</apiVersion>
-    <assignments>
-        <name>Atribuir_Abril</name>
-        <label>Atribuir Abril</label>
-        <locationX>50</locationX>
-        <locationY>1466</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Abril</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Maio_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Agosto</name>
-        <label>Atribuir Agosto</label>
-        <locationX>50</locationX>
-        <locationY>2666</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Agosto</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Setembro_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Dezembro</name>
-        <label>Atribuir Dezembro</label>
-        <locationX>50</locationX>
-        <locationY>3866</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Dezembro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Loop</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Fevereiro</name>
-        <label>Atribuir Fevereiro</label>
-        <locationX>50</locationX>
-        <locationY>866</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Fevereiro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Marco_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Janeiro</name>
-        <label>Atribuir Janeiro</label>
-        <locationX>50</locationX>
-        <locationY>566</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Janeiro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Fevereiro_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Julho</name>
-        <label>Atribuir Julho</label>
-        <locationX>50</locationX>
-        <locationY>2366</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Julho</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Agosto_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Junho</name>
-        <label>Atribuir Junho</label>
-        <locationX>50</locationX>
-        <locationY>2066</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Junho</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Julho_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Maio</name>
-        <label>Atribuir Maio</label>
-        <locationX>50</locationX>
-        <locationY>1766</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Maio</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Junho_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Marco</name>
-        <label>Atribuir Março</label>
-        <locationX>50</locationX>
-        <locationY>1166</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Março</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Abril_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_meses_em_string</name>
-        <label>Atribuir meses em string</label>
-        <locationX>270</locationX>
-        <locationY>4166</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionadosString</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>Loop</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionadosString</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>;</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Loop</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Novembro</name>
-        <label>Atribuir Novembro</label>
-        <locationX>50</locationX>
-        <locationY>3566</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Novembro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Dezembro_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Outubro</name>
-        <label>Atribuir Outubro</label>
-        <locationX>50</locationX>
-        <locationY>3266</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Outubro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Novembro_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Atribuir_Setembro</name>
-        <label>Atribuir Setembro</label>
-        <locationX>50</locationX>
-        <locationY>2966</locationY>
-        <assignmentItems>
-            <assignToReference>varListaMesesSelecionados</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <stringValue>Setembro</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Outubro_verdadeiro</targetReference>
-        </connector>
-    </assignments>
-    <decisions>
-        <name>Abril_verdadeiro</name>
-        <label>Abril verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>1358</locationY>
-        <defaultConnector>
-            <targetReference>Maio_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Abril_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbAbril</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Abril</targetReference>
-            </connector>
-            <label>Abril selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Agosto_verdadeiro</name>
-        <label>Agosto verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>2558</locationY>
-        <defaultConnector>
-            <targetReference>Setembro_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Agosto_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbAgosto</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Agosto</targetReference>
-            </connector>
-            <label>Agosto selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Dezembro_verdadeiro</name>
-        <label>Dezembro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>3758</locationY>
-        <defaultConnector>
-            <targetReference>Loop</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Dezembro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbDezembro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Dezembro</targetReference>
-            </connector>
-            <label>Dezembro selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Fevereiro_verdadeiro</name>
-        <label>Fevereiro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>758</locationY>
-        <defaultConnector>
-            <targetReference>Marco_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Fevereiro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbFevereiro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Fevereiro</targetReference>
-            </connector>
-            <label>Fevereiro selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Janeiro_verdadeiro</name>
-        <label>Janeiro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>458</locationY>
-        <defaultConnector>
-            <targetReference>Fevereiro_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Janeiro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbJaneiro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Janeiro</targetReference>
-            </connector>
-            <label>Janeiro selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Julho_verdadeiro</name>
-        <label>Julho verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>2258</locationY>
-        <defaultConnector>
-            <targetReference>Agosto_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Julho_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbJulho</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Julho</targetReference>
-            </connector>
-            <label>Julho selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Junho_verdadeiro</name>
-        <label>Junho verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>1958</locationY>
-        <defaultConnector>
-            <targetReference>Julho_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Junho_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbJunho</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Junho</targetReference>
-            </connector>
-            <label>Junho selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Maio_verdadeiro</name>
-        <label>Maio verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>1658</locationY>
-        <defaultConnector>
-            <targetReference>Junho_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Maio_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbMaio</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Maio</targetReference>
-            </connector>
-            <label>Maio selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Marco_verdadeiro</name>
-        <label>Março verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>1058</locationY>
-        <defaultConnector>
-            <targetReference>Abril_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Marco_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbMarco</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Marco</targetReference>
-            </connector>
-            <label>Março selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Novembro_verdadeiro</name>
-        <label>Novembro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>3458</locationY>
-        <defaultConnector>
-            <targetReference>Dezembro_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Novembro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbNovembro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Novembro</targetReference>
-            </connector>
-            <label>Novembro selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Outubro_verdadeiro</name>
-        <label>Outubro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>3158</locationY>
-        <defaultConnector>
-            <targetReference>Novembro_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Outubro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbOutubro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Outubro</targetReference>
-            </connector>
-            <label>Outubro selecionado</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Setembro_verdadeiro</name>
-        <label>Setembro verdadeiro?</label>
-        <locationX>182</locationX>
-        <locationY>2858</locationY>
-        <defaultConnector>
-            <targetReference>Outubro_verdadeiro</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
-        <rules>
-            <name>Setembro_selecionado</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>cbSetembro</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Atribuir_Setembro</targetReference>
-            </connector>
-            <label>Setembro selecionado</label>
-        </rules>
-    </decisions>
-    <description>11/07/2024 
+    <description>04/09/2024 - Junior Zandrowski
+Criado tela com mensagem de agradecimento ao final do fluxo (US 8092). Transferido a lógica das decisões e loop para uma fórmula.
+
+11/07/2024 
 Criado para registro de informações complementares no console e na comunidade.</description>
     <dynamicChoiceSets>
         <name>choiceMdProfissoes</name>
@@ -667,22 +155,35 @@ Criado para registro de informações complementares no console e na comunidade.
         <dataType>Boolean</dataType>
         <expression>INCLUDES({!Obter_Conta.QualMesVoceMaisViaja__c}, &quot;Setembro&quot;)</expression>
     </formulas>
+    <formulas>
+        <name>MesesSelecionados</name>
+        <dataType>String</dataType>
+        <expression>IF({!cbJaneiro}, &apos;Janeiro;&apos;, &apos;&apos;)
++
+IF({!cbFevereiro}, &apos;Fevereiro;&apos;, &apos;&apos;)
++
+IF({!cbMarco}, &apos;Março;&apos;, &apos;&apos;)
++
+IF({!cbAbril}, &apos;Abril;&apos;, &apos;&apos;)
++
+IF({!cbMaio}, &apos;Maio;&apos;, &apos;&apos;)
++
+IF({!cbJunho}, &apos;Junho;&apos;, &apos;&apos;)
++
+IF({!cbJulho}, &apos;Julho;&apos;, &apos;&apos;)
++
+IF({!cbAgosto}, &apos;Agosto;&apos;, &apos;&apos;)
++
+IF({!cbSetembro}, &apos;Setembro;&apos;, &apos;&apos;)
++
+IF({!cbOutubro}, &apos;Outubro;&apos;, &apos;&apos;)
++
+IF({!cbNovembro}, &apos;Novembro;&apos;, &apos;&apos;)
++
+IF({!cbDezembro}, &apos;Dezembro;&apos;, &apos;&apos;)</expression>
+    </formulas>
     <interviewLabel>Conta - Informações Complementares {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Conta - Informações Complementares</label>
-    <loops>
-        <name>Loop</name>
-        <label>Loop</label>
-        <locationX>182</locationX>
-        <locationY>4058</locationY>
-        <collectionReference>varListaMesesSelecionados</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Atribuir_meses_em_string</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>confirmacaoDados</targetReference>
-        </noMoreValuesConnector>
-    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -705,7 +206,7 @@ Criado para registro de informações complementares no console e na comunidade.
     <recordLookups>
         <name>Obter_Conta</name>
         <label>Obter Conta</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -726,7 +227,7 @@ Criado para registro de informações complementares no console e na comunidade.
     <recordLookups>
         <name>Obter_Metadado</name>
         <label>Obter Metadado</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
@@ -739,8 +240,11 @@ Criado para registro de informações complementares no console e na comunidade.
     <recordUpdates>
         <name>Atualizar_registro</name>
         <label>Atualizar registro</label>
-        <locationX>182</locationX>
-        <locationY>4466</locationY>
+        <locationX>176</locationX>
+        <locationY>566</locationY>
+        <connector>
+            <targetReference>ConfirmaAtualizacao</targetReference>
+        </connector>
         <faultConnector>
             <targetReference>Falha</targetReference>
         </faultConnector>
@@ -809,7 +313,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <inputAssignments>
             <field>QualMesVoceMaisViaja__c</field>
             <value>
-                <elementReference>varListaMesesSelecionadosString</elementReference>
+                <elementReference>MesesSelecionados</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -840,10 +344,66 @@ Criado para registro de informações complementares no console e na comunidade.
     </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
+        <name>ConfirmaAtualizacao</name>
+        <label>Confirmar Atualização</label>
+        <locationX>176</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ConfirmaAtualizacao_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>ConfirmaAtualizacao_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ConfirmaAtualizacao_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>textoConfirmaAtualizacao</name>
+                    <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Agradecemos a sua participação!&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;Isso nos ajuda a continuar oferecendo um serviço de qualidade e personalizado para você.&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>ConfirmaAtualizacao_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Fechar</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
         <name>confirmacaoDados</name>
         <label>Confirmação de dados</label>
-        <locationX>182</locationX>
-        <locationY>4358</locationY>
+        <locationX>176</locationX>
+        <locationY>458</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -903,8 +463,8 @@ Criado para registro de informações complementares no console e na comunidade.
     <screens>
         <name>Falha</name>
         <label>Falha</label>
-        <locationX>490</locationX>
-        <locationY>4574</locationY>
+        <locationX>440</locationX>
+        <locationY>674</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
@@ -919,13 +479,13 @@ Criado para registro de informações complementares no console e na comunidade.
     <screens>
         <name>screenInformacoesComplementares</name>
         <label>Informações Complementares</label>
-        <locationX>182</locationX>
+        <locationX>176</locationX>
         <locationY>350</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Janeiro_verdadeiro</targetReference>
+            <targetReference>confirmacaoDados</targetReference>
         </connector>
         <fields>
             <name>screenInformacoesComplementares_Section1</name>
@@ -1352,7 +912,7 @@ Criado para registro de informações complementares no console e na comunidade.
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Obter_Metadado</targetReference>
