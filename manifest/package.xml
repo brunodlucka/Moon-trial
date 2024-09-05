@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ResgateMinhasReservasUseCase</members>
-		<members>ResgateMinhasReservasUseCaseTest</members>
+		<members>BuscaHotelariaController</members>
+		<members>BuscaHotelariaControllerTest</members>
 		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>listarMinhasReservasOmnibees</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
