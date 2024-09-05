@@ -6,6 +6,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>Administracao_Hotelaria__c.PreservarNomeEditado__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
 		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
 		<name>FlexiPage</name>
 	</types>
