@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PreservarNomeEditado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>05/09/2024 - Junior Zandrowski
+Campo criado para atender a US 8363 e preservar o nome editado manualmente pela hotelaria.</description>
+    <externalId>false</externalId>
+    <label>Preservar Nome Editado</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
