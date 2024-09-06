@@ -49,7 +49,7 @@
                 <label>Minhas Faturas</label>
                 <position>0</position>
                 <publiclyAvailable>false</publiclyAvailable>
-                <target>/consulta-diarias</target>
+                <target>/consultar-faturas</target>
                 <type>InternalLink</type>
             </navigationMenuItem>
         </subMenu>
