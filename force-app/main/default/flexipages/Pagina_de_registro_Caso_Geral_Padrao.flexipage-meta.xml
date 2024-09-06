@@ -287,16 +287,6 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Subject</fieldItem>
-                <identifier>RecordSubjectField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
                 <fieldItem>Record.Categoria__c</fieldItem>
                 <identifier>RecordCategoria_cField</identifier>
             </fieldInstance>
@@ -427,6 +417,88 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinatura__c</fieldItem>
+                <identifier>RecordAssinatura_cField2</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Desconto_aprovado__c</fieldItem>
+                <identifier>RecordDesconto_aprovado_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8b018cf8-0e6d-4b47-ab51-b09f67f8d4d2</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Desconto__c</fieldItem>
+                <identifier>RecordDesconto_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ciclos_descontados__c</fieldItem>
+                <identifier>RecordCiclos_descontados_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Valor_total_do_desconto__c</fieldItem>
+                <identifier>RecordValor_total_do_desconto_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-90a66fbf-1ca8-4f6a-8b0e-82b5b3b11386</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-8b018cf8-0e6d-4b47-ab51-b09f67f8d4d2</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column9</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-90a66fbf-1ca8-4f6a-8b0e-82b5b3b11386</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column12</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-e5c90ecb-8505-4359-8a2d-8ba07202ddef</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.AccountId</fieldItem>
@@ -447,10 +519,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ContactMobile</fieldItem>
-                <identifier>RecordContactMobileField</identifier>
+                <fieldItem>Record.SuppliedEmail</fieldItem>
+                <identifier>RecordSuppliedEmailField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d17d2254-35d6-4edc-b87d-82900cdc9037</name>
@@ -463,8 +535,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.ContactEmail</fieldItem>
-                <identifier>RecordContactEmailField</identifier>
+                <fieldItem>Record.ContactMobile</fieldItem>
+                <identifier>RecordContactMobileField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -473,8 +545,8 @@
                     <name>uiBehavior</name>
                     <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.SuppliedEmail</fieldItem>
-                <identifier>RecordSuppliedEmailField</identifier>
+                <fieldItem>Record.ContactEmail</fieldItem>
+                <identifier>RecordContactEmailField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d3b03499-5117-4ff7-b084-ff51b5fd9a92</name>
@@ -525,10 +597,6 @@
                 <identifier>RecordMotivoDaBonificacao_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-c9b2c900-5b71-43af-95a8-1d639b87b9ba</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -539,6 +607,10 @@
                 <identifier>RecordQuantidadeDeDiariasBonificadas_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-c9b2c900-5b71-43af-95a8-1d639b87b9ba</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -547,6 +619,26 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.VigenciaBonificacao__c</fieldItem>
                 <identifier>RecordVigenciaBonificacao_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinatura__c</fieldItem>
+                <identifier>RecordAssinatura_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Assinatura_Gerada__c</fieldItem>
+                <identifier>RecordAssinatura_Gerada_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-f1714b4f-a02d-4569-b815-2dd724ba8e8d</name>
@@ -601,16 +693,6 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Priority</fieldItem>
-                <identifier>RecordPriorityField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Description</fieldItem>
@@ -625,20 +707,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Assinatura__c</fieldItem>
-                <identifier>RecordAssinatura_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Assinatura_Gerada__c</fieldItem>
-                <identifier>RecordAssinatura_Gerada_cField</identifier>
+                <fieldItem>Record.Priority</fieldItem>
+                <identifier>RecordPriorityField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8220f019-9ac7-418b-9253-a2e0218ab57a</name>
@@ -747,6 +819,31 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-e5c90ecb-8505-4359-8a2d-8ba07202ddef</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações de retenção</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection5</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.Assunto__r.Id_externo__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>AS-0091</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>

@@ -1,16 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Menu_Dependente</members>
-		<name>NavigationMenu</name>
-	</types>
-	<types>
-		<members>Comunidade</members>
-		<name>Network</name>
-	</types>
-	<types>
-		<members>Comunidade1</members>
-		<name>SiteDotCom</name>
+		<members>Pagina_de_registro_Caso_Geral_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
 	<version>60.0</version>
 </Package>
