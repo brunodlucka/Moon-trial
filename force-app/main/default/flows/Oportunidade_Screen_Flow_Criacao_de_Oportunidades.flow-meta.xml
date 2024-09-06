@@ -452,7 +452,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>01/07/2024 - Heitor Bresola
+    <description>29/08/2024 - Junior Zandrowski
+Correção: Ao retornar da tela de conferencia de dados para a de preenchimento e avançar novamente tínhamos um erro na atribuição do campo de Data de Nascimento.
+
+01/07/2024 - Heitor Bresola
 Fluxo alterado para que usuários atribuído ao perfil &quot;Vendedor&quot; possam criar Oportunidades por meio do fluxo &apos;Oportunidade- Screen Flow - Criar oportunidade com outro CP&apos;.
 
 28/11/2023 - Léo Araujo
@@ -469,6 +472,11 @@ Responsável pela criação de Oportunidades, além de Contas e Contatos. É aci
         <picklistObject>Opportunity</picklistObject>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <name>dataNascimento</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!varDataNascimento_telaInformeOsDadosDoCliente})</expression>
+    </formulas>
     <formulas>
         <name>formulaCEP_telaConfiraOsDadosDoClienteCNPJConsultado</name>
         <dataType>String</dataType>
@@ -1621,7 +1629,7 @@ Responsável pela criação de Oportunidades, além de Contas e Contatos. É aci
                     <inputParameters>
                         <name>value</name>
                         <value>
-                            <elementReference>varDataNascimento_telaInformeOsDadosDoCliente</elementReference>
+                            <elementReference>dataNascimento</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>

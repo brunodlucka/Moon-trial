@@ -9,19 +9,19 @@ public class BuscaCepUseCaseTest {
 
     @testSetup
     public static void criarDadosTesteConsulta() {
-        Request_Parameters__c request = new Request_Parameters__c();
-        request.Name = 'ViaCEP';
-        request.Endpoint__c = '/ws/';
-        request.Content_Type__c = 'Application/json';
-        request.Method__c = 'GET';        
-        request.TimeOut__c = 20000; 
-        request.Named_Credential__c = 'ViaCEP';
-        insert request;
+        Request_Parameters__c requestOpenCep = new Request_Parameters__c();
+        requestOpenCep.Name = 'OpenCEP';
+        requestOpenCep.Endpoint__c = '/v1/';
+        requestOpenCep.Content_Type__c = 'Application/json';
+        requestOpenCep.Method__c = 'GET';        
+        requestOpenCep.TimeOut__c = 20000; 
+        requestOpenCep.Named_Credential__c = 'OpenCEP';
+        insert requestOpenCep;
     }
     
     @isTest
-    public static void consultarCep_ViaCep() {
-        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new ViaCepCallOut());
+    public static void consultarCep_OpenCep() {
+        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new OpenCepCallout());
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetCepResource');
         Test.setMock(HttpCalloutMock.class, mock);
@@ -40,8 +40,8 @@ public class BuscaCepUseCaseTest {
     }
 
     @isTest
-    public static void consultarCepInvalido_ViaCep() {
-        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new ViaCepCallOut());
+    public static void consultarCepInvalido_OpenCep() {
+        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new OpenCepCallout());
 
         try {
             BuscaCepUseCase.Cep response = buscaCep.consultar('00000-00');
@@ -53,8 +53,8 @@ public class BuscaCepUseCaseTest {
     }
 
     @isTest
-    public static void consultarCep_ViaCep_FalhaDeRequisicao() {
-        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new ViaCepCallOut());
+    public static void consultarCep_OpenCep_FalhaDeRequisicao() {
+        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new OpenCepCallout());
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetCepInvalidoResource');
         mock.setStatusCode(500);
@@ -72,8 +72,8 @@ public class BuscaCepUseCaseTest {
     }
 
     @isTest
-    public static void consultarCepInvalidoRetorno_ViaCep() {
-        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new ViaCepCallOut());
+    public static void consultarCepInvalidoRetorno_OpenCep() {
+        BuscaCepUseCase buscaCep = new BuscaCepUseCase(new OpenCepCallout());
         StaticResourceCalloutMock mock = new StaticResourceCalloutMock();
         mock.setStaticResource('GetCepInvalidoResource');
         mock.setStatusCode(200);
