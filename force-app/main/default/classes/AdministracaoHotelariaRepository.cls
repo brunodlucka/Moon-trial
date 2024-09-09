@@ -233,6 +233,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -243,6 +244,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 HotelDestaque__c, 
                 MontrealIndica__c,
                 Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Id,
+                Localizacao__r.Localizacao__r.Id,
                 Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.RecordType.DeveloperName,
@@ -253,7 +256,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
                 Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Id_da_cidade_Omnibees__c, 
-                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c
             FROM Administracao_Hotelaria__c
             WHERE Id = :idHotel
             AND Ativo__c = true
@@ -265,6 +269,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -275,6 +280,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 HotelDestaque__c, 
                 MontrealIndica__c,
                 Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Id,
+                Localizacao__r.Localizacao__r.Id,
                 Localizacao__r.RecordType.DeveloperName,
                 Localizacao__r.Nome_padrao__c,
                 Localizacao__r.Cidade_Omnibees__c,
@@ -285,7 +292,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
                 Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Id_da_cidade_Omnibees__c, 
-                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c
             FROM Administracao_Hotelaria__c
             WHERE Ativo__c = true
             AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
@@ -298,6 +306,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -308,6 +317,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 HotelDestaque__c, 
                 MontrealIndica__c,
                 Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Id,
+                Localizacao__r.Localizacao__r.Id,
                 Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.RecordType.DeveloperName,
@@ -318,7 +329,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
                 Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Id_da_cidade_Omnibees__c, 
-                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c
             FROM Administracao_Hotelaria__c
             WHERE Ativo__c = true
             AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
@@ -335,6 +347,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -345,6 +358,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 HotelDestaque__c, 
                 MontrealIndica__c,
                 Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Id,
+                Localizacao__r.Localizacao__r.Id,
                 Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.RecordType.DeveloperName,
@@ -355,7 +370,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
                 Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Id_da_cidade_Omnibees__c, 
-                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c
             FROM Administracao_Hotelaria__c
             WHERE Ativo__c = true
             AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
@@ -372,6 +388,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -382,6 +399,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 HotelDestaque__c, 
                 MontrealIndica__c,
                 Endereco_do_hotel_Omnibees__c,
+                Localizacao__r.Id,
+                Localizacao__r.Localizacao__r.Id,
                 Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.Localizacao__r.Cidade_Omnibees__c,
                 Localizacao__r.RecordType.DeveloperName,
@@ -392,7 +411,8 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
                 Localizacao__r.Localizacao__r.Sigla_do_estado_Omnibees__c, 
                 Localizacao__r.Localizacao__r.Pais_Omnibees__c,
                 Localizacao__r.Id_da_cidade_Omnibees__c, 
-                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c
+                Localizacao__r.Localizacao__r.Id_da_cidade_Omnibees__c,
+                Localizacao__r.Localizacao__r.Localizacao__r.Pais_Omnibees__c
             FROM Administracao_Hotelaria__c
             WHERE Ativo__c = true
             AND RecordTypeId = :AdministracaoHotelariaTipoDeRegistro.HOTEIS
