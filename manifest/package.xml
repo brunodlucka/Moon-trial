@@ -1,39 +1,58 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AdministracaoHotelariaRepository</members>
-		<members>AdministracaoHotelariaRepositoryTest</members>
-		<members>BuscaHoteisAtivosController</members>
-		<members>BuscaHoteisAtivosControllerTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>BatchParcelaComplementoSAP</members>
+		<members>BatchParcelaComplementoSAPTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoRepository</members>
+		<members>CartaDeCreditoRepositoryTest</members>
+		<members>ComplementoSAPController</members>
+		<members>ComplementoSAPControllerTest</members>
+		<members>CriarCartaDeCreditoSAPUseCase</members>
+		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>CriarPedidoReservaSAPScheduler</members>
+		<members>CriarPedidoReservaSAPSchedulerTest</members>
+		<members>GerarInvoiceComplementoEventHandlerTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>TestUtils</members>
+		<members>TipoDocumentoSAPPickListValues</members>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Amenidade__c.LayoutCompactoNormalizadas</members>
-		<name>CompactLayout</name>
+		<members>GerarInvoiceComplementoEventHandler</members>
+		<name>ApexTrigger</name>
 	</types>
 	<types>
-		<members>Amenidade__c.CodigoUnico__c</members>
-		<members>Amenidade__c.NomeDoTipoDeRegistro__c</members>
-		<members>Amenidade__c.AmenidadeNormalizada__c</members>
+		<members>ComplementoSAP__b.DocEntry__c</members>
+		<members>ComplementoSAP__b.DocNum__c</members>
+		<members>ComplementoSAP__b.Resgate__c</members>
+		<members>ComplementoSAP__b.TipoDocumento__c</members>
+		<members>ComplementoSAP__b.TransNum__c</members>
+		<members>GerarInvoiceComplementoReserva__e.ResgateId__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Amenidades_Geral</members>
-		<name>FlexiPage</name>
+		<members>ComplementoSAP__b</members>
+		<members>GerarInvoiceComplementoReserva__e</members>
+		<name>CustomObject</name>
 	</types>
 	<types>
-		<members>Amenidade__c-Layout de página - Amenidades - Normalizadas</members>
-		<name>Layout</name>
-	</types>
-	<types>
-		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
-		<members>Amenidade__c.AmenidadesNormalizadas</members>
-		<name>ListView</name>
-	</types>
-	<types>
-		<members>Amenidade__c.HotelNormalizado</members>
-		<members>Amenidade__c.QuartoNormalizado</members>
-		<name>RecordType</name>
+		<members>tabelaComplementoSAP</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>06/09/2024 - Leonardo Barão
+
+Evento de plataforma utilizado pela marcação da reserva (com complemento) para disparar a integração assíncrona de Invoice no SAP referente ao complemento de reserva.</description>
+    <eventType>HighVolume</eventType>
+    <label>Gerar Invoice Complemento Reserva</label>
+    <pluralLabel>Gerar Invoice Complemento Reserva</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

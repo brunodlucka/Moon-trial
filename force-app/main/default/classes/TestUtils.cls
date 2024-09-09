@@ -583,6 +583,17 @@ public without sharing class TestUtils {
         }
         return hospede;
     }
+
+    public static Product2 criarProdutoComplemento(){
+        return new Product2(
+            Name = 'Complemento Reserva',
+            ProductCode = 'COMPLEMENTO_RESERVA',
+            IsActive = true,
+            IdVindi__c = '161220',
+            IdSap__c = '000524',
+            Control_Account__c = 112010007
+        );
+    }
     
     public static Product2 criarProdutoBasicoDuplo(){
         return new Product2(
@@ -1346,7 +1357,11 @@ public without sharing class TestUtils {
                         Conta__r.Id_Assinatura_Vindi__c,
                         Pontuacao_da_reserva__c,
                         Legado__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        ValorComplemento__c,
+                        ValorComplementoSemMargem__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 LIMIT 1];

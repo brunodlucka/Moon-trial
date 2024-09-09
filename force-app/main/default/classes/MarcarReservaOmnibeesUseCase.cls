@@ -163,10 +163,7 @@ public class MarcarReservaOmnibeesUseCase
 
         Resgate__c resgate = criarResgate(mapaDeIds,saidaMarcarReservaOmnibeesFacade);
         resgate.DataProximoVencimento__c = this.dataProximoVencimento;
-
-        if (String.isNotEmpty(productItemIdComplemento)) {
-            resgate.IdVindiComplemento__c = productItemIdComplemento;
-        }
+        resgate.IdVindiComplemento__c = productItemIdComplemento;
 
         if (this.valorTotalComplemento != null && this.valorTotalComplemento > 0) {
             resgate.QuantidadeParcelasComplemento__c = this.quantidadeParcelasComplemento;
@@ -209,6 +206,13 @@ public class MarcarReservaOmnibeesUseCase
         }
 
         enviarVoucher(resgate.Id);
+
+        // gera evento de plataforma para criar invoice de complemento no SAP
+        if (resgate.ValorComplemento__c != null) {
+            GerarInvoiceComplementoReserva__e event = new GerarInvoiceComplementoReserva__e();
+            event.ResgateId__c = resgate.Id;
+            EventBus.publish(event);
+        }
     }
 
     private String gerarComplementoDeReservaVindi() {        

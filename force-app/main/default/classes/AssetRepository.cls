@@ -177,6 +177,7 @@
                                     Quant_de_prorrogacoes__c,
                                     Quant_de_meses_prorrogados__c,
                                     SBQQ__CurrentSubscription__c,
+                                    SBQQ__CurrentSubscription__r.SBQQ__NetPrice__c,
                                     Price,
                                     Status,
                                     SBQQ__SubscriptionStartDate__c,

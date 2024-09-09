@@ -19,6 +19,7 @@ public class CartaDeCreditoFactory {
 
     public Carta_de_Credito__c criarCartaDeCreditoParaComplementoDeReserva() {
         this.cartaDeCredito.Origem__c = CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA;
+        this.cartaDeCredito.Valor_pago__c = this.parametros.credito;
         return this.cartaDeCredito;
     }
 
