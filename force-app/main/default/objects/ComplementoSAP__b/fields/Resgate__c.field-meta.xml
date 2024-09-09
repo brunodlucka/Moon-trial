@@ -4,7 +4,7 @@
     <externalId>false</externalId>
     <label>Resgate</label>
     <referenceTo>Resgate__c</referenceTo>
-    <relationshipName>DocsComplementoSAP</relationshipName>
+    <relationshipName>CompTest</relationshipName>
     <required>true</required>
     <type>Lookup</type>
 </CustomField>

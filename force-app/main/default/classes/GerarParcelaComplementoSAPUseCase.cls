@@ -42,6 +42,7 @@ public class GerarParcelaComplementoSAPUseCase {
                 this.log.excecaoSemSalvar(ex);
             } finally {
                 this.log.setContaId(this.resgate?.Conta__c);
+                this.log.setResgateId(this.resgate.Id);
                 this.log.salvar();
             }
         }

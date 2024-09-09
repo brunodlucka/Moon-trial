@@ -153,8 +153,6 @@ public class MarcarReservaOmnibeesUseCase
         );
         
         MarcarReservaOmnibeesFacade.MarcarReservaOmnibeesFacadeOutput saidaMarcarReservaOmnibeesFacade = marcarReservaOmnibeesFacade.marcar(entradaMarcarReservaOmnibeesFacade);
-
-        String productItemIdComplemento = gerarComplementoDeReservaVindi();
         
         mapaDeIds.put('Caso', idDoCaso);
         mapaDeIds.put('Conta', conta.Id);
@@ -163,7 +161,6 @@ public class MarcarReservaOmnibeesUseCase
 
         Resgate__c resgate = criarResgate(mapaDeIds,saidaMarcarReservaOmnibeesFacade);
         resgate.DataProximoVencimento__c = this.dataProximoVencimento;
-        resgate.IdVindiComplemento__c = productItemIdComplemento;
 
         if (this.valorTotalComplemento != null && this.valorTotalComplemento > 0) {
             resgate.QuantidadeParcelasComplemento__c = this.quantidadeParcelasComplemento;
@@ -207,40 +204,12 @@ public class MarcarReservaOmnibeesUseCase
 
         enviarVoucher(resgate.Id);
 
-        // gera evento de plataforma para criar invoice de complemento no SAP
+        // gera evento de plataforma para realizar as integrações do complemento de forma assincrona (Vindi e SAP)
         if (resgate.ValorComplemento__c != null) {
-            GerarInvoiceComplementoReserva__e event = new GerarInvoiceComplementoReserva__e();
+            ComplementoReservaAsync__e event = new ComplementoReservaAsync__e();
             event.ResgateId__c = resgate.Id;
             EventBus.publish(event);
         }
-    }
-
-    private String gerarComplementoDeReservaVindi() {        
-        String productItemIdComplemento;
-
-        try {
-            if (this.quantidadeParcelasComplemento != null && this.quantidadeParcelasComplemento > 0) {
-                Decimal valorUnidade = (this.valorTotalComplemento / this.quantidadeParcelasComplemento).setScale(2, RoundingMode.DOWN);
-
-                ProdutoAssinaturaVindiCallout.PricingSchema pricingSchema = new ProdutoAssinaturaVindiCallout.PricingSchema();
-                pricingSchema.price = valorUnidade;
-                pricingSchema.schema_type = 'per_unit';
-        
-                ProdutoAssinaturaVindiCallout.ProductItem productItem = new ProdutoAssinaturaVindiCallout.ProductItem();
-                productItem.product_id = Integer.valueOf(this.productRepository.obterPorProductCode('COMPLEMENTO_RESERVA')?.IdVindi__c);
-                productItem.subscription_id = Integer.valueOf(this.conta.Id_Assinatura_Vindi__c);
-                productItem.cycles = this.quantidadeParcelasComplemento;
-                productItem.quantity = 1;
-                productItem.status = 'active';
-                productItem.pricing_schema = pricingSchema;
-        
-                productItemIdComplemento = this.produtoAssinaturaVindiCallOut.adicionarProdutoNaAssinatura(productItem).product_item.id;
-            }
-        } catch (Exception ex) {
-            new Log().excecao(ex, this.conta);
-        }
-
-        return productItemIdComplemento;
     }
 
     @future(callout=true)

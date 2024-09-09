@@ -9,13 +9,15 @@
 		<members>CartaDeCreditoFactoryTest</members>
 		<members>CartaDeCreditoRepository</members>
 		<members>CartaDeCreditoRepositoryTest</members>
+		<members>ComplementoReservaAsyncEventHandlerTest</members>
 		<members>ComplementoSAPController</members>
 		<members>ComplementoSAPControllerTest</members>
 		<members>CriarCartaDeCreditoSAPUseCase</members>
 		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>CriarComplementoVindiUseCase</members>
+		<members>CriarComplementoVindiUseCaseTest</members>
 		<members>CriarPedidoReservaSAPScheduler</members>
 		<members>CriarPedidoReservaSAPSchedulerTest</members>
-		<members>GerarInvoiceComplementoEventHandlerTest</members>
 		<members>GerarParcelaComplementoSAPUseCase</members>
 		<members>GerarParcelaComplementoSAPUseCaseTest</members>
 		<members>GerarPedidoReservaSAPAbstract</members>
@@ -33,21 +35,21 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>GerarInvoiceComplementoEventHandler</members>
+		<members>ComplementoReservaAsyncEventHandler</members>
 		<name>ApexTrigger</name>
 	</types>
 	<types>
+		<members>ComplementoReservaAsync__e.ResgateId__c</members>
 		<members>ComplementoSAP__b.DocEntry__c</members>
 		<members>ComplementoSAP__b.DocNum__c</members>
 		<members>ComplementoSAP__b.Resgate__c</members>
 		<members>ComplementoSAP__b.TipoDocumento__c</members>
 		<members>ComplementoSAP__b.TransNum__c</members>
-		<members>GerarInvoiceComplementoReserva__e.ResgateId__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
+		<members>ComplementoReservaAsync__e</members>
 		<members>ComplementoSAP__b</members>
-		<members>GerarInvoiceComplementoReserva__e</members>
 		<name>CustomObject</name>
 	</types>
 	<types>
