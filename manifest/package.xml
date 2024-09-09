@@ -22,6 +22,7 @@
 		<name>FlexiPage</name>
 	</types>
 	<types>
+		<members>Amenidade__c-Layou de página - Amenidades - Geral</members>
 		<members>Amenidade__c-Layout de página - Amenidades - Normalizadas</members>
 		<name>Layout</name>
 	</types>
