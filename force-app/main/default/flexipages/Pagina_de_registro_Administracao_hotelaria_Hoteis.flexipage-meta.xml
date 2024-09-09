@@ -87,8 +87,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Pool__c</fieldItem>
-                <identifier>RecordPool_cField</identifier>
+                <fieldItem>Record.Rede_do_hotel_Omnibees__c</fieldItem>
+                <identifier>RecordRede_do_hotel_Omnibees_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -97,14 +97,24 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.CNPJ_do_Hotel_Omnibees__c</fieldItem>
-                <identifier>RecordCNPJ_do_Hotel_Omnibees_cField</identifier>
+                <fieldItem>Record.Gerente_de_Contas_Usuario__c</fieldItem>
+                <identifier>RecordGerente_de_Contas_Usuario_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-d4f97128-873d-4d3b-8067-55e6c793be0f</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Ativo__c</fieldItem>
+                <identifier>RecordAtivo_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -121,18 +131,28 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Ativo__c</fieldItem>
-                <identifier>RecordAtivo_cField</identifier>
+                <fieldItem>Record.Pool__c</fieldItem>
+                <identifier>RecordPool_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.OwnerId</fieldItem>
-                <identifier>RecordOwnerIdField</identifier>
+                <fieldItem>Record.HotelPetFriendly__c</fieldItem>
+                <identifier>RecordHotelPetFriendly__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.CNPJ_do_Hotel_Omnibees__c</fieldItem>
+                <identifier>RecordCNPJ_do_Hotel_Omnibees_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -149,20 +169,10 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Rede_do_hotel_Omnibees__c</fieldItem>
-                <identifier>RecordRede_do_hotel_Omnibees_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.Gerente_de_Contas_Usuario__c</fieldItem>
-                <identifier>RecordGerente_de_Contas_Usuario_cField</identifier>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-5ba020c7-61c7-4698-b4f4-8f830c25ffeb</name>
@@ -190,98 +200,6 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-2ee85b3c-5a4d-4136-8d4e-8bf2a6b89f1c</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.TarifaAcordo__c</fieldItem>
-                <identifier>RecordTarifaAcordo_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.DataInicioContrato__c</fieldItem>
-                <identifier>RecordDataInicioContrato_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.DataTerminoContrato__c</fieldItem>
-                <identifier>RecordDataTerminoContrato_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-8e3a27d0-8a35-431a-907f-a5648ce79a90</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PercentualReajuste__c</fieldItem>
-                <identifier>RecordPercentualReajuste_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.QuantidadeBloqueios__c</fieldItem>
-                <identifier>RecordQuantidade_de_bloqueios_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>none</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.PrazoPagamento__c</fieldItem>
-                <identifier>RecordPrazoPagamento_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-f8be1f63-5e3e-44f6-82e9-af76137e4a92</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-8e3a27d0-8a35-431a-907f-a5648ce79a90</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column10</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-f8be1f63-5e3e-44f6-82e9-af76137e4a92</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column11</identifier>
-            </componentInstance>
-        </itemInstances>
-        <name>Facet-b1f9af2e-9615-4567-880e-60b4749a31b5</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -374,6 +292,98 @@
             </componentInstance>
         </itemInstances>
         <name>Facet-01b36de4-51b5-4c38-90c4-fbb0ff85cd24</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TarifaAcordo__c</fieldItem>
+                <identifier>RecordTarifaAcordo_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DataInicioContrato__c</fieldItem>
+                <identifier>RecordDataInicioContrato_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.DataTerminoContrato__c</fieldItem>
+                <identifier>RecordDataTerminoContrato_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-8e3a27d0-8a35-431a-907f-a5648ce79a90</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PercentualReajuste__c</fieldItem>
+                <identifier>RecordPercentualReajuste_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.QuantidadeBloqueios__c</fieldItem>
+                <identifier>RecordQuantidade_de_bloqueios_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.PrazoPagamento__c</fieldItem>
+                <identifier>RecordPrazoPagamento_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <name>Facet-f8be1f63-5e3e-44f6-82e9-af76137e4a92</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-8e3a27d0-8a35-431a-907f-a5648ce79a90</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column10</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-f8be1f63-5e3e-44f6-82e9-af76137e4a92</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column11</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-b1f9af2e-9615-4567-880e-60b4749a31b5</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -541,28 +551,10 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Information</value>
+                    <value>Informações do hotel</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>columns</name>
-                    <value>Facet-b1f9af2e-9615-4567-880e-60b4749a31b5</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>horizontalAlignment</name>
-                    <value>false</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Informações sobre negociações</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:fieldSection</componentName>
-                <identifier>flexipage_fieldSection6</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -581,6 +573,24 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>columns</name>
+                    <value>Facet-b1f9af2e-9615-4567-880e-60b4749a31b5</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>horizontalAlignment</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Informações sobre negociações</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:fieldSection</componentName>
+                <identifier>flexipage_fieldSection6</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -631,7 +641,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>System Information</value>
+                    <value>Informações do sistema</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection5</identifier>
