@@ -1,18 +1,39 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>Administracao_Hotelaria__c.HotelPetFriendly__c</members>
+		<members>AdministracaoHotelariaRepository</members>
+		<members>AdministracaoHotelariaRepositoryTest</members>
+		<members>BuscaHoteisAtivosController</members>
+		<members>BuscaHoteisAtivosControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>Amenidade__c.LayoutCompactoNormalizadas</members>
+		<name>CompactLayout</name>
+	</types>
+	<types>
+		<members>Amenidade__c.CodigoUnico__c</members>
+		<members>Amenidade__c.NomeDoTipoDeRegistro__c</members>
+		<members>Amenidade__c.AmenidadeNormalizada__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Administracao_hotelaria_Hoteis</members>
+		<members>Pagina_de_registro_Amenidades_Geral</members>
 		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso edição</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Acesso leitura</members>
-		<members>Administracao_Hotelaria__c-Layout de página - Administração hotelaria - Hotéis - Administrador</members>
+		<members>Amenidade__c-Layout de página - Amenidades - Normalizadas</members>
 		<name>Layout</name>
+	</types>
+	<types>
+		<members>Amenidade__c.AmenidadesNaoNormalizadas</members>
+		<members>Amenidade__c.AmenidadesNormalizadas</members>
+		<name>ListView</name>
+	</types>
+	<types>
+		<members>Amenidade__c.HotelNormalizado</members>
+		<members>Amenidade__c.QuartoNormalizado</members>
+		<name>RecordType</name>
 	</types>
 	<version>60.0</version>
 </Package>
