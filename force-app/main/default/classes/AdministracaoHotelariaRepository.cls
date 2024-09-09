@@ -233,6 +233,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -268,6 +269,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -304,6 +306,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -344,6 +347,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,
@@ -384,6 +388,7 @@ public class AdministracaoHotelariaRepository extends AbstractRepository {
         return [
             SELECT Id,
                 Hotel_Omnibees__c,
+                HotelPetFriendly__c,
                 Id_do_Hotel_Omnibees__c,
                 Ativo__c,
                 URLsDeImagens__c,

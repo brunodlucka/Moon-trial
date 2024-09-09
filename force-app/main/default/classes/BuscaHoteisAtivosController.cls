@@ -3,6 +3,7 @@ global with sharing class BuscaHoteisAtivosController {
 
     private static AdministracaoHotelariaRepository administracaoHotelariaRepo = new AdministracaoHotelariaRepository();
     private static List<Integer> codigosAmenidadesGeral = new List<Integer>();
+    private static Map<Integer,Amenidade__c> amenidadesMap = new Map<Integer,Amenidade__c>();
 
     @HttpGet
     global static void obterRegistros() {
@@ -40,6 +41,8 @@ global with sharing class BuscaHoteisAtivosController {
 
                 List<ResultadoHoteis> resultadoHoteisLista = new List<ResultadoHoteis>();
 
+                construirAmenidadesMap();
+
                 for(Administracao_Hotelaria__c hotel : hoteis){
 
                     ResultadoHoteis resultadoHoteis = new ResultadoHoteis();
@@ -52,6 +55,7 @@ global with sharing class BuscaHoteisAtivosController {
                     resultadoHoteis.urlImagens      = hotel.URLsDeImagens__c;
                     resultadoHoteis.hotelDestaque   = hotel.HotelDestaque__c;
                     resultadoHoteis.montrealIndica  = hotel.MontrealIndica__c;
+                    resultadoHoteis.hotelPetFriendly= hotel.HotelPetFriendly__c;
                     resultadoHoteis.amenidades      = obterAmenidades(hotel.Amenidades__c);
                     preencherCamposEndereco(resultadoHoteis, hotel);
 
@@ -96,43 +100,66 @@ global with sharing class BuscaHoteisAtivosController {
 
     }
 
+    private static void construirAmenidadesMap(){
+
+        List<Amenidade__c> amenidadesLista = [SELECT Codigo__c, 
+                                          AmenidadeNormalizada__r.Name,
+                                          AmenidadeNormalizada__r.CodigoUnico__c
+                                   FROM Amenidade__c 
+                                   WHERE Codigo__c != null
+                                    AND RecordTypeId = :AmenidadeTipoDeRegistro.HOTEL 
+                                    AND AmenidadeNormalizada__c != null];
+
+        for(Amenidade__c amenidade : amenidadesLista){
+            amenidadesMap.put(Integer.valueOf(amenidade.Codigo__c),amenidade);
+        }
+    }
+
     private static List<Integer> obterAmenidades(String json){
 
         if(String.isEmpty(json)) return null;
         
         List<Integer> codigoAmenidadesLista = new List<Integer>();
+        List<Integer> codigoUnicoSalesforceLista = new List<Integer>();
+
 
         Amenidades hotelAmenidades = (Amenidades) System.JSON.deserialize(json.stripHtmlTags(), Amenidades.class);
 
         for(HotelAmenities amenidade : hotelAmenidades.HotelAmenities){
             codigoAmenidadesLista.add(Integer.ValueOf(amenidade.code));
+            if(amenidadesMap.get(Integer.ValueOf(amenidade.code)) != null){
+                codigoUnicoSalesforceLista.add(
+                Integer.ValueOf(amenidadesMap.get(Integer.ValueOf(amenidade.code)).AmenidadeNormalizada__r.CodigoUnico__c));
+            }
         }
 
         if(codigoAmenidadesLista.size() > 0) codigosAmenidadesGeral.addAll(codigoAmenidadesLista);
 
-        return codigoAmenidadesLista;
+        return codigoUnicoSalesforceLista;
     }
 
     private static List<AmenidadesGeral> obterAmenidadesGeral(){
 
         List<AmenidadesGeral> amenidadesGeralLista = new List<AmenidadesGeral>();
+        Map<Integer,Integer> controleDuplicados = new Map<Integer,Integer>();
 
-        List<Amenidade__c> amenidadesLista = [SELECT Codigo__c, 
-                                                     NomeNormalizado__c 
-                                              FROM Amenidade__c 
-                                              WHERE Codigo__c IN :codigosAmenidadesGeral 
-                                               AND RecordTypeId = :AmenidadeTipoDeRegistro.HOTEL 
-                                               AND NomeNormalizado__c != null];
+        if(codigosAmenidadesGeral.size() > 0){
+            for (Integer codigo : codigosAmenidadesGeral) {
+                if(amenidadesMap.get(codigo) != null){
 
-        if(amenidadesLista.size() > 0){
-            for (Amenidade__c amenidade : amenidadesLista) {
-                
-                AmenidadesGeral amenidadeGeral = new AmenidadesGeral();
-                amenidadeGeral.nome = amenidade.NomeNormalizado__c;
-                amenidadeGeral.codigo = Integer.valueOf(amenidade.Codigo__c);
-                amenidadesGeralLista.add(amenidadeGeral);
+                    Integer codigoUnico = Integer.valueOf(amenidadesMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+
+                    if(!controleDuplicados.containsKey(codigoUnico)){
+                        AmenidadesGeral amenidadeGeral = new AmenidadesGeral();
+                        amenidadeGeral.nome = amenidadesMap.get(codigo).AmenidadeNormalizada__r.Name;
+                        amenidadeGeral.codigo = Integer.valueOf(amenidadesMap.get(codigo).AmenidadeNormalizada__r.CodigoUnico__c);
+                        amenidadesGeralLista.add(amenidadeGeral);
+
+                        controleDuplicados.put(codigoUnico,codigoUnico);
+                    }
+                    
+                }                
             }
-
             return amenidadesGeralLista;
         }else{
             return null;
@@ -164,6 +191,7 @@ global with sharing class BuscaHoteisAtivosController {
         public String urlImagens;
         public Boolean hotelDestaque;
         public Boolean montrealIndica;
+        public Boolean hotelPetFriendly;
         public List<Integer> amenidades;
         public String rua;
         public String cidade;
