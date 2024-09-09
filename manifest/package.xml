@@ -14,6 +14,7 @@
 	<types>
 		<members>Amenidade__c.CodigoUnico__c</members>
 		<members>Amenidade__c.NomeDoTipoDeRegistro__c</members>
+		<members>Amenidade__c.AmenidadeNormalizada__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
