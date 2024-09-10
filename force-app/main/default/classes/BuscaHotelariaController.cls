@@ -91,7 +91,7 @@ global with sharing class BuscaHotelariaController {
         List<ResultadoHotelaria> listaAtualizada = new List<ResultadoHotelaria>();
         ResultadoHotelaria resultadoAtualizado = new ResultadoHotelaria();
         String idsConcatenados = '';
-        String nome = String.format('Foram encontrados {0} {1} ou mais!', new List<String> { String.valueOf(limite), tipo.ToLowerCase()});
+        String nome = String.format('Foram encontrados {0} {1} ou mais. Por favor, filtre melhor a busca!', new List<String> { String.valueOf(limite), tipo.ToLowerCase()});
 
         for(ResultadoHotelaria resultado : listaResultadoHotelaria){
             idsConcatenados += resultado.id + ',';
