@@ -1,0 +1,142 @@
+<template>
+    <lightning-card>
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="12" small-device-size="12" medium-device-size="12" large-device-size="12"
+                class="slds-p-bottom_x-small slds-p-around_small" data-id="dados-Reserva">
+                <div class="tabelaRolagemHorizontal">
+                    <table class="slds-table table"
+                        aria-labelledby="element-with-table-label other-element-with-table-label">
+                        <thead>
+                            <tr class="slds-line-height_reset cabecalho">
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title={label.txtTabelaDeAssinaturasCabecalhoAssinatura}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoAssinatura}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead" title={label.txtTabelaDeAssinaturasCabecalhoPlano}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoPlano}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title={label.txtTabelaDeAssinaturasCabecalhoValidadeDiarias}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoValidadeDiarias}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title={label.txtTabelaDeAssinaturasCabecalhoDiariasContratadas}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoDiariasContratadas}</b>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title={label.txtTabelaDeAssinaturasCabecalhoDiariasDisponiveis}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoDiariasDisponiveis}</b>
+                                        &nbsp;
+                                        <span style="position:relative; top:-4px;"><lightning-helptext content={label.txtTabelaDeAssinaturasToolTipDiariasDisponiveis}></lightning-helptext></span>
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate slds-text-align_center tabelaHead"
+                                        title={label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}>
+                                        <b>{label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}</b>
+                                        &nbsp;
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="corpoTabela">
+                            <template for:each={assinaturas} for:item="assinatura">
+                                <tr key={assinatura.Id} class="slds-hint-parent">
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoAssinatura}
+                                            </div>
+                                            <div>
+                                                {assinatura.Name}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.Name}
+                                        </div>
+                                    </td>                                       
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoPlano}
+                                            </div>
+                                            <div>
+                                                {assinatura.SBQQ__ProductName__c}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.SBQQ__ProductName__c}
+                                        </div>
+                                    </td>                                      
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoValidade}
+                                            </div>
+                                            <div>
+                                                {assinatura.vigenciaDiarias}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.vigenciaDiarias}
+                                        </div>
+                                    </td>                                          
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoDiariasContratadas}
+                                            </div>
+                                            <div>
+                                                {assinatura.SBQQ__Quantity__c}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.SBQQ__Quantity__c}
+                                        </div>
+                                    </td>                                    
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoDiariasDisponiveis}
+                                                &nbsp;
+                                                <span style="position:relative; top:-4px;"><lightning-helptext content={label.txtTabelaDeAssinaturasToolTipDiariasDisponiveis}></lightning-helptext></span>
+                                            </div>
+                                            <div>
+                                                {assinatura.diariasDisponiveis}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.diariasDisponiveis}
+                                        </div>
+                                    </td>
+                                    <td class="slds-cell-wrap slds-truncate slds-text-align_center">
+                                        <div class="containerTableDataMobile">
+                                            <div class="negritoMobile">
+                                                {label.txtTabelaDeAssinaturasCabecalhoTipoDeAssinatura}
+                                                &nbsp;
+                                            </div>
+                                            <div>
+                                                {assinatura.tipoAssinatura}
+                                            </div>
+                                        </div>
+                                        <div class="contentTableDataDesktop">
+                                            {assinatura.tipoAssinatura}
+                                        </div>
+                                    </td>                                                                                                  
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </lightning-card>
+</template>

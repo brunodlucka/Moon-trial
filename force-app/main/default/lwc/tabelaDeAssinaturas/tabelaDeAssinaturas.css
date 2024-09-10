@@ -1,0 +1,127 @@
+.table {
+    border-collapse: separate; 
+    border-spacing: 0 10px;
+}
+
+table tr {
+    box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
+}
+
+.table thead {
+    background-color: gray;
+    vertical-align: middle;
+}
+
+.cabecalho {
+    height: 20px;
+}
+
+.tabelaRolagemHorizontal
+{
+    overflow-x: auto;
+}
+.tabelaHead
+{
+    white-space: normal;
+}
+
+.containerTableDataMobile {
+    display: none; 
+}
+
+/* responsividade, manter sempre no final do CSS */
+
+@media (max-width: 320px) {
+    .containerTableDataMobile {
+        display: flex; 
+        justify-content: space-between;
+    }
+
+    .contentTableDataDesktop {
+        display: none;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #e3e3e3;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table, .table tbody .table tr, .table td {
+        display: inline-block;
+        width: 100%;
+    }
+
+    .table td {
+        align-content: center;
+    }
+
+    .corpoTabela {
+        width: 100%;
+    }
+
+    .table {
+        border-collapse: separate; 
+        border-spacing: 0 10px;
+    }
+
+    .table tr:last-child {
+        border-spacing: 0px 0px;
+    }
+
+    .negritoMobile {
+        font-weight: bold;
+        font-size: 14px;
+    }
+}
+
+
+
+@media (min-width: 321px) and (max-width: 500px) {
+    .containerTableDataMobile {
+        display: flex; 
+        justify-content: space-between;
+    }
+
+    .contentTableDataDesktop {
+        display: none;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #e3e3e3;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table, .table tbody .table tr, .table td {
+        display: inline-block;
+        width: 100%;
+    }
+
+    .table td {
+        align-content: center;
+    }
+
+    .corpoTabela {
+        width: 100%;
+    }
+
+    .table {
+        border-collapse: separate; 
+        border-spacing: 0 10px;
+    }
+
+    .table tr:last-child {
+        border-spacing: 0px 0px;
+    }
+
+    .negritoMobile {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+}
