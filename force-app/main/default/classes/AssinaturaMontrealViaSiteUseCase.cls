@@ -270,8 +270,10 @@
     }
 
     global class DadosProduto {
+        public String idPriceBook;
         public String idProduto;
         public Integer quantidadeDiarias;
+        public Boolean fidelizacaoCliente;
         public String idCupom;
     }
 
