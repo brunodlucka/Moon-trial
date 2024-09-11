@@ -155,11 +155,15 @@ public abstract class GerarPedidoReservaSAPAbstract {
             }
         }
 
+        Date checkIn = resgate.Check_in__c.date();
+        Date checkOut = resgate.Check_out__c.date();
+        Integer totalNoites = checkIn.daysBetween(checkOut);
+
         PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
         List<PedidoSAPCallout.ItemPedido> itens = new List<PedidoSAPCallout.ItemPedido>();        
-        //pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
-        pedido.CardCode = 'AH-38243'; // informando um CardCode valido no SAP DEV....
-        pedido.Comments = 'Reserva Omnibees de ' + totalDiariasUtilizadas + ' diárias';
+        pedido.CardCode = resgate.Administracao_Hotelaria__r.Name; 
+        //pedido.CardCode = 'AH-38243'; // informando um CardCode valido no SAP DEV....
+        pedido.Comments = 'Reserva Omnibees de ' + totalNoites + ' diárias';
         pedido.DocDueDate = String.valueOf(resgate.Check_out__c); 
         pedido.DocDate = String.valueOf(Datetime.now()); 
         pedido.NumAtCard = 'Texto livre - Omnibees número = ' + resgate.Numero_da_reserva__c + '. Resgate número = ' + resgate.Name;
