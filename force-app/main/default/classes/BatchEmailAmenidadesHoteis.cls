@@ -131,6 +131,7 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
                 amenidade.Codigo__c = Integer.valueOf(comodidadeDoHotelOmnibees.Code);
                 amenidade.Name = comodidadeDoHotelOmnibees.HotelAmenity;
                 amenidade.RecordTypeId = AmenidadeTipoDeRegistro.HOTEL;
+                amenidade.CodigoTipo__c = amenidade.Codigo__c + 'Hotel';
                 this.amenidades.add(amenidade);
             }
         }
@@ -152,6 +153,7 @@ public without sharing class BatchEmailAmenidadesHoteis implements Database.Batc
                             amenidade.Codigo__c = Integer.valueOf(comodidadeDoQuartoOmnibees.Code);
                             amenidade.Name = comodidadeDoQuartoOmnibees.RoomAmenity;
                             amenidade.RecordTypeId = AmenidadeTipoDeRegistro.QUARTO;
+                            amenidade.CodigoTipo__c = amenidade.Codigo__c + 'Quarto';
                             this.amenidades.add(amenidade);
                         }
                     }

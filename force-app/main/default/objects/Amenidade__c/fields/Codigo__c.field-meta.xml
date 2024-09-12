@@ -10,5 +10,5 @@
     <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Number</type>
-    <unique>true</unique>
+    <unique>false</unique>
 </CustomField>
