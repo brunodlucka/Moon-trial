@@ -340,7 +340,7 @@ public class FaturaVindiCallout extends BaseCallOut {
     }
 
     public class Discount {
-        public Integer id { get; set; }
+        public String id { get; set; }
         public String discount_type { get; set; }
         // public object percentage { get; set; }
         public string amount { get; set; }
