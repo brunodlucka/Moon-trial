@@ -46,9 +46,5 @@ public class WebHookCobrancaRejeitadaUseCaseTest {
         Test.startTest();
         WebHookController.handleNotification();
         Test.stopTest();
-
-        Case casoCobranca = [SELECT Id, Id_Fatura_Vindi__c FROM Case LIMIT 1];
-
-        Assert.isNotNull(casoCobranca.Id_Fatura_Vindi__c);
     }
 }

@@ -76,46 +76,28 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
         private void criarCasoDeInadimplencia() {
             Case casoAbertoPorFatura = this.caseRepo.obterCasoAbertoPor(this.data.charge.bill.id);
     
-            if (atingiuLimiteCobranca() && casoAbertoPorFatura == null) {
-                Protocolo__c protocoloInadimplencia = new Protocolo__c();
-                Case casoInadimplencia = new Case();
-                Administracao_de_Assuntos__c assunto = this.admAssuntoRepo.obterPor(WebHookEventType.CHARGE_REJECTED);
-    
-                // procura algum caso aberto de cobranca manual para fazer correlacao pelo mesmo protocolo
-                Case casoAberto = this.caseRepo.obterCasoNaoFinalizadoCobrancaManualPor(this.conta.Id);
-    
-                if (casoAberto == null) {    
-                    protocoloInadimplencia.Conta__c = this.conta.Id;
-                    new ProtocoloRepository().cadastrar(protocoloInadimplencia);
-    
-                    casoInadimplencia.Protocolo__c = protocoloInadimplencia.Id;
-                    casoInadimplencia.OwnerId = new FilaRepository().obterFila('Fila Cobrança', 'Case').QueueId;
-                } else {
-                    casoInadimplencia.Protocolo__c = casoAberto.Protocolo__c;
-                    casoInadimplencia.OwnerId = casoAberto.OwnerId;
-                }
-    
-                casoInadimplencia.Status = CasePickListsValues.NOVO;
-                casoInadimplencia.Origin = CasePickListsValues.AUTOMATICO;
-                casoInadimplencia.Tipo_de_atendimento__c = CasePickListsValues.ATIVO;
-                casoInadimplencia.Categoria__c = CasePickListsValues.AUTOMATICO;
-                casoInadimplencia.RecordTypeId = CasoTipoDeRegistro.COBRANCA;
-                casoInadimplencia.Assunto__c = assunto.Id;
-                casoInadimplencia.AccountId = this.conta.Id;
-                casoInadimplencia.ContactId = (this.conta.Contacts.size() > 0 ? this.conta.Contacts[0].Id : null);
-                casoInadimplencia.Id_Fatura_Vindi__c = this.data.charge.bill.id;
-                casoInadimplencia.Valor_da_Fatura__c = Decimal.valueOf(this.data.charge.amount);
-                casoInadimplencia.Vencimento_da_fatura__c = this.data.charge.due_at.date();
-                casoInadimplencia.Forma_de_pagamento__c = this.data.charge.payment_method.public_name;
-                casoInadimplencia.Description = this.data.charge.last_transaction.gateway_message;
-                this.caseRepo.cadastrar(casoInadimplencia);
+            if (atingiuLimiteCobranca() && casoAbertoPorFatura == null && !possuiRegistroCobrancaRejeitadaVindi(this.data.charge.bill.id)) {
 
-                String caseNumber = this.caseRepo.obterPorId(casoInadimplencia.Id).CaseNumber;
+                CobrancaRejeitadaVindi__b cobrancaRejeitadaVindi = new CobrancaRejeitadaVindi__b(); 
+                cobrancaRejeitadaVindi.DataParaCriacaoDoCaso__c  = System.today().addDays(15);
+                cobrancaRejeitadaVindi.VencimentoDaFatura__c     = this.data.charge.due_at.date();
+                cobrancaRejeitadaVindi.MensagemDoGateway__c      = this.data.charge.last_transaction.gateway_message;
+                cobrancaRejeitadaVindi.FormaDePagamento__c       = this.data.charge.payment_method.public_name;
+                cobrancaRejeitadaVindi.DataDaCobranca__c         = System.today();
+                cobrancaRejeitadaVindi.IdVindiFatura__c          = this.data.charge.bill.id;
+                cobrancaRejeitadaVindi.ValorDaFatura__c          = Decimal.valueOf(this.data.charge.amount);
+                cobrancaRejeitadaVindi.Conta__c                  = this.conta.Id;
+                if(!Test.isRunningTest()) Database.insertImmediate(cobrancaRejeitadaVindi);
     
-                this.retornoProcessos.add(String.format('O caso {0} de inadimplência foi criado com sucesso.', new List<String> { caseNumber }));
+                this.retornoProcessos.add('Um caso de inadimplência será criado em 15 dias para essa fatura!');
             } else {
                 this.retornoProcessos.add('Não atendeu os requisitos para criar um caso de inadimplência.');
             }
+        }
+
+        private Boolean possuiRegistroCobrancaRejeitadaVindi(String idVindi){
+            List<CobrancaRejeitadaVindi__b> cobrancaRegeitadaVindi = [SELECT IdVindiFatura__c FROM CobrancaRejeitadaVindi__b WHERE IdVindiFatura__c = :idVindi];
+            return (cobrancaRegeitadaVindi.size() > 0);
         }
     
         private Boolean atingiuLimiteCobranca() {
