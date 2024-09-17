@@ -44,8 +44,8 @@ public class WebHookCobrancaRejeitadaUseCase implements IWebHookActionUseCase {
             
             if (this.conta != null) {
                 try {
-                    pendenciarOportunidade();
                     criarCasoDeInadimplencia();
+                    pendenciarOportunidade();
                     this.log.add(LogTipo.WEBHOOK_COBRANCA_REJEITADA, JSON.serialize(this.data), String.join(this.retornoProcessos, ' '));
                 } catch (Exception ex) {
                     System.debug('Exception WebHookCobrancaRejeitadaUseCase >>> ' + 'Message: ' + ex.getMessage() + ' -> Stack: ' + ex.getStackTraceString());
