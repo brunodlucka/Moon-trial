@@ -1,60 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>AssetRepository</members>
-		<members>AssetRepositoryTest</members>
-		<members>BatchParcelaComplementoSAP</members>
-		<members>BatchParcelaComplementoSAPTest</members>
-		<members>CartaDeCreditoFactory</members>
-		<members>CartaDeCreditoFactoryTest</members>
-		<members>CartaDeCreditoRepository</members>
-		<members>CartaDeCreditoRepositoryTest</members>
-		<members>ComplementoReservaAsyncEventHandlerTest</members>
-		<members>ComplementoSAPController</members>
-		<members>ComplementoSAPControllerTest</members>
-		<members>CriarCartaDeCreditoSAPUseCase</members>
-		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
-		<members>CriarComplementoVindiUseCase</members>
-		<members>CriarComplementoVindiUseCaseTest</members>
-		<members>CriarPedidoReservaSAPScheduler</members>
-		<members>CriarPedidoReservaSAPSchedulerTest</members>
-		<members>GerarParcelaComplementoSAPUseCase</members>
-		<members>GerarParcelaComplementoSAPUseCaseTest</members>
-		<members>GerarPedidoReservaSAPAbstract</members>
-		<members>GerarPedidoReservaSAPUseCase</members>
-		<members>GerarPedidoReservaSAPUseCaseTest</members>
-		<members>MarcarReservaOmnibeesUseCase</members>
-		<members>MarcarReservaOmnibeesUseCaseTest</members>
-		<members>PedidoSAPCallout</members>
-		<members>PedidoSAPCalloutTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
-		<members>TestUtils</members>
-		<members>TipoDocumentoSAPPickListValues</members>
-		<members>TipoDocumentoSAPPickListValuesTest</members>
+		<members>BatchCobrancaRejeitadaVindi</members>
+		<members>BatchCobrancaRejeitadaVindiTest</members>
+		<members>CobrancaRejeitadaVindiUseCase</members>
+		<members>ContactRepository</members>
+		<members>ContactRepositoryTest</members>
+		<members>WebHookCobrancaRejeitadaUseCase</members>
+		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
+		<members>WebHookFaturaCanceladaUseCase</members>
+		<members>WebHookFaturaCanceladaUseCaseTest</members>
+		<members>WebHookFaturaPagaUseCase</members>
+		<members>WebHookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ComplementoReservaAsyncEventHandler</members>
-		<name>ApexTrigger</name>
-	</types>
-	<types>
-		<members>ComplementoReservaAsync__e.ResgateId__c</members>
-		<members>ComplementoSAP__b.DocEntry__c</members>
-		<members>ComplementoSAP__b.DocNum__c</members>
-		<members>ComplementoSAP__b.Resgate__c</members>
-		<members>ComplementoSAP__b.TipoDocumento__c</members>
-		<members>ComplementoSAP__b.TransNum__c</members>
+		<members>CobrancaRejeitadaVindi__b.Conta__c</members>
+		<members>CobrancaRejeitadaVindi__b.DataDaCobranca__c</members>
+		<members>CobrancaRejeitadaVindi__b.DataParaCriacaoDoCaso__c</members>
+		<members>CobrancaRejeitadaVindi__b.FormaDePagamento__c</members>
+		<members>CobrancaRejeitadaVindi__b.IdVindiFatura__c</members>
+		<members>CobrancaRejeitadaVindi__b.MensagemDoGateway__c</members>
+		<members>CobrancaRejeitadaVindi__b.ValorDaFatura__c</members>
+		<members>CobrancaRejeitadaVindi__b.VencimentoDaFatura__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>ComplementoReservaAsync__e</members>
-		<members>ComplementoSAP__b</members>
+		<members>CobrancaRejeitadaVindi__b</members>
 		<name>CustomObject</name>
-	</types>
-	<types>
-		<members>tabelaComplementoSAP</members>
-		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

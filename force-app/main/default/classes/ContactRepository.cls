@@ -41,6 +41,19 @@ public class ContactRepository extends AbstractRepository {
 
         return null;
     }
+
+    public Map<String, Contact> obterMapPorIdsConta(Set<Id> contasIds) {
+
+        Map<String, Contact> contactMap = new Map<String, Contact>();
+        List<Contact> contactList = [SELECT AccountId, Id FROM Contact WHERE AccountId IN :contasIds AND Principal__c = true];
+
+        for(Contact contact : contactList){
+            contactMap.put(contact.AccountId, contact);
+        }
+
+        if(contactMap.size() > 0) return contactMap;
+        return null;
+    }
     
     public Contact obterPor(String cpf) {
         List<Contact> contatos = [SELECT Id,
