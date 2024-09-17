@@ -117,4 +117,21 @@ public class CriarCartaDeCreditoSAPCalloutTest {
         System.assertEquals(336326, resposta.obterDocEntry());
         System.assertEquals(4860660, resposta.obterTransNum());
     }
+
+    @IsTest
+    public static void deveCriarCreditNotesPassandoBodyTest() {
+        inserirParametrosDeRequisicao();
+        mockarRequisicoes();
+
+        Log log = new Log();
+        CriarCartaDeCreditoSAPCallout criarCartaDeCreditoSAPCallout = new CriarCartaDeCreditoSAPCallout(log);
+
+        Test.startTest();
+        CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao request = new CriarCartaDeCreditoSAPCallout.CorpoDaRequisicao();
+        CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface resposta = criarCartaDeCreditoSAPCallout.criarCreditNotes(request);
+        Test.stopTest();
+        
+        System.assertEquals(336326, resposta.obterDocEntry());
+        System.assertEquals(4860660, resposta.obterTransNum());
+    }
 }

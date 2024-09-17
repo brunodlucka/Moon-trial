@@ -3,9 +3,9 @@
  * Autor: Leonardo Barão
  * Data: 23/08/2024
  */
-public class ResgateCanceladoRepository extends AbstractRepository {
-    
+public class ResgateCanceladoRepository extends AbstractRepository {   
     public List<ResgateCancelado__b> retornaRegistrosResgateCancelado(Id resgateId) {
-        return [SELECT Resgate__c, Ativo__c FROM ResgateCancelado__b WHERE Resgate__c =: resgateId];
+        return [SELECT Resgate__c, Assinatura__c, QuantidadeDiarias__c, ValorResgate__c
+                 FROM ResgateCancelado__b WHERE Resgate__c =: resgateId];
     }
 }

@@ -12,16 +12,16 @@ public class WebHookFaturaPagaUseCaseTest {
         request.TimeOut__c = 20000;
         requests.add(request);
 
-        Request_Parameters__c requestObterToken = new Request_Parameters__c ();
-        requestObterToken.Name = 'ObterTokenOrgSF';
-        requestObterToken.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
-        requestObterToken.Method__c = 'POST';
-        requestObterToken.TimeOut__c = 20000;
-        requestObterToken.Client_ID__c = 'id';
-        requestObterToken.Client_Secret__c = 'secret';
-        requestObterToken.Username__c = 'username';
-        requestObterToken.Password__c = 'password';
-        requests.add(requestObterToken);
+        request = new Request_Parameters__c ();
+        request.Name = 'ObterTokenOrgSF';
+        request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
+        request.Method__c = 'POST';
+        request.TimeOut__c = 20000;
+        request.Client_ID__c = 'id';
+        request.Client_Secret__c = 'secret';
+        request.Username__c = 'username';
+        request.Password__c = 'password';
+        requests.add(request);
 
         insert requests;
 
@@ -47,6 +47,14 @@ public class WebHookFaturaPagaUseCaseTest {
         insert opp;
         
         TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
+
+        Product2 produtoComplemento = TestUtils.criarProdutoComplemento();
+        produtoComplemento.IdVindi__c = '172750';
+        insert produtoComplemento;
+
+        Resgate__c resgate = new Resgate__c();
+        resgate.IdVindiComplemento__c = '1257960';
+        insert resgate;
     }
 
     @isTest

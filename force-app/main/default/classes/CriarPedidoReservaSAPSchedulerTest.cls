@@ -104,7 +104,7 @@ public class CriarPedidoReservaSAPSchedulerTest {
         @isTest
     static void criarPedidoAgendadoTest() {
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiroResgateEncontrado();
+        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         List<Resgate__c> resgates = new List<Resgate__c>();
         resgates.add(resgate);
 

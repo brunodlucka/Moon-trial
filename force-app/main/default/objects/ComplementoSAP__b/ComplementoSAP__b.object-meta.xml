@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>02/09/2024 - Leonardo Barão
+
+Big Object criado para armazenar todos os IDs de documentos transacionais integrados com o SAP, referente ao complemento de reserva. [8086]</description>
+    <label>Complemento SAP</label>
+    <pluralLabel>Complementos SAP</pluralLabel>
+</CustomObject>

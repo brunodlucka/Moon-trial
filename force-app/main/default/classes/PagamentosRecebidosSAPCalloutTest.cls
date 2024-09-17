@@ -68,7 +68,7 @@ public class PagamentosRecebidosSAPCalloutTest {
         desconto.paymentInvoices = new List<PagamentosRecebidosSAPCallout.PaymentInvoices>{paymentInvoices};
 
         Test.startTest();
-        PagamentosRecebidosSAPCallout.Desconto descontoCriado = descontoSAPCallout.criarDescontoRetencao(desconto);
+        PagamentosRecebidosSAPCallout.Desconto descontoCriado = descontoSAPCallout.registrarPagamentoRecebido(desconto);
         Test.stopTest();
 
 

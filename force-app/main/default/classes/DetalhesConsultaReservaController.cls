@@ -31,9 +31,14 @@ public without sharing class DetalhesConsultaReservaController {
             System.debug('outPut EDU ' + outPut.quartosSelecionados);
 
             if (resgate.Status__c == ResgatePickListsValues.CANCELADO) {
-                List<ResgateCancelado__b> resultQuery = new ResgateCanceladoRepository().retornaRegistrosResgateCancelado(resgate.Id);
-                outPut.qtdDiariasResgateCancelado = resultQuery.size();
                 outPut.valorCreditoComplemento = resgate.CartaDeCredito__r?.Valor_inicial__c ?? 0;
+
+                List<ResgateCancelado__b> resultQuery = new ResgateCanceladoRepository().retornaRegistrosResgateCancelado(resgate.Id);
+                outPut.qtdDiariasResgateCancelado = 0;
+                
+                for (ResgateCancelado__b itemCancel : resultQuery) {
+                    outPut.qtdDiariasResgateCancelado += itemCancel.QuantidadeDiarias__c.intValue();
+                }
             }
 
             return outPut;
