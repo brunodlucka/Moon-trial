@@ -392,4 +392,21 @@ public class ResgateRepository extends AbstractRepository {
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Id NOT IN (SELECT Resgate__c FROM ComplementoSAP__b)];
     }
+
+    public List<Resgate__c> obterResgatePeloIdVindiComplemento(String idVindiComplemento) {
+        return [SELECT Id, 
+                        Conta__c, 
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_Assinatura_Vindi__c,
+                        CreatedDate, 
+                        Check_in__c,
+                        Check_out__c,
+                        DataProximoVencimento__c,
+                        Numero_da_reserva__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorComplemento__c
+                FROM Resgate__c
+                WHERE IdVindiComplemento__c =: idVindiComplemento];
+    }
 }

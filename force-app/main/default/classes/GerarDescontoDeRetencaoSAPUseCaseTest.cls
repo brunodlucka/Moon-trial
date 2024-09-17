@@ -92,10 +92,11 @@ public class GerarDescontoDeRetencaoSAPUseCaseTest {
 
         Test.startTest();
         new GerarDescontoDeRetencaoSAPUseCase(assinatura, log, parametros).iniciar();
+        log.salvar();
         Test.stopTest();
          
         List<Log__c> logs = [SELECT Id, Excecao__c, Codigo_Resposta__c FROM Log__c];
         System.debug('logs ' +logs);
-        System.assertEquals(1, logs.size());
+        System.assertEquals(2, logs.size());
     }
 }

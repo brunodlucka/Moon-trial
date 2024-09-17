@@ -1210,6 +1210,7 @@ public without sharing class TestUtils {
                 		SBQQ__RenewalQuantity__c,
                 		CreatedDate,
                 		UnitPrice_SAP__c,
+                        Valor_Total_Bruto_da_Assinatura__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,

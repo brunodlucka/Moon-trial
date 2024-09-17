@@ -28,7 +28,7 @@ public class GerarDescontoDeRetencaoSAPUseCase {
             Account conta = contaRepo.obterPorId(assinatura.SBQQ__Account__c);
             SBQQ__QuoteLine__c linha = quoteLineRepo.obterPorId(assinatura.SBQQ__OriginalQuoteLine__c);
             PagamentosRecebidosSAPCallout.Desconto desconto = new PagamentosRecebidosSAPCallout.Desconto();
-            desconto = this.pagamentosRecebidosSAPCallout.criarDescontoRetencao(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosDescontados, parametros.cycles, linha));
+            desconto = this.pagamentosRecebidosSAPCallout.registrarPagamentoRecebido(montarDescontoDeRetencao(assinatura, conta, parametros.descontoAplicado, parametros.ciclosDescontados, parametros.cycles, linha));
         } catch (Exception ex) {
             new Log().excecao(ex);
         }

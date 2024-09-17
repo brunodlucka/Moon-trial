@@ -15,7 +15,7 @@ public class GerarParcelaComplementoSAPUseCase {
         private final String UM = '1';
         private final String DOC_TYPE = 'I';
         private final String SEQUENCECODE = '-2';
-        private final String USAGE = '22';
+        private final String USAGE = '52';
         private final String COSTING_CODE = '11212200';
 
         Resgate__c resgate;
@@ -68,12 +68,8 @@ public class GerarParcelaComplementoSAPUseCase {
             parcela.DocDueDate = this.resgate.Check_out__c.format('yyyy-MM-dd');        
             parcela.SequenceSerial = this.resgate.Conta__r.Id_Assinatura_Vindi__c;
             parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
-            parcela.NumAtCard = 'Id Vindi Complemento: ' + this.resgate.IdVindiComplemento__c;
+            parcela.NumAtCard = this.resgate.Name;
             parcela.ControlAccount = String.valueOf(produtoComplemento.Control_Account__c);
-    
-            ParcelaSAPCallout.Tax taxExtension = new ParcelaSAPCallout.Tax();
-            taxExtension.MainUsage = USAGE;
-            parcela.TaxExtension = taxExtension;        
     
             ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
             item.ItemCode = produtoComplemento.IdSAP__c;

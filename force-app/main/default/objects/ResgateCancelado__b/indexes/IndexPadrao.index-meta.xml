@@ -9,13 +9,5 @@
         <name>Assinatura__c</name>
         <sortDirection>ASC</sortDirection>
     </fields>
-    <fields>
-        <name>Ativo__c</name>
-        <sortDirection>ASC</sortDirection>
-    </fields>
-    <fields>
-        <name>Produto__c</name>
-        <sortDirection>ASC</sortDirection>
-    </fields>
-    <label>Index padrão</label>
+    <label>IndexPadrao</label>
 </Index>

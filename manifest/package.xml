@@ -1,33 +1,86 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCobrancaRejeitadaVindi</members>
-		<members>BatchCobrancaRejeitadaVindiTest</members>
-		<members>CobrancaRejeitadaVindiUseCase</members>
-		<members>ContactRepository</members>
-		<members>ContactRepositoryTest</members>
-		<members>WebHookCobrancaRejeitadaUseCase</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
+		<members>AssetRepository</members>
+		<members>AssetRepositoryTest</members>
+		<members>BatchParcelaComplementoSAP</members>
+		<members>BatchParcelaComplementoSAPTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>CartaCreditoComplementoSAPUseCase</members>
+		<members>CartaCreditoComplementoSAPUseCaseTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoRepository</members>
+		<members>CartaDeCreditoRepositoryTest</members>
+		<members>CartaDeCreditoTriggerHandler</members>
+		<members>CartaDeCreditoTriggerHandlerTest</members>
+		<members>ComplementoPagoSAPUseCase</members>
+		<members>ComplementoPagoSAPUseCaseTest</members>
+		<members>ComplementoReservaAsyncEventHandlerTest</members>
+		<members>ComplementoSAPController</members>
+		<members>ComplementoSAPControllerTest</members>
+		<members>CriarCartaDeCreditoSAPCallout</members>
+		<members>CriarCartaDeCreditoSAPCalloutTest</members>
+		<members>CriarCartaDeCreditoSAPUseCase</members>
+		<members>CriarCartaDeCreditoSAPUseCaseTest</members>
+		<members>CriarComplementoVindiUseCase</members>
+		<members>CriarComplementoVindiUseCaseTest</members>
+		<members>CriarPedidoReservaSAPScheduler</members>
+		<members>CriarPedidoReservaSAPSchedulerTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>GerarDescontoDeRetencaoSAPUseCase</members>
+		<members>GerarDescontoDeRetencaoSAPUseCaseTest</members>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>GerarPedidoReservaSAPAbstract</members>
+		<members>GerarPedidoReservaSAPUseCase</members>
+		<members>GerarPedidoReservaSAPUseCaseTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>PagamentosRecebidosSAPCallout</members>
+		<members>PagamentosRecebidosSAPCalloutTest</members>
+		<members>PedidoSAPCallout</members>
+		<members>PedidoSAPCalloutTest</members>
+		<members>ResgateCanceladoRepository</members>
+		<members>ResgateCanceladoRepositoryTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>TestUtils</members>
+		<members>TipoDocumentoSAPPickListValues</members>
+		<members>TipoDocumentoSAPPickListValuesTest</members>
 		<members>WebHookFaturaPagaUseCase</members>
 		<members>WebHookFaturaPagaUseCaseTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CobrancaRejeitadaVindi__b.Conta__c</members>
-		<members>CobrancaRejeitadaVindi__b.DataDaCobranca__c</members>
-		<members>CobrancaRejeitadaVindi__b.DataParaCriacaoDoCaso__c</members>
-		<members>CobrancaRejeitadaVindi__b.FormaDePagamento__c</members>
-		<members>CobrancaRejeitadaVindi__b.IdVindiFatura__c</members>
-		<members>CobrancaRejeitadaVindi__b.MensagemDoGateway__c</members>
-		<members>CobrancaRejeitadaVindi__b.ValorDaFatura__c</members>
-		<members>CobrancaRejeitadaVindi__b.VencimentoDaFatura__c</members>
+		<members>ComplementoReservaAsyncEventHandler</members>
+		<name>ApexTrigger</name>
+	</types>
+	<types>
+		<members>ComplementoReservaAsync__e.ResgateId__c</members>
+		<members>ComplementoSAP__b.DocEntry__c</members>
+		<members>ComplementoSAP__b.DocNum__c</members>
+		<members>ComplementoSAP__b.Resgate__c</members>
+		<members>ComplementoSAP__b.TipoDocumento__c</members>
+		<members>ComplementoSAP__b.TransNum__c</members>
+		<members>ResgateCancelado__b.Assinatura__c</members>
+		<members>ResgateCancelado__b.QuantidadeDiarias__c</members>
+		<members>ResgateCancelado__b.Resgate__c</members>
+		<members>ResgateCancelado__b.ValorResgate__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>CobrancaRejeitadaVindi__b</members>
+		<members>ComplementoReservaAsync__e</members>
+		<members>ComplementoSAP__b</members>
+		<members>ResgateCancelado__b</members>
 		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>tabelaComplementoSAP</members>
+		<members>telaDeResgateDiarias</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

@@ -21,8 +21,7 @@ public class CriarCartaDeCreditoSAPUseCase {
             CartaDeCreditoPickListsValues.REDUCAO_DIARIAS,
             CartaDeCreditoPickListsValues.DOWNGRADE_PLANO,
             CartaDeCreditoPickListsValues.UPGRADE_PLANO,
-            CartaDeCreditoPickListsValues.CANCELAMENTO,
-            CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA
+            CartaDeCreditoPickListsValues.CANCELAMENTO
         };
 
         List<Carta_de_Credito__c> cartasDeCreditoFiltradas = new List<Carta_de_Credito__c>();
@@ -94,37 +93,32 @@ public class CriarCartaDeCreditoSAPUseCase {
 
                 CriarCartaDeCredito cartaDeCreditoPrincipal = cartaDeCreditoFactory.criarPrincipal();
                 CriarCartaDeCredito cartaDeCreditoSecundaria = cartaDeCreditoFactory.criarSecundaria();
-
-                if (cartaDeCreditoPrincipal != null) {
-                    CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoPrincipal = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoPrincipal);
-                    Boolean integrouCartaDeCreditoPrincipalComSucesso = respostaDeCartaDeCreditoPrincipal != null;
-
-                    if (integrouCartaDeCreditoPrincipalComSucesso) {
-                        reconciliarCartaPrincipalSAP(
-                            cartaDeCreditoPrincipal,
-                            respostaDeCartaDeCreditoPrincipal.obterDocEntry(), 
-                            respostaDeCartaDeCreditoPrincipal.obterTransNum()
-                        );
-    
-                        cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
-                        cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
-                        cartaDeCredito.definirCriadoNoSAP(true);
-                    }
-                }
-
-                if (cartaDeCreditoSecundaria != null) {
-                    CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria, 22);
-                    Boolean integrouCartaDeCreditoSecundariaComSucesso = respostaDeCartaDeCreditoSecundaria != null;
-
-                    if (integrouCartaDeCreditoSecundariaComSucesso) {
-                        reconciliarCartaSecundariaSAP(
-                            cartaDeCreditoSecundaria,
-                            respostaDeCartaDeCreditoSecundaria.obterDocEntry(), 
-                            respostaDeCartaDeCreditoSecundaria.obterTransNum()
-                        );
-                    }
-                }
                 
+                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoPrincipal = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoPrincipal);
+                CriarCartaDeCreditoSAPCallout.CorpoDaRespostaInterface respostaDeCartaDeCreditoSecundaria = criarCataDeCreditoSAPCallout.criar(cartaDeCreditoSecundaria, 22);
+
+                Boolean integrouCartaDeCreditoPrincipalComSucesso = respostaDeCartaDeCreditoPrincipal != null;
+                Boolean integrouCartaDeCreditoSecundariaComSucesso = respostaDeCartaDeCreditoSecundaria != null;
+
+                if (integrouCartaDeCreditoPrincipalComSucesso) {
+                    reconciliarCartaPrincipalSAP(
+                        cartaDeCreditoPrincipal,
+                        respostaDeCartaDeCreditoPrincipal.obterDocEntry(), 
+                        respostaDeCartaDeCreditoPrincipal.obterTransNum()
+                    );
+
+                    cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
+                    cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
+                }
+
+                if (integrouCartaDeCreditoSecundariaComSucesso) {
+                    reconciliarCartaSecundariaSAP(
+                        cartaDeCreditoSecundaria,
+                        respostaDeCartaDeCreditoSecundaria.obterDocEntry(), 
+                        respostaDeCartaDeCreditoSecundaria.obterTransNum()
+                    );
+                }
+
                 repositorioDeCartaDeCredito.atualizar(cartaDeCredito.obterCartaDeCredito());
 
                 log.setCasoId(cartaDeCredito.obterIdDoCaso());
@@ -178,10 +172,6 @@ public class CriarCartaDeCreditoSAPUseCase {
             return this.cartaDeCredito.obterOrigem() == CartaDeCreditoPickListsValues.CANCELAMENTO;
         }
 
-        private Boolean isComplementoReserva() {
-            return this.cartaDeCredito.obterOrigem() == CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA;
-        }
-
         public CriarCartaDeCredito criarPrincipal() {
             CriarCartaDeCredito criarCartaDeCreditoReturn;
 
@@ -193,9 +183,6 @@ public class CriarCartaDeCreditoSAPUseCase {
             }
             else if (isCancelamento()) {
                 criarCartaDeCreditoReturn = new CriarCartaDeCreditoCancelamentoPrincipal(this.cartaDeCredito);
-            }
-            else if (isComplementoReserva()) {
-                criarCartaDeCreditoReturn = new CriarCartaDeCreditoComplementoPrincipal(this.cartaDeCredito);
             }
 
             return criarCartaDeCreditoReturn;
@@ -220,18 +207,9 @@ public class CriarCartaDeCreditoSAPUseCase {
 
     public class CartaDeCreditoWrapper {
         private Carta_de_Credito__c cartaDeCredito;
-        private ComplementoSAP__b parcelaComplementoReserva;
 
         public CartaDeCreditoWrapper (Carta_de_Credito__c cartaDeCredito) {
             this.cartaDeCredito = cartaDeCredito;
-
-            // recupera a parcela relacionada ao complemento da reserva
-            if (this.cartaDeCredito.Origem__c == CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA) {
-                Resgate__c resgateRelacionado = [SELECT Id FROM Resgate__c WHERE CartaDeCredito__c =: this.cartaDeCredito.Id LIMIT 1];
-                List<ComplementoSAP__b> resultComplementoDocs = [SELECT Id, DocEntry__c, DocNum__c, TransNum__c FROM ComplementoSAP__b WHERE Resgate__c =: resgateRelacionado.Id 
-                                                                AND TipoDocumento__c =: TipoDocumentoSAPPickListValues.PARCELA];
-                if (!resultComplementoDocs.isEmpty()) this.parcelaComplementoReserva = resultComplementoDocs[0];
-            }
         }
 
         public void definirDocEntrySAP (Integer docEntrySAP) {
@@ -240,14 +218,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         
         public void definirTransNumSAP (Integer transNum) {
             cartaDeCredito.TransNum_SAP__c = String.valueOf(transNum);
-        }
-
-        public void definirCriadoNoSAP (Boolean criadoNOSAP) {
-            cartaDeCredito.Criado_No_SAP__c = criadoNOSAP;
-        }
-
-        public ComplementoSAP__b obterParcelaComplemento() {
-            return this.parcelaComplementoReserva;
         }
 
         public String obterIdDoSAP () {
@@ -506,25 +476,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         }
     }
 
-    public class CriarCartaDeCreditoComplementoPrincipal extends CriarCartaDeCredito {
-
-        public CriarCartaDeCreditoComplementoPrincipal (CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        protected override String obterModeloDeTextoLivre () {
-            return 'Carta de crédito do cliente - Complemento de reserva {0}.';
-        }
-
-        public override Decimal obterPrecoUnitario () {
-            return cartaDeCredito.obterValorInicial();
-        }
-
-        public override ReconciliarCartaDeCredito obterReconciliacao() {
-            return new ReconciliarCartaDeCreditoComplementoReserva(this.cartaDeCredito);
-        }
-    }
-
 
     //Classes de Reconciliação
 
@@ -710,31 +661,6 @@ public class CriarCartaDeCreditoSAPUseCase {
 
         public override Decimal getReconcileAmount() {
            return cartaDeCredito.obterPrecoAbatidoDaAssinaturaCancelada();
-        }
-
-        public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {
-            callout.criar(this);
-        }
-    }
-
-    public class ReconciliarCartaDeCreditoComplementoReserva extends ReconciliarCartaDeCredito {
-
-        public ReconciliarCartaDeCreditoComplementoReserva(CartaDeCreditoWrapper cartaDeCredito) {
-            this.cartaDeCredito = cartaDeCredito;
-        }
-
-        public override Integer getSrcObjAbsParcelaUnica() {
-            String docEntry = this.cartaDeCredito?.parcelaComplementoReserva?.DocEntry__c;
-            return String.isNotEmpty(docEntry) ? Integer.valueOf(docEntry) : null;
-        }
-
-        public override Integer getTransIdParcelaUnica() {
-            String transNum = this.cartaDeCredito?.parcelaComplementoReserva?.TransNum__c;
-            return String.isNotEmpty(transNum) ? Integer.valueOf(transNum) : null;
-        }
-
-        public override Decimal getReconcileAmount() {
-           return cartaDeCredito.obterValorInicial();
         }
 
         public override void integrar(ReconciliacaoSAPCallOut.CalloutInterface callout) {

@@ -88,8 +88,9 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     get renderizaComplemento() {
-        return this.assinaturasAtivasDTO && this.assinaturasAtivasDTO.dtProximoVencimento && this.assinaturasAtivasDTO.qtdNoites &&
-                this.totalDiariasSelecionadas >= this.assinaturasAtivasDTO.qtdNoites && !this.valorSuficienteReserva && !this.valorComplementoMenorQueTarget;
+        return this.assinaturasAtivasDTO && this.assinaturasAtivasDTO.dtProximoVencimento && this.assinaturasAtivasDTO.qtdNoites && this.quantidadeQuartos &&
+                this.totalDiariasSelecionadas >= (this.assinaturasAtivasDTO.qtdNoites * this.quantidadeQuartos) &&
+                !this.valorSuficienteReserva && !this.valorComplementoMenorQueTarget;
     }
     
     get podeAvancarParaProximaEtapa() {
