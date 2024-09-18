@@ -16,4 +16,11 @@ export default class BotaoExtratoFinanceiroComunidade extends LightningElement {
     handleClose() {
         this.showModal = false;
     }
+
+    handleFilhoEvento(event) {
+        const mensagemDoFilho = event.detail.mensagem;
+        console.log('Mensagem recebida do filho:', mensagemDoFilho);
+
+        this.showModal = false;
+    }
 }

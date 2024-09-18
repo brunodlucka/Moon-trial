@@ -19,12 +19,6 @@ public class ExtratoFinanceiroPdfController {
         this.dataInicio = String.isNotEmpty(strDataInicio) ? Date.valueOf(strDataInicio) : null;
         this.dataFim = String.isNotEmpty(strDataFim) ? Date.valueOf(strDataFim) : null;
 
-        System.debug('PDF CONTROLLER contaId --> ' + contaId);
-        System.debug('PDF CONTROLLER nome --> ' + nome);
-        System.debug('PDF CONTROLLER cpf --> ' + cpf);
-        System.debug('PDF CONTROLLER this.dataInicio --> ' + this.dataInicio);
-        System.debug('PDF CONTROLLER this.dataFim --> ' + this.dataFim);
-
         this.log = new Log();
         this.detalhesFatura = new GerenciaFaturaVindiUseCase(this.log).consultaFaturasPaginadasPeloIdDaConta(contaId, this.dataInicio, this.dataFim);
         this.log.setContaId(contaId);

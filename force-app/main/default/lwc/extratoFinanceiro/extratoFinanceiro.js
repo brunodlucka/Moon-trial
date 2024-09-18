@@ -53,7 +53,9 @@ export default class ExtratoFinanceiro extends LightningElement {
 
     renderedCallback() {
 
-        this.comunidade = !this.isCommunity();
+        this.comunidade = this.isCommunity();
+
+        console.log('this.comunidade --> ' + this.comunidade);
 
         loadScript(this, downloadjs)
         .then(() => {})
@@ -77,6 +79,10 @@ export default class ExtratoFinanceiro extends LightningElement {
         console.log('event.target.name -----> ' + event.target.name);
 
         if (event.target.name == CANCELAR) {
+            const evento = new CustomEvent('fecharmodal', {
+                detail: { mensagem: 'Fechar' }
+            });
+            this.dispatchEvent(evento);
             this.dispatchEvent(new CloseActionScreenEvent());
             return;
         }

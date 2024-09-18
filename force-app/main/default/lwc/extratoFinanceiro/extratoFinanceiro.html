@@ -30,15 +30,14 @@
             </div>
             <div slot="footer">
 
-                <div if:true={comunidade}>
+                <!--<template if:false={comunidade}> -->
                     <lightning-button variant="neutral"
                                     label="Cancelar"
                                     name="cancelar"
                                     onclick={handleClick}
                                     class="slds-float_left">
                     </lightning-button>
-                </div>
-                
+                <!--</template>     -->           
                 <lightning-button variant="brand"
                                 label="Download"
                                 name="download"
