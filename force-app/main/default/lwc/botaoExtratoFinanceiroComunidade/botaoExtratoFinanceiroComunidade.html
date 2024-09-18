@@ -1,0 +1,18 @@
+<template>
+    <lightning-button label="Extrato financeiro - PDF" onclick={handleClick}></lightning-button>
+   <template if:true={showModal}>
+      <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open custom-modal-size">
+         <div class="slds-modal__container">
+            <header class="slds-modal__header">
+               <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Fechar" onclick={handleClose}>
+                  <lightning-icon icon-name="utility:close" alternative-text="Warning!" title="Fechar" style="--sds-c-icon-color-foreground-default: rgb(255, 255, 255);"></lightning-icon>
+               </button>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+               <c-extrato-financeiro record-id={contractId} onfecharmodal={handleFilhoEvento}></c-extrato-financeiro>
+            </div>
+         </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+   </template>
+</template>

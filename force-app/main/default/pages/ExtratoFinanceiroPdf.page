@@ -124,12 +124,6 @@
                                 headerClass="theHead borda" styleClass="tableClass" rowClasses="odd,even">
 
                     <apex:column styleClass="fs-13 centralizar borda"
-                                headerClass="w-12 centralizar fs-15-fw-bold"
-                                headerValue="Parcela" 
-                                value="{!fatura.parcela}">
-                    </apex:column>
-
-                    <apex:column styleClass="fs-13 centralizar borda"
                                 headerClass="w-14 centralizar fs-15-fw-bold"
                                 headerValue="Data de Vencimento"
                                 value="{!fatura.dataVencimento}">
