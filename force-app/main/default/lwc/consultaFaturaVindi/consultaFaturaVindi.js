@@ -81,7 +81,6 @@ export default class ConsultaFaturaVindi extends LightningElement {
                 this.recordId = await obterContratoPaiDaConta({'idConta' : this.accountId});
             }
             this.contractId = this.recordId;
-            console.log('this.contractId ----> ' + this.contractId);
             this.consultarFaturas();
             this.exibirListagemDeFaturas = true;
         }catch(ex){

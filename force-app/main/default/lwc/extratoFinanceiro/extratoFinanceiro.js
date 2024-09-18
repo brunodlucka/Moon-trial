@@ -46,7 +46,6 @@ export default class ExtratoFinanceiro extends LightningElement {
     @wire(CurrentPageReference)
     getStateParameters(currentPageReference) {
         if (currentPageReference) {
-            console.log('currentPageReference.state.recordId --> ' + currentPageReference.state.recordId);
             this.recordId = currentPageReference.state.recordId != null ? currentPageReference.state.recordId : this.recordId;
         }
     }
@@ -54,8 +53,6 @@ export default class ExtratoFinanceiro extends LightningElement {
     renderedCallback() {
 
         this.comunidade = this.isCommunity();
-
-        console.log('this.comunidade --> ' + this.comunidade);
 
         loadScript(this, downloadjs)
         .then(() => {})
@@ -75,8 +72,6 @@ export default class ExtratoFinanceiro extends LightningElement {
     }
 
     handleClick(event) {        
-
-        console.log('event.target.name -----> ' + event.target.name);
 
         if (event.target.name == CANCELAR) {
             const evento = new CustomEvent('fecharmodal', {
@@ -137,10 +132,6 @@ export default class ExtratoFinanceiro extends LightningElement {
 
     gerarExtrato() {
         this.loadSpinner = true;
-        console.log('this.recordId ---> ' + this.recordId);
-
-        console.log('this.dataInicio ---> ' + this.dataInicio);
-        console.log('this.dataFim ---> ' + this.dataFim);
 
         gerarExtrato({recordId : this.recordId, dataInicio : this.dataInicio, dataFim : this.dataFim})
         .then(result => {
