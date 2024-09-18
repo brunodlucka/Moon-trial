@@ -26,6 +26,9 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         List<String> retornoProcessos = new List<String>();
 
         try {
+            CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
+            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
+            
             if (data.bill.period.cycle == 1) {
                 List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
                 if (!opAdesaoOuReativacao.isEmpty()) {
