@@ -1,0 +1,103 @@
+/**
+ * UseCase utilizada para criar parcela no SAP referente ao complemento de reserva. [8086]
+ * Essa UseCase realiza a integração com o SAP e o retorno bem-sucedido é gravado no big object ComplementoSAP__b.
+ * Autor: Leonardo Barão
+ * Data: 02/09/2024
+ */
+public class GerarParcelaComplementoSAPUseCase {
+
+    @future(callout=true) 
+    public static void executarAsync(Id resgateId) {
+        new GerarParcelaComplementoSAP(resgateId).executar();
+    }
+
+    public class GerarParcelaComplementoSAP {
+        private final String UM = '1';
+        private final String DOC_TYPE = 'I';
+        private final String SEQUENCECODE = '-2';
+        private final String USAGE = '52';
+        private final String COSTING_CODE = '11212200';
+
+        Resgate__c resgate;
+        Log log;
+        TokenSAP tokenSAP;
+    
+        ParcelaSAPCallout parcelaSAPCallout;
+        ProductRepository productRepo;
+
+        public GerarParcelaComplementoSAP(Id resgateId) {
+            this.resgate = new ResgateRepository().obterPorId(resgateId);
+            this.log = new Log();
+            this.tokenSAP = new TokenSAP(this.log);
+            this.parcelaSAPCallout = new ParcelaSAPCallout(this.log, this.tokenSAP);
+            this.productRepo = new ProductRepository();
+        }
+
+        public void executar() {
+            try {
+                Boolean precisaCriarParcela = ComplementoSAPController.precisaCriarRegistroComplementoSAP(this.resgate.Id, TipoDocumentoSAPPickListValues.PARCELA);
+                
+                if (precisaCriarParcela) criarParcelaComplementoSAP();
+            } catch (Exception ex) {
+                this.log.excecaoSemSalvar(ex);
+            } finally {
+                this.log.setContaId(this.resgate?.Conta__c);
+                this.log.setResgateId(this.resgate.Id);
+                this.log.salvar();
+            }
+        }
+    
+        private void criarParcelaComplementoSAP() {
+            ParcelaSAPCallout.Parcela parcelaResponse = this.parcelaSAPCallout.criarParcela(montarParcelaComplemento());
+    
+            if (parcelaResponse.criada()) {
+                inserirRetornoParcelaComplementoSAP(parcelaResponse);
+            }
+        }
+    
+        private ParcelaSAPCallout.Parcela montarParcelaComplemento() {
+            String produtoDinamico = this.resgate.QuantidadeParcelasComplemento__c > 0 ? 'COMPLEMENTO_RESERVA' : 'COMPLEMENTO_BONIFICADO';
+            Product2 produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
+            
+            ParcelaSAPCallout.Parcela parcela = new ParcelaSAPCallout.Parcela();
+            parcela.BPL_IDAssignedToInvoice = UM;
+            parcela.DocType = DOC_TYPE;
+            parcela.SequenceCode = SEQUENCECODE;
+            parcela.CardCode = this.resgate.Conta__r.Id_SAP__c;
+            parcela.DocDate = this.resgate.CreatedDate.format('yyyy-MM-dd');
+            parcela.DocDueDate = this.resgate.Check_out__c.format('yyyy-MM-dd');        
+            parcela.SequenceSerial = this.resgate.Conta__r.Id_Assinatura_Vindi__c;
+            parcela.Comments = montarComentario(this.resgate.Numero_da_reserva__c);
+            parcela.NumAtCard = this.resgate.Name;
+            parcela.ControlAccount = String.valueOf(produtoComplemento.Control_Account__c);
+    
+            ParcelaSAPCallout.ItemParcela item = new ParcelaSAPCallout.ItemParcela();
+            item.ItemCode = produtoComplemento.IdSAP__c;
+            item.Usage = USAGE;
+            item.U_TypeId = UM;
+            item.CostingCode = COSTING_CODE;
+            item.Quantity = 1;
+            item.UnitPrice = this.resgate.ValorComplemento__c;
+            
+            parcela.DocumentLines = new List<ParcelaSAPCallout.ItemParcela> { item };
+    
+            return parcela;
+        }
+    
+        private String montarComentario(String numeroReserva) {
+            return String.format('Complemento gerado para reserva {0}', new List<String> { numeroReserva });
+        }
+    
+        private void inserirRetornoParcelaComplementoSAP(ParcelaSAPCallout.Parcela parcela) {
+            ComplementoSAP__b itemDoc = new ComplementoSAP__b(
+                Resgate__c = this.resgate.Id,
+                TipoDocumento__c = TipoDocumentoSAPPickListValues.PARCELA,
+                DocEntry__c = parcela.DocEntry,
+                DocNum__c = parcela.DocNum,
+                TransNum__c = parcela.TransNum
+            );
+            
+            if (!Test.isRunningTest()) Database.insertImmediate(itemDoc);
+        }        
+    }
+}

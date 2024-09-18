@@ -7,7 +7,7 @@ public class PagamentosRecebidosSAPCallout extends BaseCallOut{
         this.token = new TokenSAP(this.log);
     }
     
-    public Desconto criarDescontoRetencao(Desconto desconto) {
+    public Desconto registrarPagamentoRecebido(Desconto desconto) {
         Map<String,String> header = new Map<String,String>();
         header.put('Cookie', this.token.obter());
 

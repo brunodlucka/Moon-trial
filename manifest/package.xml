@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchEmailAmenidadesHoteis</members>
-		<members>BatchEmailAmenidadesHoteisTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Amenidade__c.CodigoTipo__c</members>
-		<members>Amenidade__c.Codigo__c</members>
-		<name>CustomField</name>
+		<members>BotMel</members>
+		<name>Bot</name>
 	</types>
 	<version>60.0</version>
 </Package>

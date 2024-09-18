@@ -5,7 +5,7 @@
     <label>Resgate</label>
     <referenceTo>Resgate__c</referenceTo>
     <relationshipLabel>Resgates cancelados</relationshipLabel>
-    <relationshipName>Resgates_cancelados</relationshipName>
+    <relationshipName>ResgatesCancelados</relationshipName>
     <required>true</required>
     <type>Lookup</type>
 </CustomField>

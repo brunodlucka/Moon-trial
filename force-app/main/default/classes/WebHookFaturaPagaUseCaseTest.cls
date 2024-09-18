@@ -13,7 +13,7 @@ public class WebHookFaturaPagaUseCaseTest {
         requests.add(request);
 
         request = new Request_Parameters__c ();
-        request.Name = 'ObterTokenOrg';
+        request.Name = 'ObterTokenOrgSF';
         request.Endpoint__c = 'https://test.salesforce.com/services/oauth2/token';
         request.Method__c = 'POST';
         request.TimeOut__c = 20000;
@@ -47,6 +47,14 @@ public class WebHookFaturaPagaUseCaseTest {
         insert opp;
         
         TestUtils.criarCotacao(opp, OpportunityPickListsValues.DEBITO_CONTA, true);
+
+        Product2 produtoComplemento = TestUtils.criarProdutoComplemento();
+        produtoComplemento.IdVindi__c = '172750';
+        insert produtoComplemento;
+
+        Resgate__c resgate = new Resgate__c();
+        resgate.IdVindiComplemento__c = '1257960';
+        insert resgate;
     }
 
     @isTest

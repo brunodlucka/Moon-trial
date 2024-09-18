@@ -20,6 +20,9 @@ public class WebHookFaturaCanceladaUseCase implements IWebHookActionUseCase {
             Data data = (Data) Json.deserialize(webhookData.event.data, Data.class);
             casoAberto = this.caseRepo.obterCasoDeCobrancaManualViaIdFatura(data.bill.id);
 
+            CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
+            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
+
             if (casoAberto == null) { 
                 throw new GenericException(String.format('Não foi encontrado nenhum caso aberto de cobrança manual com o Id de fatura {0}', 
                                                         new List<String> { data.bill.id })); 

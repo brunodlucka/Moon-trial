@@ -9,6 +9,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
     AccountRepository accountRepo;
     OpportunityRepository opportunityRepo;
     CaseRepository caseRepo;
+    ResgateRepository resgateRepo;
     GanharOportunidadeCallOut ganharOpCallout;
     Log log;
 
@@ -18,6 +19,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         this.accountRepo = new AccountRepository();
         this.opportunityRepo = new OpportunityRepository();
         this.caseRepo = new CaseRepository();
+        this.resgateRepo = new ResgateRepository();
     }
 
     public void execute(WebHookData webhookData) {
@@ -26,6 +28,9 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         List<String> retornoProcessos = new List<String>();
 
         try {
+            CobrancaRejeitadaVindiUseCase cobrancaRejeitadaUseCase = new CobrancaRejeitadaVindiUseCase();
+            cobrancaRejeitadaUseCase.buscarRegistrosDeCobrancaParaExcluir(data.bill.id);
+            
             if (data.bill.period.cycle == 1) {
                 List<Opportunity> opAdesaoOuReativacao = this.opportunityRepo.buscarOportunidadeParaGanhar(data.bill.subscription.id, data.bill.customer.id);
                 if (!opAdesaoOuReativacao.isEmpty()) {
@@ -39,6 +44,8 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
                     retornoProcessos.add('Não foi encontrada nenhuma oportunidade para ganhar.');
                 }
             }
+
+            registrarPagamentoRecebidoComplemento(data);
 
             Case casoAbertoDeInadimplencia = this.caseRepo.obterCasoDeInadimplenciaViaIdFatura(data.bill.id);
 
@@ -63,6 +70,26 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         }
     }
 
+    private void registrarPagamentoRecebidoComplemento(Data data) {
+        List<ComplementoReservaAsync__e> eventsAsync = new List<ComplementoReservaAsync__e>();
+        Product2 produtoComplemento = new ProductRepository().obterPorProductCode('COMPLEMENTO_RESERVA');
+
+        for (BillItem billItem : data.bill.bill_items) {
+            if (billItem.product.id == produtoComplemento.IdVindi__c) {
+                String idVindiComplemento = billItem.product_item.id;
+                List<Resgate__c> resgates = this.resgateRepo.obterResgatePeloIdVindiComplemento(idVindiComplemento);
+                if (!resgates.isEmpty()) {
+                    ComplementoReservaAsync__e event = new ComplementoReservaAsync__e();
+                    event.ResgateId__c = resgates[0].Id;
+                    event.ValorPagoComplemento__c = Decimal.valueOf(billItem.amount);
+                    eventsAsync.add(event);
+                }
+            }
+        }
+
+        if (!eventsAsync.isEmpty()) { EventBus.publish(eventsAsync); }
+    }
+
     public class Data {
         public Bill bill { get; set; }
     }
@@ -72,6 +99,7 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
         public Subscription subscription { get; set; }
         public Period period { get; set; }
         public Customer customer { get; set; }
+        public List<BillItem> bill_items { get; set; }
     }
 
     public class Period {
@@ -84,5 +112,23 @@ public class WebHookFaturaPagaUseCase implements IWebHookActionUseCase {
 
     public class Customer {
         public String id { get; set; }
+    }
+
+    public class BillItem {
+        public String id { get; set; }
+        public String amount { get; set; }
+        public Product product { get; set; }
+        public ProductItem product_item { get; set; }
+    }
+
+    public class Product {
+        public String id { get; set; }
+        public String name { get; set; }
+        public String code { get; set; }
+    }
+
+    public class ProductItem {
+        public String id { get; set; }
+        public Product product { get; set; }
     }
 }

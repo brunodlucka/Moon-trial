@@ -109,7 +109,6 @@ public class CriarCartaDeCreditoSAPUseCase {
 
                     cartaDeCredito.definirDocEntrySAP(respostaDeCartaDeCreditoPrincipal.obterDocEntry());
                     cartaDeCredito.definirTransNumSAP(respostaDeCartaDeCreditoPrincipal.obterTransNum());
-                    cartaDeCredito.definirCriadoNoSAP(true);
                 }
 
                 if (integrouCartaDeCreditoSecundariaComSucesso) {
@@ -219,10 +218,6 @@ public class CriarCartaDeCreditoSAPUseCase {
         
         public void definirTransNumSAP (Integer transNum) {
             cartaDeCredito.TransNum_SAP__c = String.valueOf(transNum);
-        }
-
-        public void definirCriadoNoSAP (Boolean criadoNOSAP) {
-            cartaDeCredito.Criado_No_SAP__c = criadoNOSAP;
         }
 
         public String obterIdDoSAP () {

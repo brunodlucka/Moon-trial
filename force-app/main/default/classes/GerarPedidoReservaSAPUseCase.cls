@@ -5,24 +5,23 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     public override void executar() {
-        List<Log__c> logsGerados = new List<Log__c>();
+        // Forçar execução de 1 resgate por transação
+        Resgate__c resgate = this.resgates[0];
 
-        for (Resgate__c resgate : this.resgates) {
-            this.log.logs.clear();
-
-            try {
-                gerarPedidosDo(resgate);
-            } catch (Exception ex) {
-                this.log.excecaoSemSalvar(ex);
-            } finally {
-                this.log.setContaId(resgate.Conta__c);
-                this.log.setResgateId(resgate.Id);    
-                logsGerados.addAll(this.log.logs);            
+        try {
+            if (resgate.ValorComplemento__c != null) {
+                String produtoDinamico = resgate.QuantidadeParcelasComplemento__c > 0 ? 'COMPLEMENTO_RESERVA' : 'COMPLEMENTO_BONIFICADO';
+                this.produtoComplemento = this.productRepo.obterPorProductCode(produtoDinamico);
             }
-        }
 
-        this.log.logs = logsGerados;
-        this.log.salvar();
+            gerarPedidosDo(resgate);
+        } catch (Exception ex) {
+            this.log.excecaoSemSalvar(ex);
+        } finally {
+            this.log.setContaId(resgate.Conta__c);
+            this.log.setResgateId(resgate.Id);    
+            this.log.salvar();
+        }
 
         if (!this.resgatesAAtualizar.isEmpty()) {
             this.resgateRepo.atualizar(this.resgatesAAtualizar);
@@ -33,53 +32,58 @@ public class GerarPedidoReservaSAPUseCase extends GerarPedidoReservaSAPAbstract 
     }
 
     protected override void gerarPedidosDo(Resgate__c resgate) {
-        Boolean criouTodosOsPedidos = true;
-        Integer AgreementRowNumber = 1;
-
         Account conta = contaRepo.obterPorId(resgate.Conta__c);
         List<Asset> ativos = assetRepo.obterPorResgates(new List<String>{resgate.id}, new List<String>{AssetPickListsValues.UTILIZADO, AssetPickListsValues.CANCELADO});
         Set<Id> assinaturaIds = obterAssinaturaIds(ativos);
         Map<Id, List<Asset>> diariasUtilizadasPorAssinaturaIdMap = obterDiariasUtilizadasPorAssinaturaId(ativos);
         List<SBQQ__Subscription__c> assinaturas = assinaturaRepo.obterPorId(assinaturaIds);
-        PedidoSAPCallout.Pedido pedido = new PedidoSAPCallout.Pedido();
 
-        for (SBQQ__Subscription__c assinatura : assinaturas) {
-            List<Asset> ativosPorAssinatura = diariasUtilizadasPorAssinaturaIdMap.get(assinatura.Id);
-            pedido = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinatura, resgate, ativosPorAssinatura, AgreementRowNumber));
+        PedidoSAPCallout.Pedido pedidoVenda = new PedidoSAPCallout.Pedido();
+        PedidoSAPCallout.Pedido pedidoCompra = new PedidoSAPCallout.Pedido();
 
-            if (!pedido.pedidoCriado()) {
-                criouTodosOsPedidos = false;
-            }
+        if (diariasUtilizadasPorAssinaturaIdMap.size() > 0) {
+            // CRIAÇÃO DE UM UNICO PEDIDO DE VENDA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+            pedidoVenda = this.pedidoSAPCallout.criarPedidoVenda(montarPedidoDeVenda(conta, assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
 
-            this.log.setResgateId(resgate.Id);
+            if (pedidoVenda.pedidoCriado()) {
+                if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoVenda, resgate.Id, true);
 
-            System.debug('Resgate para criar PV: ' + resgate.Name + 
-                         ' Assinatura: ' + assinatura.Name + 
-                         ' DocEntry: ' + pedido.DocEntry);
+                // CRIAÇÃO DE UM UNICO PEDIDO DE COMPRA PARA A RESERVA (DIARIAS RELACIONADAS + COMPLEMENTO)
+                pedidoCompra = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
 
-            for (Asset ativo : ativosPorAssinatura) {
-                Asset ativoAAtualizar = new Asset(Id = ativo.Id);
-                ativoAAtualizar.DocEntry__c = pedido.DocEntry;
+                if (pedidoCompra.pedidoCriado()) {
+                    if (resgate.ValorComplemento__c != null) inserirRetornoPedidoComplementoSAP(pedidoCompra, resgate.Id, false);
+                }
+            } 
+
+            for (Asset ativo : ativos) {
+                Asset ativoAAtualizar = new Asset(
+                    Id = ativo.Id,
+                    DocEntry__c = pedidoVenda.DocEntry,
+                    DocEntry_PC__c = pedidoCompra.DocEntry
+                );
                 this.ativosAAtualizar.add(ativoAAtualizar);
             }
 
-            AgreementRowNumber += 1;
-        }
-
-        if (criouTodosOsPedidos && diariasUtilizadasPorAssinaturaIdMap.size() > 0) {
-            assinaturas = assinaturaRepo.obterPorId(diariasUtilizadasPorAssinaturaIdMap.keySet());
-            pedido = this.pedidoSAPCallout.criarPedidoCompra(montarPedidoCompra(assinaturas, resgate, diariasUtilizadasPorAssinaturaIdMap));
-        
-            this.log.setResgateId(resgate.Id);
-    
-            System.debug('Resgate para criar PC: ' + resgate.Name +  
-                         ' DocEntry: ' + pedido.DocEntry);
-    
-            if (pedido.pedidoCriado()) {
-                Resgate__c resgateAAtualizar = new Resgate__c(Id = resgate.Id);
-                resgateAAtualizar.CriadoNoSAP__c = true;
+            if (pedidoVenda.pedidoCriado() && pedidoCompra.pedidoCriado()) {
+                Resgate__c resgateAAtualizar = new Resgate__c(
+                    Id = resgate.Id,
+                    CriadoNoSAP__c = true
+                );
                 this.resgatesAAtualizar.add(resgateAAtualizar);
             }
         }
+    }
+
+    private void inserirRetornoPedidoComplementoSAP(PedidoSAPCallout.Pedido pedido, Id resgateId, Boolean venda) {
+        ComplementoSAP__b itemDoc = new ComplementoSAP__b(
+            Resgate__c = resgateId,
+            TipoDocumento__c = venda ? TipoDocumentoSAPPickListValues.PEDIDO_VENDA : TipoDocumentoSAPPickListValues.PEDIDO_COMPRA,
+            DocEntry__c = pedido.DocEntry,
+            DocNum__c = pedido.DocNum,
+            TransNum__c = pedido.TransNum
+        );
+        
+        if (!Test.isRunningTest()) { Database.insertImmediate(itemDoc); } 
     }
 }

@@ -8,6 +8,7 @@ public class CartaDeCreditoRepository extends AbstractRepository {
                 Data_de_emissao__c,
                 Data_de_validade__c,
                 ReconcileAmount_SAP__c,
+                Origem__c,
                 Conta__r.Name, 
                 Conta__r.Id_SAP__c,
                 Conta__r.BillingCity,
