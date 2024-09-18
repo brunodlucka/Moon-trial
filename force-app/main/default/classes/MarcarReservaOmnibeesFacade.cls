@@ -22,166 +22,161 @@ public class MarcarReservaOmnibeesFacade {
     }
 
     public MarcarReservaOmnibeesFacadeOutput marcar(MarcarReservaOmnibeesFacadeInput entrada) {
-        try {
-            DisponibilidadeHoteisOmnibeesCallout.HotelAvailResponse respostaDeDisponiblidadeDeHoteis = enviarRequisicaoDeDisponibilidadeDeHoteis(entrada);
-            Date dataDeCheckIn;
-            Date dataDeCheckOut;
-            Date dataCancelamentoGratis;
-            String nomeDoQuarto;
-            String descricaoDoQuarto;
-            String politicaDeCancelamento;
-            String regimeDeAlimentacao;
+        DisponibilidadeHoteisOmnibeesCallout.HotelAvailResponse respostaDeDisponiblidadeDeHoteis = enviarRequisicaoDeDisponibilidadeDeHoteis(entrada);
+        Date dataDeCheckIn;
+        Date dataDeCheckOut;
+        Date dataCancelamentoGratis;
+        String nomeDoQuarto;
+        String descricaoDoQuarto;
+        String politicaDeCancelamento;
+        String regimeDeAlimentacao;
 
-            if(respostaDeDisponiblidadeDeHoteis == null) {
-                throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de disponibilidade de hotéis');
-            }
+        if(respostaDeDisponiblidadeDeHoteis == null) {
+            throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de disponibilidade de hotéis');
+        }
 
-            List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
+        List<OmnibeesData.RoomStay> roomStays = respostaDeDisponiblidadeDeHoteis.RoomStaysType.RoomStays;
 
-            RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
+        RoomStaysWrapper roomStaysWrapper = new RoomStaysWrapper(roomStays);
 
-            List<MarcarReservaOmnibeesCallout.QuartoParaReserva> quartosParaReserva = new List<MarcarReservaOmnibeesCallout.QuartoParaReserva>();
-            List<ItemDeResgateOutput> lstItemResgate = new List<ItemDeResgateOutput>();
+        List<MarcarReservaOmnibeesCallout.QuartoParaReserva> quartosParaReserva = new List<MarcarReservaOmnibeesCallout.QuartoParaReserva>();
+        List<ItemDeResgateOutput> lstItemResgate = new List<ItemDeResgateOutput>();
 
-            Decimal valorDaReservaDisponibilidade = 0;
+        Decimal valorDaReservaDisponibilidade = 0;
 
-            for(QuartoTarifadoOmnibees quartoTarifado : entrada.obterQuartosTarifados()) {
-                Integer idDaTarifa = quartoTarifado.obterIdDaTarifa();
-                Integer idDoQuarto = quartoTarifado.obterIdDoQuarto();
-                Integer quantidadeQuartos = quartoTarifado.obterQuantidadeDeQuartos();
-                Integer qtdAdultos = quartoTarifado.obterQuantidadeDeAdultos();
-                Integer qtdCriancas = quartoTarifado.obterQuantidadeDeCriancas();
-                Integer roomStayCandidateRPH = quartoTarifado.obterRoomStayCandidateRPH();
+        for(QuartoTarifadoOmnibees quartoTarifado : entrada.obterQuartosTarifados()) {
+            Integer idDaTarifa = quartoTarifado.obterIdDaTarifa();
+            Integer idDoQuarto = quartoTarifado.obterIdDoQuarto();
+            Integer quantidadeQuartos = quartoTarifado.obterQuantidadeDeQuartos();
+            Integer qtdAdultos = quartoTarifado.obterQuantidadeDeAdultos();
+            Integer qtdCriancas = quartoTarifado.obterQuantidadeDeCriancas();
+            Integer roomStayCandidateRPH = quartoTarifado.obterRoomStayCandidateRPH();
 
-                ItemDeResgateOutput itemResgate = new ItemDeResgateOutput();
-                Date menorDataCancelamento;
-                OmnibeesData.RoomType roomType = roomStaysWrapper.obterRoomType(idDoQuarto);
-                OmnibeesData.RatePlan ratePlan = roomStaysWrapper.obterRatePlan(idDaTarifa);
-                OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRateComMenorTarifa(
-                    idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH
-                );
-
-                Decimal fatorCambio = 1;
-            
-                if(ratePlan?.CurrencyCode != null) {	
-                    fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(ratePlan.CurrencyCode)).Cambio__c;
-                }
-
-                if (roomRate?.getTotalAfterTax() != null) {
-                    valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
-                }
-
-                if(roomType == null || ratePlan == null || roomRate == null) {
-                    throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');
-                }
-
-                /***********************************************/
-                /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
-                /***********************************************/
-
-                OmnibeesData.CancelPenalty cancelPenalty = ratePlan.CancelPenalties[0];
-                OmnibeesData.DeadLine deadLine = cancelPenalty.DeadLine;
-
-                itemResgate.definirNomeDoQuarto(roomType.RoomName);
-                itemResgate.definirDescricaoDoQuarto(roomType.RoomDescription.Description);
-
-                //DEFEITO 2431555 - Kaiser - 30/08/2022 - inicio
-                itemResgate.definirPoliticaDeCancelamento(quartoTarifado.obterPolitica());
-                itemResgate.definirRegimeDeAlimentacao(quartoTarifado.obterRegimeAlimentacao());
-                itemResgate.definirExtrasIncluidos(quartoTarifado.obterExtrasIncluidos());
-                itemResgate.definirQuantidadeQuartos(quartoTarifado.obterQuantidadeDeQuartos());
-                itemResgate.definirIdDoQuarto(quartoTarifado.obterIdDoQuarto());
-                itemResgate.definirValor(quartoTarifado.obterTotalAfterTax());
-                //DEFEITO 2431555 - Kaiser - 30/08/2022 - final
-
-                lstItemResgate.add(itemResgate);
-
-                dataDeCheckIn  = roomRate.EffectiveDate.dateGmt();
-                dataDeCheckOut = roomRate.ExpireDate.dateGmt();
-
-                if(cancelPenalty.isNonRefundable()) {
-                    dataCancelamentoGratis = Date.today().addDays(-1);
-                }
-                else {
-                    menorDataCancelamento = obterMenorDataCancelamento(dataDeCheckIn, deadLine);
-                }
-
-                if(dataCancelamentoGratis == null || dataCancelamentoGratis > menorDataCancelamento) {
-                    dataCancelamentoGratis = menorDataCancelamento;
-                }
-
-                /***********************************************/
-                /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
-                /***********************************************/
-
-                MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva = new MarcarReservaOmnibeesCallout.QuartoParaReserva();
-
-                quartoParaReserva.definirRatePlan(ratePlan);
-                quartoParaReserva.definirRoomRate(roomRate);
-                quartoParaReserva.definirRoomType(roomType);
-
-                quartosParaReserva.add(quartoParaReserva);
-            }
-
-            if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
-                throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
-            }
-
-            Integer moeda;
-
-            for(MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva : quartosParaReserva) {
-                OmnibeesData.RatePlan ratePlan = quartoParaReserva.obterRatePlan();
-
-                if(moeda != null && moeda != ratePlan.CurrencyCode) {
-                    throw new MarcarReservaOmnibeesFacadeException('Não é possível reservar dois hotéis em moedas diferentes');
-                } else {
-                    moeda = ratePlan.CurrencyCode;
-                }
-            }
-
-            MarcarReservaOmnibeesCallout.Input marcarReservaCalloutEntrada = new MarcarReservaOmnibeesCallout.Input();
-
-            marcarReservaCalloutEntrada.definirMoeda(moeda);
-            marcarReservaCalloutEntrada.definirUniqueID(entrada.obterUniqueID());
-            marcarReservaCalloutEntrada.definirQuartosParaReserva(quartosParaReserva);
-            
-            marcarReservaCalloutEntrada.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
-            marcarReservaCalloutEntrada.definirHospedesNomeadosDosQuartos(entrada.obterHospedesNomeadosDosQuartos());
-
-            MarcarReservaOmnibeesCallout.MarcarReserveOmnibeesResponse respostaDeMarcacaoDeReserva = marcarReservaCallout.marcar(marcarReservaCalloutEntrada);
-
-            if(respostaDeMarcacaoDeReserva == null) {
-                throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de marcação de reserva');
-            }
-
-            if(!respostaDeMarcacaoDeReserva.sucesso() && respostaDeMarcacaoDeReserva.obterNumeroDaReserva() == null) {
-                throw new MarcarReservaOmnibeesFacadeException('A requisição de marcação de reserva não foi bem sucedida');
-            }
-
-            MarcarReservaOmnibeesFacadeOutput saida = new MarcarReservaOmnibeesFacadeOutput();
-
-            saida.definirNumeroDaReserva(respostaDeMarcacaoDeReserva.obterNumeroDaReserva());
-            saida.definirDataCancelamentoGratis(dataCancelamentoGratis);
-            saida.definirDataDeCheckIn(entrada.dataDeCheckIn);
-            saida.definirDataDeCheckOut(entrada.dataDeCheckOut);
+            ItemDeResgateOutput itemResgate = new ItemDeResgateOutput();
+            Date menorDataCancelamento;
+            OmnibeesData.RoomType roomType = roomStaysWrapper.obterRoomType(idDoQuarto);
+            OmnibeesData.RatePlan ratePlan = roomStaysWrapper.obterRatePlan(idDaTarifa);
+            OmnibeesData.RoomRate roomRate = roomStaysWrapper.obterRoomRateComMenorTarifa(
+                idDoQuarto, idDaTarifa, qtdAdultos, qtdCriancas, roomStayCandidateRPH
+            );
 
             Decimal fatorCambio = 1;
-            
-            if(moeda != null) {	
-                fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(moeda)).Cambio__c;
+        
+            if(ratePlan?.CurrencyCode != null) {	
+                fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(ratePlan.CurrencyCode)).Cambio__c;
             }
 
-            Decimal valorFinal = respostaDeMarcacaoDeReserva.obterValor() * fatorCambio;
-            saida.definirValor(valorFinal);
-            saida.definirFatorCambio(fatorCambio);
-            saida.definirCodigoHotel(entrada.obterCodigoDoHotel());
-            saida.definirListaItemResgate(lstItemResgate);
+            if (roomRate?.getTotalAfterTax() != null) {
+                valorDaReservaDisponibilidade += roomRate.getTotalAfterTax() * fatorCambio;
+            }
 
-            return saida;
-        } finally {
-            obterDisponibilidadeDeHoteisCallout.salvarLog();
-            marcarReservaCallout.salvarLog();
+            if(roomType == null || ratePlan == null || roomRate == null) {
+                throw new MarcarReservaOmnibeesFacadeException('O quarto ' + idDoQuarto + ':' + idDaTarifa + ' não está disponível.');
+            }
+
+            /***********************************************/
+            /*   US 2392213 - Daniel Fehnle - 17/08/2022   */
+            /***********************************************/
+
+            OmnibeesData.CancelPenalty cancelPenalty = ratePlan.CancelPenalties[0];
+            OmnibeesData.DeadLine deadLine = cancelPenalty.DeadLine;
+
+            itemResgate.definirNomeDoQuarto(roomType.RoomName);
+            itemResgate.definirDescricaoDoQuarto(roomType.RoomDescription.Description);
+
+            //DEFEITO 2431555 - Kaiser - 30/08/2022 - inicio
+            itemResgate.definirPoliticaDeCancelamento(quartoTarifado.obterPolitica());
+            itemResgate.definirRegimeDeAlimentacao(quartoTarifado.obterRegimeAlimentacao());
+            itemResgate.definirExtrasIncluidos(quartoTarifado.obterExtrasIncluidos());
+            itemResgate.definirQuantidadeQuartos(quartoTarifado.obterQuantidadeDeQuartos());
+            itemResgate.definirIdDoQuarto(quartoTarifado.obterIdDoQuarto());
+            itemResgate.definirValor(quartoTarifado.obterTotalAfterTax());
+            //DEFEITO 2431555 - Kaiser - 30/08/2022 - final
+
+            lstItemResgate.add(itemResgate);
+
+            dataDeCheckIn  = roomRate.EffectiveDate.dateGmt();
+            dataDeCheckOut = roomRate.ExpireDate.dateGmt();
+
+            if(cancelPenalty.isNonRefundable()) {
+                dataCancelamentoGratis = Date.today().addDays(-1);
+            }
+            else {
+                menorDataCancelamento = obterMenorDataCancelamento(dataDeCheckIn, deadLine);
+            }
+
+            if(dataCancelamentoGratis == null || dataCancelamentoGratis > menorDataCancelamento) {
+                dataCancelamentoGratis = menorDataCancelamento;
+            }
+
+            /***********************************************/
+            /* Fim US 2392213 - Daniel Fehnle - 17/08/2022 */
+            /***********************************************/
+
+            MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva = new MarcarReservaOmnibeesCallout.QuartoParaReserva();
+
+            quartoParaReserva.definirRatePlan(ratePlan);
+            quartoParaReserva.definirRoomRate(roomRate);
+            quartoParaReserva.definirRoomType(roomType);
+
+            quartosParaReserva.add(quartoParaReserva);
         }
+
+        if (entrada.obterTotalAfterTaxReserva() != valorDaReservaDisponibilidade) {             
+            throw new MarcarReservaOmnibeesFacadeException(String.format('Não foi possível marcar a reserva por causa dos valores divergentes. Valor da marcação: {0} | Valor da disponibilidade: {1}', new List<String> { String.valueOf(entrada.obterTotalAfterTaxReserva()), String.valueOf(valorDaReservaDisponibilidade) }));
+        }
+
+        Integer moeda;
+
+        for(MarcarReservaOmnibeesCallout.QuartoParaReserva quartoParaReserva : quartosParaReserva) {
+            OmnibeesData.RatePlan ratePlan = quartoParaReserva.obterRatePlan();
+
+            if(moeda != null && moeda != ratePlan.CurrencyCode) {
+                throw new MarcarReservaOmnibeesFacadeException('Não é possível reservar dois hotéis em moedas diferentes');
+            } else {
+                moeda = ratePlan.CurrencyCode;
+            }
+        }
+
+        MarcarReservaOmnibeesCallout.Input marcarReservaCalloutEntrada = new MarcarReservaOmnibeesCallout.Input();
+
+        marcarReservaCalloutEntrada.definirMoeda(moeda);
+        marcarReservaCalloutEntrada.definirUniqueID(entrada.obterUniqueID());
+        marcarReservaCalloutEntrada.definirQuartosParaReserva(quartosParaReserva);
+        
+        marcarReservaCalloutEntrada.definirCodigoDoHotel(entrada.obterCodigoDoHotel());
+        marcarReservaCalloutEntrada.definirHospedesNomeadosDosQuartos(entrada.obterHospedesNomeadosDosQuartos());
+
+        MarcarReservaOmnibeesCallout.MarcarReserveOmnibeesResponse respostaDeMarcacaoDeReserva = marcarReservaCallout.marcar(marcarReservaCalloutEntrada);
+
+        if(respostaDeMarcacaoDeReserva == null) {
+            throw new MarcarReservaOmnibeesFacadeException('Não foi possível enviar a requisição de marcação de reserva');
+        }
+
+        if(!respostaDeMarcacaoDeReserva.sucesso() && respostaDeMarcacaoDeReserva.obterNumeroDaReserva() == null) {
+            throw new MarcarReservaOmnibeesFacadeException('A requisição de marcação de reserva não foi bem sucedida');
+        }
+
+        MarcarReservaOmnibeesFacadeOutput saida = new MarcarReservaOmnibeesFacadeOutput();
+
+        saida.definirNumeroDaReserva(respostaDeMarcacaoDeReserva.obterNumeroDaReserva());
+        saida.definirDataCancelamentoGratis(dataCancelamentoGratis);
+        saida.definirDataDeCheckIn(entrada.dataDeCheckIn);
+        saida.definirDataDeCheckOut(entrada.dataDeCheckOut);
+
+        Decimal fatorCambio = 1;
+        
+        if(moeda != null) {	
+            fatorCambio = Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(moeda)).Cambio__c;
+        }
+
+        Decimal valorFinal = respostaDeMarcacaoDeReserva.obterValor() * fatorCambio;
+        saida.definirValor(valorFinal);
+        saida.definirFatorCambio(fatorCambio);
+        saida.definirCodigoHotel(entrada.obterCodigoDoHotel());
+        saida.definirListaItemResgate(lstItemResgate);
+
+        return saida;
     }
     
     private Date obterMenorDataCancelamento(Date dataDeCheckIn, OmnibeesData.DeadLine deadLine) {

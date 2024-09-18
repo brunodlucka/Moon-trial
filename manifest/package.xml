@@ -1,33 +1,94 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BatchCobrancaRejeitadaVindi</members>
-		<members>BatchCobrancaRejeitadaVindiTest</members>
-		<members>CobrancaRejeitadaVindiUseCase</members>
-		<members>ContactRepository</members>
-		<members>ContactRepositoryTest</members>
-		<members>WebHookCobrancaRejeitadaUseCase</members>
-		<members>WebHookCobrancaRejeitadaUseCaseTest</members>
-		<members>WebHookFaturaCanceladaUseCase</members>
-		<members>WebHookFaturaCanceladaUseCaseTest</members>
-		<members>WebHookFaturaPagaUseCase</members>
-		<members>WebHookFaturaPagaUseCaseTest</members>
+		<members>CancelarReservaOmnibeesController</members>
+		<members>CancelarReservaOmnibeesControllerTest</members>
+		<members>CancelarReservaOmnibeesUseCase</members>
+		<members>CancelarReservaOmnibeesUseCaseTest</members>
+		<members>CartaDeCreditoFactory</members>
+		<members>CartaDeCreditoFactoryTest</members>
+		<members>CartaDeCreditoPickListsValues</members>
+		<members>CartaDeCreditoPickListsValuesTest</members>
+		<members>CaseRepository</members>
+		<members>CaseRepositoryTest</members>
+		<members>ComplementoReservaController</members>
+		<members>ComplementoReservaControllerTest</members>
+		<members>ConfirmarReservaController</members>
+		<members>ConfirmarReservaControllerTest</members>
+		<members>DetalhesConsultaReservaController</members>
+		<members>DetalhesConsultaReservaControllerTest</members>
+		<members>Log</members>
+		<members>LogTest</members>
+		<members>MarcarReservaOmnibeesCallout</members>
+		<members>MarcarReservaOmnibeesCalloutTest</members>
+		<members>MarcarReservaOmnibeesFacade</members>
+		<members>MarcarReservaOmnibeesFacadeTest</members>
+		<members>MarcarReservaOmnibeesUseCase</members>
+		<members>MarcarReservaOmnibeesUseCaseTest</members>
+		<members>ResgateCanceladoRepository</members>
+		<members>ResgateCanceladoRepositoryTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<members>TelaDeResgateDiariasController</members>
+		<members>TelaDeResgateDiariasControllerTest</members>
+		<members>TestUtils</members>
+		<members>UserRepository</members>
+		<members>UserRepositoryTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>CobrancaRejeitadaVindi__b.Conta__c</members>
-		<members>CobrancaRejeitadaVindi__b.DataDaCobranca__c</members>
-		<members>CobrancaRejeitadaVindi__b.DataParaCriacaoDoCaso__c</members>
-		<members>CobrancaRejeitadaVindi__b.FormaDePagamento__c</members>
-		<members>CobrancaRejeitadaVindi__b.IdVindiFatura__c</members>
-		<members>CobrancaRejeitadaVindi__b.MensagemDoGateway__c</members>
-		<members>CobrancaRejeitadaVindi__b.ValorDaFatura__c</members>
-		<members>CobrancaRejeitadaVindi__b.VencimentoDaFatura__c</members>
+		<members>Carta_de_Credito__c.Origem__c</members>
+		<members>ParametrosReserva__mdt.DiasAntecedentesProximoVencimento__c</members>
+		<members>ParametrosReserva__mdt.Margem__c</members>
+		<members>ParametrosReserva__mdt.TargetParcela__c</members>
+		<members>ParametrosReserva__mdt.TargetRecebimento__c</members>
+		<members>Resgate__c.CartaDeCredito__c</members>
+		<members>Resgate__c.ComplementoCanceladoVindi__c</members>
+		<members>Resgate__c.DataProximoVencimento__c</members>
+		<members>Resgate__c.IdVindiComplemento__c</members>
+		<members>Resgate__c.QuantidadeParcelasComplemento__c</members>
+		<members>Resgate__c.ValorComplementoSemMargem__c</members>
+		<members>Resgate__c.ValorComplemento__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>CobrancaRejeitadaVindi__b</members>
+		<members>botaoCancelarReservaBotaoCancelarComMulta</members>
+		<members>modalConfirmacaoReservaMensagemAgenciaViagens</members>
+		<name>CustomLabel</name>
+	</types>
+	<types>
+		<members>ParametrosReserva.ComplementoReserva</members>
+		<name>CustomMetadata</name>
+	</types>
+	<types>
+		<members>ParametrosReserva__mdt</members>
 		<name>CustomObject</name>
+	</types>
+	<types>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Admin</members>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<name>FlexiPage</name>
+	</types>
+	<types>
+		<members>ParametrosReserva__mdt-Layout de Parâmetros reserva</members>
+		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Administrador</members>
+		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Padrão</members>
+		<name>Layout</name>
+	</types>
+	<types>
+		<members>botaoConfirmarReserva</members>
+		<members>botaoManutencaoAssinatura</members>
+		<members>complementoReserva</members>
+		<members>containerTelaDePesquisaOmnibees</members>
+		<members>modalAlterarReserva</members>
+		<members>modalCancelarReserva</members>
+		<members>modalConfirmacaoReserva</members>
+		<members>telaAlterarReservaPontuacao</members>
+		<members>telaConsultaDetalhesReserva</members>
+		<members>telaDeResgateDiarias</members>
+		<members>telaInformarHospedesReserva</members>
+		<members>telaInicialOmnibees</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

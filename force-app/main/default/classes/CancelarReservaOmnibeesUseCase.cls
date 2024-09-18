@@ -15,17 +15,30 @@ public class CancelarReservaOmnibeesUseCase {
     AccountRepository accountRepo;
     ContactRepository contactRepo;
     private Boolean semMulta;
+    private Decimal valorMultaDeCancelamento;
+
+    Decimal valorPagoComplemento;
+    ProductRepository productRepo;
+    CartaDeCreditoRepository cartaRepo;
+    ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallout;
+    Log log;
+
+    List<Asset> ativosDoResgate;
 
     public CancelarReservaOmnibeesUseCase (
+        Log log,
         IObterReservaOmnibeesCallout obterReservaOmnibeesCallout, 
         ICancelarReservaOmnibeesCallout cancelarReservaOmnibeesCallout, 
         Id resgateId,
-        Boolean semMulta
+        Boolean semMulta,
+        Decimal valorPagoComplemento
     ) {
+        this.log = log;
         this.obterReservaOmnibeesCallout = obterReservaOmnibeesCallout;
         this.cancelarReservaOmnibeesCallout = cancelarReservaOmnibeesCallout;
         this.resgateId = resgateId;
         this.semMulta = semMulta;
+        this.valorPagoComplemento = valorPagoComplemento;
         this.resgateRepo = new ResgateRepository();
         this.caseRepo = new CaseRepository();
         this.assetRepo = new AssetRepository();
@@ -33,10 +46,14 @@ public class CancelarReservaOmnibeesUseCase {
         this.assuntoRepo = new AdministracaodeAssuntosRepository();
         this.accountRepo = new AccountRepository();
         this.contactRepo = new ContactRepository();
+        this.productRepo = new ProductRepository();
+        this.cartaRepo = new CartaDeCreditoRepository();
+        
+        this.produtoAssinaturaVindiCallout = new ProdutoAssinaturaVindiCallout(this.log);
+        this.ativosDoResgate = new List<Asset>();
     }
 
     public Resposta executar() {
-
         this.resgate = this.resgateRepo.obterPorId(this.resgateId);
 
         if(this.resgate == null) {
@@ -52,31 +69,90 @@ public class CancelarReservaOmnibeesUseCase {
             return new Sucesso();
         }
         else {
-            System.debug('Cancelamento Geral');
-            IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+            try {
+                System.debug('Cancelamento Geral');
+                IObterReservaOmnibeesResponse obterReservaResponse = this.obterReservaOmnibeesCallout.obter(resgateEncapsulado.obterNumeroDaReserva());
+    
+                if(obterReservaResponse.obterDetalhesDaReserva() == null) {
+                    this.obterReservaOmnibeesCallout.salvarLog();
+                    return new ReservaNaoEncontrada();
+                }
+    
+                ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
+                    obterReservaResponse.obterDetalhesDaReserva(), 
+                    resgateEncapsulado.obterNumeroDaReserva()
+                );
+    
+                ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
+                this.valorMultaDeCancelamento = cancelarReservaResponse.obterCustoDoCancelamento();
+    
+                if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
+                    this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
+                    return new ErroNoCancelamento();
+                }
+    
+                // se não ocorreu falha no cancelamento, cancela o complemento na Vindi se houver
+                if (this.semMulta && String.isNotEmpty(this.resgate.IdVindiComplemento__c)) {
+                    try {
+                        cancelarComplementoNaVindi();
+                    } catch (Exception ex) {
+                        System.debug('Erro no cancelamento do complemento na Vindi');
+                        System.debug(ex.getMessage());
+                        System.debug(ex.getStackTraceString());
+                    }
+                }
 
-            if(obterReservaResponse.obterDetalhesDaReserva() == null) {
-                this.obterReservaOmnibeesCallout.salvarLog();
-                return new ReservaNaoEncontrada();
+                insereAtivosResgateCancelado();
+                executarProcessosSalesforce();
+                new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
+            } catch (Exception ex) {
+                throw ex;
+            } finally {
+                this.log.setContaId(this.resgate.Conta__c);
+                this.log.setResgateId(this.resgate.Id);
+                this.log.salvar();
             }
-
-            ParametrosCancelamento parametrosCancelamento = new ParametrosCancelamento (
-                obterReservaResponse.obterDetalhesDaReserva(), 
-                resgateEncapsulado.obterNumeroDaReserva()
-            );
-
-            ICancelarReservaOmnibeesResponse cancelarReservaResponse = this.cancelarReservaOmnibeesCallout.cancelar(parametrosCancelamento);
-
-            this.cancelarReservaOmnibeesCallout.salvarLog(resgateEncapsulado.obterIdDoResgate());
-
-            if(!cancelarReservaResponse.cancelouReservaComSucesso()) {
-                return new ErroNoCancelamento();
-            }
-
-            executarProcessosSalesforce();
-            new EmailDeConfirmacaoDeCancelamento(resgateEncapsulado.obterIdDoResgate(), this.resgateRepo).enviar();
-            return new Sucesso();
         }
+
+        return new Sucesso();
+    }
+
+    private void cancelarComplementoNaVindi() {
+        ProdutoAssinaturaVindiCallout.ProductItemResponse response = this.produtoAssinaturaVindiCallout.inativarProdutoNaAssinatura(this.resgate.IdVindiComplemento__c);   
+        this.resgate.ComplementoCanceladoVindi__c = response.integrouComSucesso();  
+    }
+
+    private void insereAtivosResgateCancelado() {
+        this.ativosDoResgate = this.assetRepo.obterPorResgates(new List<String> { this.resgate.Id }, new List<String> { AssetPickListsValues.RESERVADO });
+
+        // if (this.semMulta && !Test.isRunningTest()) {
+        //     List<ResgateCancelado__b> listResgateCancelado = new List<ResgateCancelado__b>();
+
+        //     for (Asset ativo : this.ativosDoResgate) {
+        //         ResgateCancelado__b resgateCancel = new ResgateCancelado__b();
+        //         resgateCancel.Resgate__c = this.resgate.Id;
+        //         resgateCancel.Assinatura__c = ativo.SBQQ__CurrentSubscription__c;
+        //         resgateCancel.Ativo__c = ativo.Id;
+        //         resgateCancel.Produto__c = ativo.Product2Id;
+        //         resgateCancel.ValorDiaria__c = ativo.Valor_de_resgate__c;
+                
+        //         listResgateCancelado.add(resgateCancel);
+        //     }
+    
+        //     if (!listResgateCancelado.isEmpty()) { Database.insertImmediate(listResgateCancelado); }
+        // }
+    }
+
+    private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
+        CartaDeCreditoFactory.Parametros paramCarta = new CartaDeCreditoFactory.Parametros();
+        paramCarta.caso = casoCriado;
+        paramCarta.credito = this.valorPagoComplemento;
+
+        CartaDeCreditoFactory factory = new CartaDeCreditoFactory(paramCarta);
+        Carta_de_Credito__c cartaGerada = factory.criarCartaDeCreditoParaComplementoDeReserva();
+        this.cartaRepo.cadastrar(cartaGerada);
+        
+        this.resgate.CartaDeCredito__c = cartaGerada.Id;
     }
 
     private void executarProcessosSalesforce() {
@@ -100,19 +176,22 @@ public class CancelarReservaOmnibeesUseCase {
         Contact contato = this.contactRepo.obterContatoPrincipalDa(conta);
 
         Protocolo__c protocolo = criarProtocolo(conta, contato);
-        criarCaso(conta, contato, protocolo);
+        Case casoCriado = criarCaso(conta, contato, protocolo);
+
+        if (this.semMulta && this.valorPagoComplemento != null && this.valorPagoComplemento > 0) {
+            gerarCartaDeCreditoComplementoPago(casoCriado);
+        }
     }
 
     private void atualizarResgate() {
         this.resgate.Status__c = ResgatePickListsValues.CANCELADO;
         this.resgate.CancelamentoComMulta__c = !this.semMulta;
+        this.resgate.Multa_cancelamento__c = this.valorMultaDeCancelamento;
         this.resgateRepo.atualizar(this.resgate);
     }
 
     private void atualizarAtivos() {
-        List<Asset> ativos = this.assetRepo.obterPorResgates(new List<String>{this.resgate.Id}, new List<String>{AssetPickListsValues.RESERVADO});
-
-        for(Asset ativo : ativos) {
+        for(Asset ativo : this.ativosDoResgate) {
             if(this.semMulta) {
                 ativo.Status = AssetPickListsValues.DISPONIVEL;
                 ativo.Data_de_Utilizacao__c = null;
@@ -123,7 +202,8 @@ public class CancelarReservaOmnibeesUseCase {
                 ativo.Data_de_Utilizacao__c = Date.today();
             }
         }
-        this.assetRepo.atualizar(ativos);
+
+        this.assetRepo.atualizar(this.ativosDoResgate);
     }
 
     private Boolean isCommunity(){return Site.getSiteId() != null;}
@@ -142,7 +222,7 @@ public class CancelarReservaOmnibeesUseCase {
         return this.protoRepo.obterUltimoProtocoloCriadoDa(conta);
     }
 
-    private void criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
+    private Case criarCaso(Account conta, Contact contato, Protocolo__c protocolo) {
         Administracao_de_Assuntos__c assunto = this.assuntoRepo.obterPorIdExterno(IdExternoDeAdministracaodeAssuntos.CANCELAMENTO_DE_RESERVA);
 
         Case casoCancelamentoReserva = new Case();
@@ -155,7 +235,7 @@ public class CancelarReservaOmnibeesUseCase {
         casoCancelamentoReserva.Tipo_de_atendimento__c = CasePickListsValues.RECEPTIVO;
         casoCancelamentoReserva.Priority = CasePickListsValues.PRIORIDADE_MEDIA;
         casoCancelamentoReserva.Resgate__c = this.resgate.Id;
-        this.caseRepo.cadastrar(casoCancelamentoReserva);
+        return (Case) this.caseRepo.cadastrar(casoCancelamentoReserva);
     }
 
     public class EmailDeConfirmacaoDeCancelamento {
@@ -239,6 +319,7 @@ public class CancelarReservaOmnibeesUseCase {
 
     public interface ICancelarReservaOmnibeesResponse {
         Boolean cancelouReservaComSucesso();
+        Decimal obterCustoDoCancelamento();
     }
 
     public class ParametrosCancelamento {

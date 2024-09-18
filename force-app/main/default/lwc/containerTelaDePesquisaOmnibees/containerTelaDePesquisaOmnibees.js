@@ -161,6 +161,9 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
         this.definirQtdQuartos(event.detail.qtdQuartos);
         this.definirHorarioEntrada(event.detail.horarioEntrada);
         this.definirHorarioSaida(event.detail.horarioSaida);
+        this.definirQtdParcelasComplemento(event.detail.qtdParcelasComplemento);
+        this.definirValorTotalComplemento(event.detail.valorTotalComplemento);
+        this.definirDataProximoVencimento(event.detail.dtProximoVencimento);
         this.definirTela(TELA_INFORMAR_HOSPEDES);
     }
 
@@ -206,6 +209,18 @@ export default class ContainerTelaDePesquisaOmnibees extends LightningElement {
 
     definirHorarioSaida(hora) {
         this.informacoesResgateDiarias.horarioSaida = hora;
+    }
+
+    definirQtdParcelasComplemento(qtd) {
+        this.informacoesResgateDiarias.qtdParcelasComplemento = qtd;
+    }
+
+    definirValorTotalComplemento(valor) {
+        this.informacoesResgateDiarias.valorTotalComplemento = valor;
+    }
+
+    definirDataProximoVencimento(data) {
+        this.informacoesResgateDiarias.dtProximoVencimento = data;
     }
 
     definirValorTotalDaReserva(valorTotalReserva){

@@ -149,42 +149,18 @@
                         </td>
                     </tr>
                 </template>
-
-                <!-- tablet e desktop -->
-                <tr class="slds-hint-parent slds-show_medium">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td class="slds-cell-wrap">
-                        <br>
-                        <h3 class="pontosInsuficientes slds-text-align_center" if:false={valorSuficienteReserva}
-                            data-id="pontos-Insuficientes-Reserva">
-                            <b>{labels.telaAlterarReservaPontuacaoPontosInsuficientes}</b>
-                        </h3>
-                        <h3 class="pontosSuficientes slds-text-align_center" if:true={valorSuficienteReserva}
-                            data-id="pontos-Suficientes-Reserva">
-                            <b>{labels.telaAlterarReservaPontuacaoPontosSuficientes}</b>
-                        </h3>
-                    </td>
-                </tr>
-                <!-- tablet e desktop -->
             </tbody>
         </table>
-
-        <!-- somente mobile -->
-        <div class="slds-hide_medium slds slds-p-top_medium" style="width: 100%;">
-            <h3 class="pontosInsuficientes slds-text-align_center slds-p-top_small" if:false={valorSuficienteReserva}
-                data-id="pontos-Insuficientes-Reserva">
-                <b>{labels.telaAlterarReservaPontuacaoPontosInsuficientes}</b>
+        <div class="slds-p-around_medium tableFooter">
+            <h3 class="pontosInsuficientes slds-text-align_right"
+                if:false={valorSuficienteReserva} data-id="pontos-Insuficientes-Reserva">
+                <b>Selecione mais diárias para seguir com a reserva.</b>
             </h3>
-            <h3 class="pontosSuficientes slds-text-align_center slds-p-top_small" if:true={valorSuficienteReserva}
-                data-id="pontos-Suficientes-Reserva">
+            <h3 class="pontosSuficientes slds-text-align_right"
+                if:true={valorSuficienteReserva} data-id="pontos-Suficientes-Reserva">
                 <b>{labels.telaAlterarReservaPontuacaoPontosSuficientes}</b>
             </h3>
-        </div>
-        <!-- somente mobile -->
+        </div>        
     </div>
     <br>
     <div class="slds-form-element centralizacaoTextoBotao">

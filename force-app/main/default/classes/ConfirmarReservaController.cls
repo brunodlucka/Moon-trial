@@ -14,6 +14,11 @@ public without sharing class ConfirmarReservaController
         CaseRepository casoRepository = new CaseRepository();
         Case caso = casoRepository.obterPorId(entrada.idDoCaso);
         Account conta = caso.Account;        
+
+        Log log = new Log();
+        DisponibilidadeHoteisOmnibeesCallout obterDispCallout = new DisponibilidadeHoteisOmnibeesCallout(log);
+        MarcarReservaOmnibeesCallout marcarReservaCallout = new MarcarReservaOmnibeesCallout(log);
+        ProdutoAssinaturaVindiCallout produtoAssinaturaVindiCallOut = new ProdutoAssinaturaVindiCallout(log);
         
         try
         {
@@ -90,37 +95,48 @@ public without sharing class ConfirmarReservaController
                 marcarReservaOmnibeesUseCase.definirUsuarioRepository(new UserRepository());
                 marcarReservaOmnibeesUseCase.definirResgateRepository(new ResgateRepository());
                 marcarReservaOmnibeesUseCase.definirHospedeRepository(new HospedeRepository());
+                marcarReservaOmnibeesUseCase.definirProductRepository(new ProductRepository());
                 marcarReservaOmnibeesUseCase.definirAdministracaoHotelariaRepository(new AdministracaoHotelariaRepository());
                 marcarReservaOmnibeesUseCase.definirMarcarReservaOmnibeesFacade(new MarcarReservaOmnibeesFacade(
-                    new MarcarReservaOmnibeesCallout(),
-                    new DisponibilidadeHoteisOmnibeesCallout()
+                    marcarReservaCallout,
+                    obterDispCallout
                 ));
+                marcarReservaOmnibeesUseCase.definirProdutoAssinaturaVindiCallout(produtoAssinaturaVindiCallOut);
 
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckOut(entrada.horarioDeCheckOut);
                 marcarReservaOmnibeesUseCase.definirDataDeCheckIn(Date.valueOf(entrada.dataDeCheckIn.substringBefore('T')));
                 marcarReservaOmnibeesUseCase.definirDataDeCheckOut(Date.valueOf(entrada.dataDeCheckOut.substringBefore('T')));
                 marcarReservaOmnibeesUseCase.definirHorarioDeCheckIn(entrada.horarioDeCheckIn);
+                marcarReservaOmnibeesUseCase.definirQuantidadeParcelasComplemento(entrada.quantidadeParcelasComplemento);
+                marcarReservaOmnibeesUseCase.definirValorTotalComplemento(entrada.valorTotalComplemento);
+                marcarReservaOmnibeesUseCase.definirDataProximoVencimento(entrada.dataProximoVencimento);
                 
                 marcarReservaOmnibeesUseCase.executar(entradaUseCase);
-            }catch(Exception e)
-            {
-                String msgErro = e.getMessage();
-                if(msgErro.startsWith('O quarto') && msgErro.contains('não está disponível'))
-                {
-                    ConfirmarReservaController.reservaEmProcessamento(caso.Id,isCommunity, false);
-                    ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
-                    return 'QUARTOINDISPONIVEL';
-                }
-                new Log().excecao(e, conta);
-                throw new ConfirmarReservaControllerException('OUTROSERROS');
+                
+                log.setContaId(conta.Id);
+                log.salvar();
+            } catch(Exception e) {
+                throw e;
             }    
-        }catch(Exception e)
-        {
+        } catch(Exception e) {
             ConfirmarReservaController.reservaEmProcessamento(caso.Id,isCommunity, false);
             ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
-            if(e.getMessage() != 'OUTROSERROS'){ new Log().excecao(e); }
-            return 'OUTROSERROS';
+            
+            String msgErro = e.getMessage();
+            String tipoErro = 'OUTROSERROS';
+
+            if (msgErro.startsWith('O quarto') && msgErro.contains('não está disponível')) {
+                ConfirmarReservaController.reservaEmProcessamento(caso.Id,isCommunity, false);
+                ConfirmarReservaController.excluirProtocoloECaso(caso,isCommunity);
+                tipoErro = 'QUARTOINDISPONIVEL';
+            }
+
+            log.excecaoSemSalvar(e);
+            log.setContaId(conta.Id);
+            log.salvar();
+
+            return tipoErro;
         }
         
         return 'SUCESSO';
@@ -316,6 +332,9 @@ public without sharing class ConfirmarReservaController
         @AuraEnabled public String horarioDeCheckIn {get; set;}
         @AuraEnabled public String horarioDeCheckOut {get; set;}    
         @AuraEnabled public Integer quantidadeDeDiarias {get; set;}
+        @AuraEnabled public Integer quantidadeParcelasComplemento {get; set;}
+        @AuraEnabled public Decimal valorTotalComplemento {get; set;}
+        @AuraEnabled public Date dataProximoVencimento {get; set;}
         @AuraEnabled public List<HospedesDTO> hospedesDosQuartos {get; set;}
         @AuraEnabled public List<QuartosEscolhidosDTO> quartosEscolhidos {get; set;}
         @AuraEnabled public List<AssinaturaDTO> assinaturasAtivas {get; set;}

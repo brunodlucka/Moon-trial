@@ -30,6 +30,11 @@ public without sharing class DetalhesConsultaReservaController {
             outPut.quartosSelecionados = montarQuartosSelecionados(itensDeResgate, hospedes);
             System.debug('outPut EDU ' + outPut.quartosSelecionados);
 
+            // if (resgate.Status__c == ResgatePickListsValues.CANCELADO) {
+            //     List<ResgateCancelado__b> resultQuery = new ResgateCanceladoRepository().retornaRegistrosResgateCancelado(resgate.Id);
+            //     outPut.qtdDiariasResgateCancelado = resultQuery.size();
+            //     outPut.valorCreditoComplemento = resgate.CartaDeCredito__r?.Valor_inicial__c ?? 0;
+            // }
 
             return outPut;
         } 
@@ -248,6 +253,12 @@ public without sharing class DetalhesConsultaReservaController {
         public List<DadosDiaria> dadosDiaria {get; set;}
         @AuraEnabled
         public List<QuartosSelecionados> quartosSelecionados {get; set;}
+
+        @AuraEnabled
+        public Integer qtdDiariasResgateCancelado {get; set;}  
+
+        @AuraEnabled
+        public Decimal valorCreditoComplemento {get; set;}  
     }
 
     public class DadosDiaria {

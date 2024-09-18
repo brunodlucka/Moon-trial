@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>telaDeDetalhesDaReservaInformativoAlterarHospedes</fullName>
-        <categories>Omnibees</categories>
-        <language>pt_BR</language>
-        <protected>false</protected>
-        <shortDescription>Texto informativo para guiar o cliente a realizar a alteração dos hóspedes</shortDescription>
-        <value>Para alterar os hóspedes, clique no botão &quot;Alterar Reserva&quot; no topo da página e em seguida em &quot;Alterar Hóspedes&quot;. Você pode alterar hóspedes pelo nosso site até o prazo de cancelamento gratuito da sua reserva.</value>
-    </labels>
-    <labels>
-        <fullName>telaDeResgateDiariasTitulo</fullName>
+        <fullName>botaoCancelarReservaBotaoCancelarComMulta</fullName>
         <categories>Omnibees</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Componente Tela de Resgate Diárias - Título</shortDescription>
-        <value>Confira os dados da hospedagem</value>
+        <shortDescription>Componente &quot;botaoCancelarReserva&quot; - Texto botão cancelar com multa</shortDescription>
+        <value>CANCELAR RESERVA SEM REEMBOLSO</value>
+    </labels>
+    <labels>
+        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
+        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <language>pt_BR</language>
+        <protected>false</protected>
+        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
+        <value>Na Montreal, você também pode adquirir passagens aéreas, aluguel de carros, comprar ingressos para passeios, parques, cruzeiros e outros serviços para a sua viagem ficar completa. Para mais informações, ligue para 0800 610 3311, opção 3.</value>
     </labels>
 </CustomLabels>

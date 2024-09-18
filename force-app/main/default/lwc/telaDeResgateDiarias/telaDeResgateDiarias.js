@@ -73,12 +73,58 @@ export default class TelaDeResgateDiarias extends LightningElement
 
      };
 
+    dtCheckIn;
+    dtCheckOut;
+    dtCheckInFormatada;
+    dtCheckOutFormatada;
+
+    // complemento
+    quantidadeParcelasComplemento;
+    valorTotalComplemento;
+    valorComplementoMenorQueTarget = false;
+
+    get obterDataProximoVencimento() {
+        return this.assinaturasAtivasDTO ? this.assinaturasAtivasDTO.dtProximoVencimento : null;
+    }
+
+    get renderizaComplemento() {
+        return this.assinaturasAtivasDTO && this.assinaturasAtivasDTO.dtProximoVencimento && this.assinaturasAtivasDTO.qtdNoites &&
+                this.totalDiariasSelecionadas >= this.assinaturasAtivasDTO.qtdNoites && !this.valorSuficienteReserva && !this.valorComplementoMenorQueTarget;
+    }
+    
+    get podeAvancarParaProximaEtapa() {
+        return this.valorSuficienteReserva || this.quantidadeParcelasComplemento;
+    }
+
+    get mostrarAceiteComplemento() {
+        return this.quantidadeParcelasComplemento;
+    }
+
+    get textoDinamicoAceite() {
+        if (this.quantidadeParcelasComplemento && this.quantidadeParcelasComplemento > 0) {
+            return `<b>Concordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} ${this.totalDiariasSelecionadas == 1 ? 'diária' : 'diárias'}</span> do meu plano 
+                    e o pagamento de <span style="color: red;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> 
+                    em <span style="color: red;">${this.quantidadeParcelasComplemento} ${this.quantidadeParcelasComplemento == 1 ? 'vez' : 'vezes'}</span> 
+                    para turbinar minha experiência.</b>`;
+        }
+        
+        return `<b>Concordo com o uso de <span style="color: red;">${this.totalDiariasSelecionadas} ${this.totalDiariasSelecionadas == 1 ? 'diária' : 'diárias'}</span> do meu plano.`;
+    }
+
+    get textoTargetComplemento() {
+        return `<b>Parabéns! Você acabou de economizar uma diária do seu plano!<br>
+                Seriam necessárias ${this.totalDiariasSelecionadas + 1} diárias para se hospedar nessa acomodação, mas nós complementamos para você.</b>`
+    }
+
+    get cssDinamicoAceite() {
+        return this.quantidadeParcelasComplemento ? 'width: 768px;' : '';
+    }
+
     async connectedCallback() {
         try
         {
             this.loadSpinner = true;
             await this.obterAssinaturasAtivas(); 
-            this.inserirDatasFormatadasEmPtBr();
             this.inserirHospedesEQuartos();
             this.posicionarComponenteNaTela();  
             this.buscarDiariasNecessariasAoIniciar();   
@@ -97,10 +143,14 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     async obterAssinaturasAtivas() {
-        await obterAssinaturasAtivas({idCaso : this.idDoCaso, checkin:this.checkin})
+        await obterAssinaturasAtivas({ idCaso: this.idDoCaso, checkin: this.checkin, checkout: this.checkout })
         .then(result =>
         {
             this.assinaturasAtivasDTO = result;
+            this.dtCheckIn = this.assinaturasAtivasDTO.dtCheckIn;
+            this.dtCheckInFormatada = this.assinaturasAtivasDTO.dtCheckInFormatada;
+            this.dtCheckOut = this.assinaturasAtivasDTO.dtCheckOut;
+            this.dtCheckOutFormatada = this.assinaturasAtivasDTO.dtCheckOutFormatada;
         })
         .catch(error => {
             toastErro('Erro inesperado checkin', this, error);
@@ -108,7 +158,7 @@ export default class TelaDeResgateDiarias extends LightningElement
     }
 
     handleDecrement(event) {
-
+        this.valorComplementoMenorQueTarget = false;
         this.verificarBotoesHabilitadosOuDesabilitados();
 
         let assinaturaId = event.target.dataset.id;
@@ -128,6 +178,17 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.calcularDiarias(event, true);
     }
 
+    limparComboDeParcelasDoComponenteFilho() {
+        this.quantidadeParcelasComplemento = null;
+        this.valorTotalComplemento = null;
+
+        const compReserva = this.template.querySelector('c-complemento-reserva');
+        
+        if (compReserva && this.renderizaComplemento) {
+            compReserva.limparComboDeParcelas(this.valorConsumidoTotal);
+        }
+    }
+
     calcularDiarias(event, isSoma) {
         let assinaturaId = event.target.dataset.id;
         const assinaturaIndex = this.assinaturasAtivasDTO.listaAssinaturas.findIndex(assinatura => assinatura.id === assinaturaId);
@@ -145,6 +206,8 @@ export default class TelaDeResgateDiarias extends LightningElement
 
             this.assinaturasAtivasDTO.listaAssinaturas.splice(assinaturaIndex, 1, assinatura);
         });
+
+        this.limparComboDeParcelasDoComponenteFilho();
     }
 
     calcularValorConsumidoPorAssinatura(assinatura, isIncremento, event) {
@@ -188,7 +251,7 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.assinaturasAtivasDTO.listaAssinaturas.forEach(assinatura => {
             this.valorConsumidoTotal += assinatura.valorProdutoConsumido;
         });
-        
+
         this.verificarValorConsumidoSuficienteParaReserva();
     }
 
@@ -216,13 +279,15 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarCheckboxDeAcordoDiarias() {
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
+        const checkboxComplemento = this.template.querySelector(`[data-id="checkbox-Acordo-Complemento"]`);
 
-        if (this.valorSuficienteReserva) {
-            checkbox.disabled = false;
-        } else {
+        if (checkbox && !this.valorSuficienteReserva) {
             checkbox.checked = false;
-            checkbox.disabled = true;
             this.naoAceitouAcordo = true;
+        }
+
+        if (checkboxComplemento && !this.valorSuficienteReserva) {
+            checkboxComplemento.checked = false;
         }
     }
 
@@ -236,7 +301,13 @@ export default class TelaDeResgateDiarias extends LightningElement
 
     verificarBotaoConfirmarReserva(){
         const checkbox = this.template.querySelector(`[data-id="checkbox-Acordo-Diarias"]`);
-        this.naoAceitouAcordo = !checkbox.checked;
+        const checkboxComplemento = this.template.querySelector(`[data-id="checkbox-Acordo-Complemento"]`);
+
+        if (checkboxComplemento) {
+            this.naoAceitouAcordo = !checkbox.checked || !checkboxComplemento.checked;
+        } else {
+            this.naoAceitouAcordo = !checkbox.checked;
+        }
     }
 
     verificarBotoesHabilitadosOuDesabilitados() {
@@ -281,21 +352,7 @@ export default class TelaDeResgateDiarias extends LightningElement
         }
     }
 
-    inserirDatasFormatadasEmPtBr() {
-        this.checkout = this.formatarData(this.checkout);
-        this.checkin = this.formatarData(this.checkin);
-    }
-
     estaAntesDoMeioDia(abreviacao) {return abreviacao.indexOf('AM') != -1;}
-
-    formatarData(data) {
-        let dia  = data.getDate().toString().padStart(2, '0'),
-            mes  = (data.getMonth()+1).toString().padStart(2, '0'),
-            ano  = data.getFullYear();
-        let convertTexto = dia+"/"+mes+"/"+ano;
-
-        return convertTexto;
-    }
 
     inserirHospedesEQuartos() {
         const hospede =  {adulto:0, crianca:0 };
@@ -307,17 +364,6 @@ export default class TelaDeResgateDiarias extends LightningElement
         this.hospedesAdultos = hospede.adulto;
         this.hospedesCriancas = hospede.crianca;
         this.quantidadeQuartos = this.hospedes.length;
-    }
-
-    handleSectionToggle(event) {
-        const openSections = event.detail.openSections;
-
-        if (openSections.length === 0) {
-            this.activeSectionsMessage = 'All sections are closed';
-        } else {
-            this.activeSectionsMessage =
-                'Open sections: ' + openSections.join(', ');
-        }
     }
 
     get hotelLink() {
@@ -366,8 +412,8 @@ export default class TelaDeResgateDiarias extends LightningElement
     confirmarHospedesClickHandler() {
         let objetoParam = {
             quartosEscolhidos : this.quartosescolhidos,
-            checkinFormatado : this.checkin,
-            checkoutFormatado : this.checkout,
+            checkinFormatado : this.dtCheckInFormatada,
+            checkoutFormatado : this.dtCheckOutFormatada,
             qtdAdulto : this.hospedesAdultos,
             qtdCrianca : this.hospedesCriancas,
             qtdQuartos : this.quantidadeQuartos,
@@ -375,8 +421,22 @@ export default class TelaDeResgateDiarias extends LightningElement
             horarioSaida : this.horarioCheckOutFormatado,
             assinaturasAtivas : this.assinaturasAtivasDTO,
             qtdDiarias : this.totalDiariasSelecionadas,
-            qtdAssinaturas : this.totalAssinaturasSelecionadas
+            qtdAssinaturas : this.totalAssinaturasSelecionadas,
+            qtdParcelasComplemento : this.quantidadeParcelasComplemento,
+            valorTotalComplemento : this.valorTotalComplemento,
+            dtProximoVencimento : this.assinaturasAtivasDTO.dtProximoVencimento
         };
         this.dispatchEvent(new CustomEvent("exibirinformarhospedesreserva", { detail: objetoParam }));
+    }
+
+    parcelamentoChange(event) {
+        this.quantidadeParcelasComplemento = event.detail.parcelas;
+        this.valorTotalComplemento = event.detail.valorTotalComplemento;
+
+        if (this.quantidadeParcelasComplemento == 0) {
+            this.valorComplementoMenorQueTarget = true;
+            this.valorSuficienteReserva = true;
+            this.desabilitarTodosBotoesSomarDiarias();
+        }
     }
 }

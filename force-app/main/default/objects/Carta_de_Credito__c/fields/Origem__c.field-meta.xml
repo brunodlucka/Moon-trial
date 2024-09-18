@@ -44,6 +44,11 @@ Campo criado para demonstrar ao usuário o processo que deu origem à carta de c
                 <label>Promoção - Mês do consumidor</label>
             </value>
             <value>
+                <fullName>Complemento de reserva</fullName>
+                <default>false</default>
+                <label>Complemento de reserva</label>
+            </value>
+            <value>
                 <fullName>Legado</fullName>
                 <default>false</default>
                 <isActive>false</isActive>

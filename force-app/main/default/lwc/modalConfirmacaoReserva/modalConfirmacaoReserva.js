@@ -35,6 +35,8 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
     @api idCaso;
     @api quantidadeDiarias;
     @api quantidadeAssinaturas;
+    @api quantidadeParcelasComplemento;
+    @api valorTotalComplemento;
     @api isCommunity;
     idProtocolo;
 
@@ -79,6 +81,15 @@ export default class ModalConfirmacaoReserva extends NavigationMixin(LightningEl
 
     get assinaturaSingular() {
         return this.quantidadeAssinaturas == 1;
+    }
+
+    get textoDinamicoConsumo() {
+        if (this.quantidadeParcelasComplemento > 0) {
+            return `${this.labels.modalConfirmacaoReservaConsumo} <span style="color: #BF0000;">${this.quantidadeDiarias} ${this.diariaSingular ? 'diária' : 'diárias'}</span> do seu plano e gerou um adicional de <span style="color: #BF0000;">R$ ${this.valorTotalComplemento.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>, 
+			que será pago em <span style="color: #BF0000;">${this.quantidadeParcelasComplemento} ${this.quantidadeParcelasComplemento == 1 ? 'vez' : 'vezes'}</span> de <span style="color: #BF0000;">R$ ${(Math.floor((this.valorTotalComplemento / this.quantidadeParcelasComplemento) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>.`;
+        }
+
+        return `${this.labels.modalConfirmacaoReservaConsumo} <span style="color: #BF0000;">${this.quantidadeDiarias} ${this.diariaSingular ? 'diária' : 'diárias'}</span> do seu plano.`;
     }
 
     async navegarParaListaDeReservas() {

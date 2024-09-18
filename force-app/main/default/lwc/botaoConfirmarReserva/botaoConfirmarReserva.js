@@ -77,6 +77,10 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
     @api checkinformatado;
     @api checkoutformatado;
 
+    @api quantidadeParcelasComplemento;
+    @api valorTotalComplemento;
+    @api dtProximoVencimento;
+
     getShowModalErro(){
         return this.ShowModalErro;
     }
@@ -226,6 +230,9 @@ export default class BotaoConfirmarReserva extends NavigationMixin(LightningElem
             horarioDeCheckIn: this.informacoesadicionaisdohotel.horario.horarioDeCheckIn,
             horarioDeCheckOut: this.informacoesadicionaisdohotel.horario.horarioDeCheckOut,
             quantidadeDiarias: this.quantidadeDiarias,
+            quantidadeParcelasComplemento: this.quantidadeParcelasComplemento,
+            valorTotalComplemento: this.valorTotalComplemento,
+            dataProximoVencimento: this.dtProximoVencimento
         };
 
         // incluido abaixo a politica e regime alimentação

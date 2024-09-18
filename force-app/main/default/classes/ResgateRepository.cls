@@ -27,16 +27,24 @@ public class ResgateRepository extends AbstractRepository {
                                             Administracao_Hotelaria__r.Amenidades__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                                             Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            CartaDeCredito__c,
+                                            CartaDeCredito__r.Valor_inicial__c,
+                                            CartaDeCredito__r.Data_de_validade__c,
                                             Check_in__c,
                                             Check_out__c,
                                             Data_Cancelamento_Gratis__c,
                                             Conta__c,
                                             Conta__r.Name,
                                             Conta__r.Email__c,
+                                            Conta__r.Id_Assinatura_Vindi__c,
                                             Pontuacao_da_reserva__c,
                                             Legado__c,
                                             RecordTypeId,
-                                            Valor__c
+                                            Valor__c,
+                                            IdVindiComplemento__c,
+                                            QuantidadeParcelasComplemento__c,
+                                            ValorComplemento__c,
+                                            CancelamentoComMulta__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -81,6 +89,7 @@ public class ResgateRepository extends AbstractRepository {
                                             Numero_da_reserva__c,
                                             Caso__c,
                                             Conta__c,
+                                            Conta__r.Id_Assinatura_Vindi__c,
                                             Status__c,
                                             Check_in__c,
                                             Check_out__c,
@@ -94,9 +103,16 @@ public class ResgateRepository extends AbstractRepository {
                                             Administracao_Hotelaria__r.Localizacao__r.Estado_Omnibees__c,
                                             Administracao_Hotelaria__r.Localizacao__r.Pais_Omnibees__c,
                                             Administracao_Hotelaria__r.Id_do_hotel_Omnibees__c,
+                                            CartaDeCredito__c,
+                                            CartaDeCredito__r.Valor_inicial__c,
+                                            CartaDeCredito__r.Data_de_validade__c,
                                             Legado__c,
                                             RecordTypeId,
-                                            Valor__c
+                                            Valor__c,
+                                            IdVindiComplemento__c,
+                                            QuantidadeParcelasComplemento__c,
+                                            ValorComplemento__c,
+                                            CancelamentoComMulta__c
                                     FROM Resgate__c 
                                     WHERE Numero_da_reserva__c =: numeroDaReserva
                                     AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA];

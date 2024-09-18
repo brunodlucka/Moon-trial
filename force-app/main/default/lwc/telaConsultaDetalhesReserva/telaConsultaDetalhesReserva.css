@@ -4,7 +4,7 @@
     font-size: 24px;
     line-height: 29px;
     color: #000000;
-    padding-top: 25px;
+    padding-top: 20px;
 }
 
 .textoQuantidadeQuartos {
@@ -118,6 +118,7 @@ hr.vertical {
 
 .utilizadoStatusClass {
     color: rgb(65, 65, 255);
+    font-size: large;
 }
 
 .ultimo-elemento li:last-child{
@@ -133,11 +134,17 @@ hr.vertical {
 }
 
 .confirmadoStatusClass{
-    color: rgb(77, 214, 77);
+    color: #00bf10;
+    font-size: large;
 }
 
 .canceladoStatusClass {
-    color: rgb(255, 107, 107);
+    color: #BF0000;
+    font-size: large;
+}
+
+.txtReembolso {
+    color: #BF0000;
 }
 
 .mensagemNaoReembolsavel
@@ -289,4 +296,22 @@ li.divisao-quartos {
 
 .alinharEsquerda {
     text-align: left;
+}
+
+.infoCentral {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infoCentralItem {
+    flex-shrink: 0;
+    flex-grow: 1;
+    display: grid;
+    justify-content: center;
+}
+
+.centralizaTexto {
+    text-align: center;
 }

@@ -15,6 +15,14 @@
     color: red;
 }
 
+.textoRodapeManutencao {
+    font-size: 0.95em;
+}
+
+.tableFooter {
+    border-bottom: 1px solid gray;
+}
+
 .table {
     border-collapse: separate; 
     border-spacing: 0 10px;
@@ -24,7 +32,7 @@
     color:#BF0000;
   }
 
-.table, table tr {
+tr {
     box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
     /* border: solid 1px black; */
     /* border-collapse: separate; */
@@ -66,6 +74,14 @@
 }
 
 .centralizacaoTextoBotao
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.centralizacaoTextoBotaoGrid
 {
     display: flex;
     flex-direction: row;
@@ -236,6 +252,18 @@
 .h-35 {
     height: 35px;
 }
+
+.w-250 {
+    width: 250px;
+}
+
+.aceiteFlag  {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+ }
+     
   
 @media (min-width: 1031px) and (max-width: 1220px) {
     .labelAccordion {
@@ -311,7 +339,7 @@
         width: 100% !important;
     } */
     
-    .table, table tr {
+    tr {
         box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
         border-top: 1px solid gray;
         border-left: 1px solid gray;
@@ -345,7 +373,7 @@
         text-align: left;
     }
 
-    .centralizacaoTextoBotao {
+    .centralizacaoTextoBotaoGrid {
         display: flex;
         flex-direction: row;
         justify-content: right;
@@ -394,7 +422,7 @@
         width: 100% !important;
     } */
     
-    .table, table tr {
+    tr {
         box-shadow: 1px 1px 4px 0px rgb(56, 56, 56);
         border-top: 1px solid gray;
         border-left: 1px solid gray;
@@ -428,7 +456,7 @@
         text-align: left;
     }
 
-    .centralizacaoTextoBotao {
+    .centralizacaoTextoBotaoGrid {
         display: flex;
         flex-direction: row;
         justify-content: right;

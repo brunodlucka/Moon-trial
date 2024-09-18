@@ -1,6 +1,14 @@
 public class MarcarReservaOmnibeesCallout {
 
-    private Log log = new Log();
+    Log log;
+
+    public MarcarReservaOmnibeesCallout() {
+        this.log = new Log();
+    }
+
+    public MarcarReservaOmnibeesCallout(Log log) {
+        this.log = log;
+    }
 
     public MarcarReserveOmnibeesResponse marcar (Input entrada) {
         HttpRestBuilder montador = new HttpRestBuilder();
