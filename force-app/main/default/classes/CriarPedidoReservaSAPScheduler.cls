@@ -1,9 +1,9 @@
 global class CriarPedidoReservaSAPScheduler implements Database.Batchable<SObject>, Database.AllowsCallouts, Schedulable {
     global void execute(SchedulableContext sc) {
-        Database.executeBatch(this, 20);
+        Database.executeBatch(this, 1);
     }
 
-    public List<Resgate__c> start(Database.BatchableContext bc) {
+    global List<Resgate__c> start(Database.BatchableContext bc) {
         Integer diasArmazenamento = ConfiguracaoEmpresaUtils.obterDiasParaVerificarAsReservas();
         Date dataDeValidacao = Date.today().addDays(-diasArmazenamento);
 
@@ -12,13 +12,13 @@ global class CriarPedidoReservaSAPScheduler implements Database.Batchable<SObjec
         return resgates;
     }
 
-    public void execute(Database.BatchableContext bc, List<Resgate__c> scope) {
+    global void execute(Database.BatchableContext bc, List<Resgate__c> scope) {
         try {
-            new GerarPedidoReservaSAPUseCase(scope).executar();
+            if (!scope.isEmpty()) new GerarPedidoReservaSAPUseCase(scope).executar();
         } catch(Exception ex) {
             new Log().excecao(ex);
         }
     }
 
-    public void finish(Database.BatchableContext bc) { }
+    global void finish(Database.BatchableContext bc) { }
 }

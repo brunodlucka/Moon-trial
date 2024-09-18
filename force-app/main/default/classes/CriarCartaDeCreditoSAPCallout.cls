@@ -72,6 +72,26 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         return converterParaCorpoDaResposta(resposta);
     }
 
+    public CorpoDaRespostaInterface criarCreditNotes(CorpoDaRequisicao corpo) {
+        System.debug('CARTADECREDITOTRIGGER: requisicao para o sap: payload = ' + corpo.converterParaJSON());
+        HttpRestBuilder montador = new HttpRestBuilder();
+
+        montador
+            .setCustomSettings('CriarCartaDeCreditoSAP')
+            .setHeader(montarCabecalhos())
+            .setBody(corpo.converterParaJSON());
+
+        HttpResponse resposta = montador.send();
+
+        log.add(montador.getHttpRequest(), resposta, LogTipo.INTEGRACAO_SAP);
+
+        if (resposta.getStatusCode() != StatusCode.CREATED) {
+            return null;
+        }
+
+        return converterParaCorpoDaResposta(resposta);
+    }
+
     public interface ComandoInterface {
         String obterCardCode ();
         Date obterDataDeEmissao ();
@@ -97,14 +117,14 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public String DocDate;
         public String DocDueDate;
 
-        public final String DocType = 'I';
-        public final String ControlAccount = '215040001';
-        public final Integer BPL_IDAssignedToInvoice = 1;
+        public String DocType = 'I';
+        public String ControlAccount = '215040001';
+        public Integer BPL_IDAssignedToInvoice = 1;
 
-        public final List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
+        public List<DocumentoDoCorpoDaRequisicao> DocumentLines = new List<DocumentoDoCorpoDaRequisicao>();
         
         public String converterParaJSON () {
-            return JSON.serialize(this);
+            return JSON.serialize(this, true);
         }
     }
 
@@ -113,9 +133,13 @@ public class CriarCartaDeCreditoSAPCallout implements CalloutInterface {
         public Decimal UnitPrice;
 
         public Integer Usage = 18;
-        public final Integer Quantity = 1;
-        public final String ItemCode = '000000';
-        public final String CostingCode = '11212200';
+        public Integer Quantity = 1;
+        public String ItemCode = '000000';
+        public String CostingCode = '11212200';
+
+        public String BaseEntry { get; set; }
+        public String BaseType { get; set; }
+        public String BaseLine { get; set; }
     }
 
     public class CorpoDaResposta implements CorpoDaRespostaInterface {

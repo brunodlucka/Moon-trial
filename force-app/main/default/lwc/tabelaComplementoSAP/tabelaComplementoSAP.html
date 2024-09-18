@@ -1,0 +1,42 @@
+<template>
+    <div class="slds-container_fluid slds-p-around_small">
+        <p class="slds-text-title_caps">Documentos transacionais gerados no SAP pelo complemento da reserva</p>    
+        <br>        
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped" aria-labelledby="element-with-table-label other-element-with-table-label">
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="Tipo de documento">Tipo de documento</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="DocEntry">DocEntry</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="DocNum">DocNum</div>
+                    </th>
+                    <th class="" scope="col">
+                        <div class="slds-truncate" title="TransNum">TransNum</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={dados} for:item="itemDoc">
+                    <tr key={itemDoc} class="slds-hint-parent">
+                        <td data-label="Tipo de documento">
+                            <div class="slds-truncate" title={itemDoc.TipoDocumento__c}>{itemDoc.TipoDocumento__c}</div>
+                        </td>
+                        <td data-label="DocEntry">
+                            <div class="slds-truncate" title={itemDoc.DocEntry__c}>{itemDoc.DocEntry__c}</div>
+                        </td>
+                        <td data-label="DocNum">
+                            <div class="slds-truncate" title={itemDoc.DocNum__c}>{itemDoc.DocNum__c}</div>
+                        </td>
+                        <td data-label="TransNum">
+                            <div class="slds-truncate" title={itemDoc.TransNum__c}>{itemDoc.TransNum__c}</div>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>    
+</template>

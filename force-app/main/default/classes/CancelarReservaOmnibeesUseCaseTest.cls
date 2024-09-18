@@ -29,7 +29,11 @@ public class CancelarReservaOmnibeesUseCaseTest {
         reserva.IdVindiComplemento__c = '844033';
         insert reserva;
 
-        List<Asset> ativos = criarAtivos(reserva, conta);
+        SBQQ__Subscription__c sub = new SBQQ__Subscription__c();
+        sub.SBQQ__Quantity__c = 7;
+        insert sub;
+
+        List<Asset> ativos = criarAtivos(reserva, conta, sub);
         insert ativos;
 
         Request_Parameters__c request = new Request_Parameters__c();
@@ -119,6 +123,18 @@ public class CancelarReservaOmnibeesUseCaseTest {
 
     @isTest
     public static void deveCancelarAReservaComSucessoAplicandoMultaECriandoEAtualizandoRegistrosCorretamenteTest() {
+        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
+
+        StaticResourceCalloutMock mockInativarProdutoAssinatura = new StaticResourceCalloutMock();
+        mockInativarProdutoAssinatura.setStaticResource('PutProductItemResource');
+        multiStaticMock.addRequestMock('callout:Vindi/product_items/844033', mockInativarProdutoAssinatura);
+
+        StaticResourceCalloutMock mockFaturasPagas = new StaticResourceCalloutMock();
+        mockFaturasPagas.setStaticResource('GetBillsResource');
+        multiStaticMock.addRequestMock('callout:Vindi/bills?sort_by=created_at&sort_order=desc&query=status=paid+AND+subscription_id=566857&per_page=50', mockFaturasPagas);
+
+        Test.setMock(HttpCalloutMock.class, multiStaticMock);
+        
         Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
         Contact contato = TestUtils.obterPrimeiroContatoEncontrado();
@@ -290,10 +306,11 @@ public class CancelarReservaOmnibeesUseCaseTest {
         return assunto;
     }
 
-    public static List<Asset> criarAtivos(Resgate__c resgate, Account conta) {
+    public static List<Asset> criarAtivos(Resgate__c resgate, Account conta, SBQQ__Subscription__c assinatura) {
         List<Asset> ativos = new List<Asset>();
         for(Integer i=0; i<10; i++) {
             Asset ativo = criarAtivo(resgate, conta);
+            ativo.SBQQ__CurrentSubscription__c = assinatura.Id;
             ativos.add(ativo);
         }
 

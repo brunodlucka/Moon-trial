@@ -583,6 +583,17 @@ public without sharing class TestUtils {
         }
         return hospede;
     }
+
+    public static Product2 criarProdutoComplemento(){
+        return new Product2(
+            Name = 'Complemento Reserva',
+            ProductCode = 'COMPLEMENTO_RESERVA',
+            IsActive = true,
+            IdVindi__c = '161220',
+            IdSap__c = '000524',
+            Control_Account__c = 112010007
+        );
+    }
     
     public static Product2 criarProdutoBasicoDuplo(){
         return new Product2(
@@ -1199,6 +1210,7 @@ public without sharing class TestUtils {
                 		SBQQ__RenewalQuantity__c,
                 		CreatedDate,
                 		UnitPrice_SAP__c,
+                        Valor_Total_Bruto_da_Assinatura__c,
                 		Valor_Total_Liquido_da_Assinatura__c,
                 		SBQQ__QuoteLine__r.IdVindiItemAssinatura__c,
                  		SBQQ__Product__r.Categoria_SAP__c,
@@ -1346,7 +1358,11 @@ public without sharing class TestUtils {
                         Conta__r.Id_Assinatura_Vindi__c,
                         Pontuacao_da_reserva__c,
                         Legado__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        ValorComplemento__c,
+                        ValorComplementoSemMargem__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c
                 FROM Resgate__c 
                 WHERE RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 LIMIT 1];

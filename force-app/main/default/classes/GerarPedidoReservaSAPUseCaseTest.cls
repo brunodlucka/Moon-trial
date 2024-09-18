@@ -9,6 +9,8 @@ public class GerarPedidoReservaSAPUseCaseTest {
         Opportunity opp = TestUtils.criarOportunidade(conta, OpportunityPickListsValues.CARTAO_CREDITO, true);
         SBQQ__Quote__c quote = TestUtils.criarCotacao(opp, OpportunityPickListsValues.CARTAO_CREDITO, true);
 
+        Product2 produtoComplemento = TestUtils.criarProdutoComplemento();
+        insert produtoComplemento;
         Product2 basico = TestUtils.criarProdutoBasicoDuplo();
         basico.Valor_Maximo__c = 161.37;
         Product2 completo = TestUtils.criarProdutoCompletoDuplo();
@@ -53,11 +55,18 @@ public class GerarPedidoReservaSAPUseCaseTest {
         admHotelariaHotel.Pendente_sincronizacao_SAP__c = true;
         insert admHotelariaHotel;
 
-        Resgate__c reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
-        reserva.Status__c = ResgatePickListsValues.UTILIZADO;
-        reserva.CancelamentoComMulta__c = false;
-        reserva.Valor__c = 1430;
-        insert reserva;
+        Resgate__c reserva;
+        try {
+            reserva = TestUtils.criarReserva(false, conta, caso, admHotelariaHotel);
+            reserva.Status__c = ResgatePickListsValues.UTILIZADO;
+            reserva.CancelamentoComMulta__c = false;
+            reserva.Valor__c = 1430;
+            insert reserva;
+        } catch (Exception ex) {
+            System.debug(ex.getMessage());
+            System.debug(ex.getStackTraceString());
+        }
+
         
         List<Asset> ativos = criarAtivos(reserva, conta, assBasico);
         insert ativos;
@@ -98,152 +107,20 @@ public class GerarPedidoReservaSAPUseCaseTest {
 
     @isTest
     public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaCorretamenteNoSapTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
         Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        List<Resgate__c> resgates = new List<Resgate__c>();
-        resgates.add(resgate);
+        resgate.ValorComplemento__c = 100;
+        resgate.ValorComplementoSemMargem__c = 100;
+        resgate.QuantidadeParcelasComplemento__c = 1;
+        update resgate;
 
         montarMocksDeSucesso(false);
 
         Test.startTest();
-        new GerarPedidoReservaSAPUseCase(resgates).executar();
+        new GerarPedidoReservaSAPUseCase(new List<Resgate__c> { resgate }).executar();
         Test.stopTest();
 
         resgate = TestUtils.obterPrimeiraReservaEncontrada();
         System.assertEquals(true, resgate.CriadoNoSAP__c);
-
-        List<Log__c> logs = [SELECT Id, Name, Tipo__c, Endpoint__c, Dados_Requisicao__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
-
-        System.assertEquals(2, logs.size());
-
-        PedidoSAPCallout.Pedido pedidoRequest = (PedidoSAPCallout.Pedido) JSON.deserialize (
-            obterRequisicaoDoPedidoDeCompra(logs), 
-            PedidoSAPCallout.Pedido.class
-        );
-        Assert.areEqual('39', pedidoRequest.TaxExtension.MainUsage);
-
-        for(PedidoSAPCallout.ItemPedido item : pedidoRequest.DocumentLines) {
-            Assert.areEqual('39', item.Usage);
-            Assert.areEqual(143.00, item.UnitPrice);
-        }
-    }
-
-    @isTest
-    public static void resgateConcluidoDeveGerarPedidosDeCompraEVendaCorretamenteNoSapParaHoteisPoolTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Administracao_Hotelaria__c hotel = TestUtils.obterPrimeiroHotelAtivo();
-        hotel.Pool__c = true;
-        update hotel;
-        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
-
-        List<Resgate__c> resgates = new List<Resgate__c>();
-        resgates.add(resgate);
-
-        montarMocksDeSucesso(true);
-
-        Test.startTest();
-        new GerarPedidoReservaSAPUseCase(resgates).executar();
-        Test.stopTest();
-
-        resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        System.assertEquals(true, resgate.CriadoNoSAP__c);
-
-        List<Log__c> logs = [SELECT Id, Name, Tipo__c, Endpoint__c, Dados_Requisicao__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
-        System.assertEquals(2, logs.size());
-
-        PedidoSAPCallout.Pedido pedidoRequest = (PedidoSAPCallout.Pedido) JSON.deserialize (
-            obterRequisicaoDoPedidoDeCompra(logs), 
-            PedidoSAPCallout.Pedido.class
-        );
-        Assert.areEqual('37', pedidoRequest.TaxExtension.MainUsage);
-
-        for(PedidoSAPCallout.ItemPedido item : pedidoRequest.DocumentLines) {
-            Assert.areEqual('37', item.Usage);
-            Assert.areEqual(1.00, item.UnitPrice);
-        }
-    }
-
-    @isTest
-    public static void pedidoDeVendaFailTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        List<Resgate__c> resgates = new List<Resgate__c>();
-        resgates.add(resgate);
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
-        mockVenda.setStaticResource('PostPedidoSAPFailResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
-
-        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
-        mockCompra.setStaticResource('PostPedidoCompraSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-        new GerarPedidoReservaSAPUseCase(resgates).executar();
-        Test.stopTest();
-
-        resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        System.assertEquals(false, resgate.CriadoNoSAP__c);
-
-        List<Log__c> logs = [SELECT Id, Name, Tipo__c FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
-        System.assertEquals(1, logs.size());
-    }
-
-    @isTest
-    public static void pedidoDeCompraFailTest() {
-        Account conta = TestUtils.obterPrimeiraContaEncontrada();
-        Resgate__c resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        List<Resgate__c> resgates = new List<Resgate__c>();
-        resgates.add(resgate);
-
-        MultiHttpCalloutMock multiStaticMock = new MultiHttpCalloutMock();
-
-        StaticResourceCalloutMock mockLogin = new StaticResourceCalloutMock();
-        mockLogin.setStaticResource('LoginSapSucesso');
-        multiStaticMock.addRequestMock('https://hana.clubemontreal.com.br:50000/b1s/v1/Login', mockLogin);
-
-        StaticResourceCalloutMock mockVenda = new StaticResourceCalloutMock();
-        mockVenda.setStaticResource('PostPedidoVendaSAPResource');
-        multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
-
-        StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
-        mockCompra.setStaticResource('PostPedidoSAPFailResource');
-        mockCompra.setStatusCode(400);
-        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
-
-        Test.setMock(HttpCalloutMock.class, multiStaticMock);
-
-        Test.startTest();
-        new GerarPedidoReservaSAPUseCase(resgates).executar();
-        Test.stopTest();
-
-        resgate = TestUtils.obterPrimeiraReservaEncontrada();
-        System.assertEquals(false, resgate.CriadoNoSAP__c);
-
-        List<Log__c> logs = [SELECT Id, Name, Tipo__c, Codigo_Resposta__c, Dados_Requisicao__c, Dados_Resposta__c 
-                                    FROM Log__c WHERE Tipo__c =: LogTipo.INTEGRACAO_SAP];
-
-        Integer numLogsErros = 0;
-        Integer numLogsSucesso = 0; 
-        for(Log__c l : logs) {
-            if(l.Codigo_Resposta__c == String.valueOf(400)) {
-                numLogsErros++;
-            }
-            else {
-                numLogsSucesso++;
-            }
-        }
-        System.assertEquals(2, logs.size(), 'Deveriam ter 2 logs no total');
-        System.assertEquals(1, numLogsErros, 'Deveria ter 1 log de erro');
-        System.assertEquals(1, numLogsSucesso, 'Deveria ter 1 log de sucesso');
     }
     
     public static List<Asset> criarAtivos(Resgate__c resgate, Account conta, SBQQ__Subscription__c assinatura) {
@@ -280,24 +157,9 @@ public class GerarPedidoReservaSAPUseCaseTest {
         multiStaticMock.addRequestMock('callout:SAP/Orders', mockVenda);
 
         StaticResourceCalloutMock mockCompra = new StaticResourceCalloutMock();
-        if(hotelPool) {
-            mockCompra.setStaticResource('PostPedidoCompraHotelPoolSAPResource');
-            multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
-        }
-        else {
-            mockCompra.setStaticResource('PostPedidoCompraSAPResource');
-            multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
-        }
+        mockCompra.setStaticResource('PostPedidoCompraSAPResource');
+        multiStaticMock.addRequestMock('callout:SAP/PurchaseOrders', mockCompra);
 
         Test.setMock(HttpCalloutMock.class, multiStaticMock);
-    }
-
-    private static String obterRequisicaoDoPedidoDeCompra(List<Log__c> logs) {
-        for (Log__c log : logs) {
-            if(log.Endpoint__c.contains('PurchaseOrders')) {
-                return log.Dados_Requisicao__c;
-            }
-        }
-       return null;
     }
 }

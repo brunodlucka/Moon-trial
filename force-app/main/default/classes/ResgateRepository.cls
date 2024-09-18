@@ -9,6 +9,7 @@ public class ResgateRepository extends AbstractRepository {
     public Resgate__c obterPorId(Id resgateId) {
         List<Resgate__c> resgates = [SELECT Id,
                                             Name,
+                                            CreatedDate,
                                             Numero_da_reserva__c,
                                             Caso__c,
                                             Detalhes__c,
@@ -37,6 +38,7 @@ public class ResgateRepository extends AbstractRepository {
                                             Conta__r.Name,
                                             Conta__r.Email__c,
                                             Conta__r.Id_Assinatura_Vindi__c,
+                                            Conta__r.Id_SAP__c,
                                             Pontuacao_da_reserva__c,
                                             Legado__c,
                                             RecordTypeId,
@@ -44,7 +46,8 @@ public class ResgateRepository extends AbstractRepository {
                                             IdVindiComplemento__c,
                                             QuantidadeParcelasComplemento__c,
                                             ValorComplemento__c,
-                                            CancelamentoComMulta__c
+                                            CancelamentoComMulta__c,
+                                            DataProximoVencimento__c
                                     FROM Resgate__c
                                     WHERE Id =: resgateId];
 
@@ -163,6 +166,7 @@ public class ResgateRepository extends AbstractRepository {
                         Name,
                         Caso__c,
                         Conta__c,
+                        Conta__r.Id_SAP__c,
                         CriadoNoSAP__c,
                         Status__c,
                         Check_in__c,
@@ -183,7 +187,11 @@ public class ResgateRepository extends AbstractRepository {
                         CancelamentoComMulta__c,
                         Valor__c,
                         Pontuacao_da_reserva__c,
-                        RecordTypeId
+                        RecordTypeId,
+                        IdVindiComplemento__c,
+                        ValorComplemento__c,
+                        ValorComplementoSemMargem__c,
+                        QuantidadeParcelasComplemento__c
                 FROM Resgate__c 
                 WHERE CriadoNoSAP__c = false
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
@@ -365,4 +373,40 @@ public class ResgateRepository extends AbstractRepository {
                             AND Status =: AssetPickListsValues.CONVERTIDO
                             AND (DocEntry__c = null OR DocEntry_PC__c = null))];
     }   
+
+    public List<Resgate__c> obterResgatesComComplementoParaIntegracaoComSAP() {
+        return [SELECT Id, 
+                        Conta__c, 
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_Assinatura_Vindi__c,
+                        CreatedDate, 
+                        Check_in__c,
+                        Check_out__c,
+                        DataProximoVencimento__c,
+                        Numero_da_reserva__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorComplemento__c
+                FROM Resgate__c
+                WHERE ValorComplemento__c != null AND ValorComplemento__c > 0
+                AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
+                AND Id NOT IN (SELECT Resgate__c FROM ComplementoSAP__b)];
+    }
+
+    public List<Resgate__c> obterResgatePeloIdVindiComplemento(String idVindiComplemento) {
+        return [SELECT Id, 
+                        Conta__c, 
+                        Conta__r.Id_SAP__c,
+                        Conta__r.Id_Assinatura_Vindi__c,
+                        CreatedDate, 
+                        Check_in__c,
+                        Check_out__c,
+                        DataProximoVencimento__c,
+                        Numero_da_reserva__c,
+                        IdVindiComplemento__c,
+                        QuantidadeParcelasComplemento__c,
+                        ValorComplemento__c
+                FROM Resgate__c
+                WHERE IdVindiComplemento__c =: idVindiComplemento];
+    }
 }

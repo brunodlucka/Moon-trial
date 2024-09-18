@@ -8,10 +8,10 @@ public class ResgateCanceladoRepositoryTest {
 
         ResgateCanceladoRepository repo = new ResgateCanceladoRepository();
 
-        // Test.startTest();
-        // List<ResgateCancelado__b> lista = repo.retornaRegistrosResgateCancelado(resgate.Id);
-        // Test.stopTest();
+        Test.startTest();
+        List<ResgateCancelado__b> lista = repo.retornaRegistrosResgateCancelado(resgate.Id);
+        Test.stopTest();
 
-        // System.debug(lista);
+        System.debug(lista);
     }
 }

@@ -124,23 +124,41 @@ public class CancelarReservaOmnibeesUseCase {
 
     private void insereAtivosResgateCancelado() {
         this.ativosDoResgate = this.assetRepo.obterPorResgates(new List<String> { this.resgate.Id }, new List<String> { AssetPickListsValues.RESERVADO });
+        
+        if (this.semMulta) {
+            Map<Id, Decimal> mapAssinaturaDiarias = new Map<Id, Decimal>();
+            Map<Id, Decimal> mapAssinaturaValor = new Map<Id, Decimal>();
+            List<ResgateCancelado__b> listResgateCancelado = new List<ResgateCancelado__b>();
 
-        // if (this.semMulta && !Test.isRunningTest()) {
-        //     List<ResgateCancelado__b> listResgateCancelado = new List<ResgateCancelado__b>();
+            for (Asset ativo : this.ativosDoResgate) {
+                if (mapAssinaturaDiarias.containsKey(ativo.SBQQ__CurrentSubscription__c)) {
+                    Decimal qtd = mapAssinaturaDiarias.get(ativo.SBQQ__CurrentSubscription__c) + 1;
+                    mapAssinaturaDiarias.put(ativo.SBQQ__CurrentSubscription__c, qtd);
+                } else {
+                    mapAssinaturaDiarias.put(ativo.SBQQ__CurrentSubscription__c, 1);
+                }
 
-        //     for (Asset ativo : this.ativosDoResgate) {
-        //         ResgateCancelado__b resgateCancel = new ResgateCancelado__b();
-        //         resgateCancel.Resgate__c = this.resgate.Id;
-        //         resgateCancel.Assinatura__c = ativo.SBQQ__CurrentSubscription__c;
-        //         resgateCancel.Ativo__c = ativo.Id;
-        //         resgateCancel.Produto__c = ativo.Product2Id;
-        //         resgateCancel.ValorDiaria__c = ativo.Valor_de_resgate__c;
-                
-        //         listResgateCancelado.add(resgateCancel);
-        //     }
+                Decimal valorResgate = ativo.Valor_de_resgate__c ?? 0;
+                if (mapAssinaturaValor.containsKey(ativo.SBQQ__CurrentSubscription__c)) {
+                    Decimal valor = mapAssinaturaValor.get(ativo.SBQQ__CurrentSubscription__c) + valorResgate;
+                    mapAssinaturaValor.put(ativo.SBQQ__CurrentSubscription__c, valor);
+                } else {
+                    mapAssinaturaValor.put(ativo.SBQQ__CurrentSubscription__c, valorResgate);
+                }
+            }
+
+            for (Id subId : mapAssinaturaDiarias.keySet()) {
+                ResgateCancelado__b rc = new ResgateCancelado__b(
+                    Resgate__c = this.resgate.Id,
+                    Assinatura__c = subId,
+                    QuantidadeDiarias__c = mapAssinaturaDiarias.get(subId),
+                    ValorResgate__c = mapAssinaturaValor.get(subId)
+                );
+                listResgateCancelado.add(rc);
+            }
     
-        //     if (!listResgateCancelado.isEmpty()) { Database.insertImmediate(listResgateCancelado); }
-        // }
+            if (!listResgateCancelado.isEmpty() && !Test.isRunningTest()) { Database.insertImmediate(listResgateCancelado); }
+        }
     }
 
     private void gerarCartaDeCreditoComplementoPago(Case casoCriado) {
@@ -169,6 +187,14 @@ public class CancelarReservaOmnibeesUseCase {
     private void atualizarRegistros() {
         atualizarAtivos();
         atualizarResgate();
+
+        // integrar carta de crédito no SAP
+        if (this.resgate.CartaDeCredito__c != null) {
+            ComplementoReservaAsync__e event = new ComplementoReservaAsync__e();
+            event.ResgateId__c = this.resgate.Id;
+            event.CartaDeCreditoId__c = this.resgate.CartaDeCredito__c;
+            EventBus.publish(event);
+        }
     }
 
     private void criarRegistros() {

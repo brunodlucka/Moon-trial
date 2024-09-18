@@ -34,7 +34,12 @@ public class CartaDeCreditoTriggerHandler {
                 log
             );
 
-            criarCartaDeCreditoSAPUseCase.executar(cartas);
+            List<Carta_de_Credito__c> cartasFilterSAP = new List<Carta_de_Credito__c>();
+            for (Carta_de_Credito__c cc : cartas) {
+                if (cc.Origem__c != CartaDeCreditoPickListsValues.COMPLEMENTO_RESERVA) { cartasFilterSAP.add(cc); }
+            }
+
+            if (!cartasFilterSAP.isEmpty()) { criarCartaDeCreditoSAPUseCase.executar(cartasFilterSAP); }
         }
     }
 }
