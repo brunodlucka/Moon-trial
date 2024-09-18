@@ -10945,11 +10945,11 @@ Até logo !!</message>
                     <messageIdentifier>9163f578-71d6-41b6-9bee-2cceb7db86ea</messageIdentifier>
                 </botMessages>
                 <botQuickReplyOptions>
-                    <literalValue>Sou ou já fui cliente Montreal</literalValue>
+                    <literalValue>Sou cliente Montreal</literalValue>
                     <quickReplyOptionIdentifier>519b4c43-9dfd-48f1-b1ff-5283dd9d8abb</quickReplyOptionIdentifier>
                 </botQuickReplyOptions>
                 <botQuickReplyOptions>
-                    <literalValue>Ainda não sou cliente Montreal</literalValue>
+                    <literalValue>Ainda não sou cliente Montreal ou já fui e desejo retornar</literalValue>
                     <quickReplyOptionIdentifier>096a8150-1e21-4652-9988-279b77eefff2</quickReplyOptionIdentifier>
                 </botQuickReplyOptions>
                 <botQuickReplyOptions>
@@ -10981,7 +10981,7 @@ Até logo !!</message>
                 <leftOperandName>IdentificarCliente</leftOperandName>
                 <leftOperandType>ConversationVariable</leftOperandType>
                 <operatorType>Equals</operatorType>
-                <rightOperandValue>Sou ou já fui cliente Montreal</rightOperandValue>
+                <rightOperandValue>Sou cliente Montreal</rightOperandValue>
             </botStepConditions>
             <botStepConditions>
                 <leftOperandName>IdentificarCliente</leftOperandName>
@@ -10996,7 +10996,7 @@ Até logo !!</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>9d3f80d7-a7ad-4142-81c5-b8dfb73b3cd3</stepIdentifier>
+                <stepIdentifier>14592d6c-16d4-4cec-889e-e7be1d9cfe2b</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>Or</conditionLogicType>
@@ -11008,7 +11008,7 @@ Até logo !!</message>
                 <leftOperandName>IdentificarCliente</leftOperandName>
                 <leftOperandType>ConversationVariable</leftOperandType>
                 <operatorType>Equals</operatorType>
-                <rightOperandValue>Ainda não sou cliente Montreal</rightOperandValue>
+                <rightOperandValue>Ainda não sou cliente Montreal ou já fui e desejo retornar</rightOperandValue>
             </botStepConditions>
             <botSteps>
                 <botNavigation>
@@ -11017,7 +11017,7 @@ Até logo !!</message>
                     </botNavigationLinks>
                     <type>Redirect</type>
                 </botNavigation>
-                <stepIdentifier>1e795d9d-5da3-4588-b3fe-43ae8d677158</stepIdentifier>
+                <stepIdentifier>76fe7d43-e13c-46ce-87d6-f626d3306824</stepIdentifier>
                 <type>Navigation</type>
             </botSteps>
             <conditionLogicType>And</conditionLogicType>
@@ -11587,4 +11587,5 @@ Até logo!</message>
         <nlpProviderType>EinsteinAi</nlpProviderType>
     </nlpProviders>
     <smallTalkEnabled>false</smallTalkEnabled>
+    <toneType>Casual</toneType>
 </BotVersion>
