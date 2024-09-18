@@ -8,6 +8,10 @@
 		<name>ApexClass</name>
 	</types>
 	<types>
+		<members>ExtratoFinanceiroPdf</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
 		<members>botaoExtratoFinanceiroComunidade</members>
 		<members>consultaFaturaVindi</members>
 		<members>extratoFinanceiro</members>
