@@ -1,6 +1,7 @@
 import { api, LightningElement, track, wire } from 'lwc';
 import gerarExtrato from '@salesforce/apex/ExtratoFinanceiroController.gerarExtrato';
 import enviarEmail from '@salesforce/apex/ExtratoFinanceiroController.enviarEmail';
+import isCommunity from '@salesforce/apex/ExtratoFinanceiroController.isCommunity';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import { CurrentPageReference } from 'lightning/navigation';
 import { toastErro, toastAviso, toastSucesso } from 'c/showToast';
@@ -35,6 +36,8 @@ export default class ExtratoFinanceiro extends LightningElement {
     @api recordId;
     @track loadSpinner = false;
     
+    comunidade;
+    
     dataInicio;
     dataFim;
 
@@ -43,11 +46,15 @@ export default class ExtratoFinanceiro extends LightningElement {
     @wire(CurrentPageReference)
     getStateParameters(currentPageReference) {
         if (currentPageReference) {
-            this.recordId = currentPageReference.state.recordId;
+            console.log('currentPageReference.state.recordId --> ' + currentPageReference.state.recordId);
+            this.recordId = currentPageReference.state.recordId != null ? currentPageReference.state.recordId : this.recordId;
         }
     }
 
     renderedCallback() {
+
+        this.comunidade = !this.isCommunity();
+
         loadScript(this, downloadjs)
         .then(() => {})
         .catch(error => toastErro(ERRO_INESPERADO_MSG, this, error));
@@ -66,6 +73,9 @@ export default class ExtratoFinanceiro extends LightningElement {
     }
 
     handleClick(event) {        
+
+        console.log('event.target.name -----> ' + event.target.name);
+
         if (event.target.name == CANCELAR) {
             this.dispatchEvent(new CloseActionScreenEvent());
             return;
@@ -100,6 +110,12 @@ export default class ExtratoFinanceiro extends LightningElement {
         }
     }
 
+    isCommunity(){
+        isCommunity().then(result => {
+            return result;
+        })
+    }
+
     validarPreenchimentoDasDatas() {
         let datasValidas = true;
         let elements = this.template.querySelectorAll('.w-380');
@@ -115,6 +131,11 @@ export default class ExtratoFinanceiro extends LightningElement {
 
     gerarExtrato() {
         this.loadSpinner = true;
+        console.log('this.recordId ---> ' + this.recordId);
+
+        console.log('this.dataInicio ---> ' + this.dataInicio);
+        console.log('this.dataFim ---> ' + this.dataFim);
+
         gerarExtrato({recordId : this.recordId, dataInicio : this.dataInicio, dataFim : this.dataFim})
         .then(result => {
             if(result === EXCECAO) {

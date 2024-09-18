@@ -11,7 +11,12 @@ public class ExtratoFinanceiroController {
 
     @AuraEnabled
     public static String gerarExtrato(String recordId, Date dataInicio, Date dataFim) {
+
+        System.debug('GERAR EXTRATO recordId --> ' + recordId);
+
         Contrato_Pai__c contratoPai = obterContratoPaiQueIniciouController(recordId);
+
+        System.debug('contratoPai --> ' + contratoPai);
 
         try {
             PageReference pageRef = Page.ExtratoFinanceiroPdf;
@@ -27,6 +32,9 @@ public class ExtratoFinanceiroController {
                 pageRef.getParameters().put('dataInicio', String.valueOf(dataInicio));
                 pageRef.getParameters().put('dataFim', String.valueOf(dataFim));
             }
+
+            System.debug('pageRef --> ' + pageRef);
+            System.debug('pageRef.getContent() --> ' + pageRef.getContent());
 
             Blob pagina = !Test.isRunningTest() ? pageRef.getContent() : Blob.valueOf('Fake');
 
@@ -56,6 +64,12 @@ public class ExtratoFinanceiroController {
             log.salvar();
             return false;
         }
+    }
+
+    @AuraEnabled
+    public static boolean isCommunity(){
+        Id siteId = Site.getSiteId();
+        return siteId != null;
     }
 
     private static Contrato_Pai__c obterContratoPaiQueIniciouController(Id contratoPaiId) {

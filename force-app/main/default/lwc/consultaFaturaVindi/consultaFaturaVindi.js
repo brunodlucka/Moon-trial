@@ -37,6 +37,7 @@ const COPIAR_CODIGO_BARRAS = 'copiar-codigo-barras';
 export default class ConsultaFaturaVindi extends LightningElement {
     @api recordId;
     @api accountId;
+    @track contractId;
     @track fatura;
     @track detalhesFatura;
     @track cobranca;
@@ -79,6 +80,8 @@ export default class ConsultaFaturaVindi extends LightningElement {
             if(this.accountId){
                 this.recordId = await obterContratoPaiDaConta({'idConta' : this.accountId});
             }
+            this.contractId = this.recordId;
+            console.log('this.contractId ----> ' + this.contractId);
             this.consultarFaturas();
             this.exibirListagemDeFaturas = true;
         }catch(ex){
