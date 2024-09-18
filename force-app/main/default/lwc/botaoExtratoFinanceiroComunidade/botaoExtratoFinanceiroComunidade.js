@@ -7,9 +7,7 @@ export default class BotaoExtratoFinanceiroComunidade extends LightningElement {
     showModal = false;
 
     handleClick() {
-        console.log('BOTAO COMUNIDADE recordId ----> ' + this.recordId);
         this.contractId = this.recordId;
-        console.log('BOTAO COMUNIDADE this.contractId ----> ' + this.contractId);
         this.showModal = true;
     }
 
@@ -19,8 +17,6 @@ export default class BotaoExtratoFinanceiroComunidade extends LightningElement {
 
     handleFilhoEvento(event) {
         const mensagemDoFilho = event.detail.mensagem;
-        console.log('Mensagem recebida do filho:', mensagemDoFilho);
-
         this.showModal = false;
     }
 }
