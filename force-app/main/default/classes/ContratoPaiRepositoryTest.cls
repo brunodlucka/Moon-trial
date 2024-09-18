@@ -21,16 +21,22 @@ public class ContratoPaiRepositoryTest {
        insert cp;
     }
 
-   @isTest 
-   static void obterPorIdDaConta() {
+    @isTest 
+    static void obterPorIdDaConta() {
 
-    Account contaId = [SELECT ID FROM Account WHERE Name != 'Teste Conta sem Contato'];
+        Account contaId = [SELECT ID FROM Account WHERE Name != 'Teste Conta sem Contato'];
+        List<Id> contaIds = new List<Id>();
+        contaIds.add(contaId.Id);
 
-    Test.startTest();
-    Contrato_Pai__c contrato = new ContratoPaiRepository().obterPor(contaId.Id);
-    Test.stopTest();
+        Test.startTest();
+            Contrato_Pai__c contrato = new ContratoPaiRepository().obterPor(contaId.Id);
+            Contrato_Pai__c contratoTodosStatus = new ContratoPaiRepository().obterPorAccountIdTodosOsStatus(contaId.Id);
+            List<Contrato_Pai__c> contratos = new ContratoPaiRepository().obterPor(contaIds);
+        Test.stopTest();
 
-    System.assert(contrato != null);
+        System.assert(contrato != null);
+        System.assert(contratos != null);
+        System.assert(contratoTodosStatus != null);
     }
 
    @isTest

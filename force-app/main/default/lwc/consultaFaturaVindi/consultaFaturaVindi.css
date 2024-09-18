@@ -75,6 +75,11 @@ margin-left: 5px;
     padding-right: 32px;
 }
 
+.grid-container {
+    display: grid;
+    justify-content: end; 
+}
+
 @media (min-width: 300) and (max-width: 900px) {
     .fonte {
         font-size: 12px;

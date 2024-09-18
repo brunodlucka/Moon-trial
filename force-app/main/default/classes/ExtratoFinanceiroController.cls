@@ -11,6 +11,7 @@ public class ExtratoFinanceiroController {
 
     @AuraEnabled
     public static String gerarExtrato(String recordId, Date dataInicio, Date dataFim) {
+
         Contrato_Pai__c contratoPai = obterContratoPaiQueIniciouController(recordId);
 
         try {
@@ -56,6 +57,12 @@ public class ExtratoFinanceiroController {
             log.salvar();
             return false;
         }
+    }
+
+    @AuraEnabled
+    public static boolean isCommunity(){
+        Id siteId = Site.getSiteId();
+        return siteId != null;
     }
 
     private static Contrato_Pai__c obterContratoPaiQueIniciouController(Id contratoPaiId) {
