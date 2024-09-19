@@ -1,21 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ContratoPaiRepository</members>
-		<members>ContratoPaiRepositoryTest</members>
-		<members>ExtratoFinanceiroController</members>
-		<members>ExtratoFinanceiroControllerTest</members>
+		<members>ComplementoReservaController</members>
+		<members>ComplementoReservaControllerTest</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>ExtratoFinanceiroPdf</members>
-		<name>ApexPage</name>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Admin</members>
+		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
+		<name>FlexiPage</name>
 	</types>
 	<types>
-		<members>botaoExtratoFinanceiroComunidade</members>
-		<members>consultaFaturaVindi</members>
-		<members>extratoFinanceiro</members>
-		<name>LightningComponentBundle</name>
+		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Administrador</members>
+		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Padrão</members>
+		<name>Layout</name>
 	</types>
 	<version>60.0</version>
 </Package>

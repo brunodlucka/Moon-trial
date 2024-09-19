@@ -215,7 +215,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.QuantidadeParcelasComplemento__c</fieldItem>
                 <identifier>RecordQuantidadeParcelasComplemento_cField</identifier>
@@ -225,7 +225,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ValorComplemento__c</fieldItem>
                 <identifier>RecordValorComplemento_cField</identifier>
@@ -235,7 +235,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Valor__c</fieldItem>
                 <identifier>RecordValor_cField</identifier>
@@ -252,7 +252,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.DataProximoVencimento__c</fieldItem>
                 <identifier>RecordDataProximoVencimento_cField</identifier>
@@ -262,7 +262,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.CartaDeCredito__c</fieldItem>
                 <identifier>RecordCartaDeCredito_cField</identifier>
@@ -272,7 +272,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.ComplementoCanceladoVindi__c</fieldItem>
                 <identifier>RecordComplementoCanceladoVindi_cField</identifier>
@@ -617,6 +617,16 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>tabelaComplementoSAP</componentName>
+                <identifier>c_tabelaComplementoSAP</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-fa193d72-419f-4092-a9c2-f95ab827ca3a</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
@@ -645,6 +655,33 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-fa193d72-419f-4092-a9c2-f95ab827ca3a</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Complemento SAP</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 AND 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!$User.Profile.Name}</leftValue>
+                        <operator>CONTAINS</operator>
+                        <rightValue>Financeiro</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.ValorComplemento__c}</leftValue>
+                        <operator>GT</operator>
+                        <rightValue>0</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <name>Facet-6e98a914-f664-4b33-bbb3-cdc213f5e6bd</name>
