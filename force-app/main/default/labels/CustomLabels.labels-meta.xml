@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>botaoCancelarReservaBotaoCancelarComMulta</fullName>
-        <categories>Omnibees</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Componente &quot;botaoCancelarReserva&quot; - Texto botão cancelar com multa</shortDescription>
-        <value>CANCELAR RESERVA SEM REEMBOLSO</value>
-    </labels>
-    <labels>
-        <fullName>modalConfirmacaoReservaMensagemAgenciaViagens</fullName>
-        <categories>Omnibees: Modal Confirmação de Reservas</categories>
+        <fullName>txtInfoAdicaoDiariasManutencaoAssinatura</fullName>
+        <categories>Upgrade de plano</categories>
         <language>pt_BR</language>
         <protected>false</protected>
-        <shortDescription>Mensagem sobre agência de viagens</shortDescription>
-        <value>Na Montreal, você também pode adquirir passagens aéreas, aluguel de carros, comprar ingressos para passeios, parques, cruzeiros e outros serviços para a sua viagem ficar completa. Para mais informações, ligue para 0800 610 3311, opção 3.</value>
+        <shortDescription>Texto informativo manutenção de assinatura</shortDescription>
+        <value>Você pode aumentar o número de diárias em sua conta ao adquirir um novo plano, de acordo com as diretrizes estabelecidas no regulamento da Montreal.</value>
+    </labels>
+    <labels>
+        <fullName>txtInfoAdicionarDiariasAjustarPlano</fullName>
+        <categories>Adicionar Diárias</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Texto informativo Adicionar Diárias</shortDescription>
+        <value>Você pode comprar diárias avulsas para fazer sua reserva. Você faz o pagamento em até 3x e as diárias valem por 12 meses, sem renovação.</value>
     </labels>
 </CustomLabels>

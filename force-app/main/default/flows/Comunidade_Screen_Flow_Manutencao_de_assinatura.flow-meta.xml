@@ -4,7 +4,7 @@
     <decisions>
         <name>Verifica_tipo_de_manutencao_escolhida</name>
         <label>Verifica tipo de manutenção escolhida</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>242</locationY>
         <defaultConnector>
             <targetReference>Comunidade_Screen_Flow_Upgrade_de_plano</targetReference>
@@ -25,8 +25,26 @@
             </connector>
             <label>Adicionar Diárias</label>
         </rules>
+        <rules>
+            <name>Novo_Plano</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>VAR_tipoManutencao</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NOVO_PLANO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ComunidadeScreenFlowAdicaoDeDiarias</targetReference>
+            </connector>
+            <label>Novo Plano</label>
+        </rules>
     </decisions>
-    <description>13/12/2023 - Leonardo Barão
+    <description>19/09/2024 - Junior Zandrowski
+Adicionado a opção &apos;Novo Plano&apos; (US 7912).
+
+13/12/2023 - Leonardo Barão
 Fluxo de tela utilizado na comunidade para realização de manutenção de assinatura.</description>
     <environments>Default</environments>
     <interviewLabel>Comunidade - Screen Flow - Manutenção de assinatura {!$Flow.CurrentDateTime}</interviewLabel>
@@ -54,7 +72,7 @@ Fluxo de tela utilizado na comunidade para realização de manutenção de assin
     <screens>
         <name>telaInicial_ManutencaoAssinatura</name>
         <label>Tela Inicial - Manutenção de Assinatura</label>
-        <locationX>182</locationX>
+        <locationX>314</locationX>
         <locationY>134</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
@@ -83,7 +101,7 @@ Fluxo de tela utilizado na comunidade para realização de manutenção de assin
         <showHeader>false</showHeader>
     </screens>
     <start>
-        <locationX>56</locationX>
+        <locationX>188</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>telaInicial_ManutencaoAssinatura</targetReference>
@@ -93,10 +111,17 @@ Fluxo de tela utilizado na comunidade para realização de manutenção de assin
     <subflows>
         <name>Comunidade_Screen_Flow_Upgrade_de_plano</name>
         <label>Comunidade - Screen Flow - Upgrade de plano</label>
-        <locationX>314</locationX>
+        <locationX>578</locationX>
         <locationY>350</locationY>
         <flowName>Comunidade_Screen_Flow_Upgrade_de_plano</flowName>
         <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>ComunidadeScreenFlowAdicaoDeDiarias</name>
+        <label>Comunidade - Screen Flow - Adição de diárias</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <flowName>ComunidadeScreenFlowAdicaoDeDiarias</flowName>
     </subflows>
     <subflows>
         <name>Screen_Flow_Adicao_de_diarias_Ciclos_reduzidos</name>

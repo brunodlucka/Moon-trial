@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>ComplementoReservaController</members>
-		<members>ComplementoReservaControllerTest</members>
-		<name>ApexClass</name>
+		<members>txtInfoAdicaoDiariasManutencaoAssinatura</members>
+		<members>txtInfoAdicionarDiariasAjustarPlano</members>
+		<name>CustomLabel</name>
 	</types>
 	<types>
-		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Admin</members>
-		<members>Pagina_de_registro_Resgate_Reserva_clube_montreal_Padrao</members>
-		<name>FlexiPage</name>
+		<members>Comunidade_Screen_Flow_Manutencao_de_assinatura</members>
+		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
+		<name>Flow</name>
 	</types>
 	<types>
-		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Administrador</members>
-		<members>Resgate__c-Layout de página - Resgate - Reserva Clube Montreal - Padrão</members>
-		<name>Layout</name>
+		<members>comunidadeManutencaoAssinatura</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
