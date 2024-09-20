@@ -186,6 +186,13 @@
             <targetReference>Tela_Upgrade_de_plano_Detalhes</targetReference>
         </connector>
     </assignments>
+    <constants>
+        <name>textoNaoElegivel</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Que pena! Não será possível fazer o upgrade do seu plano. Vi que você não tem diárias disponíveis dentro do período vigente.</stringValue>
+        </value>
+    </constants>
     <decisions>
         <name>A_calculadora_retornou_os_valores</name>
         <label>A calculadora retornou os valores?</label>
@@ -318,7 +325,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>10/07/2024 - Junior Zandrowski
+    <description>19/09/2024 - Junior Zandrowski
+Alterado o texto para assinaturas não elegíveis, centralizado em uma constante para ser usado em mais de uma tela (US 7912).
+
+10/07/2024 - Junior Zandrowski
 Incluído em Obter Assinatura a condição &apos;AssinaturaBonificada__c = false&apos;, para atender a US 7577.
 
 14/12/2023 - Leonardo Barão
@@ -701,7 +711,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         </fields>
         <fields>
             <name>C_pia_1_de_Texto_nao_existem_assinaturas_elegiveis</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;﻿Não será possível prosseguir com o upgrade de plano, pois você &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!textoNaoElegivel}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
@@ -860,7 +870,7 @@ Fluxo de tela que conduz o processo de upgrade de plano realizado pela comunidad
         </fields>
         <fields>
             <name>Texto_nao_existem_assinaturas_elegiveis</name>
-            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;﻿Não será possível prosseguir com o upgrade de plano, pois você &lt;/span&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt;não possui&lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(255, 0, 0);&quot;&gt; assinaturas elegíveis.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;{!textoNaoElegivel}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>
