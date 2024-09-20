@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>txtInfoAdicaoDiariasManutencaoAssinatura</members>
-		<members>txtInfoAdicionarDiariasAjustarPlano</members>
-		<name>CustomLabel</name>
+		<members>GerarParcelaComplementoSAPUseCase</members>
+		<members>GerarParcelaComplementoSAPUseCaseTest</members>
+		<members>ResgateRepository</members>
+		<members>ResgateRepositoryTest</members>
+		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>Comunidade_Screen_Flow_Manutencao_de_assinatura</members>
-		<members>Comunidade_Screen_Flow_Upgrade_de_plano</members>
-		<name>Flow</name>
-	</types>
-	<types>
-		<members>comunidadeManutencaoAssinatura</members>
-		<name>LightningComponentBundle</name>
+		<members>Resgate__c.ParcelaoComplementoCriadoSAP__c</members>
+		<name>CustomField</name>
 	</types>
 	<version>60.0</version>
 </Package>
