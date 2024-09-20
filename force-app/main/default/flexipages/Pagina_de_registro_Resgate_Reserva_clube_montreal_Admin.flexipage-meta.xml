@@ -264,6 +264,16 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>tabelaComplementoSAP</componentName>
+                <identifier>c_tabelaComplementoSAP</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-66c85a2c-5f24-43e8-a989-0d3b9945b257</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
                 <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
@@ -292,6 +302,27 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab2</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-66c85a2c-5f24-43e8-a989-0d3b9945b257</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Complemento SAP</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue>{!Record.ValorComplemento__c}</leftValue>
+                        <operator>GT</operator>
+                        <rightValue>0</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <name>Facet-f0b0eed1-909b-4cfb-8107-4e37cad1cda0</name>

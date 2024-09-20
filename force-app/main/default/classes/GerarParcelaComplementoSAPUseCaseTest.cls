@@ -59,8 +59,8 @@ public class GerarParcelaComplementoSAPUseCaseTest {
         new GerarParcelaComplementoSAPUseCase.GerarParcelaComplementoSAP(reserva.Id).executar();
         Test.stopTest();
 
-        List<Log__c> logs = [SELECT Id FROM Log__c WHERE Tipo__c !=: LogTipo.EXCECAO];
+        reserva = [SELECT Id, ParcelaoComplementoCriadoSAP__c FROM Resgate__c LIMIT 1];
 
-        System.assert(!logs.isEmpty());
+        System.assertEquals(true, reserva.ParcelaoComplementoCriadoSAP__c);
     }
 }

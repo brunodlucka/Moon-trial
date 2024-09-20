@@ -57,7 +57,7 @@ public without sharing class ComplementoReservaController {
         if (dtProximoVencimentoCalculado.month() <= dataAtual.month()) qtdParcelas--;
         if (dtProximoVencimentoCalculado.day() <= payload.dtCheckIn.day()) qtdParcelas++;
 
-        if (qtdParcelas < 1) throw new GenericException('Quantidade máxima de parcelas precisa ser no mínimo 1.');
+        if (qtdParcelas < 1) qtdParcelas = 1;
 
         if (payload.valorTotalComplemento >= payload.valorTargetRecebimento) {
             Integer parcelasMax = (payload.valorTotalComplemento / payload.valorTargetParcela).intValue();
