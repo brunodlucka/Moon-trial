@@ -115,7 +115,10 @@
             <label>Sim</label>
         </rules>
     </decisions>
-    <description>04/12/2023 - Heitor Bresola
+    <description>18/09/2024 - Leonardo Barão
+Ajustando filtro de obter linhas de cotação onde o nome do produto agora é &apos;Família&apos; ao invés de &apos;Triplo&apos; (Migração de planos #8103).
+
+04/12/2023 - Heitor Bresola
 Responsável por criar ou atualizar registros de Desempenho no ganho de Oportunidades cujos proprietários são usuários atribuídos ao perfil &quot;Vendedor&quot;.</description>
     <environments>Default</environments>
     <formulas>
@@ -269,7 +272,7 @@ Responsável por criar ou atualizar registros de Desempenho no ganho de Oportuni
             <field>SBQQ__ProductName__c</field>
             <operator>Contains</operator>
             <value>
-                <stringValue>Triplo</stringValue>
+                <stringValue>Família</stringValue>
             </value>
         </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>

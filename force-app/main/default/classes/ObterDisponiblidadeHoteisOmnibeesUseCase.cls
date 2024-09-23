@@ -68,7 +68,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         for(Product2 produto: listaProdutos)
         {
-            String productCode = 'TRIPLO';
+            String productCode = 'FAMILIA';
             if(produto.ProductCode.contains('DUPLO'))
             {
                 productCode = 'DUPLO';
@@ -416,6 +416,10 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
         public String obterLongitudeDoHotel() {
             return this.estadiaEmQuarto.obterLongitudeDoHotel();
         }
+
+        public Integer obterQuantidadeDeDias() {
+            return this.plano.qntDias;
+        }
     }
 
     public interface IRequisicao {
@@ -491,9 +495,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         private List<String> calcularClassificacao() {
             List<String> classificacao = new List<String>();
-            //List<Product2> lstProdutos = mapProdutos.get('DUPLO');
             List<Product2> lstProdutosAux = productRepo.obterTodosProdutosValidos();
-            //lstProdutos.addAll(mapProdutos.get('TRIPLO'));
 
             for(Decimal taxa : this.amountAfterTaxMin)
             {
@@ -507,7 +509,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
                     {
                         classificacao.add(produto.Name);
                         break;
-                    }else if(produto.productCode.equalsIgnoreCase('BLACKTRIPLO') && valorMinimoDiario > produto.Valor_Maximo__c) 
+                    }else if(produto.productCode.equalsIgnoreCase('BLACKFAMILIA') && valorMinimoDiario > produto.Valor_Maximo__c) 
                     {
                         classificacao.add('FLEX');
                         continue;
@@ -519,7 +521,7 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
 
         private List<Decimal> calcularTaxaDiaria() {
             List<Decimal> valoresDiario = new List<Decimal>();
-            List<Integer> fatorCambio = new List<Integer>();
+            List<Decimal> fatorCambio = new List<Decimal>();
             Decimal valorDiario;
 
             fatorCambio = fatorDeConversao(this.currencyCode);
@@ -532,19 +534,11 @@ public class ObterDisponiblidadeHoteisOmnibeesUseCase {
             return valoresDiario;
         }
 
-        private List<Integer> fatorDeConversao(List<Integer> currencyCode) {
-            List<Integer> fator = new List<Integer>();
+        private List<Decimal> fatorDeConversao(List<Integer> currencyCode) {
+            List<Decimal> fator = new List<Decimal>();
 
             for(Integer fatorMoedaCorrente : currencyCode){
-                if(fatorMoedaCorrente == 109) {
-                    fator.add(Integer.valueOf(Label.Fator_de_conversao_dolar));
-                }
-                else if(fatorMoedaCorrente == 34){
-                    fator.add(Integer.valueOf(Label.Fator_de_conversao_euro));
-                }
-                else{
-                    fator.add(1);
-                }
+                fator.add(Conversao_Moeda_Omnibees__mdt.getInstance('X'+String.valueOf(fatorMoedaCorrente)).Cambio__c);
             }
 
             return fator;

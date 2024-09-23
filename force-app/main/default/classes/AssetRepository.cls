@@ -284,11 +284,11 @@
      * @date 03/10/2022
      * @description Busca o tipo de produto relacionado com a assinatura e o resgate
      * @param resgateId Id do resgate relacionado com os Ativos
-     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     * @return String com o tipo de produto (DUPLO ou FAMILIA)
      */
     public String obterTipoDeProdutoPorAssinatura(Id resgateId)
     {
-        String tipoProduto = 'TRIPLO';
+        String tipoProduto = 'FAMILIA';
 
         for(AggregateResult ativo: [SELECT COUNT(Id), ProductCode
                                     FROM Asset WHERE Resgate__c =: resgateId GROUP BY ProductCode])
@@ -309,7 +309,7 @@
      * @description Busca o tipo de produto relacionado com a assinatura e o resgate 
      *              (Ordenado pelo valor minimo do Produto relacionado)
      * @param resgateId Id do resgate relacionado com os Ativos
-     * @return String com o tipo de produto (DUPLO ou TRIPLO)
+     * @return String com o tipo de produto (DUPLO ou FAMILIA)
      */
     public List<Asset> obterAtivosReservadosOrdenadosPorOrdemDeClassificacao(Set<String> setResgateIds, Set<String> status) 
     {

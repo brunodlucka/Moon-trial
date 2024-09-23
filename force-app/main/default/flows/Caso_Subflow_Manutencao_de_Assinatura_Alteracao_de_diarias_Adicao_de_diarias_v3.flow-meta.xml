@@ -112,7 +112,10 @@
             <label>Padrão</label>
         </rules>
     </decisions>
-    <description>11/03/2024 - Léo Araujo
+    <description>18/09/2024 - Leonardo Barão
+Ajustando formula de cumpriu requisitos considerando plano mínimo sendo o &apos;Tranquilidade Duplo&apos; (Migração de planos #8103).
+
+11/03/2024 - Léo Araujo
 Adicionada a aplicação automática do desconto da promoção Mês do Consumidor 2024.
 
 06/11/2023 - Léo Araujo
@@ -133,7 +136,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
     <formulas>
         <name>formula_CumpriuRequisitosParaPromocao</name>
         <dataType>Boolean</dataType>
-        <expression>{!obter_Produto.SBQQ__SortOrder__c} &gt;= 3  /* A promoção é aplicada apenas a planos iguais ou superiores ao completo duplo */
+        <expression>{!obter_Produto.SBQQ__SortOrder__c} &gt;= 1  /* A promoção é aplicada apenas a planos iguais ou superiores ao Tranquilidade Duplo */
 &amp;&amp; 
 {!var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas} &gt;= {!cons_QuantidadeMinimaDeDiariasParaPromocao}</expression>
     </formulas>
@@ -934,6 +937,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                     <dataType>String</dataType>
                     <defaultSelectedChoiceReference>escolha_TresParcelas</defaultSelectedChoiceReference>
                     <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
@@ -1015,6 +1019,7 @@ Adicionada a funcionalidade de adição de diárias com ciclos reduzidos.</descr
                     <name>var_QuantDiarias_tela_IndiqueQuantDiariasQueSeraoAdicionadas</name>
                     <dataType>Number</dataType>
                     <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <scale>0</scale>
                     <validationRule>
@@ -1118,6 +1123,7 @@ IF({!var_TipoAdicaoDeDiarias_tela_IndiqueTipoAdicaoDeDiarias} = &quot;Padrão&qu
                     <fieldText>Tipo:</fieldText>
                     <fieldType>RadioButtons</fieldType>
                     <helpText>&lt;p&gt;&lt;strong&gt;Padrão:&lt;/strong&gt; modelo tradicional de contratação, onde a assinatura é paga em 12 parcelas mensais e, ao final de sua vigência, é renovada automaticamente.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Ciclos reduzidos:&lt;/strong&gt; novo modelo de contratação, onde a assinatura é paga em até 3 parcelas mensais e, ao final se sua vigência, não é renovada automaticamente.&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                 </fields>
                 <inputParameters>
