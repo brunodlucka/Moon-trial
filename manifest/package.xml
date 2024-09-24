@@ -1,15 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>GerarParcelaComplementoSAPUseCase</members>
-		<members>GerarParcelaComplementoSAPUseCaseTest</members>
-		<members>ResgateRepository</members>
-		<members>ResgateRepositoryTest</members>
-		<name>ApexClass</name>
-	</types>
-	<types>
-		<members>Resgate__c.ParcelaoComplementoCriadoSAP__c</members>
-		<name>CustomField</name>
+		<members>telaConsultaDetalhesReserva</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>
