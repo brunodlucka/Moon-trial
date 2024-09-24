@@ -52,14 +52,14 @@ public class GerarParcelaComplementoSAPUseCase {
     
             if (parcelaResponse.criada()) {
                 inserirRetornoParcelaComplementoSAP(parcelaResponse);
-                atualizarResgate();
+                atualizarResgate(parcelaResponse);
             }
         }
 
-        private void atualizarResgate() {
+        private void atualizarResgate(ParcelaSAPCallout.Parcela parcela) {
             Resgate__c resgate = new Resgate__c(
                 Id = this.resgate.Id,
-                ParcelaoComplementoCriadoSAP__c = true
+                DocEntryParcelaoComplemento__c = parcela.DocEntry
             );
             update resgate;
         }

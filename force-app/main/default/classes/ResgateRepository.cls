@@ -391,7 +391,7 @@ public class ResgateRepository extends AbstractRepository {
                 WHERE ValorComplemento__c > 0
                 AND RecordTypeId =: ResgateTipoDeRegistro.RESERVA
                 AND Status__c !=: ResgatePickListsValues.CANCELADO
-                AND ParcelaoComplementoCriadoSAP__c = false];
+                AND DocEntryParcelaoComplemento__c = null];
     }
 
     public List<Resgate__c> obterResgatePeloIdVindiComplemento(String idVindiComplemento) {
