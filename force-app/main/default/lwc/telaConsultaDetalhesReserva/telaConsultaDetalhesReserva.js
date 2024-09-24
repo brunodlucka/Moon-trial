@@ -415,7 +415,13 @@ export default class TelaConsultaDetalhesReserva extends LightningElement {
 
     isMenorIgualHoje(date) {
         const today = new Date();
-        return date <= today;
+        const [year, month, day] = date.split('-');
+        const inputDate = new Date(year, month - 1, day); // (0 = Janeiro, por isso -1)
+
+        today.setHours(0, 0, 0, 0);
+        inputDate.setHours(0, 0, 0, 0);
+
+        return inputDate <= today;
     }
 
     obterDescricaoDeHoteis() {
