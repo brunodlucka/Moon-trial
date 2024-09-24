@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>BotMel</members>
-		<name>Bot</name>
+		<members>ContratoPaiRepository</members>
+		<members>ContratoPaiRepositoryTest</members>
+		<members>ExtratoFinanceiroController</members>
+		<members>ExtratoFinanceiroControllerTest</members>
+		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>ExtratoFinanceiroPdf</members>
+		<name>ApexPage</name>
+	</types>
+	<types>
+		<members>botaoExtratoFinanceiroComunidade</members>
+		<members>consultaFaturaVindi</members>
+		<members>extratoFinanceiro</members>
+		<name>LightningComponentBundle</name>
 	</types>
 	<version>60.0</version>
 </Package>

@@ -4,7 +4,7 @@
  * @Data: 10/11/2021
  */
 
-public class ContratoPaiRepository extends AbstractRepository {
+public without sharing class ContratoPaiRepository extends AbstractRepository {
 
     public Contrato_Pai__c obterPor(Id accountId) {
         List<Contrato_Pai__c> contratosPai = [SELECT Id,

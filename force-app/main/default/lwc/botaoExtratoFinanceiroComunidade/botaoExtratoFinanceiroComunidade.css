@@ -1,0 +1,8 @@
+.custom-modal-size .slds-modal__container {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-width: 90vw;
+    height: 90vh;
+    max-height: 100%;
+}
